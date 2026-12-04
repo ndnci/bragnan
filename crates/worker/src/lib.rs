@@ -21,7 +21,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             _ = tick.tick() => {}
         }
         let now = OffsetDateTime::now_utc();
-        let hour_key = format!("{}-{:02}-{:02}T{:02}", now.year(), u8::from(now.month()), now.day(), now.hour());
+        let hour_key = format!(
+            "{}-{:02}-{:02}T{:02}",
+            now.year(),
+            u8::from(now.month()),
+            now.day(),
+            now.hour()
+        );
         let job = NewJob::new(MAINTENANCE_QUEUE, maintenance::PURGE_KIND, serde_json::json!({}))
             .idempotency_key(format!("purge:{hour_key}"))
             .max_attempts(3);

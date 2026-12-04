@@ -1,0 +1,19 @@
+//! Vault: envelope encryption and the encrypted secret store (ADR-0006).
+//!
+//! - [`keyring::Keyring`] holds the versioned instance master keys, loaded from a file outside the database.
+//! - [`crypto::Envelope`] seals data with a random per-secret data key (DEK) under XChaCha20-Poly1305 and wraps
+//!   the DEK with a per-tenant key-encryption key derived from the master key (HKDF-SHA256).
+//! - [`store`] persists ciphertext only, under RLS (owner + explicit shares).
+//! - [`rewrap::Rewrap`] is the background job that moves DEKs to the current master key version.
+//!
+//! Bragnan is not zero-knowledge: the server can decrypt to act for its users. Plaintext is returned in
+//! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
+
+pub mod crypto;
+pub mod keyring;
+pub mod rewrap;
+pub mod store;
+
+pub use crypto::{Envelope, Sealed};
+pub use keyring::Keyring;
+pub use store::{NewSecret, SecretKind, SecretMeta};

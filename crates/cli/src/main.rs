@@ -31,6 +31,11 @@ enum Command {
         #[command(subcommand)]
         action: DemoAction,
     },
+    /// Vault key management
+    Vault {
+        #[command(subcommand)]
+        action: VaultAction,
+    },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
     /// Check that the API answers its readiness probe
@@ -53,6 +58,14 @@ enum DbAction {
 enum AdminAction {
     /// Invalidate previous setup links and issue a new one-time setup link
     BootstrapToken,
+}
+
+#[derive(Subcommand)]
+enum VaultAction {
+    /// Show loaded master key versions and how many secrets use each
+    Status,
+    /// Queue a background re-encryption of every secret to the newest master key version
+    Rotate,
 }
 
 #[derive(Subcommand)]
@@ -122,15 +135,60 @@ async fn main() -> anyhow::Result<()> {
                 BootstrapState::Pending { .. } => unreachable!("rotate always issues"),
             }
         }
+        Command::Vault { action } => {
+            let (cfg, db) = connect().await?;
+            let ring =
+                bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
+            let (_, pending) = db.migration_status().await?;
+            if !pending.is_empty() {
+                bail!(
+                    "{} database migration(s) pending: run `bragnan db migrate` (or `make db-migrate`) first",
+                    pending.len()
+                );
+            }
+            match action {
+                VaultAction::Status => {
+                    println!(
+                        "master key versions loaded: {:?} (current v{})",
+                        ring.versions(),
+                        ring.current_version()
+                    );
+                    for (version, count) in bragnan_vault::rewrap::status(&db).await? {
+                        let note = if ring.versions().contains(&(version as u32)) {
+                            ""
+                        } else {
+                            "  ← key NOT loaded"
+                        };
+                        println!("  v{version}: {count} secret(s){note}");
+                    }
+                }
+                VaultAction::Rotate => {
+                    let job = bragnan_queue::NewJob::new(
+                        "maintenance",
+                        bragnan_vault::rewrap::REWRAP_KIND,
+                        serde_json::json!({}),
+                    )
+                    .idempotency_key(format!("vault.rewrap.v{}", ring.current_version()));
+                    let queued = bragnan_queue::Queue::new(db).enqueue(job).await?;
+                    println!(
+                        "re-wrap to v{} queued ({queued:?}); the worker processes it in the background",
+                        ring.current_version()
+                    );
+                }
+            }
+        }
         Command::Demo {
             action: DemoAction::Seed { force_in_production },
         } => {
             let (cfg, db) = connect().await?;
             if cfg.mode == Mode::Production && force_in_production != Some(true) {
-                bail!("refusing to seed demo data in production (set FORCE_DEMO_IN_PRODUCTION=yes to override)");
+                bail!(
+                    "refusing to seed demo data in production (set FORCE_DEMO_IN_PRODUCTION=yes to override)"
+                );
             }
             db.migrate().await?;
-            let BootstrapState::Issued { token, .. } = bootstrap::rotate(&db, cfg.bootstrap_ttl).await? else {
+            let BootstrapState::Issued { token, .. } = bootstrap::rotate(&db, cfg.bootstrap_ttl).await?
+            else {
                 bail!("instance already initialized; demo seeding only works on a fresh instance");
             };
             let password = format!("demo-{}", bragnan_core::token::issue("").plaintext.expose());
@@ -149,7 +207,9 @@ async fn main() -> anyhow::Result<()> {
                 &Default::default(),
             )
             .await?;
-            println!("Demo administrator created (fictional data):\n  email:    demo@bragnan.invalid\n  password: {password}");
+            println!(
+                "Demo administrator created (fictional data):\n  email:    demo@bragnan.invalid\n  password: {password}"
+            );
         }
     }
     Ok(())
@@ -168,7 +228,10 @@ async fn probe(url: &str) -> bool {
         eprintln!("only http:// URLs are supported for the local probe");
         return false;
     };
-    let (host, path) = rest.split_once('/').map(|(h, p)| (h, format!("/{p}"))).unwrap_or((rest, "/".into()));
+    let (host, path) = rest
+        .split_once('/')
+        .map(|(h, p)| (h, format!("/{p}")))
+        .unwrap_or((rest, "/".into()));
     let Ok(mut s) = tokio::net::TcpStream::connect(host).await else {
         return false;
     };

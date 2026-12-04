@@ -16,6 +16,10 @@ async fn main() -> anyhow::Result<()> {
         .await
         .context("database connection failed")?;
     db.migrate().await.context("database migration failed")?;
+    // The vault keyring is required: refuse to start rather than run without encryption keys.
+    let keyring =
+        bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
+    let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     let queue = Queue::new(db);
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
@@ -24,7 +28,8 @@ async fn main() -> anyhow::Result<()> {
         queue.clone(),
         WorkerConfig::new(worker_id, vec![DEFAULT_QUEUE.into(), MAINTENANCE_QUEUE.into()]),
     )
-    .register(maintenance::Purge);
+    .register(maintenance::Purge)
+    .register(bragnan_vault::rewrap::Rewrap { envelope });
 
     let shutdown = CancellationToken::new();
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));

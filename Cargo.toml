@@ -23,6 +23,7 @@ bragnan-core = { path = "crates/core" }
 bragnan-db = { path = "crates/db" }
 bragnan-queue = { path = "crates/queue" }
 bragnan-identity = { path = "crates/identity" }
+bragnan-vault = { path = "crates/vault" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util"] }
@@ -52,6 +53,9 @@ sha2 = "0.11"
 getrandom = "0.3"
 base64 = "0.22"
 subtle = "2.6"
+chacha20poly1305 = "0.11"
+hkdf = "0.13"
+zeroize = { version = "1.9", features = ["derive"] }
 
 # OpenAPI / CLI / misc
 utoipa = { version = "6", features = ["axum_extras", "uuid", "time"] }

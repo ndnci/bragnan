@@ -12,3 +12,12 @@ Status: Accepted · Date: 2026-12-04
 - The server can decrypt for the agent, so Bragnan is **not** zero-knowledge; the threat model states this.
 - Agents never see secrets: the broker issues short-lived handles scoped to (tool, site, run, TTL); the tool
   executor resolves handles at call time and outputs are redacted before reaching models, logs or events.
+
+## Implementation notes (crates/vault)
+- Keyring file (`BRAGNAN_MASTER_KEY_FILE`, mode 600 enforced): one base64 32-byte key per line; a bare line is
+  version 1, `v<N>:<base64>` declares version N. The highest version encrypts new data.
+- Rotation: append a new `v<N>` line, restart, run `bragnan vault rotate` (queues `vault.rewrap`), check
+  `bragnan vault status` until no row uses the old version, then remove the old line.
+- AAD = tenant id ‖ record id ‖ purpose ‖ key version ‖ part (`data`/`dek`). Because the version is bound,
+  rotation re-encrypts the data (plaintext only in zeroized buffers), not just the DEK.
+- Clear-text `metadata` is refused if the redaction rules detect a credential-like key.
