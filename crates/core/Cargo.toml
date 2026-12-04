@@ -1,0 +1,24 @@
+[package]
+name = "bragnan-core"
+description = "Shared foundations: configuration, error model, identifiers, redaction, telemetry."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+time.workspace = true
+getrandom.workspace = true
+base64.workspace = true
+sha2.workspace = true
+subtle.workspace = true

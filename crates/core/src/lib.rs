@@ -1,0 +1,10 @@
+//! Shared foundations used by every Bragnan crate.
+
+pub mod config;
+pub mod error;
+pub mod ids;
+pub mod redact;
+pub mod telemetry;
+pub mod token;
+
+pub use error::{Error, ErrorKind, Result};

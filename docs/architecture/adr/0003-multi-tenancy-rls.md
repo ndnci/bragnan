@@ -10,11 +10,13 @@ A single missing `WHERE` clause must not leak data between users.
 - Hierarchy: `tenant` → `workspace` (personal | family | team) → memberships (owner/admin/member/viewer).
   Every user gets a private personal workspace. Private objects carry `owner_user_id` in addition to the workspace.
 - Every tenant-scoped table has `tenant_id` (and `workspace_id` where relevant) with foreign keys.
-- RLS is enabled **and forced** on tenant tables. The application connects as `bragnan_app`
-  (NOSUPERUSER, NOBYPASSRLS, not table owner). Migrations run as the owner role `bragnan_owner`.
-- Identity is set per transaction with `SELECT set_config('app.tenant_id', $1, true)`, `app.user_id`,
-  and `app.workspace_ids` (the set of workspaces the user belongs to). Policies compare against these settings.
-  Missing settings evaluate to NULL and therefore deny.
+- RLS is enabled on every tenant table. Migrations and explicit system paths use the owner role `bragnan_owner`.
+  Every request transaction executes `SET LOCAL ROLE bragnan_app` (NOLOGIN, NOBYPASSRLS, owns nothing),
+  so policies apply even though the pool connects as the owner. (Amended before first implementation:
+  `FORCE ROW LEVEL SECURITY` is not used because system paths legitimately act as owner.)
+- Identity is set per transaction with `set_config('app.tenant_id', $1, true)` and `app.user_id`.
+  Workspace membership is resolved by the `SECURITY DEFINER` functions `app_workspaces()` and
+  `app_workspace_role(ws)`. Missing settings evaluate to NULL and therefore deny.
 - System jobs that must cross tenants (migrations, global maintenance) use the owner role through an explicitly
   named code path that is audited; request handlers cannot reach it.
 - Cache keys, object storage paths, search indexes and SSE channels are all prefixed by tenant and scoped by user.

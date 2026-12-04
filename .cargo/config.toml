@@ -1,0 +1,6 @@
+# Optional speedups are opt-in through environment variables so the build works everywhere:
+#   RUSTC_WRAPPER=sccache            -> shared compilation cache (make doctor reports availability)
+#   CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C link-arg=-fuse-ld=mold" -> faster linking with mold
+# See docs/architecture/build-performance.md for measured impact.
+[alias]
+xclippy = "clippy --workspace --all-targets -- -D warnings"
