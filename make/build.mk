@@ -1,0 +1,25 @@
+.PHONY: build build-rust build-web check fmt fmt-check lint
+
+build: build-rust build-web ## Build Rust binaries (release) and the web app
+
+build-rust: ## Build Rust binaries in release mode
+	@$(CARGO) build --workspace --release --locked
+
+build-web: ## Build JS packages and the web app
+	@pnpm -r --filter './apps/*' --filter './packages/*' build
+
+check: ## Fast feedback: cargo check + TypeScript typecheck
+	@$(CARGO) check --workspace --all-targets
+	@if [ -f pnpm-lock.yaml ]; then pnpm -r typecheck; fi
+
+fmt: ## Format Rust and TS/JSON/MD sources
+	@$(CARGO) fmt --all
+	@if [ -f pnpm-lock.yaml ]; then pnpm exec prettier --write --log-level warn .; fi
+
+fmt-check: ## Verify formatting without changing files
+	@$(CARGO) fmt --all -- --check
+	@if [ -f pnpm-lock.yaml ]; then pnpm exec prettier --check --log-level warn .; fi
+
+lint: ## Clippy (deny warnings) + ESLint
+	@$(CARGO) clippy --workspace --all-targets --locked -- -D warnings
+	@if [ -f pnpm-lock.yaml ]; then pnpm -r lint; fi

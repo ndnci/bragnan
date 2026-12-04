@@ -1,0 +1,15 @@
+.PHONY: test test-unit test-integration test-e2e test-js
+
+test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
+
+test-unit: ## Rust unit tests only (no database)
+	@$(CARGO) test --workspace --lib --bins --locked
+
+test-integration: ## Rust integration tests against PostgreSQL (needs `make up`)
+	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(CARGO) test --workspace --tests --locked
+
+test-js: ## JS/TS unit tests
+	@if [ -f pnpm-lock.yaml ]; then pnpm -r test; fi
+
+test-e2e: ## Playwright end-to-end tests of the web app (starts API + web)
+	@scripts/e2e.sh

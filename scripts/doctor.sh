@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Read-only diagnostics for a development or self-hosted checkout.
+set -uo pipefail
+. "$(dirname "$0")/lib.sh"
+cd "$BRAGNAN_ROOT"
+problems=0
+fail() { c_err "$*"; problems=$((problems + 1)); }
+
+echo "Tools"
+have docker && c_ok "docker $(docker --version | awk '{print $3}' | tr -d ,)" || fail "docker missing"
+docker info >/dev/null 2>&1 && c_ok "docker daemon reachable" || fail "docker daemon not reachable"
+have cc && c_ok "C toolchain present (native cargo)" || c_warn "no C toolchain: cargo runs in Docker (slower first build)"
+have cargo || [ -x "$HOME/.cargo/bin/cargo" ] && c_ok "rustup/cargo installed" || c_warn "cargo not installed natively"
+have sccache && c_ok "sccache available (export RUSTC_WRAPPER=sccache)" || c_warn "sccache not installed (optional, speeds up rebuilds)"
+have mold && c_ok "mold available (faster linking)" || c_warn "mold not installed (optional)"
+have node && c_ok "node $(node --version)" || c_warn "node not on PATH"
+have pnpm && c_ok "pnpm $(pnpm --version)" || c_warn "pnpm not on PATH"
+
+echo "Configuration"
+if [ -f .env ]; then
+  perms=$(stat -c %a .env 2>/dev/null || echo "?")
+  [ "$perms" = "600" ] && c_ok ".env present (mode 600)" || c_warn ".env mode is $perms (recommended 600)"
+  load_env
+  [ -f "${BRAGNAN_MASTER_KEY_FILE:-./data/secrets/master.key}" ] && c_ok "vault master key file present" || fail "vault master key missing (run make setup)"
+  case "${BRAGNAN_MODE:-production}" in production|development|demo|test) c_ok "mode ${BRAGNAN_MODE:-production}";; *) fail "invalid BRAGNAN_MODE";; esac
+else
+  fail ".env missing (run make setup)"
+fi
+
+echo "Infrastructure"
+if compose_dev ps --status running --services 2>/dev/null | grep -q postgres; then
+  compose_dev exec -T postgres pg_isready -U postgres -d bragnan >/dev/null 2>&1 && c_ok "PostgreSQL ready" || fail "PostgreSQL not ready"
+  compose_dev exec -T postgres psql -U postgres -d bragnan -Atc "SELECT extversion FROM pg_extension WHERE extname='vector'" 2>/dev/null | grep -q . \
+    && c_ok "pgvector installed" || fail "pgvector extension missing in database bragnan"
+else
+  c_warn "dev PostgreSQL not running (make up)"
+fi
+for port in "${BRAGNAN_DB_PORT:-55432}" 8080 3000; do
+  if (exec 3<>/dev/tcp/127.0.0.1/"$port") 2>/dev/null; then c_ok "port $port in use (expected if services run)"; else c_warn "port $port free"; fi
+done
+
+df_free=$(df -Pk . | awk 'NR==2 {print int($4/1024/1024)}')
+[ "${df_free:-0}" -ge 5 ] && c_ok "disk: ${df_free} GiB free" || fail "disk: only ${df_free} GiB free"
+
+echo
+[ "$problems" -eq 0 ] && echo "No blocking problem found." || { echo "$problems problem(s) found."; exit 1; }
