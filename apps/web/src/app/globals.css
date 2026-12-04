@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@mantine/core/styles.css" layer(mantine);
+@import "@mantine/notifications/styles.css" layer(mantine);
+
+/*
+ * Design tokens: defined once as CSS variables, consumed by Mantine's theme (src/lib/theme.ts)
+ * and by Tailwind utilities (@theme below). Values follow docs/assets/reference/bragnan-demo.html.
+ */
+:root {
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+:root,
+[data-mantine-color-scheme="dark"] {
+  --bg: #0b0d13;
+  --surface: #141722;
+  --surface-2: #1b1e2b;
+  --ink: #f1f0f7;
+  --muted: #9194a7;
+  --line: #ffffff13;
+  --accent: #b9b1ff;
+  --ok: #87d5ba;
+  --warn: #e5b97f;
+  --danger: #f2a0a7;
+  --shadow: 0 24px 80px #0006;
+  --orb-glow: #7560e020;
+}
+[data-mantine-color-scheme="light"] {
+  --bg: #f4f3f9;
+  --surface: #ffffff;
+  --surface-2: #eeedf6;
+  --ink: #25223a;
+  --muted: #6b6880;
+  --line: #29234c17;
+  --accent: #5b4bbd;
+  --ok: #1f7a60;
+  --warn: #8a5920;
+  --danger: #b4303c;
+  --shadow: 0 24px 80px #3b315b19;
+  --orb-glow: #a28bff21;
+}
+
+/* Mantine's neutral surfaces follow our tokens (default buttons, inputs, popovers, notifications). */
+:root,
+[data-mantine-color-scheme] {
+  --mantine-color-body: var(--bg);
+  --mantine-color-text: var(--ink);
+  --mantine-color-dimmed: var(--muted);
+  --mantine-color-default: var(--surface);
+  --mantine-color-default-hover: var(--surface-2);
+  --mantine-color-default-color: var(--ink);
+  --mantine-color-default-border: var(--line);
+}
+[data-mantine-color-scheme] .mantine-Notification-root,
+[data-mantine-color-scheme] .mantine-Popover-dropdown,
+[data-mantine-color-scheme] .mantine-Combobox-dropdown,
+[data-mantine-color-scheme] .mantine-Modal-content,
+[data-mantine-color-scheme] .mantine-Modal-header {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+body {
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Toasts sit under the header so they never cover the composer. */
+.mantine-Notifications-root[data-position="top-right"] {
+  top: 88px;
+}

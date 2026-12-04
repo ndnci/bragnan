@@ -1,0 +1,148 @@
+"use client";
+
+import { Loader, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
+import { useElementSize } from "@mantine/hooks";
+import { ApiError } from "@bragnan/sdk";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useMe, useSetupStatus } from "@/lib/api";
+import { setLocaleCookie } from "@/lib/locale";
+import { useUi } from "@/lib/store";
+import { Composer } from "./Composer";
+import { Guide } from "./Guide";
+import { Header } from "./Header";
+import { PanelHost } from "./panels/PanelHost";
+import { RadialMenu } from "./RadialMenu";
+import { Sphere } from "./sphere/Sphere";
+
+const dotColor: Record<string, string> = {
+  waitingConfirmation: "var(--warn)",
+  humanControl: "var(--warn)",
+  offline: "var(--muted)",
+  error: "var(--danger)",
+};
+
+export function Presence() {
+  const t = useTranslations();
+  const router = useRouter();
+  const locale = useLocale();
+  const me = useMe();
+  const setup = useSetupStatus();
+  const presence = useUi((s) => s.presence);
+  const setPresence = useUi((s) => s.setPresence);
+  const menuOpen = useUi((s) => s.menuOpen);
+  const setMenuOpen = useUi((s) => s.setMenuOpen);
+  const setGuideStep = useUi((s) => s.setGuideStep);
+  const { setColorScheme } = useMantineColorScheme();
+  const scheme = useComputedColorScheme("dark");
+  const { ref: area, width } = useElementSize();
+  const orbButton = useRef<HTMLButtonElement>(null);
+
+  // Route unauthenticated visitors to setup (fresh instance) or sign-in.
+  useEffect(() => {
+    if (me.error instanceof ApiError && me.error.status === 401 && setup.data) {
+      router.replace(setup.data.initialized ? "/login" : "/setup");
+    }
+  }, [me.error, setup.data, router]);
+
+  // Apply the user's stored preferences (theme, language) and start the guide on first visit.
+  useEffect(() => {
+    const user = me.data?.user;
+    if (!user) return;
+    setColorScheme(user.theme === "system" ? "auto" : (user.theme as "light" | "dark"));
+    if (user.locale !== locale) {
+      setLocaleCookie(user.locale);
+      router.refresh();
+    }
+    let seen = false;
+    try {
+      seen = localStorage.getItem("bragnan.guide.done") === "1";
+    } catch {
+      seen = false;
+    }
+    if (!seen && !user.onboarding_done) setGuideStep(0);
+  }, [me.data, locale, router, setColorScheme, setGuideStep]);
+
+  // Offline indicator.
+  useEffect(() => {
+    const sync = () => setPresence(navigator.onLine ? "idle" : "offline");
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    sync();
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, [setPresence]);
+
+  // Escape closes the orbital menu from anywhere on the stage.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && useUi.getState().menuOpen && !useUi.getState().panel) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setMenuOpen]);
+
+  if (!me.data) {
+    return (
+      <main className="grid min-h-dvh place-items-center" aria-busy="true">
+        <Loader color="accent" aria-label={t("common.loading")} />
+      </main>
+    );
+  }
+
+  const name = me.data.user.display_name.split(" ")[0];
+
+  return (
+    <>
+      <Header />
+      <main className="relative isolate flex min-h-dvh flex-col items-center justify-center px-5 pb-[150px] pt-[90px] max-sm:px-4 max-sm:pb-[170px] max-sm:pt-[70px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: "radial-gradient(ellipse at 50% 43%, var(--orb-glow), transparent 42%)" }}
+        />
+        <div
+          ref={area}
+          className="relative -mt-4 grid aspect-square w-[min(510px,92vw)] place-items-center max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
+        >
+          <button
+            ref={orbButton}
+            type="button"
+            aria-label={menuOpen ? t("menu.close") : t("menu.open")}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="relative z-[2] grid aspect-square w-[61%] place-items-center rounded-full p-0 drop-shadow-[0_0_32px_#8e73eb30] transition-transform duration-400 hover:scale-[1.025]"
+          >
+            <Sphere state={presence} theme={scheme === "light" ? "light" : "dark"} />
+          </button>
+          <RadialMenu areaSize={width} orbButton={orbButton} />
+        </div>
+        <div
+          className="mt-3 flex items-center justify-center gap-2 text-xs text-muted"
+          role="status"
+          aria-live="polite"
+        >
+          <span
+            className="h-[7px] w-[7px] rounded-full"
+            style={{
+              background: dotColor[presence] ?? "var(--ok)",
+              boxShadow: `0 0 10px ${dotColor[presence] ?? "var(--ok)"}`,
+            }}
+          />
+          <span>{t(`presence.state.${presence}`)}</span>
+        </div>
+        <h1 className="mb-1.5 mt-4 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]">
+          {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
+        </h1>
+        <p className="m-0 text-center text-[13px] text-muted">{t("presence.hint")}</p>
+      </main>
+      <Composer canSend={false} busy={false} locale={locale} />
+      <PanelHost />
+      <Guide />
+    </>
+  );
+}

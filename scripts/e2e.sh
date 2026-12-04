@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# End-to-end tests: fresh database + API (:18080) + production web build (:13000) + Playwright.
+# Playwright runs in its official image so no browser or system library is installed on the host.
+# Everything created here is removed at exit (database dropped, processes stopped).
+set -euo pipefail
+. "$(dirname "$0")/lib.sh"
+cd "$BRAGNAN_ROOT"
+load_env
+PW_VERSION="$(node -p "require('./apps/web/package.json').devDependencies['@playwright/test']")"
+DB="bragnan_e2e_$(date +%s)"
+API_PORT=18080
+WEB_PORT=13000
+LOG_DIR="$(mktemp -d)"
+web_pid=""
+cleanup() {
+  # The web server runs in its own process group (setsid): stop the whole group, not just pnpm.
+  [ -n "$web_pid" ] && kill -- "-$web_pid" 2>/dev/null || true
+  docker stop bragnan-e2e-api >/dev/null 2>&1 || true
+  compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
+  echo "logs: $LOG_DIR"
+}
+trap cleanup EXIT
+
+for port in $API_PORT $WEB_PORT; do
+  if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
+done
+
+compose_dev exec -T postgres createdb -U postgres -O bragnan_owner "$DB"
+export DATABASE_URL="${DATABASE_URL%/*}/$DB"
+export BRAGNAN_MODE=test BRAGNAN_PUBLIC_URL="http://localhost:$WEB_PORT" BRAGNAN_BIND_ADDR="127.0.0.1:$API_PORT"
+
+if command -v cc >/dev/null; then
+  cargo run -q -p bragnan-api >"$LOG_DIR/api.log" 2>&1 &
+else
+  BRAGNAN_DOCKER_NAME=bragnan-e2e-api scripts/cargo-docker.sh run -q -p bragnan-api >"$LOG_DIR/api.log" 2>&1 &
+fi
+for _ in $(seq 1 120); do curl -sf "localhost:$API_PORT/readyz" >/dev/null && break; sleep 1; done
+curl -sf "localhost:$API_PORT/readyz" >/dev/null || die "API did not start (see $LOG_DIR/api.log)"
+SETUP_TOKEN="$(grep -o 'token=bgb_[A-Za-z0-9_-]*' "$LOG_DIR/api.log" | head -1 | cut -d= -f2)"
+[ -n "$SETUP_TOKEN" ] || die "no setup token in API output"
+
+(cd apps/web && NEXT_TELEMETRY_DISABLED=1 BRAGNAN_API_URL="http://127.0.0.1:$API_PORT" pnpm build >"$LOG_DIR/build.log" 2>&1) || die "web build failed"
+(cd apps/web && BRAGNAN_API_URL="http://127.0.0.1:$API_PORT" PORT=$WEB_PORT exec setsid pnpm exec next start -p $WEB_PORT >"$LOG_DIR/web.log" 2>&1) &
+web_pid=$!
+for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
+
+docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e CI=1 \
+  -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
+  "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
+  node node_modules/@playwright/test/cli.js test "$@"

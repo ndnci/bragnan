@@ -7,12 +7,15 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE="${BRAGNAN_RUST_IMAGE:-rust:1.100.1-trixie}"
 TTY_FLAGS=()
 [ -t 1 ] && TTY_FLAGS=(-t)
-exec docker run --rm -i "${TTY_FLAGS[@]}" \
+NAME_FLAGS=()
+[ -n "${BRAGNAN_DOCKER_NAME:-}" ] && NAME_FLAGS=(--name "$BRAGNAN_DOCKER_NAME")
+exec docker run --rm -i "${TTY_FLAGS[@]}" "${NAME_FLAGS[@]}" \
   --network host \
   --user "$(id -u):$(id -g)" \
   -e CARGO_HOME=/cargo \
   -e CARGO_TARGET_DIR=/work/target \
   -e DATABASE_URL -e TEST_DATABASE_URL -e RUST_LOG -e RUST_BACKTRACE \
+  -e BRAGNAN_MODE -e BRAGNAN_PUBLIC_URL -e BRAGNAN_BIND_ADDR -e BRAGNAN_MASTER_KEY_FILE -e BRAGNAN_LOG_FORMAT \
   -v bragnan-cargo-home:/cargo \
   -v bragnan-rustup-home:/usr/local/rustup \
   -v "$ROOT":/work -w /work \
