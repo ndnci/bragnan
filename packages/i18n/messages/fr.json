@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Bragnan",
+    "tagline": "Not another chatbot. Your own intelligence.",
+    "description": "Une IA personnelle open source qui se souvient, travaille, apprend et vit sur votre propre infrastructure."
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "back": "Retour",
+    "continue": "Continuer",
+    "finish": "Terminer",
+    "skip": "Passer"
+  },
+  "presence": {
+    "greeting": "À quoi pensez-vous ?",
+    "greetingNamed": "À quoi pensez-vous, {name} ?",
+    "hint": "Votre intelligence, votre infrastructure.",
+    "state": {
+      "idle": "Là quand vous avez besoin de moi",
+      "listening": "J’écoute",
+      "transcribing": "Transcription",
+      "thinking": "Réflexion",
+      "working": "Au travail",
+      "speaking": "Je parle",
+      "waitingConfirmation": "En attente de votre confirmation",
+      "humanControl": "Vous avez la main",
+      "offline": "Hors ligne — reconnexion",
+      "error": "Un problème est survenu",
+      "success": "Terminé"
+    }
+  },
+  "menu": {
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "label": "Menu principal",
+    "items": {
+      "activity": { "label": "Activité", "description": "Voir ce que fait votre agent" },
+      "files": { "label": "Fichiers", "description": "Tout ce que vous et votre agent créez" },
+      "memory": { "label": "Mémoire", "description": "Votre second cerveau" },
+      "vault": { "label": "Coffre", "description": "Vos identifiants privés" },
+      "tasks": { "label": "Tâches", "description": "Votre liste d’actions partagée" },
+      "automations": { "label": "Automatisations", "description": "Travail récurrent et déclenché par événement" },
+      "stats": { "label": "Statistiques", "description": "Usage, budgets et ressources" },
+      "apps": { "label": "Apps", "description": "Connexions et extensions" },
+      "health": { "label": "Santé", "description": "Gardez votre instance en bonne santé" },
+      "settings": { "label": "Paramètres", "description": "Faites de Bragnan le vôtre" }
+    }
+  },
+  "composer": {
+    "label": "Écrire à votre agent",
+    "placeholder": "Demandez n’importe quoi, ou dites-moi quoi faire…",
+    "attach": "Joindre des fichiers",
+    "remove": "Retirer {name}",
+    "drop": "Déposez des fichiers pour les joindre",
+    "mic": "Saisie vocale",
+    "micStop": "Arrêter l’écoute",
+    "micUnsupported": "La saisie vocale n’est pas prise en charge par ce navigateur.",
+    "micPrivacy": "La reconnaissance vocale du navigateur peut envoyer l’audio au service de l’éditeur du navigateur. Utilisez la voix locale dans les Paramètres pour une confidentialité totale.",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "sendHint": "Ctrl+Entrée pour envoyer",
+    "newTopic": "Nouveau sujet",
+    "newTopicActive": "Le prochain message démarre un nouveau sujet",
+    "unavailable": "Votre agent ne peut pas encore agir : connectez un fournisseur de modèles dans les Paramètres."
+  },
+  "panel": {
+    "unavailableTitle": "Pas encore disponible dans cette version",
+    "unavailableBody": "Ce module fait partie de Bragnan et est en cours d’implémentation. Rien ici n’est simulé."
+  },
+  "setup": {
+    "title": "Bienvenue dans Bragnan",
+    "subtitle": "Créez le premier administrateur de cette instance.",
+    "token": "Jeton d’installation",
+    "tokenHelp": "Affiché par le serveur au premier démarrage, ou émis avec « bragnan admin bootstrap-token ».",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHelp": "Au moins 12 caractères. Une phrase de passe est idéale.",
+    "displayName": "Votre nom",
+    "agentName": "Nommez votre agent",
+    "agentNameHelp": "Vous pourrez le changer à tout moment.",
+    "language": "Langue",
+    "submit": "Créer mon instance",
+    "alreadyInitialized": "Cette instance est déjà configurée. Connectez-vous.",
+    "goToLogin": "Aller à la connexion"
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Bon retour.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "secondFactor": "Un second facteur est requis pour ce compte."
+  },
+  "settings": {
+    "tabs": { "general": "Général", "agent": "Agent", "sessions": "Appareils" },
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "themes": { "system": "Système", "light": "Clair", "dark": "Sombre" },
+    "language": "Langue",
+    "timezone": "Fuseau horaire",
+    "displayName": "Votre nom",
+    "agentName": "Nom de l’agent",
+    "replayGuide": "Rejouer le guide",
+    "sessionsIntro": "Appareils actuellement connectés à votre compte.",
+    "currentDevice": "Cet appareil",
+    "unknownDevice": "Appareil inconnu",
+    "lastSeen": "Actif {date}",
+    "revoke": "Déconnecter",
+    "logout": "Se déconnecter de cet appareil"
+  },
+  "guide": {
+    "steps": {
+      "sphere": { "title": "Voici votre agent", "body": "Cliquez sur la sphère vivante pour ouvrir le menu autour d’elle." },
+      "composer": { "title": "Parlez simplement", "body": "Écrivez ou parlez ci-dessous. Aucun fil à choisir : votre agent trouve le bon contexte." },
+      "settings": { "title": "Personnalisez", "body": "Les Paramètres regroupent langue, thème, modèles et appareils." }
+    },
+    "next": "Suivant",
+    "dismiss": "Ignorer"
+  },
+  "errors": {
+    "generic": "Un problème est survenu. Veuillez réessayer.",
+    "network": "Impossible de joindre votre instance. Vérifiez votre connexion.",
+    "unauthenticated": "Votre session a expiré. Veuillez vous reconnecter.",
+    "forbidden": "Vous n’êtes pas autorisé à faire cela.",
+    "not_found": "Introuvable.",
+    "conflict": "Cela existe déjà.",
+    "rate_limited": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
+    "validation_failed": "Veuillez vérifier les champs signalés.",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "invalidSetupToken": "Le lien d’installation est invalide ou a expiré.",
+    "webgl": "Le rendu 3D est indisponible ; affichage d’une sphère simplifiée.",
+    "fields": {
+      "required": "Ce champ est obligatoire.",
+      "too_long": "C’est trop long.",
+      "too_short": "C’est trop court.",
+      "invalid": "Cette valeur n’est pas valide.",
+      "unsupported": "Cette option n’est pas prise en charge.",
+      "contains_email": "N’incluez pas votre e-mail dans votre mot de passe.",
+      "too_repetitive": "Ce mot de passe est trop répétitif."
+    }
+  }
+}

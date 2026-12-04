@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Bragnan",
+    "tagline": "Not another chatbot. Your own intelligence.",
+    "description": "Una IA personal de código abierto que recuerda, trabaja, aprende y vive en tu propia infraestructura."
+  },
+  "common": {
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "back": "Atrás",
+    "continue": "Continuar",
+    "finish": "Finalizar",
+    "skip": "Omitir"
+  },
+  "presence": {
+    "greeting": "¿Qué tienes en mente?",
+    "greetingNamed": "¿Qué tienes en mente, {name}?",
+    "hint": "Tu inteligencia, tu infraestructura.",
+    "state": {
+      "idle": "Aquí cuando me necesites",
+      "listening": "Escuchando",
+      "transcribing": "Transcribiendo",
+      "thinking": "Pensando",
+      "working": "Trabajando",
+      "speaking": "Hablando",
+      "waitingConfirmation": "Esperando tu confirmación",
+      "humanControl": "Tienes el control",
+      "offline": "Sin conexión — reconectando",
+      "error": "Algo salió mal",
+      "success": "Hecho"
+    }
+  },
+  "menu": {
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "label": "Menú principal",
+    "items": {
+      "activity": { "label": "Actividad", "description": "Mira lo que hace tu agente" },
+      "files": { "label": "Archivos", "description": "Todo lo que tú y tu agente creáis" },
+      "memory": { "label": "Memoria", "description": "Tu segundo cerebro" },
+      "vault": { "label": "Bóveda", "description": "Tus credenciales privadas" },
+      "tasks": { "label": "Tareas", "description": "Tu lista de acciones compartida" },
+      "automations": { "label": "Automatizaciones", "description": "Trabajo recurrente y basado en eventos" },
+      "stats": { "label": "Estadísticas", "description": "Uso, presupuestos y recursos" },
+      "apps": { "label": "Apps", "description": "Conexiones y extensiones" },
+      "health": { "label": "Salud", "description": "Mantén tu instancia saludable" },
+      "settings": { "label": "Ajustes", "description": "Haz tuyo Bragnan" }
+    }
+  },
+  "composer": {
+    "label": "Escribe a tu agente",
+    "placeholder": "Pregunta lo que quieras o dime qué hacer…",
+    "attach": "Adjuntar archivos",
+    "remove": "Quitar {name}",
+    "drop": "Suelta archivos para adjuntarlos",
+    "mic": "Entrada de voz",
+    "micStop": "Dejar de escuchar",
+    "micUnsupported": "Este navegador no admite la entrada de voz.",
+    "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Ajustes para una privacidad total.",
+    "send": "Enviar",
+    "stop": "Detener",
+    "sendHint": "Ctrl+Intro para enviar",
+    "newTopic": "Nuevo tema",
+    "newTopicActive": "El próximo mensaje inicia un tema nuevo",
+    "unavailable": "Tu agente aún no puede actuar: conecta un proveedor de modelos en Ajustes."
+  },
+  "panel": {
+    "unavailableTitle": "Aún no disponible en esta versión",
+    "unavailableBody": "Este módulo forma parte de Bragnan y se está implementando. Nada aquí es simulado."
+  },
+  "setup": {
+    "title": "Bienvenido a Bragnan",
+    "subtitle": "Crea el primer administrador de esta instancia.",
+    "token": "Token de configuración",
+    "tokenHelp": "Lo muestra el servidor en el primer arranque, o se emite con «bragnan admin bootstrap-token».",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHelp": "Al menos 12 caracteres. Una frase de contraseña es perfecta.",
+    "displayName": "Tu nombre",
+    "agentName": "Ponle nombre a tu agente",
+    "agentNameHelp": "Puedes cambiarlo cuando quieras.",
+    "language": "Idioma",
+    "submit": "Crear mi instancia",
+    "alreadyInitialized": "Esta instancia ya está configurada. Inicia sesión.",
+    "goToLogin": "Ir a iniciar sesión"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "subtitle": "Bienvenido de nuevo.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "secondFactor": "Esta cuenta requiere un segundo factor."
+  },
+  "settings": {
+    "tabs": { "general": "General", "agent": "Agente", "sessions": "Dispositivos" },
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "themes": { "system": "Sistema", "light": "Claro", "dark": "Oscuro" },
+    "language": "Idioma",
+    "timezone": "Zona horaria",
+    "displayName": "Tu nombre",
+    "agentName": "Nombre del agente",
+    "replayGuide": "Repetir la guía",
+    "sessionsIntro": "Dispositivos con sesión iniciada en tu cuenta.",
+    "currentDevice": "Este dispositivo",
+    "unknownDevice": "Dispositivo desconocido",
+    "lastSeen": "Activo {date}",
+    "revoke": "Cerrar sesión",
+    "logout": "Cerrar sesión en este dispositivo"
+  },
+  "guide": {
+    "steps": {
+      "sphere": { "title": "Conoce a tu agente", "body": "Haz clic en la esfera viva para abrir el menú a su alrededor." },
+      "composer": { "title": "Solo habla", "body": "Escribe o habla abajo. No hay conversación que elegir: tu agente encuentra el contexto adecuado." },
+      "settings": { "title": "Hazlo tuyo", "body": "En Ajustes están el idioma, el tema, los modelos y los dispositivos." }
+    },
+    "next": "Siguiente",
+    "dismiss": "Descartar"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "No se puede contactar con tu instancia. Revisa tu conexión.",
+    "unauthenticated": "Tu sesión ha terminado. Vuelve a iniciar sesión.",
+    "forbidden": "No tienes permiso para hacer eso.",
+    "not_found": "No encontrado.",
+    "conflict": "Esto ya existe.",
+    "rate_limited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+    "validation_failed": "Revisa los campos marcados.",
+    "invalidCredentials": "Correo o contraseña no válidos.",
+    "invalidSetupToken": "El enlace de configuración no es válido o ha caducado.",
+    "webgl": "El renderizado 3D no está disponible; se muestra una esfera simplificada.",
+    "fields": {
+      "required": "Este campo es obligatorio.",
+      "too_long": "Es demasiado largo.",
+      "too_short": "Es demasiado corto.",
+      "invalid": "Este valor no es válido.",
+      "unsupported": "Esta opción no es compatible.",
+      "contains_email": "No incluyas tu correo en la contraseña.",
+      "too_repetitive": "Esta contraseña es demasiado repetitiva."
+    }
+  }
+}

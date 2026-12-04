@@ -1,0 +1,10 @@
+target/
+node_modules/
+.next/
+dist/
+coverage/
+pnpm-lock.yaml
+docs/assets/reference/
+packages/sdk/src/schema.d.ts
+packages/sdk/openapi.json
+*.md

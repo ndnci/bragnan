@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Bragnan",
+    "tagline": "Not another chatbot. Your own intelligence.",
+    "description": "Eine Open-Source-KI für dich, die sich erinnert, arbeitet, lernt und auf deiner eigenen Infrastruktur lebt."
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "back": "Zurück",
+    "continue": "Weiter",
+    "finish": "Fertig",
+    "skip": "Überspringen"
+  },
+  "presence": {
+    "greeting": "Was beschäftigt dich?",
+    "greetingNamed": "Was beschäftigt dich, {name}?",
+    "hint": "Deine Intelligenz, deine Infrastruktur.",
+    "state": {
+      "idle": "Da, wenn du mich brauchst",
+      "listening": "Ich höre zu",
+      "transcribing": "Transkription",
+      "thinking": "Ich denke nach",
+      "working": "Bei der Arbeit",
+      "speaking": "Ich spreche",
+      "waitingConfirmation": "Warte auf deine Bestätigung",
+      "humanControl": "Du hast die Kontrolle",
+      "offline": "Offline — verbinde neu",
+      "error": "Etwas ist schiefgelaufen",
+      "success": "Erledigt"
+    }
+  },
+  "menu": {
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "label": "Hauptmenü",
+    "items": {
+      "activity": { "label": "Aktivität", "description": "Sieh, was dein Agent gerade tut" },
+      "files": { "label": "Dateien", "description": "Alles, was du und dein Agent erstellen" },
+      "memory": { "label": "Gedächtnis", "description": "Dein zweites Gehirn" },
+      "vault": { "label": "Tresor", "description": "Deine privaten Zugangsdaten" },
+      "tasks": { "label": "Aufgaben", "description": "Eure gemeinsame Aufgabenliste" },
+      "automations": { "label": "Automationen", "description": "Wiederkehrende und ereignisgesteuerte Arbeit" },
+      "stats": { "label": "Statistiken", "description": "Nutzung, Budgets und Ressourcen" },
+      "apps": { "label": "Apps", "description": "Verbindungen und Erweiterungen" },
+      "health": { "label": "Zustand", "description": "Halte deine Instanz gesund" },
+      "settings": { "label": "Einstellungen", "description": "Mach Bragnan zu deinem" }
+    }
+  },
+  "composer": {
+    "label": "Schreib deinem Agenten",
+    "placeholder": "Frag mich alles oder sag mir, was zu tun ist…",
+    "attach": "Dateien anhängen",
+    "remove": "{name} entfernen",
+    "drop": "Dateien hier ablegen, um sie anzuhängen",
+    "mic": "Spracheingabe",
+    "micStop": "Zuhören beenden",
+    "micUnsupported": "Dieser Browser unterstützt keine Spracheingabe.",
+    "micPrivacy": "Die Spracherkennung des Browsers kann Audio an den Dienst des Browserherstellers senden. Nutze die lokale Stimme in den Einstellungen für volle Privatsphäre.",
+    "send": "Senden",
+    "stop": "Stoppen",
+    "sendHint": "Strg+Enter zum Senden",
+    "newTopic": "Neues Thema",
+    "newTopicActive": "Die nächste Nachricht beginnt ein neues Thema",
+    "unavailable": "Dein Agent kann noch nicht handeln: Verbinde einen Modellanbieter in den Einstellungen."
+  },
+  "panel": {
+    "unavailableTitle": "In dieser Version noch nicht verfügbar",
+    "unavailableBody": "Dieses Modul gehört zu Bragnan und wird gerade umgesetzt. Hier wird nichts simuliert."
+  },
+  "setup": {
+    "title": "Willkommen bei Bragnan",
+    "subtitle": "Lege den ersten Administrator dieser Instanz an.",
+    "token": "Einrichtungs-Token",
+    "tokenHelp": "Wird vom Server beim ersten Start angezeigt oder mit „bragnan admin bootstrap-token“ erzeugt.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHelp": "Mindestens 12 Zeichen. Eine Passphrase ist ideal.",
+    "displayName": "Dein Name",
+    "agentName": "Gib deinem Agenten einen Namen",
+    "agentNameHelp": "Du kannst ihn jederzeit ändern.",
+    "language": "Sprache",
+    "submit": "Meine Instanz erstellen",
+    "alreadyInitialized": "Diese Instanz ist bereits eingerichtet. Melde dich an.",
+    "goToLogin": "Zur Anmeldung"
+  },
+  "login": {
+    "title": "Anmelden",
+    "subtitle": "Willkommen zurück.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "secondFactor": "Für dieses Konto ist ein zweiter Faktor erforderlich."
+  },
+  "settings": {
+    "tabs": { "general": "Allgemein", "agent": "Agent", "sessions": "Geräte" },
+    "appearance": "Darstellung",
+    "theme": "Design",
+    "themes": { "system": "System", "light": "Hell", "dark": "Dunkel" },
+    "language": "Sprache",
+    "timezone": "Zeitzone",
+    "displayName": "Dein Name",
+    "agentName": "Name des Agenten",
+    "replayGuide": "Anleitung erneut abspielen",
+    "sessionsIntro": "Geräte, die derzeit mit deinem Konto angemeldet sind.",
+    "currentDevice": "Dieses Gerät",
+    "unknownDevice": "Unbekanntes Gerät",
+    "lastSeen": "Aktiv {date}",
+    "revoke": "Abmelden",
+    "logout": "Auf diesem Gerät abmelden"
+  },
+  "guide": {
+    "steps": {
+      "sphere": { "title": "Das ist dein Agent", "body": "Klicke auf die lebendige Kugel, um das Menü um sie herum zu öffnen." },
+      "composer": { "title": "Einfach sprechen", "body": "Schreib oder sprich unten. Kein Verlauf zum Auswählen: Dein Agent findet den richtigen Kontext." },
+      "settings": { "title": "Mach es zu deinem", "body": "In den Einstellungen findest du Sprache, Design, Modelle und Geräte." }
+    },
+    "next": "Weiter",
+    "dismiss": "Schließen"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "network": "Deine Instanz ist nicht erreichbar. Prüfe deine Verbindung.",
+    "unauthenticated": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "forbidden": "Das darfst du nicht.",
+    "not_found": "Nicht gefunden.",
+    "conflict": "Das existiert bereits.",
+    "rate_limited": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+    "validation_failed": "Bitte prüfe die markierten Felder.",
+    "invalidCredentials": "E-Mail oder Passwort ungültig.",
+    "invalidSetupToken": "Der Einrichtungslink ist ungültig oder abgelaufen.",
+    "webgl": "3D-Darstellung nicht verfügbar; es wird eine vereinfachte Kugel angezeigt.",
+    "fields": {
+      "required": "Dieses Feld ist erforderlich.",
+      "too_long": "Das ist zu lang.",
+      "too_short": "Das ist zu kurz.",
+      "invalid": "Dieser Wert ist ungültig.",
+      "unsupported": "Diese Option wird nicht unterstützt.",
+      "contains_email": "Verwende deine E-Mail nicht im Passwort.",
+      "too_repetitive": "Dieses Passwort wiederholt sich zu stark."
+    }
+  }
+}

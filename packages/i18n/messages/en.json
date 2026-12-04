@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Bragnan",
+    "tagline": "Not another chatbot. Your own intelligence.",
+    "description": "An open-source personal AI that remembers, works, learns and lives on your own infrastructure."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "saved": "Saved",
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Finish",
+    "skip": "Skip"
+  },
+  "presence": {
+    "greeting": "What’s on your mind?",
+    "greetingNamed": "What’s on your mind, {name}?",
+    "hint": "Your intelligence, your infrastructure.",
+    "state": {
+      "idle": "Here when you need me",
+      "listening": "Listening",
+      "transcribing": "Transcribing",
+      "thinking": "Thinking",
+      "working": "Working",
+      "speaking": "Speaking",
+      "waitingConfirmation": "Waiting for your confirmation",
+      "humanControl": "You’re in control",
+      "offline": "Offline — reconnecting",
+      "error": "Something went wrong",
+      "success": "Done"
+    }
+  },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "label": "Main menu",
+    "items": {
+      "activity": { "label": "Activity", "description": "See what your agent is doing" },
+      "files": { "label": "Files", "description": "Everything you and your agent create" },
+      "memory": { "label": "Memory", "description": "Your second brain" },
+      "vault": { "label": "Vault", "description": "Your private credentials" },
+      "tasks": { "label": "Tasks", "description": "Your shared action list" },
+      "automations": { "label": "Automations", "description": "Recurring and event-driven work" },
+      "stats": { "label": "Statistics", "description": "Usage, budgets and resources" },
+      "apps": { "label": "Apps", "description": "Connections and extensions" },
+      "health": { "label": "Health", "description": "Keep your instance healthy" },
+      "settings": { "label": "Settings", "description": "Make Bragnan yours" }
+    }
+  },
+  "composer": {
+    "label": "Message your agent",
+    "placeholder": "Ask anything, or tell me what to do…",
+    "attach": "Attach files",
+    "remove": "Remove {name}",
+    "drop": "Drop files to attach them",
+    "mic": "Voice input",
+    "micStop": "Stop listening",
+    "micUnsupported": "Voice input is not supported by this browser.",
+    "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in Settings for full privacy.",
+    "send": "Send",
+    "stop": "Stop",
+    "sendHint": "Ctrl+Enter to send",
+    "newTopic": "New topic",
+    "newTopicActive": "Next message starts a new topic",
+    "unavailable": "Your agent can’t act yet: connect a model provider in Settings."
+  },
+  "panel": {
+    "unavailableTitle": "Not available in this build yet",
+    "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated."
+  },
+  "setup": {
+    "title": "Welcome to Bragnan",
+    "subtitle": "Create the first administrator of this instance.",
+    "token": "Setup token",
+    "tokenHelp": "Printed by the server on first start, or issued with “bragnan admin bootstrap-token”.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHelp": "At least 12 characters. A passphrase is perfect.",
+    "displayName": "Your name",
+    "agentName": "Name your agent",
+    "agentNameHelp": "You can change it any time.",
+    "language": "Language",
+    "submit": "Create my instance",
+    "alreadyInitialized": "This instance is already set up. Sign in instead.",
+    "goToLogin": "Go to sign in"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Welcome back.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "secondFactor": "A second factor is required for this account."
+  },
+  "settings": {
+    "tabs": { "general": "General", "agent": "Agent", "sessions": "Devices" },
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "language": "Language",
+    "timezone": "Time zone",
+    "displayName": "Your name",
+    "agentName": "Agent name",
+    "replayGuide": "Replay the guide",
+    "sessionsIntro": "Devices currently signed in to your account.",
+    "currentDevice": "This device",
+    "unknownDevice": "Unknown device",
+    "lastSeen": "Last active {date}",
+    "revoke": "Sign out",
+    "logout": "Sign out of this device"
+  },
+  "guide": {
+    "steps": {
+      "sphere": { "title": "Meet your agent", "body": "Click the living sphere to open the menu around it." },
+      "composer": { "title": "Just talk", "body": "Write or speak below. No thread to choose: your agent finds the right context." },
+      "settings": { "title": "Make it yours", "body": "Settings holds your language, theme, models and devices." }
+    },
+    "next": "Next",
+    "dismiss": "Dismiss"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Can’t reach your instance. Check your connection.",
+    "unauthenticated": "Your session has ended. Please sign in again.",
+    "forbidden": "You’re not allowed to do that.",
+    "not_found": "Not found.",
+    "conflict": "This already exists.",
+    "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+    "validation_failed": "Please check the highlighted fields.",
+    "invalidCredentials": "Invalid email or password.",
+    "invalidSetupToken": "The setup link is invalid or has expired.",
+    "webgl": "3D rendering is unavailable; showing a simplified sphere.",
+    "fields": {
+      "required": "This field is required.",
+      "too_long": "This is too long.",
+      "too_short": "This is too short.",
+      "invalid": "This value is not valid.",
+      "unsupported": "This option is not supported.",
+      "contains_email": "Don’t include your email in your password.",
+      "too_repetitive": "This password is too repetitive."
+    }
+  }
+}
