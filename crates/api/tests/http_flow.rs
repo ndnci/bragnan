@@ -255,3 +255,138 @@ async fn health_and_openapi() {
     assert_eq!(s, StatusCode::UNAUTHORIZED);
     assert_eq!(b["code"], "unauthenticated");
 }
+
+/// Bootstraps an instance and returns (cookie header, csrf token).
+async fn signed_in(app: &Router, db: &bragnan_db::Db) -> (String, String) {
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let body = json!({
+        "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
+        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC"
+    });
+    let (s, h, _) = call(
+        app,
+        json_req("POST", "/api/v1/setup/bootstrap", body.clone())
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED);
+    let (session, csrf) = cookies(&h);
+    (format!("bragnan_session={session}; bragnan_csrf={csrf}"), csrf)
+}
+
+#[tokio::test]
+async fn runs_conversations_and_event_stream() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+
+    let body = json!({ "text": "Summarize my week" });
+    let (s, _, created) = call(
+        &app,
+        json_req("POST", "/api/v1/runs", body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    assert_eq!(created["run"]["status"], "queued");
+    assert_eq!(created["message"]["role"], "user");
+    let run_id = created["run"]["id"].as_str().unwrap().to_string();
+    let conv_id = created["run"]["conversation_id"].as_str().unwrap().to_string();
+
+    // Empty text is a validation problem.
+    let empty = json!({ "text": "  " });
+    let (s, _, b) = call(
+        &app,
+        json_req("POST", "/api/v1/runs", empty.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(empty.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(b["fields"][0]["field"], "text");
+
+    let get = |uri: String| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+    let (_, _, convs) = call(&app, get("/api/v1/conversations".into())).await;
+    assert_eq!(convs[0]["title"], "Summarize my week");
+    let (_, _, msgs) = call(&app, get(format!("/api/v1/conversations/{conv_id}/messages"))).await;
+    assert_eq!(msgs.as_array().unwrap().len(), 1);
+    let (_, _, list) = call(&app, get("/api/v1/runs".into())).await;
+    assert_eq!(list[0]["id"], run_id.as_str());
+
+    // Cancel the queued run (no worker in this test): the stream then replays and terminates.
+    let (s, _, cancelled) = call(
+        &app,
+        Request::post(format!("/api/v1/runs/{run_id}/cancel"))
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(cancelled["status"], "cancelled");
+
+    let res = app
+        .clone()
+        .oneshot(get(format!("/api/v1/runs/{run_id}/events/stream")))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert!(
+        res.headers()[header::CONTENT_TYPE]
+            .to_str()
+            .unwrap()
+            .starts_with("text/event-stream")
+    );
+    let text = tokio::time::timeout(std::time::Duration::from_secs(10), res.into_body().collect())
+        .await
+        .expect("stream ends after the terminal event")
+        .unwrap()
+        .to_bytes();
+    let text = String::from_utf8(text.to_vec()).unwrap();
+    assert!(text.contains("id: 1\n") && text.contains("id: 2\n"), "{text}");
+    assert!(
+        text.contains("event: run.status") && text.contains("\"cancelled\""),
+        "{text}"
+    );
+
+    // Resume after seq 1 with Last-Event-ID only returns later events.
+    let res = app
+        .clone()
+        .oneshot(
+            Request::get(format!("/api/v1/runs/{run_id}/events/stream"))
+                .header(header::COOKIE, &cookie)
+                .header("last-event-id", "1")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let text = String::from_utf8(res.into_body().collect().await.unwrap().to_bytes().to_vec()).unwrap();
+    assert!(!text.contains("id: 1\n") && text.contains("id: 2\n"), "{text}");
+
+    // JSON page of events and unknown runs.
+    let (_, _, page) = call(&app, get(format!("/api/v1/runs/{run_id}/events?after=0"))).await;
+    assert_eq!(page.as_array().unwrap().len(), 2);
+    let (s, _, _) = call(
+        &app,
+        get(format!("/api/v1/runs/{}/events/stream", uuid::Uuid::new_v4())),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

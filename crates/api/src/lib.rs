@@ -40,7 +40,14 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
-        .route("/workspaces", post(routes::workspaces::create));
+        .route("/workspaces", post(routes::workspaces::create))
+        .route("/runs", post(routes::runs::create).get(routes::runs::list))
+        .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}/cancel", post(routes::runs::cancel))
+        .route("/runs/{id}/events", get(routes::runs::events_page))
+        .route("/runs/{id}/events/stream", get(routes::runs::stream))
+        .route("/conversations", get(routes::runs::conversations))
+        .route("/conversations/{id}/messages", get(routes::runs::messages));
 
     let hsts = state.cfg.secure_cookies();
     Router::new()

@@ -156,11 +156,21 @@ impl Queue {
     pub async fn enqueue_in(tx: &mut Tx, job: NewJob) -> Result<bool, Error> {
         validate(&job)?;
         let id = bragnan_core::ids::new_id();
-        let res = bind_insert(sqlx::query(INSERT_SQL), id, &job)
-            .execute(&mut **tx)
+        // Through the SECURITY DEFINER function so RLS-scoped callers can enqueue for their tenant only.
+        let created: bool = sqlx::query_scalar("SELECT enqueue_job($1, $2, $3, $4, $5, $6, $7, $8, $9)")
+            .bind(id)
+            .bind(job.tenant_id)
+            .bind(&job.queue)
+            .bind(&job.kind)
+            .bind(&job.payload)
+            .bind(job.priority)
+            .bind(job.max_attempts)
+            .bind(job.run_at)
+            .bind(&job.idempotency_key)
+            .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?;
-        Ok(res.rows_affected() == 1)
+        Ok(created)
     }
 
     /// Claims up to `limit` ready jobs from `queues` with a lease of `lease_ms`.

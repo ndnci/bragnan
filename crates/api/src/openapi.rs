@@ -24,6 +24,14 @@ use crate::{error, routes};
         routes::me::get_me,
         routes::me::update_me,
         routes::workspaces::create,
+        routes::runs::create,
+        routes::runs::list,
+        routes::runs::get,
+        routes::runs::cancel,
+        routes::runs::events_page,
+        routes::runs::stream,
+        routes::runs::conversations,
+        routes::runs::messages,
     ),
     components(schemas(error::Problem, error::ProblemField)),
     tags(
@@ -32,6 +40,7 @@ use crate::{error, routes};
         (name = "auth", description = "Authentication and sessions"),
         (name = "profile", description = "The current user, agent and workspaces"),
         (name = "workspaces", description = "Personal, family and team workspaces"),
+        (name = "runs", description = "Agent runs, live events and conversations"),
     )
 )]
 pub struct ApiDoc;

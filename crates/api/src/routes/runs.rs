@@ -1,0 +1,372 @@
+//! Runs (ADR-0005): send a message to the agent, follow its work live over SSE, cancel it.
+
+use std::convert::Infallible;
+use std::time::Duration;
+
+use axum::{
+    Json,
+    extract::{Path, Query, State},
+    http::{HeaderMap, StatusCode},
+    response::sse::{Event, KeepAlive, Sse},
+};
+use bragnan_agent::{
+    events::{self, RunEvent},
+    hub::HubMessage,
+    protocol::DELTA_EVENT,
+    runs::{self, Conversation, Message, Run, StartRun},
+};
+use bragnan_core::Error;
+use bragnan_db::Scope;
+use futures_core::Stream;
+use serde::{Deserialize, Serialize};
+use tokio::sync::broadcast::error::RecvError;
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Deserialize, ToSchema)]
+pub struct CreateRunRequest {
+    /// What the user asked, as typed in the composer.
+    pub text: String,
+    /// Continue this conversation (defaults to the most recent one).
+    pub conversation_id: Option<Uuid>,
+    /// Start a new conversation ("new topic").
+    #[serde(default)]
+    pub new_topic: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct RunDto {
+    pub id: Uuid,
+    pub conversation_id: Uuid,
+    /// `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`.
+    pub status: String,
+    pub cancel_requested: bool,
+    pub model: Option<String>,
+    pub tokens_in: i64,
+    pub tokens_out: i64,
+    /// Cost in millionths of the instance currency unit.
+    pub cost_micros: i64,
+    pub error_code: Option<String>,
+    pub error_message: Option<String>,
+    /// Sequence number of the latest event (resume cursor).
+    pub last_seq: i64,
+    #[schema(format = DateTime)]
+    pub created_at: String,
+    #[schema(format = DateTime)]
+    pub started_at: Option<String>,
+    #[schema(format = DateTime)]
+    pub finished_at: Option<String>,
+}
+
+fn rfc3339(t: time::OffsetDateTime) -> String {
+    t.format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_default()
+}
+
+impl From<Run> for RunDto {
+    fn from(r: Run) -> Self {
+        RunDto {
+            id: r.id,
+            conversation_id: r.conversation_id,
+            status: r.status,
+            cancel_requested: r.cancel_requested,
+            model: r.model,
+            tokens_in: r.tokens_in,
+            tokens_out: r.tokens_out,
+            cost_micros: r.cost_micros,
+            error_code: r.error_code,
+            error_message: r.error_message,
+            last_seq: r.last_seq,
+            created_at: rfc3339(r.created_at),
+            started_at: r.started_at.map(rfc3339),
+            finished_at: r.finished_at.map(rfc3339),
+        }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct MessageDto {
+    pub id: Uuid,
+    pub conversation_id: Uuid,
+    /// `user`, `agent` or `system`.
+    pub role: String,
+    pub content: String,
+    pub run_id: Option<Uuid>,
+    #[schema(format = DateTime)]
+    pub created_at: String,
+}
+
+impl From<Message> for MessageDto {
+    fn from(m: Message) -> Self {
+        MessageDto {
+            id: m.id,
+            conversation_id: m.conversation_id,
+            role: m.role,
+            content: m.content,
+            run_id: m.run_id,
+            created_at: rfc3339(m.created_at),
+        }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ConversationDto {
+    pub id: Uuid,
+    pub title: Option<String>,
+    #[schema(format = DateTime)]
+    pub created_at: String,
+    #[schema(format = DateTime)]
+    pub updated_at: String,
+}
+
+impl From<Conversation> for ConversationDto {
+    fn from(c: Conversation) -> Self {
+        ConversationDto {
+            id: c.id,
+            title: c.title,
+            created_at: rfc3339(c.created_at),
+            updated_at: rfc3339(c.updated_at),
+        }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct RunEventDto {
+    pub seq: i64,
+    pub step_id: Option<Uuid>,
+    /// `run.status`, `step.created`, `step.updated`, `message.created` or `usage`.
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub payload: serde_json::Value,
+    #[schema(format = DateTime)]
+    pub created_at: String,
+}
+
+impl From<RunEvent> for RunEventDto {
+    fn from(e: RunEvent) -> Self {
+        RunEventDto {
+            seq: e.seq,
+            step_id: e.step_id,
+            kind: e.kind,
+            payload: e.payload,
+            created_at: rfc3339(e.created_at),
+        }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct CreatedRun {
+    pub run: RunDto,
+    pub message: MessageDto,
+}
+
+#[utoipa::path(post, path = "/api/v1/runs", tag = "runs", request_body = CreateRunRequest,
+    responses((status = 201, body = CreatedRun), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<CreateRunRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    let (run, message) = runs::start(
+        &state.db,
+        ctx.scope(),
+        StartRun {
+            text: req.text,
+            conversation_id: req.conversation_id,
+            new_topic: req.new_topic,
+        },
+    )
+    .await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct ListRunsQuery {
+    pub conversation_id: Option<Uuid>,
+    /// 1–200, default 50.
+    pub limit: Option<i64>,
+}
+
+#[utoipa::path(get, path = "/api/v1/runs", tag = "runs", params(ListRunsQuery),
+    responses((status = 200, body = Vec<RunDto>)))]
+pub async fn list(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<ListRunsQuery>,
+) -> ApiResult<Json<Vec<RunDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let rows = runs::list(&mut tx, q.conversation_id, q.limit.unwrap_or(50)).await?;
+    Ok(Json(rows.into_iter().map(Into::into).collect()))
+}
+
+#[utoipa::path(get, path = "/api/v1/runs/{id}", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = RunDto), (status = 404, body = Problem)))]
+pub async fn get(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RunDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    Ok(Json(runs::get(&mut tx, id).await?.into()))
+}
+
+#[utoipa::path(post, path = "/api/v1/runs/{id}/cancel", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn cancel(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RunDto>> {
+    Ok(Json(runs::cancel(&state.db, ctx.scope(), id).await?.into()))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct EventsQuery {
+    /// Return events with a sequence number greater than this (resume cursor). Default 0.
+    pub after: Option<i64>,
+    /// 1–1000, default 200.
+    pub limit: Option<i64>,
+}
+
+#[utoipa::path(get, path = "/api/v1/runs/{id}/events", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
+    responses((status = 200, body = Vec<RunEventDto>), (status = 404, body = Problem)))]
+pub async fn events_page(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<EventsQuery>,
+) -> ApiResult<Json<Vec<RunEventDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    runs::get(&mut tx, id).await?;
+    let rows = events::list_after(&mut tx, id, q.after.unwrap_or(0), q.limit.unwrap_or(200)).await?;
+    Ok(Json(rows.into_iter().map(Into::into).collect()))
+}
+
+/// Fallback poll interval when no notification arrives (covers missed NOTIFYs and reconnects).
+const POLL: Duration = Duration::from_secs(15);
+
+fn is_terminal(e: &RunEvent) -> bool {
+    e.kind == "run.status"
+        && matches!(
+            e.payload.get("status").and_then(|s| s.as_str()),
+            Some("succeeded" | "failed" | "cancelled")
+        )
+}
+
+async fn read_after(state: &AppState, scope: Scope, id: Uuid, after: i64) -> Result<Vec<RunEvent>, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    events::list_after(&mut tx, id, after, 500).await
+}
+
+/// Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
+/// interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
+#[utoipa::path(get, path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
+    responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
+              (status = 404, body = Problem)))]
+pub async fn stream(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<EventsQuery>,
+    headers: HeaderMap,
+) -> ApiResult<Sse<impl Stream<Item = Result<Event, Infallible>>>> {
+    let scope = ctx.scope();
+    // Authorize first (RLS): unknown and foreign runs are both 404.
+    {
+        let mut tx = state.db.scoped(scope).await?;
+        runs::get(&mut tx, id).await?;
+    }
+    let mut cursor = headers
+        .get("last-event-id")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.parse::<i64>().ok())
+        .or(q.after)
+        .unwrap_or(0)
+        .max(0);
+    // Subscribe before the first read so nothing committed in between is missed.
+    let mut rx = state.hub.subscribe();
+
+    let stream = async_stream::stream! {
+        'outer: loop {
+            match read_after(&state, scope, id, cursor).await {
+                Ok(batch) => {
+                    for e in batch {
+                        cursor = e.seq;
+                        let done = is_terminal(&e);
+                        let kind = e.kind.clone();
+                        let dto = RunEventDto::from(e);
+                        if let Ok(ev) = Event::default().id(cursor.to_string()).event(kind).json_data(&dto) {
+                            yield Ok(ev);
+                        }
+                        if done {
+                            break 'outer;
+                        }
+                    }
+                }
+                Err(e) => {
+                    tracing::warn!(error = %e.message, run_id = %id, "run event read failed; ending stream");
+                    break 'outer;
+                }
+            }
+            // Wait for something relevant to this run (or the poll interval).
+            let deadline = tokio::time::Instant::now() + POLL;
+            loop {
+                match tokio::time::timeout_at(deadline, rx.recv()).await {
+                    Ok(Ok(HubMessage::Delta { run_id, data })) if run_id == id => {
+                        if let Ok(ev) = Event::default().event(DELTA_EVENT).json_data(&data) {
+                            yield Ok(ev);
+                        }
+                    }
+                    Ok(Ok(HubMessage::Event { run_id, seq })) if run_id == id && seq > cursor => break,
+                    Ok(Ok(HubMessage::Resync)) | Ok(Err(RecvError::Lagged(_))) => break,
+                    Ok(Ok(_)) => {}
+                    Ok(Err(RecvError::Closed)) => break 'outer,
+                    Err(_) => break, // poll
+                }
+            }
+        }
+    };
+    Ok(Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(15))))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct LimitQuery {
+    pub limit: Option<i64>,
+}
+
+#[utoipa::path(get, path = "/api/v1/conversations", tag = "runs", params(LimitQuery),
+    responses((status = 200, body = Vec<ConversationDto>)))]
+pub async fn conversations(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<LimitQuery>,
+) -> ApiResult<Json<Vec<ConversationDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let rows = runs::conversations(&mut tx, q.limit.unwrap_or(50)).await?;
+    Ok(Json(rows.into_iter().map(Into::into).collect()))
+}
+
+#[utoipa::path(get, path = "/api/v1/conversations/{id}/messages", tag = "runs", params(("id" = Uuid, Path), LimitQuery),
+    responses((status = 200, body = Vec<MessageDto>)))]
+pub async fn messages(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<LimitQuery>,
+) -> ApiResult<Json<Vec<MessageDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let rows = runs::messages(&mut tx, id, q.limit.unwrap_or(100)).await?;
+    Ok(Json(rows.into_iter().map(Into::into).collect()))
+}

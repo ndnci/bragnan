@@ -1,0 +1,148 @@
+//! Wire protocol for runs. Strings are stable API values (snake_case), mirrored in the SDK.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RunStatus {
+    Queued,
+    Running,
+    WaitingUser,
+    Paused,
+    Succeeded,
+    Failed,
+    Cancelled,
+}
+
+impl RunStatus {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            RunStatus::Queued => "queued",
+            RunStatus::Running => "running",
+            RunStatus::WaitingUser => "waiting_user",
+            RunStatus::Paused => "paused",
+            RunStatus::Succeeded => "succeeded",
+            RunStatus::Failed => "failed",
+            RunStatus::Cancelled => "cancelled",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Some(match s {
+            "queued" => RunStatus::Queued,
+            "running" => RunStatus::Running,
+            "waiting_user" => RunStatus::WaitingUser,
+            "paused" => RunStatus::Paused,
+            "succeeded" => RunStatus::Succeeded,
+            "failed" => RunStatus::Failed,
+            "cancelled" => RunStatus::Cancelled,
+            _ => return None,
+        })
+    }
+
+    pub fn is_terminal(self) -> bool {
+        matches!(
+            self,
+            RunStatus::Succeeded | RunStatus::Failed | RunStatus::Cancelled
+        )
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StepStatus {
+    Pending,
+    Running,
+    WaitingUser,
+    Paused,
+    Succeeded,
+    Failed,
+    Cancelled,
+    /// An external side effect whose outcome is unknown: never retried blindly (ADR-0005).
+    Uncertain,
+}
+
+impl StepStatus {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            StepStatus::Pending => "pending",
+            StepStatus::Running => "running",
+            StepStatus::WaitingUser => "waiting_user",
+            StepStatus::Paused => "paused",
+            StepStatus::Succeeded => "succeeded",
+            StepStatus::Failed => "failed",
+            StepStatus::Cancelled => "cancelled",
+            StepStatus::Uncertain => "uncertain",
+        }
+    }
+
+    pub fn is_terminal(self) -> bool {
+        matches!(
+            self,
+            StepStatus::Succeeded | StepStatus::Failed | StepStatus::Cancelled | StepStatus::Uncertain
+        )
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StepKind {
+    Interpret,
+    Context,
+    Plan,
+    Model,
+    Tool,
+    Approval,
+    Delegate,
+    Verify,
+    Respond,
+}
+
+impl StepKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            StepKind::Interpret => "interpret",
+            StepKind::Context => "context",
+            StepKind::Plan => "plan",
+            StepKind::Model => "model",
+            StepKind::Tool => "tool",
+            StepKind::Approval => "approval",
+            StepKind::Delegate => "delegate",
+            StepKind::Verify => "verify",
+            StepKind::Respond => "respond",
+        }
+    }
+}
+
+/// Persisted event types. Token deltas are NOT persisted: they travel on the ephemeral channel.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum EventType {
+    #[serde(rename = "run.status")]
+    RunStatus,
+    #[serde(rename = "step.created")]
+    StepCreated,
+    #[serde(rename = "step.updated")]
+    StepUpdated,
+    #[serde(rename = "message.created")]
+    MessageCreated,
+    #[serde(rename = "usage")]
+    Usage,
+}
+
+impl EventType {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            EventType::RunStatus => "run.status",
+            EventType::StepCreated => "step.created",
+            EventType::StepUpdated => "step.updated",
+            EventType::MessageCreated => "message.created",
+            EventType::Usage => "usage",
+        }
+    }
+}
+
+/// Ephemeral events (not persisted, best effort): `message.delta` carries streamed text.
+pub const DELTA_EVENT: &str = "message.delta";
+/// NOTIFY channels.
+pub const EVENTS_CHANNEL: &str = "bragnan_run_events";
+pub const DELTAS_CHANNEL: &str = "bragnan_run_deltas";
