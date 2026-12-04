@@ -10,13 +10,24 @@ use crate::crypto::{Envelope, Sealed};
 
 pub const REWRAP_KIND: &str = "vault.rewrap";
 const BATCH: i64 = 100;
-const PURPOSE: &str = "secret.fields";
+
+/// Every table holding envelope-encrypted data, with its AAD purpose. Each must have the columns
+/// `id, tenant_id, key_version, wrapped_dek, ciphertext` (ciphertext may be NULL: skipped).
+pub const ENCRYPTED_TABLES: &[(&str, &str)] =
+    &[("secrets", "secret.fields"), ("model_providers", "provider.key")];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.
 pub async fn status(db: &Db) -> Result<Vec<(i32, i64)>, sqlx::Error> {
-    sqlx::query_as("SELECT key_version, count(*) FROM secrets GROUP BY key_version ORDER BY key_version")
-        .fetch_all(db.system())
-        .await
+    let union = ENCRYPTED_TABLES
+        .iter()
+        .map(|(t, _)| format!("SELECT key_version FROM {t} WHERE ciphertext IS NOT NULL"))
+        .collect::<Vec<_>>()
+        .join(" UNION ALL ");
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT key_version, count(*) FROM ({union}) v GROUP BY key_version ORDER BY key_version"
+    )))
+    .fetch_all(db.system())
+    .await
 }
 
 /// (id, tenant, key_version, wrapped_dek, ciphertext)
@@ -24,16 +35,24 @@ type SealedRow = (Uuid, Uuid, i32, Vec<u8>, Vec<u8>);
 
 /// Re-wraps up to `BATCH` rows; returns how many were updated.
 pub async fn rewrap_batch(db: &Db, env: &Envelope) -> Result<u64, JobError> {
+    let mut total = 0;
+    for (table, purpose) in ENCRYPTED_TABLES {
+        total += rewrap_table(db, env, table, purpose).await?;
+    }
+    Ok(total)
+}
+
+async fn rewrap_table(db: &Db, env: &Envelope, table: &str, purpose: &str) -> Result<u64, JobError> {
     let current = env.keyring().current_version() as i32;
     let mut tx = db
         .system()
         .begin()
         .await
         .map_err(|e| JobError::Retryable(e.to_string()))?;
-    let rows: Vec<SealedRow> = sqlx::query_as(
-        "SELECT id, tenant_id, key_version, wrapped_dek, ciphertext FROM secrets
-         WHERE key_version < $1 ORDER BY id LIMIT $2 FOR UPDATE SKIP LOCKED",
-    )
+    let rows: Vec<SealedRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT id, tenant_id, key_version, wrapped_dek, ciphertext FROM {table}
+         WHERE ciphertext IS NOT NULL AND key_version < $1 ORDER BY id LIMIT $2 FOR UPDATE SKIP LOCKED"
+    )))
     .bind(current)
     .bind(BATCH)
     .fetch_all(&mut *tx)
@@ -48,16 +67,18 @@ pub async fn rewrap_batch(db: &Db, env: &Envelope) -> Result<u64, JobError> {
         };
         // A missing old key is an operator error: stop and surface it instead of retrying forever.
         let new = env
-            .rewrap(tenant, id, PURPOSE, &sealed)
+            .rewrap(tenant, id, purpose, &sealed)
             .map_err(|e| JobError::Permanent(format!("secret {id}: {}", e.message)))?;
-        sqlx::query("UPDATE secrets SET key_version = $2, wrapped_dek = $3, ciphertext = $4 WHERE id = $1")
-            .bind(id)
-            .bind(new.key_version as i32)
-            .bind(&new.wrapped_dek)
-            .bind(&new.ciphertext)
-            .execute(&mut *tx)
-            .await
-            .map_err(|e| JobError::Retryable(e.to_string()))?;
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "UPDATE {table} SET key_version = $2, wrapped_dek = $3, ciphertext = $4 WHERE id = $1"
+        )))
+        .bind(id)
+        .bind(new.key_version as i32)
+        .bind(&new.wrapped_dek)
+        .bind(&new.ciphertext)
+        .execute(&mut *tx)
+        .await
+        .map_err(|e| JobError::Retryable(e.to_string()))?;
         done += 1;
     }
     tx.commit()

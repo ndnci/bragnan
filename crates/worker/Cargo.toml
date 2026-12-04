@@ -19,6 +19,7 @@ bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-queue.workspace = true
 bragnan-vault.workspace = true
+bragnan-agent.workspace = true
 sqlx.workspace = true
 tokio.workspace = true
 tokio-util.workspace = true

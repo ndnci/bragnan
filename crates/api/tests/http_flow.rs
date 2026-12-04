@@ -20,7 +20,10 @@ async fn app() -> (Router, bragnan_db::Db) {
         _ => None,
     })
     .expect("config");
-    (router(AppState::new(cfg, db.clone())), db)
+    let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(bragnan_vault::Keyring::from_key(
+        1, [8u8; 32],
+    )));
+    (router(AppState::new(cfg, db.clone(), envelope)), db)
 }
 
 async fn call(app: &Router, req: Request<Body>) -> (StatusCode, http::HeaderMap, Value) {
@@ -386,6 +389,140 @@ async fn runs_conversations_and_event_stream() {
     let (s, _, _) = call(
         &app,
         get(format!("/api/v1/runs/{}/events/stream", uuid::Uuid::new_v4())),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn provider_settings_never_return_keys() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+
+    let (s, _, cat) = call(
+        &app,
+        Request::get("/api/v1/providers/catalog")
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let kinds: Vec<&str> = cat
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["kind"].as_str().unwrap())
+        .collect();
+    assert!(
+        kinds.contains(&"anthropic") && kinds.contains(&"ollama") && kinds.contains(&"fake"),
+        "test mode lists the offline model"
+    );
+
+    // The bootstrap user is the instance administrator: shared providers allowed.
+    let (s, _, created) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/providers",
+            json!({ "kind": "openai", "api_key": "sk-test-0123456789SECRET", "shared": true }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    let text = created.to_string();
+    assert!(!text.contains("SECRET") && created["key_hint"] == "CRET" && created["has_key"] == true);
+    assert_eq!(
+        (
+            created["shared"].as_bool(),
+            created["is_default"].as_bool(),
+            created["editable"].as_bool()
+        ),
+        (Some(true), Some(true), Some(true))
+    );
+    let id = created["id"].as_str().unwrap().to_string();
+
+    let (s, _, b) = call(
+        &app,
+        send("POST", "/api/v1/providers", json!({ "kind": "anthropic" })),
+    )
+    .await;
+    assert_eq!(
+        (s, b["fields"][0]["field"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("api_key"))
+    );
+
+    let (s, _, fake) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/providers",
+            json!({ "kind": "fake", "label": "Offline" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED);
+    let fake_id = fake["id"].as_str().unwrap().to_string();
+    let (s, _, models) = call(
+        &app,
+        send("POST", &format!("/api/v1/providers/{fake_id}/models"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{models}");
+    assert_eq!(models[0]["id"], "bragnan-offline-echo");
+
+    let (s, _, up) = call(
+        &app,
+        send(
+            "PATCH",
+            &format!("/api/v1/providers/{fake_id}"),
+            json!({ "default_model": "bragnan-offline-echo", "is_default": true }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{up}");
+    assert_eq!(
+        (up["is_default"].as_bool(), up["default_model"].as_str()),
+        (Some(true), Some("bragnan-offline-echo"))
+    );
+
+    let (_, _, list) = call(
+        &app,
+        Request::get("/api/v1/providers")
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert!(!list.to_string().contains("SECRET"));
+    let defaults: Vec<&Value> = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|p| p["is_default"] == true)
+        .collect();
+    // One default per scope: the shared one and the user's personal one.
+    assert_eq!(defaults.len(), 2);
+    let personal: Vec<&&Value> = defaults.iter().filter(|p| p["shared"] == false).collect();
+    assert_eq!(personal.len(), 1);
+    assert_eq!(personal[0]["id"], fake_id.as_str());
+
+    let (s, _, _) = call(
+        &app,
+        send("DELETE", &format!("/api/v1/providers/{id}"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(
+        &app,
+        send("DELETE", &format!("/api/v1/providers/{id}"), json!({})),
     )
     .await;
     assert_eq!(s, StatusCode::NOT_FOUND);

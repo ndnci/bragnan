@@ -6,9 +6,12 @@
 //! - [`hub`]: process-local fan-out of PostgreSQL notifications to live subscribers (SSE).
 
 pub mod events;
+pub mod executor;
 pub mod hub;
 pub mod protocol;
+pub mod providers;
 pub mod runs;
+pub mod steps;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";

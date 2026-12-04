@@ -32,6 +32,12 @@ use crate::{error, routes};
         routes::runs::stream,
         routes::runs::conversations,
         routes::runs::messages,
+        routes::providers::catalog_list,
+        routes::providers::list,
+        routes::providers::create,
+        routes::providers::update,
+        routes::providers::delete,
+        routes::providers::refresh_models,
     ),
     components(schemas(error::Problem, error::ProblemField)),
     tags(
@@ -41,6 +47,7 @@ use crate::{error, routes};
         (name = "profile", description = "The current user, agent and workspaces"),
         (name = "workspaces", description = "Personal, family and team workspaces"),
         (name = "runs", description = "Agent runs, live events and conversations"),
+        (name = "providers", description = "Model providers (bring your own key or local models)"),
     )
 )]
 pub struct ApiDoc;

@@ -1,4 +1,5 @@
 use bragnan_agent::hub::EventHub;
+use bragnan_vault::Envelope;
 use std::{sync::Arc, time::Duration};
 use tokio_util::sync::CancellationToken;
 
@@ -16,14 +17,17 @@ pub struct AppState {
     pub auth_limiter: Arc<RateLimiter>,
     /// Live run notifications (one LISTEN connection per process).
     pub hub: EventHub,
+    /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
+    pub envelope: Envelope,
 }
 
 impl AppState {
-    pub fn new(cfg: Config, db: Db) -> Self {
+    pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
         Self {
             cfg: Arc::new(cfg),
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
+            envelope,
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),

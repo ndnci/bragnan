@@ -26,10 +26,23 @@ async fn main() -> anyhow::Result<()> {
     let worker_id = format!("{host}-{}", std::process::id());
     let worker = Worker::new(
         queue.clone(),
-        WorkerConfig::new(worker_id, vec![DEFAULT_QUEUE.into(), MAINTENANCE_QUEUE.into()]),
+        WorkerConfig::new(
+            worker_id,
+            vec![
+                bragnan_agent::RUN_QUEUE.into(),
+                DEFAULT_QUEUE.into(),
+                MAINTENANCE_QUEUE.into(),
+            ],
+        ),
     )
     .register(maintenance::Purge)
-    .register(bragnan_vault::rewrap::Rewrap { envelope });
+    .register(bragnan_vault::rewrap::Rewrap {
+        envelope: envelope.clone(),
+    })
+    .register(bragnan_agent::executor::RunExecutor {
+        envelope,
+        mode: cfg.mode,
+    });
 
     let shutdown = CancellationToken::new();
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));

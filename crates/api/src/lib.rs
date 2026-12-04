@@ -46,6 +46,16 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/events", get(routes::runs::events_page))
         .route("/runs/{id}/events/stream", get(routes::runs::stream))
+        .route("/providers/catalog", get(routes::providers::catalog_list))
+        .route(
+            "/providers",
+            get(routes::providers::list).post(routes::providers::create),
+        )
+        .route(
+            "/providers/{id}",
+            axum::routing::patch(routes::providers::update).delete(routes::providers::delete),
+        )
+        .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/conversations", get(routes::runs::conversations))
         .route("/conversations/{id}/messages", get(routes::runs::messages));
 

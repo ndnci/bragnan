@@ -420,6 +420,40 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
     Ok(())
 }
 
+/// Worker: adds a model call's usage to the run totals and emits a `usage` event.
+pub async fn record_usage(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    model: &str,
+    usage: crate::steps::StepUsage,
+) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "UPDATE runs SET model = $2, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,
+             cost_micros = cost_micros + $5 WHERE id = $1",
+    )
+    .bind(id)
+    .bind(model)
+    .bind(usage.tokens_in)
+    .bind(usage.tokens_out)
+    .bind(usage.cost_micros)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::Usage,
+        json!({ "model": model, "tokens_in": usage.tokens_in, "tokens_out": usage.tokens_out, "cost_micros": usage.cost_micros }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(())
+}
+
 /// Worker: stores the agent's reply and emits `message.created`.
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
     let mut tx = db.scoped(scope).await?;

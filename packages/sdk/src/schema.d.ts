@@ -116,6 +116,71 @@ export interface paths {
         patch: operations["update_me"];
         trace?: never;
     };
+    "/api/v1/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["catalog_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch: operations["update"];
+        trace?: never;
+    };
+    "/api/v1/providers/{id}/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Connection test: fetches the provider's model list (a free call) and stores it. */
+        post: operations["refresh_models"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs": {
         parameters: {
             query?: never;
@@ -300,6 +365,17 @@ export interface components {
             /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
             token: string;
         };
+        CatalogEntryDto: {
+            /** @description Whether a custom base URL can be set. */
+            custom_base_url: boolean;
+            default_base_url?: string | null;
+            /** @description Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`). */
+            kind: string;
+            label: string;
+            /** @description Runs on your own infrastructure. */
+            local: boolean;
+            requires_key: boolean;
+        };
         ConversationDto: {
             /** Format: date-time */
             created_at: string;
@@ -308,6 +384,18 @@ export interface components {
             title?: string | null;
             /** Format: date-time */
             updated_at: string;
+        };
+        CreateProviderRequest: {
+            /** @description Allow private-network destinations such as a local Ollama (administrators only, shared providers). */
+            allow_private?: boolean;
+            /** @description Write-only. */
+            api_key?: string | null;
+            base_url?: string | null;
+            default_model?: string | null;
+            kind: string;
+            label?: string | null;
+            /** @description Share with every user of the instance (administrators only). */
+            shared?: boolean;
         };
         CreateRunRequest: {
             /**
@@ -368,6 +456,12 @@ export interface components {
             /** Format: uuid */
             run_id?: string | null;
         };
+        ModelDto: {
+            /** Format: int64 */
+            context_window?: number | null;
+            display_name?: string | null;
+            id: string;
+        };
         Problem: {
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
@@ -381,6 +475,28 @@ export interface components {
         ProblemField: {
             code: string;
             field: string;
+        };
+        ProviderDto: {
+            allow_private: boolean;
+            base_url?: string | null;
+            default_model?: string | null;
+            /** @description Whether the caller may edit or delete it. */
+            editable: boolean;
+            enabled: boolean;
+            has_key: boolean;
+            /** Format: uuid */
+            id: string;
+            is_default: boolean;
+            /** @description Last characters of the API key, to recognize it. The key itself is never returned. */
+            key_hint?: string | null;
+            kind: string;
+            label: string;
+            /** @description Models from the last successful connection test. */
+            models: components["schemas"]["ModelDto"][];
+            /** Format: date-time */
+            models_fetched_at?: string | null;
+            /** @description Shared with every user of the instance (managed by administrators). */
+            shared: boolean;
         };
         Readiness: {
             database: string;
@@ -456,6 +572,15 @@ export interface components {
             onboarding_done?: boolean | null;
             theme?: string | null;
             timezone?: string | null;
+        };
+        UpdateProviderRequest: {
+            /** @description Write-only; replaces the stored key. */
+            api_key?: string | null;
+            base_url?: string | null;
+            default_model?: string | null;
+            enabled?: boolean | null;
+            is_default?: boolean | null;
+            label?: string | null;
         };
         UserDto: {
             display_name: string;
@@ -682,6 +807,188 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"][];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateProviderRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    catalog_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogEntryDto"][];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProviderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    refresh_models: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDto"][];
+                };
+            };
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };

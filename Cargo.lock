@@ -306,9 +306,14 @@ dependencies = [
 name = "bragnan-agent"
 version = "0.1.0"
 dependencies = [
+ "axum",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
+ "bragnan-providers",
  "bragnan-queue",
+ "bragnan-vault",
+ "futures-util",
  "serde",
  "serde_json",
  "sqlx",
@@ -317,6 +322,7 @@ dependencies = [
  "tokio-util",
  "tracing",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]
@@ -331,7 +337,9 @@ dependencies = [
  "bragnan-core",
  "bragnan-db",
  "bragnan-identity",
+ "bragnan-providers",
  "bragnan-queue",
+ "bragnan-vault",
  "dotenvy",
  "futures-core",
  "http",
@@ -346,6 +354,7 @@ dependencies = [
  "tracing",
  "utoipa",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]
@@ -483,6 +492,7 @@ name = "bragnan-worker"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "bragnan-agent",
  "bragnan-core",
  "bragnan-db",
  "bragnan-queue",

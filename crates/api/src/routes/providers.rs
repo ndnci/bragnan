@@ -1,0 +1,272 @@
+//! Model providers (Settings → Models): catalog, personal and shared providers, live model lists.
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
+use bragnan_agent::providers::{self, NewProvider, ProviderRow, ProviderUpdate};
+use bragnan_core::Error;
+use bragnan_core::error::ErrorKind;
+use bragnan_providers::{ModelInfo, catalog};
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
+use uuid::Uuid;
+use zeroize::Zeroizing;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+pub struct CatalogEntryDto {
+    /// Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`).
+    pub kind: String,
+    pub label: String,
+    pub requires_key: bool,
+    /// Whether a custom base URL can be set.
+    pub custom_base_url: bool,
+    pub default_base_url: Option<String>,
+    /// Runs on your own infrastructure.
+    pub local: bool,
+}
+
+#[utoipa::path(get, path = "/api/v1/providers/catalog", tag = "providers",
+    responses((status = 200, body = Vec<CatalogEntryDto>)))]
+pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -> Json<Vec<CatalogEntryDto>> {
+    Json(
+        catalog(state.cfg.mode)
+            .into_iter()
+            .map(|c| CatalogEntryDto {
+                kind: c.kind.as_str().into(),
+                label: c.label.into(),
+                requires_key: c.requires_key,
+                custom_base_url: c.custom_base_url,
+                default_base_url: c.default_base_url.map(Into::into),
+                local: c.local,
+            })
+            .collect(),
+    )
+}
+
+#[derive(Serialize, Deserialize, ToSchema)]
+pub struct ModelDto {
+    pub id: String,
+    pub display_name: Option<String>,
+    pub context_window: Option<u64>,
+}
+
+impl From<ModelInfo> for ModelDto {
+    fn from(m: ModelInfo) -> Self {
+        ModelDto {
+            id: m.id,
+            display_name: m.display_name,
+            context_window: m.context_window,
+        }
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ProviderDto {
+    pub id: Uuid,
+    pub kind: String,
+    pub label: String,
+    pub base_url: Option<String>,
+    /// Shared with every user of the instance (managed by administrators).
+    pub shared: bool,
+    pub allow_private: bool,
+    pub has_key: bool,
+    /// Last characters of the API key, to recognize it. The key itself is never returned.
+    pub key_hint: Option<String>,
+    pub default_model: Option<String>,
+    pub enabled: bool,
+    pub is_default: bool,
+    /// Models from the last successful connection test.
+    pub models: Vec<ModelDto>,
+    #[schema(format = DateTime)]
+    pub models_fetched_at: Option<String>,
+    /// Whether the caller may edit or delete it.
+    pub editable: bool,
+}
+
+fn rfc3339(t: time::OffsetDateTime) -> String {
+    t.format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_default()
+}
+
+fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
+    let models = p
+        .models
+        .and_then(|m| serde_json::from_value::<Vec<ModelDto>>(m).ok())
+        .unwrap_or_default();
+    ProviderDto {
+        id: p.id,
+        editable: p.owner_user_id.is_some() || is_admin,
+        shared: p.owner_user_id.is_none(),
+        kind: p.kind,
+        label: p.label,
+        base_url: p.base_url,
+        allow_private: p.allow_private,
+        has_key: p.has_key,
+        key_hint: p.key_hint,
+        default_model: p.default_model,
+        enabled: p.enabled,
+        is_default: p.is_default,
+        models,
+        models_fetched_at: p.models_fetched_at.map(rfc3339),
+    }
+}
+
+async fn admin(tx: &mut bragnan_db::Tx) -> Result<bool, Error> {
+    bragnan_db::sqlx::query_scalar("SELECT app_is_instance_admin()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(bragnan_db::db_err)
+}
+
+#[utoipa::path(get, path = "/api/v1/providers", tag = "providers", responses((status = 200, body = Vec<ProviderDto>)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<ProviderDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let is_admin = admin(&mut tx).await?;
+    let rows = providers::list(&mut tx).await?;
+    Ok(Json(rows.into_iter().map(|p| dto(p, is_admin)).collect()))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct CreateProviderRequest {
+    pub kind: String,
+    pub label: Option<String>,
+    pub base_url: Option<String>,
+    /// Write-only.
+    pub api_key: Option<String>,
+    pub default_model: Option<String>,
+    /// Share with every user of the instance (administrators only).
+    #[serde(default)]
+    pub shared: bool,
+    /// Allow private-network destinations such as a local Ollama (administrators only, shared providers).
+    #[serde(default)]
+    pub allow_private: bool,
+}
+
+#[utoipa::path(post, path = "/api/v1/providers", tag = "providers", request_body = CreateProviderRequest,
+    responses((status = 201, body = ProviderDto), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<CreateProviderRequest>,
+) -> ApiResult<(StatusCode, Json<ProviderDto>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let row = providers::create(
+        &mut tx,
+        &state.envelope,
+        ctx.scope(),
+        state.cfg.mode,
+        NewProvider {
+            kind: req.kind,
+            label: req.label,
+            base_url: req.base_url,
+            api_key: req.api_key.map(Zeroizing::new),
+            default_model: req.default_model,
+            shared: req.shared,
+            allow_private: req.allow_private,
+        },
+    )
+    .await?;
+    let is_admin = admin(&mut tx).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(row, is_admin))))
+}
+
+/// Distinguishes an absent field (`None`) from an explicit `null` (`Some(None)`).
+fn present<'de, D, T>(d: D) -> Result<Option<Option<T>>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    Option::<T>::deserialize(d).map(Some)
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct UpdateProviderRequest {
+    pub label: Option<String>,
+    /// Write-only; replaces the stored key.
+    pub api_key: Option<String>,
+    #[serde(default, deserialize_with = "present")]
+    pub base_url: Option<Option<String>>,
+    #[serde(default, deserialize_with = "present")]
+    pub default_model: Option<Option<String>>,
+    pub enabled: Option<bool>,
+    pub is_default: Option<bool>,
+}
+
+#[utoipa::path(patch, path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
+    request_body = UpdateProviderRequest,
+    responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<UpdateProviderRequest>,
+) -> ApiResult<Json<ProviderDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let row = providers::update(
+        &mut tx,
+        &state.envelope,
+        ctx.scope(),
+        id,
+        ProviderUpdate {
+            label: req.label,
+            base_url: req.base_url,
+            api_key: req.api_key.filter(|k| !k.trim().is_empty()).map(Zeroizing::new),
+            default_model: req.default_model,
+            enabled: req.enabled,
+            is_default: req.is_default,
+        },
+    )
+    .await?;
+    let is_admin = admin(&mut tx).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(dto(row, is_admin)))
+}
+
+#[utoipa::path(delete, path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    providers::delete(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Connection test: fetches the provider's model list (a free call) and stores it.
+#[utoipa::path(post, path = "/api/v1/providers/{id}/models", tag = "providers", params(("id" = Uuid, Path)),
+    responses((status = 200, body = Vec<ModelDto>), (status = 502, body = Problem)))]
+pub async fn refresh_models(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<ModelDto>>> {
+    let cfg = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let (_, cfg) = providers::config(&mut tx, &state.envelope, ctx.scope(), id).await?;
+        cfg
+    };
+    let provider = bragnan_providers::build(cfg, state.cfg.mode)
+        .map_err(|e| Error::new(ErrorKind::Validation, e.message))?;
+    let models = provider.models().await.map_err(|e| {
+        Error::new(
+            ErrorKind::Unavailable,
+            format!("The provider could not be reached: {}", e.message),
+        )
+    })?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    providers::store_models(&mut tx, id, &models).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(models.into_iter().map(Into::into).collect()))
+}

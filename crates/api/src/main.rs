@@ -27,7 +27,11 @@ async fn main() -> anyhow::Result<()> {
     let listener = tokio::net::TcpListener::bind(cfg.bind_addr)
         .await
         .with_context(|| format!("cannot bind {}", cfg.bind_addr))?;
-    let app = router(AppState::new(cfg, db));
+    // The vault keyring is required: refuse to start rather than run without encryption keys.
+    let keyring =
+        bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
+    let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
+    let app = router(AppState::new(cfg, db, envelope));
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await
