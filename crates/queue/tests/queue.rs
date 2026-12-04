@@ -1,0 +1,207 @@
+//! Integration tests for the durable queue. Requires PostgreSQL (`make up`).
+
+use std::{
+    sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    },
+    time::Duration,
+};
+
+use bragnan_db::{sqlx, testing::fresh_db};
+use bragnan_queue::{
+    Backoff, ClaimedJob, FailOutcome, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue, Worker,
+    WorkerConfig,
+};
+use serde_json::json;
+use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+fn q(name: &str) -> Vec<String> {
+    vec![name.to_string()]
+}
+
+async fn status(queue: &Queue, id: Uuid) -> (String, i32) {
+    sqlx::query_as("SELECT status::text, attempts FROM jobs WHERE id = $1")
+        .bind(id)
+        .fetch_one(queue.db().system())
+        .await
+        .expect("status")
+}
+
+#[tokio::test]
+async fn idempotency_key_deduplicates() {
+    let queue = Queue::new(fresh_db().await);
+    let a = queue
+        .enqueue(NewJob::new("default", "k", json!({})).idempotency_key("abc"))
+        .await
+        .expect("enqueue");
+    let b = queue
+        .enqueue(NewJob::new("default", "k", json!({})).idempotency_key("abc"))
+        .await
+        .expect("enqueue");
+    assert!(a.created);
+    assert!(!b.created);
+    assert_eq!(a.id, b.id);
+}
+
+#[tokio::test]
+async fn concurrent_claims_never_overlap() {
+    let queue = Queue::new(fresh_db().await);
+    for i in 0..50 {
+        queue
+            .enqueue(NewJob::new("c", "k", json!({ "i": i })))
+            .await
+            .expect("enqueue");
+    }
+    let mut handles = Vec::new();
+    for w in 0..5 {
+        let queue = queue.clone();
+        handles.push(tokio::spawn(async move {
+            let mut got = Vec::new();
+            loop {
+                let jobs = queue.claim(&format!("w{w}"), &q("c"), 3, 60_000).await.expect("claim");
+                if jobs.is_empty() {
+                    break;
+                }
+                got.extend(jobs.into_iter().map(|j| j.id));
+            }
+            got
+        }));
+    }
+    let mut all = Vec::new();
+    for h in handles {
+        all.extend(h.await.expect("join"));
+    }
+    let total = all.len();
+    all.sort();
+    all.dedup();
+    assert_eq!(total, 50, "every job claimed");
+    assert_eq!(all.len(), 50, "no job claimed twice");
+}
+
+#[tokio::test]
+async fn retries_then_dead_letters() {
+    let queue = Queue::new(fresh_db().await).with_backoff(Backoff { base_ms: 0, cap_ms: 0 });
+    let job = queue
+        .enqueue(NewJob::new("r", "k", json!({})).max_attempts(2))
+        .await
+        .expect("enqueue");
+    let c = queue.claim("w", &q("r"), 1, 60_000).await.expect("claim");
+    assert_eq!(c.len(), 1);
+    assert_eq!(
+        queue.fail(job.id, "w", "boom", true).await.expect("fail"),
+        FailOutcome::Retrying { delay_ms: 0 }
+    );
+    let c = queue.claim("w", &q("r"), 1, 60_000).await.expect("claim");
+    assert_eq!(c[0].attempts, 2);
+    assert_eq!(queue.fail(job.id, "w", "boom", true).await.expect("fail"), FailOutcome::Dead);
+    assert_eq!(status(&queue, job.id).await.0, "dead");
+    // Operator retry from the dead-letter state.
+    assert!(queue.retry_dead(job.id).await.expect("retry"));
+    assert_eq!(status(&queue, job.id).await.0, "queued");
+}
+
+#[tokio::test]
+async fn permanent_failure_goes_straight_to_dead_letter() {
+    let queue = Queue::new(fresh_db().await);
+    let job = queue.enqueue(NewJob::new("p", "k", json!({}))).await.expect("enqueue");
+    queue.claim("w", &q("p"), 1, 60_000).await.expect("claim");
+    assert_eq!(queue.fail(job.id, "w", "bad input", false).await.expect("fail"), FailOutcome::Dead);
+}
+
+#[tokio::test]
+async fn expired_lease_is_recovered_and_old_worker_cannot_complete() {
+    let queue = Queue::new(fresh_db().await);
+    let job = queue.enqueue(NewJob::new("l", "k", json!({}))).await.expect("enqueue");
+    queue.claim("crashed", &q("l"), 1, 1).await.expect("claim");
+    tokio::time::sleep(Duration::from_millis(20)).await;
+    assert_eq!(queue.reap_expired().await.expect("reap"), 1);
+    assert_eq!(status(&queue, job.id).await.0, "queued");
+    let c = queue.claim("healthy", &q("l"), 1, 60_000).await.expect("claim");
+    assert_eq!(c.len(), 1);
+    assert!(!queue.complete(job.id, "crashed").await.expect("complete"), "stale worker rejected");
+    assert!(queue.complete(job.id, "healthy").await.expect("complete"));
+    assert_eq!(status(&queue, job.id).await.0, "succeeded");
+}
+
+#[tokio::test]
+async fn delayed_and_prioritized_jobs() {
+    let queue = Queue::new(fresh_db().await);
+    let later = time::OffsetDateTime::now_utc() + time::Duration::hours(1);
+    queue
+        .enqueue(NewJob::new("d", "later", json!({})).run_at(later))
+        .await
+        .expect("enqueue");
+    let low = queue.enqueue(NewJob::new("d", "low", json!({}))).await.expect("enqueue");
+    let high = queue
+        .enqueue(NewJob::new("d", "high", json!({})).priority(10))
+        .await
+        .expect("enqueue");
+    let c = queue.claim("w", &q("d"), 10, 60_000).await.expect("claim");
+    let ids: Vec<Uuid> = c.iter().map(|j| j.id).collect();
+    assert_eq!(ids, vec![high.id, low.id], "priority first, future job hidden");
+}
+
+struct Counting {
+    runs: Arc<AtomicUsize>,
+    fail_first: bool,
+}
+
+impl Handler for Counting {
+    fn kind(&self) -> &'static str {
+        "count"
+    }
+    fn handle(&self, job: ClaimedJob, _ctx: JobContext) -> HandlerFuture {
+        let runs = self.runs.clone();
+        let fail_first = self.fail_first;
+        Box::pin(async move {
+            runs.fetch_add(1, Ordering::SeqCst);
+            if fail_first && job.attempts == 1 {
+                return Err(JobError::Retryable("first attempt fails".into()));
+            }
+            Ok(())
+        })
+    }
+}
+
+#[tokio::test]
+async fn worker_runs_jobs_retries_and_shuts_down() {
+    let queue = Queue::new(fresh_db().await).with_backoff(Backoff { base_ms: 0, cap_ms: 0 });
+    let runs = Arc::new(AtomicUsize::new(0));
+    let mut ids = Vec::new();
+    for _ in 0..10 {
+        ids.push(queue.enqueue(NewJob::new("w", "count", json!({}))).await.expect("enqueue").id);
+    }
+    let unknown = queue.enqueue(NewJob::new("w", "unknown", json!({}))).await.expect("enqueue");
+
+    let mut cfg = WorkerConfig::new("worker-test", q("w"));
+    cfg.poll_interval = Duration::from_millis(50);
+    let worker = Worker::new(queue.clone(), cfg).register(Counting {
+        runs: runs.clone(),
+        fail_first: true,
+    });
+    let shutdown = CancellationToken::new();
+    let handle = tokio::spawn(worker.run(shutdown.clone()));
+
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(20);
+    loop {
+        let done: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE status IN ('succeeded','dead')")
+            .fetch_one(queue.db().system())
+            .await
+            .expect("count");
+        if done == 11 {
+            break;
+        }
+        assert!(tokio::time::Instant::now() < deadline, "worker did not finish in time");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    shutdown.cancel();
+    handle.await.expect("worker join");
+
+    assert_eq!(runs.load(Ordering::SeqCst), 20, "each job ran twice (first attempt failed)");
+    for id in ids {
+        assert_eq!(status(&queue, id).await, ("succeeded".into(), 2));
+    }
+    assert_eq!(status(&queue, unknown.id).await.0, "dead");
+}

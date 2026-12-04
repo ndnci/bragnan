@@ -1,0 +1,278 @@
+//! Worker runtime: claims jobs, runs handlers with bounded concurrency, renews leases, reaps
+//! expired leases and shuts down gracefully.
+
+use std::{collections::HashMap, future::Future, pin::Pin, sync::Arc, time::Duration};
+
+use bragnan_db::{Db, sqlx::postgres::PgListener};
+use tokio::{sync::Semaphore, task::JoinSet, time::Instant};
+use tokio_util::sync::CancellationToken;
+use tracing::{Instrument, debug, error, info, info_span, warn};
+
+use crate::{ClaimedJob, FailOutcome, Queue};
+
+#[derive(Debug, thiserror::Error)]
+pub enum JobError {
+    /// Transient failure: the job is retried with backoff until `max_attempts`.
+    #[error("retryable: {0}")]
+    Retryable(String),
+    /// Definitive failure: the job goes straight to the dead-letter state.
+    #[error("permanent: {0}")]
+    Permanent(String),
+}
+
+pub type HandlerFuture = Pin<Box<dyn Future<Output = Result<(), JobError>> + Send>>;
+
+/// A job handler. Handlers must be idempotent (at-least-once delivery).
+pub trait Handler: Send + Sync + 'static {
+    fn kind(&self) -> &'static str;
+    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture;
+}
+
+/// Context passed to handlers. `cancel` fires on shutdown or when the lease is lost.
+#[derive(Clone)]
+pub struct JobContext {
+    pub cancel: CancellationToken,
+    pub queue: Queue,
+}
+
+impl JobContext {
+    pub fn db(&self) -> &Db {
+        self.queue.db()
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct WorkerConfig {
+    pub worker_id: String,
+    pub queues: Vec<String>,
+    pub concurrency: usize,
+    pub lease_ms: i64,
+    pub heartbeat: Duration,
+    pub poll_interval: Duration,
+    pub reap_interval: Duration,
+    pub shutdown_grace: Duration,
+}
+
+impl WorkerConfig {
+    pub fn new(worker_id: impl Into<String>, queues: Vec<String>) -> Self {
+        Self {
+            worker_id: worker_id.into(),
+            queues,
+            concurrency: 4,
+            lease_ms: 60_000,
+            heartbeat: Duration::from_secs(20),
+            poll_interval: Duration::from_secs(5),
+            reap_interval: Duration::from_secs(15),
+            shutdown_grace: Duration::from_secs(30),
+        }
+    }
+}
+
+pub struct Worker {
+    queue: Queue,
+    cfg: WorkerConfig,
+    handlers: HashMap<&'static str, Arc<dyn Handler>>,
+}
+
+impl Worker {
+    pub fn new(queue: Queue, cfg: WorkerConfig) -> Self {
+        Self {
+            queue,
+            cfg,
+            handlers: HashMap::new(),
+        }
+    }
+
+    pub fn register(mut self, handler: impl Handler) -> Self {
+        self.handlers.insert(handler.kind(), Arc::new(handler));
+        self
+    }
+
+    /// Runs until `shutdown` is cancelled, then waits up to `shutdown_grace` for in-flight jobs.
+    pub async fn run(self, shutdown: CancellationToken) {
+        let cfg = self.cfg.clone();
+        let handlers = Arc::new(self.handlers);
+        let queue = self.queue;
+        let semaphore = Arc::new(Semaphore::new(cfg.concurrency));
+        let jobs_cancel = CancellationToken::new();
+        let mut tasks = JoinSet::new();
+
+        let mut listener = match PgListener::connect_with(queue.db().system()).await {
+            Ok(mut l) => match l.listen("bragnan_jobs").await {
+                Ok(()) => Some(l),
+                Err(e) => {
+                    warn!(error = %e, "LISTEN failed; falling back to polling");
+                    None
+                }
+            },
+            Err(e) => {
+                warn!(error = %e, "listener connection failed; falling back to polling");
+                None
+            }
+        };
+
+        info!(worker = %cfg.worker_id, queues = ?cfg.queues, concurrency = cfg.concurrency, "worker started");
+        let mut last_reap = Instant::now() - cfg.reap_interval;
+
+        loop {
+            if shutdown.is_cancelled() {
+                break;
+            }
+            while tasks.try_join_next().is_some() {}
+
+            if last_reap.elapsed() >= cfg.reap_interval {
+                match queue.reap_expired().await {
+                    Ok(0) => {}
+                    Ok(n) => warn!(recovered = n, "re-queued jobs with expired leases"),
+                    Err(e) => error!(error = %e, "lease reaper failed"),
+                }
+                last_reap = Instant::now();
+            }
+
+            let available = semaphore.available_permits();
+            let mut claimed_count = 0;
+            if available > 0 {
+                match queue
+                    .claim(&cfg.worker_id, &cfg.queues, available as i64, cfg.lease_ms)
+                    .await
+                {
+                    Ok(jobs) => {
+                        claimed_count = jobs.len();
+                        for job in jobs {
+                            let Ok(permit) = semaphore.clone().acquire_owned().await else {
+                                break;
+                            };
+                            let queue = queue.clone();
+                            let handlers = handlers.clone();
+                            let cfg = cfg.clone();
+                            let cancel = jobs_cancel.child_token();
+                            let span = info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
+                            tasks.spawn(
+                                async move {
+                                    run_one(queue, handlers, cfg, job, cancel).await;
+                                    drop(permit);
+                                }
+                                .instrument(span),
+                            );
+                        }
+                    }
+                    Err(e) => error!(error = %e, "claim failed"),
+                }
+            }
+
+            // Saturated claim: there may be more work, loop immediately once a slot frees up.
+            if claimed_count > 0 && claimed_count == available {
+                tokio::select! {
+                    _ = shutdown.cancelled() => break,
+                    _ = tasks.join_next(), if !tasks.is_empty() => {}
+                }
+                continue;
+            }
+
+            tokio::select! {
+                _ = shutdown.cancelled() => break,
+                _ = tokio::time::sleep(cfg.poll_interval) => {}
+                n = async {
+                    match listener.as_mut() {
+                        Some(l) => l.recv().await.map(|_| ()),
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    if let Err(e) = n {
+                        debug!(error = %e, "listener error; polling continues");
+                    }
+                }
+            }
+        }
+
+        info!(in_flight = tasks.len(), "worker stopping; waiting for in-flight jobs");
+        let graceful = tokio::time::timeout(cfg.shutdown_grace, async {
+            while tasks.join_next().await.is_some() {}
+        })
+        .await;
+        if graceful.is_err() {
+            warn!("grace period elapsed; cancelling remaining jobs (their leases will expire and be re-queued)");
+            jobs_cancel.cancel();
+            while tasks.join_next().await.is_some() {}
+        }
+        info!("worker stopped");
+    }
+}
+
+async fn run_one(
+    queue: Queue,
+    handlers: Arc<HashMap<&'static str, Arc<dyn Handler>>>,
+    cfg: WorkerConfig,
+    job: ClaimedJob,
+    cancel: CancellationToken,
+) {
+    let id = job.id;
+    let Some(handler) = handlers.get(job.kind.as_str()).cloned() else {
+        let _ = queue
+            .fail(id, &cfg.worker_id, &format!("no handler registered for kind '{}'", job.kind), false)
+            .await;
+        error!("no handler for job kind");
+        return;
+    };
+
+    // Lease renewal; losing the lease cancels the handler so two workers never act concurrently.
+    let hb_cancel = CancellationToken::new();
+    let hb = {
+        let queue = queue.clone();
+        let worker_id = cfg.worker_id.clone();
+        let hb_cancel = hb_cancel.clone();
+        let job_cancel = cancel.clone();
+        let every = cfg.heartbeat;
+        let lease = cfg.lease_ms;
+        tokio::spawn(async move {
+            loop {
+                tokio::select! {
+                    _ = hb_cancel.cancelled() => return,
+                    _ = tokio::time::sleep(every) => {}
+                }
+                match queue.heartbeat(id, &worker_id, lease).await {
+                    Ok(true) => {}
+                    Ok(false) => {
+                        warn!(job = %id, "lease lost; cancelling handler");
+                        job_cancel.cancel();
+                        return;
+                    }
+                    Err(e) => warn!(job = %id, error = %e, "heartbeat failed"),
+                }
+            }
+        })
+    };
+
+    let ctx = JobContext {
+        cancel: cancel.clone(),
+        queue: queue.clone(),
+    };
+    // Run the handler in its own task so a panic is contained and reported as a failure.
+    let outcome = tokio::spawn(handler.handle(job, ctx)).await;
+    hb_cancel.cancel();
+    let _ = hb.await;
+
+    let result = match outcome {
+        Ok(r) => r,
+        Err(join_err) => Err(JobError::Retryable(format!("handler panicked: {join_err}"))),
+    };
+    match result {
+        Ok(()) => match queue.complete(id, &cfg.worker_id).await {
+            Ok(true) => debug!("job succeeded"),
+            Ok(false) => warn!("job finished but lease was lost; result not recorded"),
+            Err(e) => error!(error = %e, "failed to record completion"),
+        },
+        Err(e) => {
+            let (msg, retryable) = match &e {
+                JobError::Retryable(m) => (m.as_str(), true),
+                JobError::Permanent(m) => (m.as_str(), false),
+            };
+            match queue.fail(id, &cfg.worker_id, msg, retryable).await {
+                Ok(FailOutcome::Retrying { delay_ms }) => warn!(delay_ms, error = msg, "job failed; retrying"),
+                Ok(FailOutcome::Dead) => error!(error = msg, "job dead-lettered"),
+                Ok(FailOutcome::LeaseLost) => warn!("job failed after lease loss"),
+                Err(err) => error!(error = %err, "failed to record failure"),
+            }
+        }
+    }
+}
