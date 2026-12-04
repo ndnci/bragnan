@@ -169,15 +169,19 @@ impl Queue {
         lease_ms: i64,
     ) -> Result<Vec<ClaimedJob>, Error> {
         sqlx::query_as::<_, ClaimedJob>(
-            "UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1,
-                    lease_expires_at = now() + ($4 * interval '1 millisecond'), updated_at = now()
-             WHERE id IN (
-                 SELECT id FROM jobs
-                 WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
-                 ORDER BY priority DESC, run_at, id
-                 LIMIT $3
-                 FOR UPDATE SKIP LOCKED)
-             RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts",
+            // UPDATE ... RETURNING does not preserve the subquery order, so re-sort in the outer query.
+            "WITH claimed AS (
+                 UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1,
+                        lease_expires_at = now() + ($4 * interval '1 millisecond'), updated_at = now()
+                 WHERE id IN (
+                     SELECT id FROM jobs
+                     WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
+                     ORDER BY priority DESC, run_at, id
+                     LIMIT $3
+                     FOR UPDATE SKIP LOCKED)
+                 RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts, priority, run_at)
+             SELECT id, tenant_id, queue, kind, payload, attempts, max_attempts
+             FROM claimed ORDER BY priority DESC, run_at, id",
         )
         .bind(worker_id)
         .bind(queues)
