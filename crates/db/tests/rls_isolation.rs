@@ -1,3 +1,4 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Integration tests: Row-Level Security isolates tenants, users and workspaces (ADR-0003).
 //! Requires PostgreSQL (`make up`) and TEST_DATABASE_URL pointing at an owner role with CREATEDB.
 
@@ -33,13 +34,15 @@ async fn seed_user(db: &Db, tenant: Uuid, email: &str) -> Fixture {
         .execute(pool)
         .await
         .expect("ws");
-    sqlx::query("INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')")
-        .bind(tenant)
-        .bind(ws)
-        .bind(user)
-        .execute(pool)
-        .await
-        .expect("membership");
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(tenant)
+    .bind(ws)
+    .bind(user)
+    .execute(pool)
+    .await
+    .expect("membership");
     Fixture {
         tenant,
         user,
@@ -90,7 +93,9 @@ async fn users_cannot_see_other_tenants_or_non_coworkers() {
     assert_eq!(updated.rows_affected(), 0);
 
     // Bootstrap tokens are owner-only.
-    let err = sqlx::query("SELECT * FROM bootstrap_tokens").fetch_all(&mut *tx).await;
+    let err = sqlx::query("SELECT * FROM bootstrap_tokens")
+        .fetch_all(&mut *tx)
+        .await;
     assert!(err.is_err(), "bragnan_app must not read bootstrap tokens");
     tx.rollback().await.expect("rollback");
 
@@ -102,12 +107,14 @@ async fn users_cannot_see_other_tenants_or_non_coworkers() {
         })
         .await
         .expect("scoped");
-    let res = sqlx::query("INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'team', 'x', $3)")
-        .bind(Uuid::now_v7())
-        .bind(eve.tenant)
-        .bind(alice.user)
-        .execute(&mut *tx)
-        .await;
+    let res = sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'team', 'x', $3)",
+    )
+    .bind(Uuid::now_v7())
+    .bind(eve.tenant)
+    .bind(alice.user)
+    .execute(&mut *tx)
+    .await;
     assert!(res.is_err(), "cross-tenant insert must be denied");
 }
 
@@ -137,13 +144,15 @@ async fn shared_workspace_exposes_only_coworkers() {
         .expect("create family ws");
     // The creator is not yet a member: the first owner membership is inserted by the system path.
     tx.commit().await.expect("commit");
-    sqlx::query("INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')")
-        .bind(t)
-        .bind(family)
-        .bind(alice.user)
-        .execute(db.system())
-        .await
-        .expect("owner membership");
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(t)
+    .bind(family)
+    .bind(alice.user)
+    .execute(db.system())
+    .await
+    .expect("owner membership");
 
     let mut tx = db
         .scoped(Scope {
@@ -152,13 +161,15 @@ async fn shared_workspace_exposes_only_coworkers() {
         })
         .await
         .expect("scoped");
-    sqlx::query("INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')")
-        .bind(t)
-        .bind(family)
-        .bind(bob.user)
-        .execute(&mut *tx)
-        .await
-        .expect("owner adds bob");
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')",
+    )
+    .bind(t)
+    .bind(family)
+    .bind(bob.user)
+    .execute(&mut *tx)
+    .await
+    .expect("owner adds bob");
     tx.commit().await.expect("commit");
 
     // Bob (member) sees Alice but not Carol; he cannot add members.
@@ -178,12 +189,14 @@ async fn shared_workspace_exposes_only_coworkers() {
     expected.sort();
     assert_eq!(visible, expected);
     assert!(!visible.contains(&carol.user));
-    let res = sqlx::query("INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')")
-        .bind(t)
-        .bind(family)
-        .bind(carol.user)
-        .execute(&mut *tx)
-        .await;
+    let res = sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')",
+    )
+    .bind(t)
+    .bind(family)
+    .bind(carol.user)
+    .execute(&mut *tx)
+    .await;
     assert!(res.is_err(), "members cannot invite");
 }
 
@@ -193,7 +206,10 @@ async fn missing_identity_denies_everything() {
     let t = Uuid::now_v7();
     seed_user(&db, t, "alice@example.test").await;
     let mut tx = db.system().begin().await.expect("begin");
-    sqlx::query("SET LOCAL ROLE bragnan_app").execute(&mut *tx).await.expect("role");
+    sqlx::query("SET LOCAL ROLE bragnan_app")
+        .execute(&mut *tx)
+        .await
+        .expect("role");
     let n: i64 = sqlx::query_scalar("SELECT count(*) FROM users")
         .fetch_one(&mut *tx)
         .await

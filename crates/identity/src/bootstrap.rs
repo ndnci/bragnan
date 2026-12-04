@@ -19,7 +19,10 @@ pub enum BootstrapState {
     /// At least one user exists; bootstrap is closed forever.
     Initialized,
     /// A fresh token was issued; show it to the operator once.
-    Issued { token: Secret<String>, expires_at: OffsetDateTime },
+    Issued {
+        token: Secret<String>,
+        expires_at: OffsetDateTime,
+    },
     /// A valid token already exists (its plaintext is not recoverable; rotate to get a new one).
     Pending { expires_at: OffsetDateTime },
 }
@@ -56,10 +59,12 @@ pub async fn rotate(db: &Db, ttl: time::Duration) -> Result<BootstrapState, Erro
     let t = token::issue(BOOTSTRAP_PREFIX);
     let expires_at = OffsetDateTime::now_utc() + ttl;
     let mut tx = db.system().begin().await.map_err(db_err)?;
-    sqlx::query("UPDATE bootstrap_tokens SET expires_at = now() WHERE used_at IS NULL AND expires_at > now()")
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE bootstrap_tokens SET expires_at = now() WHERE used_at IS NULL AND expires_at > now()",
+    )
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
     sqlx::query("INSERT INTO bootstrap_tokens (id, token_hash, expires_at) VALUES ($1, $2, $3)")
         .bind(bragnan_core::ids::new_id())
         .bind(&t.hash)
@@ -110,7 +115,12 @@ pub async fn complete(
     password::check_policy(&input.password, &email)?;
     let password_hash = password::hash(input.password).await?;
 
-    let invalid = || Error::new(ErrorKind::Unauthenticated, "The setup link is invalid or has expired.");
+    let invalid = || {
+        Error::new(
+            ErrorKind::Unauthenticated,
+            "The setup link is invalid or has expired.",
+        )
+    };
     if !input.token.starts_with(BOOTSTRAP_PREFIX) {
         return Err(invalid());
     }
@@ -139,7 +149,10 @@ pub async fn complete(
         .await
         .map_err(db_err)?;
     if initialized {
-        return Err(Error::new(ErrorKind::Conflict, "This instance is already set up."));
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This instance is already set up.",
+        ));
     }
 
     let tenant_id = bragnan_core::ids::new_id();
@@ -211,21 +224,25 @@ pub async fn create_personal_space(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-    sqlx::query("INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')")
-        .bind(tenant_id)
-        .bind(workspace_id)
-        .bind(user_id)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, $5)")
-        .bind(agent_id)
-        .bind(tenant_id)
-        .bind(workspace_id)
-        .bind(user_id)
-        .bind(agent_name)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(tenant_id)
+    .bind(workspace_id)
+    .bind(user_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, $5)",
+    )
+    .bind(agent_id)
+    .bind(tenant_id)
+    .bind(workspace_id)
+    .bind(user_id)
+    .bind(agent_name)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     Ok(())
 }

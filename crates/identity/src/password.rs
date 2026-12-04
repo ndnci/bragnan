@@ -52,7 +52,9 @@ pub async fn verify(password: String, stored: Option<String>) -> bool {
         let Ok(parsed) = PasswordHash::new(&target) else {
             return false;
         };
-        Argon2::default().verify_password(password.as_bytes(), &parsed).is_ok()
+        Argon2::default()
+            .verify_password(password.as_bytes(), &parsed)
+            .is_ok()
     })
     .await
     .unwrap_or(false);
@@ -87,6 +89,9 @@ mod tests {
         assert!(h.starts_with("$argon2id$"));
         assert!(verify("correct horse battery".into(), Some(h.clone())).await);
         assert!(!verify("wrong horse battery".into(), Some(h)).await);
-        assert!(!verify("bragnan-dummy-password-for-timing".into(), None).await, "dummy never authenticates");
+        assert!(
+            !verify("bragnan-dummy-password-for-timing".into(), None).await,
+            "dummy never authenticates"
+        );
     }
 }

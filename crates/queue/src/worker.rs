@@ -146,7 +146,8 @@ impl Worker {
                             let handlers = handlers.clone();
                             let cfg = cfg.clone();
                             let cancel = jobs_cancel.child_token();
-                            let span = info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
+                            let span =
+                                info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
                             tasks.spawn(
                                 async move {
                                     run_one(queue, handlers, cfg, job, cancel).await;
@@ -185,13 +186,18 @@ impl Worker {
             }
         }
 
-        info!(in_flight = tasks.len(), "worker stopping; waiting for in-flight jobs");
+        info!(
+            in_flight = tasks.len(),
+            "worker stopping; waiting for in-flight jobs"
+        );
         let graceful = tokio::time::timeout(cfg.shutdown_grace, async {
             while tasks.join_next().await.is_some() {}
         })
         .await;
         if graceful.is_err() {
-            warn!("grace period elapsed; cancelling remaining jobs (their leases will expire and be re-queued)");
+            warn!(
+                "grace period elapsed; cancelling remaining jobs (their leases will expire and be re-queued)"
+            );
             jobs_cancel.cancel();
             while tasks.join_next().await.is_some() {}
         }
@@ -209,7 +215,12 @@ async fn run_one(
     let id = job.id;
     let Some(handler) = handlers.get(job.kind.as_str()).cloned() else {
         let _ = queue
-            .fail(id, &cfg.worker_id, &format!("no handler registered for kind '{}'", job.kind), false)
+            .fail(
+                id,
+                &cfg.worker_id,
+                &format!("no handler registered for kind '{}'", job.kind),
+                false,
+            )
             .await;
         error!("no handler for job kind");
         return;
@@ -268,7 +279,9 @@ async fn run_one(
                 JobError::Permanent(m) => (m.as_str(), false),
             };
             match queue.fail(id, &cfg.worker_id, msg, retryable).await {
-                Ok(FailOutcome::Retrying { delay_ms }) => warn!(delay_ms, error = msg, "job failed; retrying"),
+                Ok(FailOutcome::Retrying { delay_ms }) => {
+                    warn!(delay_ms, error = msg, "job failed; retrying")
+                }
                 Ok(FailOutcome::Dead) => error!(error = msg, "job dead-lettered"),
                 Ok(FailOutcome::LeaseLost) => warn!("job failed after lease loss"),
                 Err(err) => error!(error = %err, "failed to record failure"),

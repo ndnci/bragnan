@@ -51,10 +51,11 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
-    let agent = sqlx::query_as::<_, AgentInfo>("SELECT id, name FROM agents WHERE owner_user_id = app_user()")
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    let agent =
+        sqlx::query_as::<_, AgentInfo>("SELECT id, name FROM agents WHERE owner_user_id = app_user()")
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
     let workspaces = sqlx::query_as::<_, WorkspaceInfo>(
         "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role
          FROM workspaces w JOIN memberships m ON m.workspace_id = w.id AND m.user_id = app_user()
@@ -82,7 +83,11 @@ pub struct ProfileUpdate {
 }
 
 pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
-    let display_name = u.display_name.as_deref().map(validate::display_name).transpose()?;
+    let display_name = u
+        .display_name
+        .as_deref()
+        .map(validate::display_name)
+        .transpose()?;
     let locale = u.locale.as_deref().map(validate::locale).transpose()?;
     let theme = u.theme.as_deref().map(validate::theme).transpose()?;
     let timezone = u.timezone.as_deref().map(validate::timezone).transpose()?;

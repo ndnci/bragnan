@@ -14,5 +14,6 @@ exec docker run --rm -i "${TTY_FLAGS[@]}" \
   -e CARGO_TARGET_DIR=/work/target \
   -e DATABASE_URL -e TEST_DATABASE_URL -e RUST_LOG -e RUST_BACKTRACE \
   -v bragnan-cargo-home:/cargo \
+  -v bragnan-rustup-home:/usr/local/rustup \
   -v "$ROOT":/work -w /work \
   "$IMAGE" cargo "$@"

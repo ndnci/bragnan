@@ -13,7 +13,9 @@ use crate::{
 pub enum LoginOutcome {
     Success(IssuedSession),
     /// Password correct but a second factor is required (TOTP/passkey); no session issued yet.
-    SecondFactorRequired { user_id: Uuid },
+    SecondFactorRequired {
+        user_id: Uuid,
+    },
 }
 
 pub fn invalid_credentials() -> Error {

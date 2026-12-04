@@ -108,7 +108,10 @@ impl Error {
         Self::new(ErrorKind::Unauthenticated, "Authentication is required.")
     }
     pub fn forbidden() -> Self {
-        Self::new(ErrorKind::Forbidden, "You are not allowed to perform this action.")
+        Self::new(
+            ErrorKind::Forbidden,
+            "You are not allowed to perform this action.",
+        )
     }
     /// Internal errors never expose their cause to the caller.
     pub fn internal(source: impl std::error::Error + Send + Sync + 'static) -> Self {
@@ -128,6 +131,8 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        self.source.as_deref().map(|e| e as &(dyn std::error::Error + 'static))
+        self.source
+            .as_deref()
+            .map(|e| e as &(dyn std::error::Error + 'static))
     }
 }

@@ -57,7 +57,9 @@ fn is_sensitive_key(key: &str) -> bool {
         .filter(|c| *c != '_' && *c != '-')
         .flat_map(char::to_lowercase)
         .collect();
-    SENSITIVE_KEYS.iter().any(|k| normalized == *k || normalized.ends_with(k))
+    SENSITIVE_KEYS
+        .iter()
+        .any(|k| normalized == *k || normalized.ends_with(k))
 }
 
 /// Returns a copy of `value` where sensitive keys are replaced by `[REDACTED]` (recursively).

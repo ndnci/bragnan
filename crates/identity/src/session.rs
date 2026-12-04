@@ -115,12 +115,14 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
     .fetch_optional(db.system())
     .await
     .map_err(db_err)?;
-    Ok(row.map(|(session_id, tenant_id, user_id, is_instance_admin)| AuthContext {
-        tenant_id,
-        user_id,
-        session_id,
-        is_instance_admin,
-    }))
+    Ok(row.map(
+        |(session_id, tenant_id, user_id, is_instance_admin)| AuthContext {
+            tenant_id,
+            user_id,
+            session_id,
+            is_instance_admin,
+        },
+    ))
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -166,7 +168,14 @@ pub async fn revoke(db: &Db, scope: Scope, session_id: Uuid) -> Result<bool, Err
             actor_id: Some(scope.user_id),
             target_type: Some("session"),
             target_id: Some(session_id.to_string()),
-            ..bragnan_db::AuditEntry::new("session.revoke", if res.rows_affected() == 1 { "success" } else { "failure" })
+            ..bragnan_db::AuditEntry::new(
+                "session.revoke",
+                if res.rows_affected() == 1 {
+                    "success"
+                } else {
+                    "failure"
+                },
+            )
         },
     )
     .await?;

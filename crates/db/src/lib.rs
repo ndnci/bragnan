@@ -112,10 +112,13 @@ impl Db {
 pub fn db_err(e: sqlx::Error) -> Error {
     if let sqlx::Error::Database(ref dbe) = e {
         match dbe.code().as_deref() {
-            Some("23505") => return Error::new(ErrorKind::Conflict, "The resource already exists.").with_source(e),
+            Some("23505") => {
+                return Error::new(ErrorKind::Conflict, "The resource already exists.").with_source(e);
+            }
             Some("42501") => return Error::forbidden().with_source(e),
             Some("23503") | Some("23514") | Some("22P02") => {
-                return Error::new(ErrorKind::BadRequest, "The request violates a data constraint.").with_source(e);
+                return Error::new(ErrorKind::BadRequest, "The request violates a data constraint.")
+                    .with_source(e);
             }
             _ => {}
         }
@@ -127,10 +130,7 @@ pub fn db_err(e: sqlx::Error) -> Error {
 }
 
 /// Writes an audit entry inside the given transaction. `metadata` is redacted before insert.
-pub async fn audit(
-    tx: &mut Tx,
-    entry: AuditEntry<'_>,
-) -> Result<(), Error> {
+pub async fn audit(tx: &mut Tx, entry: AuditEntry<'_>) -> Result<(), Error> {
     let metadata = bragnan_core::redact::redact_json(&entry.metadata);
     sqlx::query(
         "INSERT INTO audit_log (tenant_id, actor_type, actor_id, action, target_type, target_id, outcome, ip, request_id, metadata)
@@ -192,9 +192,13 @@ pub mod testing {
     pub async fn fresh_db() -> Db {
         let base = std::env::var("TEST_DATABASE_URL")
             .or_else(|_| std::env::var("DATABASE_URL"))
-            .unwrap_or_else(|_| panic!("TEST_DATABASE_URL or DATABASE_URL must be set for integration tests (run `make up`)"));
+            .unwrap_or_else(|_| {
+                panic!("TEST_DATABASE_URL or DATABASE_URL must be set for integration tests (run `make up`)")
+            });
         let name = format!("bragnan_test_{}", Uuid::new_v4().simple());
-        let mut admin = PgConnection::connect(&base).await.unwrap_or_else(|e| panic!("connect: {e}"));
+        let mut admin = PgConnection::connect(&base)
+            .await
+            .unwrap_or_else(|e| panic!("connect: {e}"));
         // `name` is generated from a UUID above, never from external input.
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
             .execute(&mut admin)
@@ -203,7 +207,9 @@ pub mod testing {
         let _ = admin.close().await;
         let url = replace_db_name(&base, &name);
         {
-            let mut c = PgConnection::connect(&url).await.unwrap_or_else(|e| panic!("connect test db: {e}"));
+            let mut c = PgConnection::connect(&url)
+                .await
+                .unwrap_or_else(|e| panic!("connect test db: {e}"));
             for stmt in [
                 "CREATE EXTENSION IF NOT EXISTS vector",
                 "CREATE EXTENSION IF NOT EXISTS pgcrypto",

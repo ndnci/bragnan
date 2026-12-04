@@ -1,3 +1,4 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
 //! End-to-end identity flow against PostgreSQL: bootstrap → session → profile → login → revoke.
 
 use bragnan_db::testing::fresh_db;
@@ -27,7 +28,8 @@ fn input(token: &str) -> BootstrapInput {
 async fn bootstrap_is_one_time_and_creates_personal_space() {
     let db = fresh_db().await;
     let ttl = time::Duration::minutes(10);
-    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, ttl).await.expect("ensure") else {
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, ttl).await.expect("ensure")
+    else {
         panic!("expected a fresh token");
     };
     assert!(matches!(
@@ -42,7 +44,11 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
         .await
         .expect("bootstrap");
     // Token cannot be reused, and the instance is now closed for bootstrap.
-    assert!(bootstrap::complete(&db, input(token.expose()), ttl, &SessionMeta::default()).await.is_err());
+    assert!(
+        bootstrap::complete(&db, input(token.expose()), ttl, &SessionMeta::default())
+            .await
+            .is_err()
+    );
     assert!(matches!(
         bootstrap::ensure_token(&db, ttl).await.expect("ensure"),
         BootstrapState::Initialized
@@ -78,50 +84,114 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
     assert_eq!(me.agent.map(|a| a.name), Some("Orion".into()));
     assert_eq!(me.user.theme, "dark");
     assert!(me.user.onboarding_done);
-    assert!(profile::update(&db, ctx.scope(), ProfileUpdate { locale: Some("xx".into()), ..Default::default() })
+    assert!(
+        profile::update(
+            &db,
+            ctx.scope(),
+            ProfileUpdate {
+                locale: Some("xx".into()),
+                ..Default::default()
+            }
+        )
         .await
-        .is_err());
+        .is_err()
+    );
 
-    let ws = workspace::create_shared(&db, ctx.scope(), SharedKind::Family, "Home").await.expect("ws");
+    let ws = workspace::create_shared(&db, ctx.scope(), SharedKind::Family, "Home")
+        .await
+        .expect("ws");
     let me = profile::me(&db, ctx.scope()).await.expect("me");
-    assert!(me.workspaces.iter().any(|w| w.id == ws && w.role == "owner" && w.kind == "family"));
+    assert!(
+        me.workspaces
+            .iter()
+            .any(|w| w.id == ws && w.role == "owner" && w.kind == "family")
+    );
 }
 
 #[tokio::test]
 async fn login_and_revocation() {
     let db = fresh_db().await;
     let ttl = time::Duration::minutes(10);
-    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, ttl).await.expect("ensure") else {
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, ttl).await.expect("ensure")
+    else {
         panic!("expected token");
     };
     let boot = bootstrap::complete(&db, input(token.expose()), ttl, &SessionMeta::default())
         .await
         .expect("bootstrap");
 
-    let wrong = auth::login(&db, "admin@example.test", "nope nope nope".into(), SessionKind::Web, ttl, &SessionMeta::default()).await;
+    let wrong = auth::login(
+        &db,
+        "admin@example.test",
+        "nope nope nope".into(),
+        SessionKind::Web,
+        ttl,
+        &SessionMeta::default(),
+    )
+    .await;
     assert!(wrong.is_err());
-    let unknown = auth::login(&db, "ghost@example.test", PW.into(), SessionKind::Web, ttl, &SessionMeta::default()).await;
+    let unknown = auth::login(
+        &db,
+        "ghost@example.test",
+        PW.into(),
+        SessionKind::Web,
+        ttl,
+        &SessionMeta::default(),
+    )
+    .await;
     assert_eq!(
         unknown.err().map(|e| e.message),
         Some(auth::invalid_credentials().message),
         "unknown accounts get the same error"
     );
 
-    let LoginOutcome::Success(s) =
-        auth::login(&db, " ADMIN@example.test ", PW.into(), SessionKind::Mobile, ttl, &SessionMeta::default())
-            .await
-            .expect("login")
-    else {
+    let LoginOutcome::Success(s) = auth::login(
+        &db,
+        " ADMIN@example.test ",
+        PW.into(),
+        SessionKind::Mobile,
+        ttl,
+        &SessionMeta::default(),
+    )
+    .await
+    .expect("login") else {
         panic!("no MFA configured");
     };
-    let ctx = session::authenticate(&db, s.token.expose()).await.expect("auth").expect("ok");
+    let ctx = session::authenticate(&db, s.token.expose())
+        .await
+        .expect("auth")
+        .expect("ok");
     let sessions = session::list(&db, ctx.scope()).await.expect("list");
     assert_eq!(sessions.len(), 2);
 
     // Revoke the bootstrap web session from the mobile session.
-    assert!(session::revoke(&db, ctx.scope(), boot.session.id).await.expect("revoke"));
-    assert!(session::authenticate(&db, boot.session.token.expose()).await.expect("auth").is_none());
-    assert!(session::authenticate(&db, s.token.expose()).await.expect("auth").is_some());
-    assert!(session::authenticate(&db, "bgs_forged").await.expect("auth").is_none());
-    assert!(session::authenticate(&db, "garbage").await.expect("auth").is_none());
+    assert!(
+        session::revoke(&db, ctx.scope(), boot.session.id)
+            .await
+            .expect("revoke")
+    );
+    assert!(
+        session::authenticate(&db, boot.session.token.expose())
+            .await
+            .expect("auth")
+            .is_none()
+    );
+    assert!(
+        session::authenticate(&db, s.token.expose())
+            .await
+            .expect("auth")
+            .is_some()
+    );
+    assert!(
+        session::authenticate(&db, "bgs_forged")
+            .await
+            .expect("auth")
+            .is_none()
+    );
+    assert!(
+        session::authenticate(&db, "garbage")
+            .await
+            .expect("auth")
+            .is_none()
+    );
 }

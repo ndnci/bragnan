@@ -87,7 +87,9 @@ pub struct ClaimedJob {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FailOutcome {
-    Retrying { delay_ms: u64 },
+    Retrying {
+        delay_ms: u64,
+    },
     Dead,
     /// The job was no longer leased by this worker (lease lost); nothing changed.
     LeaseLost,
@@ -99,7 +101,8 @@ pub struct Queue {
     backoff: Backoff,
 }
 
-const INSERT_SQL: &str = "INSERT INTO jobs (id, tenant_id, queue, kind, payload, priority, max_attempts, run_at, idempotency_key)
+const INSERT_SQL: &str =
+    "INSERT INTO jobs (id, tenant_id, queue, kind, payload, priority, max_attempts, run_at, idempotency_key)
      VALUES ($1, $2, $3, $4, $5, $6, $7, coalesce($8, now()), $9)
      ON CONFLICT (coalesce(tenant_id, '00000000-0000-0000-0000-000000000000'::uuid), queue, idempotency_key)
        WHERE idempotency_key IS NOT NULL DO NOTHING";
@@ -350,7 +353,11 @@ fn validate(job: &NewJob) -> Result<(), Error> {
     if !(1..=100).contains(&job.max_attempts) {
         return Err(Error::field("max_attempts", "range"));
     }
-    if job.idempotency_key.as_ref().is_some_and(|k| k.is_empty() || k.len() > 200) {
+    if job
+        .idempotency_key
+        .as_ref()
+        .is_some_and(|k| k.is_empty() || k.len() > 200)
+    {
         return Err(Error::field("idempotency_key", "length"));
     }
     Ok(())

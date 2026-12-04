@@ -58,7 +58,11 @@ mod tests {
             for _ in 0..200 {
                 let d = b.delay_ms(attempt);
                 let c = b.ceiling_ms(attempt);
-                assert!(d >= c / 10 && d <= c, "attempt {attempt}: {d} not in [{}, {c}]", c / 10);
+                assert!(
+                    d >= c / 10 && d <= c,
+                    "attempt {attempt}: {d} not in [{}, {c}]",
+                    c / 10
+                );
             }
         }
     }

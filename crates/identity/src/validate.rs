@@ -11,9 +11,14 @@ pub fn email(raw: &str) -> Result<String, Error> {
         && e.len() <= 320
         && !e.chars().any(char::is_whitespace)
         && e.matches('@').count() == 1
-        && e.split_once('@')
-            .is_some_and(|(local, domain)| !local.is_empty() && !domain.is_empty() && !domain.starts_with('.') && !domain.ends_with('.'));
-    if valid { Ok(e) } else { Err(Error::field("email", "invalid")) }
+        && e.split_once('@').is_some_and(|(local, domain)| {
+            !local.is_empty() && !domain.is_empty() && !domain.starts_with('.') && !domain.ends_with('.')
+        });
+    if valid {
+        Ok(e)
+    } else {
+        Err(Error::field("email", "invalid"))
+    }
 }
 
 pub fn display_name(raw: &str) -> Result<String, Error> {
@@ -30,12 +35,20 @@ pub fn workspace_name(raw: &str) -> Result<String, Error> {
 
 pub fn locale(raw: &str) -> Result<String, Error> {
     let l = raw.trim().to_lowercase();
-    if LOCALES.contains(&l.as_str()) { Ok(l) } else { Err(Error::field("locale", "unsupported")) }
+    if LOCALES.contains(&l.as_str()) {
+        Ok(l)
+    } else {
+        Err(Error::field("locale", "unsupported"))
+    }
 }
 
 pub fn theme(raw: &str) -> Result<String, Error> {
     let t = raw.trim().to_lowercase();
-    if THEMES.contains(&t.as_str()) { Ok(t) } else { Err(Error::field("theme", "unsupported")) }
+    if THEMES.contains(&t.as_str()) {
+        Ok(t)
+    } else {
+        Err(Error::field("theme", "unsupported"))
+    }
 }
 
 /// IANA timezone names: conservative syntax check (full validation happens in the scheduler with tzdb).
@@ -43,8 +56,13 @@ pub fn timezone(raw: &str) -> Result<String, Error> {
     let t = raw.trim();
     let ok = !t.is_empty()
         && t.len() <= 64
-        && t.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '_' | '-' | '+'));
-    if ok { Ok(t.to_owned()) } else { Err(Error::field("timezone", "invalid")) }
+        && t.chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '_' | '-' | '+'));
+    if ok {
+        Ok(t.to_owned())
+    } else {
+        Err(Error::field("timezone", "invalid"))
+    }
 }
 
 fn bounded(field: &str, raw: &str, min: usize, max: usize) -> Result<String, Error> {
@@ -68,7 +86,10 @@ mod tests {
 
     #[test]
     fn email_rules() {
-        assert_eq!(email(" Alice@Example.ORG ").ok().as_deref(), Some("alice@example.org"));
+        assert_eq!(
+            email(" Alice@Example.ORG ").ok().as_deref(),
+            Some("alice@example.org")
+        );
         for bad in ["", "a", "a@", "@b", "a b@c.d", "a@@b", "a@.b", "a@b."] {
             assert!(email(bad).is_err(), "{bad}");
         }
