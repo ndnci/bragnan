@@ -46,7 +46,7 @@ export function SphereFallback({ state = "idle" }: { state?: PresenceState }) {
   return (
     <div
       aria-hidden="true"
-      className="h-full w-full rounded-full"
+      className="absolute inset-0 rounded-full"
       style={{
         background: `radial-gradient(circle at 32% 30%, color-mix(in srgb, var(--accent) 55%, white) 0%, color-mix(in srgb, var(--accent) 40%, var(--bg)) 38%, color-mix(in srgb, var(--accent) 12%, var(--bg)) 78%)`,
         boxShadow: `inset 0 0 60px color-mix(in srgb, ${ringColor[t.state]} ${Math.round(30 + t.stateMix * 50)}%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent)`,

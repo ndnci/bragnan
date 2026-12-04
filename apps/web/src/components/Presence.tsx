@@ -5,8 +5,10 @@ import { useElementSize } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { useMe, useSetupStatus } from "@/lib/api";
+import { notifications } from "@mantine/notifications";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useAgentReady, useCancelRun, useMe, useSetupStatus, useStartRun } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useUi } from "@/lib/store";
 import { Composer } from "./Composer";
@@ -14,6 +16,7 @@ import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
 import { RadialMenu } from "./RadialMenu";
+import { RunResult } from "./RunResult";
 import { Sphere } from "./sphere/Sphere";
 
 const dotColor: Record<string, string> = {
@@ -38,6 +41,30 @@ export function Presence() {
   const scheme = useComputedColorScheme("dark");
   const { ref: area, width } = useElementSize();
   const orbButton = useRef<HTMLButtonElement>(null);
+  const agent = useAgentReady();
+  const startRun = useStartRun();
+  const cancelRun = useCancelRun();
+  const [run, setRun] = useState<{ id: string; question: string } | null>(null);
+  const [running, setRunning] = useState(false);
+  const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
+
+  const send = (text: string, _files: File[], newTopic: boolean) => {
+    startRun.mutate(
+      { text, new_topic: newTopic },
+      {
+        onSuccess: (created) => {
+          setRun({ id: created.run.id, question: text });
+          setRunning(true);
+        },
+        onError: (e) =>
+          notifications.show({
+            message: errorMessage(e, t),
+            color: "red",
+            closeButtonProps: { "aria-label": t("common.close") },
+          }),
+      },
+    );
+  };
 
   // Route unauthenticated visitors to setup (fresh instance) or sign-in.
   useEffect(() => {
@@ -98,7 +125,12 @@ export function Presence() {
   return (
     <>
       <Header />
-      <main className="relative isolate flex min-h-dvh flex-col items-center justify-center px-5 pb-[150px] pt-[90px] max-sm:px-4 max-sm:pb-[170px] max-sm:pt-[70px]">
+      <main
+        className={`relative isolate flex flex-col items-center justify-center px-5 pt-[90px] max-sm:px-4 max-sm:pt-[70px] ${
+          // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
+          run ? "h-dvh pb-[176px] max-sm:pb-[186px]" : "min-h-dvh pb-[150px] max-sm:pb-[170px]"
+        }`}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
@@ -106,7 +138,11 @@ export function Presence() {
         />
         <div
           ref={area}
-          className="relative -mt-4 grid aspect-square w-[min(510px,92vw)] place-items-center max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
+          className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
+            run
+              ? "w-[min(240px,52vw,30dvh)]"
+              : "-mt-4 w-[min(510px,92vw)] max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
+          }`}
         >
           <button
             ref={orbButton}
@@ -122,7 +158,7 @@ export function Presence() {
           <RadialMenu areaSize={width} orbButton={orbButton} />
         </div>
         <div
-          className="mt-3 flex items-center justify-center gap-2 text-xs text-muted"
+          className="mt-3 flex shrink-0 items-center justify-center gap-2 text-xs text-muted"
           role="status"
           aria-live="polite"
         >
@@ -135,12 +171,30 @@ export function Presence() {
           />
           <span>{t(`presence.state.${presence}`)}</span>
         </div>
-        <h1 className="mb-1.5 mt-4 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]">
-          {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
-        </h1>
-        <p className="m-0 text-center text-[13px] text-muted">{t("presence.hint")}</p>
+        {run ? (
+          <RunResult
+            key={run.id}
+            runId={run.id}
+            question={run.question}
+            agentName={me.data.agent?.name ?? "Bragnan"}
+            onPhase={onPhase}
+          />
+        ) : (
+          <>
+            <h1 className="mb-1.5 mt-4 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]">
+              {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
+            </h1>
+            <p className="m-0 text-center text-[13px] text-muted">{t("presence.hint")}</p>
+          </>
+        )}
       </main>
-      <Composer canSend={false} busy={false} locale={locale} />
+      <Composer
+        canSend={agent.ready || agent.loading}
+        busy={running || startRun.isPending}
+        locale={locale}
+        onSend={send}
+        onStop={() => run && cancelRun.mutate(run.id)}
+      />
       <PanelHost />
       <Guide />
     </>

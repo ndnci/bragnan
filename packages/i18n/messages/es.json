@@ -40,16 +40,46 @@
     "close": "Cerrar menú",
     "label": "Menú principal",
     "items": {
-      "activity": { "label": "Actividad", "description": "Mira lo que hace tu agente" },
-      "files": { "label": "Archivos", "description": "Todo lo que tú y tu agente creáis" },
-      "memory": { "label": "Memoria", "description": "Tu segundo cerebro" },
-      "vault": { "label": "Bóveda", "description": "Tus credenciales privadas" },
-      "tasks": { "label": "Tareas", "description": "Tu lista de acciones compartida" },
-      "automations": { "label": "Automatizaciones", "description": "Trabajo recurrente y basado en eventos" },
-      "stats": { "label": "Estadísticas", "description": "Uso, presupuestos y recursos" },
-      "apps": { "label": "Apps", "description": "Conexiones y extensiones" },
-      "health": { "label": "Salud", "description": "Mantén tu instancia saludable" },
-      "settings": { "label": "Ajustes", "description": "Haz tuyo Bragnan" }
+      "activity": {
+        "label": "Actividad",
+        "description": "Mira lo que hace tu agente"
+      },
+      "files": {
+        "label": "Archivos",
+        "description": "Todo lo que tú y tu agente creáis"
+      },
+      "memory": {
+        "label": "Memoria",
+        "description": "Tu segundo cerebro"
+      },
+      "vault": {
+        "label": "Bóveda",
+        "description": "Tus credenciales privadas"
+      },
+      "tasks": {
+        "label": "Tareas",
+        "description": "Tu lista de acciones compartida"
+      },
+      "automations": {
+        "label": "Automatizaciones",
+        "description": "Trabajo recurrente y basado en eventos"
+      },
+      "stats": {
+        "label": "Estadísticas",
+        "description": "Uso, presupuestos y recursos"
+      },
+      "apps": {
+        "label": "Apps",
+        "description": "Conexiones y extensiones"
+      },
+      "health": {
+        "label": "Salud",
+        "description": "Mantén tu instancia saludable"
+      },
+      "settings": {
+        "label": "Ajustes",
+        "description": "Haz tuyo Bragnan"
+      }
     }
   },
   "composer": {
@@ -98,10 +128,19 @@
     "secondFactor": "Esta cuenta requiere un segundo factor."
   },
   "settings": {
-    "tabs": { "general": "General", "agent": "Agente", "sessions": "Dispositivos" },
+    "tabs": {
+      "general": "General",
+      "agent": "Agente",
+      "sessions": "Dispositivos",
+      "models": "Modelos"
+    },
     "appearance": "Apariencia",
     "theme": "Tema",
-    "themes": { "system": "Sistema", "light": "Claro", "dark": "Oscuro" },
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
     "language": "Idioma",
     "timezone": "Zona horaria",
     "displayName": "Tu nombre",
@@ -112,13 +151,54 @@
     "unknownDevice": "Dispositivo desconocido",
     "lastSeen": "Activo {date}",
     "revoke": "Cerrar sesión",
-    "logout": "Cerrar sesión en este dispositivo"
+    "logout": "Cerrar sesión en este dispositivo",
+    "models": {
+      "intro": "Conecta los modelos de IA que usa tu agente. Las claves se cifran en tu servidor y no se vuelven a mostrar.",
+      "add": "Añadir un proveedor",
+      "provider": "Proveedor",
+      "label": "Nombre",
+      "apiKey": "Clave de API",
+      "apiKeyKeep": "Déjalo vacío para conservar la clave actual",
+      "baseUrl": "URL del servidor",
+      "shared": "Compartir con todos en esta instancia",
+      "sharedHelp": "Solo los administradores pueden compartir proveedores.",
+      "allowPrivate": "Permitir una dirección de red privada",
+      "allowPrivateHelp": "Necesario para un servidor de modelos en esta máquina o en tu red local, como Ollama.",
+      "save": "Añadir proveedor",
+      "empty": "Aún no hay proveedores de modelos. Añade uno para hablar con tu agente.",
+      "model": "Modelo",
+      "modelPlaceholder": "Elige un modelo",
+      "test": "Probar conexión",
+      "testOk": "{count, plural, one {# modelo disponible} other {# modelos disponibles}}",
+      "default": "Predeterminado",
+      "makeDefault": "Usar por defecto",
+      "enabled": "Activado",
+      "sharedBadge": "Compartido",
+      "local": "Local",
+      "keyHint": "Clave que termina en {hint}",
+      "noKey": "Sin clave",
+      "delete": "Quitar",
+      "confirmDelete": "Haz clic de nuevo para quitar",
+      "readOnly": "Gestionado por un administrador.",
+      "noModels": "Prueba la conexión para cargar los modelos disponibles.",
+      "replaceKey": "Reemplazar clave",
+      "saveKey": "Guardar clave"
+    }
   },
   "guide": {
     "steps": {
-      "sphere": { "title": "Conoce a tu agente", "body": "Haz clic en la esfera viva para abrir el menú a su alrededor." },
-      "composer": { "title": "Solo habla", "body": "Escribe o habla abajo. No hay conversación que elegir: tu agente encuentra el contexto adecuado." },
-      "settings": { "title": "Hazlo tuyo", "body": "En Ajustes están el idioma, el tema, los modelos y los dispositivos." }
+      "sphere": {
+        "title": "Conoce a tu agente",
+        "body": "Haz clic en la esfera viva para abrir el menú a su alrededor."
+      },
+      "composer": {
+        "title": "Solo habla",
+        "body": "Escribe o habla abajo. No hay conversación que elegir: tu agente encuentra el contexto adecuado."
+      },
+      "settings": {
+        "title": "Hazlo tuyo",
+        "body": "En Ajustes están el idioma, el tema, los modelos y los dispositivos."
+      }
     },
     "next": "Siguiente",
     "dismiss": "Descartar"
@@ -144,5 +224,14 @@
       "contains_email": "No incluyas tu correo en la contraseña.",
       "too_repetitive": "Esta contraseña es demasiado repetitiva."
     }
+  },
+  "run": {
+    "you": "Tú",
+    "stopped": "Detenido a petición tuya.",
+    "failed": "Tu agente no pudo responder.",
+    "openModels": "Abrir ajustes de modelos",
+    "thinking": "Pensando…",
+    "usage": "{model} · {tokens} tokens",
+    "agent": "{name}"
   }
 }

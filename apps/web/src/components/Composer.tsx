@@ -37,11 +37,13 @@ export interface ComposerProps {
   canSend: boolean;
   busy: boolean;
   locale: string;
+  /** Attachments are offered only when file storage is available to receive them. */
+  attachments?: boolean;
   onSend?: (text: string, files: File[], newTopic: boolean) => void;
   onStop?: () => void;
 }
 
-export function Composer({ canSend, busy, locale, onSend, onStop }: ComposerProps) {
+export function Composer({ canSend, busy, locale, attachments = false, onSend, onStop }: ComposerProps) {
   const t = useTranslations("composer");
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -63,6 +65,7 @@ export function Composer({ canSend, busy, locale, onSend, onStop }: ComposerProp
 
   // Window-level drag & drop so files can be dropped anywhere on the presence screen.
   useEffect(() => {
+    if (!attachments) return;
     let depth = 0;
     const enter = (e: DragEvent) => {
       if (!e.dataTransfer?.types.includes("Files")) return;
@@ -90,7 +93,7 @@ export function Composer({ canSend, busy, locale, onSend, onStop }: ComposerProp
       window.removeEventListener("dragover", over);
       window.removeEventListener("drop", drop);
     };
-  }, [addFiles]);
+  }, [addFiles, attachments]);
 
   const toggleMic = () => {
     if (listening) {
@@ -188,27 +191,31 @@ export function Composer({ canSend, busy, locale, onSend, onStop }: ComposerProp
           </p>
         )}
         <div className="flex items-center gap-1.5">
-          <input
-            ref={fileInput}
-            type="file"
-            multiple
-            hidden
-            onChange={(e) => {
-              if (e.currentTarget.files) addFiles(e.currentTarget.files);
-              e.currentTarget.value = "";
-            }}
-          />
-          <Tooltip label={t("attach")}>
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              size={35}
-              aria-label={t("attach")}
-              onClick={() => fileInput.current?.click()}
-            >
-              <IconPaperclip size={20} stroke={1.6} />
-            </ActionIcon>
-          </Tooltip>
+          {attachments && (
+            <>
+              <input
+                ref={fileInput}
+                type="file"
+                multiple
+                hidden
+                onChange={(e) => {
+                  if (e.currentTarget.files) addFiles(e.currentTarget.files);
+                  e.currentTarget.value = "";
+                }}
+              />
+              <Tooltip label={t("attach")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  size={35}
+                  aria-label={t("attach")}
+                  onClick={() => fileInput.current?.click()}
+                >
+                  <IconPaperclip size={20} stroke={1.6} />
+                </ActionIcon>
+              </Tooltip>
+            </>
+          )}
           <Tooltip label={listening ? t("micStop") : t("mic")}>
             <ActionIcon
               variant={listening ? "light" : "subtle"}

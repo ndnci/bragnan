@@ -66,6 +66,45 @@ test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async ()
   await expect(orb).toBeFocused();
 });
 
+test("agent run: a message streams a reply from the offline test model", async () => {
+  await page.getByRole("textbox", { name: "Message your agent" }).fill("Plan my week");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const reply = page.getByTestId("agent-reply");
+  await expect(reply).toContainText("Offline test model", { timeout: 30_000 });
+  await expect(reply).toContainText("Plan my week");
+  // The conversation layout keeps the reply on screen, above the composer.
+  await expect(reply).toBeInViewport({ ratio: 1 });
+  const composer = page.getByRole("textbox", { name: "Message your agent" });
+  // Poll: the stage animates into its conversation layout while the reply streams in.
+  await expect
+    .poll(async () => {
+      const r = await reply.boundingBox();
+      const c = await composer.boundingBox();
+      return r && c ? c.y - (r.y + r.height) : -1;
+    })
+    .toBeGreaterThan(40);
+  // The run ended: the composer offers Send again instead of Stop.
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/run-reply.png" });
+});
+
+test("models: add a provider, test it and pick its model", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Models" }).click();
+  await expect(page.getByText(/No model provider yet/)).toBeVisible();
+  await page.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await page.getByRole("button", { name: "Add provider" }).click();
+  const card = page.getByRole("listitem", { name: "Offline test model" });
+  await expect(card).toBeVisible();
+  await expect(card.getByText("Default")).toBeVisible();
+  // Adding tests the connection and selects the first model it reports.
+  await expect(card.getByRole("combobox", { name: "Model" })).toHaveValue(/bragnan-offline-echo/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Agent" }).click();
@@ -94,7 +133,9 @@ test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("option", { name: "Français" }).click();
   await page.getByRole("button", { name: "Fermer" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: /À quoi pensez-vous/ })).toBeVisible();
+  // The run result replaced the greeting; the interface itself is now in French.
+  await expect(page.getByRole("button", { name: "Paramètres" }).first()).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Écrire à votre agent" })).toBeVisible();
 });
 
 test("accessibility: no serious axe violations on the presence screen", async () => {

@@ -1,0 +1,333 @@
+"use client";
+
+import { Badge, Button, Checkbox, Loader, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import { IconPlugConnected, IconTrash } from "@tabler/icons-react";
+import type { Schemas } from "@bragnan/sdk";
+import { useTranslations } from "next-intl";
+import { useState, type FormEvent } from "react";
+import {
+  useCreateProvider,
+  useDeleteProvider,
+  useMe,
+  useProviderCatalog,
+  useProviders,
+  useRefreshModels,
+  useUpdateProvider,
+} from "@/lib/api";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+
+type Provider = Schemas["ProviderDto"];
+type CatalogEntry = Schemas["CatalogEntryDto"];
+
+function notifyError(e: unknown, t: ReturnType<typeof useTranslations>) {
+  notifications.show({
+    message: errorMessage(e, t),
+    color: "red",
+    closeButtonProps: { "aria-label": t("common.close") },
+  });
+}
+
+export function ModelsSettings() {
+  const t = useTranslations("settings.models");
+  const providers = useProviders();
+  const catalog = useProviderCatalog();
+
+  if (providers.isLoading || catalog.isLoading) return <Loader color="accent" size="sm" />;
+  const kinds = catalog.data ?? [];
+
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="m-0 text-sm text-muted">{t("intro")}</p>
+      {(providers.data ?? []).length === 0 ? (
+        <p className="m-0 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
+          {t("empty")}
+        </p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-3 p-0">
+          {(providers.data ?? []).map((p) => (
+            <ProviderCard key={p.id} provider={p} entry={kinds.find((k) => k.kind === p.kind)} />
+          ))}
+        </ul>
+      )}
+      <AddProvider catalog={kinds} />
+    </div>
+  );
+}
+
+function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: CatalogEntry }) {
+  const t = useTranslations("settings.models");
+  const tAll = useTranslations();
+  const update = useUpdateProvider();
+  const refresh = useRefreshModels();
+  const remove = useDeleteProvider();
+  const [confirm, setConfirm] = useState(false);
+  const [newKey, setNewKey] = useState("");
+  const modelOptions = p.models.map((m) => ({
+    value: m.id,
+    label: m.display_name ? `${m.display_name} (${m.id})` : m.id,
+  }));
+  if (p.default_model && !modelOptions.some((o) => o.value === p.default_model)) {
+    modelOptions.unshift({ value: p.default_model, label: p.default_model });
+  }
+
+  const patch = (body: Parameters<typeof update.mutate>[0]["body"]) =>
+    update.mutate({ id: p.id, body }, { onError: (e) => notifyError(e, tAll) });
+
+  return (
+    <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={p.label}>
+      <div className="flex flex-wrap items-center gap-2">
+        <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
+        <span className="text-xs text-muted">{entry?.label ?? p.kind}</span>
+        {p.is_default && (
+          <Badge variant="light" color="accent">
+            {t("default")}
+          </Badge>
+        )}
+        {p.shared && (
+          <Badge variant="outline" color="gray">
+            {t("sharedBadge")}
+          </Badge>
+        )}
+        {entry?.local && (
+          <Badge variant="outline" color="teal">
+            {t("local")}
+          </Badge>
+        )}
+        <span className="ml-auto text-xs text-muted">
+          {p.has_key ? t("keyHint", { hint: p.key_hint ?? "" }) : entry?.requires_key ? t("noKey") : null}
+        </span>
+      </div>
+      {p.base_url && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
+
+      {!p.editable ? (
+        <p className="m-0 mt-2 text-xs text-muted">
+          {t("readOnly")} {p.default_model && `· ${p.default_model}`}
+        </p>
+      ) : (
+        <div className="mt-3 flex flex-col gap-3">
+          <div className="flex flex-wrap items-end gap-2">
+            <Select
+              className="min-w-[240px] flex-1"
+              label={t("model")}
+              placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
+              data={modelOptions}
+              value={p.default_model ?? null}
+              searchable
+              disabled={modelOptions.length === 0}
+              onChange={(v) => v && patch({ default_model: v })}
+            />
+            <Button
+              variant="default"
+              leftSection={<IconPlugConnected size={16} />}
+              loading={refresh.isPending}
+              onClick={() =>
+                refresh.mutate(p.id, {
+                  onSuccess: (models) => {
+                    notifications.show({
+                      message: t("testOk", { count: models.length }),
+                      color: "accent",
+                      closeButtonProps: { "aria-label": tAll("common.close") },
+                    });
+                    if (!p.default_model && models[0]) patch({ default_model: models[0].id });
+                  },
+                  onError: (e) => notifyError(e, tAll),
+                })
+              }
+            >
+              {t("test")}
+            </Button>
+          </div>
+          {entry?.requires_key && (
+            <form
+              className="flex flex-wrap items-end gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newKey.trim()) return;
+                update.mutate(
+                  { id: p.id, body: { api_key: newKey.trim() } },
+                  { onSuccess: () => setNewKey(""), onError: (err) => notifyError(err, tAll) },
+                );
+              }}
+            >
+              <PasswordInput
+                className="min-w-[240px] flex-1"
+                label={t("replaceKey")}
+                placeholder={t("apiKeyKeep")}
+                autoComplete="off"
+                value={newKey}
+                onChange={(e) => setNewKey(e.currentTarget.value)}
+              />
+              <Button type="submit" variant="default" disabled={!newKey.trim()}>
+                {t("saveKey")}
+              </Button>
+            </form>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Switch
+              label={t("enabled")}
+              checked={p.enabled}
+              onChange={(e) => patch({ enabled: e.currentTarget.checked })}
+            />
+            {!p.is_default && (
+              <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+                {t("makeDefault")}
+              </Button>
+            )}
+            <Button
+              ml="auto"
+              size="compact-sm"
+              variant={confirm ? "filled" : "subtle"}
+              color="red"
+              leftSection={<IconTrash size={14} />}
+              loading={remove.isPending}
+              onBlur={() => setConfirm(false)}
+              onClick={() => {
+                if (!confirm) return setConfirm(true);
+                remove.mutate(p.id, { onError: (e) => notifyError(e, tAll) });
+              }}
+            >
+              {confirm ? t("confirmDelete") : t("delete")}
+            </Button>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
+  const t = useTranslations("settings.models");
+  const tAll = useTranslations();
+  const me = useMe();
+  const create = useCreateProvider();
+  const refresh = useRefreshModels();
+  const update = useUpdateProvider();
+  const [kind, setKind] = useState<string | null>(null);
+  const [label, setLabel] = useState("");
+  const [apiKey, setApiKey] = useState("");
+  const [baseUrl, setBaseUrl] = useState("");
+  const [shared, setShared] = useState(false);
+  const [allowPrivate, setAllowPrivate] = useState(false);
+  const entry = catalog.find((c) => c.kind === kind);
+  const isAdmin = me.data?.user.is_instance_admin ?? false;
+  const errors = fieldErrors(create.error, tAll);
+
+  const reset = () => {
+    setKind(null);
+    setLabel("");
+    setApiKey("");
+    setBaseUrl("");
+    setShared(false);
+    setAllowPrivate(false);
+  };
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!entry) return;
+    create.mutate(
+      {
+        kind: entry.kind,
+        label: label.trim() || undefined,
+        api_key: apiKey.trim() || undefined,
+        base_url: entry.custom_base_url && baseUrl.trim() ? baseUrl.trim() : undefined,
+        shared,
+        allow_private: shared && allowPrivate,
+      },
+      {
+        onSuccess: (p) => {
+          reset();
+          // Test right away so the user can pick a model; failures are reported, not hidden.
+          refresh.mutate(p.id, {
+            onSuccess: (models) => {
+              if (models[0]) update.mutate({ id: p.id, body: { default_model: models[0].id } });
+            },
+            onError: (err) => notifyError(err, tAll),
+          });
+        },
+      },
+    );
+  };
+
+  return (
+    <form
+      onSubmit={submit}
+      className="flex flex-col gap-3 rounded-2xl border border-line p-4"
+      aria-label={t("add")}
+    >
+      <h4 className="m-0 text-[15px] font-semibold">{t("add")}</h4>
+      <Select
+        label={t("provider")}
+        data={catalog.map((c) => ({ value: c.kind, label: c.label }))}
+        value={kind}
+        onChange={(v) => {
+          setKind(v);
+          setAllowPrivate(Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin);
+          setShared(Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin);
+        }}
+        error={errors.kind}
+        allowDeselect={false}
+      />
+      {entry && (
+        <>
+          <TextInput
+            label={t("label")}
+            placeholder={entry.label}
+            value={label}
+            onChange={(e) => setLabel(e.currentTarget.value)}
+            error={errors.label}
+          />
+          {entry.requires_key && (
+            <PasswordInput
+              label={t("apiKey")}
+              required
+              autoComplete="off"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.currentTarget.value)}
+              error={errors.api_key}
+            />
+          )}
+          {entry.custom_base_url && (
+            <TextInput
+              label={t("baseUrl")}
+              placeholder={entry.default_base_url ?? "https://"}
+              required={!entry.default_base_url}
+              value={baseUrl}
+              onChange={(e) => setBaseUrl(e.currentTarget.value)}
+              error={errors.base_url}
+            />
+          )}
+          {isAdmin ? (
+            <>
+              <Checkbox
+                label={t("shared")}
+                checked={shared}
+                onChange={(e) => setShared(e.currentTarget.checked)}
+              />
+              {shared && entry.custom_base_url && (
+                <Checkbox
+                  label={t("allowPrivate")}
+                  description={t("allowPrivateHelp")}
+                  checked={allowPrivate}
+                  onChange={(e) => setAllowPrivate(e.currentTarget.checked)}
+                />
+              )}
+            </>
+          ) : (
+            <p className="m-0 text-xs text-muted">{t("sharedHelp")}</p>
+          )}
+          {create.error && !Object.keys(errors).length && (
+            <p role="alert" className="m-0 text-sm text-danger">
+              {errorMessage(create.error, tAll)}
+            </p>
+          )}
+          <div>
+            <Button type="submit" loading={create.isPending || refresh.isPending}>
+              {t("save")}
+            </Button>
+          </div>
+        </>
+      )}
+    </form>
+  );
+}

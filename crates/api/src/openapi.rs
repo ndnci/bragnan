@@ -55,3 +55,26 @@ pub struct ApiDoc;
 pub async fn serve() -> Json<utoipa::openapi::OpenApi> {
     Json(ApiDoc::openapi())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    /// Generated clients key operations by id; a duplicate silently merges two endpoints' types.
+    #[test]
+    fn operation_ids_are_present_and_unique() {
+        let doc = ApiDoc::openapi();
+        let mut seen = HashSet::new();
+        for (path, item) in &doc.paths.paths {
+            let ops = [&item.get, &item.post, &item.put, &item.patch, &item.delete];
+            for op in ops.into_iter().flatten() {
+                let id = op
+                    .operation_id
+                    .clone()
+                    .unwrap_or_else(|| panic!("{path}: missing operation_id"));
+                assert!(seen.insert(id.clone()), "{path}: duplicate operation_id {id}");
+            }
+        }
+    }
+}

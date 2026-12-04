@@ -40,16 +40,46 @@
     "close": "Fermer le menu",
     "label": "Menu principal",
     "items": {
-      "activity": { "label": "Activité", "description": "Voir ce que fait votre agent" },
-      "files": { "label": "Fichiers", "description": "Tout ce que vous et votre agent créez" },
-      "memory": { "label": "Mémoire", "description": "Votre second cerveau" },
-      "vault": { "label": "Coffre", "description": "Vos identifiants privés" },
-      "tasks": { "label": "Tâches", "description": "Votre liste d’actions partagée" },
-      "automations": { "label": "Automatisations", "description": "Travail récurrent et déclenché par événement" },
-      "stats": { "label": "Statistiques", "description": "Usage, budgets et ressources" },
-      "apps": { "label": "Apps", "description": "Connexions et extensions" },
-      "health": { "label": "Santé", "description": "Gardez votre instance en bonne santé" },
-      "settings": { "label": "Paramètres", "description": "Faites de Bragnan le vôtre" }
+      "activity": {
+        "label": "Activité",
+        "description": "Voir ce que fait votre agent"
+      },
+      "files": {
+        "label": "Fichiers",
+        "description": "Tout ce que vous et votre agent créez"
+      },
+      "memory": {
+        "label": "Mémoire",
+        "description": "Votre second cerveau"
+      },
+      "vault": {
+        "label": "Coffre",
+        "description": "Vos identifiants privés"
+      },
+      "tasks": {
+        "label": "Tâches",
+        "description": "Votre liste d’actions partagée"
+      },
+      "automations": {
+        "label": "Automatisations",
+        "description": "Travail récurrent et déclenché par événement"
+      },
+      "stats": {
+        "label": "Statistiques",
+        "description": "Usage, budgets et ressources"
+      },
+      "apps": {
+        "label": "Apps",
+        "description": "Connexions et extensions"
+      },
+      "health": {
+        "label": "Santé",
+        "description": "Gardez votre instance en bonne santé"
+      },
+      "settings": {
+        "label": "Paramètres",
+        "description": "Faites de Bragnan le vôtre"
+      }
     }
   },
   "composer": {
@@ -98,10 +128,19 @@
     "secondFactor": "Un second facteur est requis pour ce compte."
   },
   "settings": {
-    "tabs": { "general": "Général", "agent": "Agent", "sessions": "Appareils" },
+    "tabs": {
+      "general": "Général",
+      "agent": "Agent",
+      "sessions": "Appareils",
+      "models": "Modèles"
+    },
     "appearance": "Apparence",
     "theme": "Thème",
-    "themes": { "system": "Système", "light": "Clair", "dark": "Sombre" },
+    "themes": {
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
     "language": "Langue",
     "timezone": "Fuseau horaire",
     "displayName": "Votre nom",
@@ -112,13 +151,54 @@
     "unknownDevice": "Appareil inconnu",
     "lastSeen": "Actif {date}",
     "revoke": "Déconnecter",
-    "logout": "Se déconnecter de cet appareil"
+    "logout": "Se déconnecter de cet appareil",
+    "models": {
+      "intro": "Connectez les modèles d’IA utilisés par votre agent. Les clés sont chiffrées sur votre serveur et ne sont plus jamais affichées.",
+      "add": "Ajouter un fournisseur",
+      "provider": "Fournisseur",
+      "label": "Nom",
+      "apiKey": "Clé d’API",
+      "apiKeyKeep": "Laisser vide pour conserver la clé actuelle",
+      "baseUrl": "URL du serveur",
+      "shared": "Partager avec tout le monde sur cette instance",
+      "sharedHelp": "Seuls les administrateurs peuvent partager des fournisseurs.",
+      "allowPrivate": "Autoriser une adresse de réseau privé",
+      "allowPrivateHelp": "Nécessaire pour un serveur de modèles sur cette machine ou votre réseau local, comme Ollama.",
+      "save": "Ajouter le fournisseur",
+      "empty": "Aucun fournisseur de modèles pour l’instant. Ajoutez-en un pour parler à votre agent.",
+      "model": "Modèle",
+      "modelPlaceholder": "Choisir un modèle",
+      "test": "Tester la connexion",
+      "testOk": "{count, plural, one {# modèle disponible} other {# modèles disponibles}}",
+      "default": "Par défaut",
+      "makeDefault": "Utiliser par défaut",
+      "enabled": "Activé",
+      "sharedBadge": "Partagé",
+      "local": "Local",
+      "keyHint": "Clé se terminant par {hint}",
+      "noKey": "Aucune clé",
+      "delete": "Supprimer",
+      "confirmDelete": "Cliquez à nouveau pour supprimer",
+      "readOnly": "Géré par un administrateur.",
+      "noModels": "Testez la connexion pour charger les modèles disponibles.",
+      "replaceKey": "Remplacer la clé",
+      "saveKey": "Enregistrer la clé"
+    }
   },
   "guide": {
     "steps": {
-      "sphere": { "title": "Voici votre agent", "body": "Cliquez sur la sphère vivante pour ouvrir le menu autour d’elle." },
-      "composer": { "title": "Parlez simplement", "body": "Écrivez ou parlez ci-dessous. Aucun fil à choisir : votre agent trouve le bon contexte." },
-      "settings": { "title": "Personnalisez", "body": "Les Paramètres regroupent langue, thème, modèles et appareils." }
+      "sphere": {
+        "title": "Voici votre agent",
+        "body": "Cliquez sur la sphère vivante pour ouvrir le menu autour d’elle."
+      },
+      "composer": {
+        "title": "Parlez simplement",
+        "body": "Écrivez ou parlez ci-dessous. Aucun fil à choisir : votre agent trouve le bon contexte."
+      },
+      "settings": {
+        "title": "Personnalisez",
+        "body": "Les Paramètres regroupent langue, thème, modèles et appareils."
+      }
     },
     "next": "Suivant",
     "dismiss": "Ignorer"
@@ -144,5 +224,14 @@
       "contains_email": "N’incluez pas votre e-mail dans votre mot de passe.",
       "too_repetitive": "Ce mot de passe est trop répétitif."
     }
+  },
+  "run": {
+    "you": "Vous",
+    "stopped": "Arrêté à votre demande.",
+    "failed": "Votre agent n’a pas pu répondre.",
+    "openModels": "Ouvrir les réglages des modèles",
+    "thinking": "Réflexion…",
+    "usage": "{model} · {tokens} jetons",
+    "agent": "{name}"
   }
 }

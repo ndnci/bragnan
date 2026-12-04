@@ -126,7 +126,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "conversations",
+        "operationId": "listConversations",
         "parameters": [
           {
             "name": "limit",
@@ -162,7 +162,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "messages",
+        "operationId": "listConversationMessages",
         "parameters": [
           {
             "name": "id",
@@ -271,7 +271,7 @@
         "tags": [
           "providers"
         ],
-        "operationId": "list",
+        "operationId": "listProviders",
         "responses": {
           "200": {
             "content": {
@@ -291,7 +291,7 @@
         "tags": [
           "providers"
         ],
-        "operationId": "create",
+        "operationId": "createProvider",
         "requestBody": {
           "content": {
             "application/json": {
@@ -338,7 +338,7 @@
         "tags": [
           "providers"
         ],
-        "operationId": "catalog_list",
+        "operationId": "listProviderCatalog",
         "responses": {
           "200": {
             "content": {
@@ -360,7 +360,7 @@
         "tags": [
           "providers"
         ],
-        "operationId": "delete",
+        "operationId": "deleteProvider",
         "parameters": [
           {
             "name": "id",
@@ -398,7 +398,7 @@
         "tags": [
           "providers"
         ],
-        "operationId": "update",
+        "operationId": "updateProvider",
         "parameters": [
           {
             "name": "id",
@@ -457,7 +457,7 @@
           "providers"
         ],
         "summary": "Connection test: fetches the provider's model list (a free call) and stores it.",
-        "operationId": "refresh_models",
+        "operationId": "refreshProviderModels",
         "parameters": [
           {
             "name": "id",
@@ -499,7 +499,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "list",
+        "operationId": "listRuns",
         "parameters": [
           {
             "name": "conversation_id",
@@ -546,7 +546,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "create",
+        "operationId": "startRun",
         "requestBody": {
           "content": {
             "application/json": {
@@ -593,7 +593,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "get",
+        "operationId": "getRun",
         "parameters": [
           {
             "name": "id",
@@ -632,7 +632,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "cancel",
+        "operationId": "cancelRun",
         "parameters": [
           {
             "name": "id",
@@ -680,7 +680,7 @@
         "tags": [
           "runs"
         ],
-        "operationId": "events_page",
+        "operationId": "listRunEvents",
         "parameters": [
           {
             "name": "id",
@@ -749,7 +749,7 @@
           "runs"
         ],
         "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with ephemeral `message.delta` events. The stream ends after the terminal status.",
-        "operationId": "stream",
+        "operationId": "streamRunEvents",
         "parameters": [
           {
             "name": "id",

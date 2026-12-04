@@ -40,16 +40,46 @@
     "close": "Chiudi il menu",
     "label": "Menu principale",
     "items": {
-      "activity": { "label": "Attività", "description": "Guarda cosa sta facendo il tuo agente" },
-      "files": { "label": "File", "description": "Tutto ciò che tu e il tuo agente create" },
-      "memory": { "label": "Memoria", "description": "Il tuo secondo cervello" },
-      "vault": { "label": "Cassaforte", "description": "Le tue credenziali private" },
-      "tasks": { "label": "Attività da fare", "description": "La tua lista di azioni condivisa" },
-      "automations": { "label": "Automazioni", "description": "Lavoro ricorrente e basato su eventi" },
-      "stats": { "label": "Statistiche", "description": "Utilizzo, budget e risorse" },
-      "apps": { "label": "App", "description": "Connessioni ed estensioni" },
-      "health": { "label": "Salute", "description": "Mantieni la tua istanza in salute" },
-      "settings": { "label": "Impostazioni", "description": "Rendi Bragnan tuo" }
+      "activity": {
+        "label": "Attività",
+        "description": "Guarda cosa sta facendo il tuo agente"
+      },
+      "files": {
+        "label": "File",
+        "description": "Tutto ciò che tu e il tuo agente create"
+      },
+      "memory": {
+        "label": "Memoria",
+        "description": "Il tuo secondo cervello"
+      },
+      "vault": {
+        "label": "Cassaforte",
+        "description": "Le tue credenziali private"
+      },
+      "tasks": {
+        "label": "Attività da fare",
+        "description": "La tua lista di azioni condivisa"
+      },
+      "automations": {
+        "label": "Automazioni",
+        "description": "Lavoro ricorrente e basato su eventi"
+      },
+      "stats": {
+        "label": "Statistiche",
+        "description": "Utilizzo, budget e risorse"
+      },
+      "apps": {
+        "label": "App",
+        "description": "Connessioni ed estensioni"
+      },
+      "health": {
+        "label": "Salute",
+        "description": "Mantieni la tua istanza in salute"
+      },
+      "settings": {
+        "label": "Impostazioni",
+        "description": "Rendi Bragnan tuo"
+      }
     }
   },
   "composer": {
@@ -98,10 +128,19 @@
     "secondFactor": "Per questo account è richiesto un secondo fattore."
   },
   "settings": {
-    "tabs": { "general": "Generale", "agent": "Agente", "sessions": "Dispositivi" },
+    "tabs": {
+      "general": "Generale",
+      "agent": "Agente",
+      "sessions": "Dispositivi",
+      "models": "Modelli"
+    },
     "appearance": "Aspetto",
     "theme": "Tema",
-    "themes": { "system": "Sistema", "light": "Chiaro", "dark": "Scuro" },
+    "themes": {
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
     "language": "Lingua",
     "timezone": "Fuso orario",
     "displayName": "Il tuo nome",
@@ -112,13 +151,54 @@
     "unknownDevice": "Dispositivo sconosciuto",
     "lastSeen": "Attivo {date}",
     "revoke": "Disconnetti",
-    "logout": "Esci da questo dispositivo"
+    "logout": "Esci da questo dispositivo",
+    "models": {
+      "intro": "Collega i modelli di IA usati dal tuo agente. Le chiavi sono cifrate sul tuo server e non vengono più mostrate.",
+      "add": "Aggiungi un fornitore",
+      "provider": "Fornitore",
+      "label": "Nome",
+      "apiKey": "Chiave API",
+      "apiKeyKeep": "Lascia vuoto per mantenere la chiave attuale",
+      "baseUrl": "URL del server",
+      "shared": "Condividi con tutti su questa istanza",
+      "sharedHelp": "Solo gli amministratori possono condividere i fornitori.",
+      "allowPrivate": "Consenti un indirizzo di rete privata",
+      "allowPrivateHelp": "Necessario per un server di modelli su questa macchina o sulla rete locale, come Ollama.",
+      "save": "Aggiungi fornitore",
+      "empty": "Nessun fornitore di modelli. Aggiungine uno per parlare con il tuo agente.",
+      "model": "Modello",
+      "modelPlaceholder": "Scegli un modello",
+      "test": "Verifica connessione",
+      "testOk": "{count, plural, one {# modello disponibile} other {# modelli disponibili}}",
+      "default": "Predefinito",
+      "makeDefault": "Usa come predefinito",
+      "enabled": "Attivo",
+      "sharedBadge": "Condiviso",
+      "local": "Locale",
+      "keyHint": "Chiave che termina con {hint}",
+      "noKey": "Nessuna chiave",
+      "delete": "Rimuovi",
+      "confirmDelete": "Clicca di nuovo per rimuovere",
+      "readOnly": "Gestito da un amministratore.",
+      "noModels": "Verifica la connessione per caricare i modelli disponibili.",
+      "replaceKey": "Sostituisci chiave",
+      "saveKey": "Salva chiave"
+    }
   },
   "guide": {
     "steps": {
-      "sphere": { "title": "Ecco il tuo agente", "body": "Fai clic sulla sfera viva per aprire il menu intorno a essa." },
-      "composer": { "title": "Parla e basta", "body": "Scrivi o parla qui sotto. Nessuna conversazione da scegliere: il tuo agente trova il contesto giusto." },
-      "settings": { "title": "Personalizzalo", "body": "Le Impostazioni contengono lingua, tema, modelli e dispositivi." }
+      "sphere": {
+        "title": "Ecco il tuo agente",
+        "body": "Fai clic sulla sfera viva per aprire il menu intorno a essa."
+      },
+      "composer": {
+        "title": "Parla e basta",
+        "body": "Scrivi o parla qui sotto. Nessuna conversazione da scegliere: il tuo agente trova il contesto giusto."
+      },
+      "settings": {
+        "title": "Personalizzalo",
+        "body": "Le Impostazioni contengono lingua, tema, modelli e dispositivi."
+      }
     },
     "next": "Avanti",
     "dismiss": "Ignora"
@@ -144,5 +224,14 @@
       "contains_email": "Non includere la tua email nella password.",
       "too_repetitive": "Questa password è troppo ripetitiva."
     }
+  },
+  "run": {
+    "you": "Tu",
+    "stopped": "Interrotto su tua richiesta.",
+    "failed": "Il tuo agente non è riuscito a rispondere.",
+    "openModels": "Apri le impostazioni dei modelli",
+    "thinking": "Sto pensando…",
+    "usage": "{model} · {tokens} token",
+    "agent": "{name}"
   }
 }

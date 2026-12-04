@@ -29,7 +29,13 @@ describe("sdk client", () => {
       baseUrl: "https://instance.test",
       fetch: fakeFetch(
         422,
-        { type: "x", title: "invalid", status: 422, code: "validation_failed", fields: [{ field: "locale", code: "unsupported" }] },
+        {
+          type: "x",
+          title: "invalid",
+          status: 422,
+          code: "validation_failed",
+          fields: [{ field: "locale", code: "unsupported" }],
+        },
         [],
       ),
     });

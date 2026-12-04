@@ -124,7 +124,7 @@ export default function SphereCanvas(props: Props) {
   const visible = useVisibility(host);
   const active = visible && !props.reducedMotion;
   return (
-    <div ref={host} className="h-full w-full" aria-hidden="true">
+    <div ref={host} className="absolute inset-0" aria-hidden="true">
       <Canvas
         frameloop="demand"
         dpr={[1, 1.5]}

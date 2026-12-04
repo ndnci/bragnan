@@ -166,7 +166,7 @@ pub struct CreatedRun {
     pub message: MessageDto,
 }
 
-#[utoipa::path(post, path = "/api/v1/runs", tag = "runs", request_body = CreateRunRequest,
+#[utoipa::path(post, operation_id = "startRun", path = "/api/v1/runs", tag = "runs", request_body = CreateRunRequest,
     responses((status = 201, body = CreatedRun), (status = 422, body = Problem), (status = 429, body = Problem)))]
 pub async fn create(
     State(state): State<AppState>,
@@ -199,7 +199,7 @@ pub struct ListRunsQuery {
     pub limit: Option<i64>,
 }
 
-#[utoipa::path(get, path = "/api/v1/runs", tag = "runs", params(ListRunsQuery),
+#[utoipa::path(get, operation_id = "listRuns", path = "/api/v1/runs", tag = "runs", params(ListRunsQuery),
     responses((status = 200, body = Vec<RunDto>)))]
 pub async fn list(
     State(state): State<AppState>,
@@ -211,7 +211,7 @@ pub async fn list(
     Ok(Json(rows.into_iter().map(Into::into).collect()))
 }
 
-#[utoipa::path(get, path = "/api/v1/runs/{id}", tag = "runs", params(("id" = Uuid, Path)),
+#[utoipa::path(get, operation_id = "getRun", path = "/api/v1/runs/{id}", tag = "runs", params(("id" = Uuid, Path)),
     responses((status = 200, body = RunDto), (status = 404, body = Problem)))]
 pub async fn get(
     State(state): State<AppState>,
@@ -222,7 +222,7 @@ pub async fn get(
     Ok(Json(runs::get(&mut tx, id).await?.into()))
 }
 
-#[utoipa::path(post, path = "/api/v1/runs/{id}/cancel", tag = "runs", params(("id" = Uuid, Path)),
+#[utoipa::path(post, operation_id = "cancelRun", path = "/api/v1/runs/{id}/cancel", tag = "runs", params(("id" = Uuid, Path)),
     responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
 pub async fn cancel(
     State(state): State<AppState>,
@@ -240,7 +240,7 @@ pub struct EventsQuery {
     pub limit: Option<i64>,
 }
 
-#[utoipa::path(get, path = "/api/v1/runs/{id}/events", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
+#[utoipa::path(get, operation_id = "listRunEvents", path = "/api/v1/runs/{id}/events", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, body = Vec<RunEventDto>), (status = 404, body = Problem)))]
 pub async fn events_page(
     State(state): State<AppState>,
@@ -272,7 +272,7 @@ async fn read_after(state: &AppState, scope: Scope, id: Uuid, after: i64) -> Res
 
 /// Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
 /// interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
-#[utoipa::path(get, path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
+#[utoipa::path(get, operation_id = "streamRunEvents", path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
               (status = 404, body = Problem)))]
 pub async fn stream(
@@ -346,7 +346,7 @@ pub struct LimitQuery {
     pub limit: Option<i64>,
 }
 
-#[utoipa::path(get, path = "/api/v1/conversations", tag = "runs", params(LimitQuery),
+#[utoipa::path(get, operation_id = "listConversations", path = "/api/v1/conversations", tag = "runs", params(LimitQuery),
     responses((status = 200, body = Vec<ConversationDto>)))]
 pub async fn conversations(
     State(state): State<AppState>,
@@ -358,7 +358,7 @@ pub async fn conversations(
     Ok(Json(rows.into_iter().map(Into::into).collect()))
 }
 
-#[utoipa::path(get, path = "/api/v1/conversations/{id}/messages", tag = "runs", params(("id" = Uuid, Path), LimitQuery),
+#[utoipa::path(get, operation_id = "listConversationMessages", path = "/api/v1/conversations/{id}/messages", tag = "runs", params(("id" = Uuid, Path), LimitQuery),
     responses((status = 200, body = Vec<MessageDto>)))]
 pub async fn messages(
     State(state): State<AppState>,

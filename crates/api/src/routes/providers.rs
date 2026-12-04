@@ -33,7 +33,7 @@ pub struct CatalogEntryDto {
     pub local: bool,
 }
 
-#[utoipa::path(get, path = "/api/v1/providers/catalog", tag = "providers",
+#[utoipa::path(get, operation_id = "listProviderCatalog", path = "/api/v1/providers/catalog", tag = "providers",
     responses((status = 200, body = Vec<CatalogEntryDto>)))]
 pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -> Json<Vec<CatalogEntryDto>> {
     Json(
@@ -126,7 +126,7 @@ async fn admin(tx: &mut bragnan_db::Tx) -> Result<bool, Error> {
         .map_err(bragnan_db::db_err)
 }
 
-#[utoipa::path(get, path = "/api/v1/providers", tag = "providers", responses((status = 200, body = Vec<ProviderDto>)))]
+#[utoipa::path(get, operation_id = "listProviders", path = "/api/v1/providers", tag = "providers", responses((status = 200, body = Vec<ProviderDto>)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<ProviderDto>>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let is_admin = admin(&mut tx).await?;
@@ -150,7 +150,7 @@ pub struct CreateProviderRequest {
     pub allow_private: bool,
 }
 
-#[utoipa::path(post, path = "/api/v1/providers", tag = "providers", request_body = CreateProviderRequest,
+#[utoipa::path(post, operation_id = "createProvider", path = "/api/v1/providers", tag = "providers", request_body = CreateProviderRequest,
     responses((status = 201, body = ProviderDto), (status = 403, body = Problem), (status = 422, body = Problem)))]
 pub async fn create(
     State(state): State<AppState>,
@@ -201,7 +201,7 @@ pub struct UpdateProviderRequest {
     pub is_default: Option<bool>,
 }
 
-#[utoipa::path(patch, path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
+#[utoipa::path(patch, operation_id = "updateProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
     request_body = UpdateProviderRequest,
     responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn update(
@@ -231,7 +231,7 @@ pub async fn update(
     Ok(Json(dto(row, is_admin)))
 }
 
-#[utoipa::path(delete, path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
+#[utoipa::path(delete, operation_id = "deleteProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
     responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
 pub async fn delete(
     State(state): State<AppState>,
@@ -245,7 +245,7 @@ pub async fn delete(
 }
 
 /// Connection test: fetches the provider's model list (a free call) and stores it.
-#[utoipa::path(post, path = "/api/v1/providers/{id}/models", tag = "providers", params(("id" = Uuid, Path)),
+#[utoipa::path(post, operation_id = "refreshProviderModels", path = "/api/v1/providers/{id}/models", tag = "providers", params(("id" = Uuid, Path)),
     responses((status = 200, body = Vec<ModelDto>), (status = 502, body = Problem)))]
 pub async fn refresh_models(
     State(state): State<AppState>,

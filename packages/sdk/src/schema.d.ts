@@ -75,7 +75,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["conversations"];
+        get: operations["listConversations"];
         put?: never;
         post?: never;
         delete?: never;
@@ -91,7 +91,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["messages"];
+        get: operations["listConversationMessages"];
         put?: never;
         post?: never;
         delete?: never;
@@ -123,9 +123,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["listProviders"];
         put?: never;
-        post: operations["create"];
+        post: operations["createProvider"];
         delete?: never;
         options?: never;
         head?: never;
@@ -139,7 +139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["catalog_list"];
+        get: operations["listProviderCatalog"];
         put?: never;
         post?: never;
         delete?: never;
@@ -158,10 +158,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete"];
+        delete: operations["deleteProvider"];
         options?: never;
         head?: never;
-        patch: operations["update"];
+        patch: operations["updateProvider"];
         trace?: never;
     };
     "/api/v1/providers/{id}/models": {
@@ -174,7 +174,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Connection test: fetches the provider's model list (a free call) and stores it. */
-        post: operations["refresh_models"];
+        post: operations["refreshProviderModels"];
         delete?: never;
         options?: never;
         head?: never;
@@ -188,9 +188,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["listRuns"];
         put?: never;
-        post: operations["create"];
+        post: operations["startRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -204,7 +204,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get"];
+        get: operations["getRun"];
         put?: never;
         post?: never;
         delete?: never;
@@ -222,7 +222,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["cancel"];
+        post: operations["cancelRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -236,7 +236,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["events_page"];
+        get: operations["listRunEvents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -256,7 +256,7 @@ export interface paths {
          * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
          *     interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
          */
-        get: operations["stream"];
+        get: operations["streamRunEvents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -714,7 +714,7 @@ export interface operations {
             };
         };
     };
-    conversations: {
+    listConversations: {
         parameters: {
             query?: {
                 limit?: number | null;
@@ -735,7 +735,7 @@ export interface operations {
             };
         };
     };
-    messages: {
+    listConversationMessages: {
         parameters: {
             query?: {
                 limit?: number | null;
@@ -816,7 +816,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    listProviders: {
         parameters: {
             query?: never;
             header?: never;
@@ -835,7 +835,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    createProvider: {
         parameters: {
             query?: never;
             header?: never;
@@ -874,7 +874,7 @@ export interface operations {
             };
         };
     };
-    catalog_list: {
+    listProviderCatalog: {
         parameters: {
             query?: never;
             header?: never;
@@ -893,7 +893,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    deleteProvider: {
         parameters: {
             query?: never;
             header?: never;
@@ -928,7 +928,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    updateProvider: {
         parameters: {
             query?: never;
             header?: never;
@@ -969,7 +969,7 @@ export interface operations {
             };
         };
     };
-    refresh_models: {
+    refreshProviderModels: {
         parameters: {
             query?: never;
             header?: never;
@@ -998,7 +998,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    listRuns: {
         parameters: {
             query?: {
                 conversation_id?: string | null;
@@ -1021,7 +1021,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    startRun: {
         parameters: {
             query?: never;
             header?: never;
@@ -1060,7 +1060,7 @@ export interface operations {
             };
         };
     };
-    get: {
+    getRun: {
         parameters: {
             query?: never;
             header?: never;
@@ -1089,7 +1089,7 @@ export interface operations {
             };
         };
     };
-    cancel: {
+    cancelRun: {
         parameters: {
             query?: never;
             header?: never;
@@ -1126,7 +1126,7 @@ export interface operations {
             };
         };
     };
-    events_page: {
+    listRunEvents: {
         parameters: {
             query?: {
                 /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */
@@ -1160,7 +1160,7 @@ export interface operations {
             };
         };
     };
-    stream: {
+    streamRunEvents: {
         parameters: {
             query?: {
                 /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */

@@ -40,16 +40,46 @@
     "close": "Close menu",
     "label": "Main menu",
     "items": {
-      "activity": { "label": "Activity", "description": "See what your agent is doing" },
-      "files": { "label": "Files", "description": "Everything you and your agent create" },
-      "memory": { "label": "Memory", "description": "Your second brain" },
-      "vault": { "label": "Vault", "description": "Your private credentials" },
-      "tasks": { "label": "Tasks", "description": "Your shared action list" },
-      "automations": { "label": "Automations", "description": "Recurring and event-driven work" },
-      "stats": { "label": "Statistics", "description": "Usage, budgets and resources" },
-      "apps": { "label": "Apps", "description": "Connections and extensions" },
-      "health": { "label": "Health", "description": "Keep your instance healthy" },
-      "settings": { "label": "Settings", "description": "Make Bragnan yours" }
+      "activity": {
+        "label": "Activity",
+        "description": "See what your agent is doing"
+      },
+      "files": {
+        "label": "Files",
+        "description": "Everything you and your agent create"
+      },
+      "memory": {
+        "label": "Memory",
+        "description": "Your second brain"
+      },
+      "vault": {
+        "label": "Vault",
+        "description": "Your private credentials"
+      },
+      "tasks": {
+        "label": "Tasks",
+        "description": "Your shared action list"
+      },
+      "automations": {
+        "label": "Automations",
+        "description": "Recurring and event-driven work"
+      },
+      "stats": {
+        "label": "Statistics",
+        "description": "Usage, budgets and resources"
+      },
+      "apps": {
+        "label": "Apps",
+        "description": "Connections and extensions"
+      },
+      "health": {
+        "label": "Health",
+        "description": "Keep your instance healthy"
+      },
+      "settings": {
+        "label": "Settings",
+        "description": "Make Bragnan yours"
+      }
     }
   },
   "composer": {
@@ -98,10 +128,19 @@
     "secondFactor": "A second factor is required for this account."
   },
   "settings": {
-    "tabs": { "general": "General", "agent": "Agent", "sessions": "Devices" },
+    "tabs": {
+      "general": "General",
+      "agent": "Agent",
+      "sessions": "Devices",
+      "models": "Models"
+    },
     "appearance": "Appearance",
     "theme": "Theme",
-    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "language": "Language",
     "timezone": "Time zone",
     "displayName": "Your name",
@@ -112,13 +151,54 @@
     "unknownDevice": "Unknown device",
     "lastSeen": "Last active {date}",
     "revoke": "Sign out",
-    "logout": "Sign out of this device"
+    "logout": "Sign out of this device",
+    "models": {
+      "intro": "Connect the AI models your agent uses. Keys are encrypted on your server and are never shown again.",
+      "add": "Add a provider",
+      "provider": "Provider",
+      "label": "Name",
+      "apiKey": "API key",
+      "apiKeyKeep": "Leave empty to keep the current key",
+      "baseUrl": "Server URL",
+      "shared": "Share with everyone on this instance",
+      "sharedHelp": "Only administrators can share providers.",
+      "allowPrivate": "Allow a private network address",
+      "allowPrivateHelp": "Needed for a model server on this machine or your local network, such as Ollama.",
+      "save": "Add provider",
+      "empty": "No model provider yet. Add one to start talking to your agent.",
+      "model": "Model",
+      "modelPlaceholder": "Choose a model",
+      "test": "Test connection",
+      "testOk": "{count, plural, one {# model available} other {# models available}}",
+      "default": "Default",
+      "makeDefault": "Use by default",
+      "enabled": "Enabled",
+      "sharedBadge": "Shared",
+      "local": "Local",
+      "keyHint": "Key ending in {hint}",
+      "noKey": "No key",
+      "delete": "Remove",
+      "confirmDelete": "Click again to remove",
+      "readOnly": "Managed by an administrator.",
+      "noModels": "Test the connection to load the available models.",
+      "replaceKey": "Replace key",
+      "saveKey": "Save key"
+    }
   },
   "guide": {
     "steps": {
-      "sphere": { "title": "Meet your agent", "body": "Click the living sphere to open the menu around it." },
-      "composer": { "title": "Just talk", "body": "Write or speak below. No thread to choose: your agent finds the right context." },
-      "settings": { "title": "Make it yours", "body": "Settings holds your language, theme, models and devices." }
+      "sphere": {
+        "title": "Meet your agent",
+        "body": "Click the living sphere to open the menu around it."
+      },
+      "composer": {
+        "title": "Just talk",
+        "body": "Write or speak below. No thread to choose: your agent finds the right context."
+      },
+      "settings": {
+        "title": "Make it yours",
+        "body": "Settings holds your language, theme, models and devices."
+      }
     },
     "next": "Next",
     "dismiss": "Dismiss"
@@ -144,5 +224,14 @@
       "contains_email": "Don’t include your email in your password.",
       "too_repetitive": "This password is too repetitive."
     }
+  },
+  "run": {
+    "you": "You",
+    "stopped": "Stopped at your request.",
+    "failed": "Your agent could not answer.",
+    "openModels": "Open model settings",
+    "thinking": "Thinking…",
+    "usage": "{model} · {tokens} tokens",
+    "agent": "{name}"
   }
 }
