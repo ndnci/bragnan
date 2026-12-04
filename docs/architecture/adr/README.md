@@ -1,0 +1,15 @@
+# Architecture Decision Records
+
+Format: context → decision → consequences. Status: Proposed | Accepted | Superseded by ADR-XXXX.
+ADRs are immutable once accepted; supersede them with a new ADR instead of rewriting history.
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-modular-monolith.md) | Modular monolith in Rust with independent workers | Accepted |
+| [0002](0002-postgresql-only.md) | PostgreSQL as the only primary datastore, durable queue in PostgreSQL | Accepted |
+| [0003](0003-multi-tenancy-rls.md) | Multi-tenancy with tenant/workspace keys and Row-Level Security | Accepted |
+| [0004](0004-frontend-conventions.md) | Frontend stack and Mantine/Tailwind usage convention | Accepted |
+| [0005](0005-run-event-protocol.md) | Typed run/step/event protocol streamed over SSE | Accepted |
+| [0006](0006-vault-envelope-encryption.md) | Vault envelope encryption and secret broker | Accepted |
+| [0007](0007-demo-and-fake-providers.md) | Fake providers restricted to test and demo modes | Accepted |
+| [0008](0008-commercial-cloud-boundary.md) | Boundary with the private commercial cloud | Accepted |

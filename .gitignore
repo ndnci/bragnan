@@ -1,0 +1,41 @@
+# Local agent handoff state (never versioned, may be backed up separately)
+.agent/
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / JS
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.expo/
+.wxt/
+.output/
+playwright-report/
+test-results/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!**/fixtures/**/*.pem
+
+# Runtime data
+/data/
+/backups/
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

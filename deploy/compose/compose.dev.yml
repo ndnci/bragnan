@@ -1,0 +1,23 @@
+# Development infrastructure. Started by `make up`; `make down` stops it and NEVER removes volumes.
+name: bragnan-dev
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
+      POSTGRES_DB: postgres
+      BRAGNAN_DB_OWNER_PASSWORD: ${BRAGNAN_DB_OWNER_PASSWORD:?set in .env}
+    ports:
+      - "127.0.0.1:${BRAGNAN_DB_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bragnan"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

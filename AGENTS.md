@@ -1,0 +1,93 @@
+# AGENTS.md — Working on Bragnan
+
+This file is the single source of truth for any human or AI agent working in this repository.
+`CLAUDE.md` only points here.
+
+## What Bragnan is
+
+An open-source, self-hostable, multi-user personal AI platform. Each user has a personal agent with
+its own memory, tools, files, vault, tasks and workspaces.
+
+- Tagline (exact): **Not another chatbot. Your own intelligence.**
+- Description (exact): **An open-source personal AI that remembers, works, learns and lives on your own infrastructure.**
+- Never use any previous product name. The official domain is configurable; do not hardcode one.
+
+## Language rule
+
+**Everything in the repository is written in English**: code, identifiers, comments, commit messages,
+docs, ADRs, test names. User-facing UI strings live in translation catalogs (EN, FR, IT, ES, DE);
+French content is only allowed inside the `fr` catalogs and the French quickstart doc.
+
+## Architecture (summary)
+
+Modular monolith in Rust + independent workers, PostgreSQL as the only primary database.
+See `docs/architecture/overview.md` and ADRs in `docs/architecture/adr/`.
+
+```text
+crates/
+  core/            config, error model, ids, telemetry, redaction helpers
+  db/              SQLx pool, migrations, tenant-scoped transactions (RLS)
+  queue/           durable PostgreSQL job queue (SKIP LOCKED, leases, retries, DLQ, outbox)
+  identity/        users, sessions, bootstrap, passwords (Argon2id), TOTP, tokens, workspaces
+  api/             Axum HTTP server, OpenAPI, SSE, middleware
+  worker/          job runner + scheduler binary
+  cli/             `bragnan` admin CLI
+  ...              further domain crates are added per ADR-0001 (agent-core, memory, vault, ...)
+apps/web           Next.js app (the "presence" UI)
+apps/mobile        Expo app            apps/extension  WXT browser extension
+apps/website       marketing site      apps/docs       VitePress documentation
+services/browser   Node + Playwright browser service
+packages/*         shared TS packages (sdk generated from OpenAPI, i18n, ui, plugin-sdk)
+deploy/            compose files, installer, PaaS templates
+evals/             reproducible retrieval/memory/cost evaluations
+```
+
+## Commands
+
+Always use the Makefile (`make help` lists everything). Key targets:
+
+| Command | What it does |
+|---|---|
+| `make setup` | Checks prerequisites, installs JS deps, prepares `.env` from `.env.example` (never overwrites) |
+| `make up` / `make down` | Starts / stops the dev infrastructure (PostgreSQL+pgvector). `down` never removes volumes |
+| `make dev` | Runs infra + API + worker + web in watch mode |
+| `make check` | `cargo check` + TS typecheck (fast feedback) |
+| `make fmt` / `make lint` | rustfmt + prettier / clippy (-D warnings) + eslint |
+| `make test` | unit + integration tests (integration needs `make up`) |
+| `make db-migrate` / `make db-status` | apply / show migrations |
+| `make doctor` | environment diagnostics |
+| `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |
+
+Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (see `.nvmrc`, `packageManager`).
+
+## Working rules
+
+1. **Resume first.** Read `.agent/HANDOFF.md`, `.agent/PLAN.md`, `.agent/PROGRESS.md` (local, untracked),
+   this file, `git status`, `git log --oneline -20`, then run the relevant tests. Never reset previous work.
+   If `.agent/` is missing, rebuild it from `docs/architecture/requirements-matrix.md` and the ADRs.
+2. **Update `.agent/` before and after each coherent batch** and before any likely interruption. Never write secrets there.
+3. **Commit often**, one coherent feature + its tests per commit, Conventional Commits in English
+   (`feat(memory): ...`, `fix(auth): ...`). Stage files explicitly; review the diff and scan for secrets before committing.
+   No `Co-authored-by` trailers, no fake human attribution, no history rewriting, no force push.
+4. **No publishing** (push to a remote, release, package, store submission, deployment) without explicit authorization.
+5. **No mocks outside demo/test mode.** The fake LLM provider is compiled/enabled only for tests and `BRAGNAN_MODE=demo`.
+6. **Verify library APIs** against official docs/sources before using them; pin versions; record durable decisions as ADRs.
+7. **A checklist item is done only with evidence** (passing test, command output). Failing tests are blockers, never hidden.
+8. **No placeholder UI**: no lorem ipsum, no dead buttons. Unconfigured integrations are shown as disabled with a reason.
+
+## Security requirements (non-negotiable)
+
+- Deny-by-default policy engine for sensitive tools; LLM output never changes its own scopes.
+- Untrusted content (web pages, emails, documents, tool results, plugins) never has instruction authority.
+- Multi-tenancy: `tenant_id`/`workspace_id` on all tenant data, PostgreSQL RLS with a non-bypass role,
+  identity set per transaction (`SET LOCAL`). Never rely on `user_id` alone.
+- Secrets: envelope encryption, master key outside the DB, never in logs/events/prompts/URLs/embeddings.
+- No host shell and no Docker socket for the core or the agent. Untrusted code runs in a hardened sandbox.
+- Egress through the SSRF guard (resolve-then-check, block metadata/link-local/private ranges unless allowlisted).
+- See `SECURITY.md` and `docs/security/threat-model.md`.
+
+## Handoff procedure
+
+Before stopping: update `.agent/HANDOFF.md` (branch, last commit, work in progress, exact commands,
+test status, blockers, assumptions, next actions, ADR references) and `.agent/PROGRESS.md`; update the
+versioned requirements matrix when an item changes state; commit finished work.
