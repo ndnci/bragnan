@@ -1,0 +1,13 @@
+//! Identity: bootstrap of the first administrator, password authentication, sessions, profiles
+//! and workspaces. Authentication lookups are explicit system paths (they run before an identity
+//! exists); everything else runs inside RLS-scoped transactions.
+
+pub mod auth;
+pub mod bootstrap;
+pub mod password;
+pub mod profile;
+pub mod session;
+pub mod validate;
+pub mod workspace;
+
+pub use session::{AuthContext, IssuedSession, SessionKind, SessionMeta};
