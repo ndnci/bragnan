@@ -1,0 +1,50 @@
+//! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens and finished jobs
+//! past their retention period. Idempotent by construction (pure deletes by age).
+
+use bragnan_db::sqlx;
+use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
+
+pub const PURGE_KIND: &str = "maintenance.purge";
+
+/// Retention periods (days). Documented in docs/security/data-retention.md.
+pub const SESSION_RETENTION_DAYS: i32 = 30;
+pub const JOB_RETENTION_DAYS: i32 = 14;
+
+pub struct Purge;
+
+impl Handler for Purge {
+    fn kind(&self) -> &'static str {
+        PURGE_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        Box::pin(async move {
+            let pool = ctx.db().system();
+            let sessions = sqlx::query(
+                "DELETE FROM sessions WHERE (revoked_at IS NOT NULL OR expires_at < now())
+                   AND coalesce(revoked_at, expires_at) < now() - make_interval(days => $1)",
+            )
+            .bind(SESSION_RETENTION_DAYS)
+            .execute(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?
+            .rows_affected();
+            let tokens = sqlx::query("DELETE FROM bootstrap_tokens WHERE used_at IS NOT NULL OR expires_at < now() - interval '1 day'")
+                .execute(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?
+                .rows_affected();
+            let jobs = sqlx::query(
+                "DELETE FROM jobs WHERE status IN ('succeeded', 'cancelled')
+                   AND finished_at < now() - make_interval(days => $1)",
+            )
+            .bind(JOB_RETENTION_DAYS)
+            .execute(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?
+            .rows_affected();
+            tracing::info!(sessions, tokens, jobs, "maintenance purge done");
+            Ok(())
+        })
+    }
+}

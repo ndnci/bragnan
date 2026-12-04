@@ -1,0 +1,28 @@
+[package]
+name = "bragnan-worker"
+description = "Background worker: durable jobs, maintenance and schedules."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "bragnan-worker"
+path = "src/main.rs"
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-queue.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+serde_json.workspace = true
+time.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+dotenvy.workspace = true
