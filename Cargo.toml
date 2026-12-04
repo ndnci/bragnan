@@ -25,6 +25,8 @@ bragnan-queue = { path = "crates/queue" }
 bragnan-identity = { path = "crates/identity" }
 bragnan-vault = { path = "crates/vault" }
 bragnan-agent = { path = "crates/agent" }
+bragnan-net = { path = "crates/net" }
+bragnan-providers = { path = "crates/providers" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util"] }
@@ -34,13 +36,16 @@ axum-extra = { version = "0.12", features = ["cookie", "typed-header"] }
 tower = "0.5"
 tower-http = { version = "0.7", features = ["trace", "cors", "request-id", "set-header", "limit", "util", "sensitive-headers", "timeout"] }
 http = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "json", "http2", "charset"] }
+url = "2.5"
+futures-util = "0.3"
 async-stream = "0.3"
 futures-core = "0.3"
 
 # Data
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "macros", "migrate", "json", "uuid", "time"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-aws-lc-rs", "postgres", "macros", "migrate", "json", "uuid", "time"] }
 uuid = { version = "1.29", features = ["v4", "v7", "serde"] }
 time = { version = "0.3", features = ["serde", "serde-well-known", "macros", "formatting", "parsing"] }
 

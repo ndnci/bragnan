@@ -1,0 +1,17 @@
+[package]
+name = "bragnan-net"
+description = "Egress guard (SSRF protection) and hardened HTTP clients for outbound calls."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+reqwest.workspace = true
+url.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
