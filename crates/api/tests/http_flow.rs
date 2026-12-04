@@ -1,0 +1,257 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! HTTP-level tests of the API router against a real PostgreSQL database.
+
+use axum::{Router, body::Body};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::testing::fresh_db;
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use http::{Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+async fn app() -> (Router, bragnan_db::Db) {
+    let db = fresh_db().await;
+    let cfg = Config::from_lookup(|k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        _ => None,
+    })
+    .expect("config");
+    (router(AppState::new(cfg, db.clone())), db)
+}
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, http::HeaderMap, Value) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let status = res.status();
+    let headers = res.headers().clone();
+    let bytes = res.into_body().collect().await.expect("body").to_bytes();
+    let body = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null)
+    };
+    (status, headers, body)
+}
+
+fn json_req(method: &str, uri: &str, body: Value) -> http::request::Builder {
+    let _ = body;
+    Request::builder()
+        .method(method)
+        .uri(uri)
+        .header(header::CONTENT_TYPE, "application/json")
+}
+
+fn cookies(headers: &http::HeaderMap) -> (String, String) {
+    let mut session = String::new();
+    let mut csrf = String::new();
+    for v in headers.get_all(header::SET_COOKIE) {
+        let s = v.to_str().expect("cookie");
+        let pair = s.split(';').next().expect("pair");
+        if let Some(v) = pair.strip_prefix("bragnan_session=") {
+            session = v.to_owned();
+            assert!(s.contains("HttpOnly"), "session cookie must be HttpOnly");
+            assert!(s.contains("SameSite=Lax"));
+        }
+        if let Some(v) = pair.strip_prefix("bragnan_csrf=") {
+            csrf = v.to_owned();
+        }
+    }
+    (session, csrf)
+}
+
+#[tokio::test]
+async fn full_web_and_mobile_flow() {
+    let (app, db) = app().await;
+
+    let (s, h, b) = call(
+        &app,
+        Request::get("/api/v1/setup/status").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(b["initialized"], false);
+    assert_eq!(h["x-content-type-options"], "nosniff");
+    assert_eq!(h["cache-control"], "no-store");
+    assert!(h.contains_key("x-request-id"));
+
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .expect("token")
+    else {
+        panic!("token expected");
+    };
+    let body = json!({
+        "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
+        "display_name": "Ada", "agent_name": "Nova", "locale": "de", "timezone": "Europe/Berlin"
+    });
+    let (s, h, b) = call(
+        &app,
+        json_req("POST", "/api/v1/setup/bootstrap", body.clone())
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{b}");
+    assert_eq!(b["agent"]["name"], "Nova");
+    assert_eq!(b["user"]["locale"], "de");
+    let (session, csrf) = cookies(&h);
+    assert!(session.starts_with("bgs_") && !csrf.is_empty());
+    let cookie = format!("bragnan_session={session}; bragnan_csrf={csrf}");
+
+    // Replay of the bootstrap token fails.
+    let (s, _, b) = call(
+        &app,
+        json_req("POST", "/api/v1/setup/bootstrap", body.clone())
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    assert_eq!(b["code"], "unauthenticated");
+
+    let (s, _, b) = call(
+        &app,
+        Request::get("/api/v1/me")
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(b["user"]["email"], "ada@example.test");
+    assert_eq!(b["workspaces"][0]["kind"], "personal");
+
+    // Unsafe method with cookie auth but without CSRF header is rejected.
+    let patch = json!({"agent_name": "Orion"});
+    let (s, _, b) = call(
+        &app,
+        json_req("PATCH", "/api/v1/me", patch.clone())
+            .header(header::COOKIE, &cookie)
+            .body(Body::from(patch.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    assert_eq!(b["code"], "forbidden");
+
+    let (s, _, b) = call(
+        &app,
+        json_req("PATCH", "/api/v1/me", patch.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(patch.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(b["agent"]["name"], "Orion");
+
+    // Validation errors are structured.
+    let bad = json!({"locale": "pt"});
+    let (s, h, b) = call(
+        &app,
+        json_req("PATCH", "/api/v1/me", bad.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(bad.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(h[header::CONTENT_TYPE], "application/problem+json");
+    assert_eq!(b["fields"][0]["field"], "locale");
+
+    // Mobile login returns a bearer token.
+    let login =
+        json!({"email": "ADA@example.test", "password": "correct horse battery staple", "client": "mobile"});
+    let (s, _, b) = call(
+        &app,
+        json_req("POST", "/api/v1/auth/login", login.clone())
+            .body(Body::from(login.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let bearer = b["token"].as_str().expect("token").to_owned();
+    let (s, _, b) = call(
+        &app,
+        Request::get("/api/v1/auth/sessions")
+            .header(header::AUTHORIZATION, format!("Bearer {bearer}"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(b.as_array().map(Vec::len), Some(2));
+
+    // Logout (web) invalidates the cookie session only.
+    let (s, _, _) = call(
+        &app,
+        Request::post("/api/v1/auth/logout")
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(
+        &app,
+        Request::get("/api/v1/me")
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (s, _, _) = call(
+        &app,
+        Request::get("/api/v1/me")
+            .header(header::AUTHORIZATION, format!("Bearer {bearer}"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn wrong_password_is_rate_limited() {
+    let (app, _db) = app().await;
+    let login = json!({"email": "nobody@example.test", "password": "whatever whatever"});
+    let mut statuses = Vec::new();
+    for _ in 0..12 {
+        let (s, _, _) = call(
+            &app,
+            json_req("POST", "/api/v1/auth/login", login.clone())
+                .body(Body::from(login.to_string()))
+                .unwrap(),
+        )
+        .await;
+        statuses.push(s);
+    }
+    assert!(statuses[..10].iter().all(|s| *s == StatusCode::UNAUTHORIZED));
+    assert_eq!(statuses[11], StatusCode::TOO_MANY_REQUESTS);
+}
+
+#[tokio::test]
+async fn health_and_openapi() {
+    let (app, _db) = app().await;
+    let (s, _, b) = call(&app, Request::get("/readyz").body(Body::empty()).unwrap()).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(b["database"], "ok");
+    let (s, _, b) = call(
+        &app,
+        Request::get("/api/openapi.json").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(b["paths"]["/api/v1/me"]["get"].is_object());
+    assert!(b["paths"]["/api/v1/setup/bootstrap"]["post"].is_object());
+    let (s, _, b) = call(&app, Request::get("/api/v1/me").body(Body::empty()).unwrap()).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    assert_eq!(b["code"], "unauthenticated");
+}

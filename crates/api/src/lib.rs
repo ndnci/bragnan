@@ -1,0 +1,102 @@
+//! Bragnan HTTP API.
+
+pub mod auth;
+pub mod error;
+pub mod openapi;
+pub mod ratelimit;
+pub mod routes;
+pub mod state;
+
+use std::time::Duration;
+
+use axum::{
+    Router,
+    extract::Request,
+    middleware::{self, Next},
+    response::Response,
+    routing::{delete, get, post},
+};
+use http::{HeaderName, HeaderValue, header};
+use tower::ServiceBuilder;
+use tower_http::{
+    limit::RequestBodyLimitLayer,
+    request_id::{MakeRequestUuid, PropagateRequestIdLayer, SetRequestIdLayer},
+    sensitive_headers::SetSensitiveRequestHeadersLayer,
+    timeout::TimeoutLayer,
+    trace::TraceLayer,
+};
+
+pub use state::AppState;
+
+const REQUEST_ID: HeaderName = HeaderName::from_static("x-request-id");
+
+/// Builds the full application router with middleware.
+pub fn router(state: AppState) -> Router {
+    let api = Router::new()
+        .route("/setup/status", get(routes::setup::status))
+        .route("/setup/bootstrap", post(routes::setup::bootstrap))
+        .route("/auth/login", post(routes::auth::login))
+        .route("/auth/logout", post(routes::auth::logout))
+        .route("/auth/sessions", get(routes::auth::list_sessions))
+        .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
+        .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
+        .route("/workspaces", post(routes::workspaces::create));
+
+    let hsts = state.cfg.secure_cookies();
+    Router::new()
+        .route("/healthz", get(routes::health::liveness))
+        .route("/readyz", get(routes::health::readiness))
+        .route("/api/openapi.json", get(openapi::serve))
+        .nest("/api/v1", api)
+        .layer(middleware::from_fn(move |req, next| security_headers(req, next, hsts)))
+        .layer(
+            ServiceBuilder::new()
+                .layer(SetSensitiveRequestHeadersLayer::new([header::AUTHORIZATION, header::COOKIE]))
+                .layer(SetRequestIdLayer::new(REQUEST_ID, MakeRequestUuid))
+                .layer(
+                    TraceLayer::new_for_http().make_span_with(|req: &Request| {
+                        let id = req
+                            .headers()
+                            .get(REQUEST_ID)
+                            .and_then(|v| v.to_str().ok())
+                            .unwrap_or_default();
+                        tracing::info_span!("http", method = %req.method(), path = %req.uri().path(), request_id = %id)
+                    }),
+                )
+                .layer(PropagateRequestIdLayer::new(REQUEST_ID))
+                .layer(TimeoutLayer::with_status_code(http::StatusCode::REQUEST_TIMEOUT, Duration::from_secs(60)))
+                .layer(RequestBodyLimitLayer::new(1024 * 1024)),
+        )
+        .with_state(state)
+}
+
+/// Conservative security headers for a JSON API (the web app sets its own CSP).
+async fn security_headers(req: Request, next: Next, hsts: bool) -> Response {
+    let is_api = req.uri().path().starts_with("/api/");
+    let mut res = next.run(req).await;
+    let h = res.headers_mut();
+    h.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    h.insert(header::REFERRER_POLICY, HeaderValue::from_static("no-referrer"));
+    h.insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static("default-src 'none'; frame-ancestors 'none'"),
+    );
+    h.insert(
+        HeaderName::from_static("cross-origin-resource-policy"),
+        HeaderValue::from_static("same-origin"),
+    );
+    if is_api {
+        h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    }
+    if hsts {
+        h.insert(
+            header::STRICT_TRANSPORT_SECURITY,
+            HeaderValue::from_static("max-age=31536000; includeSubDomains"),
+        );
+    }
+    res
+}

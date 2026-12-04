@@ -27,11 +27,10 @@ bragnan-identity = { path = "crates/identity" }
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util"] }
 tokio-util = "0.7"
-futures = "0.3"
 axum = { version = "0.8.9", features = ["macros"] }
 axum-extra = { version = "0.12", features = ["cookie", "typed-header"] }
 tower = "0.5"
-tower-http = { version = "0.7", features = ["trace", "cors", "request-id", "set-header", "limit", "util", "sensitive-headers"] }
+tower-http = { version = "0.7", features = ["trace", "cors", "request-id", "set-header", "limit", "util", "sensitive-headers", "timeout"] }
 http = "1"
 
 # Data
@@ -50,15 +49,12 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"]
 # Crypto / auth
 argon2 = "0.6"
 sha2 = "0.11"
-hmac = "0.13"
 getrandom = "0.3"
 base64 = "0.22"
 subtle = "2.6"
-totp-rs = { version = "6", features = ["otpauth"] }
 
 # OpenAPI / CLI / misc
 utoipa = { version = "6", features = ["axum_extras", "uuid", "time"] }
-clap = { version = "4.6", features = ["derive", "env"] }
 dotenvy = "0.15"
 
 [profile.dev]

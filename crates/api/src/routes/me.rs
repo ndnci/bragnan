@@ -1,0 +1,120 @@
+//! The caller's profile, agent and workspaces.
+
+use axum::{Json, extract::State};
+use bragnan_identity::profile::{self, Me, ProfileUpdate};
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+pub struct MeDto {
+    pub user: UserDto,
+    pub agent: Option<AgentDto>,
+    pub workspaces: Vec<WorkspaceDto>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct UserDto {
+    pub id: Uuid,
+    pub email: String,
+    pub display_name: String,
+    pub locale: String,
+    pub theme: String,
+    pub timezone: String,
+    pub is_instance_admin: bool,
+    pub mfa_enabled: bool,
+    pub onboarding_done: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct AgentDto {
+    pub id: Uuid,
+    pub name: String,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct WorkspaceDto {
+    pub id: Uuid,
+    /// `personal`, `family` or `team`.
+    pub kind: String,
+    pub name: String,
+    /// `owner`, `admin`, `member` or `viewer`.
+    pub role: String,
+}
+
+impl From<Me> for MeDto {
+    fn from(m: Me) -> Self {
+        MeDto {
+            user: UserDto {
+                id: m.user.id,
+                email: m.user.email,
+                display_name: m.user.display_name,
+                locale: m.user.locale,
+                theme: m.user.theme,
+                timezone: m.user.timezone,
+                is_instance_admin: m.user.is_instance_admin,
+                mfa_enabled: m.user.mfa_enabled,
+                onboarding_done: m.user.onboarding_done,
+            },
+            agent: m.agent.map(|a| AgentDto {
+                id: a.id,
+                name: a.name,
+            }),
+            workspaces: m
+                .workspaces
+                .into_iter()
+                .map(|w| WorkspaceDto {
+                    id: w.id,
+                    kind: w.kind,
+                    name: w.name,
+                    role: w.role,
+                })
+                .collect(),
+        }
+    }
+}
+
+#[utoipa::path(get, path = "/api/v1/me", tag = "profile",
+    responses((status = 200, body = MeDto), (status = 401, body = Problem)))]
+pub async fn get_me(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<MeDto>> {
+    Ok(Json(profile::me(&state.db, ctx.scope()).await?.into()))
+}
+
+#[derive(Deserialize, ToSchema, Default)]
+pub struct UpdateMeRequest {
+    pub display_name: Option<String>,
+    pub locale: Option<String>,
+    pub theme: Option<String>,
+    pub timezone: Option<String>,
+    pub agent_name: Option<String>,
+    pub onboarding_done: Option<bool>,
+}
+
+#[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
+    responses((status = 200, body = MeDto), (status = 422, body = Problem)))]
+pub async fn update_me(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<UpdateMeRequest>,
+) -> ApiResult<Json<MeDto>> {
+    let me = profile::update(
+        &state.db,
+        ctx.scope(),
+        ProfileUpdate {
+            display_name: req.display_name,
+            locale: req.locale,
+            theme: req.theme,
+            timezone: req.timezone,
+            agent_name: req.agent_name,
+            onboarding_done: req.onboarding_done,
+        },
+    )
+    .await?;
+    Ok(Json(me.into()))
+}

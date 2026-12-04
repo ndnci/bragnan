@@ -1,0 +1,41 @@
+//! OpenAPI document (source for the generated TypeScript SDK in packages/sdk).
+
+use axum::Json;
+use utoipa::OpenApi;
+
+use crate::{error, routes};
+
+#[derive(OpenApi)]
+#[openapi(
+    info(
+        title = "Bragnan API",
+        description = "An open-source personal AI that remembers, works, learns and lives on your own infrastructure.",
+        license(name = "Apache-2.0", identifier = "Apache-2.0")
+    ),
+    paths(
+        routes::health::liveness,
+        routes::health::readiness,
+        routes::setup::status,
+        routes::setup::bootstrap,
+        routes::auth::login,
+        routes::auth::logout,
+        routes::auth::list_sessions,
+        routes::auth::revoke_session,
+        routes::me::get_me,
+        routes::me::update_me,
+        routes::workspaces::create,
+    ),
+    components(schemas(error::Problem, error::ProblemField)),
+    tags(
+        (name = "health", description = "Liveness and readiness probes"),
+        (name = "setup", description = "First-run bootstrap"),
+        (name = "auth", description = "Authentication and sessions"),
+        (name = "profile", description = "The current user, agent and workspaces"),
+        (name = "workspaces", description = "Personal, family and team workspaces"),
+    )
+)]
+pub struct ApiDoc;
+
+pub async fn serve() -> Json<utoipa::openapi::OpenApi> {
+    Json(ApiDoc::openapi())
+}

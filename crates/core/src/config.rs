@@ -76,6 +76,8 @@ pub struct Config {
     pub storage_dir: PathBuf,
     pub log_format: LogFormat,
     pub metrics_enabled: bool,
+    /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
+    pub trust_proxy_headers: bool,
     /// Lifetime of web sessions.
     pub session_ttl: time::Duration,
     /// Lifetime of one-time bootstrap tokens.
@@ -124,7 +126,9 @@ impl Config {
         let master_key_file = get("BRAGNAN_MASTER_KEY_FILE")
             .unwrap_or_else(|| "./data/secrets/master.key".into())
             .into();
-        let storage_dir = get("BRAGNAN_STORAGE_DIR").unwrap_or_else(|| "./data/objects".into()).into();
+        let storage_dir = get("BRAGNAN_STORAGE_DIR")
+            .unwrap_or_else(|| "./data/objects".into())
+            .into();
         let log_format = match get("BRAGNAN_LOG_FORMAT").as_deref() {
             Some("json") => LogFormat::Json,
             Some("pretty") | None => LogFormat::Pretty,
@@ -136,6 +140,7 @@ impl Config {
             }
         };
         let metrics_enabled = parse_or(&get, "BRAGNAN_METRICS_ENABLED", false)?;
+        let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let bootstrap_minutes: i64 = parse_or(&get, "BRAGNAN_BOOTSTRAP_TTL_MINUTES", 60)?;
 
@@ -149,6 +154,7 @@ impl Config {
             storage_dir,
             log_format,
             metrics_enabled,
+            trust_proxy_headers,
             session_ttl: time::Duration::hours(session_hours),
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),
         })
@@ -166,7 +172,11 @@ fn is_loopback_url(url: &str) -> bool {
     matches!(host, "localhost" | "127.0.0.1" | "[::1]")
 }
 
-fn parse_or<T: FromStr>(get: &impl Fn(&str) -> Option<String>, key: &'static str, default: T) -> Result<T, ConfigError>
+fn parse_or<T: FromStr>(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    default: T,
+) -> Result<T, ConfigError>
 where
     T::Err: fmt::Display,
 {
@@ -186,13 +196,19 @@ mod tests {
     use std::collections::HashMap;
 
     fn cfg(pairs: &[(&str, &str)]) -> Result<Config, ConfigError> {
-        let map: HashMap<String, String> = pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        let map: HashMap<String, String> = pairs
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
         Config::from_lookup(|k| map.get(k).cloned())
     }
 
     #[test]
     fn requires_public_url_and_database() {
-        assert!(matches!(cfg(&[]), Err(ConfigError::Missing("BRAGNAN_PUBLIC_URL"))));
+        assert!(matches!(
+            cfg(&[]),
+            Err(ConfigError::Missing("BRAGNAN_PUBLIC_URL"))
+        ));
         assert!(matches!(
             cfg(&[("BRAGNAN_PUBLIC_URL", "http://localhost:3000")]),
             Err(ConfigError::Missing("DATABASE_URL"))
@@ -205,7 +221,13 @@ mod tests {
             ("BRAGNAN_PUBLIC_URL", "http://example.org"),
             ("DATABASE_URL", "postgres://x"),
         ]);
-        assert!(matches!(err, Err(ConfigError::Invalid { key: "BRAGNAN_PUBLIC_URL", .. })));
+        assert!(matches!(
+            err,
+            Err(ConfigError::Invalid {
+                key: "BRAGNAN_PUBLIC_URL",
+                ..
+            })
+        ));
         let ok = cfg(&[
             ("BRAGNAN_PUBLIC_URL", "http://localhost:3000/"),
             ("DATABASE_URL", "postgres://x"),
