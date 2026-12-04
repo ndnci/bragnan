@@ -1,0 +1,122 @@
+//! Supported provider kinds and their defaults. Models are fetched live from each provider
+//! (`ChatProvider::models`); nothing here claims prices or model lists.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProviderKind {
+    Openai,
+    Anthropic,
+    Gemini,
+    Deepseek,
+    Mistral,
+    Openrouter,
+    /// Any server implementing the OpenAI chat completions API (vLLM, LM Studio, LiteLLM, ...).
+    OpenaiCompatible,
+    Ollama,
+    /// Deterministic offline provider, only available in test/demo mode.
+    Fake,
+}
+
+impl ProviderKind {
+    pub const ALL: [ProviderKind; 9] = [
+        ProviderKind::Openai,
+        ProviderKind::Anthropic,
+        ProviderKind::Gemini,
+        ProviderKind::Deepseek,
+        ProviderKind::Mistral,
+        ProviderKind::Openrouter,
+        ProviderKind::OpenaiCompatible,
+        ProviderKind::Ollama,
+        ProviderKind::Fake,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ProviderKind::Openai => "openai",
+            ProviderKind::Anthropic => "anthropic",
+            ProviderKind::Gemini => "gemini",
+            ProviderKind::Deepseek => "deepseek",
+            ProviderKind::Mistral => "mistral",
+            ProviderKind::Openrouter => "openrouter",
+            ProviderKind::OpenaiCompatible => "openai_compatible",
+            ProviderKind::Ollama => "ollama",
+            ProviderKind::Fake => "fake",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|k| k.as_str() == s)
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            ProviderKind::Openai => "OpenAI",
+            ProviderKind::Anthropic => "Anthropic",
+            ProviderKind::Gemini => "Google Gemini",
+            ProviderKind::Deepseek => "DeepSeek",
+            ProviderKind::Mistral => "Mistral AI",
+            ProviderKind::Openrouter => "OpenRouter",
+            ProviderKind::OpenaiCompatible => "OpenAI-compatible server",
+            ProviderKind::Ollama => "Ollama (local)",
+            ProviderKind::Fake => "Offline test model",
+        }
+    }
+
+    pub fn default_base_url(self) -> Option<&'static str> {
+        match self {
+            ProviderKind::Openai => Some("https://api.openai.com/v1/"),
+            ProviderKind::Anthropic => Some("https://api.anthropic.com/v1/"),
+            ProviderKind::Gemini => Some("https://generativelanguage.googleapis.com/v1beta/"),
+            ProviderKind::Deepseek => Some("https://api.deepseek.com/v1/"),
+            ProviderKind::Mistral => Some("https://api.mistral.ai/v1/"),
+            ProviderKind::Openrouter => Some("https://openrouter.ai/api/v1/"),
+            ProviderKind::Ollama => Some("http://127.0.0.1:11434/v1/"),
+            ProviderKind::OpenaiCompatible | ProviderKind::Fake => None,
+        }
+    }
+
+    pub fn requires_key(self) -> bool {
+        !matches!(
+            self,
+            ProviderKind::Ollama | ProviderKind::OpenaiCompatible | ProviderKind::Fake
+        )
+    }
+
+    /// Whether the base URL may be changed by the user.
+    pub fn custom_base_url(self) -> bool {
+        matches!(self, ProviderKind::OpenaiCompatible | ProviderKind::Ollama)
+    }
+
+    /// Runs on the user's own machine/network (private mode compatible).
+    pub fn is_local(self) -> bool {
+        matches!(self, ProviderKind::Ollama | ProviderKind::Fake)
+    }
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CatalogEntry {
+    pub kind: ProviderKind,
+    pub label: &'static str,
+    pub requires_key: bool,
+    pub custom_base_url: bool,
+    pub default_base_url: Option<&'static str>,
+    pub local: bool,
+}
+
+/// Provider kinds offered in the UI. The fake provider is listed only in test/demo mode.
+pub fn catalog(mode: bragnan_core::config::Mode) -> Vec<CatalogEntry> {
+    ProviderKind::ALL
+        .into_iter()
+        .filter(|k| *k != ProviderKind::Fake || crate::fake::allowed(mode))
+        .map(|kind| CatalogEntry {
+            kind,
+            label: kind.label(),
+            requires_key: kind.requires_key(),
+            custom_base_url: kind.custom_base_url(),
+            default_base_url: kind.default_base_url(),
+            local: kind.is_local(),
+        })
+        .collect()
+}
