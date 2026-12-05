@@ -1158,7 +1158,9 @@
       "label": "Anzeigen",
       "all": "Alle Dateien",
       "favorites": "Favoriten",
-      "trash": "Papierkorb"
+      "trash": "Papierkorb",
+      "sorting": "Sortieren",
+      "sortingCount": "Sortieren ({count})"
     },
     "search": "Nach Name suchen",
     "clearSearch": "Suche löschen",
@@ -1269,7 +1271,88 @@
       "revoke": "Diesen Link widerrufen"
     },
     "path": "Ordnerpfad",
-    "results": "Ergebnisse für „{q}“"
+    "results": "Ergebnisse für „{q}“",
+    "sorting": {
+      "waiting": "{count, plural, one {# Datei kann einsortiert werden} other {# Dateien können einsortiert werden}}",
+      "review": "Ansehen",
+      "suggestions": "Vorschläge",
+      "suggestionsIntro": "Deine Regeln schlagen diese Verschiebungen vor. Nichts wird ohne deine Zustimmung verschoben.",
+      "rules": "Sortierregeln",
+      "intro": "Optional. Regeln sortieren neue Dateien, die außerhalb eines Ordners ankommen: deine Uploads und Dateien von deinem Agenten, Automatisierungen und Konnektoren. Es gilt die erste passende Regel.",
+      "newRule": "Neue Regel",
+      "editRule": "Regel bearbeiten",
+      "empty": "Noch keine Regeln. Dateien bleiben, wo sie ankommen.",
+      "needFolder": "Lege zuerst einen Ordner an: Regeln sortieren Dateien in Ordner.",
+      "enabled": "Regel „{name}“ aktiv",
+      "run": "Vorhandene Dateien sortieren",
+      "ran": "{moved, plural, one {# Datei verschoben} other {# Dateien verschoben}}, {suggested, plural, one {# Vorschlag} other {# Vorschläge}}",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "deleteConfirm": "Regel „{name}“ löschen? Bereits verschobene Dateien bleiben, wo sie sind.",
+      "cancel": "Abbrechen",
+      "check": "Vorschau",
+      "save": "Regel speichern",
+      "fields": {
+        "name": "Name der Regel",
+        "namePlaceholder": "Rechnungen",
+        "when": "Wenn eine neue Datei",
+        "contains": "Name enthält",
+        "extensions": "Endungen",
+        "extensionsPlaceholder": "pdf, docx…",
+        "type": "Typ",
+        "source": "Stammt von",
+        "then": "Dann",
+        "folder": "Ablegen in",
+        "tags": "Schlagwörter hinzufügen",
+        "mode": "Was tun"
+      },
+      "modes": {
+        "suggest": "Vorschlagen",
+        "move": "Sofort verschieben"
+      },
+      "modeHelp": {
+        "suggest": "Du nimmst jede Verschiebung an oder lehnst sie ab.",
+        "move": "Dateien werden sofort verschoben; jede Verschiebung lässt sich rückgängig machen. Liegt eine Kopie schon im Ordner, wird die Datei nur vorgeschlagen."
+      },
+      "types": {
+        "any": "Jeder Typ",
+        "images": "Bilder",
+        "pdf": "PDF",
+        "audio": "Audio",
+        "video": "Video",
+        "text": "Text"
+      },
+      "sources": {
+        "any": "Überall",
+        "upload": "Deine Uploads",
+        "agent": "Dein Agent",
+        "automation": "Automatisierungen",
+        "connector": "Konnektoren",
+        "import": "Importe"
+      },
+      "summary": {
+        "contains": "Name enthält „{text}“"
+      },
+      "preview": {
+        "matches": "{count, plural, =0 {Keine Datei außerhalb von Ordnern passt gerade.} one {# Datei außerhalb von Ordnern passt gerade:} other {# Dateien außerhalb von Ordnern passen gerade:}}",
+        "duplicate": "schon im Ordner",
+        "more": "und {count} weitere"
+      },
+      "moveTo": "„{file}“ nach {folder} verschieben",
+      "movedTo": "„{file}“ → {folder}",
+      "byRule": "Regel „{rule}“",
+      "duplicate": "Derselbe Inhalt liegt dort schon als „{name}“.",
+      "accept": "Verschieben",
+      "dismiss": "Ablehnen",
+      "undo": "Rückgängig",
+      "undone": "Zurückverschoben",
+      "history": "Letzte Verschiebungen",
+      "status": {
+        "applied": "Verschoben",
+        "dismissed": "Abgelehnt",
+        "undone": "Rückgängig gemacht"
+      }
+    }
   },
   "storage": {
     "title": "Wo Dateien gespeichert werden",
@@ -1305,6 +1388,52 @@
       "pathStyleHelp": "Für MinIO und einige andere selbst gehostete Dienste erforderlich.",
       "allowPrivate": "Private Netzwerkadresse erlauben",
       "allowPrivateHelp": "Für einen Speicherserver auf diesem Rechner oder in deinem lokalen Netzwerk."
+    },
+    "migration": {
+      "title": "Dateien in einen anderen Speicher verschieben",
+      "intro": "Dateien werden einzeln kopiert und geprüft und dann auf einmal umgestellt. Die alten Kopien bleiben, bis du sie löschst – du kannst also zurück.",
+      "local": "Festplatte dieses Servers",
+      "removed": "Entfernter Speicher",
+      "history": "Frühere Verschiebungen",
+      "needTwo": "Füge einen weiteren Speicher hinzu und teste ihn, um Dateien dorthin zu verschieben.",
+      "from": "Von",
+      "to": "Nach",
+      "toHelp": "Nur Speicher, deren Test erfolgreich war.",
+      "nothingToMove": "Kein Speicher enthält Dateien",
+      "preview": "Prüfen",
+      "previewResult": "{count, plural, one {# Dateiversion} other {# Dateiversionen}} ({size}) werden kopiert.",
+      "start": "Kopieren starten",
+      "startConfirm": "Kopieren starten? Neue Uploads landen ab jetzt im neuen Speicher.",
+      "current": "Laufende Verschiebung",
+      "route": "{from} → {to}",
+      "progress": "Kopierfortschritt",
+      "copied": "{done} von {total} kopiert ({size} von {totalSize})",
+      "failedCount": "{count, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}",
+      "objects": "{count, plural, one {# Version} other {# Versionen}} · {size}",
+      "status": {
+        "copying": "Wird kopiert",
+        "ready": "Bereit zum Umstellen",
+        "switched": "Umgestellt",
+        "failed": "Einige Kopien fehlgeschlagen",
+        "cancelled": "Abgebrochen",
+        "rolled_back": "Zurückgesetzt",
+        "source_deleted": "Fertig"
+      },
+      "explain": {
+        "copying": "Jede Datei wird kopiert und ihre Prüfsumme kontrolliert. Du kannst dieses Fenster schließen: Der Server macht weiter.",
+        "ready": "Alle Dateien wurden kopiert und geprüft. Beim Umstellen werden alle Dateien auf einmal aus dem neuen Speicher gelesen.",
+        "switched": "Dateien werden jetzt aus dem neuen Speicher gelesen. Lösche die alten Kopien, wenn du sicher bist, oder geh zurück.",
+        "failed": "Einige Dateien konnten nach drei Versuchen nicht kopiert werden. Versuche es erneut oder brich ab."
+      },
+      "retry": "Fehlgeschlagene Dateien erneut versuchen",
+      "cancel": "Abbrechen",
+      "cancelConfirm": "Diese Verschiebung abbrechen? Bereits angelegte Kopien im neuen Speicher werden gelöscht.",
+      "switch": "Jetzt umstellen",
+      "switchConfirm": "Ab jetzt alle Dateien aus dem neuen Speicher lesen?",
+      "rollback": "Zurück",
+      "rollbackConfirm": "Alle Dateien wieder aus dem alten Speicher lesen? Die Kopien im neuen Speicher werden gelöscht.",
+      "deleteSource": "Alte Kopien löschen",
+      "deleteSourceConfirm": "Alle verschobenen Dateien aus „{name}“ löschen? Danach kannst du nicht mehr zurück."
     }
   }
 }

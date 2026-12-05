@@ -1088,6 +1088,11 @@ export type FileLink = Schemas["FileLink"];
 export type StorageUsage = Schemas["StorageUsage"];
 export type StorageBackend = Schemas["StorageBackend"];
 export type NewS3Backend = Schemas["NewS3Backend"];
+export type FileRule = Schemas["FileRule"];
+export type FileRuleInput = Schemas["FileRuleInput"];
+export type FileRulePreview = Schemas["FileRulePreview"];
+export type FileSorting = Schemas["FileOrganizeAction"];
+export type FileSortingDecision = Schemas["FileSortingDecision"];
 
 export type FileQuery = {
   workspace_id?: string;
@@ -1105,6 +1110,8 @@ export const fileKeys = {
   versions: (id: string) => ["files", "versions", id] as const,
   links: (id: string) => ["files", "links", id] as const,
   backends: ["storage-backends"] as const,
+  rules: (ws?: string) => ["files", "rules", ws ?? ""] as const,
+  sorting: (ws?: string) => ["files", "sorting", ws ?? ""] as const,
 };
 
 /** Where a file's bytes are served (same origin, so the session cookie applies). */
@@ -1346,5 +1353,107 @@ export function useActivateStorageBackend() {
 export function useDeleteStorageBackend() {
   return useBackendMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/admin/storage/{id}", { params: { path: { id } } })),
+  );
+}
+
+// ── Storage migrations (S-004) ──────────────────────────────────────────────
+
+export type StorageMigration = Schemas["StorageMigration"];
+export type StorageMigrationRequest = Schemas["StorageMigrationRequest"];
+export type MigrationAction = Schemas["MigrationAction"];
+
+const migrationKeys = { all: ["storage-migrations"] as const };
+
+export function useStorageMigrations() {
+  return useQuery({
+    queryKey: migrationKeys.all,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/storage/migrations")),
+    // Follow a copy in progress.
+    refetchInterval: (q) => (q.state.data?.some((m) => m.status === "copying") ? 3_000 : false),
+  });
+}
+
+export function usePreviewStorageMigration() {
+  return useMutation({
+    mutationFn: (body: StorageMigrationRequest) =>
+      unwrap(api.POST("/api/v1/admin/storage/migrations/preview", { body })),
+  });
+}
+
+export function useStartStorageMigration() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: StorageMigrationRequest) =>
+      unwrap(api.POST("/api/v1/admin/storage/migrations", { body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: migrationKeys.all });
+      void qc.invalidateQueries({ queryKey: fileKeys.backends });
+    },
+  });
+}
+
+export function useMigrationAction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, action }: { id: string; action: MigrationAction }) =>
+      unwrap(
+        api.POST("/api/v1/admin/storage/migrations/{id}/action", {
+          params: { path: { id } },
+          body: { action },
+        }),
+      ),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: migrationKeys.all });
+      void qc.invalidateQueries({ queryKey: fileKeys.backends });
+    },
+  });
+}
+
+// ── Sorting rules (S-005) ───────────────────────────────────────────────────
+
+export function useFileRules(workspace_id?: string) {
+  return useQuery({
+    queryKey: fileKeys.rules(workspace_id),
+    queryFn: () => unwrap(api.GET("/api/v1/files/rules", { params: { query: { workspace_id } } })),
+  });
+}
+
+/** Open suggestions and the latest moves. */
+export function useFileSorting(workspace_id?: string) {
+  return useQuery({
+    queryKey: fileKeys.sorting(workspace_id),
+    queryFn: () => unwrap(api.GET("/api/v1/files/sorting", { params: { query: { workspace_id } } })),
+  });
+}
+
+export function useSaveFileRule() {
+  return useFilesMutation(({ id, ...body }: FileRuleInput & { id?: string }) =>
+    id
+      ? unwrap(api.PUT("/api/v1/files/rules/{id}", { params: { path: { id } }, body }))
+      : unwrap(api.POST("/api/v1/files/rules", { body })),
+  );
+}
+
+export function useDeleteFileRule() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/files/rules/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useRunFileRule() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.POST("/api/v1/files/rules/{id}/run", { params: { path: { id } } })),
+  );
+}
+
+export function usePreviewFileRule() {
+  return useMutation({
+    mutationFn: (body: FileRuleInput) => unwrap(api.POST("/api/v1/files/rules/preview", { body })),
+  });
+}
+
+export function useDecideFileSorting() {
+  return useFilesMutation(({ id, decision }: { id: string; decision: FileSortingDecision }) =>
+    unwrap(api.POST("/api/v1/files/sorting/{id}", { params: { path: { id } }, body: { decision } })),
   );
 }

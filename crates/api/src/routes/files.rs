@@ -1,5 +1,6 @@
-//! Files (S-001..S-003): folders, uploads and versions, the trash, favorites and tags, downloads,
-//! signed URLs, share links, storage usage, and the administrators' storage backends.
+//! Files (S-001..S-005): folders, uploads and versions, the trash, favorites and tags, downloads,
+//! signed URLs, share links, storage usage, sorting rules, and the administrators' storage
+//! backends and migrations.
 //!
 //! - Uploads are the raw request body, streamed to a private staging file (size-limited and
 //!   hashed) before they reach the store.
@@ -19,7 +20,12 @@ use bragnan_files::{
     self as files, Download, File, Folder, Limits, Listing, Patch, Upload, Usage, Version,
     backends::{self, Backend, NewS3},
     links::{self, Created, Link, NewLink, UrlSigner},
-    names, sniff,
+    migrate::{self, Migration, Preview as MigrationPreview, Request as MigrationRequest},
+    names,
+    organize::{
+        self, Action as OrganizeAction, ActionQuery, Preview as RulePreview, Rule, RuleInput, Run as RuleRun,
+    },
+    sniff,
 };
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
@@ -643,4 +649,244 @@ pub async fn delete_backend(
     tx.commit().await.map_err(db_err)?;
     state.files.forget(id);
     Ok(StatusCode::NO_CONTENT)
+}
+
+// ── Storage migrations (S-004) ──────────────────────────────────────────────
+
+#[utoipa::path(get, operation_id = "listStorageMigrations", path = "/api/v1/admin/storage/migrations", tag = "files",
+    responses((status = 200, body = [Migration]), (status = 403, body = Problem)))]
+pub async fn list_migrations(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<Migration>>> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = migrate::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+/// Counts what a migration would copy, after checking both backends.
+#[utoipa::path(post, operation_id = "previewStorageMigration", path = "/api/v1/admin/storage/migrations/preview", tag = "files",
+    request_body = MigrationRequest, responses((status = 200, body = MigrationPreview), (status = 409, body = Problem)))]
+pub async fn preview_migration(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<MigrationRequest>,
+) -> ApiResult<Json<MigrationPreview>> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let p = migrate::preview(&mut tx, &req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(p))
+}
+
+/// Starts copying; new uploads go to the target from now on.
+#[utoipa::path(post, operation_id = "startStorageMigration", path = "/api/v1/admin/storage/migrations", tag = "files",
+    request_body = MigrationRequest, responses((status = 201, body = Migration), (status = 409, body = Problem)))]
+pub async fn start_migration(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<MigrationRequest>,
+) -> ApiResult<(StatusCode, Json<Migration>)> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let m = migrate::start(&mut tx, &req).await?;
+    audit(
+        &mut tx,
+        ctx.scope(),
+        "storage.migration_start",
+        "storage_migration",
+        m.id,
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(m)))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum MigrationAction {
+    /// Point every copied version at the target (when ready).
+    Switch,
+    /// Copy failed items again.
+    Retry,
+    /// Stop before the switch.
+    Cancel,
+    /// After the switch: back to the source.
+    Rollback,
+    /// After the switch: delete the copies on the source. Final.
+    DeleteSource,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct MigrationActionRequest {
+    pub action: MigrationAction,
+}
+
+#[utoipa::path(post, operation_id = "actOnStorageMigration", path = "/api/v1/admin/storage/migrations/{id}/action", tag = "files",
+    params(("id" = Uuid, Path)), request_body = MigrationActionRequest,
+    responses((status = 200, body = Migration), (status = 409, body = Problem)))]
+pub async fn act_on_migration(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<MigrationActionRequest>,
+) -> ApiResult<Json<Migration>> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let (m, action) = match req.action {
+        MigrationAction::Switch => (migrate::switch(&mut tx, id).await, "storage.migration_switch"),
+        MigrationAction::Retry => (migrate::retry(&mut tx, id).await, "storage.migration_retry"),
+        MigrationAction::Cancel => (migrate::cancel(&mut tx, id).await, "storage.migration_cancel"),
+        MigrationAction::Rollback => (migrate::rollback(&mut tx, id).await, "storage.migration_rollback"),
+        MigrationAction::DeleteSource => (
+            migrate::delete_source(&mut tx, id).await,
+            "storage.migration_delete_source",
+        ),
+    };
+    let m = m?;
+    audit(&mut tx, ctx.scope(), action, "storage_migration", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(m))
+}
+
+// ── Sorting rules (S-005) ───────────────────────────────────────────────────
+
+#[derive(Deserialize, IntoParams)]
+pub struct RuleWorkspace {
+    pub workspace_id: Option<Uuid>,
+}
+
+#[utoipa::path(get, operation_id = "listFileRules", path = "/api/v1/files/rules", tag = "files",
+    params(RuleWorkspace), responses((status = 200, body = [Rule])))]
+pub async fn list_rules(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<RuleWorkspace>,
+) -> ApiResult<Json<Vec<Rule>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = organize::list_rules(&mut tx, q.workspace_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+#[utoipa::path(post, operation_id = "createFileRule", path = "/api/v1/files/rules", tag = "files",
+    request_body = RuleInput, responses((status = 201, body = Rule), (status = 422, body = Problem)))]
+pub async fn create_rule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<RuleInput>,
+) -> ApiResult<(StatusCode, Json<Rule>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = organize::create_rule(&mut tx, &req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(r)))
+}
+
+#[utoipa::path(put, operation_id = "updateFileRule", path = "/api/v1/files/rules/{id}", tag = "files",
+    params(("id" = Uuid, Path)), request_body = RuleInput,
+    responses((status = 200, body = Rule), (status = 422, body = Problem)))]
+pub async fn update_rule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RuleInput>,
+) -> ApiResult<Json<Rule>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = organize::update_rule(&mut tx, id, &req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(r))
+}
+
+#[utoipa::path(delete, operation_id = "deleteFileRule", path = "/api/v1/files/rules/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 403, body = Problem)))]
+pub async fn delete_rule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    organize::delete_rule(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// What a rule (saved or not) would sort among the files at the top level now. Changes nothing.
+#[utoipa::path(post, operation_id = "previewFileRule", path = "/api/v1/files/rules/preview", tag = "files",
+    request_body = RuleInput, responses((status = 200, body = RulePreview), (status = 422, body = Problem)))]
+pub async fn preview_rule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<RuleInput>,
+) -> ApiResult<Json<RulePreview>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let p = organize::preview(&mut tx, &req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(p))
+}
+
+/// Runs a rule over the files already at the top level of its workspace.
+#[utoipa::path(post, operation_id = "runFileRule", path = "/api/v1/files/rules/{id}/run", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = RuleRun), (status = 403, body = Problem)))]
+pub async fn run_rule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RuleRun>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = organize::run_rule(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(r))
+}
+
+/// Suggestions waiting for a decision and the latest moves, newest first.
+#[utoipa::path(get, operation_id = "listFileSorting", path = "/api/v1/files/sorting", tag = "files",
+    params(ActionQuery), responses((status = 200, body = [OrganizeAction])))]
+pub async fn list_sorting(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<ActionQuery>,
+) -> ApiResult<Json<Vec<OrganizeAction>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = organize::list_actions(&mut tx, &q).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = FileSortingDecision)]
+pub enum SortingDecision {
+    /// Move the file as suggested.
+    Accept,
+    /// Leave it where it is; the rule will not suggest it again.
+    Dismiss,
+    /// Put a moved file back.
+    Undo,
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = FileSortingDecisionRequest)]
+pub struct SortingDecisionRequest {
+    pub decision: SortingDecision,
+}
+
+#[utoipa::path(post, operation_id = "decideFileSorting", path = "/api/v1/files/sorting/{id}", tag = "files",
+    params(("id" = Uuid, Path)), request_body = SortingDecisionRequest,
+    responses((status = 200, body = OrganizeAction), (status = 409, body = Problem)))]
+pub async fn decide_sorting(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SortingDecisionRequest>,
+) -> ApiResult<Json<OrganizeAction>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = match req.decision {
+        SortingDecision::Accept => organize::accept(&mut tx, id).await?,
+        SortingDecision::Dismiss => organize::dismiss(&mut tx, id).await?,
+        SortingDecision::Undo => organize::undo(&mut tx, id).await?,
+    };
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
 }

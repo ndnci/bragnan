@@ -1,4 +1,4 @@
-//! Files (S-001..S-003): folders, files with versions, favorites and tags, a trash, malware scan
+//! Files (S-001..S-005): folders, files with versions, favorites and tags, a trash, malware scan
 //! state, quotas, expiring share links and short-lived signed URLs.
 //!
 //! - Access follows the workspace: members read, owners/admins/members write, viewers only read
@@ -10,7 +10,9 @@
 
 pub mod backends;
 pub mod links;
+pub mod migrate;
 pub mod names;
+pub mod organize;
 pub mod scan;
 pub mod sniff;
 
@@ -712,6 +714,10 @@ async fn record(
             .await
             .map_err(db_err)?;
             insert_version(&mut tx, id, 1, backend, key, staged, mime).await?;
+            if up.folder_id.is_none() {
+                // Opt-in sorting rules of the workspace (S-005): a suggestion, or a move to undo.
+                organize::on_new_file(&mut tx, id).await?;
+            }
             id
         }
     };

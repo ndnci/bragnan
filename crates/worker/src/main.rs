@@ -77,6 +77,9 @@ async fn serve() -> anyhow::Result<()> {
         stores: stores.clone(),
         clamd: cfg.files.clamav_addr.clone(),
     })
+    .register(bragnan_worker::file_jobs::Migrate {
+        stores: stores.clone(),
+    })
     .register(bragnan_worker::file_jobs::Purge {
         stores: stores.clone(),
         trash_days: cfg.files.trash_days,

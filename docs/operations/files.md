@@ -32,9 +32,41 @@ Give the key the least access it needs: `s3:PutObject`, `s3:GetObject`, `s3:Dele
 buckets.
 
 Then **Test** it. The test writes, reads back and deletes a small object, and records the outcome.
-Only a tested store can be **used for new uploads**. Files already stored stay where they are; the
-migration wizard moves them (S-004). A store can be removed only when it is not in use and holds
-no files.
+Only a tested store can be **used for new uploads**. Files already stored stay where they are
+until you move them. A store can be removed only when it is not in use, holds no files and no
+migration refers to it.
+
+## Moving files to another store
+
+**Settings → Storage → Move files to another storage**:
+
+1. Pick the store to move **from** and the store to move **to**, then **Check**. Bragnan shows how
+   many file versions and bytes will be copied. A bucket must have passed its test.
+2. **Start copying**. If the source was in use for new uploads, the target takes over at once.
+   The worker copies files in the background and checks each copy (checksum and size). You can
+   close the page; progress is kept.
+3. When every file is copied the migration is **Ready to switch**. If some copies failed, **Retry**
+   them or **Cancel** (copies already made on the target are deleted).
+4. **Switch now** makes Bragnan read every file from the target. Files added during the copy are
+   copied first. The old copies are kept, so **Roll back** returns to the source at any time.
+5. Once you are satisfied, **Delete old copies**. This cannot be undone.
+
+Only one migration can run at a time. Keep a backup of both stores until the old copies are deleted.
+
+## Sorting rules
+
+**Files → Sorting** lets each workspace sort new files automatically. It is off until someone
+writes a rule. A rule says which files it is for (name contains, extensions, type, where the file
+comes from: your uploads, the agent, automations, connectors, imports), which folder they go to and
+which tags to add, and whether to **suggest** the move or **move at once**.
+
+- Rules apply to files that arrive outside any folder. The first matching rule applies.
+- **Preview** shows which files outside folders a rule would match now. **Sort existing files**
+  runs a saved rule over them.
+- Suggestions wait in Files → Sorting (and a banner in All files) until someone moves or dismisses
+  them. Each move appears under Recent moves with **Undo**.
+- A file whose copy is already in the target folder is only suggested, never moved, so duplicates
+  stay visible.
 
 ## Background jobs
 
@@ -43,6 +75,8 @@ The worker runs:
 - `files.purge` every 15 minutes: deletes trash older than `BRAGNAN_TRASH_DAYS`, then deletes the
   stored objects nothing points at any more. Failures are retried with backoff (up to a day apart)
   and logged without secrets.
+- `files.migrate` every minute: copies up to 25 files of the open migration at a time, for at most
+  50 seconds per run.
 - `files.scan` every minute when `BRAGNAN_CLAMAV_ADDR` is set: scans pending versions (20 at a
   time). If clamd is unreachable, files stay pending and the job tries again. Infected files are
   quarantined and their owner is notified.

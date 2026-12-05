@@ -1342,9 +1342,77 @@ async fn files_upload_download_share_and_storage_admin() {
         tb["last_test_ok"], false,
         "a private endpoint is refused by the egress guard"
     );
+    // Moving files there is refused until it passes its test.
+    let (s, _, m) = call(&app, get("/api/v1/admin/storage/migrations")).await;
+    assert_eq!((s, m), (StatusCode::OK, json!([])));
+    let local = b[0]["id"].as_str().unwrap();
+    let (s, _, p) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/admin/storage/migrations/preview",
+            json!({ "source_id": local, "target_id": sid }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "{p}");
     let (s, _, _) = call(
         &app,
         send("DELETE", &format!("/api/v1/admin/storage/{sid}"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+
+    // Sorting rules: opt-in, previewed, applied to new top-level files, undone.
+    let (s, _, e) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/files/rules",
+            json!({ "name": "Empty", "target_folder_id": fid }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{e}");
+    let rule = json!({ "name": "Text", "mode": "move", "extensions": ["md"], "target_folder_id": fid, "add_tags": ["notes"] });
+    let (s, _, p) = call(&app, send("POST", "/api/v1/files/rules/preview", rule.clone())).await;
+    assert_eq!((s, p["total"].as_u64()), (StatusCode::OK, Some(0)), "{p}");
+    let (s, _, r) = call(&app, send("POST", "/api/v1/files/rules", rule)).await;
+    assert_eq!(s, StatusCode::CREATED, "{r}");
+    let (_, _, rules) = call(&app, get("/api/v1/files/rules")).await;
+    assert_eq!(rules.as_array().unwrap().len(), 1);
+    let (_, _, md) = call(&app, put_bytes("/api/v1/files/upload?name=todo.md", b"- milk")).await;
+    assert_eq!(md["folder_id"].as_str(), Some(fid), "{md}");
+    assert_eq!(md["tags"], json!(["notes"]));
+    let (_, _, sorted) = call(&app, get("/api/v1/files/sorting?status=applied")).await;
+    let action = sorted[0]["id"].as_str().unwrap().to_owned();
+    let (s, _, a) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/files/sorting/{action}"),
+            json!({ "decision": "undo" }),
+        ),
+    )
+    .await;
+    assert_eq!((s, a["status"].as_str()), (StatusCode::OK, Some("undone")), "{a}");
+    let (s, _, a) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/files/sorting/{action}"),
+            json!({ "decision": "undo" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "{a}");
+    let (s, _, _) = call(
+        &app,
+        send(
+            "DELETE",
+            &format!("/api/v1/files/rules/{}", r["id"].as_str().unwrap()),
+            json!({}),
+        ),
     )
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);

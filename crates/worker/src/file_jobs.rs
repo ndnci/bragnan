@@ -9,6 +9,7 @@ use time::OffsetDateTime;
 
 pub const SCAN_KIND: &str = "files.scan";
 pub const PURGE_KIND: &str = "files.purge";
+pub const MIGRATE_KIND: &str = "files.migrate";
 
 pub struct Scan {
     pub stores: Arc<Stores>,
@@ -30,6 +31,39 @@ impl Handler for Scan {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             if n > 0 {
                 tracing::info!(scanned = n, "files scanned");
+            }
+            Ok(())
+        })
+    }
+}
+
+/// Copies the objects of storage migrations, in batches, for up to about 50 seconds per run.
+pub struct Migrate {
+    pub stores: Arc<Stores>,
+}
+
+impl Handler for Migrate {
+    fn kind(&self) -> &'static str {
+        MIGRATE_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let stores = self.stores.clone();
+        Box::pin(async move {
+            let started = std::time::Instant::now();
+            let mut total = bragnan_files::migrate::Progress::default();
+            while started.elapsed() < std::time::Duration::from_secs(50) {
+                let p = bragnan_files::migrate::copy_batch(ctx.db().system(), &stores, 25)
+                    .await
+                    .map_err(|e| JobError::Retryable(e.to_string()))?;
+                total.copied += p.copied;
+                total.failed += p.failed;
+                if p.copied == 0 && p.failed == 0 {
+                    break;
+                }
+            }
+            if total.copied + total.failed > 0 {
+                tracing::info!(copied = total.copied, failed = total.failed, "storage migration");
             }
             Ok(())
         })

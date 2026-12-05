@@ -46,8 +46,25 @@ MinIO…), without new infrastructure for small installs.
 - Every tenant has a local backend. An administrator can add S3 backends. One backend is
   **active**: new uploads go there; existing files stay where they are. An S3 backend must pass a
   **test** (write, read back, delete a probe object) before it can become active. A backend can be
-  removed only when it is inactive and holds nothing. Moving existing files between backends is the
-  migration wizard (S-004).
+  removed only when it is inactive and holds nothing, and no open migration refers to it.
+
+### Migrating between backends
+- An administrator moves every file version of one backend to another with a **migration**. At most
+  one migration is open per tenant (unique partial index). A migration toward an S3 backend needs a
+  passed test. If the source was the active backend, the target becomes active when copying starts,
+  so new uploads already land on the target.
+- A database function writes the **manifest**: one item per version stored on the source. The
+  worker job `files.migrate` copies items in batches: read from the source, stage, check the SHA-256
+  against the recorded one, write to the target, then read the size back. Each item is tried up
+  to 3 times; failures are kept with their (secret-free) error.
+- When every item is verified the migration is **ready**. **Switch** is one transaction: versions
+  added since the manifest are appended first (the migration then goes back to copying); otherwise
+  every `file_versions` row moves to the target, and target copies of versions deleted meanwhile are
+  queued as orphans. Nothing on the source is deleted at that point.
+- **Rollback** (after a switch) points the versions back at the source, which still has every
+  object, and queues the target copies for deletion. **Cancel** and **retry** work the same way
+  before the switch. **Delete old copies** queues the source objects for the purge job, which skips
+  any object still referenced. Every action is audited.
 
 ### Serving files safely
 - The content type is **sniffed from the bytes**, never taken from the client. The name's extension
@@ -69,6 +86,22 @@ MinIO…), without new infrastructure for small installs.
 - **Signed URLs**: a short-lived (5 minutes) HMAC over file, version, expiry and disposition, for
   clients that cannot send credentials (a media player, a new tab). The key is an instance key
   sealed by the vault. A URL is issued only after the caller's access is checked.
+
+### Sorting rules
+- Opt-in: a workspace has no rule until a member writes one. Rules (`file_rules`) belong to a
+  workspace and follow its roles (viewers read them). A rule matches on a name fragment,
+  extensions, a detected-type prefix and the provenance source; every given condition must hold
+  and at least one is required. It names a target folder of the same workspace and tags to add.
+- Rules only look at files at the **top level** of the workspace: a file someone put in a folder
+  stays there. They run in the transaction that records a new file (the first enabled matching
+  rule wins), or on demand over the files already at the top level. A preview shows what a rule,
+  saved or not, would match now.
+- Mode `suggest` records a suggestion; mode `move` moves at once. Each one is a row of
+  `file_organize_actions` with where the file was, its old name, the name it got (numbered on a
+  clash) and the tags actually added, so **undo** restores the folder, the name and the tags, and
+  refuses if the file has been moved since. A file whose content (SHA-256) already sits in the
+  target folder is never moved automatically: it becomes a suggestion naming the copy. A dismissed
+  or undone move is not proposed again by the same rule.
 
 ## Consequences
 - Small installs need nothing beyond the data directory. Larger ones point new uploads at a

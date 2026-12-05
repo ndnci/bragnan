@@ -45,7 +45,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { Card, Empty, useNotify } from "../ui";
-import { formatBytes, previewKind } from "./format";
+import { folderPaths, formatBytes, previewKind } from "./format";
 import { FileBadges, FileIcon } from "./Rows";
 
 /** One file: preview, name, folder and tags, versions and share links. */
@@ -165,23 +165,10 @@ function Details({
   const errors = fieldErrors(update.error, tc);
 
   // Full paths ("Docs / Inner") for the folder picker.
-  const options = useMemo(() => {
-    const all = folders.data ?? [];
-    const byId = new Map(all.map((d) => [d.id, d]));
-    const path = (id: string): string => {
-      const parts: string[] = [];
-      let cur = byId.get(id);
-      for (let i = 0; cur && i < 64; i += 1) {
-        parts.unshift(cur.name);
-        cur = cur.parent_id ? byId.get(cur.parent_id) : undefined;
-      }
-      return parts.join(" / ");
-    };
-    return [
-      { value: "", label: t("root") },
-      ...all.map((d) => ({ value: d.id, label: path(d.id) })).sort((a, b) => a.label.localeCompare(b.label)),
-    ];
-  }, [folders.data, t]);
+  const options = useMemo(
+    () => [{ value: "", label: t("root") }, ...folderPaths(folders.data ?? [])],
+    [folders.data, t],
+  );
 
   const dirty =
     name.trim() !== f.name || folder !== (f.folder_id ?? "") || tags.join("\u0000") !== f.tags.join("\u0000");

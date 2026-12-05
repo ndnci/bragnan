@@ -1158,7 +1158,9 @@
       "label": "Mostrar",
       "all": "Todos los archivos",
       "favorites": "Favoritos",
-      "trash": "Papelera"
+      "trash": "Papelera",
+      "sorting": "Orden",
+      "sortingCount": "Orden ({count})"
     },
     "search": "Buscar por nombre",
     "clearSearch": "Borrar la búsqueda",
@@ -1269,7 +1271,88 @@
       "revoke": "Revocar este enlace"
     },
     "path": "Ruta de la carpeta",
-    "results": "Resultados para «{q}»"
+    "results": "Resultados para «{q}»",
+    "sorting": {
+      "waiting": "{count, plural, one {# archivo se puede ordenar} other {# archivos se pueden ordenar}}",
+      "review": "Ver",
+      "suggestions": "Sugerencias",
+      "suggestionsIntro": "Tus reglas proponen estos movimientos. Nada se mueve sin tu aprobación.",
+      "rules": "Reglas de orden",
+      "intro": "Opcional. Las reglas ordenan los archivos nuevos que llegan fuera de cualquier carpeta: tus subidas y los archivos de tu agente, automatizaciones y conectores. Se aplica la primera regla que coincide.",
+      "newRule": "Nueva regla",
+      "editRule": "Editar regla",
+      "empty": "Aún no hay reglas. Los archivos se quedan donde llegan.",
+      "needFolder": "Crea primero una carpeta: las reglas mueven archivos a carpetas.",
+      "enabled": "Regla «{name}» activa",
+      "run": "Ordenar archivos existentes",
+      "ran": "{moved, plural, one {# archivo movido} other {# archivos movidos}}, {suggested, plural, one {# sugerencia} other {# sugerencias}}",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "deleteConfirm": "¿Eliminar la regla «{name}»? Los archivos ya movidos se quedan donde están.",
+      "cancel": "Cancelar",
+      "check": "Vista previa",
+      "save": "Guardar regla",
+      "fields": {
+        "name": "Nombre de la regla",
+        "namePlaceholder": "Facturas",
+        "when": "Cuando un archivo nuevo",
+        "contains": "Su nombre contiene",
+        "extensions": "Extensiones",
+        "extensionsPlaceholder": "pdf, docx…",
+        "type": "Tipo",
+        "source": "Viene de",
+        "then": "Entonces",
+        "folder": "Ponerlo en",
+        "tags": "Añadir etiquetas",
+        "mode": "Qué hacer"
+      },
+      "modes": {
+        "suggest": "Sugerir",
+        "move": "Mover enseguida"
+      },
+      "modeHelp": {
+        "suggest": "Aceptas o descartas cada movimiento.",
+        "move": "Los archivos se mueven enseguida; cada movimiento se puede deshacer. Un archivo cuya copia ya está en la carpeta solo se sugiere."
+      },
+      "types": {
+        "any": "Cualquier tipo",
+        "images": "Imágenes",
+        "pdf": "PDF",
+        "audio": "Audio",
+        "video": "Vídeo",
+        "text": "Texto"
+      },
+      "sources": {
+        "any": "Cualquier origen",
+        "upload": "Tus subidas",
+        "agent": "Tu agente",
+        "automation": "Automatizaciones",
+        "connector": "Conectores",
+        "import": "Importaciones"
+      },
+      "summary": {
+        "contains": "El nombre contiene «{text}»"
+      },
+      "preview": {
+        "matches": "{count, plural, =0 {Ningún archivo fuera de carpetas coincide ahora.} one {# archivo fuera de carpetas coincide ahora:} other {# archivos fuera de carpetas coinciden ahora:}}",
+        "duplicate": "ya está en la carpeta",
+        "more": "y {count} más"
+      },
+      "moveTo": "Mover «{file}» a {folder}",
+      "movedTo": "«{file}» → {folder}",
+      "byRule": "Regla «{rule}»",
+      "duplicate": "El mismo contenido ya está allí como «{name}».",
+      "accept": "Mover",
+      "dismiss": "Descartar",
+      "undo": "Deshacer",
+      "undone": "Devuelto a su sitio",
+      "history": "Movimientos recientes",
+      "status": {
+        "applied": "Movido",
+        "dismissed": "Descartado",
+        "undone": "Deshecho"
+      }
+    }
   },
   "storage": {
     "title": "Dónde se guardan los archivos",
@@ -1305,6 +1388,52 @@
       "pathStyleHelp": "Necesario para MinIO y otros servicios autoalojados.",
       "allowPrivate": "Permitir una dirección de red privada",
       "allowPrivateHelp": "Para un servidor de almacenamiento en esta máquina o tu red local."
+    },
+    "migration": {
+      "title": "Mover archivos a otro almacenamiento",
+      "intro": "Los archivos se copian y verifican uno a uno y luego se cambian de golpe. Las copias antiguas se quedan hasta que las borres, así que puedes volver atrás.",
+      "local": "Disco de este servidor",
+      "removed": "Almacenamiento eliminado",
+      "history": "Movimientos anteriores",
+      "needTwo": "Añade y prueba otro almacenamiento para mover archivos allí.",
+      "from": "Desde",
+      "to": "Hacia",
+      "toHelp": "Solo almacenamientos que superaron su prueba.",
+      "nothingToMove": "Ningún almacenamiento contiene archivos",
+      "preview": "Comprobar",
+      "previewResult": "Se copiarán {count, plural, one {# versión de archivo} other {# versiones de archivos}} ({size}).",
+      "start": "Empezar a copiar",
+      "startConfirm": "¿Empezar a copiar? Las nuevas subidas irán al nuevo almacenamiento a partir de ahora.",
+      "current": "Movimiento en curso",
+      "route": "{from} → {to}",
+      "progress": "Progreso de la copia",
+      "copied": "{done} de {total} copiados ({size} de {totalSize})",
+      "failedCount": "{count, plural, one {# fallido} other {# fallidos}}",
+      "objects": "{count, plural, one {# versión} other {# versiones}} · {size}",
+      "status": {
+        "copying": "Copiando",
+        "ready": "Listo para cambiar",
+        "switched": "Cambiado",
+        "failed": "Algunas copias fallaron",
+        "cancelled": "Cancelado",
+        "rolled_back": "Revertido",
+        "source_deleted": "Terminado"
+      },
+      "explain": {
+        "copying": "Cada archivo se copia y se verifica su suma de comprobación. Puedes cerrar esta ventana: el servidor continúa.",
+        "ready": "Todos los archivos se copiaron y verificaron. Al cambiar, todos los archivos se leen del nuevo almacenamiento a la vez.",
+        "switched": "Los archivos se leen ahora del nuevo almacenamiento. Borra las copias antiguas cuando estés seguro, o vuelve atrás.",
+        "failed": "Algunos archivos no se pudieron copiar tras tres intentos. Reinténtalo o cancela."
+      },
+      "retry": "Reintentar los archivos fallidos",
+      "cancel": "Cancelar",
+      "cancelConfirm": "¿Cancelar este movimiento? Se borrarán las copias ya hechas en el nuevo almacenamiento.",
+      "switch": "Cambiar ahora",
+      "switchConfirm": "¿Leer a partir de ahora todos los archivos del nuevo almacenamiento?",
+      "rollback": "Volver atrás",
+      "rollbackConfirm": "¿Leer de nuevo todos los archivos del almacenamiento antiguo? Se borrarán las copias del nuevo almacenamiento.",
+      "deleteSource": "Borrar las copias antiguas",
+      "deleteSourceConfirm": "¿Borrar de «{name}» todos los archivos movidos? Ya no podrás volver atrás."
     }
   }
 }

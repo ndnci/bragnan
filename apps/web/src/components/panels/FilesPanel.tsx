@@ -23,20 +23,22 @@ import {
   useCreateFolder,
   useEmptyTrash,
   useFiles,
+  useFileSorting,
   useStorageUsage,
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
+import { Sorting } from "./files/Sorting";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify } from "./ui";
 
-type View = "all" | "favorites" | "trash";
+type View = "all" | "favorites" | "trash" | "sorting";
 
 type Upload = { key: string; name: string; progress: number; error?: string };
 
-/** Files (S-002/S-003): folders, uploads, versions, favorites and tags, the trash and share links. */
+/** Files (S-002/S-003/S-005): folders, uploads, versions, favorites and tags, the trash, share links and sorting rules. */
 export default function FilesPanel() {
   const t = useTranslations("files");
   const focus = useUi((s) => s.focusFile);
@@ -51,10 +53,14 @@ export default function FilesPanel() {
       ? { trash: true }
       : view === "favorites"
         ? { favorites: true }
-        : q
-          ? { q }
-          : { folder_id: folder };
+        : view === "sorting"
+          ? {}
+          : q
+            ? { q }
+            : { folder_id: folder };
   const list = useFiles(query);
+  const sorting = useFileSorting(list.data?.workspace_id);
+  const suggestions = sorting.data?.filter((a) => a.status === "suggested").length ?? 0;
 
   if (focus) {
     return (
@@ -93,6 +99,10 @@ export default function FilesPanel() {
               { value: "all", label: t("views.all") },
               { value: "favorites", label: t("views.favorites") },
               { value: "trash", label: t("views.trash") },
+              {
+                value: "sorting",
+                label: suggestions > 0 ? t("views.sortingCount", { count: suggestions }) : t("views.sorting"),
+              },
             ]}
             aria-label={t("views.label")}
           />
@@ -123,6 +133,15 @@ export default function FilesPanel() {
           {view === "trash" && <EmptyTrash disabled={!!empty} workspace={listing?.workspace_id} />}
         </div>
 
+        {view === "all" && !q && !folder && suggestions > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-xs">
+            <span>{t("sorting.waiting", { count: suggestions })}</span>
+            <Button size="xs" variant="light" color="accent" onClick={() => setView("sorting")}>
+              {t("sorting.review")}
+            </Button>
+          </div>
+        )}
+
         {inFolder && listing && (
           <nav aria-label={t("path")}>
             <Breadcrumbs separator="›" separatorMargin={6} className="text-sm">
@@ -139,33 +158,40 @@ export default function FilesPanel() {
           </nav>
         )}
 
-        <DropZone folder={inFolder ? folder : undefined} workspace={listing?.workspace_id} enabled={inFolder}>
-          {!listing ? (
-            <Loader color="accent" size="sm" />
-          ) : empty ? (
-            <Empty>
-              {t(
-                view === "trash"
-                  ? "emptyTrash"
-                  : view === "favorites"
-                    ? "emptyFavorites"
-                    : q
-                      ? "noMatch"
-                      : "empty",
-              )}
-            </Empty>
-          ) : (
-            <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
-              {listing.folders.map((f) => (
-                <FolderRow key={f.id} folder={f} trash={view === "trash"} onOpen={() => setFolder(f.id)} />
-              ))}
-              {listing.files.map((f) => (
-                <FileRow key={f.id} file={f} trash={view === "trash"} onOpen={() => setFocus(f.id)} />
-              ))}
-            </ul>
-          )}
-        </DropZone>
+        {view === "sorting" ? null : (
+          <DropZone
+            folder={inFolder ? folder : undefined}
+            workspace={listing?.workspace_id}
+            enabled={inFolder}
+          >
+            {!listing ? (
+              <Loader color="accent" size="sm" />
+            ) : empty ? (
+              <Empty>
+                {t(
+                  view === "trash"
+                    ? "emptyTrash"
+                    : view === "favorites"
+                      ? "emptyFavorites"
+                      : q
+                        ? "noMatch"
+                        : "empty",
+                )}
+              </Empty>
+            ) : (
+              <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
+                {listing.folders.map((f) => (
+                  <FolderRow key={f.id} folder={f} trash={view === "trash"} onOpen={() => setFolder(f.id)} />
+                ))}
+                {listing.files.map((f) => (
+                  <FileRow key={f.id} file={f} trash={view === "trash"} onOpen={() => setFocus(f.id)} />
+                ))}
+              </ul>
+            )}
+          </DropZone>
+        )}
       </Card>
+      {view === "sorting" && <Sorting workspace={listing?.workspace_id} />}
       <UsageBar />
     </div>
   );

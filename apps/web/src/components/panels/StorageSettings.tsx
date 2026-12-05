@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatBytes } from "./files/format";
+import { StorageMigration } from "./StorageMigration";
 import { Card, useNotify } from "./ui";
 
 /** Settings → Storage: your usage, and for administrators where files are stored (S-001). */
@@ -27,6 +28,7 @@ export function StorageSettings() {
     <div className="flex flex-col gap-4">
       <UsageCard />
       {admin && <Backends />}
+      {admin && <Migration />}
     </div>
   );
 }
@@ -58,6 +60,11 @@ function UsageCard() {
       </div>
     </Card>
   );
+}
+
+function Migration() {
+  const list = useStorageBackends(true);
+  return list.data ? <StorageMigration backends={list.data} /> : null;
 }
 
 function Backends() {

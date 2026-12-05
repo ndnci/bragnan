@@ -1158,7 +1158,9 @@
       "label": "Show",
       "all": "All files",
       "favorites": "Favorites",
-      "trash": "Trash"
+      "trash": "Trash",
+      "sorting": "Sorting",
+      "sortingCount": "Sorting ({count})"
     },
     "search": "Search by name",
     "clearSearch": "Clear the search",
@@ -1269,7 +1271,88 @@
       "revoke": "Revoke this link"
     },
     "path": "Folder path",
-    "results": "Results for “{q}”"
+    "results": "Results for “{q}”",
+    "sorting": {
+      "waiting": "{count, plural, one {# file could be sorted} other {# files could be sorted}}",
+      "review": "Review",
+      "suggestions": "Suggestions",
+      "suggestionsIntro": "Your rules propose these moves. Nothing moves until you accept.",
+      "rules": "Sorting rules",
+      "intro": "Optional. Rules sort new files that arrive outside any folder: uploads, and files from your agent, automations and connectors. The first matching rule applies.",
+      "newRule": "New rule",
+      "editRule": "Edit rule",
+      "empty": "No rules yet. Files stay where they arrive.",
+      "needFolder": "Create a folder first: rules sort files into folders.",
+      "enabled": "Rule “{name}” on",
+      "run": "Sort existing files",
+      "ran": "{moved, plural, one {# file moved} other {# files moved}}, {suggested, plural, one {# suggestion} other {# suggestions}}",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete the rule “{name}”? Files it already moved stay where they are.",
+      "cancel": "Cancel",
+      "check": "Preview",
+      "save": "Save rule",
+      "fields": {
+        "name": "Rule name",
+        "namePlaceholder": "Invoices",
+        "when": "When a new file",
+        "contains": "Name contains",
+        "extensions": "Extensions",
+        "extensionsPlaceholder": "pdf, docx…",
+        "type": "Type",
+        "source": "Comes from",
+        "then": "Then",
+        "folder": "Put it in",
+        "tags": "Add tags",
+        "mode": "What to do"
+      },
+      "modes": {
+        "suggest": "Suggest",
+        "move": "Move at once"
+      },
+      "modeHelp": {
+        "suggest": "You accept or dismiss each move.",
+        "move": "Files move right away; you can undo each move. A file whose copy is already in the folder is only suggested."
+      },
+      "types": {
+        "any": "Any type",
+        "images": "Images",
+        "pdf": "PDF",
+        "audio": "Audio",
+        "video": "Video",
+        "text": "Text"
+      },
+      "sources": {
+        "any": "Anywhere",
+        "upload": "Your uploads",
+        "agent": "Your agent",
+        "automation": "Automations",
+        "connector": "Connectors",
+        "import": "Imports"
+      },
+      "summary": {
+        "contains": "Name contains “{text}”"
+      },
+      "preview": {
+        "matches": "{count, plural, =0 {No file outside folders matches now.} one {# file outside folders matches now:} other {# files outside folders match now:}}",
+        "duplicate": "already in the folder",
+        "more": "and {count} more"
+      },
+      "moveTo": "Move “{file}” to {folder}",
+      "movedTo": "“{file}” → {folder}",
+      "byRule": "Rule “{rule}”",
+      "duplicate": "The same content is already there as “{name}”.",
+      "accept": "Move",
+      "dismiss": "Dismiss",
+      "undo": "Undo",
+      "undone": "Moved back",
+      "history": "Recent moves",
+      "status": {
+        "applied": "Moved",
+        "dismissed": "Dismissed",
+        "undone": "Undone"
+      }
+    }
   },
   "storage": {
     "title": "Where files are stored",
@@ -1305,6 +1388,52 @@
       "pathStyleHelp": "Needed by MinIO and some other self-hosted services.",
       "allowPrivate": "Allow a private network address",
       "allowPrivateHelp": "For a storage server on this machine or your local network."
+    },
+    "migration": {
+      "title": "Move files to another storage",
+      "intro": "Files are copied and checked one by one, then switched at once. The old copies stay until you delete them, so you can go back.",
+      "local": "This server's disk",
+      "removed": "Removed storage",
+      "history": "Earlier moves",
+      "needTwo": "Add and test another storage to move files there.",
+      "from": "From",
+      "to": "To",
+      "toHelp": "Only storages that passed their test.",
+      "nothingToMove": "No storage holds files",
+      "preview": "Check",
+      "previewResult": "{count, plural, one {# file version} other {# file versions}} ({size}) will be copied.",
+      "start": "Start copying",
+      "startConfirm": "Start copying? New uploads go to the new storage from now on.",
+      "current": "Current move",
+      "route": "{from} → {to}",
+      "progress": "Copy progress",
+      "copied": "{done} of {total} copied ({size} of {totalSize})",
+      "failedCount": "{count, plural, one {# failed} other {# failed}}",
+      "objects": "{count, plural, one {# version} other {# versions}} · {size}",
+      "status": {
+        "copying": "Copying",
+        "ready": "Ready to switch",
+        "switched": "Switched",
+        "failed": "Some copies failed",
+        "cancelled": "Cancelled",
+        "rolled_back": "Rolled back",
+        "source_deleted": "Done"
+      },
+      "explain": {
+        "copying": "Each file is copied and its checksum verified. You can close this window: the server keeps going.",
+        "ready": "Every file was copied and verified. Switching makes every file read from the new storage at once.",
+        "switched": "Files are now read from the new storage. Delete the old copies when you are sure, or go back.",
+        "failed": "Some files could not be copied after three attempts. Retry them, or cancel."
+      },
+      "retry": "Retry failed files",
+      "cancel": "Cancel",
+      "cancelConfirm": "Cancel this move? Copies already made on the new storage will be deleted.",
+      "switch": "Switch now",
+      "switchConfirm": "Read every file from the new storage from now on?",
+      "rollback": "Go back",
+      "rollbackConfirm": "Read every file from the old storage again? Copies on the new storage will be deleted.",
+      "deleteSource": "Delete old copies",
+      "deleteSourceConfirm": "Delete every moved file from “{name}”? You will not be able to go back."
     }
   }
 }

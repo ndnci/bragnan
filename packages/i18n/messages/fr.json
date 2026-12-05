@@ -1158,7 +1158,9 @@
       "label": "Afficher",
       "all": "Tous les fichiers",
       "favorites": "Favoris",
-      "trash": "Corbeille"
+      "trash": "Corbeille",
+      "sorting": "Rangement",
+      "sortingCount": "Rangement ({count})"
     },
     "search": "Rechercher par nom",
     "clearSearch": "Effacer la recherche",
@@ -1269,7 +1271,88 @@
       "revoke": "Révoquer ce lien"
     },
     "path": "Chemin du dossier",
-    "results": "Résultats pour « {q} »"
+    "results": "Résultats pour « {q} »",
+    "sorting": {
+      "waiting": "{count, plural, one {# fichier peut être rangé} other {# fichiers peuvent être rangés}}",
+      "review": "Voir",
+      "suggestions": "Suggestions",
+      "suggestionsIntro": "Vos règles proposent ces déplacements. Rien ne bouge sans votre accord.",
+      "rules": "Règles de rangement",
+      "intro": "Facultatif. Les règles rangent les nouveaux fichiers qui arrivent hors de tout dossier : vos envois, et les fichiers de votre agent, des automatisations et des connecteurs. La première règle qui correspond s’applique.",
+      "newRule": "Nouvelle règle",
+      "editRule": "Modifier la règle",
+      "empty": "Aucune règle. Les fichiers restent là où ils arrivent.",
+      "needFolder": "Créez d’abord un dossier : les règles rangent les fichiers dans des dossiers.",
+      "enabled": "Règle « {name} » active",
+      "run": "Ranger les fichiers existants",
+      "ran": "{moved, plural, one {# fichier déplacé} other {# fichiers déplacés}}, {suggested, plural, one {# suggestion} other {# suggestions}}",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer la règle « {name} » ? Les fichiers déjà déplacés restent où ils sont.",
+      "cancel": "Annuler",
+      "check": "Aperçu",
+      "save": "Enregistrer la règle",
+      "fields": {
+        "name": "Nom de la règle",
+        "namePlaceholder": "Factures",
+        "when": "Quand un nouveau fichier",
+        "contains": "Son nom contient",
+        "extensions": "Extensions",
+        "extensionsPlaceholder": "pdf, docx…",
+        "type": "Type",
+        "source": "Provient de",
+        "then": "Alors",
+        "folder": "Le mettre dans",
+        "tags": "Ajouter des étiquettes",
+        "mode": "Que faire"
+      },
+      "modes": {
+        "suggest": "Suggérer",
+        "move": "Déplacer aussitôt"
+      },
+      "modeHelp": {
+        "suggest": "Vous acceptez ou refusez chaque déplacement.",
+        "move": "Les fichiers sont déplacés tout de suite ; chaque déplacement peut être annulé. Un fichier dont une copie est déjà dans le dossier est seulement suggéré."
+      },
+      "types": {
+        "any": "Tous les types",
+        "images": "Images",
+        "pdf": "PDF",
+        "audio": "Audio",
+        "video": "Vidéo",
+        "text": "Texte"
+      },
+      "sources": {
+        "any": "N’importe où",
+        "upload": "Vos envois",
+        "agent": "Votre agent",
+        "automation": "Automatisations",
+        "connector": "Connecteurs",
+        "import": "Imports"
+      },
+      "summary": {
+        "contains": "Le nom contient « {text} »"
+      },
+      "preview": {
+        "matches": "{count, plural, =0 {Aucun fichier hors dossier ne correspond pour l’instant.} one {# fichier hors dossier correspond :} other {# fichiers hors dossier correspondent :}}",
+        "duplicate": "déjà dans le dossier",
+        "more": "et {count} de plus"
+      },
+      "moveTo": "Déplacer « {file} » vers {folder}",
+      "movedTo": "« {file} » → {folder}",
+      "byRule": "Règle « {rule} »",
+      "duplicate": "Le même contenu y est déjà sous le nom « {name} ».",
+      "accept": "Déplacer",
+      "dismiss": "Ignorer",
+      "undo": "Annuler",
+      "undone": "Remis à sa place",
+      "history": "Déplacements récents",
+      "status": {
+        "applied": "Déplacé",
+        "dismissed": "Ignoré",
+        "undone": "Annulé"
+      }
+    }
   },
   "storage": {
     "title": "Où sont stockés les fichiers",
@@ -1305,6 +1388,52 @@
       "pathStyleHelp": "Nécessaire pour MinIO et certains autres services auto-hébergés.",
       "allowPrivate": "Autoriser une adresse de réseau privé",
       "allowPrivateHelp": "Pour un serveur de stockage sur cette machine ou votre réseau local."
+    },
+    "migration": {
+      "title": "Déplacer les fichiers vers un autre stockage",
+      "intro": "Les fichiers sont copiés et vérifiés un par un, puis basculés d’un coup. Les anciennes copies restent jusqu’à ce que vous les supprimiez : vous pouvez revenir en arrière.",
+      "local": "Disque de ce serveur",
+      "removed": "Stockage retiré",
+      "history": "Déplacements précédents",
+      "needTwo": "Ajoutez et testez un autre stockage pour y déplacer des fichiers.",
+      "from": "De",
+      "to": "Vers",
+      "toHelp": "Seulement les stockages dont le test a réussi.",
+      "nothingToMove": "Aucun stockage ne contient de fichiers",
+      "preview": "Vérifier",
+      "previewResult": "{count, plural, one {# version de fichier} other {# versions de fichiers}} ({size}) seront copiées.",
+      "start": "Lancer la copie",
+      "startConfirm": "Lancer la copie ? Les nouveaux imports iront désormais vers le nouveau stockage.",
+      "current": "Déplacement en cours",
+      "route": "{from} → {to}",
+      "progress": "Progression de la copie",
+      "copied": "{done} sur {total} copiés ({size} sur {totalSize})",
+      "failedCount": "{count, plural, one {# échec} other {# échecs}}",
+      "objects": "{count, plural, one {# version} other {# versions}} · {size}",
+      "status": {
+        "copying": "Copie en cours",
+        "ready": "Prêt à basculer",
+        "switched": "Basculé",
+        "failed": "Certaines copies ont échoué",
+        "cancelled": "Annulé",
+        "rolled_back": "Annulé après bascule",
+        "source_deleted": "Terminé"
+      },
+      "explain": {
+        "copying": "Chaque fichier est copié et sa somme de contrôle vérifiée. Vous pouvez fermer cette fenêtre : le serveur continue.",
+        "ready": "Tous les fichiers ont été copiés et vérifiés. Basculer fait lire tous les fichiers depuis le nouveau stockage d’un coup.",
+        "switched": "Les fichiers sont maintenant lus depuis le nouveau stockage. Supprimez les anciennes copies quand vous en êtes sûr, ou revenez en arrière.",
+        "failed": "Certains fichiers n’ont pas pu être copiés après trois tentatives. Réessayez, ou annulez."
+      },
+      "retry": "Réessayer les fichiers en échec",
+      "cancel": "Annuler",
+      "cancelConfirm": "Annuler ce déplacement ? Les copies déjà faites sur le nouveau stockage seront supprimées.",
+      "switch": "Basculer maintenant",
+      "switchConfirm": "Lire désormais tous les fichiers depuis le nouveau stockage ?",
+      "rollback": "Revenir en arrière",
+      "rollbackConfirm": "Lire à nouveau tous les fichiers depuis l’ancien stockage ? Les copies sur le nouveau stockage seront supprimées.",
+      "deleteSource": "Supprimer les anciennes copies",
+      "deleteSourceConfirm": "Supprimer de « {name} » tous les fichiers déplacés ? Vous ne pourrez plus revenir en arrière."
     }
   }
 }

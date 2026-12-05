@@ -81,6 +81,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(scan).await {
             tracing::warn!(error = %e, "could not schedule file scans");
         }
+        // Storage migrations: copy and verify objects, every minute.
+        let migrate = NewJob::new(MAINTENANCE_QUEUE, file_jobs::MIGRATE_KIND, serde_json::json!({}))
+            .idempotency_key(format!("files.migrate:{}", now.unix_timestamp() / 60))
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(migrate).await {
+            tracing::warn!(error = %e, "could not schedule storage migrations");
+        }
         // Expired trash and orphaned objects, every quarter of an hour.
         let purge = NewJob::new(MAINTENANCE_QUEUE, file_jobs::PURGE_KIND, serde_json::json!({}))
             .idempotency_key(format!("files.purge:{}", now.unix_timestamp() / 900))

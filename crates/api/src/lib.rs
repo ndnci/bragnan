@@ -196,6 +196,18 @@ pub fn router(state: AppState) -> Router {
         .route("/hooks/{id}", post(routes::automations::receive))
         .route("/files", get(routes::files::list))
         .route("/files/usage", get(routes::files::usage))
+        .route(
+            "/files/rules",
+            get(routes::files::list_rules).post(routes::files::create_rule),
+        )
+        .route("/files/rules/preview", post(routes::files::preview_rule))
+        .route(
+            "/files/rules/{id}",
+            axum::routing::put(routes::files::update_rule).delete(routes::files::delete_rule),
+        )
+        .route("/files/rules/{id}/run", post(routes::files::run_rule))
+        .route("/files/sorting", get(routes::files::list_sorting))
+        .route("/files/sorting/{id}", post(routes::files::decide_sorting))
         .route("/files/trash/empty", post(routes::files::empty_trash))
         .route("/files/links/{id}", delete(routes::files::revoke_link))
         .route("/files/signed/{id}", get(routes::files::signed))
@@ -239,6 +251,18 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/admin/storage",
             get(routes::files::list_backends).post(routes::files::create_backend),
+        )
+        .route(
+            "/admin/storage/migrations",
+            get(routes::files::list_migrations).post(routes::files::start_migration),
+        )
+        .route(
+            "/admin/storage/migrations/preview",
+            post(routes::files::preview_migration),
+        )
+        .route(
+            "/admin/storage/migrations/{id}/action",
+            post(routes::files::act_on_migration),
         )
         .route("/admin/storage/{id}", delete(routes::files::delete_backend))
         .route("/admin/storage/{id}/test", post(routes::files::test_backend))

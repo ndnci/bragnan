@@ -1158,7 +1158,9 @@
       "label": "Mostra",
       "all": "Tutti i file",
       "favorites": "Preferiti",
-      "trash": "Cestino"
+      "trash": "Cestino",
+      "sorting": "Riordino",
+      "sortingCount": "Riordino ({count})"
     },
     "search": "Cerca per nome",
     "clearSearch": "Cancella la ricerca",
@@ -1269,7 +1271,88 @@
       "revoke": "Revoca questo link"
     },
     "path": "Percorso della cartella",
-    "results": "Risultati per «{q}»"
+    "results": "Risultati per «{q}»",
+    "sorting": {
+      "waiting": "{count, plural, one {# file può essere riordinato} other {# file possono essere riordinati}}",
+      "review": "Vedi",
+      "suggestions": "Suggerimenti",
+      "suggestionsIntro": "Le tue regole propongono questi spostamenti. Nulla si sposta senza il tuo consenso.",
+      "rules": "Regole di riordino",
+      "intro": "Facoltativo. Le regole riordinano i nuovi file che arrivano fuori da ogni cartella: i tuoi caricamenti e i file del tuo agente, delle automazioni e dei connettori. Si applica la prima regola che corrisponde.",
+      "newRule": "Nuova regola",
+      "editRule": "Modifica regola",
+      "empty": "Nessuna regola. I file restano dove arrivano.",
+      "needFolder": "Crea prima una cartella: le regole spostano i file nelle cartelle.",
+      "enabled": "Regola “{name}” attiva",
+      "run": "Riordina i file esistenti",
+      "ran": "{moved, plural, one {# file spostato} other {# file spostati}}, {suggested, plural, one {# suggerimento} other {# suggerimenti}}",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "deleteConfirm": "Eliminare la regola “{name}”? I file già spostati restano dove sono.",
+      "cancel": "Annulla",
+      "check": "Anteprima",
+      "save": "Salva regola",
+      "fields": {
+        "name": "Nome della regola",
+        "namePlaceholder": "Fatture",
+        "when": "Quando un nuovo file",
+        "contains": "Il nome contiene",
+        "extensions": "Estensioni",
+        "extensionsPlaceholder": "pdf, docx…",
+        "type": "Tipo",
+        "source": "Proviene da",
+        "then": "Allora",
+        "folder": "Mettilo in",
+        "tags": "Aggiungi etichette",
+        "mode": "Cosa fare"
+      },
+      "modes": {
+        "suggest": "Suggerisci",
+        "move": "Sposta subito"
+      },
+      "modeHelp": {
+        "suggest": "Accetti o ignori ogni spostamento.",
+        "move": "I file vengono spostati subito; ogni spostamento si può annullare. Un file la cui copia è già nella cartella viene solo suggerito."
+      },
+      "types": {
+        "any": "Qualsiasi tipo",
+        "images": "Immagini",
+        "pdf": "PDF",
+        "audio": "Audio",
+        "video": "Video",
+        "text": "Testo"
+      },
+      "sources": {
+        "any": "Ovunque",
+        "upload": "I tuoi caricamenti",
+        "agent": "Il tuo agente",
+        "automation": "Automazioni",
+        "connector": "Connettori",
+        "import": "Importazioni"
+      },
+      "summary": {
+        "contains": "Il nome contiene “{text}”"
+      },
+      "preview": {
+        "matches": "{count, plural, =0 {Nessun file fuori dalle cartelle corrisponde ora.} one {# file fuori dalle cartelle corrisponde ora:} other {# file fuori dalle cartelle corrispondono ora:}}",
+        "duplicate": "già nella cartella",
+        "more": "e altri {count}"
+      },
+      "moveTo": "Sposta “{file}” in {folder}",
+      "movedTo": "“{file}” → {folder}",
+      "byRule": "Regola “{rule}”",
+      "duplicate": "Lo stesso contenuto è già lì come “{name}”.",
+      "accept": "Sposta",
+      "dismiss": "Ignora",
+      "undo": "Annulla",
+      "undone": "Rimesso al suo posto",
+      "history": "Spostamenti recenti",
+      "status": {
+        "applied": "Spostato",
+        "dismissed": "Ignorato",
+        "undone": "Annullato"
+      }
+    }
   },
   "storage": {
     "title": "Dove sono archiviati i file",
@@ -1305,6 +1388,52 @@
       "pathStyleHelp": "Necessario per MinIO e alcuni altri servizi self-hosted.",
       "allowPrivate": "Consenti un indirizzo di rete privata",
       "allowPrivateHelp": "Per un server di archiviazione su questa macchina o sulla tua rete locale."
+    },
+    "migration": {
+      "title": "Sposta i file in un altro archivio",
+      "intro": "I file vengono copiati e verificati uno per uno, poi commutati tutti insieme. Le vecchie copie restano finché non le elimini, quindi puoi tornare indietro.",
+      "local": "Disco di questo server",
+      "removed": "Archivio rimosso",
+      "history": "Spostamenti precedenti",
+      "needTwo": "Aggiungi e prova un altro archivio per spostarvi i file.",
+      "from": "Da",
+      "to": "A",
+      "toHelp": "Solo archivi che hanno superato il test.",
+      "nothingToMove": "Nessun archivio contiene file",
+      "preview": "Verifica",
+      "previewResult": "Verranno copiate {count, plural, one {# versione di file} other {# versioni di file}} ({size}).",
+      "start": "Avvia la copia",
+      "startConfirm": "Avviare la copia? Da ora i nuovi caricamenti vanno al nuovo archivio.",
+      "current": "Spostamento in corso",
+      "route": "{from} → {to}",
+      "progress": "Avanzamento della copia",
+      "copied": "{done} su {total} copiati ({size} su {totalSize})",
+      "failedCount": "{count, plural, one {# non riuscito} other {# non riusciti}}",
+      "objects": "{count, plural, one {# versione} other {# versioni}} · {size}",
+      "status": {
+        "copying": "Copia in corso",
+        "ready": "Pronto per la commutazione",
+        "switched": "Commutato",
+        "failed": "Alcune copie non sono riuscite",
+        "cancelled": "Annullato",
+        "rolled_back": "Ripristinato",
+        "source_deleted": "Completato"
+      },
+      "explain": {
+        "copying": "Ogni file viene copiato e il suo checksum verificato. Puoi chiudere questa finestra: il server continua.",
+        "ready": "Tutti i file sono stati copiati e verificati. La commutazione fa leggere tutti i file dal nuovo archivio in un colpo solo.",
+        "switched": "I file ora vengono letti dal nuovo archivio. Elimina le vecchie copie quando sei sicuro, oppure torna indietro.",
+        "failed": "Alcuni file non sono stati copiati dopo tre tentativi. Riprova, oppure annulla."
+      },
+      "retry": "Riprova i file non riusciti",
+      "cancel": "Annulla",
+      "cancelConfirm": "Annullare questo spostamento? Le copie già fatte sul nuovo archivio verranno eliminate.",
+      "switch": "Commuta ora",
+      "switchConfirm": "Leggere da ora tutti i file dal nuovo archivio?",
+      "rollback": "Torna indietro",
+      "rollbackConfirm": "Leggere di nuovo tutti i file dal vecchio archivio? Le copie sul nuovo archivio verranno eliminate.",
+      "deleteSource": "Elimina le vecchie copie",
+      "deleteSourceConfirm": "Eliminare da «{name}» tutti i file spostati? Non potrai più tornare indietro."
     }
   }
 }

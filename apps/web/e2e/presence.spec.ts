@@ -1,4 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { expect, test, type Page } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
@@ -594,6 +596,152 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await page.screenshot({ path: "e2e/.results/settings-storage.png", fullPage: true });
   await settings.getByRole("button", { name: "Close" }).first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+/**
+ * A minimal S3-compatible bucket in memory (signatures are verified by the storage crate's own
+ * tests). The API reaches it on 127.0.0.1: the test browser shares the host network.
+ */
+async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Buffer>; close: () => void }> {
+  const objects = new Map<string, Buffer>();
+  const server = createServer((req, res) => {
+    const key = decodeURIComponent((req.url ?? "/").split("?")[0] ?? "/");
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => chunks.push(c));
+    req.on("end", () => {
+      const found = objects.get(key);
+      if (req.method === "PUT") {
+        objects.set(key, Buffer.concat(chunks));
+        res.writeHead(200).end();
+      } else if (req.method === "GET" || req.method === "HEAD") {
+        if (!found) res.writeHead(404).end();
+        else if (req.method === "HEAD") res.writeHead(200, { "content-length": found.length }).end();
+        else res.writeHead(200, { "content-length": found.length }).end(found);
+      } else if (req.method === "DELETE") {
+        objects.delete(key);
+        res.writeHead(204).end();
+      } else res.writeHead(400).end();
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
+}
+
+test("files: sorting rules preview, suggest, accept and undo", async () => {
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  const list = dialog.getByRole("list", { name: "Files" });
+  // A photo lands outside any folder.
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "beach.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("89504e470d0a1a0a0000000d4948445201", "hex"),
+  });
+  await expect(list.getByRole("button", { name: /^beach\.png/ })).toBeVisible();
+
+  // Sorting is opt-in: no rule yet.
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Sorting$/ })
+    .click();
+  const rules = dialog.getByRole("region", { name: "Sorting rules" });
+  await expect(rules).toContainText("No rules yet.");
+  await rules.getByRole("button", { name: "New rule" }).click();
+  const form = rules.getByRole("form", { name: "New rule" });
+  await form.getByRole("textbox", { name: "Rule name" }).fill("Photos to Reports");
+  await form.getByRole("combobox", { name: "Type" }).click();
+  await page.getByRole("option", { name: "Images" }).click();
+  await form.getByRole("combobox", { name: "Put it in" }).click();
+  await page.getByRole("option", { name: "Reports" }).click();
+  await form.getByRole("button", { name: "Preview" }).click();
+  await expect(form.getByRole("status")).toContainText("1 file outside folders matches now");
+  await expect(form.getByRole("status")).toContainText("beach.png");
+  await form.getByRole("button", { name: "Save rule" }).click();
+  const rule = rules.getByRole("listitem").filter({ hasText: "Photos to Reports" });
+  await expect(rule).toContainText("Images → Reports");
+
+  // Suggest mode: running it proposes the move; nothing moves until accepted.
+  await rule.getByRole("button", { name: "Sort existing files" }).click();
+  await expect(page.getByText("0 files moved, 1 suggestion")).toBeVisible();
+  const suggestions = dialog.getByRole("list", { name: "Suggestions" });
+  await expect(suggestions).toContainText("Move “beach.png” to Reports");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/files-sorting.png", fullPage: true });
+  await suggestions.getByRole("button", { name: "Move", exact: true }).click();
+  const history = dialog.getByRole("list", { name: "Recent moves" });
+  await expect(history).toContainText("“beach.png” → Reports");
+  await expect(history).toContainText("Moved");
+
+  // Undo puts it back.
+  await history.getByRole("button", { name: "Undo" }).click();
+  await expect(history).toContainText("Undone");
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^All files$/ })
+    .click();
+  await expect(list.getByRole("button", { name: /^beach\.png/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("storage: add a bucket, then move every file there with checks, a switch and cleanup", async () => {
+  // The copy waits for the worker's next minute tick.
+  test.setTimeout(180_000);
+  const bucket = await fakeBucket();
+  page.on("dialog", (d) => void d.accept());
+  try {
+    await page.getByRole("button", { name: "Settings" }).first().click();
+    await page.getByRole("tab", { name: "Storage" }).click();
+    const settings = page.getByRole("dialog");
+
+    // A bucket: added, tested at once.
+    await settings.getByRole("button", { name: "Add S3 storage" }).click();
+    await settings.getByRole("textbox", { name: "Name", exact: true }).fill("Office bucket");
+    await settings.getByLabel("Endpoint URL").fill(bucket.endpoint);
+    await settings.getByLabel("Region").fill("test-1");
+    await settings.getByRole("textbox", { name: "Bucket", exact: true }).fill("bragnan");
+    await settings.getByLabel("Access key ID").fill("e2e-access");
+    await settings.getByLabel("Secret access key").fill("e2e-secret-value");
+    await settings.getByRole("switch", { name: /^Path-style addressing/ }).click({ force: true });
+    await settings.getByRole("switch", { name: /^Allow a private network address/ }).click({ force: true });
+    await settings.getByRole("button", { name: "Add and test" }).click();
+    const backends = settings.getByRole("list", { name: "Where files are stored" });
+    await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText(
+      "Test passed",
+    );
+
+    // The wizard: check, copy, switch, then delete the old copies.
+    const wizard = settings.getByRole("region", { name: "Move files to another storage" });
+    await wizard.getByRole("combobox", { name: "To" }).click();
+    await page.getByRole("option", { name: "Office bucket" }).click();
+    await wizard.getByRole("button", { name: "Check" }).click();
+    await expect(wizard.getByRole("status")).toContainText("4 file versions");
+    await wizard.getByRole("button", { name: "Start copying" }).click();
+    await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
+    await expect(wizard).toContainText("4 of 4 copied");
+    expect(bucket.objects.size).toBe(4);
+    await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
+    await wizard.getByRole("button", { name: "Switch now" }).click();
+    await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
+    await wizard.getByRole("button", { name: "Delete old copies" }).click();
+    await expect(wizard.getByRole("list", { name: "Earlier moves" })).toContainText("Done");
+    await expect(backends.getByRole("listitem").filter({ hasText: "Office bucket" })).toContainText("In use");
+    await settings.getByRole("button", { name: "Close" }).first().click();
+
+    // Files now come from the bucket.
+    await openMenuItem("Files");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("textbox", { name: "Search by name" }).fill("Q3");
+    const list = dialog.getByRole("list", { name: "Files" });
+    await list.getByRole("button", { name: /^Q3 notes\.txt/ }).click();
+    await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Quarterly numbers, final.");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  } finally {
+    page.removeAllListeners("dialog");
+    bucket.close();
+  }
 });
 
 test("settings: rename agent, switch theme and language", async () => {

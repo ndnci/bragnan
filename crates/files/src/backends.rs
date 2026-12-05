@@ -218,6 +218,7 @@ pub async fn activate(tx: &mut Tx, id: Uuid) -> Result<Backend, Error> {
     sqlx::query(
         "UPDATE storage_backends SET is_active = false, updated_at = now() WHERE is_active AND id <> $1",
     )
+    .bind(id)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -232,7 +233,15 @@ pub async fn activate(tx: &mut Tx, id: Uuid) -> Result<Backend, Error> {
 /// Removes an unused S3 backend (never the local one, the active one or one holding files).
 pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
     let b = get(tx, id).await?;
-    if b.kind == Kind::Local || b.is_active || b.objects > 0 {
+    let migrating: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM storage_migrations WHERE (source_id = $1 OR target_id = $1)
+                          AND status IN ('copying', 'ready', 'switched', 'failed'))",
+    )
+    .bind(id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if b.kind == Kind::Local || b.is_active || b.objects > 0 || migrating {
         return Err(Error::new(
             ErrorKind::Conflict,
             "Only an inactive storage that holds no files can be removed.",

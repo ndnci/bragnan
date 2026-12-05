@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, previewKind } from "./format";
+import { folderPaths, formatBytes, previewKind } from "./format";
 
 describe("formatBytes", () => {
   it("uses binary units with one decimal below ten", () => {
@@ -20,5 +20,21 @@ describe("previewKind", () => {
     expect(previewKind("application/pdf")).toBe("pdf");
     expect(previewKind("text/plain")).toBe("text");
     expect(previewKind("video/mp4")).toBe("video");
+  });
+});
+
+describe("folderPaths", () => {
+  it("names folders by their full path, sorted", () => {
+    expect(
+      folderPaths([
+        { id: "b", name: "Inner", parent_id: "a" },
+        { id: "a", name: "Docs", parent_id: null },
+        { id: "c", name: "Archive" },
+      ]),
+    ).toEqual([
+      { value: "c", label: "Archive" },
+      { value: "a", label: "Docs" },
+      { value: "b", label: "Docs / Inner" },
+    ]);
   });
 });

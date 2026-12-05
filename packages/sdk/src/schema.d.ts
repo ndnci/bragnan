@@ -68,6 +68,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/storage/migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listStorageMigrations"];
+        put?: never;
+        /** Starts copying; new uploads go to the target from now on. */
+        post: operations["startStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/migrations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Counts what a migration would copy, after checking both backends. */
+        post: operations["previewStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/migrations/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["actOnStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage/{id}": {
         parameters: {
             query?: never;
@@ -470,6 +520,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFileRules"];
+        put?: never;
+        post: operations["createFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a rule (saved or not) would sort among the files at the top level now. Changes nothing. */
+        post: operations["previewFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateFileRule"];
+        post?: never;
+        delete: operations["deleteFileRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Runs a rule over the files already at the top level of its workspace. */
+        post: operations["runFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/signed/{id}": {
         parameters: {
             query?: never;
@@ -480,6 +596,39 @@ export interface paths {
         get: operations["downloadSignedFile"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/sorting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggestions waiting for a decision and the latest moves, newest first. */
+        get: operations["listFileSorting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/sorting/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decideFileSorting"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2838,6 +2987,37 @@ export interface components {
             /** Format: date-time */
             revoked_at?: string | null;
         };
+        FileOrganizeAction: {
+            added_tags: string[];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            duplicate_name?: string | null;
+            /** Format: uuid */
+            duplicate_of?: string | null;
+            /** Format: uuid */
+            file_id: string;
+            /** @description The file's name now. */
+            file_name: string;
+            /** Format: uuid */
+            from_folder_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            new_name?: string | null;
+            old_name: string;
+            /** Format: uuid */
+            rule_id?: string | null;
+            rule_name: string;
+            status: components["schemas"]["FileOrganizeStatus"];
+            /** Format: uuid */
+            to_folder_id: string;
+            to_folder_name: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        /** @enum {string} */
+        FileOrganizeStatus: "suggested" | "applied" | "dismissed" | "undone";
         FilePatch: {
             /**
              * Format: uuid
@@ -2847,8 +3027,83 @@ export interface components {
             name?: string | null;
             tags?: string[] | null;
         };
+        FileRule: {
+            add_tags: string[];
+            /** Format: date-time */
+            created_at: string;
+            enabled: boolean;
+            extensions: string[];
+            /** Format: uuid */
+            id: string;
+            mime_prefix?: string | null;
+            mode: components["schemas"]["FileRuleMode"];
+            name: string;
+            name_contains?: string | null;
+            /** Format: int32 */
+            position: number;
+            source?: string | null;
+            /** Format: uuid */
+            target_folder_id: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        FileRuleInput: {
+            add_tags?: string[];
+            enabled?: boolean;
+            extensions?: string[];
+            /** @description For example `image/` or `application/pdf`. */
+            mime_prefix?: string | null;
+            mode?: components["schemas"]["FileRuleMode"];
+            name: string;
+            name_contains?: string | null;
+            /**
+             * Format: int32
+             * @description Lower runs first. New rules go last.
+             */
+            position?: number | null;
+            /** @description One of `upload`, `agent`, `automation`, `connector`, `import`. */
+            source?: string | null;
+            /** Format: uuid */
+            target_folder_id: string;
+            /**
+             * Format: uuid
+             * @description Defaults to the caller's personal workspace. Ignored when updating.
+             */
+            workspace_id?: string | null;
+        };
+        FileRuleMatch: {
+            /**
+             * Format: uuid
+             * @description A file in the target folder with the same content: this one would only be suggested.
+             */
+            duplicate_of?: string | null;
+            /** Format: uuid */
+            file_id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        FileRuleMode: "suggest" | "move";
+        FileRulePreview: {
+            /** @description The first 50 of them. */
+            files: components["schemas"]["FileRuleMatch"][];
+            /** @description Top-level files the rule matches now. */
+            total: number;
+        };
+        FileRuleRun: {
+            /** Format: int32 */
+            moved: number;
+            /** Format: int32 */
+            suggested: number;
+        };
         /** @enum {string} */
         FileScanStatus: "pending" | "clean" | "infected" | "skipped" | "failed";
+        /** @enum {string} */
+        FileSortingDecision: "accept" | "dismiss" | "undo";
+        FileSortingDecisionRequest: {
+            decision: components["schemas"]["FileSortingDecision"];
+        };
         FileVersion: {
             /** Format: date-time */
             created_at: string;
@@ -3167,6 +3422,11 @@ export interface components {
             /** Format: uuid */
             id: string;
             role: string;
+        };
+        /** @enum {string} */
+        MigrationAction: "switch" | "retry" | "cancel" | "rollback" | "delete_source";
+        MigrationActionRequest: {
+            action: components["schemas"]["MigrationAction"];
         };
         ModelDto: {
             /** Format: int64 */
@@ -3769,6 +4029,53 @@ export interface components {
         };
         /** @enum {string} */
         StorageBackendKind: "local" | "s3";
+        StorageMigration: {
+            /** Format: int64 */
+            copied_bytes: number;
+            /** Format: int32 */
+            copied_objects: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            /** Format: int32 */
+            failed_objects: number;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            last_error?: string | null;
+            /** Format: uuid */
+            source_id: string;
+            status: components["schemas"]["StorageMigrationStatus"];
+            /** Format: date-time */
+            switched_at?: string | null;
+            /** Format: uuid */
+            target_id: string;
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int32 */
+            total_objects: number;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        StorageMigrationPreview: {
+            /** Format: int64 */
+            bytes: number;
+            /**
+             * Format: int64
+             * @description Versions stored on the source.
+             */
+            objects: number;
+        };
+        StorageMigrationRequest: {
+            /** Format: uuid */
+            source_id: string;
+            /** Format: uuid */
+            target_id: string;
+        };
+        /** @enum {string} */
+        StorageMigrationStatus: "copying" | "ready" | "switched" | "failed" | "cancelled" | "rolled_back" | "source_deleted";
         StorageUsage: {
             /**
              * Format: int64
@@ -4261,6 +4568,128 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listStorageMigrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StorageMigrationRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StorageMigrationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigrationPreview"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    actOnStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MigrationActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5209,6 +5638,178 @@ export interface operations {
             };
         };
     };
+    listFileRules: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"][];
+                };
+            };
+        };
+    };
+    createFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRulePreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    runFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRuleRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     downloadSignedFile: {
         parameters: {
             query: {
@@ -5234,6 +5835,62 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFileSorting: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+                /** @description Only actions in this state. */
+                status?: components["schemas"]["FileOrganizeStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileOrganizeAction"][];
+                };
+            };
+        };
+    };
+    decideFileSorting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileSortingDecisionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileOrganizeAction"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

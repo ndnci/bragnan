@@ -244,6 +244,162 @@
         }
       }
     },
+    "/api/v1/admin/storage/migrations": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "listStorageMigrations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StorageMigration"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Starts copying; new uploads go to the target from now on.",
+        "operationId": "startStorageMigration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StorageMigrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageMigration"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/storage/migrations/preview": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Counts what a migration would copy, after checking both backends.",
+        "operationId": "previewStorageMigration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StorageMigrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageMigrationPreview"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/storage/migrations/{id}/action": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "actOnStorageMigration",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MigrationActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageMigration"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage/{id}": {
       "delete": {
         "tags": [
@@ -1504,6 +1660,235 @@
         }
       }
     },
+    "/api/v1/files/rules": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "listFileRules",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileRule"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "createFileRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRule"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/rules/preview": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "What a rule (saved or not) would sort among the files at the top level now. Changes nothing.",
+        "operationId": "previewFileRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRulePreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/rules/{id}": {
+      "put": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "updateFileRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRule"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "deleteFileRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/rules/{id}/run": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Runs a rule over the files already at the top level of its workspace.",
+        "operationId": "runFileRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRuleRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/signed/{id}": {
       "get": {
         "tags": [
@@ -1573,6 +1958,108 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/sorting": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Suggestions waiting for a decision and the latest moves, newest first.",
+        "operationId": "listFileSorting",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Only actions in this state.",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FileOrganizeStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileOrganizeAction"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/sorting/{id}": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "decideFileSorting",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileSortingDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileOrganizeAction"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -9570,6 +10057,115 @@
           }
         }
       },
+      "FileOrganizeAction": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspace_id",
+          "file_id",
+          "file_name",
+          "rule_name",
+          "status",
+          "to_folder_id",
+          "to_folder_name",
+          "old_name",
+          "added_tags",
+          "created_at"
+        ],
+        "properties": {
+          "added_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "duplicate_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duplicate_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "file_name": {
+            "type": "string",
+            "description": "The file's name now."
+          },
+          "from_folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "new_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "old_name": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "rule_name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileOrganizeStatus"
+          },
+          "to_folder_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "to_folder_name": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "FileOrganizeStatus": {
+        "type": "string",
+        "enum": [
+          "suggested",
+          "applied",
+          "dismissed",
+          "undone"
+        ]
+      },
       "FilePatch": {
         "type": "object",
         "properties": {
@@ -9598,6 +10194,228 @@
           }
         }
       },
+      "FileRule": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspace_id",
+          "name",
+          "enabled",
+          "mode",
+          "position",
+          "extensions",
+          "target_folder_id",
+          "add_tags",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "add_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mime_prefix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/FileRuleMode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_contains": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_folder_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "FileRuleInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "target_folder_id"
+        ],
+        "properties": {
+          "add_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mime_prefix": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For example `image/` or `application/pdf`."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/FileRuleMode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_contains": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Lower runs first. New rules go last."
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of `upload`, `agent`, `automation`, `connector`, `import`."
+          },
+          "target_folder_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Defaults to the caller's personal workspace. Ignored when updating."
+          }
+        }
+      },
+      "FileRuleMatch": {
+        "type": "object",
+        "required": [
+          "file_id",
+          "name"
+        ],
+        "properties": {
+          "duplicate_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A file in the target folder with the same content: this one would only be suggested."
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "FileRuleMode": {
+        "type": "string",
+        "enum": [
+          "suggest",
+          "move"
+        ]
+      },
+      "FileRulePreview": {
+        "type": "object",
+        "required": [
+          "total",
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileRuleMatch"
+            },
+            "description": "The first 50 of them."
+          },
+          "total": {
+            "type": "integer",
+            "description": "Top-level files the rule matches now.",
+            "minimum": 0
+          }
+        }
+      },
+      "FileRuleRun": {
+        "type": "object",
+        "required": [
+          "moved",
+          "suggested"
+        ],
+        "properties": {
+          "moved": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "suggested": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "FileScanStatus": {
         "type": "string",
         "enum": [
@@ -9607,6 +10425,25 @@
           "skipped",
           "failed"
         ]
+      },
+      "FileSortingDecision": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "dismiss",
+          "undo"
+        ]
+      },
+      "FileSortingDecisionRequest": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/FileSortingDecision"
+          }
+        }
       },
       "FileVersion": {
         "type": "object",
@@ -10624,6 +11461,27 @@
           },
           "role": {
             "type": "string"
+          }
+        }
+      },
+      "MigrationAction": {
+        "type": "string",
+        "enum": [
+          "switch",
+          "retry",
+          "cancel",
+          "rollback",
+          "delete_source"
+        ]
+      },
+      "MigrationActionRequest": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/MigrationAction"
           }
         }
       },
@@ -12556,6 +13414,141 @@
         "enum": [
           "local",
           "s3"
+        ]
+      },
+      "StorageMigration": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "target_id",
+          "status",
+          "total_objects",
+          "total_bytes",
+          "copied_objects",
+          "copied_bytes",
+          "failed_objects",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "copied_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "copied_objects": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "failed_objects": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StorageMigrationStatus"
+          },
+          "switched_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "total_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_objects": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "StorageMigrationPreview": {
+        "type": "object",
+        "required": [
+          "objects",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "objects": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Versions stored on the source."
+          }
+        }
+      },
+      "StorageMigrationRequest": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "target_id"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "StorageMigrationStatus": {
+        "type": "string",
+        "enum": [
+          "copying",
+          "ready",
+          "switched",
+          "failed",
+          "cancelled",
+          "rolled_back",
+          "source_deleted"
         ]
       },
       "StorageUsage": {
