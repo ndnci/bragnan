@@ -1,0 +1,667 @@
+"use client";
+
+import {
+  Alert,
+  Button,
+  Chip,
+  CopyButton,
+  NumberInput,
+  SegmentedControl,
+  Select,
+  Switch,
+  Textarea,
+  TextInput,
+} from "@mantine/core";
+import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
+import {
+  useBudgets,
+  usePreviewAutomation,
+  useRotateWebhookSecret,
+  useSaveAutomation,
+  useTaskLists,
+  type Automation,
+  type AutomationDefinition,
+  type AutomationPreview,
+} from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
+import { MICROS, toMicros } from "@/lib/money";
+import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
+import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { Card, useNotify } from "../ui";
+
+type Trigger = AutomationDefinition["trigger"];
+type Action = AutomationDefinition["action"];
+const TRIGGERS: Trigger[] = ["schedule", "once", "event", "webhook", "manual"];
+const ACTIONS: Action[] = ["agent_run", "create_task", "notify"];
+const EVENTS = ["task.created", "task.completed", "task.assigned"] as const;
+
+function timeZones(current: string): string[] {
+  const all =
+    typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : ["UTC", current];
+  return all.includes(current) ? all : [current, ...all];
+}
+
+const str = (v: unknown) => (typeof v === "string" ? v : "");
+const num = (v: unknown, d: number) => (typeof v === "number" ? v : d);
+
+/** Creates or edits an automation, with a dry run of its next occurrences. */
+export function AutomationEditor({
+  automation: a,
+  onDone,
+  onClose,
+}: {
+  automation: Automation | null;
+  onDone: (id: string) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("automations");
+  const tc = useTranslations();
+  const format = useFormatter();
+  const notify = useNotify();
+  const userTz = useTimeZone();
+  const lists = useTaskLists();
+  const budgets = useBudgets();
+  const save = useSaveAutomation();
+  const preview = usePreviewAutomation();
+  const cfg = (a?.action_config ?? {}) as Record<string, unknown>;
+
+  const [name, setName] = useState(a?.name ?? "");
+  const [goal, setGoal] = useState(a?.goal ?? "");
+  const [trigger, setTrigger] = useState<Trigger>(a?.trigger ?? "schedule");
+  const parsed = a?.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
+  const [mode, setMode] = useState<"simple" | "advanced">(a?.schedule && !parsed ? "advanced" : "simple");
+  const [simple, setSimple] = useState<Simple>(parsed ?? DEFAULT_SIMPLE);
+  const [kind, setKind] = useState<string>(a?.schedule_kind ?? "cron");
+  const [rule, setRule] = useState(a?.schedule && !parsed ? a.schedule : "");
+  const [tz, setTz] = useState(a?.timezone ?? userTz);
+  const runAt = a?.run_at ? zonedParts(a.run_at, a.timezone) : null;
+  const [onceDate, setOnceDate] = useState(runAt?.date ?? "");
+  const [onceTime, setOnceTime] = useState(runAt?.time ?? "09:00");
+  const [eventKind, setEventKind] = useState<string>(a?.event_kind ?? "task.completed");
+  const filter = (a?.event_filter ?? {}) as Record<string, unknown>;
+  const [eventPriority, setEventPriority] = useState<string>(
+    typeof filter.priority === "number" ? String(filter.priority) : "any",
+  );
+  const [action, setAction] = useState<Action>(a?.action ?? "create_task");
+  const [prompt, setPrompt] = useState(str(cfg.prompt));
+  const [title, setTitle] = useState(str(cfg.title));
+  const [body, setBody] = useState(str(cfg.body) || str(cfg.notes));
+  const [priority, setPriority] = useState(String(num(cfg.priority, action === "notify" ? 0 : 0)));
+  const [notifyPriority, setNotifyPriority] = useState(str(cfg.priority) || "normal");
+  const [dueIn, setDueIn] = useState<number | string>(
+    typeof cfg.due_in_days === "number" ? cfg.due_in_days : "",
+  );
+  const [listId, setListId] = useState<string>(str(cfg.list_id));
+  const [options, setOptions] = useState(false);
+  const [concurrency, setConcurrency] = useState<string>(a?.concurrency ?? "skip");
+  const [catchUp, setCatchUp] = useState<string>(a?.catch_up ?? "latest");
+  const [attempts, setAttempts] = useState<number | string>(a?.max_attempts ?? 2);
+  const [budget, setBudget] = useState<string>(
+    a?.monthly_budget_micros != null ? String(a.monthly_budget_micros / MICROS) : "",
+  );
+  const [shown, setShown] = useState<AutomationPreview | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const errs = fieldErrors(error, tc);
+  const zones = useMemo(() => timeZones(tz), [tz]);
+
+  const definition = (): AutomationDefinition => {
+    const config: Record<string, unknown> =
+      action === "agent_run"
+        ? { prompt }
+        : action === "create_task"
+          ? {
+              title,
+              ...(body.trim() ? { notes: body } : {}),
+              ...(Number(priority) > 0 ? { priority: Number(priority) } : {}),
+              ...(dueIn !== "" ? { due_in_days: Number(dueIn) } : {}),
+              ...(listId ? { list_id: listId } : {}),
+            }
+          : { title, ...(body.trim() ? { body } : {}), priority: notifyPriority };
+    return {
+      name,
+      goal: goal.trim() || null,
+      trigger,
+      schedule_kind: trigger === "schedule" ? (mode === "simple" ? "rrule" : kind) : null,
+      schedule: trigger === "schedule" ? (mode === "simple" ? toRrule(simple) : rule) : null,
+      timezone: tz,
+      run_at: trigger === "once" && onceDate ? zonedToIso(onceDate, onceTime || "00:00", tz) : null,
+      event_kind: trigger === "event" ? eventKind : null,
+      event_filter: (trigger === "event" && eventPriority !== "any"
+        ? { priority: Number(eventPriority) }
+        : {}) as AutomationDefinition["event_filter"],
+      action,
+      action_config: config as AutomationDefinition["action_config"],
+      concurrency: concurrency as AutomationDefinition["concurrency"],
+      catch_up: catchUp as AutomationDefinition["catch_up"],
+      max_attempts: Number(attempts) || null,
+      monthly_budget_micros: action === "agent_run" && budget.trim() ? toMicros(budget) : null,
+    };
+  };
+
+  const runPreview = () => {
+    setError(null);
+    preview.mutate(definition(), {
+      onSuccess: setShown,
+      onError: (e) => {
+        setShown(null);
+        setError(e);
+        if (!Object.keys(fieldErrors(e, tc)).length) notify.error(e);
+      },
+    });
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    save.mutate(
+      { id: a?.id ?? null, body: definition() },
+      {
+        onSuccess: (saved) => {
+          notify.saved();
+          onDone(saved.id);
+        },
+        onError: (err) => {
+          setError(err);
+          if (!Object.keys(fieldErrors(err, tc)).length) notify.error(err);
+        },
+      },
+    );
+  };
+
+  const setSimpleFreq = (freq: Simple["freq"]) =>
+    setSimple((s) => {
+      const time = "time" in s ? s.time : "09:00";
+      if (freq === "hourly") return { freq, interval: 1, minute: 0 };
+      if (freq === "daily") return { freq, interval: 1, time };
+      if (freq === "weekly") return { freq, interval: 1, time, days: ["MO"] };
+      return { freq, interval: 1, time, day: 1 };
+    });
+
+  return (
+    <Card
+      id="automation-editor"
+      title={a ? t("editTitle", { name: a.name }) : t("newTitle")}
+      actions={
+        <Button size="compact-sm" variant="default" onClick={onClose}>
+          {t("backToList")}
+        </Button>
+      }
+    >
+      <form className="flex flex-col gap-4" onSubmit={submit}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <TextInput
+            size="xs"
+            label={t("fields.name")}
+            required
+            maxLength={120}
+            value={name}
+            error={errs.name}
+            onChange={(e) => setName(e.currentTarget.value)}
+          />
+          <TextInput
+            size="xs"
+            label={t("fields.goal")}
+            description={t("fields.goalHelp")}
+            maxLength={1000}
+            value={goal}
+            error={errs.goal}
+            onChange={(e) => setGoal(e.currentTarget.value)}
+          />
+        </div>
+
+        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+          <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.when")}</legend>
+          <SegmentedControl
+            size="xs"
+            value={trigger}
+            onChange={(v) => setTrigger(v as Trigger)}
+            aria-label={t("fields.when")}
+            data={TRIGGERS.map((v) => ({ value: v, label: t(`triggers.${v}`) }))}
+          />
+
+          {trigger === "schedule" && (
+            <div className="flex flex-col gap-3">
+              <SegmentedControl
+                size="xs"
+                className="self-start"
+                value={mode}
+                onChange={(v) => setMode(v as "simple" | "advanced")}
+                aria-label={t("fields.scheduleMode")}
+                data={[
+                  { value: "simple", label: t("modes.simple") },
+                  { value: "advanced", label: t("modes.advanced") },
+                ]}
+              />
+              {mode === "simple" ? (
+                <SimpleBuilder simple={simple} onChange={setSimple} onFreq={setSimpleFreq} />
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
+                  <Select
+                    size="xs"
+                    label={t("fields.syntax")}
+                    data={[
+                      { value: "cron", label: "cron" },
+                      { value: "rrule", label: "RRULE" },
+                    ]}
+                    value={kind}
+                    allowDeselect={false}
+                    onChange={(v) => setKind(v ?? "cron")}
+                  />
+                  <TextInput
+                    size="xs"
+                    label={t("fields.rule")}
+                    description={kind === "cron" ? t("fields.cronHelp") : t("fields.rruleHelp")}
+                    className="font-mono"
+                    maxLength={500}
+                    value={rule}
+                    error={errs.schedule}
+                    onChange={(e) => setRule(e.currentTarget.value)}
+                  />
+                </div>
+              )}
+              {mode === "simple" && errs.schedule && (
+                <p className="m-0 text-xs text-red-500">{errs.schedule}</p>
+              )}
+            </div>
+          )}
+
+          {trigger === "once" && (
+            <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+              <TextInput
+                size="xs"
+                type="date"
+                label={t("fields.date")}
+                value={onceDate}
+                error={errs.run_at}
+                onChange={(e) => setOnceDate(e.currentTarget.value)}
+              />
+              <TextInput
+                size="xs"
+                type="time"
+                label={t("fields.time")}
+                value={onceTime}
+                onChange={(e) => setOnceTime(e.currentTarget.value)}
+              />
+            </div>
+          )}
+
+          {trigger === "event" && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Select
+                size="xs"
+                label={t("fields.event")}
+                data={EVENTS.map((v) => ({ value: v, label: t(`events.${v.replace(".", "_")}`) }))}
+                value={eventKind}
+                allowDeselect={false}
+                error={errs.event_kind}
+                onChange={(v) => setEventKind(v ?? "task.completed")}
+              />
+              <Select
+                size="xs"
+                label={t("fields.eventPriority")}
+                data={[
+                  { value: "any", label: t("anyPriority") },
+                  ...[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: tc(`tasks.priorities.${p}`) })),
+                ]}
+                value={eventPriority}
+                allowDeselect={false}
+                error={errs.event_filter}
+                onChange={(v) => setEventPriority(v ?? "any")}
+              />
+            </div>
+          )}
+
+          {trigger === "webhook" && <p className="m-0 text-xs text-muted">{t("webhook.intro")}</p>}
+          {trigger === "manual" && <p className="m-0 text-xs text-muted">{t("manualIntro")}</p>}
+
+          {(trigger === "schedule" || trigger === "once") && (
+            <Select
+              size="xs"
+              className="sm:max-w-sm"
+              label={t("fields.timezone")}
+              data={zones}
+              value={tz}
+              searchable
+              allowDeselect={false}
+              error={errs.timezone}
+              onChange={(v) => setTz(v ?? userTz)}
+            />
+          )}
+        </fieldset>
+
+        <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+          <legend className="mb-2 p-0 text-xs font-semibold">{t("fields.what")}</legend>
+          <SegmentedControl
+            size="xs"
+            className="self-start"
+            value={action}
+            onChange={(v) => setAction(v as Action)}
+            aria-label={t("fields.what")}
+            data={ACTIONS.map((v) => ({ value: v, label: t(`actions.${v}`) }))}
+          />
+          {action === "agent_run" ? (
+            <Textarea
+              size="xs"
+              autosize
+              minRows={3}
+              maxRows={10}
+              label={t("fields.prompt")}
+              description={t("fields.promptHelp")}
+              maxLength={4000}
+              value={prompt}
+              error={errs["action_config.prompt"]}
+              onChange={(e) => setPrompt(e.currentTarget.value)}
+            />
+          ) : (
+            <>
+              <TextInput
+                size="xs"
+                label={t("fields.title")}
+                description={action === "create_task" ? t("fields.titleHelp") : undefined}
+                maxLength={300}
+                value={title}
+                error={errs["action_config.title"]}
+                onChange={(e) => setTitle(e.currentTarget.value)}
+              />
+              <Textarea
+                size="xs"
+                autosize
+                minRows={2}
+                maxRows={8}
+                label={action === "create_task" ? t("fields.notes") : t("fields.body")}
+                value={body}
+                error={errs["action_config.notes"] ?? errs["action_config.body"]}
+                onChange={(e) => setBody(e.currentTarget.value)}
+              />
+              {action === "create_task" ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <Select
+                    size="xs"
+                    label={t("fields.priority")}
+                    data={[0, 1, 2, 3, 4].map((p) => ({
+                      value: String(p),
+                      label: tc(`tasks.priorities.${p}`),
+                    }))}
+                    value={priority}
+                    allowDeselect={false}
+                    error={errs["action_config.priority"]}
+                    onChange={(v) => setPriority(v ?? "0")}
+                  />
+                  <NumberInput
+                    size="xs"
+                    label={t("fields.dueIn")}
+                    min={0}
+                    max={365}
+                    allowDecimal={false}
+                    value={dueIn}
+                    error={errs["action_config.due_in_days"]}
+                    onChange={setDueIn}
+                  />
+                  <Select
+                    size="xs"
+                    label={t("fields.list")}
+                    data={[
+                      { value: "", label: tc("tasks.places.inbox") },
+                      ...(lists.data ?? []).map((l) => ({ value: l.id, label: l.name })),
+                    ]}
+                    value={listId}
+                    allowDeselect={false}
+                    error={errs["action_config.list_id"]}
+                    onChange={(v) => setListId(v ?? "")}
+                  />
+                </div>
+              ) : (
+                <Select
+                  size="xs"
+                  className="sm:max-w-xs"
+                  label={t("fields.priority")}
+                  data={["low", "normal", "high"].map((p) => ({
+                    value: p,
+                    label: t(`notifyPriorities.${p}`),
+                  }))}
+                  value={notifyPriority}
+                  allowDeselect={false}
+                  error={errs["action_config.priority"]}
+                  onChange={(v) => setNotifyPriority(v ?? "normal")}
+                />
+              )}
+            </>
+          )}
+        </fieldset>
+
+        <Switch
+          size="xs"
+          color="accent"
+          label={t("moreOptions")}
+          checked={options}
+          onChange={(e) => setOptions(e.currentTarget.checked)}
+        />
+        {options && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Select
+              size="xs"
+              label={t("fields.concurrency")}
+              data={["skip", "queue", "parallel"].map((v) => ({ value: v, label: t(`concurrency.${v}`) }))}
+              value={concurrency}
+              allowDeselect={false}
+              onChange={(v) => setConcurrency(v ?? "skip")}
+            />
+            <Select
+              size="xs"
+              label={t("fields.catchUp")}
+              data={["skip", "latest", "all"].map((v) => ({ value: v, label: t(`catchUp.${v}`) }))}
+              value={catchUp}
+              allowDeselect={false}
+              onChange={(v) => setCatchUp(v ?? "latest")}
+            />
+            <NumberInput
+              size="xs"
+              label={t("fields.attempts")}
+              min={1}
+              max={5}
+              allowDecimal={false}
+              value={attempts}
+              error={errs.max_attempts}
+              onChange={setAttempts}
+            />
+            {action === "agent_run" && (
+              <TextInput
+                size="xs"
+                inputMode="decimal"
+                label={t("fields.budget", { currency: budgets.data?.currency ?? "" })}
+                description={t("fields.budgetHelp")}
+                value={budget}
+                error={errs.monthly_budget_micros}
+                onChange={(e) => setBudget(e.currentTarget.value)}
+              />
+            )}
+          </div>
+        )}
+
+        {shown && (
+          <Alert color="accent" variant="light" title={t("preview.title")}>
+            {shown.next_runs.length === 0 ? (
+              <p className="m-0 text-xs">{t("preview.none")}</p>
+            ) : (
+              <ol className="m-0 flex flex-col gap-1 pl-4 text-xs">
+                {shown.next_runs.map((r) => (
+                  <li key={r}>
+                    {format.dateTime(new Date(r), {
+                      dateStyle: "full",
+                      timeStyle: "short",
+                      timeZone: shown.timezone,
+                    })}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {typeof shown.action.title === "string" && (
+              <p className="m-0 mt-2 text-xs">{t("preview.taskTitle", { title: shown.action.title })}</p>
+            )}
+          </Alert>
+        )}
+
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconEye size={14} aria-hidden="true" />}
+            loading={preview.isPending}
+            onClick={runPreview}
+          >
+            {t("preview.button")}
+          </Button>
+          <Button type="submit" size="compact-sm" loading={save.isPending} disabled={!name.trim()}>
+            {a ? tc("common.save") : t("create")}
+          </Button>
+        </div>
+      </form>
+      {a?.trigger === "webhook" && <WebhookSecret automation={a} />}
+    </Card>
+  );
+}
+
+function SimpleBuilder({
+  simple: s,
+  onChange,
+  onFreq,
+}: {
+  simple: Simple;
+  onChange: (s: Simple) => void;
+  onFreq: (f: Simple["freq"]) => void;
+}) {
+  const t = useTranslations("automations");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Select
+          size="xs"
+          label={t("fields.repeat")}
+          data={(["hourly", "daily", "weekly", "monthly"] as const).map((v) => ({
+            value: v,
+            label: t(`freq.${v}`),
+          }))}
+          value={s.freq}
+          allowDeselect={false}
+          onChange={(v) => v && onFreq(v as Simple["freq"])}
+        />
+        <NumberInput
+          size="xs"
+          label={t("fields.every")}
+          min={1}
+          max={1000}
+          allowDecimal={false}
+          value={s.interval}
+          onChange={(v) => onChange({ ...s, interval: Math.max(1, Number(v) || 1) })}
+        />
+        {s.freq === "hourly" ? (
+          <NumberInput
+            size="xs"
+            label={t("fields.minute")}
+            min={0}
+            max={59}
+            allowDecimal={false}
+            value={s.minute}
+            onChange={(v) => onChange({ ...s, minute: Math.min(59, Math.max(0, Number(v) || 0)) })}
+          />
+        ) : (
+          <TextInput
+            size="xs"
+            type="time"
+            label={t("fields.time")}
+            value={s.time}
+            onChange={(e) => onChange({ ...s, time: e.currentTarget.value || "09:00" })}
+          />
+        )}
+        {s.freq === "monthly" && (
+          <NumberInput
+            size="xs"
+            label={t("fields.dayOfMonth")}
+            description={t("fields.dayOfMonthHelp")}
+            min={1}
+            max={31}
+            allowDecimal={false}
+            value={s.day}
+            onChange={(v) => onChange({ ...s, day: Math.min(31, Math.max(1, Number(v) || 1)) })}
+          />
+        )}
+      </div>
+      {s.freq === "weekly" && (
+        <Chip.Group multiple value={s.days} onChange={(v) => onChange({ ...s, days: v as Weekday[] })}>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("fields.days")}>
+            {WEEKDAYS.map((d) => (
+              <Chip key={d} value={d} size="xs" color="accent">
+                {t(`weekdays.${d}`)}
+              </Chip>
+            ))}
+          </div>
+        </Chip.Group>
+      )}
+    </div>
+  );
+}
+
+function WebhookSecret({ automation: a }: { automation: Automation }) {
+  const t = useTranslations("automations.webhook");
+  const notify = useNotify();
+  const rotate = useRotateWebhookSecret();
+  const [secret, setSecret] = useState<{ secret: string; url: string } | null>(null);
+  return (
+    <div className="flex flex-col gap-3 border-t border-line pt-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h4 className="m-0 text-sm font-semibold">{t("title")}</h4>
+          <p className="m-0 mt-1 text-xs text-muted">
+            {a.has_webhook_secret ? t("hasSecret") : t("noSecret")}
+          </p>
+        </div>
+        <Button
+          size="compact-sm"
+          variant="default"
+          leftSection={<IconKey size={14} aria-hidden="true" />}
+          loading={rotate.isPending}
+          onClick={() => {
+            if (a.has_webhook_secret && !window.confirm(t("rotateConfirm"))) return;
+            rotate.mutate(a.id, { onSuccess: setSecret, onError: notify.error });
+          }}
+        >
+          {a.has_webhook_secret ? t("rotate") : t("create")}
+        </Button>
+      </div>
+      {secret && (
+        <Alert color="yellow" variant="light" title={t("shownOnce")}>
+          <div className="flex flex-col gap-2 text-xs">
+            <Field label={t("url")} value={secret.url} />
+            <Field label={t("secret")} value={secret.secret} />
+            <p className="m-0">{t("howTo")}</p>
+          </div>
+        </Alert>
+      )}
+    </div>
+  );
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  const t = useTranslations("automations.webhook");
+  return (
+    <div className="flex items-center gap-2">
+      <span className="w-16 shrink-0 font-semibold">{label}</span>
+      <code className="min-w-0 flex-1 break-all rounded-md bg-surface px-2 py-1">{value}</code>
+      <CopyButton value={value}>
+        {({ copied, copy }) => (
+          <Button
+            size="compact-xs"
+            variant="default"
+            aria-label={t("copy", { what: label })}
+            leftSection={copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
+            onClick={copy}
+          >
+            {copied ? t("copied") : t("copyShort")}
+          </Button>
+        )}
+      </CopyButton>
+    </div>
+  );
+}

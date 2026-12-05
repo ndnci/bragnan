@@ -351,6 +351,9 @@ enum Result_ {
 pub fn link(public_url: &str, subject: &Value) -> String {
     match (subject["kind"].as_str(), subject["id"].as_str()) {
         (Some("task"), Some(id)) if Uuid::parse_str(id).is_ok() => format!("{public_url}/?task={id}"),
+        (Some("automation"), Some(id)) if Uuid::parse_str(id).is_ok() => {
+            format!("{public_url}/?automation={id}")
+        }
         _ => format!("{public_url}/"),
     }
 }
@@ -842,6 +845,13 @@ mod tests {
         assert_eq!(
             link("https://b.example", &json!({"kind": "task", "id": "../x"})),
             "https://b.example/"
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "automation", "id": id.to_string()})
+            ),
+            format!("https://b.example/?automation={id}")
         );
         assert_eq!(link("https://b.example", &json!({})), "https://b.example/");
     }

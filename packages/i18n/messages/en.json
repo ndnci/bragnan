@@ -446,7 +446,9 @@
       "unknown": "Not found, or not shared with you.",
       "past": "This time has already passed.",
       "too_far": "This is too far in the future.",
-      "read_only": "This cannot be changed."
+      "read_only": "This cannot be changed.",
+      "before_start": "Must be after the start.",
+      "never": "This schedule never runs."
     }
   },
   "run": {
@@ -906,6 +908,11 @@
       },
       "system": {
         "test": "Test"
+      },
+      "automation": {
+        "notice": "Automation",
+        "failed": "Automation failed",
+        "budget": "Automation budget reached"
       }
     }
   },
@@ -955,6 +962,188 @@
       "intro": "One email a day instead of one per notification. Urgent ones still arrive right away.",
       "enable": "Send a daily digest",
       "hour": "Time"
+    }
+  },
+  "automations": {
+    "title": "Your automations",
+    "intro": "Routines that run on a schedule, once, when something happens, or on a signed webhook.",
+    "new": "New automation",
+    "empty": "No automation yet. Create one, or ask your agent to set one up.",
+    "byAgent": "Set up by the agent",
+    "paused": "Paused",
+    "nextRun": "Next: {when}",
+    "pause": "Pause {name}",
+    "resume": "Resume {name}",
+    "runNow": "Run now",
+    "runNowNamed": "Run {name} now",
+    "queued": "Run queued.",
+    "delete": "Delete",
+    "deleteNamed": "Delete {name}",
+    "deleteConfirm": "Delete the automation “{name}” and its history?",
+    "newTitle": "New automation",
+    "editTitle": "Edit “{name}”",
+    "backToList": "Back to the list",
+    "create": "Create",
+    "moreOptions": "More options",
+    "anyPriority": "Any priority",
+    "manualIntro": "Runs only when you press Run now.",
+    "triggers": {
+      "schedule": "Repeat",
+      "once": "Once",
+      "event": "On an event",
+      "webhook": "Webhook",
+      "manual": "By hand"
+    },
+    "actions": {
+      "agent_run": "Ask the agent",
+      "create_task": "Create a task",
+      "notify": "Notify me"
+    },
+    "modes": {
+      "simple": "Simple",
+      "advanced": "Advanced"
+    },
+    "freq": {
+      "hourly": "Every hour",
+      "daily": "Every day",
+      "weekly": "Every week",
+      "monthly": "Every month"
+    },
+    "weekdays": {
+      "MO": "Mon",
+      "TU": "Tue",
+      "WE": "Wed",
+      "TH": "Thu",
+      "FR": "Fri",
+      "SA": "Sat",
+      "SU": "Sun"
+    },
+    "events": {
+      "task_created": "When a task is created",
+      "task_completed": "When a task is completed",
+      "task_assigned": "When a task is assigned"
+    },
+    "when": {
+      "hourly": "{interval, plural, one {Every hour} other {Every # hours}} at minute {minute}",
+      "daily": "{interval, plural, one {Every day} other {Every # days}} at {time}",
+      "weekly": "{interval, plural, one {Every week} other {Every # weeks}} on {days} at {time}",
+      "monthly": "{interval, plural, one {Every month} other {Every # months}} on day {day} at {time}",
+      "custom": "Schedule {rule}",
+      "once": "Once",
+      "webhook": "On a signed webhook",
+      "manual": "By hand"
+    },
+    "concurrency": {
+      "skip": "Skip if still running",
+      "queue": "Wait for the previous run",
+      "parallel": "Run in parallel (up to 3)"
+    },
+    "catchUp": {
+      "skip": "Skip missed runs",
+      "latest": "Run the latest missed once",
+      "all": "Run every missed run (up to 10)"
+    },
+    "notifyPriorities": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High"
+    },
+    "fields": {
+      "name": "Name",
+      "goal": "Goal",
+      "goalHelp": "Why it exists; given to the agent with each run.",
+      "when": "When",
+      "what": "What it does",
+      "scheduleMode": "Schedule editor",
+      "syntax": "Syntax",
+      "rule": "Rule",
+      "cronHelp": "Five fields: minute hour day month weekday, e.g. 0 9 * * 1-5",
+      "rruleHelp": "RFC 5545, e.g. FREQ=MONTHLY;BYDAY=1MO;BYHOUR=9;BYMINUTE=0",
+      "repeat": "Frequency",
+      "every": "Every",
+      "minute": "Minute",
+      "time": "Time",
+      "date": "Date",
+      "dayOfMonth": "Day of the month",
+      "dayOfMonthHelp": "Months without this day are skipped.",
+      "days": "Days of the week",
+      "timezone": "Time zone",
+      "event": "Event",
+      "eventPriority": "Only for priority",
+      "prompt": "Request to the agent",
+      "promptHelp": "Runs like a message from you, with your permissions; sensitive actions still ask first.",
+      "title": "Title",
+      "titleHelp": "{date} becomes the date of the run.",
+      "notes": "Notes",
+      "body": "Message",
+      "priority": "Priority",
+      "dueIn": "Due after (days)",
+      "list": "List",
+      "concurrency": "If still running",
+      "catchUp": "After downtime",
+      "attempts": "Attempts",
+      "budget": "Monthly budget ({currency})",
+      "budgetHelp": "Agent runs stop for the month once reached. Empty: no limit."
+    },
+    "preview": {
+      "button": "Preview",
+      "title": "Next runs",
+      "none": "This schedule never runs.",
+      "taskTitle": "First task: “{title}”"
+    },
+    "webhook": {
+      "intro": "An external system starts this automation with a signed HTTP request. Create the secret after saving.",
+      "title": "Webhook secret",
+      "noSecret": "No secret yet: deliveries are refused.",
+      "hasSecret": "A secret is set. It is never shown again.",
+      "create": "Create the secret",
+      "rotate": "Rotate the secret",
+      "rotateConfirm": "The current secret stops working immediately. Continue?",
+      "shownOnce": "Copy it now: it will not be shown again",
+      "url": "URL",
+      "secret": "Secret",
+      "howTo": "POST the body with X-Bragnan-Timestamp (Unix seconds) and X-Bragnan-Signature: v1=<hex HMAC-SHA256 of “timestamp.body” with the secret>.",
+      "copy": "Copy the {what}",
+      "copyShort": "Copy",
+      "copied": "Copied"
+    },
+    "history": {
+      "title": "Run history",
+      "empty": "No run yet.",
+      "spent": "This month: {spent} of {budget}",
+      "when": "When",
+      "cause": "Started by",
+      "status": "Result",
+      "cost": "Cost",
+      "actions": "Actions",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "causes": {
+        "schedule": "Schedule",
+        "catch_up": "Catch-up",
+        "once": "Once",
+        "event": "Event",
+        "webhook": "Webhook",
+        "manual": "You",
+        "retry": "Retry"
+      },
+      "statuses": {
+        "queued": "Queued",
+        "running": "Running",
+        "succeeded": "Done",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "cancelled": "Cancelled"
+      },
+      "errors": {
+        "missed": "missed while offline",
+        "budget": "monthly budget reached",
+        "busy": "previous run still going",
+        "rate_limited": "too many runs this hour",
+        "paused": "automation paused",
+        "user_disabled": "account disabled",
+        "failed": "the agent run failed"
+      }
     }
   }
 }

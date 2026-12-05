@@ -1,0 +1,262 @@
+//! Automations (T-002): the caller's automations, a dry-run preview, pause and resume, manual
+//! runs, run history with retry and cancel, webhook secrets, and the public signed webhook.
+
+use axum::{
+    Json,
+    body::Bytes,
+    extract::{Path, Query, State},
+    http::{HeaderMap, StatusCode},
+};
+use bragnan_automations::{
+    self as automations, Automation, AutomationRun, Definition, Preview, Trigger, webhook,
+};
+use bragnan_core::{Error, error::ErrorKind};
+use bragnan_db::db_err;
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[utoipa::path(get, operation_id = "listAutomations", path = "/api/v1/automations", tag = "automations",
+    responses((status = 200, body = [Automation])))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<Automation>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = automations::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+#[utoipa::path(post, operation_id = "createAutomation", path = "/api/v1/automations", tag = "automations",
+    request_body = Definition, responses((status = 201, body = Automation), (status = 422, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<Definition>,
+) -> ApiResult<(StatusCode, Json<Automation>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::create(&mut tx, &req, false, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(a)))
+}
+
+#[utoipa::path(post, operation_id = "previewAutomation", path = "/api/v1/automations/preview", tag = "automations",
+    request_body = Definition, responses((status = 200, body = Preview), (status = 422, body = Problem)))]
+pub async fn preview(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<Definition>,
+) -> ApiResult<Json<Preview>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let p = automations::preview(&mut tx, &req, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(p))
+}
+
+#[utoipa::path(get, operation_id = "getAutomation", path = "/api/v1/automations/{id}", tag = "automations",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Automation), (status = 404, body = Problem)))]
+pub async fn get(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[utoipa::path(put, operation_id = "updateAutomation", path = "/api/v1/automations/{id}", tag = "automations",
+    params(("id" = Uuid, Path)), request_body = Definition,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<Definition>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::update(&mut tx, id, &req, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[utoipa::path(delete, operation_id = "deleteAutomation", path = "/api/v1/automations/{id}", tag = "automations",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    automations::delete(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SetPaused {
+    pub paused: bool,
+}
+
+#[utoipa::path(put, operation_id = "setAutomationPaused", path = "/api/v1/automations/{id}/paused", tag = "automations",
+    params(("id" = Uuid, Path)), request_body = SetPaused,
+    responses((status = 200, body = Automation), (status = 404, body = Problem)))]
+pub async fn set_paused(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SetPaused>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::set_paused(&mut tx, id, req.paused, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[utoipa::path(post, operation_id = "runAutomationNow", path = "/api/v1/automations/{id}/run", tag = "automations",
+    params(("id" = Uuid, Path)),
+    responses((status = 202, body = AutomationRun), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn run_now(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<AutomationRun>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = automations::run_now(&mut tx, id, "manual", OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::ACCEPTED, Json(r)))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct RunsQuery {
+    /// At most 200 (default 50).
+    pub limit: Option<i64>,
+}
+
+#[utoipa::path(get, operation_id = "listAutomationRuns", path = "/api/v1/automations/{id}/runs", tag = "automations",
+    params(("id" = Uuid, Path), RunsQuery), responses((status = 200, body = [AutomationRun]), (status = 404, body = Problem)))]
+pub async fn runs(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<RunsQuery>,
+) -> ApiResult<Json<Vec<AutomationRun>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = automations::runs(&mut tx, id, q.limit.unwrap_or(50)).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(r))
+}
+
+#[utoipa::path(post, operation_id = "retryAutomationRun", path = "/api/v1/automations/runs/{run_id}/retry", tag = "automations",
+    params(("run_id" = Uuid, Path)),
+    responses((status = 202, body = AutomationRun), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn retry(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(run_id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<AutomationRun>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = automations::retry(&mut tx, run_id, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::ACCEPTED, Json(r)))
+}
+
+#[utoipa::path(post, operation_id = "cancelAutomationRun", path = "/api/v1/automations/runs/{run_id}/cancel", tag = "automations",
+    params(("run_id" = Uuid, Path)),
+    responses((status = 200, body = AutomationRun), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn cancel(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(run_id): Path<Uuid>,
+) -> ApiResult<Json<AutomationRun>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = automations::cancel(&mut tx, run_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(r))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct WebhookSecret {
+    /// Shown once: store it in the sending system. Rotating it invalidates the previous one.
+    pub secret: String,
+    /// Where to POST, signed with the secret.
+    pub url: String,
+}
+
+#[utoipa::path(post, operation_id = "rotateAutomationWebhookSecret", path = "/api/v1/automations/{id}/webhook-secret",
+    tag = "automations", params(("id" = Uuid, Path)),
+    responses((status = 200, body = WebhookSecret), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn rotate_webhook_secret(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<WebhookSecret>> {
+    // Ownership is checked under RLS; the sealed secret is written through the system path.
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    if a.trigger != Trigger::Webhook {
+        return Err(Error::new(ErrorKind::Conflict, "Only a webhook automation has a secret.").into());
+    }
+    let secret =
+        webhook::rotate_secret(state.db.system(), &state.envelope, ctx.scope().tenant_id, a.id).await?;
+    let base = state.cfg.public_url.trim_end_matches('/');
+    Ok(Json(WebhookSecret {
+        secret,
+        url: format!("{base}/api/v1/hooks/{}", a.id),
+    }))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct WebhookAccepted {
+    pub accepted: bool,
+}
+
+/// Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
+/// or badly signed call looks the same.
+#[utoipa::path(post, operation_id = "receiveAutomationWebhook", path = "/api/v1/hooks/{id}", tag = "automations",
+    params(("id" = Uuid, Path),
+        ("X-Bragnan-Timestamp" = String, Header, description = "Unix seconds, within 5 minutes"),
+        ("X-Bragnan-Signature" = String, Header, description = "v1=<hex HMAC-SHA256 of \"{timestamp}.{body}\">")),
+    request_body(content = String, description = "Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions."),
+    responses((status = 202, body = WebhookAccepted), (status = 401, body = Problem), (status = 409, body = Problem),
+        (status = 413, body = Problem), (status = 429, body = Problem)))]
+pub async fn receive(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> ApiResult<(StatusCode, Json<WebhookAccepted>)> {
+    let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
+    let outcome = webhook::receive(
+        state.db.system(),
+        &state.envelope,
+        id,
+        header("x-bragnan-timestamp"),
+        header("x-bragnan-signature"),
+        &body,
+        OffsetDateTime::now_utc(),
+    )
+    .await?;
+    match outcome {
+        Ok(_) => Ok((StatusCode::ACCEPTED, Json(WebhookAccepted { accepted: true }))),
+        Err(webhook::Rejected::Unauthorized) => {
+            Err(Error::new(ErrorKind::Unauthenticated, "Invalid or missing signature.").into())
+        }
+        Err(webhook::Rejected::Replayed) => {
+            Err(Error::new(ErrorKind::Conflict, "This delivery was already received.").into())
+        }
+        Err(webhook::Rejected::TooLarge) => {
+            Err(Error::new(ErrorKind::PayloadTooLarge, "The body is over 64 KiB.").into())
+        }
+        Err(webhook::Rejected::RateLimited) => {
+            Err(Error::new(ErrorKind::RateLimited, "Too many deliveries for this automation.").into())
+        }
+    }
+}

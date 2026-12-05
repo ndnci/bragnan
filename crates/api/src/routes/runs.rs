@@ -206,6 +206,7 @@ pub async fn create(
             conversation_id: req.conversation_id,
             new_topic: req.new_topic,
             context_id: req.context_id,
+            automation: None,
         },
     )
     .await?;

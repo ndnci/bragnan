@@ -395,6 +395,7 @@ name = "bragnan-agent"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
  "bragnan-memory",
@@ -428,6 +429,7 @@ dependencies = [
  "axum-extra",
  "base64 0.22.1",
  "bragnan-agent",
+ "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
  "bragnan-identity",
@@ -449,6 +451,30 @@ dependencies = [
  "tower",
  "tower-http 0.7.1",
  "tracing",
+ "utoipa",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "bragnan-automations"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "base64 0.22.1",
+ "bragnan-agent",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-notify",
+ "bragnan-tasks",
+ "bragnan-vault",
+ "jiff",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sqlx",
+ "time",
+ "tokio",
  "utoipa",
  "uuid",
  "zeroize",
@@ -679,6 +705,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "bragnan-agent",
+ "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
  "bragnan-memory",

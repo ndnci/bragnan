@@ -446,7 +446,9 @@
       "unknown": "Nicht gefunden oder nicht mit dir geteilt.",
       "past": "Dieser Zeitpunkt ist schon vorbei.",
       "too_far": "Das liegt zu weit in der Zukunft.",
-      "read_only": "Das kann nicht geändert werden."
+      "read_only": "Das kann nicht geändert werden.",
+      "before_start": "Muss nach dem Beginn liegen.",
+      "never": "Dieser Zeitplan läuft nie."
     }
   },
   "run": {
@@ -906,6 +908,11 @@
       },
       "system": {
         "test": "Test"
+      },
+      "automation": {
+        "notice": "Automation",
+        "failed": "Automation fehlgeschlagen",
+        "budget": "Automationsbudget erreicht"
       }
     }
   },
@@ -955,6 +962,188 @@
       "intro": "Eine E-Mail pro Tag statt einer pro Benachrichtigung. Dringende kommen weiterhin sofort.",
       "enable": "Tägliche Zusammenfassung senden",
       "hour": "Uhrzeit"
+    }
+  },
+  "automations": {
+    "title": "Ihre Automationen",
+    "intro": "Abläufe, die nach Zeitplan, einmalig, bei einem Ereignis oder über einen signierten Webhook laufen.",
+    "new": "Neue Automation",
+    "empty": "Noch keine Automation. Legen Sie eine an oder bitten Sie Ihren Agenten darum.",
+    "byAgent": "Vom Agenten eingerichtet",
+    "paused": "Pausiert",
+    "nextRun": "Nächste: {when}",
+    "pause": "{name} pausieren",
+    "resume": "{name} fortsetzen",
+    "runNow": "Jetzt ausführen",
+    "runNowNamed": "{name} jetzt ausführen",
+    "queued": "Ausführung eingereiht.",
+    "delete": "Löschen",
+    "deleteNamed": "{name} löschen",
+    "deleteConfirm": "Die Automation „{name}“ und ihren Verlauf löschen?",
+    "newTitle": "Neue Automation",
+    "editTitle": "„{name}“ bearbeiten",
+    "backToList": "Zurück zur Liste",
+    "create": "Anlegen",
+    "moreOptions": "Weitere Optionen",
+    "anyPriority": "Jede Priorität",
+    "manualIntro": "Läuft nur, wenn Sie auf Jetzt ausführen klicken.",
+    "triggers": {
+      "schedule": "Wiederholen",
+      "once": "Einmal",
+      "event": "Bei einem Ereignis",
+      "webhook": "Webhook",
+      "manual": "Manuell"
+    },
+    "actions": {
+      "agent_run": "Agent fragen",
+      "create_task": "Aufgabe anlegen",
+      "notify": "Mich benachrichtigen"
+    },
+    "modes": {
+      "simple": "Einfach",
+      "advanced": "Erweitert"
+    },
+    "freq": {
+      "hourly": "Stündlich",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich"
+    },
+    "weekdays": {
+      "MO": "Mo",
+      "TU": "Di",
+      "WE": "Mi",
+      "TH": "Do",
+      "FR": "Fr",
+      "SA": "Sa",
+      "SU": "So"
+    },
+    "events": {
+      "task_created": "Wenn eine Aufgabe angelegt wird",
+      "task_completed": "Wenn eine Aufgabe erledigt wird",
+      "task_assigned": "Wenn eine Aufgabe zugewiesen wird"
+    },
+    "when": {
+      "hourly": "{interval, plural, one {Jede Stunde} other {Alle # Stunden}} zur Minute {minute}",
+      "daily": "{interval, plural, one {Jeden Tag} other {Alle # Tage}} um {time}",
+      "weekly": "{interval, plural, one {Jede Woche} other {Alle # Wochen}} am {days} um {time}",
+      "monthly": "{interval, plural, one {Jeden Monat} other {Alle # Monate}} am {day}. um {time}",
+      "custom": "Zeitplan {rule}",
+      "once": "Einmal",
+      "webhook": "Über einen signierten Webhook",
+      "manual": "Manuell"
+    },
+    "concurrency": {
+      "skip": "Überspringen, solange noch aktiv",
+      "queue": "Auf die vorherige Ausführung warten",
+      "parallel": "Parallel (bis zu 3)"
+    },
+    "catchUp": {
+      "skip": "Verpasste Ausführungen überspringen",
+      "latest": "Die letzte verpasste nachholen",
+      "all": "Alle verpassten nachholen (bis zu 10)"
+    },
+    "notifyPriorities": {
+      "low": "Niedrig",
+      "normal": "Normal",
+      "high": "Hoch"
+    },
+    "fields": {
+      "name": "Name",
+      "goal": "Ziel",
+      "goalHelp": "Wozu sie dient; wird dem Agenten bei jeder Ausführung mitgegeben.",
+      "when": "Wann",
+      "what": "Was sie tut",
+      "scheduleMode": "Zeitplan-Editor",
+      "syntax": "Syntax",
+      "rule": "Regel",
+      "cronHelp": "Fünf Felder: Minute Stunde Tag Monat Wochentag, z. B. 0 9 * * 1-5",
+      "rruleHelp": "RFC 5545, z. B. FREQ=MONTHLY;BYDAY=1MO;BYHOUR=9;BYMINUTE=0",
+      "repeat": "Häufigkeit",
+      "every": "Alle",
+      "minute": "Minute",
+      "time": "Uhrzeit",
+      "date": "Datum",
+      "dayOfMonth": "Tag des Monats",
+      "dayOfMonthHelp": "Monate ohne diesen Tag werden übersprungen.",
+      "days": "Wochentage",
+      "timezone": "Zeitzone",
+      "event": "Ereignis",
+      "eventPriority": "Nur für Priorität",
+      "prompt": "Anfrage an den Agenten",
+      "promptHelp": "Läuft wie eine Nachricht von Ihnen, mit Ihren Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
+      "title": "Titel",
+      "titleHelp": "{date} wird zum Datum der Ausführung.",
+      "notes": "Notizen",
+      "body": "Nachricht",
+      "priority": "Priorität",
+      "dueIn": "Fällig nach (Tagen)",
+      "list": "Liste",
+      "concurrency": "Falls noch aktiv",
+      "catchUp": "Nach einem Ausfall",
+      "attempts": "Versuche",
+      "budget": "Monatsbudget ({currency})",
+      "budgetHelp": "Agenten-Ausführungen stoppen für den Monat, sobald es erreicht ist. Leer: keine Grenze."
+    },
+    "preview": {
+      "button": "Vorschau",
+      "title": "Nächste Ausführungen",
+      "none": "Dieser Zeitplan läuft nie.",
+      "taskTitle": "Erste Aufgabe: „{title}“"
+    },
+    "webhook": {
+      "intro": "Ein externes System startet diese Automation mit einer signierten HTTP-Anfrage. Legen Sie das Geheimnis nach dem Speichern an.",
+      "title": "Webhook-Geheimnis",
+      "noSecret": "Noch kein Geheimnis: Zustellungen werden abgelehnt.",
+      "hasSecret": "Ein Geheimnis ist gesetzt. Es wird nie wieder angezeigt.",
+      "create": "Geheimnis anlegen",
+      "rotate": "Geheimnis erneuern",
+      "rotateConfirm": "Das aktuelle Geheimnis funktioniert sofort nicht mehr. Fortfahren?",
+      "shownOnce": "Jetzt kopieren: Es wird nicht erneut angezeigt",
+      "url": "URL",
+      "secret": "Geheimnis",
+      "howTo": "Senden Sie den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1=<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>.",
+      "copy": "{what} kopieren",
+      "copyShort": "Kopieren",
+      "copied": "Kopiert"
+    },
+    "history": {
+      "title": "Ausführungsverlauf",
+      "empty": "Noch keine Ausführung.",
+      "spent": "Diesen Monat: {spent} von {budget}",
+      "when": "Wann",
+      "cause": "Gestartet durch",
+      "status": "Ergebnis",
+      "cost": "Kosten",
+      "actions": "Aktionen",
+      "retry": "Erneut",
+      "cancel": "Abbrechen",
+      "causes": {
+        "schedule": "Zeitplan",
+        "catch_up": "Nachholen",
+        "once": "Einmal",
+        "event": "Ereignis",
+        "webhook": "Webhook",
+        "manual": "Sie",
+        "retry": "Wiederholung"
+      },
+      "statuses": {
+        "queued": "Wartend",
+        "running": "Läuft",
+        "succeeded": "Erledigt",
+        "failed": "Fehlgeschlagen",
+        "skipped": "Übersprungen",
+        "cancelled": "Abgebrochen"
+      },
+      "errors": {
+        "missed": "offline verpasst",
+        "budget": "Monatsbudget erreicht",
+        "busy": "vorherige Ausführung läuft noch",
+        "rate_limited": "zu viele Ausführungen in dieser Stunde",
+        "paused": "Automation pausiert",
+        "user_disabled": "Konto deaktiviert",
+        "failed": "die Agenten-Ausführung ist fehlgeschlagen"
+      }
     }
   }
 }

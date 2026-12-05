@@ -108,6 +108,19 @@ use crate::{error, routes};
         routes::notifications::delete_device,
         routes::notifications::forget_device,
         routes::notifications::send_test,
+        routes::automations::list,
+        routes::automations::create,
+        routes::automations::preview,
+        routes::automations::get,
+        routes::automations::update,
+        routes::automations::delete,
+        routes::automations::set_paused,
+        routes::automations::run_now,
+        routes::automations::runs,
+        routes::automations::retry,
+        routes::automations::cancel,
+        routes::automations::rotate_webhook_secret,
+        routes::automations::receive,
         routes::agent::list_tools,
         routes::agent::set_policy,
         routes::agent::reset_policy,
@@ -153,6 +166,7 @@ use crate::{error, routes};
         (name = "people", description = "People the user knows: cards, birthdays, duplicates"),
         (name = "tasks", description = "Tasks, lists and projects, labels, dependencies, links and reminders"),
         (name = "notifications", description = "The notification inbox, delivery settings and Web Push devices"),
+        (name = "automations", description = "Scheduled, event and webhook automations, their runs and history"),
     )
 )]
 pub struct ApiDoc;

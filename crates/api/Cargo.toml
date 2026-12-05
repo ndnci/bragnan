@@ -23,6 +23,7 @@ bragnan-agent.workspace = true
 bragnan-memory.workspace = true
 bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
+bragnan-automations.workspace = true
 bragnan-vault.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true

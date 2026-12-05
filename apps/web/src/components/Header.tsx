@@ -20,9 +20,12 @@ export function Header() {
   const initial = (me?.user.display_name ?? "?").trim().charAt(0).toUpperCase();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-10 flex items-center justify-between px-8 py-6 max-sm:px-4 max-sm:py-4">
-      <Brand />
-      <div className="flex items-center gap-2">
+    // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-between px-8 py-6 max-sm:px-4 max-sm:py-4">
+      <div className="pointer-events-auto">
+        <Brand />
+      </div>
+      <div className="pointer-events-auto flex items-center gap-2">
         {me && <Inbox />}
         <Tooltip label={t("settings.replayGuide")}>
           <ActionIcon

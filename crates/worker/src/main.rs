@@ -71,6 +71,7 @@ async fn serve() -> anyhow::Result<()> {
     .register(bragnan_worker::task_jobs::Reminders)
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)
+    .register(bragnan_worker::automation_jobs::Tick)
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),
     })

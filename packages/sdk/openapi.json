@@ -415,6 +415,522 @@
         }
       }
     },
+    "/api/v1/automations": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Automation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "createAutomation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationDefinition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/preview": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "previewAutomation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationDefinition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/runs/{run_id}/cancel": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "cancelAutomationRun",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/runs/{run_id}/retry": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "retryAutomationRun",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "getAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "updateAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationDefinition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "deleteAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/paused": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "setAutomationPaused",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPaused"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/run": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "runAutomationNow",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/runs": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomationRuns",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most 200 (default 50).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AutomationRun"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/webhook-secret": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "rotateAutomationWebhookSecret",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookSecret"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/budgets": {
       "get": {
         "tags": [
@@ -666,6 +1182,102 @@
                   "items": {
                     "$ref": "#/components/schemas/MessageDto"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hooks/{id}": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused\nor badly signed call looks the same.",
+        "operationId": "receiveAutomationWebhook",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Bragnan-Timestamp",
+            "in": "header",
+            "description": "Unix seconds, within 5 minutes",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Bragnan-Signature",
+            "in": "header",
+            "description": "v1=<hex HMAC-SHA256 of \"{timestamp}.{body}\">",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookAccepted"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -5547,6 +6159,446 @@
           }
         }
       },
+      "Automation": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspace_id",
+          "name",
+          "trigger",
+          "timezone",
+          "starts_at",
+          "event_filter",
+          "action",
+          "action_config",
+          "concurrency",
+          "catch_up",
+          "max_attempts",
+          "status",
+          "created_by_agent",
+          "spent_micros",
+          "has_webhook_secret",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AutomationAction"
+          },
+          "action_config": {
+            "type": "object"
+          },
+          "catch_up": {
+            "$ref": "#/components/schemas/AutomationCatchUp"
+          },
+          "concurrency": {
+            "$ref": "#/components/schemas/AutomationConcurrency"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by_agent": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "event_filter": {
+            "type": "object"
+          },
+          "event_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_webhook_secret": {
+            "type": "boolean",
+            "description": "The webhook secret is set (only for webhook triggers; never returned)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "max_attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "monthly_budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "next_run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spent_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Spent by this automation's agent runs this month (UTC)."
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AutomationStatus"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AutomationAction": {
+        "type": "string",
+        "enum": [
+          "agent_run",
+          "create_task",
+          "notify"
+        ]
+      },
+      "AutomationCatchUp": {
+        "type": "string",
+        "enum": [
+          "skip",
+          "latest",
+          "all"
+        ]
+      },
+      "AutomationConcurrency": {
+        "type": "string",
+        "enum": [
+          "skip",
+          "queue",
+          "parallel"
+        ]
+      },
+      "AutomationDefinition": {
+        "type": "object",
+        "description": "What the user (or the agent, after approval) defines.",
+        "required": [
+          "name",
+          "trigger",
+          "event_filter",
+          "action",
+          "action_config"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AutomationAction"
+          },
+          "action_config": {
+            "type": "object",
+            "description": "`agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
+          },
+          "catch_up": {
+            "$ref": "#/components/schemas/AutomationCatchUp"
+          },
+          "concurrency": {
+            "$ref": "#/components/schemas/AutomationConcurrency"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ends_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339. No occurrence after it."
+          },
+          "event_filter": {
+            "type": "object"
+          },
+          "event_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_attempts": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "monthly_budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339 (once trigger)."
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`cron` or `rrule` (schedule trigger)."
+          },
+          "starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339. DTSTART of an RRULE, and no occurrence before it."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone; defaults to the owner's profile time zone."
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Defaults to the owner's personal workspace."
+          }
+        }
+      },
+      "AutomationPreview": {
+        "type": "object",
+        "description": "What a dry run shows: the next occurrences and what the action would do, without doing it.",
+        "required": [
+          "next_runs",
+          "next_runs_local",
+          "timezone",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "object",
+            "description": "What the action would do with these settings (e.g. the task title for the first run)."
+          },
+          "next_runs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "RFC 3339 instants (UTC)."
+          },
+          "next_runs_local": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The same, as wall-clock times in the automation's time zone (`YYYY-MM-DDTHH:MM`)."
+          },
+          "timezone": {
+            "type": "string"
+          }
+        }
+      },
+      "AutomationRun": {
+        "type": "object",
+        "required": [
+          "id",
+          "automation_id",
+          "trigger",
+          "scheduled_for",
+          "status",
+          "attempt",
+          "cost_micros",
+          "created_at"
+        ],
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "notification_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "scheduled_for": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AutomationRunStatus"
+          },
+          "task_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        }
+      },
+      "AutomationRunStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "skipped",
+          "cancelled"
+        ]
+      },
+      "AutomationStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "paused"
+        ]
+      },
+      "AutomationTrigger": {
+        "type": "string",
+        "enum": [
+          "schedule",
+          "once",
+          "event",
+          "webhook",
+          "manual"
+        ]
+      },
       "BirthdayDto": {
         "type": "object",
         "required": [
@@ -9352,6 +10404,17 @@
           }
         }
       },
+      "SetPaused": {
+        "type": "object",
+        "required": [
+          "paused"
+        ],
+        "properties": {
+          "paused": {
+            "type": "boolean"
+          }
+        }
+      },
       "SetProfileRequest": {
         "type": "object",
         "properties": {
@@ -10465,6 +11528,34 @@
           }
         }
       },
+      "WebhookAccepted": {
+        "type": "object",
+        "required": [
+          "accepted"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WebhookSecret": {
+        "type": "object",
+        "required": [
+          "secret",
+          "url"
+        ],
+        "properties": {
+          "secret": {
+            "type": "string",
+            "description": "Shown once: store it in the sending system. Rotating it invalidates the previous one."
+          },
+          "url": {
+            "type": "string",
+            "description": "Where to POST, signed with the secret."
+          }
+        }
+      },
       "WorkspaceDto": {
         "type": "object",
         "required": [
@@ -10545,6 +11636,10 @@
     {
       "name": "notifications",
       "description": "The notification inbox, delivery settings and Web Push devices"
+    },
+    {
+      "name": "automations",
+      "description": "Scheduled, event and webhook automations, their runs and history"
     }
   ]
 }

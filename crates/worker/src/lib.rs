@@ -1,5 +1,6 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
+pub mod automation_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
 pub mod notify_jobs;
@@ -63,6 +64,14 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(deliver).await {
             tracing::warn!(error = %e, "could not schedule notification delivery");
+        }
+        // Automations: due schedules, events, queued runs and finished agent runs, every minute.
+        let automations = NewJob::new(DEFAULT_QUEUE, automation_jobs::TICK_KIND, serde_json::json!({}))
+            .idempotency_key(format!("automations.tick:{}", now.unix_timestamp() / 60))
+            .priority(5)
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(automations).await {
+            tracing::warn!(error = %e, "could not schedule automations");
         }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))

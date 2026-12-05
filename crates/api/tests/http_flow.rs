@@ -909,3 +909,178 @@ async fn notification_settings_devices_and_test() {
     assert_eq!(inbox["items"][0]["kind"], "system.test");
     assert_eq!(inbox["items"][0]["priority"], "high");
 }
+
+#[tokio::test]
+async fn automations_crud_preview_and_signed_webhooks() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: &str| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+
+    let weekly = json!({
+        "name": "Weekly review", "trigger": "schedule", "schedule_kind": "rrule",
+        "schedule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0", "timezone": "Europe/Paris",
+        "action": "create_task", "action_config": { "title": "Review week of {date}" }
+    });
+    let (s, _, p) = call(&app, send("POST", "/api/v1/automations/preview", weekly.clone())).await;
+    assert_eq!(s, StatusCode::OK, "{p}");
+    assert_eq!(p["next_runs_local"].as_array().unwrap().len(), 5);
+    assert!(p["next_runs_local"][0].as_str().unwrap().ends_with("T09:00"));
+    assert!(
+        p["action"]["title"]
+            .as_str()
+            .unwrap()
+            .starts_with("Review week of ")
+    );
+
+    let mut bad = weekly.clone();
+    bad["schedule"] = json!("FREQ=WEEKLY;BYSETPOS=1");
+    let (s, _, err) = call(&app, send("POST", "/api/v1/automations/preview", bad)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{err}");
+    assert!(err.to_string().contains("schedule"));
+
+    let (s, _, a) = call(&app, send("POST", "/api/v1/automations", weekly.clone())).await;
+    assert_eq!(s, StatusCode::CREATED, "{a}");
+    let id = a["id"].as_str().unwrap().to_owned();
+    assert_eq!(a["status"], "active");
+    assert!(a["next_run_at"].is_string());
+
+    let (_, _, all) = call(&app, get("/api/v1/automations")).await;
+    assert_eq!(all.as_array().unwrap().len(), 1);
+
+    let mut renamed = weekly.clone();
+    renamed["name"] = json!("Monday review");
+    let (s, _, a) = call(&app, send("PUT", &format!("/api/v1/automations/{id}"), renamed)).await;
+    assert_eq!(s, StatusCode::OK, "{a}");
+    assert_eq!(a["name"], "Monday review");
+
+    let (s, _, a) = call(
+        &app,
+        send(
+            "PUT",
+            &format!("/api/v1/automations/{id}/paused"),
+            json!({ "paused": true }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        (a["status"].as_str(), a["next_run_at"].is_null()),
+        (Some("paused"), true)
+    );
+    let (s, _, _) = call(
+        &app,
+        send("POST", &format!("/api/v1/automations/{id}/run"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "paused");
+    call(
+        &app,
+        send(
+            "PUT",
+            &format!("/api/v1/automations/{id}/paused"),
+            json!({ "paused": false }),
+        ),
+    )
+    .await;
+    let (s, _, run) = call(
+        &app,
+        send("POST", &format!("/api/v1/automations/{id}/run"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{run}");
+    assert_eq!(run["status"], "queued");
+    let (s, _, run) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/runs/{}/cancel", run["id"].as_str().unwrap()),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{run}");
+    assert_eq!(run["status"], "cancelled");
+    let (_, _, history) = call(&app, get(&format!("/api/v1/automations/{id}/runs"))).await;
+    assert_eq!(history[0]["trigger"], "manual");
+
+    // Not a webhook automation: no secret.
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/{id}/webhook-secret"),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT);
+
+    // A webhook automation: the secret is shown once, then only its existence.
+    let hook = json!({
+        "name": "Inbound", "trigger": "webhook", "action": "notify",
+        "action_config": { "title": "Something arrived" }
+    });
+    let (_, _, h) = call(&app, send("POST", "/api/v1/automations", hook)).await;
+    let hid = h["id"].as_str().unwrap().to_owned();
+    assert_eq!(h["has_webhook_secret"], false);
+    let (s, _, secret) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/{hid}/webhook-secret"),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{secret}");
+    assert_eq!(secret["url"], format!("http://localhost:3000/api/v1/hooks/{hid}"));
+    let key = secret["secret"].as_str().unwrap().to_owned();
+    let (_, _, h) = call(&app, get(&format!("/api/v1/automations/{hid}"))).await;
+    assert_eq!(h["has_webhook_secret"], true);
+    assert!(!h.to_string().contains(&key));
+
+    let body = r#"{"order":42}"#;
+    let ts = time::OffsetDateTime::now_utc().unix_timestamp();
+    let deliver = |sig: String, ts: i64| {
+        Request::post(format!("/api/v1/hooks/{hid}"))
+            .header(header::CONTENT_TYPE, "application/json")
+            .header("x-bragnan-timestamp", ts.to_string())
+            .header("x-bragnan-signature", sig)
+            .body(Body::from(body))
+            .unwrap()
+    };
+    let good = format!(
+        "v1={}",
+        bragnan_automations::webhook::sign(&key, ts, body.as_bytes())
+    );
+    let (s, _, r) = call(&app, deliver(good.clone(), ts)).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{r}");
+    let (s, _, _) = call(&app, deliver(good, ts)).await;
+    assert_eq!(s, StatusCode::CONFLICT, "replay");
+    let (s, _, _) = call(&app, deliver("v1=00".into(), ts)).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (_, _, history) = call(&app, get(&format!("/api/v1/automations/{hid}/runs"))).await;
+    assert_eq!(history.as_array().unwrap().len(), 1);
+    assert_eq!(history[0]["trigger"], "webhook");
+
+    let (s, _, _) = call(
+        &app,
+        send("DELETE", &format!("/api/v1/automations/{id}"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(&app, get(&format!("/api/v1/automations/{id}"))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

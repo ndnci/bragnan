@@ -10,6 +10,7 @@
 //! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
 //! is never retried automatically.
 
+pub mod automations;
 pub mod builtin;
 pub mod memory;
 pub mod tasks;
@@ -213,6 +214,7 @@ impl Registry {
             .into_iter()
             .chain(memory::all())
             .chain(tasks::all())
+            .chain(automations::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -279,7 +281,7 @@ mod tests {
         let r = Registry::builtin();
         assert_eq!(
             r.defs().count(),
-            builtin::all().len() + memory::all().len() + tasks::all().len()
+            builtin::all().len() + memory::all().len() + tasks::all().len() + automations::all().len()
         );
     }
 

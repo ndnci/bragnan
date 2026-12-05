@@ -98,6 +98,9 @@ pub struct StartRun {
     pub new_topic: bool,
     /// Work in this context (the user picked a topic); otherwise the router decides.
     pub context_id: Option<Uuid>,
+    /// Started by an automation: (automation, automation run). At most one agent run per
+    /// automation run: a second start returns `Conflict`.
+    pub automation: Option<(Uuid, Uuid)>,
 }
 
 /// Payload of the `agent.run` job.
@@ -224,8 +227,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .await
     .map_err(db_err)?;
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING {RUN_COLUMNS}"
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
+                           trigger, automation_id, automation_run_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -235,6 +239,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(conversation_id)
     .bind(message_id)
     .bind(input.context_id)
+    .bind(if input.automation.is_some() { "automation" } else { "user" })
+    .bind(input.automation.map(|a| a.0))
+    .bind(input.automation.map(|a| a.1))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

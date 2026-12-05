@@ -164,6 +164,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomations"];
+        put?: never;
+        post: operations["createAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/runs/{run_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelAutomationRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/runs/{run_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["retryAutomationRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAutomation"];
+        put: operations["updateAutomation"];
+        post?: never;
+        delete: operations["deleteAutomation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/paused": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAutomationPaused"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["runAutomationNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/webhook-secret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rotateAutomationWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/budgets": {
         parameters: {
             query?: never;
@@ -222,6 +366,26 @@ export interface paths {
         get: operations["listConversationMessages"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hooks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
+         *     or badly signed call looks the same.
+         */
+        post: operations["receiveAutomationWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1631,6 +1795,139 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
+        Automation: {
+            action: components["schemas"]["AutomationAction"];
+            action_config: Record<string, never>;
+            catch_up: components["schemas"]["AutomationCatchUp"];
+            concurrency: components["schemas"]["AutomationConcurrency"];
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            description?: string | null;
+            /** Format: date-time */
+            ends_at?: string | null;
+            event_filter: Record<string, never>;
+            event_kind?: string | null;
+            goal?: string | null;
+            /** @description The webhook secret is set (only for webhook triggers; never returned). */
+            has_webhook_secret: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_run_at?: string | null;
+            /** Format: int32 */
+            max_attempts: number;
+            /** Format: int64 */
+            monthly_budget_micros?: number | null;
+            name: string;
+            /** Format: date-time */
+            next_run_at?: string | null;
+            /** Format: date-time */
+            run_at?: string | null;
+            schedule?: string | null;
+            schedule_kind?: string | null;
+            /**
+             * Format: int64
+             * @description Spent by this automation's agent runs this month (UTC).
+             */
+            spent_micros: number;
+            /** Format: date-time */
+            starts_at: string;
+            status: components["schemas"]["AutomationStatus"];
+            timezone: string;
+            trigger: components["schemas"]["AutomationTrigger"];
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        /** @enum {string} */
+        AutomationAction: "agent_run" | "create_task" | "notify";
+        /** @enum {string} */
+        AutomationCatchUp: "skip" | "latest" | "all";
+        /** @enum {string} */
+        AutomationConcurrency: "skip" | "queue" | "parallel";
+        /** @description What the user (or the agent, after approval) defines. */
+        AutomationDefinition: {
+            action: components["schemas"]["AutomationAction"];
+            /**
+             * @description `agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,
+             *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
+             *     `notify`: `{title, body?, priority?}`.
+             */
+            action_config: Record<string, never>;
+            catch_up?: components["schemas"]["AutomationCatchUp"];
+            concurrency?: components["schemas"]["AutomationConcurrency"];
+            description?: string | null;
+            /** @description RFC 3339. No occurrence after it. */
+            ends_at?: string | null;
+            event_filter: Record<string, never>;
+            event_kind?: string | null;
+            goal?: string | null;
+            /** Format: int32 */
+            max_attempts?: number | null;
+            /** Format: int64 */
+            monthly_budget_micros?: number | null;
+            name: string;
+            /** @description RFC 3339 (once trigger). */
+            run_at?: string | null;
+            schedule?: string | null;
+            /** @description `cron` or `rrule` (schedule trigger). */
+            schedule_kind?: string | null;
+            /** @description RFC 3339. DTSTART of an RRULE, and no occurrence before it. */
+            starts_at?: string | null;
+            /** @description IANA zone; defaults to the owner's profile time zone. */
+            timezone?: string | null;
+            trigger: components["schemas"]["AutomationTrigger"];
+            /**
+             * Format: uuid
+             * @description Defaults to the owner's personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
+        AutomationPreview: {
+            /** @description What the action would do with these settings (e.g. the task title for the first run). */
+            action: Record<string, never>;
+            /** @description RFC 3339 instants (UTC). */
+            next_runs: string[];
+            /** @description The same, as wall-clock times in the automation's time zone (`YYYY-MM-DDTHH:MM`). */
+            next_runs_local: string[];
+            timezone: string;
+        };
+        AutomationRun: {
+            /** Format: int32 */
+            attempt: number;
+            /** Format: uuid */
+            automation_id: string;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            error_code?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            notification_id?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** Format: date-time */
+            scheduled_for: string;
+            /** Format: date-time */
+            started_at?: string | null;
+            status: components["schemas"]["AutomationRunStatus"];
+            /** Format: uuid */
+            task_id?: string | null;
+            trigger: string;
+        };
+        /** @enum {string} */
+        AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
+        /** @enum {string} */
+        AutomationStatus: "active" | "paused";
+        /** @enum {string} */
+        AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
         BirthdayDto: {
             /** Format: int32 */
             day: number;
@@ -2818,6 +3115,9 @@ export interface components {
             last_seen_at: string;
             user_agent?: string | null;
         };
+        SetPaused: {
+            paused: boolean;
+        };
         SetProfileRequest: {
             /** @description Null follows the workspace's profile. */
             profile?: string | null;
@@ -3144,6 +3444,15 @@ export interface components {
             onboarding_done: boolean;
             theme: string;
             timezone: string;
+        };
+        WebhookAccepted: {
+            accepted: boolean;
+        };
+        WebhookSecret: {
+            /** @description Shown once: store it in the sending system. Rotating it invalidates the previous one. */
+            secret: string;
+            /** @description Where to POST, signed with the secret. */
+            url: string;
         };
         WorkspaceDto: {
             /** Format: uuid */
@@ -3508,6 +3817,397 @@ export interface operations {
             };
         };
     };
+    listAutomations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"][];
+                };
+            };
+        };
+    };
+    createAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationPreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAutomationRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    retryAutomationRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationPaused: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPaused"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    runAutomationNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationRuns: {
+        parameters: {
+            query?: {
+                /** @description At most 200 (default 50). */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rotateAutomationWebhookSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookSecret"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listBudgets: {
         parameters: {
             query?: never;
@@ -3692,6 +4392,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MessageDto"][];
+                };
+            };
+        };
+    };
+    receiveAutomationWebhook: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unix seconds, within 5 minutes */
+                "X-Bragnan-Timestamp": string;
+                /** @description v1=<hex HMAC-SHA256 of "{timestamp}.{body}"> */
+                "X-Bragnan-Signature": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
+        requestBody: {
+            content: {
+                "text/plain": string;
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookAccepted"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

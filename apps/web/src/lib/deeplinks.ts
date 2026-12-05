@@ -3,11 +3,15 @@
 import { useEffect } from "react";
 import { openSubject } from "./store";
 
-/** Reads `?task=<id>` (links in emails and push notifications) into a subject. */
+const UUID = /^[0-9a-f-]{36}$/i;
+
+/** Reads `?task=<id>` or `?automation=<id>` (links in emails and push notifications) into a subject. */
 export function subjectFromUrl(url: string): { kind: string; id: string } | null {
   const params = new URL(url, "http://local").searchParams;
-  const task = params.get("task");
-  if (task && /^[0-9a-f-]{36}$/i.test(task)) return { kind: "task", id: task };
+  for (const kind of ["task", "automation"]) {
+    const id = params.get(kind);
+    if (id && UUID.test(id)) return { kind, id };
+  }
   return null;
 }
 

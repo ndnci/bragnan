@@ -7,6 +7,8 @@ describe("subjectFromUrl", () => {
     expect(subjectFromUrl(`https://b.example/?task=${id}`)).toEqual({ kind: "task", id });
     expect(subjectFromUrl(`/?task=${id}`)).toEqual({ kind: "task", id });
     expect(subjectFromUrl("/?task=../../admin")).toBeNull();
+    expect(subjectFromUrl(`/?automation=${id}`)).toEqual({ kind: "automation", id });
+    expect(subjectFromUrl("/?automation=x")).toBeNull();
     expect(subjectFromUrl("/")).toBeNull();
   });
 });

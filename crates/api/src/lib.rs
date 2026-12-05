@@ -164,6 +164,36 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route(
+            "/automations",
+            get(routes::automations::list).post(routes::automations::create),
+        )
+        .route("/automations/preview", post(routes::automations::preview))
+        .route(
+            "/automations/{id}",
+            get(routes::automations::get)
+                .put(routes::automations::update)
+                .delete(routes::automations::delete),
+        )
+        .route(
+            "/automations/{id}/paused",
+            axum::routing::put(routes::automations::set_paused),
+        )
+        .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route("/automations/{id}/runs", get(routes::automations::runs))
+        .route(
+            "/automations/{id}/webhook-secret",
+            post(routes::automations::rotate_webhook_secret),
+        )
+        .route(
+            "/automations/runs/{run_id}/retry",
+            post(routes::automations::retry),
+        )
+        .route(
+            "/automations/runs/{run_id}/cancel",
+            post(routes::automations::cancel),
+        )
+        .route("/hooks/{id}", post(routes::automations::receive))
         .route("/memory/status", get(routes::memory::status))
         .route("/memory/private", axum::routing::put(routes::memory::set_private))
         .route(

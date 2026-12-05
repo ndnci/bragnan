@@ -41,6 +41,8 @@ interface UiState {
   focusPerson: string | null;
   /** The Settings tab to show when the panel opens. */
   settingsTab: string | null;
+  /** The automation open in the Automations panel (set from a notification too). */
+  focusAutomation: string | null;
   setPresence: (s: PresenceState) => void;
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
@@ -51,6 +53,8 @@ interface UiState {
   openPerson: (id: string) => void;
   setFocusPerson: (id: string | null) => void;
   openSettings: (tab: string) => void;
+  openAutomation: (id: string) => void;
+  setFocusAutomation: (id: string | null) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -62,11 +66,19 @@ export const useUi = create<UiState>((set) => ({
   focusTask: null,
   focusPerson: null,
   settingsTab: null,
+  focusAutomation: null,
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   // Opened from the menu: no focused person or preselected tab.
   openPanel: (panel) =>
-    set({ panel, lastPanel: panel, menuOpen: false, focusPerson: null, settingsTab: null }),
+    set({
+      panel,
+      lastPanel: panel,
+      menuOpen: false,
+      focusPerson: null,
+      settingsTab: null,
+      focusAutomation: null,
+    }),
   closePanel: () => set({ panel: null }),
   setGuideStep: (guideStep) => set({ guideStep }),
   openTask: (focusTask) => set({ panel: "tasks", lastPanel: "tasks", menuOpen: false, focusTask }),
@@ -75,6 +87,9 @@ export const useUi = create<UiState>((set) => ({
   setFocusPerson: (focusPerson) => set({ focusPerson }),
   openSettings: (settingsTab) =>
     set({ panel: "settings", lastPanel: "settings", menuOpen: false, settingsTab }),
+  openAutomation: (focusAutomation) =>
+    set({ panel: "automations", lastPanel: "automations", menuOpen: false, focusAutomation }),
+  setFocusAutomation: (focusAutomation) => set({ focusAutomation }),
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */
@@ -84,6 +99,7 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
   else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
+  else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);
   else return false;
   return true;
 }

@@ -978,3 +978,102 @@ export function useSendTestNotification() {
     onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
   });
 }
+
+// ── Automations (T-002) ─────────────────────────────────────────────────────
+
+export type Automation = Schemas["Automation"];
+export type AutomationDefinition = Schemas["AutomationDefinition"];
+export type AutomationRun = Schemas["AutomationRun"];
+export type AutomationPreview = Schemas["AutomationPreview"];
+
+export const automationKeys = {
+  all: ["automations"] as const,
+  runs: (id: string) => ["automations", id, "runs"] as const,
+};
+
+export function useAutomations() {
+  return useQuery({
+    queryKey: automationKeys.all,
+    queryFn: () => unwrap(api.GET("/api/v1/automations")),
+    refetchInterval: 30_000,
+  });
+}
+
+export function useAutomationRuns(id: string | null) {
+  return useQuery({
+    queryKey: automationKeys.runs(id ?? ""),
+    enabled: !!id,
+    refetchInterval: 10_000,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/automations/{id}/runs", {
+          params: { path: { id: id ?? "" }, query: { limit: 30 } },
+        }),
+      ),
+  });
+}
+
+export function usePreviewAutomation() {
+  return useMutation({
+    mutationFn: (body: AutomationDefinition) => unwrap(api.POST("/api/v1/automations/preview", { body })),
+  });
+}
+
+export function useSaveAutomation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string | null; body: AutomationDefinition }) =>
+      id
+        ? unwrap(api.PUT("/api/v1/automations/{id}", { params: { path: { id } }, body }))
+        : unwrap(api.POST("/api/v1/automations", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useDeleteAutomation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/automations/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useSetAutomationPaused() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, paused }: { id: string; paused: boolean }) =>
+      unwrap(api.PUT("/api/v1/automations/{id}/paused", { params: { path: { id } }, body: { paused } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useRunAutomation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/automations/{id}/run", { params: { path: { id } } })),
+    onSuccess: (_r, id) => qc.invalidateQueries({ queryKey: automationKeys.runs(id) }),
+  });
+}
+
+export function useAutomationRunAction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" }) =>
+      action === "retry"
+        ? unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", { params: { path: { run_id: runId } } }))
+        : unwrap(
+            api.POST("/api/v1/automations/runs/{run_id}/cancel", { params: { path: { run_id: runId } } }),
+          ),
+    onSuccess: (r) => qc.invalidateQueries({ queryKey: automationKeys.runs(r.automation_id) }),
+  });
+}
+
+export function useRotateWebhookSecret() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/automations/{id}/webhook-secret", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}

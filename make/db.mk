@@ -13,5 +13,6 @@ seed-demo: ## Load clearly fictional demo data (refused when BRAGNAN_MODE=produc
 	@$(WITH_ENV) $(CARGO) run -q -p bragnan-cli -- demo seed
 
 test-db-clean: ## Drop leftover per-test databases (bragnan_test_*) on the dev server
-	@$(COMPOSE) exec -T postgres psql -U postgres -At -c "SELECT datname FROM pg_database WHERE datname LIKE 'bragnan_test_%'" \
-	  | while read -r db; do [ -n "$$db" ] && $(COMPOSE) exec -T postgres dropdb -U postgres "$$db"; done; echo "done"
+	@$(COMPOSE) exec -T postgres psql -U postgres -At -c \
+	  "SELECT format('DROP DATABASE IF EXISTS %I;', datname) FROM pg_database WHERE datname LIKE 'bragnan\_test\_%'" \
+	  | $(COMPOSE) exec -T postgres psql -U postgres -q -v ON_ERROR_STOP=0 >/dev/null; echo "done"

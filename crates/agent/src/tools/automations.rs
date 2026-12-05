@@ -1,0 +1,238 @@
+//! Automation tools (T-002): the agent can see the user's automations and propose a new one. Creating
+//! asks the user first (sensitive), shows the next runs in the approval, and is refused inside a run
+//! started by an automation, so automations never multiply themselves. Webhooks are created by people
+//! only: their secret is shown once, to a person.
+
+use std::sync::{Arc, LazyLock};
+use std::time::Duration;
+
+use bragnan_automations::{self as automations, Action, Definition, Status, Trigger};
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::db_err;
+use bragnan_providers::BoxFuture;
+use serde_json::{Value, json};
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+
+pub const LIST_AUTOMATIONS: &str = "list_automations";
+pub const CREATE_AUTOMATION: &str = "create_automation";
+
+pub fn all() -> Vec<Arc<dyn Tool>> {
+    vec![Arc::new(ListAutomations), Arc::new(CreateAutomation)]
+}
+
+fn tool_error(e: Error) -> ToolError {
+    if e.kind == ErrorKind::Validation && !e.fields.is_empty() {
+        let fields: Vec<String> = e
+            .fields
+            .iter()
+            .map(|f| format!("{}: {}", f.field, f.code))
+            .collect();
+        ToolError::Invalid(format!("invalid automation ({})", fields.join(", ")))
+    } else {
+        ToolError::Failed(e.message)
+    }
+}
+
+fn describe(a: &automations::Automation) -> String {
+    let when = match a.trigger {
+        Trigger::Schedule => format!(
+            "{} “{}” in {}",
+            a.schedule_kind.as_deref().unwrap_or("schedule"),
+            a.schedule.as_deref().unwrap_or_default(),
+            a.timezone
+        ),
+        Trigger::Once => format!("once at {}", a.run_at.map(|t| t.to_string()).unwrap_or_default()),
+        Trigger::Event => format!("on {}", a.event_kind.as_deref().unwrap_or_default()),
+        Trigger::Webhook => "on a signed webhook".into(),
+        Trigger::Manual => "by hand".into(),
+    };
+    let what = match a.action {
+        Action::AgentRun => "asks the agent",
+        Action::CreateTask => "creates a task",
+        Action::Notify => "sends a notification",
+    };
+    let mut parts = vec![format!("[{}] {}", a.id, a.name), when, what.into()];
+    if a.status == Status::Paused {
+        parts.push("paused".into());
+    } else if let Some(n) = a.next_run_at {
+        parts.push(format!("next {n}"));
+    }
+    format!("- {}", parts.join(" · "))
+}
+
+// ── list_automations ────────────────────────────────────────────────────────
+
+struct ListAutomations;
+
+static LIST: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: LIST_AUTOMATIONS,
+    title: "List automations",
+    description: "Lists the user's automations (scheduled, one-time, event and webhook routines): what \
+                  starts them, what they do, whether they are paused and when they run next.",
+    parameters: json!({ "type": "object", "properties": {}, "additionalProperties": false }),
+    effect: Effect::Read,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for ListAutomations {
+    fn def(&self) -> &ToolDef {
+        &LIST
+    }
+
+    fn call(&self, ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let all = automations::list(&mut tx).await?;
+            tx.commit().await.map_err(db_err)?;
+            if all.is_empty() {
+                return Ok(ToolOutput {
+                    content: "The user has no automations.".into(),
+                    summary: "Looked at automations: none.".into(),
+                });
+            }
+            Ok(ToolOutput {
+                content: all.iter().map(describe).collect::<Vec<_>>().join("\n"),
+                summary: format!("Looked at {} automation(s).", all.len()),
+            })
+        })
+    }
+}
+
+// ── create_automation ───────────────────────────────────────────────────────
+
+struct CreateAutomation;
+
+static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: CREATE_AUTOMATION,
+    title: "Create an automation",
+    description: "Sets up a routine for the user, after their approval: on a schedule (5-field cron, or an \
+                  RRULE such as FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0), once at a date and time, or when \
+                  a task is created, completed or assigned. It then asks you something (action agent_run, \
+                  config {prompt}), creates a task (create_task, config {title, notes?, priority?, \
+                  due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
+                  (notify, config {title, body?}). Times are in the user's time zone unless timezone is set.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "goal": { "type": "string", "maxLength": 1000, "description": "Why it exists; shown with each run." },
+            "trigger": { "type": "string", "enum": ["schedule", "once", "event"] },
+            "schedule_kind": { "type": "string", "enum": ["cron", "rrule"] },
+            "schedule": { "type": "string", "maxLength": 500 },
+            "timezone": { "type": "string", "maxLength": 64, "description": "IANA zone, e.g. Europe/Paris" },
+            "run_at": { "type": "string", "maxLength": 40, "description": "RFC 3339 with offset (trigger once)" },
+            "event_kind": { "type": "string", "enum": automations::EVENT_KINDS },
+            "event_filter": {
+                "type": "object",
+                "properties": { "priority": { "type": "integer", "minimum": 0, "maximum": 4 } },
+                "additionalProperties": false
+            },
+            "action": { "type": "string", "enum": ["agent_run", "create_task", "notify"] },
+            "action_config": { "type": "object" },
+            "monthly_budget_micros": { "type": "integer", "minimum": 0, "description": "Spending cap for agent runs, in millionths of the user's currency" }
+        },
+        "required": ["name", "trigger", "action", "action_config"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+fn definition(args: &Value) -> Result<Definition, ToolError> {
+    let mut d: Definition = serde_json::from_value(args.clone())
+        .map_err(|e| ToolError::Invalid(format!("invalid automation: {e}")))?;
+    if matches!(d.trigger, Trigger::Webhook | Trigger::Manual) {
+        return Err(ToolError::Invalid(
+            "trigger must be schedule, once or event".into(),
+        ));
+    }
+    // The agent never chooses where the automation lives or how it retries: the defaults apply.
+    d.workspace_id = None;
+    d.max_attempts = None;
+    Ok(d)
+}
+
+impl Tool for CreateAutomation {
+    fn def(&self) -> &ToolDef {
+        &CREATE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let d = definition(&args)?;
+            let text = format!("{} {}", d.name, d.action_config);
+            if bragnan_core::redact::looks_like_secret(&text) {
+                return Err(ToolError::Invalid("automations must not contain secrets".into()));
+            }
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let from_automation: Option<Uuid> =
+                sqlx::query_scalar("SELECT automation_id FROM runs WHERE id = $1")
+                    .bind(ctx.run_id)
+                    .fetch_optional(&mut *tx)
+                    .await
+                    .map_err(db_err)?
+                    .flatten();
+            if from_automation.is_some() {
+                return Err(ToolError::Failed(
+                    "an automation's run cannot create automations; suggest it to the user instead".into(),
+                ));
+            }
+            let now = OffsetDateTime::now_utc();
+            let preview = automations::preview(&mut tx, &d, now).await.map_err(tool_error)?;
+            let a = automations::create(&mut tx, &d, true, now)
+                .await
+                .map_err(tool_error)?;
+            tx.commit().await.map_err(db_err)?;
+            let next = if preview.next_runs_local.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    " Next runs ({}): {}.",
+                    preview.timezone,
+                    preview
+                        .next_runs_local
+                        .iter()
+                        .take(3)
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                )
+            };
+            Ok(ToolOutput {
+                content: format!("Created automation [{}] “{}”.{next}", a.id, a.name),
+                summary: format!("Created the automation “{}”.", a.name),
+            })
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+
+    #[test]
+    fn webhooks_and_placement_are_not_for_the_agent() {
+        let base =
+            json!({"name": "n", "trigger": "webhook", "action": "notify", "action_config": {"title": "t"}});
+        assert!(definition(&base).is_err());
+        let mut ok = base.clone();
+        ok["trigger"] = json!("event");
+        ok["event_kind"] = json!("task.completed");
+        let d = definition(&ok).unwrap();
+        assert_eq!(d.workspace_id, None);
+        assert!(super::super::validate(&CREATE, &ok).is_ok());
+        let mut extra = ok.clone();
+        extra["workspace_id"] = json!(Uuid::nil());
+        assert!(super::super::validate(&CREATE, &extra).is_err());
+    }
+}

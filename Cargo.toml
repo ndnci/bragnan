@@ -30,6 +30,7 @@ bragnan-providers = { path = "crates/providers" }
 bragnan-memory = { path = "crates/memory" }
 bragnan-evals = { path = "crates/evals" }
 bragnan-notify = { path = "crates/notify" }
+bragnan-automations = { path = "crates/automations" }
 bragnan-tasks = { path = "crates/tasks" }
 
 # Async / web

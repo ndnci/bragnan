@@ -1,5 +1,6 @@
 pub mod agent;
 pub mod auth;
+pub mod automations;
 pub mod billing;
 pub mod health;
 pub mod me;

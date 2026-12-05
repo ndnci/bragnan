@@ -446,7 +446,9 @@
       "unknown": "Non trovato o non condiviso con te.",
       "past": "Questo momento è già passato.",
       "too_far": "È troppo lontano nel futuro.",
-      "read_only": "Questo non si può modificare."
+      "read_only": "Questo non si può modificare.",
+      "before_start": "Deve essere dopo l'inizio.",
+      "never": "Questo orario non si avvia mai."
     }
   },
   "run": {
@@ -906,6 +908,11 @@
       },
       "system": {
         "test": "Prova"
+      },
+      "automation": {
+        "notice": "Automazione",
+        "failed": "Automazione non riuscita",
+        "budget": "Budget dell'automazione raggiunto"
       }
     }
   },
@@ -955,6 +962,188 @@
       "intro": "Una email al giorno invece di una per notifica. Quelle urgenti arrivano comunque subito.",
       "enable": "Invia un riepilogo giornaliero",
       "hour": "Ora"
+    }
+  },
+  "automations": {
+    "title": "Le tue automazioni",
+    "intro": "Routine che si avviano secondo un orario, una sola volta, quando succede qualcosa o tramite un webhook firmato.",
+    "new": "Nuova automazione",
+    "empty": "Ancora nessuna automazione. Creane una o chiedi al tuo agente di configurarla.",
+    "byAgent": "Configurata dall'agente",
+    "paused": "In pausa",
+    "nextRun": "Prossima: {when}",
+    "pause": "Metti in pausa {name}",
+    "resume": "Riprendi {name}",
+    "runNow": "Avvia ora",
+    "runNowNamed": "Avvia {name} ora",
+    "queued": "Esecuzione in coda.",
+    "delete": "Elimina",
+    "deleteNamed": "Elimina {name}",
+    "deleteConfirm": "Eliminare l'automazione «{name}» e la sua cronologia?",
+    "newTitle": "Nuova automazione",
+    "editTitle": "Modifica «{name}»",
+    "backToList": "Torna all'elenco",
+    "create": "Crea",
+    "moreOptions": "Altre opzioni",
+    "anyPriority": "Qualsiasi priorità",
+    "manualIntro": "Si avvia solo quando premi Avvia ora.",
+    "triggers": {
+      "schedule": "Ripeti",
+      "once": "Una volta",
+      "event": "A un evento",
+      "webhook": "Webhook",
+      "manual": "A mano"
+    },
+    "actions": {
+      "agent_run": "Chiedi all'agente",
+      "create_task": "Crea un'attività",
+      "notify": "Avvisami"
+    },
+    "modes": {
+      "simple": "Semplice",
+      "advanced": "Avanzato"
+    },
+    "freq": {
+      "hourly": "Ogni ora",
+      "daily": "Ogni giorno",
+      "weekly": "Ogni settimana",
+      "monthly": "Ogni mese"
+    },
+    "weekdays": {
+      "MO": "lun",
+      "TU": "mar",
+      "WE": "mer",
+      "TH": "gio",
+      "FR": "ven",
+      "SA": "sab",
+      "SU": "dom"
+    },
+    "events": {
+      "task_created": "Quando viene creata un'attività",
+      "task_completed": "Quando viene completata un'attività",
+      "task_assigned": "Quando viene assegnata un'attività"
+    },
+    "when": {
+      "hourly": "{interval, plural, one {Ogni ora} other {Ogni # ore}} al minuto {minute}",
+      "daily": "{interval, plural, one {Ogni giorno} other {Ogni # giorni}} alle {time}",
+      "weekly": "{interval, plural, one {Ogni settimana} other {Ogni # settimane}} il {days} alle {time}",
+      "monthly": "{interval, plural, one {Ogni mese} other {Ogni # mesi}} il giorno {day} alle {time}",
+      "custom": "Orario {rule}",
+      "once": "Una volta",
+      "webhook": "Tramite un webhook firmato",
+      "manual": "A mano"
+    },
+    "concurrency": {
+      "skip": "Salta se ancora in corso",
+      "queue": "Attendi l'esecuzione precedente",
+      "parallel": "In parallelo (fino a 3)"
+    },
+    "catchUp": {
+      "skip": "Salta le esecuzioni perse",
+      "latest": "Recupera l'ultima persa",
+      "all": "Recupera tutte le perse (fino a 10)"
+    },
+    "notifyPriorities": {
+      "low": "Bassa",
+      "normal": "Normale",
+      "high": "Alta"
+    },
+    "fields": {
+      "name": "Nome",
+      "goal": "Obiettivo",
+      "goalHelp": "Perché esiste; viene dato all'agente a ogni esecuzione.",
+      "when": "Quando",
+      "what": "Cosa fa",
+      "scheduleMode": "Editor dell'orario",
+      "syntax": "Sintassi",
+      "rule": "Regola",
+      "cronHelp": "Cinque campi: minuto ora giorno mese giorno-della-settimana, es. 0 9 * * 1-5",
+      "rruleHelp": "RFC 5545, es. FREQ=MONTHLY;BYDAY=1MO;BYHOUR=9;BYMINUTE=0",
+      "repeat": "Frequenza",
+      "every": "Ogni",
+      "minute": "Minuto",
+      "time": "Ora",
+      "date": "Data",
+      "dayOfMonth": "Giorno del mese",
+      "dayOfMonthHelp": "I mesi senza questo giorno vengono saltati.",
+      "days": "Giorni della settimana",
+      "timezone": "Fuso orario",
+      "event": "Evento",
+      "eventPriority": "Solo per la priorità",
+      "prompt": "Richiesta all'agente",
+      "promptHelp": "Viene eseguita come un tuo messaggio, con i tuoi permessi; le azioni delicate chiedono comunque prima.",
+      "title": "Titolo",
+      "titleHelp": "{date} diventa la data dell'esecuzione.",
+      "notes": "Note",
+      "body": "Messaggio",
+      "priority": "Priorità",
+      "dueIn": "Scadenza dopo (giorni)",
+      "list": "Elenco",
+      "concurrency": "Se ancora in corso",
+      "catchUp": "Dopo un'interruzione",
+      "attempts": "Tentativi",
+      "budget": "Budget mensile ({currency})",
+      "budgetHelp": "Le esecuzioni dell'agente si fermano per il mese una volta raggiunto. Vuoto: nessun limite."
+    },
+    "preview": {
+      "button": "Anteprima",
+      "title": "Prossime esecuzioni",
+      "none": "Questo orario non si avvia mai.",
+      "taskTitle": "Prima attività: «{title}»"
+    },
+    "webhook": {
+      "intro": "Un sistema esterno avvia questa automazione con una richiesta HTTP firmata. Crea il segreto dopo aver salvato.",
+      "title": "Segreto del webhook",
+      "noSecret": "Ancora nessun segreto: gli invii vengono rifiutati.",
+      "hasSecret": "Un segreto è impostato. Non verrà più mostrato.",
+      "create": "Crea il segreto",
+      "rotate": "Rinnova il segreto",
+      "rotateConfirm": "Il segreto attuale smetterà subito di funzionare. Continuare?",
+      "shownOnce": "Copialo ora: non verrà più mostrato",
+      "url": "URL",
+      "secret": "Segreto",
+      "howTo": "Invia il corpo in POST con X-Bragnan-Timestamp (secondi Unix) e X-Bragnan-Signature: v1=<HMAC-SHA256 esadecimale di «timestamp.corpo» con il segreto>.",
+      "copy": "Copia: {what}",
+      "copyShort": "Copia",
+      "copied": "Copiato"
+    },
+    "history": {
+      "title": "Cronologia delle esecuzioni",
+      "empty": "Ancora nessuna esecuzione.",
+      "spent": "Questo mese: {spent} su {budget}",
+      "when": "Quando",
+      "cause": "Avviata da",
+      "status": "Esito",
+      "cost": "Costo",
+      "actions": "Azioni",
+      "retry": "Riprova",
+      "cancel": "Annulla",
+      "causes": {
+        "schedule": "Orario",
+        "catch_up": "Recupero",
+        "once": "Una volta",
+        "event": "Evento",
+        "webhook": "Webhook",
+        "manual": "Tu",
+        "retry": "Nuovo tentativo"
+      },
+      "statuses": {
+        "queued": "In coda",
+        "running": "In corso",
+        "succeeded": "Fatta",
+        "failed": "Non riuscita",
+        "skipped": "Saltata",
+        "cancelled": "Annullata"
+      },
+      "errors": {
+        "missed": "persa mentre offline",
+        "budget": "budget mensile raggiunto",
+        "busy": "esecuzione precedente ancora in corso",
+        "rate_limited": "troppe esecuzioni in quest'ora",
+        "paused": "automazione in pausa",
+        "user_disabled": "account disattivato",
+        "failed": "l'esecuzione dell'agente non è riuscita"
+      }
     }
   }
 }

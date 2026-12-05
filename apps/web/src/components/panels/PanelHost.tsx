@@ -11,11 +11,13 @@ import { useUi, type PanelId } from "@/lib/store";
 const SettingsPanel = dynamic(() => import("./SettingsPanel"));
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
 const TasksPanel = dynamic(() => import("./TasksPanel"));
+const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
   memory: MemoryPanel,
   tasks: TasksPanel,
+  automations: AutomationsPanel,
 };
 
 export function PanelHost() {

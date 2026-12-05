@@ -402,7 +402,7 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
-  await quiet.getByLabel("From").fill("21:30");
+  await quiet.getByLabel("From", { exact: true }).fill("21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
   await page.mouse.move(0, 0);
@@ -419,8 +419,72 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   const settings = page.getByRole("dialog");
   await expect(settings.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(settings.getByLabel("From")).toHaveValue("21:30");
+  await expect(settings.getByLabel("From", { exact: true })).toHaveValue("21:30");
+  await settings.getByRole("button", { name: "Close" }).first().click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("automations: a weekly schedule with its preview, a manual run and a webhook secret", async () => {
+  // The manual run waits for the worker's next minute tick.
+  test.setTimeout(180_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("No automation yet.", { exact: false })).toBeVisible();
+
+  // A weekly review: the simple builder, a dry run, then save.
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByLabel("Name").fill("Weekly review");
+  await dialog.getByRole("combobox", { name: "Frequency" }).click();
+  await page.getByRole("option", { name: "Every week" }).click();
+  await dialog.getByText("Thu", { exact: true }).click();
+  await dialog.getByLabel("Title").fill("Review the week of {date}");
+  await dialog.getByRole("button", { name: "Preview" }).click();
+  const preview = dialog.getByRole("alert").filter({ hasText: "Next runs" });
+  await expect(preview.getByRole("listitem")).toHaveCount(5);
+  await expect(preview).toContainText("First task: “Review the week of 20");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-editor.png", fullPage: true });
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(dialog.getByRole("region", { name: "Run history" })).toContainText("No run yet.");
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+  const list = dialog.getByRole("list", { name: "Your automations" });
+  await expect(list).toContainText("Every week on Mon, Thu at 09:00");
+
+  // By hand: a notification, run now; the worker carries it out.
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByLabel("Name").fill("Water the plants");
+  await dialog.locator("label").filter({ hasText: /^By hand$/ }).click();
+  await dialog.locator("label").filter({ hasText: /^Notify me$/ }).click();
+  await dialog.getByLabel("Title").fill("Time to water the plants");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+  await list.getByRole("button", { name: "Run Water the plants now" }).click();
+  await expect(page.getByText("Run queued.")).toBeVisible();
+  await list.getByRole("button", { name: /^Water the plants/ }).click();
+  const history = dialog.getByRole("region", { name: "Run history" });
+  await expect(history.getByText("Done")).toBeVisible({ timeout: 120_000 });
+  await expect(history).toContainText("You");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-history.png", fullPage: true });
+  await dialog.getByRole("button", { name: "Back to the list" }).click();
+
+  // A webhook: the secret is shown once, then only its existence.
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByLabel("Name").fill("Inbound orders");
+  await dialog.locator("label").filter({ hasText: /^Webhook$/ }).click();
+  await dialog.locator("label").filter({ hasText: /^Notify me$/ }).click();
+  await dialog.getByLabel("Title").fill("A new order arrived");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(dialog.getByText("No secret yet: deliveries are refused.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Create the secret" }).click();
+  await expect(dialog.getByText("Copy it now: it will not be shown again")).toBeVisible();
+  await expect(dialog.locator("code").filter({ hasText: /^whsec_/ })).toBeVisible();
+  await expect(dialog.locator("code").filter({ hasText: /\/api\/v1\/hooks\// })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-webhook.png", fullPage: true });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("settings: rename agent, switch theme and language", async () => {

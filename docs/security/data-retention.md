@@ -23,6 +23,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
+| Automation events (`app_events`) | 7 days after being processed | Identifiers and task fields used by filters only (priority, list, assignee); no titles. |
+| Webhook replay digests | About 10 minutes | A hash of each accepted signature, to refuse replays. |
 
 ## Kept until you delete them
 
@@ -34,6 +36,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |
 | People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |
 | Tasks, with their subtasks, links, reminders and history | **Tasks → a task → Delete** (subtasks go with it), or the agent's `delete_task` tool (it needs your approval). Deleting a list keeps its tasks: they go back to the inbox. A deletion leaves an entry in the audit log with the task's id and how many tasks were removed, never their titles. |
+| Automations, with their run history | **Automations → Delete** removes an automation, its runs and its webhook secret. Runs keep a reason code, the cost and links to the task or agent run they produced; webhook bodies live only in the run's input. |
 | Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
 | Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the full Vault screen is planned (V-*). |
 
@@ -55,5 +58,7 @@ other material. If you add the statement back yourself, the tombstone is cleared
 Secrets never appear in logs, prompts, URLs or embeddings:
 - Vault values are encrypted (ADR-0006) and reach tools only through the secret broker.
 - Memory refuses content that looks like a credential.
+- Webhook secrets are sealed by the vault and shown once; the agent cannot create automations that
+  contain credential-looking text.
 - In document passages, credential-looking lines are masked before embedding and before a passage
   reaches a model or an event.

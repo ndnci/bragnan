@@ -1,0 +1,34 @@
+import type { Automation } from "@/lib/api";
+import { fromRrule, WEEKDAYS } from "@/lib/schedule";
+
+type T = (key: string, values?: Record<string, string | number>) => string;
+
+/** One line saying when an automation runs, in the user's words where the schedule allows. */
+export function describeTrigger(
+  a: Pick<Automation, "trigger" | "schedule" | "schedule_kind" | "event_kind">,
+  t: T,
+) {
+  switch (a.trigger) {
+    case "schedule": {
+      const s = a.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
+      if (!s) return t("when.custom", { rule: a.schedule ?? "" });
+      if (s.freq === "hourly") return t("when.hourly", { interval: s.interval, minute: s.minute });
+      if (s.freq === "daily") return t("when.daily", { interval: s.interval, time: s.time });
+      if (s.freq === "weekly") {
+        const days = WEEKDAYS.filter((d) => s.days.includes(d))
+          .map((d) => t(`weekdays.${d}`))
+          .join(", ");
+        return t("when.weekly", { interval: s.interval, time: s.time, days });
+      }
+      return t("when.monthly", { interval: s.interval, time: s.time, day: s.day });
+    }
+    case "once":
+      return t("when.once");
+    case "event":
+      return t(`events.${(a.event_kind ?? "").replace(".", "_")}`);
+    case "webhook":
+      return t("when.webhook");
+    default:
+      return t("when.manual");
+  }
+}
