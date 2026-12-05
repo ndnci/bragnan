@@ -23,9 +23,13 @@ down or take over the worker that reads it.
 - Each user message is routed in a fixed order: an explicit choice by the client, then a pinned
   context, then a context named in the text, then the continuation of the conversation's current
   context, then hybrid similarity against context summaries.
-- Similarity uses thresholds (`attach`, `new_below`, `margin`) that depend on the embedding model.
-  The defaults depend on the model family. A measured calibration in
-  `instance_settings.router_calibration` overrides them (E-001).
+- Similarity uses thresholds (`attach`, `new_below`, `margin`, `stay`) that depend on the
+  embedding model. A substantial message stays in the conversation's current context only if it
+  scores at least `stay` against it. `stay` is 0 for words only, because word overlap cannot tell
+  topics apart reliably (a measured split did worse than keeping the topic). It equals `new_below`
+  for semantic models. The defaults depend on the model family. A measured calibration in
+  `instance_settings.router_calibration` overrides them (`bragnan eval calibrate --write`, see
+  docs/operations/evaluation.md).
 - An ambiguous match on a consequential request (one that would send, buy, delete or change
   something) makes the agent ask which subject is meant. Otherwise it picks the best match or opens
   a new context. The decision emits a `context.routed` event, which the interface shows as
@@ -98,6 +102,7 @@ down or take over the worker that reads it.
   memory with no extra service.
 - The local embedding model needs a one-time manual install and the ONNX runtime on the host. A
   container image must ship the runtime, or the administrator must choose `remote` or `off`.
-- Router thresholds are only as good as their calibration. E-001 has to measure them per model
-  before they can be trusted beyond the defaults.
+- Router thresholds are only as good as their calibration. `bragnan eval` measures them per
+  model on synthetic multilingual data (E-001). With words only, the router keeps one context per
+  conversation unless a topic is named or pinned (F1 0.429 on the default dataset).
 - Extraction costs a process spawn per document. That is accepted in exchange for isolation.

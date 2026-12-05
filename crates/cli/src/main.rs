@@ -41,6 +41,12 @@ enum Command {
         #[command(subcommand)]
         action: EmbeddingsAction,
     },
+    /// Reproducible evaluation of memory, retrieval, isolation, forgetting and context routing
+    /// (synthetic data in a throwaway database; no language model is called)
+    Eval {
+        #[command(subcommand)]
+        action: EvalAction,
+    },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
     /// Check that the API answers its readiness probe
@@ -99,6 +105,49 @@ enum EmbeddingsAction {
     Off,
     /// Queue a catch-up of missing vectors now
     Reindex,
+}
+
+#[derive(clap::Args)]
+struct EvalArgs {
+    /// Seed of the synthetic dataset (the same seed gives the same data)
+    #[arg(long, default_value_t = 7)]
+    seed: u64,
+    /// Synthetic users (languages rotate: en, fr, de, es, it)
+    #[arg(long, default_value_t = 5)]
+    users: usize,
+    /// Facts per user
+    #[arg(long, default_value_t = 8)]
+    facts: usize,
+    /// Distractor memories per user
+    #[arg(long, default_value_t = 12)]
+    noise: usize,
+    /// Embeddings: `none` (words only), `local:NAME` (an installed local model) or `test-hash`
+    /// (the hashed test double, test/demo mode only)
+    #[arg(long, default_value = "none")]
+    embedder: String,
+}
+
+#[derive(Subcommand)]
+enum EvalAction {
+    /// Run the evaluation and write report.json and report.md
+    Run {
+        #[command(flatten)]
+        args: EvalArgs,
+        /// Also search for better context-router thresholds
+        #[arg(long)]
+        calibrate: bool,
+        /// Output directory
+        #[arg(long, default_value = "eval-report")]
+        out: std::path::PathBuf,
+    },
+    /// Search the context-router thresholds that best separate topics for this embedder
+    Calibrate {
+        #[command(flatten)]
+        args: EvalArgs,
+        /// Store the best thresholds for the instance (only if they beat the defaults)
+        #[arg(long)]
+        write: bool,
+    },
 }
 
 /// Files of a local model, as produced by an ONNX export of a sentence-embedding model.
@@ -265,6 +314,114 @@ async fn embeddings(action: EmbeddingsAction) -> anyhow::Result<()> {
     Ok(())
 }
 
+type BoxedEmbedder = Box<dyn bragnan_memory::embed::Embedder>;
+
+fn eval_embedder(cfg: &Config, spec: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
+    match spec {
+        "none" | "words" => Ok((None, false)),
+        "test-hash" => {
+            let Some(h) = bragnan_memory::embed::HashEmbedder::new(cfg.mode) else {
+                bail!("the hashed test embedder exists only in test and demo modes");
+            };
+            Ok((Some(Box::new(h)), true))
+        }
+        other => {
+            let Some(name) = other.strip_prefix("local:") else {
+                bail!("unknown embedder {other}: use none, local:NAME or test-hash");
+            };
+            let dir = cfg.storage_dir.join("models").join("embeddings").join(name);
+            if !valid_model_name(name) || !dir.join("model.onnx").is_file() {
+                bail!("{name} is not installed (see `bragnan embeddings status`)");
+            }
+            local_embedder(&dir, name)
+        }
+    }
+}
+
+#[cfg(feature = "local-embeddings")]
+fn local_embedder(dir: &std::path::Path, name: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
+    let version = std::fs::read_to_string(dir.join("VERSION"))
+        .map(|v| v.trim().to_string())
+        .ok()
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| "1".into());
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
+    let e = bragnan_memory::embed::LocalEmbedder::load(dir, name, &version, threads)
+        .map_err(|e| anyhow::anyhow!(e.message))?;
+    Ok((Some(Box::new(e)), false))
+}
+
+#[cfg(not(feature = "local-embeddings"))]
+fn local_embedder(_: &std::path::Path, _: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
+    bail!("this build cannot run local models: rebuild with --features local-embeddings")
+}
+
+async fn eval(action: EvalAction) -> anyhow::Result<()> {
+    let cfg = Config::from_env().context("invalid configuration")?;
+    let (args, calibrate, out, write) = match action {
+        EvalAction::Run { args, calibrate, out } => (args, calibrate, Some(out), false),
+        EvalAction::Calibrate { args, write } => (args, true, None, write),
+    };
+    if args.users == 0 || args.users > 200 || args.facts == 0 || args.facts > 200 || args.noise > 1000 {
+        bail!("users must be 1..=200, facts 1..=200 and noise at most 1000");
+    }
+    let (embedder, test_double) = eval_embedder(&cfg, &args.embedder)?;
+    let opts = bragnan_evals::Options {
+        spec: bragnan_evals::corpus::Spec {
+            seed: args.seed,
+            users: args.users,
+            facts_per_user: args.facts,
+            noise_per_user: args.noise,
+        },
+        calibrate,
+    };
+    eprintln!("evaluating in a throwaway database (the instance's data is not touched)…");
+    let report =
+        bragnan_evals::evaluate(cfg.database_url.expose(), embedder.as_deref(), test_double, opts).await?;
+    if let Some(out) = out {
+        std::fs::create_dir_all(&out).with_context(|| format!("cannot create {}", out.display()))?;
+        std::fs::write(out.join("report.json"), serde_json::to_string_pretty(&report)?)?;
+        std::fs::write(out.join("report.md"), report.markdown())?;
+        println!("{}", report.markdown());
+        println!("written to {}", out.display());
+    } else if let Some(c) = &report.calibration {
+        println!(
+            "{}: default F1 {:.3}, best F1 {:.3} (attach {:.3}, new below {:.3}, margin {:.3}, stay {:.3}; {} candidates)",
+            c.key,
+            c.default_f1,
+            c.best_f1,
+            c.best.attach,
+            c.best.new_below,
+            c.best.margin,
+            c.best.stay,
+            c.candidates_tried
+        );
+        if write {
+            if test_double {
+                bail!("thresholds measured with the test double are not stored");
+            }
+            if c.best_f1 <= c.default_f1 {
+                println!("the defaults are already the best; nothing stored");
+            } else {
+                let db = Db::connect(cfg.database_url.expose(), 2).await?;
+                bragnan_db::sqlx::query(
+                    "UPDATE instance_settings SET router_calibration = \
+                     COALESCE(router_calibration, '{}'::jsonb) || jsonb_build_object($1::text, $2::jsonb)",
+                )
+                .bind(&c.key)
+                .bind(serde_json::to_value(c.best)?)
+                .execute(db.system())
+                .await?;
+                println!("stored for {}", c.key);
+            }
+        }
+    }
+    if !report.guarantees_hold() {
+        bail!("a guarantee failed: isolation or forgetting is not perfect (see the report)");
+    }
+    Ok(())
+}
+
 #[derive(Subcommand)]
 enum DemoAction {
     /// Create a fictional demo administrator (only in demo/test mode)
@@ -285,6 +442,7 @@ async fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Command::Embeddings { action } => embeddings(action).await?,
+        Command::Eval { action } => eval(action).await?,
         Command::Openapi => {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);
         }

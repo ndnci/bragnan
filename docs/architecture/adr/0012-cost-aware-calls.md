@@ -57,7 +57,8 @@ right**, with no hidden trade-off and no untested magic thresholds.
   provider and are measured from reported usage, never estimated in advance.
 - Tool selection can hide a useful tool. `find_tools` and the "not available, use find_tools"
   message let the model recover, at the cost of one more turn.
-- An escalation costs one extra light call. The evaluation suite (E-001) has to measure the light
-  rules (success rate, cost and latency per task, with and without a light model) before anyone
-  claims savings. The 400-character limit and the 12-tool limit are parameters to evaluate, not
-  findings.
+- An escalation costs one extra light call. `bragnan eval` checks the routing rules on a
+  hand-labelled multilingual sample: which simple requests the light model takes, and which action
+  or complex requests reach it first. It found missing German and Italian action words, which have
+  been added. Success rate, cost and latency per task need a real model and provider keys, so no
+  savings are claimed. The 400-character limit and the 12-tool limit are parameters, not findings.

@@ -446,6 +446,7 @@ dependencies = [
  "bragnan-api",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-evals",
  "bragnan-identity",
  "bragnan-memory",
  "bragnan-queue",
@@ -485,6 +486,23 @@ dependencies = [
  "sqlx",
  "tokio",
  "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "bragnan-evals"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bragnan-agent",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-memory",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
  "uuid",
 ]
 

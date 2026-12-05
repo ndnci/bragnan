@@ -252,7 +252,7 @@ pub struct Recall {
 
 /// Words that announce an action with consequences (several languages). Used only to decide
 /// whether an ambiguous topic is worth a question.
-const ACTION_WORDS: [&str; 40] = [
+const ACTION_WORDS: &[&str] = &[
     "send",
     "delete",
     "remove",
@@ -293,6 +293,38 @@ const ACTION_WORDS: [&str; 40] = [
     "bezahle",
     "buche",
     "storniere",
+    // Found missing by the evaluation (E-001): imperatives and infinitives in de/it/es/fr/en.
+    "schick",
+    "schicke",
+    "schicken",
+    "senden",
+    "lösch",
+    "löschen",
+    "kauf",
+    "kaufen",
+    "bezahlen",
+    "buchen",
+    "stornieren",
+    "überweise",
+    "cancella",
+    "cancellare",
+    "inviare",
+    "comprare",
+    "pagare",
+    "prenotare",
+    "envia",
+    "enviar",
+    "borrar",
+    "comprar",
+    "pagar",
+    "reservar",
+    "cancelar",
+    "efface",
+    "effacer",
+    "vire",
+    "purchase",
+    "forward",
+    "reply",
 ];
 
 pub fn consequential(text: &str) -> bool {

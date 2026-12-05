@@ -1,0 +1,30 @@
+[package]
+name = "bragnan-evals"
+description = "Reproducible evaluation of memory, retrieval, isolation, forgetting and context routing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+local-embeddings = ["bragnan-memory/local-embeddings"]
+
+[dependencies]
+bragnan-agent.workspace = true
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-memory.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]

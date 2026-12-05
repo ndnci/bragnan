@@ -29,6 +29,11 @@ pub struct Thresholds {
     pub new_below: f32,
     /// Minimum lead of the best candidate over the second for an unambiguous match.
     pub margin: f32,
+    /// A substantial message stays in the current topic only if it scores at least this against
+    /// it. 0 keeps every message of a running conversation in its topic (the safe choice when
+    /// scores cannot tell topics apart, e.g. words only).
+    #[serde(default)]
+    pub stay: f32,
 }
 
 impl Thresholds {
@@ -40,21 +45,25 @@ impl Thresholds {
                 attach: 0.25,
                 new_below: 0.08,
                 margin: 0.05,
+                stay: 0.0,
             }, // lexical rank / (rank + 1)
             Some(m) if m.starts_with("test:hashed-bow") => Self {
                 attach: 0.35,
                 new_below: 0.15,
                 margin: 0.05,
+                stay: 0.0,
             },
             Some(m) if m.to_ascii_lowercase().contains("e5") => Self {
                 attach: 0.84,
                 new_below: 0.78,
                 margin: 0.015,
+                stay: 0.78,
             },
             Some(_) => Self {
                 attach: 0.75,
                 new_below: 0.55,
                 margin: 0.03,
+                stay: 0.55,
             },
         }
     }
@@ -166,6 +175,11 @@ pub fn mentioned<'a>(text: &str, titles: &'a [(Uuid, String)]) -> Vec<&'a (Uuid,
 }
 
 /// Ranks candidates from lexical and vector scores; pure, for tests and the evaluation.
+///
+/// Staying in the current topic needs evidence: the message must still relate to it (its score
+/// reaches `stay`). Short follow-ups ("and the oven?") never get here: they continue the
+/// current topic before scoring. A substantial message that relates to nothing opens a new topic,
+/// even mid-conversation.
 pub fn decide(
     scored: &[Candidate],
     th: Thresholds,
@@ -173,6 +187,9 @@ pub fn decide(
     consequential: bool,
 ) -> (Option<Uuid>, Decision, f32, bool) {
     let recent_prev = previous.filter(|(_, gap)| *gap < 30 * 60).map(|(c, _)| c);
+    let prev_score = recent_prev
+        .and_then(|p| scored.iter().find(|c| c.id == p))
+        .map_or(0.0, |c| c.score);
     let best = scored.first();
     let second = scored.get(1).map(|c| c.score).unwrap_or(0.0);
     match best {
@@ -187,18 +204,13 @@ pub fn decide(
             };
             (Some(pick), Decision::Ambiguous, b.score, consequential)
         }
-        Some(b) if b.score >= th.new_below => match recent_prev {
-            Some(p) => (Some(p), Decision::Recent, b.score, false),
-            None => (None, Decision::New, b.score, false),
+        Some(b) => match recent_prev {
+            Some(p) if prev_score >= th.stay => (Some(p), Decision::Recent, prev_score, false),
+            _ => (None, Decision::New, b.score, false),
         },
-        _ => match previous.filter(|(_, gap)| *gap < 10 * 60) {
-            Some((p, _)) => (
-                Some(p),
-                Decision::Recent,
-                best.map(|b| b.score).unwrap_or(0.0),
-                false,
-            ),
-            None => (None, Decision::New, best.map(|b| b.score).unwrap_or(0.0), false),
+        None => match recent_prev {
+            Some(p) if th.stay <= 0.0 => (Some(p), Decision::Recent, 0.0, false),
+            _ => (None, Decision::New, 0.0, false),
         },
     }
 }
@@ -413,6 +425,7 @@ mod tests {
         attach: 0.8,
         new_below: 0.6,
         margin: 0.05,
+        stay: 0.6,
     };
 
     #[test]
@@ -434,13 +447,22 @@ mod tests {
     }
 
     #[test]
-    fn nothing_related_opens_a_new_context_unless_just_talking() {
+    fn staying_in_the_current_topic_needs_evidence() {
+        let prev = Some((Uuid::from_u128(5), 120));
+        // Weakly related to the current topic: stay.
+        let (id, d, _, _) = decide(&[c(1, 0.7), c(5, 0.65)], TH, prev, false);
+        assert_eq!((id, d), (Some(Uuid::from_u128(5)), Decision::Recent));
+        // Unrelated to everything, the current topic included: a new topic, even mid-conversation.
+        let (id, d, _, _) = decide(&[c(1, 0.3), c(5, 0.2)], TH, prev, false);
+        assert_eq!((id, d), (None, Decision::New));
+        let (id, d, _, _) = decide(&[], TH, prev, false);
+        assert_eq!((id, d), (None, Decision::New));
         let (id, d, _, _) = decide(&[c(1, 0.3)], TH, None, false);
         assert_eq!((id, d), (None, Decision::New));
-        let (id, d, _, _) = decide(&[c(1, 0.3)], TH, Some((Uuid::from_u128(5), 120)), false);
+        // With `stay` at 0 a running conversation keeps its topic.
+        let always = Thresholds { stay: 0.0, ..TH };
+        let (id, d, _, _) = decide(&[], always, prev, false);
         assert_eq!((id, d), (Some(Uuid::from_u128(5)), Decision::Recent));
-        let (id, d, _, _) = decide(&[], TH, Some((Uuid::from_u128(5), 3600)), false);
-        assert_eq!((id, d), (None, Decision::New));
     }
 
     #[test]
