@@ -34,6 +34,18 @@ async fn serve() -> anyhow::Result<()> {
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
+    let mailer: Option<std::sync::Arc<dyn bragnan_notify::email::Mailer>> = match &cfg.smtp {
+        Some(smtp) => Some(std::sync::Arc::new(
+            bragnan_notify::email::SmtpMailer::new(smtp).map_err(|e| anyhow::anyhow!(e.message))?,
+        )),
+        None => None,
+    };
+    let channels = std::sync::Arc::new(bragnan_notify::deliver::Channels::new(
+        mailer,
+        envelope.clone(),
+        cfg.public_url.clone(),
+        cfg.push_contact.clone(),
+    ));
     let queue = Queue::new(db);
     let embedders = bragnan_agent::memory::Embedders::new(
         envelope.clone(),
@@ -57,6 +69,8 @@ async fn serve() -> anyhow::Result<()> {
     )
     .register(maintenance::Purge)
     .register(bragnan_worker::task_jobs::Reminders)
+    .register(bragnan_worker::notify_jobs::Deliver { channels })
+    .register(bragnan_worker::notify_jobs::Birthdays)
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),
     })

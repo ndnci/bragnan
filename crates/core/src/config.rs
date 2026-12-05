@@ -82,6 +82,32 @@ pub struct Config {
     pub session_ttl: time::Duration,
     /// Lifetime of one-time bootstrap tokens.
     pub bootstrap_ttl: time::Duration,
+    /// Outgoing mail for notifications; email delivery is off when unset.
+    pub smtp: Option<SmtpConfig>,
+    /// Contact sent to Web Push services with every request (`mailto:` or `https:` URI, RFC 8292).
+    /// Defaults to the public URL.
+    pub push_contact: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SmtpSecurity {
+    /// Plain connection upgraded with STARTTLS (required, never optional).
+    StartTls,
+    /// TLS from the first byte (SMTPS).
+    Tls,
+    /// No encryption: only for a relay on the same host or private network.
+    None,
+}
+
+#[derive(Debug, Clone)]
+pub struct SmtpConfig {
+    pub host: String,
+    pub port: u16,
+    pub security: SmtpSecurity,
+    pub username: Option<String>,
+    pub password: Option<Secret<String>>,
+    /// `Name <address>` or a bare address.
+    pub from: String,
 }
 
 impl Config {
@@ -144,6 +170,18 @@ impl Config {
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let bootstrap_minutes: i64 = parse_or(&get, "BRAGNAN_BOOTSTRAP_TTL_MINUTES", 60)?;
 
+        let smtp = smtp_from(&get)?;
+        let push_contact = match get("BRAGNAN_PUSH_CONTACT").filter(|v| !v.trim().is_empty()) {
+            Some(v) if v.starts_with("mailto:") || v.starts_with("https://") => v.trim().to_owned(),
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_PUSH_CONTACT",
+                    reason: "must be a mailto: or https:// URI".into(),
+                });
+            }
+            None => public_url.clone(),
+        };
+
         Ok(Config {
             mode,
             public_url,
@@ -157,6 +195,8 @@ impl Config {
             trust_proxy_headers,
             session_ttl: time::Duration::hours(session_hours),
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),
+            smtp,
+            push_contact,
         })
     }
 
@@ -164,6 +204,56 @@ impl Config {
     pub fn secure_cookies(&self) -> bool {
         self.public_url.starts_with("https://")
     }
+}
+
+fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>, ConfigError> {
+    let Some(host) = get("BRAGNAN_SMTP_HOST").filter(|h| !h.trim().is_empty()) else {
+        return Ok(None);
+    };
+    let security = match get("BRAGNAN_SMTP_SECURITY").as_deref().map(str::trim) {
+        None | Some("") | Some("starttls") => SmtpSecurity::StartTls,
+        Some("tls") => SmtpSecurity::Tls,
+        Some("none") => SmtpSecurity::None,
+        Some(other) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_SMTP_SECURITY",
+                reason: format!("'{other}' (expected starttls, tls or none)"),
+            });
+        }
+    };
+    let default_port = match security {
+        SmtpSecurity::StartTls => 587u16,
+        SmtpSecurity::Tls => 465,
+        SmtpSecurity::None => 25,
+    };
+    let port = parse_or(get, "BRAGNAN_SMTP_PORT", default_port)?;
+    let from = get("BRAGNAN_SMTP_FROM")
+        .filter(|v| v.contains('@'))
+        .ok_or(ConfigError::Missing("BRAGNAN_SMTP_FROM"))?;
+    let username = get("BRAGNAN_SMTP_USERNAME").filter(|v| !v.trim().is_empty());
+    // Prefer a file (container secret) over the environment.
+    let password = match get("BRAGNAN_SMTP_PASSWORD_FILE").filter(|v| !v.trim().is_empty()) {
+        Some(path) => Some(
+            std::fs::read_to_string(path.trim())
+                .map(|p| p.trim_end_matches(['\r', '\n']).to_owned())
+                .map_err(|e| ConfigError::Invalid {
+                    key: "BRAGNAN_SMTP_PASSWORD_FILE",
+                    reason: e.kind().to_string(),
+                })?,
+        ),
+        None => get("BRAGNAN_SMTP_PASSWORD").filter(|v| !v.is_empty()),
+    };
+    if password.is_some() && username.is_none() {
+        return Err(ConfigError::Missing("BRAGNAN_SMTP_USERNAME"));
+    }
+    Ok(Some(SmtpConfig {
+        host: host.trim().to_owned(),
+        port,
+        security,
+        username,
+        password: password.map(Secret::new),
+        from: from.trim().to_owned(),
+    }))
 }
 
 fn is_loopback_url(url: &str) -> bool {
@@ -244,6 +334,35 @@ mod tests {
         assert!(!Mode::Production.allows_fake_providers());
         assert!(!Mode::Development.allows_fake_providers());
         assert!("nope".parse::<Mode>().is_err());
+    }
+
+    #[test]
+    fn smtp_is_optional_and_validated() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example"),
+            ("DATABASE_URL", "postgres://x"),
+        ];
+        let c = cfg(&base).expect("valid");
+        assert!(c.smtp.is_none());
+        assert_eq!(c.push_contact, "https://b.example");
+        let mut with = base.to_vec();
+        with.push(("BRAGNAN_SMTP_HOST", "smtp.example"));
+        assert!(matches!(
+            cfg(&with),
+            Err(ConfigError::Missing("BRAGNAN_SMTP_FROM"))
+        ));
+        with.push(("BRAGNAN_SMTP_FROM", "Bragnan <b@example.org>"));
+        with.push(("BRAGNAN_SMTP_USERNAME", "b"));
+        with.push(("BRAGNAN_SMTP_PASSWORD", "hunter2"));
+        let c = cfg(&with).expect("valid");
+        let smtp = c.smtp.as_ref().expect("smtp");
+        assert_eq!((smtp.port, smtp.security), (587, SmtpSecurity::StartTls));
+        assert!(!format!("{c:?}").contains("hunter2"));
+        with.push(("BRAGNAN_SMTP_SECURITY", "ssl"));
+        assert!(cfg(&with).is_err());
+        let mut bad = base.to_vec();
+        bad.push(("BRAGNAN_PUSH_CONTACT", "admin@example.org"));
+        assert!(cfg(&bad).is_err());
     }
 
     #[test]

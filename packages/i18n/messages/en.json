@@ -137,7 +137,8 @@
       "models": "Models",
       "permissions": "Permissions",
       "budgets": "Usage & budgets",
-      "memory": "Memory"
+      "memory": "Memory",
+      "notifications": "Notifications"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -900,8 +901,60 @@
         "assigned": "Assigned to you"
       },
       "person": {
-        "birthday": "Birthday"
+        "birthday": "Birthday",
+        "birthday_soon": "Birthday soon"
+      },
+      "system": {
+        "test": "Test"
       }
+    }
+  },
+  "notificationSettings": {
+    "test": "Send a test",
+    "testSent": "Test notification sent.",
+    "browser": {
+      "title": "This browser",
+      "intro": "Get notifications on this device, even when Bragnan is closed.",
+      "on": "Notifications are on for this browser.",
+      "off": "Notifications are off for this browser.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "enabled": "This browser will receive notifications.",
+      "denied": "The browser did not allow notifications.",
+      "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings, then come back.",
+      "unsupported": "This browser cannot receive notifications.",
+      "insecure": "Notifications need a secure connection (HTTPS)."
+    },
+    "devices": {
+      "title": "Devices that receive notifications",
+      "none": "No device yet.",
+      "lastDelivery": "last delivery {date}",
+      "never": "nothing delivered yet",
+      "remove": "Remove {name}"
+    },
+    "channels": {
+      "title": "Where notifications go",
+      "intro": "The inbox always keeps every notification. Choose what also reaches your devices and your email.",
+      "push": "Push notifications",
+      "email": "Email",
+      "emailUnavailable": "Email is not set up on this server.",
+      "kind": "Notification",
+      "pushShort": "Push",
+      "emailShort": "Email"
+    },
+    "quiet": {
+      "title": "Quiet hours",
+      "intro": "Nothing interrupts you during these hours, in your time zone. Notifications wait until they end.",
+      "enable": "Use quiet hours",
+      "from": "From",
+      "to": "To",
+      "urgent": "Let urgent notifications through"
+    },
+    "digest": {
+      "title": "Daily digest",
+      "intro": "One email a day instead of one per notification. Urgent ones still arrive right away.",
+      "enable": "Send a daily digest",
+      "hour": "Time"
     }
   }
 }

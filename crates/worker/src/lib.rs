@@ -2,6 +2,7 @@
 
 pub mod maintenance;
 pub mod memory_jobs;
+pub mod notify_jobs;
 pub mod task_jobs;
 
 use std::time::Duration;
@@ -54,6 +55,21 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(3);
         if let Err(e) = queue.enqueue(reminders).await {
             tracing::warn!(error = %e, "could not schedule reminders");
+        }
+        // Email and Web Push deliveries, every minute.
+        let deliver = NewJob::new(DEFAULT_QUEUE, notify_jobs::DELIVER_KIND, serde_json::json!({}))
+            .idempotency_key(format!("notify.deliver:{}", now.unix_timestamp() / 60))
+            .priority(5)
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(deliver).await {
+            tracing::warn!(error = %e, "could not schedule notification delivery");
+        }
+        // Birthday reminders, every quarter of an hour (idempotent per person and year).
+        let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("people.birthdays:{}", now.unix_timestamp() / 900))
+            .max_attempts(3);
+        if let Err(e) = queue.enqueue(birthdays).await {
+            tracing::warn!(error = %e, "could not schedule birthday reminders");
         }
     }
 }

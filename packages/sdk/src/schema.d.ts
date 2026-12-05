@@ -838,6 +838,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPushDevices"];
+        put?: never;
+        post: operations["addPushDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/forget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Removes this browser's subscription (when notifications are turned off here, or on sign-out). */
+        post: operations["forgetPushDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePushDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/read": {
         parameters: {
             query?: never;
@@ -848,6 +897,39 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["markNotificationsRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getNotificationSettings"];
+        put: operations["putNotificationSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a high-priority test notification to oneself, through every channel that is on. */
+        post: operations["sendTestNotification"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1644,6 +1726,12 @@ export interface components {
             local: boolean;
             requires_key: boolean;
         };
+        ChannelAvailability: {
+            /** @description The instance can send email (SMTP is configured). */
+            email: boolean;
+            /** @description Web Push can be used (always, given a browser that supports it). */
+            push: boolean;
+        };
         ChunkRef: {
             /** Format: int32 */
             end_offset: number;
@@ -2362,6 +2450,40 @@ export interface components {
             subject: Record<string, never>;
             title: string;
         };
+        /** @description Overrides for one kind; a missing value means "on". */
+        NotificationKindChannels: {
+            email?: boolean | null;
+            push?: boolean | null;
+        };
+        NotificationSettings: {
+            /** @description Normal notifications go to one email a day instead of one email each. */
+            digest_enabled: boolean;
+            /**
+             * Format: int32
+             * @description Local hour of the digest email.
+             */
+            digest_hour: number;
+            email_enabled: boolean;
+            kinds?: {
+                [key: string]: components["schemas"]["NotificationKindChannels"];
+            };
+            push_enabled: boolean;
+            /** @description High-priority notifications still arrive during quiet hours. */
+            quiet_allow_urgent: boolean;
+            /** Format: int32 */
+            quiet_end?: number | null;
+            /**
+             * Format: int32
+             * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
+             */
+            quiet_start?: number | null;
+        };
+        NotificationSettingsView: {
+            available: components["schemas"]["ChannelAvailability"];
+            /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
+            push_public_key: string;
+            settings: components["schemas"]["NotificationSettings"];
+        };
         Person: components["schemas"]["PersonRow"] & {
             /**
              * Format: int32
@@ -2487,6 +2609,34 @@ export interface components {
             models_fetched_at?: string | null;
             /** @description Shared with every user of the instance (managed by administrators). */
             shared: boolean;
+        };
+        /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
+        PushDevice: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            label?: string | null;
+            /** Format: date-time */
+            last_success_at?: string | null;
+            service: string;
+        };
+        PushForget: {
+            endpoint: string;
+        };
+        PushSubscribe: {
+            /** @description `PushSubscription.getKey("auth")`, base64url. */
+            auth: string;
+            /** @description `PushSubscription.endpoint` (HTTPS). */
+            endpoint: string;
+            /** @description A name for this browser, e.g. "Firefox on Linux". */
+            label?: string | null;
+            /** @description `PushSubscription.getKey("p256dh")`, base64url. */
+            p256dh: string;
+        };
+        PushSubscribed: {
+            /** Format: uuid */
+            id: string;
         };
         Readiness: {
             database: string;
@@ -2873,6 +3023,13 @@ export interface components {
             updated_at: string;
             /** Format: uuid */
             workspace_id: string;
+        };
+        TestSent: {
+            /**
+             * Format: uuid
+             * @description `None` when a test was already sent this minute.
+             */
+            id?: string | null;
         };
         ToolDto: {
             /** @description False for critical tools: they ask every time. */
@@ -4941,6 +5098,104 @@ export interface operations {
             };
         };
     };
+    listPushDevices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushDevice"][];
+                };
+            };
+        };
+    };
+    addPushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushSubscribe"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushSubscribed"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetPushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushForget"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deletePushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     markNotificationsRead: {
         parameters: {
             query?: never;
@@ -4968,6 +5223,75 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettingsView"];
+                };
+            };
+        };
+    };
+    putNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettings"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendTestNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestSent"];
                 };
             };
         };

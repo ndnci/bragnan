@@ -1,4 +1,4 @@
-# ADR-0013: Tasks and the notification inbox
+# ADR-0013: Tasks, the notification inbox and its delivery channels
 
 Status: Accepted · Date: 2026-12-08
 
@@ -59,12 +59,58 @@ retried background job must never notify twice.
 - Read notifications are deleted after 90 days, the others after a year (see
   docs/security/data-retention.md).
 
+### Delivery channels
+- The inbox is the record. Email and Web Push only deliver copies of it. Each notification gets
+  at most one delivery row per channel (`notification_deliveries`), so a retried job never sends
+  twice.
+- The worker runs a single job every minute, in three steps:
+  - **Dispatch.** Once per notification, the job decides which channels get it and when, from the
+    person's settings: channels turned on, per-kind overrides, quiet hours in the profile time
+    zone, and the daily digest.
+    - Urgent (high-priority) notifications may pass quiet hours.
+    - Low-priority notifications, and any older than 12 hours when dispatched, never interrupt:
+      they go to the inbox and, when the digest is on, to the digest.
+  - **Send.** Each due delivery is taken with a short lease (two workers never send the same
+    one).
+    - It is skipped when the notification was already read in the app, when one of the same
+      group went out on that channel within 15 minutes, or when the hourly limit for that channel
+      is reached (10 emails, 30 pushes).
+    - Temporary failures are retried after 1, 5, then 30 minutes. After four attempts the
+      delivery is marked failed.
+  - **Digest.** At the chosen local hour, one email lists what was set aside, leaving out what was
+    already read.
+- **Email** uses the instance's SMTP relay (`BRAGNAN_SMTP_*`).
+  - STARTTLS is required when chosen, and certificates are verified.
+  - The password is read from a mounted file or the environment. It is never stored in the
+    database or logged.
+  - Messages are plain text, in the person's language, and marked `Auto-Submitted`.
+- **Web Push** follows RFC 8030, RFC 8291 and RFC 8292, built on aws-lc-rs (already in the
+  dependency tree through rustls).
+  - Payloads are encrypted for the browser's key, so the push service relays only ciphertext.
+  - Requests are signed with the instance's VAPID key. That key is generated on first use, sealed
+    by the vault (`instance_keys`) and re-wrapped on key rotation.
+  - Requests go through the egress guard: public HTTPS endpoints only, no redirects.
+  - A `Topic` built from the group key lets a newer push replace an undelivered older one.
+  - Subscriptions the push service reports as gone (404/410), or that keep failing, are removed.
+- **Subscription endpoints are bearer capabilities.** The API only shows their host.
+  - A browser endpoint belongs to whoever subscribed last on it, so a shared computer never
+    shows the previous person's notifications.
+  - Signing out removes the browser's subscription.
+- Telegram and mobile push are channels of their connectors (C-002) and the mobile app (MO-001),
+  built on the same delivery table.
+
+### Birthdays
+- People the user asked to be reminded about (`remind_birthday`) produce a notification on the
+  day, from 08:00 local time, and a low-priority one a week before. Each is keyed by person and
+  year.
+- Birthdays on 29 February are celebrated on the 28th in common years.
+
 ## Consequences
 - Shared tasks work for families and small teams without a separate permission system: workspace
   roles already say who reads and who writes.
-- Delivery channels other than the inbox (email, web push, Telegram), per-channel settings and
-  quiet hours are added on top of this table: the inbox is the record, and channels are only
-  deliveries of it.
+- New channels only add a sender and a channel value: dispatch, quiet hours, grouping, limits
+  and retries are shared.
+- Push needs a secure context (HTTPS, or localhost). The settings say so when it is missing.
 - Recurring tasks and schedules are automations (T-002). They create tasks and notifications
   through the same functions.
 - Attachments arrive with file storage (S-*), as a new link kind.

@@ -823,3 +823,89 @@ async fn profiles_prices_budgets_and_usage() {
     let (s, _, _) = call(&app, send("DELETE", &format!("/api/v1/budgets/{id}"), None)).await;
     assert_eq!(s, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn notification_settings_devices_and_test() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: &str| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+
+    let (s, _, view) = call(&app, get("/api/v1/notifications/settings")).await;
+    assert_eq!(s, StatusCode::OK, "{view}");
+    assert_eq!(view["settings"]["email_enabled"], false);
+    assert_eq!(view["available"]["email"], false, "no SMTP configured");
+    assert_eq!(
+        view["push_public_key"].as_str().unwrap().len(),
+        87,
+        "65-byte key, base64url"
+    );
+    // The key is stable.
+    let (_, _, again) = call(&app, get("/api/v1/notifications/settings")).await;
+    assert_eq!(again["push_public_key"], view["push_public_key"]);
+
+    let mut settings = view["settings"].clone();
+    settings["quiet_start"] = json!(1320);
+    settings["quiet_end"] = json!(420);
+    settings["kinds"] = json!({ "task.assigned": { "push": false } });
+    let (s, _, saved) = call(
+        &app,
+        send("PUT", "/api/v1/notifications/settings", settings.clone()),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{saved}");
+    assert_eq!(saved["quiet_end"], 420);
+    assert_eq!(saved["kinds"]["task.assigned"]["push"], false);
+    settings["quiet_end"] = Value::Null;
+    let (s, _, err) = call(&app, send("PUT", "/api/v1/notifications/settings", settings)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{err}");
+
+    // A browser subscribes; only the push service host is shown back, never the endpoint.
+    let key = format!("BA{}", "A".repeat(85));
+    let sub = json!({
+        "endpoint": "https://push.example.net/wpush/v2/secret-token",
+        "p256dh": key, "auth": "AAAAAAAAAAAAAAAAAAAAAA", "label": "Firefox on Linux"
+    });
+    let (s, _, created) = call(&app, send("POST", "/api/v1/notifications/devices", sub.clone())).await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    let (_, _, devices) = call(&app, get("/api/v1/notifications/devices")).await;
+    assert_eq!(devices[0]["service"], "push.example.net");
+    assert!(!devices.to_string().contains("secret-token"));
+    let mut bad = sub.clone();
+    bad["endpoint"] = json!("http://169.254.169.254/latest");
+    let (s, _, _) = call(&app, send("POST", "/api/v1/notifications/devices", bad)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/notifications/devices/forget",
+            json!({ "endpoint": sub["endpoint"] }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, devices) = call(&app, get("/api/v1/notifications/devices")).await;
+    assert_eq!(devices, json!([]));
+
+    // The test notification lands in the inbox, once per minute.
+    let (s, _, sent) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
+    assert_eq!(s, StatusCode::CREATED);
+    assert!(sent["id"].is_string());
+    let (_, _, again) = call(&app, send("POST", "/api/v1/notifications/test", json!({}))).await;
+    assert!(again["id"].is_null());
+    let (_, _, inbox) = call(&app, get("/api/v1/notifications")).await;
+    assert_eq!(inbox["items"][0]["kind"], "system.test");
+    assert_eq!(inbox["items"][0]["priority"], "high");
+}

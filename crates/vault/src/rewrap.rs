@@ -13,8 +13,11 @@ const BATCH: i64 = 100;
 
 /// Every table holding envelope-encrypted data, with its AAD purpose. Each must have the columns
 /// `id, tenant_id, key_version, wrapped_dek, ciphertext` (ciphertext may be NULL: skipped).
-pub const ENCRYPTED_TABLES: &[(&str, &str)] =
-    &[("secrets", "secret.fields"), ("model_providers", "provider.key")];
+pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
+    ("secrets", "secret.fields"),
+    ("model_providers", "provider.key"),
+    ("instance_keys", "instance.key"),
+];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.
 pub async fn status(db: &Db) -> Result<Vec<(i32, i64)>, sqlx::Error> {

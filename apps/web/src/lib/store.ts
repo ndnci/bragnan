@@ -37,6 +37,10 @@ interface UiState {
   guideStep: number | null;
   /** The task open in the Tasks panel (set from a notification too). */
   focusTask: string | null;
+  /** The person to show in the Memory panel (from a birthday notification). */
+  focusPerson: string | null;
+  /** The Settings tab to show when the panel opens. */
+  settingsTab: string | null;
   setPresence: (s: PresenceState) => void;
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
@@ -44,6 +48,9 @@ interface UiState {
   setGuideStep: (step: number | null) => void;
   openTask: (id: string) => void;
   setFocusTask: (id: string | null) => void;
+  openPerson: (id: string) => void;
+  setFocusPerson: (id: string | null) => void;
+  openSettings: (tab: string) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -53,11 +60,30 @@ export const useUi = create<UiState>((set) => ({
   lastPanel: null,
   guideStep: null,
   focusTask: null,
+  focusPerson: null,
+  settingsTab: null,
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
-  openPanel: (panel) => set({ panel, lastPanel: panel, menuOpen: false }),
+  // Opened from the menu: no focused person or preselected tab.
+  openPanel: (panel) =>
+    set({ panel, lastPanel: panel, menuOpen: false, focusPerson: null, settingsTab: null }),
   closePanel: () => set({ panel: null }),
   setGuideStep: (guideStep) => set({ guideStep }),
   openTask: (focusTask) => set({ panel: "tasks", lastPanel: "tasks", menuOpen: false, focusTask }),
   setFocusTask: (focusTask) => set({ focusTask }),
+  openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
+  setFocusPerson: (focusPerson) => set({ focusPerson }),
+  openSettings: (settingsTab) =>
+    set({ panel: "settings", lastPanel: "settings", menuOpen: false, settingsTab }),
 }));
+
+/** Opens what a notification is about. Returns whether it knew the subject. */
+export function openSubject(subject: { kind?: string; id?: string } | null | undefined): boolean {
+  const ui = useUi.getState();
+  if (!subject?.kind) return false;
+  if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
+  else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
+  else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
+  else return false;
+  return true;
+}

@@ -137,7 +137,8 @@
       "models": "Modèles",
       "permissions": "Permissions",
       "budgets": "Usage et budgets",
-      "memory": "Mémoire"
+      "memory": "Mémoire",
+      "notifications": "Notifications"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -900,8 +901,60 @@
         "assigned": "Assignée à vous"
       },
       "person": {
-        "birthday": "Anniversaire"
+        "birthday": "Anniversaire",
+        "birthday_soon": "Anniversaire bientôt"
+      },
+      "system": {
+        "test": "Test"
       }
+    }
+  },
+  "notificationSettings": {
+    "test": "Envoyer un test",
+    "testSent": "Notification de test envoyée.",
+    "browser": {
+      "title": "Ce navigateur",
+      "intro": "Recevez les notifications sur cet appareil, même quand Bragnan est fermé.",
+      "on": "Les notifications sont activées pour ce navigateur.",
+      "off": "Les notifications sont désactivées pour ce navigateur.",
+      "turnOn": "Activer",
+      "turnOff": "Désactiver",
+      "enabled": "Ce navigateur recevra les notifications.",
+      "denied": "Le navigateur n'a pas autorisé les notifications.",
+      "blocked": "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du site du navigateur, puis revenez ici.",
+      "unsupported": "Ce navigateur ne peut pas recevoir de notifications.",
+      "insecure": "Les notifications nécessitent une connexion sécurisée (HTTPS)."
+    },
+    "devices": {
+      "title": "Appareils qui reçoivent les notifications",
+      "none": "Aucun appareil pour l'instant.",
+      "lastDelivery": "dernier envoi {date}",
+      "never": "rien d'envoyé pour l'instant",
+      "remove": "Retirer {name}"
+    },
+    "channels": {
+      "title": "Où vont les notifications",
+      "intro": "La boîte de réception garde toujours chaque notification. Choisissez ce qui arrive aussi sur vos appareils et par e-mail.",
+      "push": "Notifications push",
+      "email": "E-mail",
+      "emailUnavailable": "L'e-mail n'est pas configuré sur ce serveur.",
+      "kind": "Notification",
+      "pushShort": "Push",
+      "emailShort": "E-mail"
+    },
+    "quiet": {
+      "title": "Heures calmes",
+      "intro": "Rien ne vous dérange pendant ces heures, dans votre fuseau horaire. Les notifications attendent la fin.",
+      "enable": "Utiliser les heures calmes",
+      "from": "De",
+      "to": "À",
+      "urgent": "Laisser passer les notifications urgentes"
+    },
+    "digest": {
+      "title": "Résumé quotidien",
+      "intro": "Un e-mail par jour au lieu d'un par notification. Les urgentes arrivent toujours tout de suite.",
+      "enable": "Envoyer un résumé quotidien",
+      "hour": "Heure"
     }
   }
 }

@@ -52,6 +52,12 @@ export function useNotify() {
         color: "red",
         closeButtonProps: { "aria-label": tc("common.close") },
       }),
+    warn: (message: string) =>
+      notifications.show({
+        message,
+        color: "yellow",
+        closeButtonProps: { "aria-label": tc("common.close") },
+      }),
     saved: (message?: string) =>
       notifications.show({
         message: message ?? tc("common.saved"),

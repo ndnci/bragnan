@@ -1,6 +1,6 @@
 [package]
 name = "bragnan-notify"
-description = "Notifications: the per-user inbox, producers and (later) delivery channels."
+description = "Notifications: the per-user inbox, producers and delivery channels (email, Web Push)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -13,6 +13,16 @@ workspace = true
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-vault.workspace = true
+aws-lc-rs.workspace = true
+base64.workspace = true
+jiff.workspace = true
+lettre.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
 sqlx.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -21,4 +31,4 @@ time.workspace = true
 utoipa.workspace = true
 
 [dev-dependencies]
-tokio.workspace = true
+axum.workspace = true

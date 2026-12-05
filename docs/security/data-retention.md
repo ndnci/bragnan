@@ -19,6 +19,9 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Messages written in **private mode** | 1 day | Never routed to a topic, never learned from and never embedded. They are kept for a day only so the conversation stays readable. |
 | Vectors of a previous embedding model | Until the new model covers everything | Deleted when the switch completes (see ADR-0011). |
 | Notifications | 90 days after being read; 365 days if never read | Users can remove one at any time from the inbox. |
+| Notification deliveries (email/push status) | Deleted with their notification | Status and a short reason code only; no content. |
+| Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
+| Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 
 ## Kept until you delete them

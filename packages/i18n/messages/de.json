@@ -137,7 +137,8 @@
       "models": "Modelle",
       "permissions": "Berechtigungen",
       "budgets": "Nutzung & Budgets",
-      "memory": "Gedächtnis"
+      "memory": "Gedächtnis",
+      "notifications": "Benachrichtigungen"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -900,8 +901,60 @@
         "assigned": "Dir zugewiesen"
       },
       "person": {
-        "birthday": "Geburtstag"
+        "birthday": "Geburtstag",
+        "birthday_soon": "Geburtstag bald"
+      },
+      "system": {
+        "test": "Test"
       }
+    }
+  },
+  "notificationSettings": {
+    "test": "Test senden",
+    "testSent": "Testbenachrichtigung gesendet.",
+    "browser": {
+      "title": "Dieser Browser",
+      "intro": "Erhalten Sie Benachrichtigungen auf diesem Gerät, auch wenn Bragnan geschlossen ist.",
+      "on": "Benachrichtigungen sind für diesen Browser aktiviert.",
+      "off": "Benachrichtigungen sind für diesen Browser deaktiviert.",
+      "turnOn": "Aktivieren",
+      "turnOff": "Deaktivieren",
+      "enabled": "Dieser Browser erhält Benachrichtigungen.",
+      "denied": "Der Browser hat Benachrichtigungen nicht erlaubt.",
+      "blocked": "Benachrichtigungen sind für diese Website blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers und kommen Sie dann zurück.",
+      "unsupported": "Dieser Browser kann keine Benachrichtigungen empfangen.",
+      "insecure": "Benachrichtigungen benötigen eine sichere Verbindung (HTTPS)."
+    },
+    "devices": {
+      "title": "Geräte, die Benachrichtigungen erhalten",
+      "none": "Noch kein Gerät.",
+      "lastDelivery": "zuletzt zugestellt {date}",
+      "never": "noch nichts zugestellt",
+      "remove": "{name} entfernen"
+    },
+    "channels": {
+      "title": "Wohin Benachrichtigungen gehen",
+      "intro": "Der Posteingang behält jede Benachrichtigung. Wählen Sie, was zusätzlich auf Ihre Geräte und per E-Mail kommt.",
+      "push": "Push-Benachrichtigungen",
+      "email": "E-Mail",
+      "emailUnavailable": "E-Mail ist auf diesem Server nicht eingerichtet.",
+      "kind": "Benachrichtigung",
+      "pushShort": "Push",
+      "emailShort": "E-Mail"
+    },
+    "quiet": {
+      "title": "Ruhezeiten",
+      "intro": "In diesen Stunden stört Sie nichts, in Ihrer Zeitzone. Benachrichtigungen warten bis zum Ende.",
+      "enable": "Ruhezeiten verwenden",
+      "from": "Von",
+      "to": "Bis",
+      "urgent": "Dringende Benachrichtigungen durchlassen"
+    },
+    "digest": {
+      "title": "Tägliche Zusammenfassung",
+      "intro": "Eine E-Mail pro Tag statt einer pro Benachrichtigung. Dringende kommen weiterhin sofort.",
+      "enable": "Tägliche Zusammenfassung senden",
+      "hour": "Uhrzeit"
     }
   }
 }

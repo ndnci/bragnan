@@ -15,6 +15,7 @@ import {
   type PersonInput,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { Card, Empty, useNotify } from "../ui";
 
 type Person = Schemas["Person"];
@@ -25,6 +26,14 @@ export function People() {
   const [q, setQ] = useState("");
   const people = usePeople(q.trim());
   const [editing, setEditing] = useState<Person | "new" | null>(null);
+  const focusPerson = useUi((s) => s.focusPerson);
+  const setFocusPerson = useUi((s) => s.setFocusPerson);
+  const focused = focusPerson ? people.data?.find((p) => p.entity_id === focusPerson) : undefined;
+  const current = editing ?? focused ?? null;
+  const done = () => {
+    setEditing(null);
+    setFocusPerson(null);
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,8 +49,12 @@ export function People() {
           </Button>
         }
       >
-        {editing && (
-          <PersonForm person={editing === "new" ? null : editing} onDone={() => setEditing(null)} />
+        {current && (
+          <PersonForm
+            key={current === "new" ? "new" : current.entity_id}
+            person={current === "new" ? null : current}
+            onDone={done}
+          />
         )}
         <TextInput
           size="xs"

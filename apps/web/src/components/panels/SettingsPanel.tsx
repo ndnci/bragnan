@@ -3,6 +3,7 @@
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
+  IconBell,
   IconBrain,
   IconCoins,
   IconCpu,
@@ -23,12 +24,15 @@ import { useUi } from "@/lib/store";
 import { BudgetsSettings } from "./BudgetsSettings";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
+import { NotificationsSettings } from "./NotificationsSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 
 export default function SettingsPanel() {
   const t = useTranslations("settings");
+  // A notification may open a given tab (e.g. the test notification opens Notifications).
+  const settingsTab = useUi((s) => s.settingsTab);
   return (
-    <Tabs defaultValue="general" variant="pills" radius="md">
+    <Tabs key={settingsTab ?? "default"} defaultValue={settingsTab ?? "general"} variant="pills" radius="md">
       <Tabs.List mb="md">
         <Tabs.Tab value="general" leftSection={<IconUser size={16} />}>
           {t("tabs.general")}
@@ -44,6 +48,9 @@ export default function SettingsPanel() {
         </Tabs.Tab>
         <Tabs.Tab value="memory" leftSection={<IconBrain size={16} />}>
           {t("tabs.memory")}
+        </Tabs.Tab>
+        <Tabs.Tab value="notifications" leftSection={<IconBell size={16} />}>
+          {t("tabs.notifications")}
         </Tabs.Tab>
         <Tabs.Tab value="permissions" leftSection={<IconShieldLock size={16} />}>
           {t("tabs.permissions")}
@@ -66,6 +73,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="memory">
         <EmbeddingsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="notifications">
+        <NotificationsSettings />
       </Tabs.Panel>
       <Tabs.Panel value="permissions">
         <PermissionsSettings />

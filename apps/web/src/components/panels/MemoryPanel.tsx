@@ -4,6 +4,7 @@ import { Badge, Loader, Switch, Tabs } from "@mantine/core";
 import { IconBrain, IconFileText, IconHierarchy3, IconMessages, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { Documents } from "./memory/Documents";
 import { GraphView } from "./memory/GraphView";
 import { Memories } from "./memory/Memories";
@@ -14,10 +15,18 @@ import { useNotify } from "./ui";
 /** Memory: what the agent knows, where it comes from, and the user's control over it (M-001…M-008). */
 export default function MemoryPanel() {
   const t = useTranslations("memory");
+  // A birthday notification opens the person: start on the People tab.
+  const focusPerson = useUi((s) => s.focusPerson);
   return (
     <div className="flex flex-col gap-4">
       <StatusBar />
-      <Tabs defaultValue="memories" variant="pills" radius="md" keepMounted={false}>
+      <Tabs
+        key={focusPerson ?? "default"}
+        defaultValue={focusPerson ? "people" : "memories"}
+        variant="pills"
+        radius="md"
+        keepMounted={false}
+      >
         <Tabs.List mb="md">
           <Tabs.Tab value="memories" leftSection={<IconBrain size={16} />}>
             {t("tabs.memories")}

@@ -12,7 +12,7 @@ import {
   useMarkRead,
   usePendingApprovals,
 } from "@/lib/api";
-import { useUi } from "@/lib/store";
+import { openSubject, useUi } from "@/lib/store";
 
 /** The notification inbox (T-003): a bell with the unread count, approvals included. */
 export function Inbox() {
@@ -23,7 +23,6 @@ export function Inbox() {
   const inbox = useInbox(open);
   const markRead = useMarkRead();
   const remove = useDeleteNotification();
-  const openTask = useUi((s) => s.openTask);
   const unread = (count.data?.unread ?? 0) + (count.data?.pending_approvals ?? 0);
   const label = unread > 0 ? t("labelCount", { count: unread }) : t("label");
 
@@ -92,10 +91,7 @@ export function Inbox() {
                       className="min-w-0 flex-1 cursor-pointer text-left"
                       onClick={() => {
                         if (!n.read_at) markRead.mutate([n.id]);
-                        if (subject.kind === "task" && subject.id) {
-                          setOpen(false);
-                          openTask(subject.id);
-                        }
+                        if (openSubject(subject)) setOpen(false);
                       }}
                     >
                       <span className="block text-[11px] text-muted">

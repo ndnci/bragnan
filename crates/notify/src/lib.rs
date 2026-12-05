@@ -5,6 +5,13 @@
 //! `dedup_key` makes producers idempotent: a retried job never notifies twice. `group_key` lets
 //! the inbox fold a burst of the same kind into one line.
 
+pub mod birthdays;
+pub mod deliver;
+pub mod email;
+pub mod settings;
+pub mod text;
+pub mod webpush;
+
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
@@ -36,7 +43,7 @@ pub struct New<'a> {
     pub dedup_key: Option<String>,
 }
 
-fn clip(s: &str, max: usize) -> String {
+pub(crate) fn clip(s: &str, max: usize) -> String {
     if s.chars().count() <= max {
         return s.to_string();
     }
@@ -45,7 +52,7 @@ fn clip(s: &str, max: usize) -> String {
     out
 }
 
-fn valid_kind(kind: &str) -> bool {
+pub(crate) fn valid_kind(kind: &str) -> bool {
     kind.len() <= 60
         && kind.split_once('.').is_some_and(|(a, b)| {
             !a.is_empty()

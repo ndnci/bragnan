@@ -2705,6 +2705,117 @@
         }
       }
     },
+    "/api/v1/notifications/devices": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "listPushDevices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PushDevice"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "addPushDevice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushSubscribe"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscribed"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/devices/forget": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Removes this browser's subscription (when notifications are turned off here, or on sign-out).",
+        "operationId": "forgetPushDevice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushForget"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/v1/notifications/devices/{id}": {
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "deletePushDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/notifications/read": {
       "post": {
         "tags": [
@@ -2736,6 +2847,81 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/settings": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "getNotificationSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "putNotificationSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettings"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/test": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Sends a high-priority test notification to oneself, through every channel that is on.",
+        "operationId": "sendTestNotification",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestSent"
                 }
               }
             }
@@ -5646,6 +5832,23 @@
           }
         }
       },
+      "ChannelAvailability": {
+        "type": "object",
+        "required": [
+          "email",
+          "push"
+        ],
+        "properties": {
+          "email": {
+            "type": "boolean",
+            "description": "The instance can send email (SMTP is configured)."
+          },
+          "push": {
+            "type": "boolean",
+            "description": "Web Push can be used (always, given a browser that supports it)."
+          }
+        }
+      },
       "ChunkRef": {
         "type": "object",
         "required": [
@@ -7946,6 +8149,99 @@
           }
         }
       },
+      "NotificationKindChannels": {
+        "type": "object",
+        "description": "Overrides for one kind; a missing value means \"on\".",
+        "properties": {
+          "email": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "push": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "NotificationSettings": {
+        "type": "object",
+        "required": [
+          "email_enabled",
+          "push_enabled",
+          "quiet_allow_urgent",
+          "digest_enabled",
+          "digest_hour"
+        ],
+        "properties": {
+          "digest_enabled": {
+            "type": "boolean",
+            "description": "Normal notifications go to one email a day instead of one email each."
+          },
+          "digest_hour": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Local hour of the digest email."
+          },
+          "email_enabled": {
+            "type": "boolean"
+          },
+          "kinds": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NotificationKindChannels"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "push_enabled": {
+            "type": "boolean"
+          },
+          "quiet_allow_urgent": {
+            "type": "boolean",
+            "description": "High-priority notifications still arrive during quiet hours."
+          },
+          "quiet_end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "quiet_start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Quiet hours, minutes after local midnight in the profile time zone (both or neither)."
+          }
+        }
+      },
+      "NotificationSettingsView": {
+        "type": "object",
+        "required": [
+          "settings",
+          "available",
+          "push_public_key"
+        ],
+        "properties": {
+          "available": {
+            "$ref": "#/components/schemas/ChannelAvailability"
+          },
+          "push_public_key": {
+            "type": "string",
+            "description": "The instance's VAPID public key (base64url), for `PushManager.subscribe`."
+          },
+          "settings": {
+            "$ref": "#/components/schemas/NotificationSettings"
+          }
+        }
+      },
       "Person": {
         "allOf": [
           {
@@ -8408,6 +8704,93 @@
           "shared": {
             "type": "boolean",
             "description": "Shared with every user of the instance (managed by administrators)."
+          }
+        }
+      },
+      "PushDevice": {
+        "type": "object",
+        "description": "A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown.",
+        "required": [
+          "id",
+          "service",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_success_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "service": {
+            "type": "string"
+          }
+        }
+      },
+      "PushForget": {
+        "type": "object",
+        "required": [
+          "endpoint"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          }
+        }
+      },
+      "PushSubscribe": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "p256dh",
+          "auth"
+        ],
+        "properties": {
+          "auth": {
+            "type": "string",
+            "description": "`PushSubscription.getKey(\"auth\")`, base64url."
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "`PushSubscription.endpoint` (HTTPS)."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A name for this browser, e.g. \"Firefox on Linux\"."
+          },
+          "p256dh": {
+            "type": "string",
+            "description": "`PushSubscription.getKey(\"p256dh\")`, base64url."
+          }
+        }
+      },
+      "PushSubscribed": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -9673,6 +10056,19 @@
           }
         }
       },
+      "TestSent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "`None` when a test was already sent this minute."
+          }
+        }
+      },
       "ToolDto": {
         "type": "object",
         "required": [
@@ -10148,7 +10544,7 @@
     },
     {
       "name": "notifications",
-      "description": "The user's notification inbox"
+      "description": "The notification inbox, delivery settings and Web Push devices"
     }
   ]
 }

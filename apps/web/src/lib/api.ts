@@ -1,7 +1,8 @@
 "use client";
 
-import { ApiError, createBragnanClient, unwrap } from "@bragnan/sdk";
+import { ApiError, createBragnanClient, unwrap, type Schemas } from "@bragnan/sdk";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { unsubscribe as unsubscribePush } from "./push";
 
 /** Same-origin client: the web app is served behind the same origin as the API. */
 export const api = createBragnanClient();
@@ -64,7 +65,15 @@ export function useRevokeSession() {
 export function useLogout() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: () => unwrap(api.POST("/api/v1/auth/logout")),
+    mutationFn: async () => {
+      // This browser must not keep receiving the signed-out person's notifications.
+      const endpoint = await unsubscribePush().catch(() => null);
+      if (endpoint)
+        await unwrap(api.POST("/api/v1/notifications/devices/forget", { body: { endpoint } })).catch(
+          () => undefined,
+        );
+      return unwrap(api.POST("/api/v1/auth/logout"));
+    },
     onSettled: () => qc.clear(),
   });
 }
@@ -902,6 +911,70 @@ export function useDeleteNotification() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/notifications/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export type NotificationSettings = Schemas["NotificationSettings"];
+
+export const notificationKeys = {
+  settings: ["notification-settings"] as const,
+  devices: ["notification-devices"] as const,
+};
+
+export function useNotificationSettings() {
+  return useQuery({
+    queryKey: notificationKeys.settings,
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/settings")),
+  });
+}
+
+export function useSaveNotificationSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NotificationSettings) => unwrap(api.PUT("/api/v1/notifications/settings", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.settings }),
+  });
+}
+
+export function usePushDevices() {
+  return useQuery({
+    queryKey: notificationKeys.devices,
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/devices")),
+  });
+}
+
+export function useAddPushDevice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { endpoint: string; p256dh: string; auth: string; label?: string }) =>
+      unwrap(api.POST("/api/v1/notifications/devices", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+  });
+}
+
+export function useDeletePushDevice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/notifications/devices/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+  });
+}
+
+export function useForgetPushDevice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (endpoint: string) =>
+      unwrap(api.POST("/api/v1/notifications/devices/forget", { body: { endpoint } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+  });
+}
+
+export function useSendTestNotification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/notifications/test")),
     onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
   });
 }

@@ -101,6 +101,13 @@ use crate::{error, routes};
         routes::tasks::count_notifications,
         routes::tasks::mark_read,
         routes::tasks::delete_notification,
+        routes::notifications::get_settings,
+        routes::notifications::put_settings,
+        routes::notifications::list_devices,
+        routes::notifications::add_device,
+        routes::notifications::delete_device,
+        routes::notifications::forget_device,
+        routes::notifications::send_test,
         routes::agent::list_tools,
         routes::agent::set_policy,
         routes::agent::reset_policy,
@@ -145,7 +152,7 @@ use crate::{error, routes};
         (name = "memory", description = "Memory, contexts, documents and the knowledge graph"),
         (name = "people", description = "People the user knows: cards, birthdays, duplicates"),
         (name = "tasks", description = "Tasks, lists and projects, labels, dependencies, links and reminders"),
-        (name = "notifications", description = "The user's notification inbox"),
+        (name = "notifications", description = "The notification inbox, delivery settings and Web Push devices"),
     )
 )]
 pub struct ApiDoc;

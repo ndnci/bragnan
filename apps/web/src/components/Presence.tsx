@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAgentReady, useCancelRun, useMe, useSetupStatus, useStartRun, useSteerRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
+import { useDeepLinks } from "@/lib/deeplinks";
 import { useUi } from "@/lib/store";
 import { Composer } from "./Composer";
 import { Guide } from "./Guide";
@@ -32,6 +33,7 @@ export function Presence() {
   const locale = useLocale();
   const me = useMe();
   const setup = useSetupStatus();
+  useDeepLinks(!!me.data);
   const presence = useUi((s) => s.presence);
   const setPresence = useUi((s) => s.setPresence);
   const menuOpen = useUi((s) => s.menuOpen);

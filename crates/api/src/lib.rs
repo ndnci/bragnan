@@ -146,6 +146,23 @@ pub fn router(state: AppState) -> Router {
         .route("/notifications", get(routes::tasks::list_notifications))
         .route("/notifications/count", get(routes::tasks::count_notifications))
         .route("/notifications/read", post(routes::tasks::mark_read))
+        .route(
+            "/notifications/settings",
+            get(routes::notifications::get_settings).put(routes::notifications::put_settings),
+        )
+        .route(
+            "/notifications/devices",
+            get(routes::notifications::list_devices).post(routes::notifications::add_device),
+        )
+        .route(
+            "/notifications/devices/forget",
+            post(routes::notifications::forget_device),
+        )
+        .route(
+            "/notifications/devices/{id}",
+            delete(routes::notifications::delete_device),
+        )
+        .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
         .route("/memory/status", get(routes::memory::status))
         .route("/memory/private", axum::routing::put(routes::memory::set_private))

@@ -9,7 +9,7 @@ const password = `e2e-${Math.random().toString(36).slice(2)}-passphrase`;
 let page: Page;
 
 test.beforeAll(async ({ browser }) => {
-  page = await (await browser.newContext()).newPage();
+  page = await (await browser.newContext({ permissions: ["notifications"] })).newPage();
   page.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
 });
 
@@ -383,6 +383,43 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(page.getByText("Nothing new.")).toBeVisible();
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
+  await page.keyboard.press("Escape");
+});
+
+test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Notifications" }).click();
+  // Headless browsers may not offer Web Push at all: any explained state is fine here.
+  await expect(dialog.getByRole("region", { name: "This browser" })).toContainText(
+    /Notifications are (off|blocked)|cannot receive notifications/,
+  );
+  // No SMTP on the test instance: email cannot be turned on.
+  await expect(dialog.getByRole("switch", { name: /^Email/ })).toBeDisabled();
+  await expect(dialog.getByText("Email is not set up on this server.")).toBeVisible();
+
+  const channels = dialog.getByRole("region", { name: "Where notifications go" });
+  await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
+  const quiet = dialog.getByRole("region", { name: "Quiet hours" });
+  await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
+  await quiet.getByLabel("From").fill("21:30");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-notifications.png", fullPage: true });
+
+  // The test notification arrives in the inbox and leads back here.
+  await dialog.getByRole("button", { name: "Send a test" }).click();
+  await expect(page.getByText("Test notification sent.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByText("Notifications reach you here.")).toBeVisible({ timeout: 35_000 });
+  await page.getByRole("button", { name: /Test notification/ }).click();
+  const settings = page.getByRole("dialog");
+  await expect(settings.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
+  // The saved settings are still there.
+  await expect(settings.getByLabel("From")).toHaveValue("21:30");
   await page.keyboard.press("Escape");
 });
 

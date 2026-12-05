@@ -137,7 +137,8 @@
       "models": "Modelli",
       "permissions": "Permessi",
       "budgets": "Uso e budget",
-      "memory": "Memoria"
+      "memory": "Memoria",
+      "notifications": "Notifiche"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -900,8 +901,60 @@
         "assigned": "Assegnata a te"
       },
       "person": {
-        "birthday": "Compleanno"
+        "birthday": "Compleanno",
+        "birthday_soon": "Compleanno in arrivo"
+      },
+      "system": {
+        "test": "Prova"
       }
+    }
+  },
+  "notificationSettings": {
+    "test": "Invia una prova",
+    "testSent": "Notifica di prova inviata.",
+    "browser": {
+      "title": "Questo browser",
+      "intro": "Ricevi le notifiche su questo dispositivo, anche quando Bragnan è chiuso.",
+      "on": "Le notifiche sono attive per questo browser.",
+      "off": "Le notifiche sono disattivate per questo browser.",
+      "turnOn": "Attiva",
+      "turnOff": "Disattiva",
+      "enabled": "Questo browser riceverà le notifiche.",
+      "denied": "Il browser non ha consentito le notifiche.",
+      "blocked": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del sito del browser, poi torna qui.",
+      "unsupported": "Questo browser non può ricevere notifiche.",
+      "insecure": "Le notifiche richiedono una connessione sicura (HTTPS)."
+    },
+    "devices": {
+      "title": "Dispositivi che ricevono le notifiche",
+      "none": "Ancora nessun dispositivo.",
+      "lastDelivery": "ultima consegna {date}",
+      "never": "ancora niente consegnato",
+      "remove": "Rimuovi {name}"
+    },
+    "channels": {
+      "title": "Dove arrivano le notifiche",
+      "intro": "La casella conserva sempre ogni notifica. Scegli cosa arriva anche sui tuoi dispositivi e via email.",
+      "push": "Notifiche push",
+      "email": "Email",
+      "emailUnavailable": "L'email non è configurata su questo server.",
+      "kind": "Notifica",
+      "pushShort": "Push",
+      "emailShort": "Email"
+    },
+    "quiet": {
+      "title": "Ore di silenzio",
+      "intro": "Niente ti disturba in queste ore, nel tuo fuso orario. Le notifiche aspettano la fine.",
+      "enable": "Usa le ore di silenzio",
+      "from": "Dalle",
+      "to": "Alle",
+      "urgent": "Lascia passare le notifiche urgenti"
+    },
+    "digest": {
+      "title": "Riepilogo giornaliero",
+      "intro": "Una email al giorno invece di una per notifica. Quelle urgenti arrivano comunque subito.",
+      "enable": "Invia un riepilogo giornaliero",
+      "hour": "Ora"
     }
   }
 }
