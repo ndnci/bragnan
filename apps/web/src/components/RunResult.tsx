@@ -12,6 +12,7 @@ import {
   IconShieldQuestion,
   IconX,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useDecideApproval, usePauseRun, useResumeRun } from "@/lib/api";
@@ -38,12 +39,17 @@ export function RunResult({
   const t = useTranslations("run");
   const tc = useTranslations();
   const view = useRunStream(runId);
+  const qc = useQueryClient();
   const openPanel = useUi((s) => s.openPanel);
   const pause = usePauseRun();
   const resume = useResumeRun();
   const done = isTerminal(view.phase);
 
   useEffect(() => onPhase(done), [done, onPhase]);
+  // Tools may have changed what the profile shows (the agent's name, permissions...).
+  useEffect(() => {
+    if (done) void qc.invalidateQueries();
+  }, [done, qc]);
 
   const needsModels = view.error && ["no_model_provider", "no_model_selected"].includes(view.error.code);
   const pending = view.approvals.filter((a) => a.status === "pending");
@@ -59,9 +65,9 @@ export function RunResult({
     <section
       aria-live="polite"
       aria-busy={!done}
-      className="mt-5 flex min-h-0 w-[min(680px,92vw)] flex-col rounded-[20px] border border-line bg-surface/80 px-5 py-4 text-left shadow-[var(--shadow)] backdrop-blur"
+      className="mt-5 flex min-h-0 w-[min(680px,92vw)] flex-col gap-4 overflow-y-auto rounded-[20px] border border-line bg-surface/80 p-5 text-left shadow-[var(--shadow)] backdrop-blur"
     >
-      <div className="flex items-start gap-2">
+      <div className="flex shrink-0 items-center gap-3">
         <p className="m-0 min-w-0 flex-1 text-xs text-muted">
           <span className="font-medium">{t("you")}</span> ·{" "}
           <span className="whitespace-pre-wrap">{question}</span>
@@ -94,44 +100,48 @@ export function RunResult({
           </>
         )}
       </div>
-      {/* Questions for the user stay in view, outside the scrolling area. */}
-      {pending.length > 0 && (
-        <div className="mt-3 shrink-0">
-          {pending.map((a) => (
-            <ApprovalCard key={a.id} approval={a} />
-          ))}
+      {/* Questions for the user come first, right under the request. */}
+      {pending.map((a) => (
+        <ApprovalCard key={a.id} approval={a} />
+      ))}
+      {view.plan.length > 0 && (
+        <div className="shrink-0" data-testid="run-plan">
+          <p className="m-0 mb-2 text-xs font-medium text-muted">{t("plan")}</p>
+          <ol className="m-0 list-none space-y-1 p-0">
+            {view.plan.map((s, i) => (
+              <li key={`${i}-${s.title}`} className="flex items-center gap-2 text-sm">
+                {s.status === "done" ? (
+                  <IconCheck size={14} className="shrink-0 text-ok" aria-hidden="true" />
+                ) : s.status === "in_progress" ? (
+                  <IconCircleDashed
+                    size={14}
+                    className="shrink-0 animate-spin text-accent"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <IconCircle size={14} className="shrink-0 text-muted" aria-hidden="true" />
+                )}
+                <span className={s.status === "done" ? "text-muted line-through" : undefined}>{s.title}</span>
+                <span className="sr-only">{t(`planStatus.${s.status}`)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
-      <div className="mt-3 min-h-0 overflow-y-auto pr-1">
-        {view.plan.length > 0 && (
-          <div className="mb-3" data-testid="run-plan">
-            <p className="m-0 mb-1 text-xs font-medium text-muted">{t("plan")}</p>
-            <ol className="m-0 list-none space-y-0.5 p-0">
-              {view.plan.map((s, i) => (
-                <li key={`${i}-${s.title}`} className="flex items-center gap-2 text-sm">
-                  {s.status === "done" ? (
-                    <IconCheck size={14} className="shrink-0 text-ok" aria-hidden="true" />
-                  ) : s.status === "in_progress" ? (
-                    <IconCircleDashed size={14} className="shrink-0 animate-spin text-accent" aria-hidden="true" />
-                  ) : (
-                    <IconCircle size={14} className="shrink-0 text-muted" aria-hidden="true" />
-                  )}
-                  <span className={s.status === "done" ? "text-muted line-through" : undefined}>{s.title}</span>
-                  <span className="sr-only">{t(`planStatus.${s.status}`)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-        {view.steps.length > 0 && (
-          <ul className="m-0 mb-3 list-none space-y-1 p-0" aria-label={t("actions")} data-testid="run-steps">
-            {view.steps.map((s) => (
-              <StepLine key={s.id} step={s} />
-            ))}
-          </ul>
-        )}
-        {view.phase === "paused" && <p className="m-0 mb-2 text-xs text-muted">{t("paused")}</p>}
-        <p className="m-0 mb-1 text-xs font-medium text-accent">{t("agent", { name: agentName })}</p>
+      {view.steps.length > 0 && (
+        <ul
+          className="m-0 shrink-0 list-none space-y-1.5 p-0"
+          aria-label={t("actions")}
+          data-testid="run-steps"
+        >
+          {view.steps.map((s) => (
+            <StepLine key={s.id} step={s} />
+          ))}
+        </ul>
+      )}
+      {view.phase === "paused" && <p className="m-0 shrink-0 text-xs text-muted">{t("paused")}</p>}
+      <div className="shrink-0">
+        <p className="m-0 mb-1.5 text-xs font-medium text-accent">{t("agent", { name: agentName })}</p>
         {view.text ? (
           <p className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed" data-testid="agent-reply">
             {view.text}
@@ -158,7 +168,7 @@ export function RunResult({
         )}
       </div>
       {done && view.model && view.phase === "succeeded" && (
-        <p className="m-0 mt-2 text-[11px] text-muted">
+        <p className="m-0 shrink-0 text-[11px] text-muted">
           {t("usage", { model: view.model, tokens: view.tokens })}
         </p>
       )}
@@ -211,7 +221,7 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
     <div
       role="group"
       aria-labelledby={`approval-${approval.id}`}
-      className="mb-1 rounded-2xl border border-accent/40 bg-bg p-3"
+      className="flex shrink-0 flex-col gap-3 rounded-2xl border border-accent/40 bg-bg p-4"
       data-testid="approval-card"
     >
       <div className="flex items-center gap-2">
@@ -223,30 +233,36 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
           {t(`risk.${approval.risk}`)}
         </Badge>
       </div>
-      <p className="m-0 mt-1.5 whitespace-pre-wrap break-words text-xs text-muted">{approval.summary}</p>
-      {approval.canRemember ? (
-        <SegmentedControl
-          mt="xs"
-          size="xs"
-          value={remember}
-          onChange={(v) => setRemember(v as typeof remember)}
-          aria-label={t("remember")}
-          data={[
-            { value: "once", label: t("once") },
-            { value: "day", label: t("day") },
-            { value: "always", label: t("always") },
-          ]}
-        />
-      ) : (
-        <p className="m-0 mt-1.5 text-[11px] text-muted">{t("everyTime")}</p>
-      )}
-      <div className="mt-2 flex gap-2">
-        <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
-          {t("approve")}
-        </Button>
-        <Button size="compact-sm" variant="default" disabled={decide.isPending} onClick={() => answer(false)}>
-          {t("deny")}
-        </Button>
+      <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{approval.summary}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {approval.canRemember ? (
+          <SegmentedControl
+            size="xs"
+            value={remember}
+            onChange={(v) => setRemember(v as typeof remember)}
+            aria-label={t("remember")}
+            data={[
+              { value: "once", label: t("once") },
+              { value: "day", label: t("day") },
+              { value: "always", label: t("always") },
+            ]}
+          />
+        ) : (
+          <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
+        )}
+        <div className="ml-auto flex gap-2">
+          <Button
+            size="compact-sm"
+            variant="default"
+            disabled={decide.isPending}
+            onClick={() => answer(false)}
+          >
+            {t("deny")}
+          </Button>
+          <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
+            {t("approve")}
+          </Button>
+        </div>
       </div>
     </div>
   );

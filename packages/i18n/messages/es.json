@@ -193,7 +193,8 @@
         "embeddings": "Embeddings",
         "transcription": "Transcripción",
         "speech": "Síntesis de voz"
-      }
+      },
+      "providerPlaceholder": "Elige un proveedor"
     },
     "permissions": {
       "killTitle": "Detener mi agente",
@@ -230,7 +231,8 @@
       },
       "criticalNote": "Las acciones críticas preguntan cada vez.",
       "remembered": "Permitido por una de tus respuestas.",
-      "rememberedUntil": "Permitido por una de tus respuestas hasta el {date}."
+      "rememberedUntil": "Permitido por una de tus respuestas hasta el {date}.",
+      "instancePaused": "En pausa"
     }
   },
   "guide": {

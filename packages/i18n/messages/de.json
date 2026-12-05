@@ -193,7 +193,8 @@
         "embeddings": "Embeddings",
         "transcription": "Transkription",
         "speech": "Sprachausgabe"
-      }
+      },
+      "providerPlaceholder": "Anbieter wählen"
     },
     "permissions": {
       "killTitle": "Meinen Agenten stoppen",
@@ -230,7 +231,8 @@
       },
       "criticalNote": "Kritische Aktionen fragen jedes Mal.",
       "remembered": "Durch eine deiner Antworten erlaubt.",
-      "rememberedUntil": "Durch eine deiner Antworten erlaubt bis {date}."
+      "rememberedUntil": "Durch eine deiner Antworten erlaubt bis {date}.",
+      "instancePaused": "Pausiert"
     }
   },
   "guide": {

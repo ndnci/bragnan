@@ -193,7 +193,8 @@
         "embeddings": "Embeddings",
         "transcription": "Transcription",
         "speech": "Speech"
-      }
+      },
+      "providerPlaceholder": "Choose a provider"
     },
     "permissions": {
       "killTitle": "Stop my agent",
@@ -230,7 +231,8 @@
       },
       "criticalNote": "Critical actions ask every time.",
       "remembered": "Allowed from one of your answers.",
-      "rememberedUntil": "Allowed from one of your answers until {date}."
+      "rememberedUntil": "Allowed from one of your answers until {date}.",
+      "instancePaused": "Paused"
     }
   },
   "guide": {

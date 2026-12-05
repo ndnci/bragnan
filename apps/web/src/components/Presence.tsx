@@ -127,9 +127,11 @@ export function Presence() {
     <>
       <Header />
       <main
-        className={`relative isolate flex flex-col items-center justify-center px-5 pt-[90px] max-sm:px-4 max-sm:pt-[70px] ${
+        className={`relative isolate flex flex-col items-center justify-center px-5 max-sm:px-4 ${
           // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
-          run ? "h-dvh pb-[176px] max-sm:pb-[186px]" : "min-h-dvh pb-[150px] max-sm:pb-[170px]"
+          run
+            ? "h-dvh pb-[176px] pt-[76px] max-sm:pb-[186px] max-sm:pt-[64px]"
+            : "min-h-dvh pb-[150px] pt-[90px] max-sm:pb-[170px] max-sm:pt-[70px]"
         }`}
       >
         <div
@@ -141,7 +143,7 @@ export function Presence() {
           ref={area}
           className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
             run
-              ? "w-[min(240px,52vw,30dvh)]"
+              ? "w-[min(220px,48vw,26dvh)]"
               : "-mt-4 w-[min(510px,92vw)] max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
           }`}
         >

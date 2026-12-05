@@ -97,7 +97,9 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
     <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={p.label}>
       <div className="flex flex-wrap items-center gap-2">
         <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
-        <span className="text-xs text-muted">{entry?.label ?? p.kind}</span>
+        {(entry?.label ?? p.kind) !== p.label && (
+          <span className="text-xs text-muted">{entry?.label ?? p.kind}</span>
+        )}
         {p.is_default && (
           <Badge variant="light" color="accent">
             {t("default")}
@@ -278,6 +280,7 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
       <h4 className="m-0 text-[15px] font-semibold">{t("add")}</h4>
       <Select
         label={t("provider")}
+        placeholder={t("providerPlaceholder")}
         data={catalog.map((c) => ({ value: c.kind, label: c.label }))}
         value={kind}
         onChange={(v) => {

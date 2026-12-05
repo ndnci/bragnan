@@ -4,13 +4,7 @@ import { useEffect, useState } from "react";
 import { useUi } from "./store";
 
 export type RunPhase =
-  | "queued"
-  | "running"
-  | "waiting_user"
-  | "paused"
-  | "succeeded"
-  | "failed"
-  | "cancelled";
+  "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
 
 export interface RunStep {
   id: string;
@@ -171,7 +165,9 @@ export function useRunStream(runId: string): RunView {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as { approval_id?: string; status?: string };
       setView((v) => ({
         ...v,
-        approvals: v.approvals.map((a) => (a.id === p.approval_id ? { ...a, status: p.status ?? a.status } : a)),
+        approvals: v.approvals.map((a) =>
+          a.id === p.approval_id ? { ...a, status: p.status ?? a.status } : a,
+        ),
       }));
     });
     source.addEventListener("usage", (e) => {

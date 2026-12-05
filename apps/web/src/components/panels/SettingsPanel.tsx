@@ -2,7 +2,14 @@
 
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconCpu, IconDevices, IconLogout, IconShieldLock, IconUser, IconSparkles } from "@tabler/icons-react";
+import {
+  IconCpu,
+  IconDevices,
+  IconLogout,
+  IconShieldLock,
+  IconUser,
+  IconSparkles,
+} from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";

@@ -103,6 +103,7 @@ test("models: add a provider, test it and pick its model", async () => {
   await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(5);
   // Adding tests the connection and selects the first model it reports.
   await expect(card.getByRole("combobox", { name: "Model" })).toHaveValue(/bragnan-offline-echo/);
+  await page.screenshot({ path: "e2e/.results/settings-models.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -126,12 +127,14 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   const steps = page.getByTestId("run-steps");
   await expect(steps).toContainText("Renamed the agent to Vega.", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/approval-done.png" });
 
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Permissions" }).click();
   const rename = page.getByTestId("tool-rename_agent");
   await expect(rename).toContainText("Now: runs on its own");
   await expect(rename).toContainText("Allowed from one of your answers.");
+  await page.screenshot({ path: "e2e/.results/permissions.png" });
   // Back to the default: sensitive actions ask first.
   await rename.getByText("Default", { exact: true }).click();
   await expect(rename).toContainText("Now: asks you first");
@@ -149,6 +152,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
 
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.screenshot({ path: "e2e/.results/settings-general.png" });
   await page.getByRole("tab", { name: "Agent" }).click();
   await page.getByRole("textbox", { name: "Agent name", exact: true }).fill("Orion");
   await page.getByRole("button", { name: "Save" }).click();

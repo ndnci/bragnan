@@ -221,8 +221,18 @@ export function useSetHalted(scope: "agent" | "instance") {
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, approve, remember }: { id: string; approve: boolean; remember?: "once" | "day" | "always" }) =>
-      unwrap(api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } })),
+    mutationFn: ({
+      id,
+      approve,
+      remember,
+    }: {
+      id: string;
+      approve: boolean;
+      remember?: "once" | "day" | "always";
+    }) =>
+      unwrap(
+        api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } }),
+      ),
     onSuccess: () => qc.invalidateQueries({ queryKey: toolKeys.list }),
   });
 }
