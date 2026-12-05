@@ -952,7 +952,7 @@ impl AgentLoop<'_> {
                 })
                 .collect();
             let title = if turns_done == 0 {
-                "Writing the answer"
+                "Working out what to do"
             } else {
                 "Continuing with the results"
             };

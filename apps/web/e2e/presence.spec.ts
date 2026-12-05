@@ -763,6 +763,40 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   }
 });
 
+test("activity: find a past run, follow its map and timeline, inspect a step", async () => {
+  await openMenuItem("Activity");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox", { name: "Search runs" }).fill("Vega");
+  const runs = dialog.getByRole("list", { name: "Runs" });
+  await expect(runs.getByRole("button")).toHaveCount(1);
+  await expect(runs).toContainText("Call yourself Vega");
+  await dialog.locator("label").filter({ hasText: /^Failed$/ }).click();
+  await expect(dialog.getByText("No run matches.")).toBeVisible();
+  await dialog.locator("label").filter({ hasText: /^Done$/ }).click();
+  await runs.getByRole("button").first().click();
+  await expect(dialog.getByRole("heading", { name: /Call yourself Vega/ })).toBeVisible();
+
+  const map = dialog.getByRole("group", { name: "Map of the run's steps" });
+  const node = map.locator(".react-flow__node").filter({ hasText: "rename_agent" });
+  await expect(node).toBeVisible();
+  await node.click();
+  const inspector = dialog.getByRole("region").filter({ hasText: "Step details" });
+  await expect(inspector).toContainText("Renamed the agent to Vega.");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/activity-map.png" });
+
+  await dialog.locator("label").filter({ hasText: /^Timeline$/ }).click();
+  const timeline = dialog.getByRole("list", { name: "Steps, in order" });
+  await expect(timeline).toContainText("rename_agent");
+  await page.screenshot({ path: "e2e/.results/activity-timeline.png" });
+
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections and files; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");

@@ -1458,5 +1458,84 @@
       "tasks": "Tareas",
       "people": "Personas"
     }
+  },
+  "activity": {
+    "search": "Buscar ejecuciones",
+    "filter": "Mostrar",
+    "runs": "Ejecuciones",
+    "loading": "Cargando",
+    "more": "Cargar más",
+    "filters": {
+      "all": "Todas",
+      "active": "Activas",
+      "attention": "En espera",
+      "succeeded": "Hechas",
+      "failed": "Fallidas"
+    },
+    "empty": "Aún no hay ejecuciones. Pide algo a tu agente y sigue su trabajo aquí.",
+    "noMatch": "Ninguna ejecución coincide.",
+    "pick": "Elige una ejecución para ver sus pasos.",
+    "back": "Todas las ejecuciones",
+    "gone": "Esta ejecución ya no está disponible.",
+    "untitled": "Ejecución sin título",
+    "status": {
+      "queued": "En cola",
+      "running": "En curso",
+      "waiting_user": "Te espera",
+      "paused": "En pausa",
+      "succeeded": "Hecha",
+      "failed": "Fallida",
+      "cancelled": "Detenida"
+    },
+    "trigger": {
+      "user": "Pedida por ti",
+      "automation": "Automatización",
+      "system": "Sistema"
+    },
+    "steps": "{count, plural, one {# paso} other {# pasos}}",
+    "helpers": "{count, plural, one {# ayudante} other {# ayudantes}}",
+    "approvals": "{count, plural, one {# aprobación pendiente} other {# aprobaciones pendientes}}",
+    "tokens": "{count} tokens",
+    "calls": "{count, plural, one {# llamada} other {# llamadas}} seguidas",
+    "seconds": "{seconds} s",
+    "view": "Vista",
+    "map": "Mapa",
+    "timeline": "Cronología",
+    "canvasLabel": "Mapa de los pasos de la ejecución",
+    "timelineLabel": "Pasos, en orden",
+    "noSteps": "Aún no hay pasos.",
+    "helper": "Ayudante {n}",
+    "truncated": "Solo se muestran los últimos {count} pasos.",
+    "inspector": "Detalles del paso",
+    "stop": "Detener",
+    "confirmStop": "¿Detener esta ejecución? Los pasos ya hechos se mantienen.",
+    "fields": {
+      "kind": "Tipo",
+      "status": "Estado",
+      "tool": "Herramienta",
+      "model": "Modelo",
+      "duration": "Duración",
+      "usage": "Consumo",
+      "summary": "Qué pasó"
+    },
+    "kind": {
+      "interpret": "Comprensión",
+      "context": "Contexto",
+      "plan": "Planificación",
+      "model": "Reflexión",
+      "tool": "Acción",
+      "approval": "Aprobación",
+      "delegate": "Ayudante",
+      "verify": "Comprobación",
+      "respond": "Respuesta"
+    },
+    "controls": {
+      "label": "Controles del mapa",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "fit": "Ajustar el mapa",
+      "minimap": "Vista general",
+      "nodeHelp": "Pulsa Intro para ver los detalles de este paso."
+    }
   }
 }

@@ -10,6 +10,123 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/activity/runs": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "listActivity",
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ActivityFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words of the request or the automation's name.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Runs started before this one (paging).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–100, default 40.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ActivityRun"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/activity/runs/{id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "A run with its steps and the helper runs it delegated to.",
+        "operationId": "getActivityGraph",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityGraph"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/agents/halt": {
       "put": {
         "tags": [
@@ -7831,6 +7948,286 @@
   },
   "components": {
     "schemas": {
+      "ActivityFilter": {
+        "type": "string",
+        "description": "Which runs to list.",
+        "enum": [
+          "active",
+          "attention",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "ActivityGraph": {
+        "type": "object",
+        "required": [
+          "run",
+          "steps",
+          "helpers"
+        ],
+        "properties": {
+          "helpers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityHelper"
+            }
+          },
+          "plan": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The agent's plan: `[{title, status}]`."
+          },
+          "run": {
+            "$ref": "#/components/schemas/ActivityRun"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityStep"
+            },
+            "description": "Steps of the run and of its helpers, oldest first."
+          }
+        }
+      },
+      "ActivityHelper": {
+        "type": "object",
+        "description": "A helper run and the step of its parent that started it.",
+        "required": [
+          "run"
+        ],
+        "properties": {
+          "from_step_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The parent's `delegate` step running when the helper was created."
+          },
+          "run": {
+            "$ref": "#/components/schemas/ActivityRun"
+          }
+        }
+      },
+      "ActivityRun": {
+        "type": "object",
+        "description": "A run as listed in Activity.",
+        "required": [
+          "id",
+          "status",
+          "title",
+          "trigger",
+          "conversation_id",
+          "tokens",
+          "cost_micros",
+          "steps",
+          "helpers",
+          "pending_approvals",
+          "pause_requested",
+          "cancel_requested",
+          "created_at"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Millionths of the instance currency unit, helpers included."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "helpers": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "pause_requested": {
+            "type": "boolean"
+          },
+          "pending_approvals": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Approvals waiting for an answer."
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "description": "`queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`."
+          },
+          "steps": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stop_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "The request (start of the message), or the automation's name."
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "trigger": {
+            "type": "string",
+            "description": "`user`, `automation` or `system` (helpers)."
+          }
+        }
+      },
+      "ActivityStep": {
+        "type": "object",
+        "description": "One step of a run, as public as the run log.",
+        "required": [
+          "id",
+          "run_id",
+          "kind",
+          "status",
+          "title",
+          "tokens_in",
+          "tokens_out",
+          "cost_micros",
+          "created_at"
+        ],
+        "properties": {
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`interpret`, `context`, `plan`, `model`, `tool`, `approval`, `delegate`, `verify` or `respond`."
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_step_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `running`, `waiting_user`, `paused`, `succeeded`, `failed`, `cancelled` or `uncertain`."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What happened, redacted for display."
+          },
+          "title": {
+            "type": "string"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "AddedSource": {
         "type": "object",
         "required": [

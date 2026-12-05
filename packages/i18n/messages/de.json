@@ -1458,5 +1458,84 @@
       "tasks": "Aufgaben",
       "people": "Personen"
     }
+  },
+  "activity": {
+    "search": "Ausführungen suchen",
+    "filter": "Anzeigen",
+    "runs": "Ausführungen",
+    "loading": "Wird geladen",
+    "more": "Mehr laden",
+    "filters": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "attention": "Wartend",
+      "succeeded": "Fertig",
+      "failed": "Fehlgeschlagen"
+    },
+    "empty": "Noch keine Ausführungen. Bitte deinen Agenten um etwas und verfolge seine Arbeit hier.",
+    "noMatch": "Keine Ausführung passt.",
+    "pick": "Wähle eine Ausführung, um ihre Schritte zu sehen.",
+    "back": "Alle Ausführungen",
+    "gone": "Diese Ausführung ist nicht mehr verfügbar.",
+    "untitled": "Ausführung ohne Titel",
+    "status": {
+      "queued": "In der Warteschlange",
+      "running": "Läuft",
+      "waiting_user": "Wartet auf dich",
+      "paused": "Pausiert",
+      "succeeded": "Fertig",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Gestoppt"
+    },
+    "trigger": {
+      "user": "Von dir angefragt",
+      "automation": "Automatisierung",
+      "system": "System"
+    },
+    "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
+    "helpers": "{count, plural, one {# Helfer} other {# Helfer}}",
+    "approvals": "{count, plural, one {# Freigabe offen} other {# Freigaben offen}}",
+    "tokens": "{count} Tokens",
+    "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}} hintereinander",
+    "seconds": "{seconds} s",
+    "view": "Ansicht",
+    "map": "Karte",
+    "timeline": "Zeitleiste",
+    "canvasLabel": "Karte der Schritte der Ausführung",
+    "timelineLabel": "Schritte, der Reihe nach",
+    "noSteps": "Noch keine Schritte.",
+    "helper": "Helfer {n}",
+    "truncated": "Nur die letzten {count} Schritte werden angezeigt.",
+    "inspector": "Schrittdetails",
+    "stop": "Stoppen",
+    "confirmStop": "Diese Ausführung stoppen? Erledigte Schritte bleiben erledigt.",
+    "fields": {
+      "kind": "Art",
+      "status": "Status",
+      "tool": "Werkzeug",
+      "model": "Modell",
+      "duration": "Dauer",
+      "usage": "Verbrauch",
+      "summary": "Was passiert ist"
+    },
+    "kind": {
+      "interpret": "Verstehen",
+      "context": "Kontext",
+      "plan": "Planung",
+      "model": "Nachdenken",
+      "tool": "Aktion",
+      "approval": "Freigabe",
+      "delegate": "Helfer",
+      "verify": "Prüfung",
+      "respond": "Antwort"
+    },
+    "controls": {
+      "label": "Kartensteuerung",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "Karte einpassen",
+      "minimap": "Übersicht",
+      "nodeHelp": "Drücke Enter, um die Details dieses Schritts zu sehen."
+    }
   }
 }

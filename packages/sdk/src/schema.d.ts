@@ -4,6 +4,39 @@
  */
 
 export interface paths {
+    "/api/v1/activity/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/activity/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A run with its steps and the helper runs it delegated to. */
+        get: operations["getActivityGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/agents/halt": {
         parameters: {
             query?: never;
@@ -2291,6 +2324,103 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description Which runs to list.
+         * @enum {string}
+         */
+        ActivityFilter: "active" | "attention" | "succeeded" | "failed";
+        ActivityGraph: {
+            helpers: components["schemas"]["ActivityHelper"][];
+            /** @description The agent's plan: `[{title, status}]`. */
+            plan?: Record<string, never> | null;
+            run: components["schemas"]["ActivityRun"];
+            /** @description Steps of the run and of its helpers, oldest first. */
+            steps: components["schemas"]["ActivityStep"][];
+        };
+        /** @description A helper run and the step of its parent that started it. */
+        ActivityHelper: {
+            /**
+             * Format: uuid
+             * @description The parent's `delegate` step running when the helper was created.
+             */
+            from_step_id?: string | null;
+            run: components["schemas"]["ActivityRun"];
+        };
+        /** @description A run as listed in Activity. */
+        ActivityRun: {
+            /** Format: uuid */
+            automation_id?: string | null;
+            cancel_requested: boolean;
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the instance currency unit, helpers included.
+             */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            error_code?: string | null;
+            error_message?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: int64 */
+            helpers: number;
+            /** Format: uuid */
+            id: string;
+            model?: string | null;
+            /** Format: uuid */
+            parent_run_id?: string | null;
+            pause_requested: boolean;
+            /**
+             * Format: int64
+             * @description Approvals waiting for an answer.
+             */
+            pending_approvals: number;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            steps: number;
+            stop_reason?: string | null;
+            /** @description The request (start of the message), or the automation's name. */
+            title: string;
+            /** Format: int64 */
+            tokens: number;
+            /** @description `user`, `automation` or `system` (helpers). */
+            trigger: string;
+        };
+        /** @description One step of a run, as public as the run log. */
+        ActivityStep: {
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `interpret`, `context`, `plan`, `model`, `tool`, `approval`, `delegate`, `verify` or `respond`. */
+            kind: string;
+            model?: string | null;
+            /** Format: uuid */
+            parent_step_id?: string | null;
+            /** Format: uuid */
+            run_id: string;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** @description `pending`, `running`, `waiting_user`, `paused`, `succeeded`, `failed`, `cancelled` or `uncertain`. */
+            status: string;
+            /** @description What happened, redacted for display. */
+            summary?: string | null;
+            title: string;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            tool?: string | null;
+        };
         AddedSource: {
             /** @description False when the same content was already added (nothing new to index). */
             queued: boolean;
@@ -4379,6 +4509,62 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listActivity: {
+        parameters: {
+            query?: {
+                filter?: components["schemas"]["ActivityFilter"] | null;
+                /** @description Words of the request or the automation's name. */
+                q?: string | null;
+                /** @description Runs started before this one (paging). */
+                before?: string | null;
+                /** @description 1–100, default 40. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityRun"][];
+                };
+            };
+        };
+    };
+    getActivityGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityGraph"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setInstanceAgentsHalted: {
         parameters: {
             query?: never;

@@ -1458,5 +1458,84 @@
       "tasks": "Tâches",
       "people": "Personnes"
     }
+  },
+  "activity": {
+    "search": "Rechercher des exécutions",
+    "filter": "Afficher",
+    "runs": "Exécutions",
+    "loading": "Chargement",
+    "more": "Afficher plus",
+    "filters": {
+      "all": "Toutes",
+      "active": "En cours",
+      "attention": "En attente",
+      "succeeded": "Terminées",
+      "failed": "Échouées"
+    },
+    "empty": "Aucune exécution pour l’instant. Demandez quelque chose à votre agent et suivez son travail ici.",
+    "noMatch": "Aucune exécution ne correspond.",
+    "pick": "Choisissez une exécution pour voir ses étapes.",
+    "back": "Toutes les exécutions",
+    "gone": "Cette exécution n’est plus disponible.",
+    "untitled": "Exécution sans titre",
+    "status": {
+      "queued": "En file",
+      "running": "En cours",
+      "waiting_user": "Vous attend",
+      "paused": "En pause",
+      "succeeded": "Terminée",
+      "failed": "Échouée",
+      "cancelled": "Arrêtée"
+    },
+    "trigger": {
+      "user": "Demandée par vous",
+      "automation": "Automatisation",
+      "system": "Système"
+    },
+    "steps": "{count, plural, one {# étape} other {# étapes}}",
+    "helpers": "{count, plural, one {# assistant} other {# assistants}}",
+    "approvals": "{count, plural, one {# validation en attente} other {# validations en attente}}",
+    "tokens": "{count} jetons",
+    "calls": "{count, plural, one {# appel} other {# appels}} à la suite",
+    "seconds": "{seconds} s",
+    "view": "Vue",
+    "map": "Carte",
+    "timeline": "Chronologie",
+    "canvasLabel": "Carte des étapes de l’exécution",
+    "timelineLabel": "Étapes, dans l’ordre",
+    "noSteps": "Aucune étape pour l’instant.",
+    "helper": "Assistant {n}",
+    "truncated": "Seules les {count} dernières étapes sont affichées.",
+    "inspector": "Détails de l’étape",
+    "stop": "Arrêter",
+    "confirmStop": "Arrêter cette exécution ? Les étapes déjà faites le restent.",
+    "fields": {
+      "kind": "Type",
+      "status": "Statut",
+      "tool": "Outil",
+      "model": "Modèle",
+      "duration": "Durée",
+      "usage": "Consommation",
+      "summary": "Ce qui s’est passé"
+    },
+    "kind": {
+      "interpret": "Compréhension",
+      "context": "Contexte",
+      "plan": "Planification",
+      "model": "Réflexion",
+      "tool": "Action",
+      "approval": "Validation",
+      "delegate": "Assistant",
+      "verify": "Vérification",
+      "respond": "Réponse"
+    },
+    "controls": {
+      "label": "Contrôles de la carte",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "fit": "Ajuster la carte",
+      "minimap": "Vue d’ensemble",
+      "nodeHelp": "Appuyez sur Entrée pour voir les détails de cette étape."
+    }
   }
 }

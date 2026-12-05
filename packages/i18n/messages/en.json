@@ -1458,5 +1458,84 @@
       "tasks": "Tasks",
       "people": "People"
     }
+  },
+  "activity": {
+    "search": "Search runs",
+    "filter": "Show",
+    "runs": "Runs",
+    "loading": "Loading",
+    "more": "Load more",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "attention": "Waiting",
+      "succeeded": "Done",
+      "failed": "Failed"
+    },
+    "empty": "No runs yet. Ask your agent something and follow its work here.",
+    "noMatch": "No run matches.",
+    "pick": "Pick a run to see its steps.",
+    "back": "All runs",
+    "gone": "This run is no longer available.",
+    "untitled": "Untitled run",
+    "status": {
+      "queued": "Queued",
+      "running": "Working",
+      "waiting_user": "Waiting for you",
+      "paused": "Paused",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "cancelled": "Stopped"
+    },
+    "trigger": {
+      "user": "Asked by you",
+      "automation": "Automation",
+      "system": "System"
+    },
+    "steps": "{count, plural, one {# step} other {# steps}}",
+    "helpers": "{count, plural, one {# helper} other {# helpers}}",
+    "approvals": "{count, plural, one {# approval waiting} other {# approvals waiting}}",
+    "tokens": "{count} tokens",
+    "calls": "{count, plural, one {# call} other {# calls}} in a row",
+    "seconds": "{seconds} s",
+    "view": "View",
+    "map": "Map",
+    "timeline": "Timeline",
+    "canvasLabel": "Map of the run's steps",
+    "timelineLabel": "Steps, in order",
+    "noSteps": "No steps yet.",
+    "helper": "Helper {n}",
+    "truncated": "Only the latest {count} steps are shown.",
+    "inspector": "Step details",
+    "stop": "Stop",
+    "confirmStop": "Stop this run? Steps already done stay done.",
+    "fields": {
+      "kind": "Kind",
+      "status": "Status",
+      "tool": "Tool",
+      "model": "Model",
+      "duration": "Duration",
+      "usage": "Usage",
+      "summary": "What happened"
+    },
+    "kind": {
+      "interpret": "Understanding",
+      "context": "Context",
+      "plan": "Planning",
+      "model": "Thinking",
+      "tool": "Action",
+      "approval": "Approval",
+      "delegate": "Helper",
+      "verify": "Check",
+      "respond": "Answer"
+    },
+    "controls": {
+      "label": "Map controls",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit the map",
+      "minimap": "Overview",
+      "nodeHelp": "Press Enter to see this step's details."
+    }
   }
 }

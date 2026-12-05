@@ -9,6 +9,7 @@
 //!   whether a call may run (ADR-0009).
 //! - [`toolset`] and [`tiering`]: which tools and which model a request gets (ADR-0012).
 
+pub mod activity;
 pub mod approvals;
 pub mod attachments;
 pub mod budgets;

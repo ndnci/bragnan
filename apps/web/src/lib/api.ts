@@ -1,7 +1,7 @@
 "use client";
 
 import { ApiError, createBragnanClient, unwrap, type Schemas } from "@bragnan/sdk";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 
 /** Same-origin client: the web app is served behind the same origin as the API. */
@@ -195,6 +195,54 @@ export function useSteerRun() {
   return useMutation({
     mutationFn: ({ id, text }: { id: string; text: string }) =>
       unwrap(api.POST("/api/v1/runs/{id}/steer", { params: { path: { id } }, body: { text } })),
+  });
+}
+
+// ── Activity (W-007) ─────────────────────────────────────────────────────────
+
+export type ActivityFilter = Schemas["ActivityFilter"];
+
+export const activityKeys = {
+  all: ["activity"] as const,
+  runs: (filter: ActivityFilter | null, q: string) => ["activity", "runs", filter, q] as const,
+  graph: (id: string) => ["activity", "graph", id] as const,
+};
+
+const ACTIVITY_PAGE = 40;
+const liveStatuses = new Set(["queued", "running", "waiting_user", "paused"]);
+
+/** The person's runs, newest first, a page at a time; refreshed while one is still going. */
+export function useActivityRuns(filter: ActivityFilter | null, q: string) {
+  return useInfiniteQuery({
+    queryKey: activityKeys.runs(filter, q),
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/activity/runs", {
+          params: {
+            query: {
+              filter: filter ?? undefined,
+              q: q || undefined,
+              before: pageParam,
+              limit: ACTIVITY_PAGE,
+            },
+          },
+        }),
+      ),
+    getNextPageParam: (last) => (last.length === ACTIVITY_PAGE ? last.at(-1)?.id : undefined),
+    refetchInterval: (query) =>
+      query.state.data?.pages.some((p) => p.some((r) => liveStatuses.has(r.status))) ? 4000 : false,
+  });
+}
+
+export function useActivityGraph(id: string | null) {
+  return useQuery({
+    queryKey: activityKeys.graph(id ?? ""),
+    enabled: id !== null,
+    queryFn: () => unwrap(api.GET("/api/v1/activity/runs/{id}", { params: { path: { id: id ?? "" } } })),
+    // Helpers report on their own streams: poll gently as well while the run is going.
+    refetchInterval: (query) =>
+      query.state.data && liveStatuses.has(query.state.data.run.status) ? 5000 : false,
   });
 }
 

@@ -1,0 +1,226 @@
+//! Activity (Mission Control): the person's runs, past and present, and the steps of one run with
+//! the helper runs it delegated to.
+//!
+//! Only what the run log already exposes is returned: titles, public summaries, tools, models,
+//! timings, tokens and costs. Model transcripts and raw tool results stay private to the worker.
+
+use bragnan_core::error::Error;
+use bragnan_db::{Tx, db_err, sqlx};
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+/// A run as listed in Activity.
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, utoipa::ToSchema)]
+#[schema(as = ActivityRun)]
+pub struct RunSummary {
+    pub id: Uuid,
+    pub parent_run_id: Option<Uuid>,
+    /// `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`.
+    pub status: String,
+    /// The request (start of the message), or the automation's name.
+    pub title: String,
+    /// `user`, `automation` or `system` (helpers).
+    pub trigger: String,
+    pub automation_id: Option<Uuid>,
+    pub conversation_id: Uuid,
+    pub model: Option<String>,
+    pub tokens: i64,
+    /// Millionths of the instance currency unit, helpers included.
+    pub cost_micros: i64,
+    pub steps: i64,
+    pub helpers: i64,
+    /// Approvals waiting for an answer.
+    pub pending_approvals: i64,
+    pub pause_requested: bool,
+    pub cancel_requested: bool,
+    pub error_code: Option<String>,
+    pub error_message: Option<String>,
+    pub stop_reason: Option<String>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub started_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub finished_at: Option<OffsetDateTime>,
+}
+
+const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
+    coalesce(nullif(left(m.content, 160), ''), a.name, '') AS title,
+    r.trigger, r.automation_id, r.conversation_id, r.model,
+    (SELECT coalesce(sum(x.tokens_in + x.tokens_out), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS tokens,
+    (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS cost_micros,
+    (SELECT count(*) FROM run_steps s WHERE s.run_id = r.id) AS steps,
+    (SELECT count(*) FROM runs x WHERE x.parent_run_id = r.id) AS helpers,
+    (SELECT count(*) FROM approvals p WHERE p.run_id = r.id AND p.status = 'pending') AS pending_approvals,
+    r.pause_requested, r.cancel_requested, r.error_code, r.error_message, r.stop_reason,
+    r.created_at, r.started_at, r.finished_at
+    FROM runs r LEFT JOIN messages m ON m.id = r.input_message_id
+    LEFT JOIN automations a ON a.id = r.automation_id";
+
+/// Which runs to list.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = ActivityFilter)]
+pub enum Filter {
+    /// Queued, running or paused.
+    Active,
+    /// Waiting for an answer (an approval or a question).
+    Attention,
+    Succeeded,
+    /// Failed or cancelled.
+    Failed,
+}
+
+#[derive(Debug, Clone, Default, Deserialize, utoipa::IntoParams)]
+pub struct Query {
+    pub filter: Option<Filter>,
+    /// Words of the request or the automation's name.
+    pub q: Option<String>,
+    /// Runs started before this one (paging).
+    pub before: Option<Uuid>,
+    /// 1–100, default 40.
+    pub limit: Option<i64>,
+}
+
+/// The person's top-level runs, newest first.
+pub async fn list(tx: &mut Tx, q: &Query) -> Result<Vec<RunSummary>, Error> {
+    let statuses: Option<&[&str]> = q.filter.map(|f| match f {
+        Filter::Active => &["queued", "running", "paused"][..],
+        Filter::Attention => &["waiting_user"][..],
+        Filter::Succeeded => &["succeeded"][..],
+        Filter::Failed => &["failed", "cancelled"][..],
+    });
+    let pattern = q.q.as_deref().map(str::trim).filter(|s| !s.is_empty()).map(|s| {
+        format!(
+            "%{}%",
+            s.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")
+        )
+    });
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "{SUMMARY} WHERE r.parent_run_id IS NULL
+           AND ($1::text[] IS NULL OR r.status::text = ANY ($1))
+           AND ($2::text IS NULL OR m.content ILIKE $2 OR a.name ILIKE $2)
+           AND ($3::uuid IS NULL OR (r.created_at, r.id) < (SELECT created_at, id FROM runs WHERE id = $3))
+         ORDER BY r.created_at DESC, r.id DESC LIMIT $4"
+    )))
+    .bind(statuses.map(|s| s.iter().map(|x| (*x).to_owned()).collect::<Vec<_>>()))
+    .bind(pattern)
+    .bind(q.before)
+    .bind(q.limit.unwrap_or(40).clamp(1, 100))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// One step of a run, as public as the run log.
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, utoipa::ToSchema)]
+#[schema(as = ActivityStep)]
+pub struct Step {
+    pub id: Uuid,
+    pub run_id: Uuid,
+    pub parent_step_id: Option<Uuid>,
+    /// `interpret`, `context`, `plan`, `model`, `tool`, `approval`, `delegate`, `verify` or `respond`.
+    pub kind: String,
+    /// `pending`, `running`, `waiting_user`, `paused`, `succeeded`, `failed`, `cancelled` or `uncertain`.
+    pub status: String,
+    pub title: String,
+    /// What happened, redacted for display.
+    pub summary: Option<String>,
+    pub tool: Option<String>,
+    pub model: Option<String>,
+    pub tokens_in: i64,
+    pub tokens_out: i64,
+    pub cost_micros: i64,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub started_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub finished_at: Option<OffsetDateTime>,
+}
+
+/// A helper run and the step of its parent that started it.
+#[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
+#[schema(as = ActivityHelper)]
+pub struct Helper {
+    pub run: RunSummary,
+    /// The parent's `delegate` step running when the helper was created.
+    pub from_step_id: Option<Uuid>,
+}
+
+#[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
+#[schema(as = ActivityGraph)]
+pub struct Graph {
+    pub run: RunSummary,
+    /// The agent's plan: `[{title, status}]`.
+    #[schema(value_type = Option<Object>)]
+    pub plan: Option<serde_json::Value>,
+    /// Steps of the run and of its helpers, oldest first.
+    pub steps: Vec<Step>,
+    pub helpers: Vec<Helper>,
+}
+
+/// Steps kept per graph; older ones of very long runs are left out (the count says so).
+const MAX_STEPS: i64 = 500;
+
+async fn summary(tx: &mut Tx, id: Uuid) -> Result<RunSummary, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!("{SUMMARY} WHERE r.id = $1")))
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(Error::not_found)
+}
+
+/// A run with its steps and helpers (at most two levels below it).
+pub async fn graph(tx: &mut Tx, id: Uuid) -> Result<Graph, Error> {
+    let run = summary(tx, id).await?;
+    let plan: Option<serde_json::Value> = sqlx::query_scalar("SELECT plan FROM runs WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let helper_ids: Vec<Uuid> = sqlx::query_scalar(
+        "WITH RECURSIVE down AS (
+             SELECT id, created_at, 1 AS depth FROM runs WHERE parent_run_id = $1
+             UNION ALL SELECT r.id, r.created_at, d.depth + 1 FROM runs r JOIN down d ON r.parent_run_id = d.id WHERE d.depth < 2)
+         SELECT id FROM down ORDER BY created_at, id",
+    )
+    .bind(id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut all = vec![id];
+    all.extend(helper_ids.iter().copied());
+    let steps: Vec<Step> = sqlx::query_as(
+        "SELECT * FROM (
+             SELECT id, run_id, parent_step_id, kind, status::text AS status, title, public_summary AS summary, tool,
+                    model, tokens_in, tokens_out, cost_micros, created_at, started_at, finished_at
+             FROM run_steps WHERE run_id = ANY ($1) ORDER BY created_at DESC, id DESC LIMIT $2) s
+         ORDER BY created_at, id",
+    )
+    .bind(&all)
+    .bind(MAX_STEPS)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut helpers = Vec::with_capacity(helper_ids.len());
+    for h in helper_ids {
+        let run = summary(tx, h).await?;
+        let from_step_id = run.parent_run_id.and_then(|parent| {
+            steps
+                .iter()
+                .filter(|s| s.run_id == parent && s.kind == "delegate" && s.created_at <= run.created_at)
+                .max_by_key(|s| (s.created_at, s.id))
+                .map(|s| s.id)
+        });
+        helpers.push(Helper { run, from_step_id });
+    }
+    Ok(Graph {
+        run,
+        plan,
+        steps,
+        helpers,
+    })
+}

@@ -1458,5 +1458,84 @@
       "tasks": "Attività",
       "people": "Persone"
     }
+  },
+  "activity": {
+    "search": "Cerca esecuzioni",
+    "filter": "Mostra",
+    "runs": "Esecuzioni",
+    "loading": "Caricamento",
+    "more": "Carica altre",
+    "filters": {
+      "all": "Tutte",
+      "active": "Attive",
+      "attention": "In attesa",
+      "succeeded": "Completate",
+      "failed": "Non riuscite"
+    },
+    "empty": "Ancora nessuna esecuzione. Chiedi qualcosa al tuo agente e segui il suo lavoro qui.",
+    "noMatch": "Nessuna esecuzione corrisponde.",
+    "pick": "Scegli un’esecuzione per vederne i passi.",
+    "back": "Tutte le esecuzioni",
+    "gone": "Questa esecuzione non è più disponibile.",
+    "untitled": "Esecuzione senza titolo",
+    "status": {
+      "queued": "In coda",
+      "running": "In corso",
+      "waiting_user": "Ti aspetta",
+      "paused": "In pausa",
+      "succeeded": "Completata",
+      "failed": "Non riuscita",
+      "cancelled": "Fermata"
+    },
+    "trigger": {
+      "user": "Chiesta da te",
+      "automation": "Automazione",
+      "system": "Sistema"
+    },
+    "steps": "{count, plural, one {# passo} other {# passi}}",
+    "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
+    "approvals": "{count, plural, one {# approvazione in attesa} other {# approvazioni in attesa}}",
+    "tokens": "{count} token",
+    "calls": "{count, plural, one {# chiamata} other {# chiamate}} di seguito",
+    "seconds": "{seconds} s",
+    "view": "Vista",
+    "map": "Mappa",
+    "timeline": "Cronologia",
+    "canvasLabel": "Mappa dei passi dell’esecuzione",
+    "timelineLabel": "Passi, in ordine",
+    "noSteps": "Ancora nessun passo.",
+    "helper": "Assistente {n}",
+    "truncated": "Sono mostrati solo gli ultimi {count} passi.",
+    "inspector": "Dettagli del passo",
+    "stop": "Ferma",
+    "confirmStop": "Fermare questa esecuzione? I passi già fatti restano fatti.",
+    "fields": {
+      "kind": "Tipo",
+      "status": "Stato",
+      "tool": "Strumento",
+      "model": "Modello",
+      "duration": "Durata",
+      "usage": "Consumo",
+      "summary": "Cosa è successo"
+    },
+    "kind": {
+      "interpret": "Comprensione",
+      "context": "Contesto",
+      "plan": "Pianificazione",
+      "model": "Riflessione",
+      "tool": "Azione",
+      "approval": "Approvazione",
+      "delegate": "Assistente",
+      "verify": "Verifica",
+      "respond": "Risposta"
+    },
+    "controls": {
+      "label": "Controlli della mappa",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "fit": "Adatta la mappa",
+      "minimap": "Panoramica",
+      "nodeHelp": "Premi Invio per vedere i dettagli di questo passo."
+    }
   }
 }

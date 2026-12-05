@@ -26,6 +26,7 @@ bragnan-automations.workspace = true
 bragnan-net.workspace = true
 bragnan-files.workspace = true
 base64.workspace = true
+utoipa.workspace = true
 futures-util.workspace = true
 zeroize.workspace = true
 sqlx.workspace = true

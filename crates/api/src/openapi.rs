@@ -26,6 +26,8 @@ use crate::{error, routes};
         routes::workspaces::create,
         routes::runs::create,
         routes::runs::list,
+        routes::activity::list,
+        routes::activity::graph,
         routes::runs::get,
         routes::runs::cancel,
         routes::runs::pause,
@@ -193,7 +195,7 @@ use crate::{error, routes};
         routes::providers::delete,
         routes::providers::refresh_models,
     ),
-    components(schemas(error::Problem, error::ProblemField)),
+    components(schemas(error::Problem, error::ProblemField, bragnan_agent::activity::Filter)),
     tags(
         (name = "health", description = "Liveness and readiness probes"),
         (name = "setup", description = "First-run bootstrap"),

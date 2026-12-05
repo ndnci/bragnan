@@ -45,6 +45,8 @@ pub fn router(state: AppState) -> Router {
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
         .route("/workspaces", post(routes::workspaces::create))
         .route("/runs", post(routes::runs::create).get(routes::runs::list))
+        .route("/activity/runs", get(routes::activity::list))
+        .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/pause", post(routes::runs::pause))
