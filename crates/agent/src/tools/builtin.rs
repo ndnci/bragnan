@@ -14,6 +14,7 @@ use crate::protocol::EventType;
 
 pub const UPDATE_PLAN: &str = "update_plan";
 pub const DELEGATE: &str = "delegate";
+pub const FIND_TOOLS: &str = "find_tools";
 pub const MAX_PLAN_STEPS: usize = 20;
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
@@ -23,6 +24,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
         Arc::new(RenameAgent),
         Arc::new(UpdatePlan),
         Arc::new(Delegate),
+        Arc::new(FindTools),
     ]
 }
 
@@ -48,6 +50,7 @@ static CURRENT_TIME: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(5),
     internal: false,
+    core: true,
 });
 
 impl Tool for CurrentTime {
@@ -104,6 +107,7 @@ static SEARCH_CONVERSATIONS: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(10),
     internal: false,
+    core: false,
 });
 
 /// Escapes LIKE wildcards so the query is matched literally.
@@ -174,6 +178,7 @@ static RENAME_AGENT: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Sensitive,
     timeout: Duration::from_secs(10),
     internal: false,
+    core: false,
 });
 
 impl Tool for RenameAgent {
@@ -242,6 +247,7 @@ static UPDATE_PLAN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(5),
     internal: true,
+    core: true,
 });
 
 impl Tool for UpdatePlan {
@@ -309,6 +315,7 @@ static DELEGATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(600),
     internal: true,
+    core: true,
 });
 
 impl Tool for Delegate {
@@ -320,6 +327,44 @@ impl Tool for Delegate {
         Box::pin(async {
             Err(ToolError::Failed(
                 "delegation is executed by the agent loop".into(),
+            ))
+        })
+    }
+}
+
+// ── find_tools (internal, executed by the loop) ──────────────────────────────
+
+struct FindTools;
+
+static FIND_TOOLS_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: FIND_TOOLS,
+    title: "Look for a tool",
+    description: "Only some of your tools are listed. When none of them fits, describe what you need \
+                  to do (in English works best) and the matching tools become available for the rest \
+                  of this task. It never grants permissions: the usual approvals still apply.",
+    parameters: json!({
+        "type": "object",
+        "properties": { "need": { "type": "string", "minLength": 3, "maxLength": 300 } },
+        "required": ["need"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Read,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(30),
+    internal: true,
+    // Offered only when some tools are left out (see crate::toolset).
+    core: false,
+});
+
+impl Tool for FindTools {
+    fn def(&self) -> &ToolDef {
+        &FIND_TOOLS_DEF
+    }
+
+    fn call(&self, _ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async {
+            Err(ToolError::Failed(
+                "tool discovery is executed by the agent loop".into(),
             ))
         })
     }

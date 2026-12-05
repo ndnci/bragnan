@@ -6229,6 +6229,14 @@
           "output_per_mtok"
         ],
         "properties": {
+          "cache_write_per_mtok": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Writing to the provider's prompt cache, when billed apart (null: as normal input)."
+          },
           "cached_input_per_mtok": {
             "type": [
               "integer",
@@ -6524,6 +6532,14 @@
           "effective_from"
         ],
         "properties": {
+          "cache_write_per_mtok": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Writing to the provider's prompt cache, when billed apart (null: as normal input)."
+          },
           "cached_input_per_mtok": {
             "type": [
               "integer",
@@ -6991,9 +7007,14 @@
           "profile",
           "position",
           "provider_id",
-          "model"
+          "model",
+          "light"
         ],
         "properties": {
+          "light": {
+            "type": "boolean",
+            "description": "The profile's light model for simple, read-only requests (position 0)."
+          },
           "model": {
             "type": "string"
           },
@@ -7306,6 +7327,17 @@
           "models"
         ],
         "properties": {
+          "light": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RouteModel",
+                "description": "Optional lighter model for simple, read-only requests; the run switches to the ordered\nmodels as soon as it needs to act. Null removes it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "models": {
             "type": "array",
             "items": {

@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
   IconArrowsExchange,
+  IconFeather,
   IconBrain,
   IconCheck,
   IconCircle,
@@ -44,6 +45,9 @@ export function RunResult({
   const tc = useTranslations();
   const format = useFormatter();
   const view = useRunStream(runId);
+  // Shown when a light model answered, or handed over to act.
+  const routed =
+    view.routing !== null && (view.routing.tier === "light" || view.routing.reason === "escalated");
   const qc = useQueryClient();
   const openPanel = useUi((s) => s.openPanel);
   const pause = usePauseRun();
@@ -146,8 +150,20 @@ export function RunResult({
           ))}
         </ul>
       )}
-      {(view.fallbacks.length > 0 || view.budgets.length > 0) && (
+      {(view.fallbacks.length > 0 || view.budgets.length > 0 || routed) && (
         <ul className="m-0 flex shrink-0 list-none flex-col gap-1.5 p-0" data-testid="run-notices">
+          {routed && view.routing && (
+            <li className="flex items-start gap-2 text-xs text-muted" data-testid="run-routing">
+              {view.routing.reason === "escalated" ? (
+                <IconArrowsExchange size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+              ) : (
+                <IconFeather size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+              )}
+              {view.routing.reason === "escalated"
+                ? t("escalated", { model: view.routing.model })
+                : t("light", { model: view.routing.model })}
+            </li>
+          )}
           {view.fallbacks.map((f, i) => (
             <li key={`f${i}`} className="flex items-start gap-2 text-xs text-muted">
               <IconArrowsExchange size={14} className="mt-px shrink-0 text-warn" aria-hidden="true" />

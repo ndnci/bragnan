@@ -72,6 +72,9 @@ pub struct ToolDef {
     pub timeout: Duration,
     /// Executed by the loop itself (plan, delegation): always available, never asks.
     pub internal: bool,
+    /// Always offered to the model; other tools are offered when relevant to the request, or
+    /// found with `find_tools` (see [`crate::toolset`]).
+    pub core: bool,
 }
 
 impl ToolDef {
@@ -161,6 +164,7 @@ fn valid_name(name: &str) -> bool {
 #[derive(Clone, Default)]
 pub struct Registry {
     tools: BTreeMap<&'static str, Arc<dyn Tool>>,
+    vectors: crate::toolset::VectorCache,
 }
 
 impl Registry {
@@ -190,6 +194,11 @@ impl Registry {
 
     pub fn get(&self, name: &str) -> Option<&Arc<dyn Tool>> {
         self.tools.get(name)
+    }
+
+    /// Tool description vectors, shared by every run using this registry.
+    pub fn vectors(&self) -> &crate::toolset::VectorCache {
+        &self.vectors
     }
 
     pub fn defs(&self) -> impl Iterator<Item = &ToolDef> {
@@ -235,6 +244,7 @@ mod tests {
             risk: Risk::Low,
             timeout: Duration::from_secs(1),
             internal: false,
+            core: false,
         }
     }
 

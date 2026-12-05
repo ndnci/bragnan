@@ -161,6 +161,14 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("button", { name: "Save order" }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
   await expect(profile.getByRole("button", { name: "Add a fallback" })).toBeVisible();
+  // A light model for simple questions.
+  await profile.getByRole("button", { name: "Add a light model" }).click();
+  await profile.getByRole("combobox", { name: "Light model provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await profile.getByRole("combobox", { name: "Light model", exact: true }).fill("bragnan-offline-echo");
+  await profile.getByRole("button", { name: "Save order" }).click();
+  await expect(profile.getByRole("button", { name: "Remove the light model" })).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Save order" })).toBeDisabled();
   await profile.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "e2e/.results/settings-profile.png" });
 
@@ -194,6 +202,8 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await expect(page.getByText(/bragnan-offline-echo · \d+ tokens · \$0\.\d{4}/)).toBeVisible({
     timeout: 30_000,
   });
+  // A simple question: the light model answered, and the card says so.
+  await expect(page.getByTestId("run-routing")).toContainText("answered by the light model");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });

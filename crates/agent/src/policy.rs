@@ -334,6 +334,7 @@ mod tests {
             risk,
             timeout: Duration::from_secs(1),
             internal,
+            core: false,
         }
     }
 

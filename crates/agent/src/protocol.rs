@@ -159,6 +159,9 @@ pub enum EventType {
     /// What was retrieved from memory and documents for this run.
     #[serde(rename = "memory.used")]
     MemoryUsed,
+    /// The profile's light model took a simple request, or the run escalated to the main models.
+    #[serde(rename = "model.routed")]
+    ModelRouted,
 }
 
 impl EventType {
@@ -176,6 +179,7 @@ impl EventType {
             EventType::BudgetAlert => "budget.alert",
             EventType::ContextRouted => "context.routed",
             EventType::MemoryUsed => "memory.used",
+            EventType::ModelRouted => "model.routed",
         }
     }
 }

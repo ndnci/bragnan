@@ -1926,6 +1926,11 @@ export interface components {
             workspace_id?: string | null;
         };
         NewPriceRequest: {
+            /**
+             * Format: int64
+             * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
+             */
+            cache_write_per_mtok?: number | null;
             /** Format: int64 */
             cached_input_per_mtok?: number | null;
             /**
@@ -2013,6 +2018,11 @@ export interface components {
             updated_at: string;
         };
         PriceDto: {
+            /**
+             * Format: int64
+             * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
+             */
+            cache_write_per_mtok?: number | null;
             /** Format: int64 */
             cached_input_per_mtok?: number | null;
             currency: string;
@@ -2140,6 +2150,8 @@ export interface components {
             keep_new: boolean;
         };
         RouteDto: {
+            /** @description The profile's light model for simple, read-only requests (position 0). */
+            light: boolean;
             model: string;
             /** Format: int32 */
             position: number;
@@ -2252,6 +2264,7 @@ export interface components {
             profile?: string | null;
         };
         SetRoutesRequest: {
+            light?: components["schemas"]["RouteModel"] | null;
             /** @description Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile. */
             models: components["schemas"]["RouteModel"][];
             /**

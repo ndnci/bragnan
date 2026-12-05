@@ -63,6 +63,16 @@ export interface UsedMemory {
   sourceTitle: string | null;
 }
 
+/** Which model tier took the request (only when the profile has a light model). */
+export interface ModelRouting {
+  tier: "light" | "main";
+  /** `simple`, `action`, `long_request`…, or `escalated` when the light model handed over. */
+  reason: string;
+  model: string;
+  /** The action that made the light model hand over. */
+  tool: string | null;
+}
+
 export interface RunView {
   phase: RunPhase;
   pauseRequested: boolean;
@@ -85,6 +95,7 @@ export interface RunView {
   budgets: BudgetNotice[];
   context: RoutedContext | null;
   memory: UsedMemory[];
+  routing: ModelRouting | null;
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -114,6 +125,7 @@ export function useRunStream(runId: string): RunView {
     budgets: [],
     context: null,
     memory: [],
+    routing: null,
   });
   const setPresence = useUi((s) => s.setPresence);
 
@@ -234,6 +246,26 @@ export function useRunStream(runId: string): RunView {
         costUnknown: v.costUnknown || p.cost_micros == null,
         currency: p.currency ?? v.currency,
         estimated: v.estimated || !!p.estimated,
+      }));
+    });
+    source.addEventListener("model.routed", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        tier?: string;
+        reason?: string;
+        model?: string;
+        tool?: string | null;
+      };
+      const escalated = p.reason === "escalated";
+      setView((v) => ({
+        ...v,
+        // The light model's partial text is superseded by the main model's answer.
+        text: escalated ? "" : v.text,
+        routing: {
+          tier: p.tier === "light" ? "light" : "main",
+          reason: p.reason ?? "",
+          model: p.model ?? "",
+          tool: p.tool ?? null,
+        },
       }));
     });
     source.addEventListener("model.fallback", (e) => {

@@ -267,14 +267,16 @@ export function useSetModelRoutes() {
     mutationFn: ({
       profile,
       models,
+      light,
     }: {
       profile: string;
       models: { provider_id: string; model: string }[];
+      light: { provider_id: string; model: string } | null;
     }) =>
       unwrap(
         api.PUT("/api/v1/models/profiles/{profile}/routes", {
           params: { path: { profile } },
-          body: { models },
+          body: { models, light },
         }),
       ),
     onSuccess: (data) => qc.setQueryData(billingKeys.profiles, data),
@@ -291,6 +293,7 @@ export type NewPrice = {
   input_per_mtok: number;
   output_per_mtok: number;
   cached_input_per_mtok?: number | null;
+  cache_write_per_mtok?: number | null;
   effective_from?: string | null;
   note?: string | null;
 };

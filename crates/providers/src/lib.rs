@@ -106,7 +106,11 @@ pub struct ToolSpec {
 #[derive(Debug, Clone)]
 pub struct ChatRequest {
     pub model: String,
+    /// Instructions that stay the same across calls (a cacheable prefix, with the tools).
     pub system: Option<String>,
+    /// Instructions that change per call (date, retrieved memory...), placed after `system` so
+    /// they never break the provider's prompt cache.
+    pub context: Option<String>,
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
@@ -115,6 +119,16 @@ pub struct ChatRequest {
 }
 
 impl ChatRequest {
+    /// `system` then `context`, for providers that take a single system text.
+    pub fn system_text(&self) -> Option<String> {
+        match (&self.system, &self.context) {
+            (Some(s), Some(c)) => Some(format!("{s}\n\n{c}")),
+            (Some(s), None) => Some(s.clone()),
+            (None, Some(c)) => Some(c.clone()),
+            (None, None) => None,
+        }
+    }
+
     fn has_images(&self) -> bool {
         self.messages
             .iter()
@@ -137,6 +151,8 @@ pub struct Usage {
     pub output_tokens: u64,
     /// Input tokens served from the provider's prompt cache, when reported.
     pub cached_input_tokens: u64,
+    /// Input tokens written to the provider's prompt cache, when reported (part of `input_tokens`).
+    pub cache_write_input_tokens: u64,
     /// Output tokens spent on hidden reasoning, when reported. Already included in
     /// `output_tokens` (they are billed as output).
     pub reasoning_tokens: u64,
@@ -583,6 +599,7 @@ mod tests {
         let req = ChatRequest {
             model: "deepseek-chat".into(),
             system: None,
+            context: None,
             messages: vec![ChatMessage {
                 role: Role::User,
                 parts: vec![Part::Image {
@@ -621,6 +638,7 @@ mod tests {
         let req = ChatRequest {
             model: "deepseek-chat".into(),
             system: None,
+            context: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,
             temperature: None,

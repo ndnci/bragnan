@@ -191,12 +191,12 @@ impl ChatProvider for Fake {
                             tokio::time::sleep(std::time::Duration::from_millis(15)).await;
                             yield Ok(ChatEvent::Delta(w));
                         }
-                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: output, cached_input_tokens: 0, reasoning_tokens: 0 }));
+                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: output, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens: 0 }));
                         yield Ok(ChatEvent::Done { finish_reason: Some("stop".into()) });
                     }
                     Plan::Call { name, arguments } => {
                         yield Ok(ChatEvent::ToolCall { id: "fake_call_0".into(), name, arguments, signature: None });
-                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: 1, cached_input_tokens: 0, reasoning_tokens: 0 }));
+                        yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: 1, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens: 0 }));
                         yield Ok(ChatEvent::Done { finish_reason: Some("tool_calls".into()) });
                     }
                 }
@@ -275,6 +275,7 @@ mod tests {
         let mut req = ChatRequest {
             model: MODEL.into(),
             system: None,
+            context: None,
             messages: vec![ChatMessage::text(
                 Role::User,
                 r#"please [[tool:get_time {"tz":"Europe/Paris"}]]"#,

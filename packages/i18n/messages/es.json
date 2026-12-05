@@ -266,6 +266,15 @@
       "moveDown": "Bajar",
       "remove": "Quitar",
       "fallbackHelp": "Un respaldo solo se prueba cuando el modelo anterior falla antes de responder. Se te avisa cada vez.",
+      "light": {
+        "title": "Modelo ligero (opcional)",
+        "label": "Ligero",
+        "provider": "Proveedor del modelo ligero",
+        "model": "Modelo ligero",
+        "remove": "Quitar el modelo ligero",
+        "add": "Añadir un modelo ligero",
+        "help": "Un modelo más barato y rápido para preguntas cortas y sencillas. En cuanto la petición requiere una acción, toman el relevo los modelos de arriba. Lo verás cada vez."
+      },
       "addModel": "Añadir un modelo",
       "addFallback": "Añadir un respaldo",
       "save": "Guardar el orden"
@@ -330,6 +339,7 @@
       "none": "Aún no hay precios.",
       "rates": "entrada {input} · salida {output}",
       "cachedRate": "en caché {cached}",
+      "cacheWriteRate": "escritura en caché {rate}",
       "since": "desde el {date}",
       "delete": "Eliminar el precio de {model}",
       "add": "Nuevo precio",
@@ -338,6 +348,7 @@
       "input": "Entrada ({currency} / M tokens)",
       "output": "Salida ({currency} / M tokens)",
       "cached": "Entrada en caché (opcional)",
+      "cacheWrite": "Escritura en caché (opcional)",
       "from": "Vigente desde",
       "note": "Fuente (opcional)",
       "notePlaceholder": "p. ej. página de precios del proveedor, revisada hoy",
@@ -474,6 +485,8 @@
       "deny": "Rechazar"
     },
     "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
+    "light": "Petición sencilla: respondió el modelo ligero {model}.",
+    "escalated": "{model} tomó el relevo para actuar.",
     "budgetAlert": "Aviso de gasto: {scope}, límite {period} casi alcanzado.",
     "budgetExceeded": "Límite de gasto alcanzado: {scope}, {period}.",
     "budgetScope": {

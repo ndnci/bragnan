@@ -110,6 +110,7 @@ static REMEMBER: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(20),
     internal: false,
+    core: true,
 });
 
 fn describe(r: &Remembered) -> (String, String) {
@@ -228,6 +229,7 @@ static RECALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(20),
     internal: false,
+    core: true,
 });
 
 impl Tool for Recall {
@@ -291,6 +293,7 @@ static FORGET_MEMORY: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Sensitive,
     timeout: Duration::from_secs(20),
     internal: false,
+    core: false,
 });
 
 impl Tool for ForgetMemory {
@@ -392,6 +395,7 @@ static SAVE_PERSON: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(20),
     internal: false,
+    core: false,
 });
 
 impl Tool for SavePerson {

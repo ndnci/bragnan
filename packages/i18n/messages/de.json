@@ -266,6 +266,15 @@
       "moveDown": "Nach unten",
       "remove": "Entfernen",
       "fallbackHelp": "Ein Ersatz wird nur versucht, wenn das vorherige Modell vor der Antwort scheitert. Du wirst jedes Mal informiert.",
+      "light": {
+        "title": "Leichtes Modell (optional)",
+        "label": "Leicht",
+        "provider": "Anbieter des leichten Modells",
+        "model": "Leichtes Modell",
+        "remove": "Leichtes Modell entfernen",
+        "add": "Leichtes Modell hinzufügen",
+        "help": "Ein günstigeres, schnelleres Modell für kurze, einfache Fragen. Sobald die Anfrage eine Aktion erfordert, übernehmen die Modelle oben. Du siehst es jedes Mal."
+      },
       "addModel": "Modell hinzufügen",
       "addFallback": "Ersatz hinzufügen",
       "save": "Reihenfolge speichern"
@@ -330,6 +339,7 @@
       "none": "Noch keine Preise.",
       "rates": "Eingabe {input} · Ausgabe {output}",
       "cachedRate": "Cache {cached}",
+      "cacheWriteRate": "Cache-Schreiben {rate}",
       "since": "seit {date}",
       "delete": "Preis von {model} löschen",
       "add": "Neuer Preis",
@@ -338,6 +348,7 @@
       "input": "Eingabe ({currency} / Mio. Tokens)",
       "output": "Ausgabe ({currency} / Mio. Tokens)",
       "cached": "Gecachte Eingabe (optional)",
+      "cacheWrite": "Cache-Schreiben (optional)",
       "from": "Gültig ab",
       "note": "Quelle (optional)",
       "notePlaceholder": "z. B. Preisseite des Anbieters, heute geprüft",
@@ -474,6 +485,8 @@
       "deny": "Ablehnen"
     },
     "fallback": "{from} hat nicht geantwortet; gewechselt zu {to} ({provider}).",
+    "light": "Einfache Anfrage: vom leichten Modell {model} beantwortet.",
+    "escalated": "{model} hat übernommen, um zu handeln.",
     "budgetAlert": "Ausgabenwarnung: {scope}, {period} Limit fast erreicht.",
     "budgetExceeded": "Ausgabenlimit erreicht: {scope}, {period}.",
     "budgetScope": {

@@ -40,6 +40,8 @@ pub struct RouteDto {
     pub position: i16,
     pub provider_id: Uuid,
     pub model: String,
+    /// The profile's light model for simple, read-only requests (position 0).
+    pub light: bool,
     /// Set for a workspace's shared routes; absent for the user's own.
     pub workspace_id: Option<Uuid>,
 }
@@ -51,6 +53,7 @@ impl From<Route> for RouteDto {
             position: r.position,
             provider_id: r.provider_id,
             model: r.model,
+            light: r.light,
             workspace_id: r.workspace_id,
         }
     }
@@ -127,6 +130,9 @@ pub struct RouteModel {
 pub struct SetRoutesRequest {
     /// Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile.
     pub models: Vec<RouteModel>,
+    /// Optional lighter model for simple, read-only requests; the run switches to the ordered
+    /// models as soon as it needs to act. Null removes it.
+    pub light: Option<RouteModel>,
     /// Set the workspace's shared routes instead of your own (workspace owners and admins).
     pub workspace_id: Option<Uuid>,
 }
@@ -143,8 +149,9 @@ pub async fn set_routes(
     let profile = parse_profile(&profile)?;
     let owner = req.workspace_id.map_or(RouteOwner::User, RouteOwner::Workspace);
     let models: Vec<(Uuid, String)> = req.models.into_iter().map(|m| (m.provider_id, m.model)).collect();
+    let light = req.light.map(|m| (m.provider_id, m.model));
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    routing::set_routes(&mut tx, ctx.scope(), owner, profile, &models).await?;
+    routing::set_routes(&mut tx, ctx.scope(), owner, profile, &models, light.as_ref()).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(profiles_view(&state, &ctx).await?))
 }
@@ -161,6 +168,8 @@ pub struct PriceDto {
     pub input_per_mtok: i64,
     pub output_per_mtok: i64,
     pub cached_input_per_mtok: Option<i64>,
+    /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
+    pub cache_write_per_mtok: Option<i64>,
     #[schema(format = DateTime)]
     pub effective_from: String,
     pub note: Option<String>,
@@ -176,6 +185,7 @@ impl From<Price> for PriceDto {
             input_per_mtok: p.input_per_mtok,
             output_per_mtok: p.output_per_mtok,
             cached_input_per_mtok: p.cached_input_per_mtok,
+            cache_write_per_mtok: p.cache_write_per_mtok,
             effective_from: rfc3339(p.effective_from),
             note: p.note,
         }
@@ -201,6 +211,8 @@ pub struct NewPriceRequest {
     pub input_per_mtok: i64,
     pub output_per_mtok: i64,
     pub cached_input_per_mtok: Option<i64>,
+    /// Writing to the provider's prompt cache, when billed apart (null: as normal input).
+    pub cache_write_per_mtok: Option<i64>,
     /// Defaults to now. A later price replaces an earlier one from its date on.
     #[schema(format = DateTime)]
     pub effective_from: Option<String>,
@@ -231,6 +243,7 @@ pub async fn add_price(
             input_per_mtok: req.input_per_mtok,
             output_per_mtok: req.output_per_mtok,
             cached_input_per_mtok: req.cached_input_per_mtok,
+            cache_write_per_mtok: req.cache_write_per_mtok,
             effective_from,
             note: req.note,
         },

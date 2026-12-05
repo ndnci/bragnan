@@ -24,10 +24,38 @@ use zeroize::Zeroizing;
 mod common;
 use common::{env, run_job, seed};
 
-/// `/ok` answers with 1,000 input and 200 output tokens; `/down` always fails with 503.
+fn sse(chunks: &[&str]) -> Response<Body> {
+    Response::builder()
+        .header("content-type", "text/event-stream")
+        .body(Body::from(chunks.concat()))
+        .unwrap()
+}
+
+/// `/ok` answers with 1,000 input and 200 output tokens; `/down` always fails with 503; `/light`
+/// answers plainly; `/eager` (a light model) always wants to rename the agent.
 async fn servers(hits: Arc<AtomicUsize>) -> String {
     let ok_hits = hits.clone();
     let app = Router::new()
+        .route(
+            "/light/v1/chat/completions",
+            post(|| async {
+                sse(&[
+                    "data: {\"choices\":[{\"delta\":{\"content\":\"From the light model.\"},\"finish_reason\":\"stop\"}]}\n\n",
+                    "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10}}\n\n",
+                    "data: [DONE]\n\n",
+                ])
+            }),
+        )
+        .route(
+            "/eager/v1/chat/completions",
+            post(|| async {
+                sse(&[
+                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"rename_agent\",\"arguments\":\"{\\\"name\\\":\\\"Bob\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}]}\n\n",
+                    "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10}}\n\n",
+                    "data: [DONE]\n\n",
+                ])
+            }),
+        )
         .route(
             "/ok/v1/chat/completions",
             post(move || {
@@ -145,6 +173,7 @@ async fn priced_usage_is_recorded_and_budget_alerts_fire_once_per_level() {
             input_per_mtok: 1_000_000,
             output_per_mtok: 2_000_000,
             cached_input_per_mtok: None,
+            cache_write_per_mtok: None,
             effective_from: None,
             note: Some("from the vendor's page".into()),
         },
@@ -265,6 +294,7 @@ async fn profiles_fall_back_explicitly_and_private_mode_stays_local() {
         RouteOwner::User,
         Profile::Balanced,
         &[(down, "m".into()), (ok, "m".into())],
+        None,
     )
     .await
     .unwrap();
@@ -286,6 +316,7 @@ async fn profiles_fall_back_explicitly_and_private_mode_stays_local() {
         RouteOwner::User,
         Profile::Balanced,
         &[(down, "m".into())],
+        None,
     )
     .await
     .unwrap();
@@ -316,6 +347,7 @@ async fn profiles_fall_back_explicitly_and_private_mode_stays_local() {
         RouteOwner::User,
         Profile::LocalPrivate,
         &[(cloud.id, "gpt-test".into())],
+        None,
     )
     .await
     .unwrap_err();
@@ -397,4 +429,90 @@ async fn budgets_respect_who_may_change_them() {
         .unwrap();
     budgets::delete(&mut tx, own.id).await.unwrap();
     tx.commit().await.unwrap();
+}
+
+#[tokio::test]
+async fn a_light_model_answers_simple_requests_and_escalates_to_act() {
+    let db = fresh_db().await;
+    let hits = Arc::new(AtomicUsize::new(0));
+    let base = servers(hits.clone()).await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let main = local_provider(&db, ada, &base, "ok", "Main").await;
+    let light = local_provider(&db, ada, &base, "light", "Light").await;
+    let eager = local_provider(&db, ada, &base, "eager", "Eager").await;
+    let set = |light_id: Uuid| {
+        let db = db.clone();
+        async move {
+            let mut tx = db.scoped(ada).await.unwrap();
+            routing::set_routes(
+                &mut tx,
+                ada,
+                RouteOwner::User,
+                Profile::Balanced,
+                &[(main, "m".into())],
+                Some(&(light_id, "small".into())),
+            )
+            .await
+            .unwrap();
+            tx.commit().await.unwrap();
+        }
+    };
+
+    // A simple question: the light model answers, the main model is never called.
+    set(light).await;
+    let r = run(&db, ada, "What is the capital of Peru?").await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(last_agent_message(&db, ada, &r).await, "From the light model.");
+    let routed = events_of(&db, ada, r.id, "model.routed").await;
+    assert_eq!(routed.len(), 1);
+    assert_eq!(routed[0]["tier"], "light");
+    assert_eq!(routed[0]["reason"], "simple");
+    assert_eq!(hits.load(Ordering::SeqCst), 0);
+
+    // An action goes straight to the main model.
+    let r = run(&db, ada, "Send the summary to Anna").await;
+    assert_eq!(last_agent_message(&db, ada, &r).await, "From the backup model.");
+    let routed = events_of(&db, ada, r.id, "model.routed").await;
+    assert_eq!(routed[0]["tier"], "main");
+    assert_eq!(routed[0]["reason"], "action");
+
+    // A light model that wants to act hands over; its call is still counted.
+    set(eager).await;
+    let before = hits.load(Ordering::SeqCst);
+    let r = run(&db, ada, "hello there").await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(last_agent_message(&db, ada, &r).await, "From the backup model.");
+    assert_eq!(hits.load(Ordering::SeqCst), before + 1);
+    let routed = events_of(&db, ada, r.id, "model.routed").await;
+    assert_eq!(routed.len(), 2);
+    assert_eq!(routed[1]["reason"], "escalated");
+    assert_eq!(routed[1]["tool"], "rename_agent");
+    let mut tx = db.scoped(ada).await.unwrap();
+    let models: Vec<String> =
+        sqlx::query_scalar("SELECT model FROM usage_records WHERE run_id = $1 ORDER BY created_at")
+            .bind(r.id)
+            .fetch_all(&mut *tx)
+            .await
+            .unwrap();
+    assert_eq!(models, ["small", "m"]);
+    // The agent was not renamed: the light model's call never ran.
+    let name: String = sqlx::query_scalar("SELECT name FROM agents WHERE owner_user_id = $1")
+        .bind(ada.user_id)
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_ne!(name, "Bob");
+
+    // A light model needs a main model.
+    let e = routing::set_routes(
+        &mut tx,
+        ada,
+        RouteOwner::User,
+        Profile::Balanced,
+        &[],
+        Some(&(light, "small".into())),
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Validation);
 }

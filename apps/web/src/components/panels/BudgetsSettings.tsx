@@ -417,6 +417,7 @@ function Prices() {
   const [input, setInput] = useState<string | number>("");
   const [output, setOutput] = useState<string | number>("");
   const [cached, setCached] = useState<string | number>("");
+  const [cacheWrite, setCacheWrite] = useState<string | number>("");
   const [from, setFrom] = useState("");
   const [note, setNote] = useState("");
   const errs = fieldErrors(add.error, tc);
@@ -450,6 +451,8 @@ function Prices() {
                 })}
                 {p.cached_input_per_mtok != null &&
                   ` · ${t("cachedRate", { cached: formatMoney(format, p.cached_input_per_mtok, p.currency) })}`}
+                {p.cache_write_per_mtok != null &&
+                  ` · ${t("cacheWriteRate", { rate: formatMoney(format, p.cache_write_per_mtok, p.currency) })}`}
               </span>
               <span className="text-xs text-muted">
                 {t("since", { date: format.dateTime(new Date(p.effective_from), { dateStyle: "medium" }) })}
@@ -482,6 +485,7 @@ function Prices() {
               input_per_mtok: inMicros,
               output_per_mtok: outMicros,
               cached_input_per_mtok: cached === "" ? null : toMicros(cached),
+              cache_write_per_mtok: cacheWrite === "" ? null : toMicros(cacheWrite),
               effective_from: from ? new Date(`${from}T00:00:00Z`).toISOString() : null,
               note: note.trim() || null,
             },
@@ -492,6 +496,7 @@ function Prices() {
                 setInput("");
                 setOutput("");
                 setCached("");
+                setCacheWrite("");
                 setNote("");
                 notify.saved();
               },
@@ -542,6 +547,15 @@ function Prices() {
             onChange={setCached}
             error={errs.cached_input_per_mtok}
           />
+          <NumberInput
+            size="xs"
+            label={t("cacheWrite", { currency: cur })}
+            min={0}
+            decimalScale={6}
+            value={cacheWrite}
+            onChange={setCacheWrite}
+            error={errs.cache_write_per_mtok}
+          />
           <TextInput
             size="xs"
             type="date"
@@ -550,15 +564,15 @@ function Prices() {
             onChange={(e) => setFrom(e.currentTarget.value)}
             error={errs.effective_from}
           />
+          <TextInput
+            size="xs"
+            label={t("note")}
+            placeholder={t("notePlaceholder")}
+            maxLength={200}
+            value={note}
+            onChange={(e) => setNote(e.currentTarget.value)}
+          />
         </div>
-        <TextInput
-          size="xs"
-          label={t("note")}
-          placeholder={t("notePlaceholder")}
-          maxLength={200}
-          value={note}
-          onChange={(e) => setNote(e.currentTarget.value)}
-        />
         <div className="flex flex-wrap items-center gap-3">
           <p className="m-0 flex-1 text-[11px] text-muted">{t("help")}</p>
           <Button type="submit" size="compact-sm" disabled={!valid} loading={add.isPending}>

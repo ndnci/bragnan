@@ -18,6 +18,22 @@ const PROFILES = ["economical", "balanced", "performance", "local_private"] as c
 const MAX_MODELS = 5;
 
 type Row = { provider_id: string | null; model: string };
+type Draft = { profile: string; rows: Row[]; light: Row | null };
+type Provider = {
+  id: string;
+  label: string;
+  models?: { id: string }[] | null;
+  default_model?: string | null;
+};
+
+function modelsOf(prov: Provider | undefined) {
+  return [
+    ...new Set([
+      ...(prov?.models ?? []).map((m) => m.id),
+      ...(prov?.default_model ? [prov.default_model] : []),
+    ]),
+  ];
+}
 
 /**
  * How the agent picks a model: a profile, and for that profile an ordered list (the first model,
@@ -33,19 +49,25 @@ export function ProfileSettings() {
   const setRoutes = useSetModelRoutes();
   const [editing, setEditing] = useState<string | null>(null);
   // Unsaved edits, for one profile; the saved order shows otherwise.
-  const [draft, setDraft] = useState<{ profile: string; rows: Row[] } | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
 
   const profile = editing ?? profiles.data?.effective ?? "balanced";
-  const saved = useMemo(
-    () =>
-      (profiles.data?.routes ?? [])
-        .filter((r) => r.profile === profile && !r.workspace_id)
+  const saved = useMemo(() => {
+    const own = (profiles.data?.routes ?? []).filter((r) => r.profile === profile && !r.workspace_id);
+    const light = own.find((r) => r.light);
+    return {
+      rows: own
+        .filter((r) => !r.light)
         .sort((a, b) => a.position - b.position)
         .map((r) => ({ provider_id: r.provider_id, model: r.model })),
-    [profiles.data, profile],
-  );
-  const rows = draft?.profile === profile ? draft.rows : saved;
-  const setRows = (f: (r: Row[]) => Row[]) => setDraft({ profile, rows: f(rows) });
+      light: light ? { provider_id: light.provider_id, model: light.model } : null,
+    };
+  }, [profiles.data, profile]);
+  const current = draft?.profile === profile ? draft : { profile, ...saved };
+  const rows = current.rows;
+  const light = current.light;
+  const setRows = (f: (r: Row[]) => Row[]) => setDraft({ ...current, rows: f(rows) });
+  const setLight = (l: Row | null) => setDraft({ ...current, light: l });
 
   if (!profiles.data || !providers.data || !catalog.data) return <Loader color="accent" size="sm" />;
 
@@ -54,8 +76,9 @@ export function ProfileSettings() {
     return !!p && (p.allow_private || !!catalog.data.find((c) => c.kind === p.kind)?.local);
   };
   const usable = providers.data.filter((p) => p.enabled && (profile !== "local_private" || isLocal(p.id)));
-  const dirty = JSON.stringify(rows) !== JSON.stringify(saved);
-  const complete = rows.every((r) => r.provider_id && r.model.trim());
+  const dirty = JSON.stringify({ rows, light }) !== JSON.stringify(saved);
+  const filled = (r: Row) => !!r.provider_id && !!r.model.trim();
+  const complete = rows.every(filled) && (!light || (filled(light) && rows.length > 0));
   const onError = (e: unknown) =>
     notifications.show({
       message: errorMessage(e, tc),
@@ -116,13 +139,7 @@ export function ProfileSettings() {
         ) : (
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {rows.map((r, i) => {
-              const prov = providers.data.find((p) => p.id === r.provider_id);
-              const models = [
-                ...new Set([
-                  ...(prov?.models ?? []).map((m) => m.id),
-                  ...(prov?.default_model ? [prov.default_model] : []),
-                ]),
-              ];
+              const models = modelsOf(providers.data.find((p) => p.id === r.provider_id));
               return (
                 <li key={i} className="flex flex-wrap items-center gap-2" data-testid={`route-${i}`}>
                   <span className="w-20 shrink-0 text-xs text-muted">
@@ -148,7 +165,7 @@ export function ProfileSettings() {
                     data={models}
                     onChange={(v) => setRows((all) => all.map((x, j) => (j === i ? { ...x, model: v } : x)))}
                   />
-                  <div className="flex gap-1">
+                  <div className="flex w-[92px] shrink-0 justify-end gap-1">
                     <ActionIcon
                       variant="subtle"
                       color="gray"
@@ -182,7 +199,7 @@ export function ProfileSettings() {
           </ol>
         )}
         <p className="m-0 text-[11px] text-muted">{t("fallbackHelp")}</p>
-        <div className="flex flex-wrap gap-2">
+        <div>
           <Button
             size="compact-sm"
             variant="default"
@@ -192,9 +209,59 @@ export function ProfileSettings() {
           >
             {rows.length === 0 ? t("addModel") : t("addFallback")}
           </Button>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-line pt-3" data-testid="route-light">
+          <p className="m-0 text-sm font-medium">{t("light.title")}</p>
+          {light ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="w-20 shrink-0 text-xs text-muted">{t("light.label")}</span>
+              <Select
+                className="min-w-[160px] flex-1"
+                size="xs"
+                aria-label={t("light.provider")}
+                placeholder={t("chooseProvider")}
+                value={light.provider_id}
+                data={usable.map((p) => ({ value: p.id, label: p.label }))}
+                onChange={(v) => setLight({ provider_id: v, model: "" })}
+              />
+              <Autocomplete
+                className="min-w-[160px] flex-1"
+                size="xs"
+                aria-label={t("light.model")}
+                placeholder={t("chooseModel")}
+                value={light.model}
+                data={modelsOf(providers.data.find((p) => p.id === light.provider_id))}
+                onChange={(v) => setLight({ ...light, model: v })}
+              />
+              <div className="flex w-[92px] shrink-0 justify-end">
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("light.remove")}
+                  onClick={() => setLight(null)}
+                >
+                  <IconX size={16} />
+                </ActionIcon>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconPlus size={14} />}
+                disabled={rows.length === 0 || usable.length === 0}
+                onClick={() => setLight({ provider_id: null, model: "" })}
+              >
+                {t("light.add")}
+              </Button>
+            </div>
+          )}
+          <p className="m-0 text-[11px] text-muted">{t("light.help")}</p>
+        </div>
+        <div className="flex justify-end">
           <Button
             size="compact-sm"
-            ml="auto"
             disabled={!dirty || !complete}
             loading={setRoutes.isPending}
             onClick={() =>
@@ -202,6 +269,7 @@ export function ProfileSettings() {
                 {
                   profile,
                   models: rows.map((r) => ({ provider_id: r.provider_id ?? "", model: r.model.trim() })),
+                  light: light ? { provider_id: light.provider_id ?? "", model: light.model.trim() } : null,
                 },
                 {
                   onError,

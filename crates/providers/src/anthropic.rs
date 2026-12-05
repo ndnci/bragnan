@@ -88,10 +88,36 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
             json!({ "role": role, "content": parts.into_iter().map(block).collect::<Vec<_>>() })
         })
         .collect();
+    let mut messages = messages;
+    // Inside a tool loop (results already in the messages) the next call repeats this one's
+    // messages: cache up to the last of them. A first call does not pay for a cache write.
+    let in_loop = req
+        .messages
+        .iter()
+        .any(|m| m.parts.iter().any(|p| matches!(p, Part::ToolResult { .. })));
+    if in_loop
+        && let Some(last) = messages
+            .last_mut()
+            .and_then(|m| m.get_mut("content"))
+            .and_then(Value::as_array_mut)
+            .and_then(|c| c.last_mut())
+    {
+        last["cache_control"] = json!({ "type": "ephemeral" });
+    }
     let mut b =
         json!({ "model": req.model, "messages": messages, "max_tokens": req.max_tokens, "stream": true });
+    // Prompt caching: tools and the stable system text form the cached prefix (one breakpoint at
+    // its end); the per-call context follows it uncached. Prefixes below the provider's minimum
+    // size are simply not cached.
+    let mut system = Vec::new();
     if let Some(s) = &req.system {
-        b["system"] = json!(s);
+        system.push(json!({ "type": "text", "text": s, "cache_control": { "type": "ephemeral" } }));
+    }
+    if let Some(c) = &req.context {
+        system.push(json!({ "type": "text", "text": c }));
+    }
+    if !system.is_empty() {
+        b["system"] = Value::Array(system);
     }
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
@@ -150,10 +176,16 @@ impl Decoder for EventDecoder {
                     .and_then(|u| u.get("cache_read_input_tokens"))
                     .and_then(Value::as_u64)
                     .unwrap_or(0);
+                let written = u
+                    .and_then(|u| u.get("cache_creation_input_tokens"))
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
+                // `input_tokens` counts neither cache reads nor cache writes.
                 vec![ChatEvent::Usage(Usage {
-                    input_tokens: input + cached,
+                    input_tokens: input + cached + written,
                     output_tokens: 0,
                     cached_input_tokens: cached,
+                    cache_write_input_tokens: written,
                     reasoning_tokens: 0,
                 })]
             }
@@ -206,6 +238,7 @@ impl Decoder for EventDecoder {
                         input_tokens: 0,
                         output_tokens: o,
                         cached_input_tokens: 0,
+                        cache_write_input_tokens: 0,
                         reasoning_tokens: 0,
                     }));
                 }
@@ -303,6 +336,7 @@ mod tests {
                 input_tokens: 15,
                 output_tokens: 0,
                 cached_input_tokens: 5,
+                cache_write_input_tokens: 0,
                 reasoning_tokens: 0
             })]
         );
@@ -353,6 +387,7 @@ mod tests {
         let req = ChatRequest {
             model: "claude-test".into(),
             system: None,
+            context: None,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,
@@ -397,5 +432,46 @@ mod tests {
             "image/jpeg"
         );
         assert_eq!(b["tools"][0]["input_schema"]["type"], "object");
+        // Mid-loop: the last block is a cache breakpoint.
+        assert_eq!(
+            b["messages"][1]["content"][2]["cache_control"]["type"],
+            "ephemeral"
+        );
+    }
+
+    #[test]
+    fn stable_system_text_is_cached_and_context_follows() {
+        let req = ChatRequest {
+            model: "claude-test".into(),
+            system: Some("You are Vega.".into()),
+            context: Some("Today is Monday.".into()),
+            messages: vec![ChatMessage::text(Role::User, "hi")],
+            max_tokens: 50,
+            temperature: None,
+            tools: vec![],
+        };
+        let b = body(&req);
+        assert_eq!(b["system"][0]["text"], "You are Vega.");
+        assert_eq!(b["system"][0]["cache_control"]["type"], "ephemeral");
+        assert_eq!(b["system"][1]["text"], "Today is Monday.");
+        assert!(b["system"][1].get("cache_control").is_none());
+        // A first call writes no breakpoint on the messages.
+        assert!(b["messages"][0]["content"][0].get("cache_control").is_none());
+    }
+
+    #[test]
+    fn cache_writes_count_as_input() {
+        let mut d = EventDecoder::default();
+        let start = r#"{"type":"message_start","message":{"usage":{"input_tokens":10,"cache_read_input_tokens":5,"cache_creation_input_tokens":100}}}"#;
+        assert_eq!(
+            d.feed(Some("message_start"), start).unwrap(),
+            vec![ChatEvent::Usage(Usage {
+                input_tokens: 115,
+                output_tokens: 0,
+                cached_input_tokens: 5,
+                cache_write_input_tokens: 100,
+                reasoning_tokens: 0,
+            })]
+        );
     }
 }

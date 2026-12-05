@@ -266,6 +266,15 @@
       "moveDown": "Move down",
       "remove": "Remove",
       "fallbackHelp": "A fallback is only tried when the model before it fails before answering. You are told each time.",
+      "light": {
+        "title": "Light model (optional)",
+        "label": "Light",
+        "provider": "Light model provider",
+        "model": "Light model",
+        "remove": "Remove the light model",
+        "add": "Add a light model",
+        "help": "A cheaper, faster model for short, simple questions. As soon as the request needs an action, the models above take over. You see it each time."
+      },
       "addModel": "Add a model",
       "addFallback": "Add a fallback",
       "save": "Save order"
@@ -330,6 +339,7 @@
       "none": "No prices yet.",
       "rates": "in {input} · out {output}",
       "cachedRate": "cached {cached}",
+      "cacheWriteRate": "cache write {rate}",
       "since": "since {date}",
       "delete": "Delete the price of {model}",
       "add": "New price",
@@ -338,6 +348,7 @@
       "input": "Input ({currency} / M tokens)",
       "output": "Output ({currency} / M tokens)",
       "cached": "Cached input (optional)",
+      "cacheWrite": "Cache write (optional)",
       "from": "Effective from",
       "note": "Source (optional)",
       "notePlaceholder": "e.g. provider price page, checked today",
@@ -474,6 +485,8 @@
       "deny": "Refuse"
     },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
+    "light": "Simple request: answered by the light model {model}.",
+    "escalated": "{model} took over to act.",
     "budgetAlert": "Spending alert: {scope}, {period} limit nearly reached.",
     "budgetExceeded": "Spending limit reached: {scope}, {period}.",
     "budgetScope": {

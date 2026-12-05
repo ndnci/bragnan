@@ -35,6 +35,8 @@ pub struct Price {
     pub input_per_mtok: i64,
     pub output_per_mtok: i64,
     pub cached_input_per_mtok: Option<i64>,
+    /// Writing input to the provider's prompt cache; `None`: billed as normal input.
+    pub cache_write_per_mtok: Option<i64>,
     #[serde(with = "time::serde::rfc3339")]
     pub effective_from: OffsetDateTime,
     pub note: Option<String>,
@@ -43,14 +45,18 @@ pub struct Price {
 }
 
 const PRICE_COLUMNS: &str = "id, provider_id, model, currency, input_per_mtok, output_per_mtok,
-     cached_input_per_mtok, effective_from, note, created_at";
+     cached_input_per_mtok, cache_write_per_mtok, effective_from, note, created_at";
 
-/// Tokens of one model call. `tokens_in` includes cached input; `tokens_out` includes reasoning.
+/// Tokens of one model call. `tokens_in` includes cached input and cache writes; `tokens_out`
+/// includes reasoning.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct CallUsage {
     pub tokens_in: u64,
     pub tokens_out: u64,
+    /// Input read from the provider's prompt cache.
     pub cached: u64,
+    /// Input written to the provider's prompt cache.
+    pub cache_write: u64,
     pub reasoning: u64,
     pub estimated: bool,
 }
@@ -59,10 +65,13 @@ impl Price {
     /// Cost in millionths of the currency unit, rounded up (never under-reports).
     pub fn cost(&self, u: &CallUsage) -> i64 {
         let cached = u.cached.min(u.tokens_in) as i128;
-        let fresh = u.tokens_in as i128 - cached;
+        let written = u.cache_write.min(u.tokens_in - cached as u64) as i128;
+        let fresh = u.tokens_in as i128 - cached - written;
         let cached_rate = self.cached_input_per_mtok.unwrap_or(self.input_per_mtok) as i128;
+        let write_rate = self.cache_write_per_mtok.unwrap_or(self.input_per_mtok) as i128;
         let total = fresh * self.input_per_mtok as i128
             + cached * cached_rate
+            + written * write_rate
             + u.tokens_out as i128 * self.output_per_mtok as i128;
         let micros = (total + 999_999) / 1_000_000;
         micros.clamp(0, i64::MAX as i128) as i64
@@ -113,6 +122,7 @@ pub struct NewPrice {
     pub input_per_mtok: i64,
     pub output_per_mtok: i64,
     pub cached_input_per_mtok: Option<i64>,
+    pub cache_write_per_mtok: Option<i64>,
     pub effective_from: Option<OffsetDateTime>,
     pub note: Option<String>,
 }
@@ -140,6 +150,7 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
         ("input_per_mtok", Some(p.input_per_mtok)),
         ("output_per_mtok", Some(p.output_per_mtok)),
         ("cached_input_per_mtok", p.cached_input_per_mtok),
+        ("cache_write_per_mtok", p.cache_write_per_mtok),
     ] {
         if let Some(v) = v
             && !(0..=MAX_PRICE_MICROS_PER_MTOK).contains(&v)
@@ -162,8 +173,8 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
     let currency = instance_currency(tx).await?;
     sqlx::query_as::<_, Price>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO model_prices (id, tenant_id, provider_id, model, currency, input_per_mtok, output_per_mtok,
-                                   cached_input_per_mtok, effective_from, note, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9, now()), $10, $11) RETURNING {PRICE_COLUMNS}"
+                                   cached_input_per_mtok, cache_write_per_mtok, effective_from, note, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, coalesce($10, now()), $11, $12) RETURNING {PRICE_COLUMNS}"
     )))
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -173,6 +184,7 @@ pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, 
     .bind(p.input_per_mtok)
     .bind(p.output_per_mtok)
     .bind(p.cached_input_per_mtok)
+    .bind(p.cache_write_per_mtok)
     .bind(p.effective_from)
     .bind(note)
     .bind(scope.user_id)
@@ -314,9 +326,9 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     let u = c.usage;
     sqlx::query(
         "INSERT INTO usage_records (id, tenant_id, workspace_id, user_id, agent_id, run_id, step_id, provider_id,
-                                    model, tokens_in, tokens_out, cached_tokens, reasoning_tokens, estimated,
-                                    cost_micros, currency, price_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)",
+                                    model, tokens_in, tokens_out, cached_tokens, cache_write_tokens, reasoning_tokens,
+                                    estimated, cost_micros, currency, price_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)",
     )
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -330,6 +342,7 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     .bind(u.tokens_in as i64)
     .bind(u.tokens_out as i64)
     .bind(u.cached as i64)
+    .bind(u.cache_write as i64)
     .bind(u.reasoning as i64)
     .bind(u.estimated)
     .bind(cost)
@@ -357,7 +370,7 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
         c.step_id,
         EventType::Usage,
         json!({ "model": c.model, "tokens_in": u.tokens_in, "tokens_out": u.tokens_out,
-                "cached_tokens": u.cached, "reasoning_tokens": u.reasoning, "estimated": u.estimated,
+                "cached_tokens": u.cached, "cache_write_tokens": u.cache_write, "reasoning_tokens": u.reasoning, "estimated": u.estimated,
                 "cost_micros": cost, "currency": currency }),
     )
     .await?;
@@ -426,6 +439,7 @@ mod tests {
             input_per_mtok: input,
             output_per_mtok: output,
             cached_input_per_mtok: cached,
+            cache_write_per_mtok: None,
             effective_from: OffsetDateTime::UNIX_EPOCH,
             note: None,
             created_at: OffsetDateTime::UNIX_EPOCH,
@@ -466,6 +480,23 @@ mod tests {
             ..CallUsage::default()
         };
         assert_eq!(p.cost(&u), 0);
+    }
+
+    #[test]
+    fn cache_writes_use_their_rate_or_the_input_rate() {
+        // $3 input, $3.75 cache write per Mtok.
+        let mut p = price(3_000_000, 0, Some(300_000));
+        let u = CallUsage {
+            tokens_in: 1_000,
+            cached: 200,
+            cache_write: 500,
+            ..CallUsage::default()
+        };
+        // Without a write price: 300*3 + 200*0.3 + 500*3 = 900 + 60 + 1500.
+        assert_eq!(p.cost(&u), 2_460);
+        p.cache_write_per_mtok = Some(3_750_000);
+        // 900 + 60 + 500*3.75 = 2835.
+        assert_eq!(p.cost(&u), 2_835);
     }
 
     #[test]

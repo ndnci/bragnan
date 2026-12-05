@@ -66,14 +66,16 @@ pub struct Route {
     pub position: i16,
     pub provider_id: Uuid,
     pub model: String,
+    /// The profile's optional light model (simple, read-only requests).
+    pub light: bool,
 }
 
 const ROUTE_COLUMNS: &str =
-    "id, user_id, workspace_id, profile::text AS profile, position, provider_id, model";
+    "id, user_id, workspace_id, profile::text AS profile, position, provider_id, model, light";
 
 pub async fn list_routes(tx: &mut Tx) -> Result<Vec<Route>, Error> {
     sqlx::query_as::<_, Route>(sqlx::AssertSqlSafe(format!(
-        "SELECT {ROUTE_COLUMNS} FROM model_routes ORDER BY workspace_id NULLS FIRST, profile, position"
+        "SELECT {ROUTE_COLUMNS} FROM model_routes ORDER BY workspace_id NULLS FIRST, profile, light, position"
     )))
     .fetch_all(&mut **tx)
     .await
@@ -86,17 +88,32 @@ pub enum RouteOwner {
     Workspace(Uuid),
 }
 
-/// Replaces the ordered models of `profile` for the user or a workspace (workspace owners and
-/// admins only, enforced by RLS).
+/// Replaces the ordered models of `profile`, and its optional light model, for the user or a
+/// workspace (workspace owners and admins only, enforced by RLS).
 pub async fn set_routes(
     tx: &mut Tx,
     scope: Scope,
     owner: RouteOwner,
     profile: Profile,
     models: &[(Uuid, String)],
+    light: Option<&(Uuid, String)>,
 ) -> Result<Vec<Route>, Error> {
     if models.len() > MAX_ROUTE_MODELS {
         return Err(Error::field("models", "too_many"));
+    }
+    if light.is_some() && models.is_empty() {
+        // A light model only takes simple requests: the profile needs a main model too.
+        return Err(Error::field("light", "required"));
+    }
+    if let Some((provider_id, model)) = light {
+        let model = model.trim();
+        if model.is_empty() || model.chars().count() > 200 {
+            return Err(Error::field("light", "invalid_model"));
+        }
+        let row = providers::get(tx, *provider_id).await?;
+        if profile == Profile::LocalPrivate && !is_local(&row) {
+            return Err(Error::field("light", "not_local"));
+        }
     }
     for (i, (provider_id, model)) in models.iter().enumerate() {
         let model = model.trim();
@@ -142,11 +159,16 @@ pub async fn set_routes(
     .await
     .map_err(db_err)?;
     let mut out = Vec::new();
-    for (i, (provider_id, model)) in models.iter().enumerate() {
+    let rows = models
+        .iter()
+        .enumerate()
+        .map(|(i, m)| (i, m, false))
+        .chain(light.map(|m| (0, m, true)));
+    for (i, (provider_id, model), is_light) in rows {
         out.push(
             sqlx::query_as::<_, Route>(sqlx::AssertSqlSafe(format!(
-                "INSERT INTO model_routes (id, tenant_id, user_id, workspace_id, profile, position, provider_id, model)
-                 VALUES ($1, $2, $3, $4, $5::model_profile, $6, $7, $8) RETURNING {ROUTE_COLUMNS}"
+                "INSERT INTO model_routes (id, tenant_id, user_id, workspace_id, profile, position, provider_id, model, light)
+                 VALUES ($1, $2, $3, $4, $5::model_profile, $6, $7, $8, $9) RETURNING {ROUTE_COLUMNS}"
             )))
             .bind(new_id())
             .bind(scope.tenant_id)
@@ -156,6 +178,7 @@ pub async fn set_routes(
             .bind(i as i16)
             .bind(provider_id)
             .bind(model.trim())
+            .bind(is_light)
             .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?,
@@ -227,15 +250,26 @@ fn default_model(row: &ProviderRow) -> Option<String> {
     })
 }
 
-/// The ordered models for work in `workspace_id`. `Ok(None)` when no provider is configured at all
-/// (the caller may use the offline model in test/demo mode).
-pub async fn choices(
-    tx: &mut Tx,
-    scope: Scope,
-    workspace_id: Uuid,
-) -> Result<(Profile, Result<Option<Vec<Choice>>, NoModel>), Error> {
+/// The models a run may use: the profile's ordered models, and its light model if any.
+pub struct Choices {
+    pub profile: Profile,
+    /// `Ok(None)` when no provider is configured at all (the caller may use the offline model in
+    /// test/demo mode).
+    pub main: Result<Option<Vec<Choice>>, NoModel>,
+    pub light: Option<Choice>,
+}
+
+/// The models for work in `workspace_id`.
+pub async fn choices(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Choices, Error> {
+    let (profile, main, light) = resolve(tx, scope, workspace_id).await?;
+    Ok(Choices { profile, main, light })
+}
+
+type Resolved = (Profile, Result<Option<Vec<Choice>>, NoModel>, Option<Choice>);
+
+async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolved, Error> {
     let profile = effective_profile(tx, scope, workspace_id).await?;
-    let routes: Vec<Route> = sqlx::query_as::<_, Route>(sqlx::AssertSqlSafe(format!(
+    let all: Vec<Route> = sqlx::query_as::<_, Route>(sqlx::AssertSqlSafe(format!(
         "SELECT {ROUTE_COLUMNS} FROM model_routes
          WHERE profile = $1::model_profile AND (user_id = $2 OR workspace_id = $3)
          ORDER BY user_id IS NULL, position"
@@ -247,10 +281,11 @@ pub async fn choices(
     .await
     .map_err(db_err)?;
     // The user's own routes replace the workspace's entirely (no mixing).
-    let own = routes.iter().any(|r| r.user_id.is_some());
-    let routes: Vec<&Route> = routes.iter().filter(|r| r.user_id.is_some() == own).collect();
+    let own = all.iter().any(|r| r.user_id.is_some());
+    let routes: Vec<&Route> = all.iter().filter(|r| r.user_id.is_some() == own).collect();
 
     let mut out = Vec::new();
+    let mut light = None;
     for r in routes {
         let Ok(row) = providers::get(tx, r.provider_id).await else {
             continue; // removed or no longer shared
@@ -258,22 +293,28 @@ pub async fn choices(
         if !row.enabled || (profile == Profile::LocalPrivate && !is_local(&row)) {
             continue;
         }
-        out.push(Choice {
+        let choice = Choice {
             provider: row,
             model: r.model.clone(),
-        });
+        };
+        if r.light {
+            light = Some(choice);
+        } else {
+            out.push(choice);
+        }
     }
     if !out.is_empty() {
-        return Ok((profile, Ok(Some(out))));
+        return Ok((profile, Ok(Some(out)), light));
     }
+    // Without main models the light one is ignored: it never answers alone.
     let Some(row) = providers::resolve(tx).await? else {
         if profile == Profile::LocalPrivate {
-            return Ok((profile, Err(NO_LOCAL)));
+            return Ok((profile, Err(NO_LOCAL), None));
         }
-        return Ok((profile, Ok(None)));
+        return Ok((profile, Ok(None), None));
     };
     if profile == Profile::LocalPrivate && !is_local(&row) {
-        return Ok((profile, Err(NO_LOCAL)));
+        return Ok((profile, Err(NO_LOCAL), None));
     }
     let Some(model) = default_model(&row) else {
         return Ok((
@@ -282,9 +323,10 @@ pub async fn choices(
                 code: "no_model_selected",
                 message: "Choose a model for your provider in Settings → Models.",
             }),
+            None,
         ));
     };
-    Ok((profile, Ok(Some(vec![Choice { provider: row, model }]))))
+    Ok((profile, Ok(Some(vec![Choice { provider: row, model }])), None))
 }
 
 const NO_LOCAL: NoModel = NoModel {

@@ -266,6 +266,15 @@
       "moveDown": "Descendre",
       "remove": "Retirer",
       "fallbackHelp": "Un repli n’est essayé que si le modèle précédent échoue avant de répondre. Vous êtes prévenu à chaque fois.",
+      "light": {
+        "title": "Modèle léger (facultatif)",
+        "label": "Léger",
+        "provider": "Fournisseur du modèle léger",
+        "model": "Modèle léger",
+        "remove": "Retirer le modèle léger",
+        "add": "Ajouter un modèle léger",
+        "help": "Un modèle moins cher et plus rapide pour les questions courtes et simples. Dès que la demande nécessite une action, les modèles ci-dessus prennent le relais. Vous le voyez à chaque fois."
+      },
       "addModel": "Ajouter un modèle",
       "addFallback": "Ajouter un repli",
       "save": "Enregistrer l’ordre"
@@ -330,6 +339,7 @@
       "none": "Aucun prix pour l’instant.",
       "rates": "entrée {input} · sortie {output}",
       "cachedRate": "en cache {cached}",
+      "cacheWriteRate": "écriture en cache {rate}",
       "since": "depuis le {date}",
       "delete": "Supprimer le prix de {model}",
       "add": "Nouveau prix",
@@ -338,6 +348,7 @@
       "input": "Entrée ({currency} / M jetons)",
       "output": "Sortie ({currency} / M jetons)",
       "cached": "Entrée en cache (facultatif)",
+      "cacheWrite": "Écriture en cache (facultatif)",
       "from": "En vigueur depuis",
       "note": "Source (facultatif)",
       "notePlaceholder": "ex. page tarifs du fournisseur, vérifiée aujourd’hui",
@@ -474,6 +485,8 @@
       "deny": "Refuser"
     },
     "fallback": "{from} n’a pas répondu ; passage à {to} ({provider}).",
+    "light": "Demande simple : réponse du modèle léger {model}.",
+    "escalated": "{model} a pris le relais pour agir.",
     "budgetAlert": "Alerte de dépenses : {scope}, limite {period} presque atteinte.",
     "budgetExceeded": "Limite de dépenses atteinte : {scope}, {period}.",
     "budgetScope": {

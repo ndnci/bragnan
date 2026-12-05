@@ -125,8 +125,14 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
         gen_cfg["temperature"] = json!(t);
     }
     let mut b = json!({ "contents": contents, "generationConfig": gen_cfg });
-    if let Some(s) = &req.system {
-        b["systemInstruction"] = json!({ "parts": [{ "text": s }] });
+    // Stable instructions first, then the per-call context (implicit prefix caching).
+    let parts: Vec<Value> = [&req.system, &req.context]
+        .into_iter()
+        .flatten()
+        .map(|t| json!({ "text": t }))
+        .collect();
+    if !parts.is_empty() {
+        b["systemInstruction"] = json!({ "parts": parts });
     }
     if !req.tools.is_empty() {
         let decls: Vec<Value> = req
@@ -205,6 +211,7 @@ impl Decoder for ChunkDecoder {
                 input_tokens: get("promptTokenCount"),
                 output_tokens: get("candidatesTokenCount") + thoughts,
                 cached_input_tokens: get("cachedContentTokenCount"),
+                cache_write_input_tokens: 0,
                 reasoning_tokens: thoughts,
             }));
         }
@@ -378,6 +385,7 @@ mod tests {
                 input_tokens: 9,
                 output_tokens: 2,
                 cached_input_tokens: 0,
+                cache_write_input_tokens: 0,
                 reasoning_tokens: 0
             })
         );
@@ -404,6 +412,7 @@ mod tests {
         let req = ChatRequest {
             model: "gemini-test".into(),
             system: None,
+            context: None,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,

@@ -7,6 +7,7 @@
 //! - [`executor`]: the tool-calling agent loop, with checkpoints ([`turns`]) and stop rules.
 //! - [`tools`]: tool definitions, validation and the registry; [`policy`] and [`approvals`] decide
 //!   whether a call may run (ADR-0009).
+//! - [`toolset`] and [`tiering`]: which tools and which model a request gets (ADR-0012).
 
 pub mod approvals;
 pub mod budgets;
@@ -20,7 +21,9 @@ pub mod providers;
 pub mod routing;
 pub mod runs;
 pub mod steps;
+pub mod tiering;
 pub mod tools;
+pub mod toolset;
 pub mod turns;
 pub mod usage;
 

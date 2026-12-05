@@ -75,7 +75,8 @@ fn user_content(parts: &[&Part]) -> Value {
 
 pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
     let mut messages = Vec::with_capacity(req.messages.len() + 1);
-    if let Some(s) = &req.system {
+    // The stable part comes first so the provider's automatic prefix cache can reuse it.
+    if let Some(s) = req.system_text() {
         messages.push(json!({ "role": "system", "content": s }));
     }
     for m in &req.messages {
@@ -251,6 +252,8 @@ impl Decoder for ChunkDecoder {
                     .pointer("/prompt_tokens_details/cached_tokens")
                     .and_then(Value::as_u64)
                     .unwrap_or(0),
+                // OpenAI-style APIs cache prefixes automatically and do not bill the writes apart.
+                cache_write_input_tokens: 0,
                 reasoning_tokens: u
                     .pointer("/completion_tokens_details/reasoning_tokens")
                     .and_then(Value::as_u64)
@@ -443,6 +446,7 @@ mod tests {
                 input_tokens: 12,
                 output_tokens: 3,
                 cached_input_tokens: 4,
+                cache_write_input_tokens: 0,
                 reasoning_tokens: 1
             })]
         );
@@ -501,6 +505,7 @@ mod tests {
         let req = ChatRequest {
             model: "gpt-test".into(),
             system: Some("sys".into()),
+            context: None,
             messages: vec![
                 ChatMessage {
                     role: Role::User,
