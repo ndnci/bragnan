@@ -1,0 +1,619 @@
+"use client";
+
+import {
+  ActionIcon,
+  Badge,
+  Button,
+  Loader,
+  NumberInput,
+  Progress,
+  Select,
+  Switch,
+  TextInput,
+} from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import { IconTrash } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { type ReactNode, useMemo, useState } from "react";
+import {
+  useAddPrice,
+  useBudgets,
+  useCreateBudget,
+  useDeleteBudget,
+  useDeletePrice,
+  useMe,
+  usePrices,
+  useProviders,
+  useSetCurrency,
+  useUpdateBudget,
+  useUsage,
+} from "@/lib/api";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+import { formatMoney, toMicros } from "@/lib/money";
+
+const PERIODS = ["day", "week", "month", "total"] as const;
+
+function Card({
+  id,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>
+      <div>
+        <h3 id={id} className="m-0 text-[15px] font-semibold">
+          {title}
+        </h3>
+        {intro && <p className="m-0 mt-1 text-xs text-muted">{intro}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function useNotify() {
+  const tc = useTranslations();
+  return {
+    error: (e: unknown) =>
+      notifications.show({
+        message: errorMessage(e, tc),
+        color: "red",
+        closeButtonProps: { "aria-label": tc("common.close") },
+      }),
+    saved: () =>
+      notifications.show({
+        message: tc("common.saved"),
+        color: "accent",
+        closeButtonProps: { "aria-label": tc("common.close") },
+      }),
+  };
+}
+
+/** Usage, spending limits and model prices (P-003, P-005, P-006). */
+export function BudgetsSettings() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Budgets />
+      <UsageTable />
+      <Prices />
+    </div>
+  );
+}
+
+function Budgets() {
+  const t = useTranslations("settings.budgets");
+  const format = useFormatter();
+  const budgets = useBudgets();
+  const me = useMe();
+  const del = useDeleteBudget();
+  const update = useUpdateBudget();
+  const setCurrency = useSetCurrency();
+  const notify = useNotify();
+  const [currency, setCurrencyInput] = useState<string | null>(null);
+
+  if (!budgets.data || !me.data) return <Loader color="accent" size="sm" />;
+  const cur = budgets.data.currency;
+  const admin = me.data.user.is_instance_admin;
+
+  return (
+    <Card id="budgets-title" title={t("title")} intro={t("intro")}>
+      {admin && (
+        <div className="flex flex-wrap items-end gap-2">
+          <TextInput
+            className="w-28"
+            size="xs"
+            label={t("currency")}
+            maxLength={3}
+            value={currency ?? cur}
+            onChange={(e) => setCurrencyInput(e.currentTarget.value.toUpperCase())}
+          />
+          <Button
+            size="compact-sm"
+            variant="default"
+            mb={2}
+            disabled={!currency || currency === cur || currency.length !== 3}
+            loading={setCurrency.isPending}
+            onClick={() =>
+              currency &&
+              setCurrency.mutate(currency, {
+                onError: notify.error,
+                onSuccess: () => {
+                  setCurrencyInput(null);
+                  notify.saved();
+                },
+              })
+            }
+          >
+            {t("saveCurrency")}
+          </Button>
+          <p className="m-0 mb-1 basis-full text-[11px] text-muted">{t("currencyHelp")}</p>
+        </div>
+      )}
+      {budgets.data.budgets.length === 0 ? (
+        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
+          {t("none")}
+        </p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-3 p-0">
+          {budgets.data.budgets.map((b) => {
+            const moneyPct = b.limit_micros ? (b.spent_micros / b.limit_micros) * 100 : null;
+            const tokenPct = b.limit_tokens ? (b.spent_tokens / b.limit_tokens) * 100 : null;
+            const pct = Math.max(moneyPct ?? 0, tokenPct ?? 0);
+            const color = pct >= 100 ? "red" : pct >= b.alert_percent ? "yellow" : "accent";
+            return (
+              <li
+                key={b.id}
+                className="flex flex-col gap-2 rounded-xl border border-line px-3 py-2.5"
+                data-testid="budget"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium">
+                    {t("label", { scope: t(`scope.${b.scope}`), period: t(`period.${b.period}`) })}
+                  </span>
+                  <Badge size="xs" variant="light" color={b.hard_stop ? "red" : "gray"}>
+                    {b.hard_stop ? t("hard") : t("soft")}
+                  </Badge>
+                  {b.set_by_admin && (
+                    <Badge size="xs" variant="outline" color="gray">
+                      {t("byAdmin")}
+                    </Badge>
+                  )}
+                  {b.editable && (
+                    <div className="ml-auto flex items-center gap-2">
+                      <Switch
+                        size="xs"
+                        label={t("hardStop")}
+                        checked={b.hard_stop}
+                        disabled={update.isPending}
+                        onChange={(e) =>
+                          update.mutate(
+                            { id: b.id, hard_stop: e.currentTarget.checked },
+                            { onError: notify.error },
+                          )
+                        }
+                      />
+                      <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("delete")}
+                        loading={del.isPending && del.variables === b.id}
+                        onClick={() => del.mutate(b.id, { onError: notify.error })}
+                      >
+                        <IconTrash size={16} />
+                      </ActionIcon>
+                    </div>
+                  )}
+                </div>
+                <Progress value={Math.min(pct, 100)} color={color} size="sm" aria-label={t("progress")} />
+                <p className="m-0 text-xs text-muted">
+                  {[
+                    b.limit_micros != null &&
+                      t("spentOf", {
+                        spent: formatMoney(format, b.spent_micros, cur),
+                        limit: formatMoney(format, b.limit_micros, cur),
+                      }),
+                    b.limit_tokens != null &&
+                      t("tokensOf", {
+                        spent: format.number(b.spent_tokens),
+                        limit: format.number(b.limit_tokens),
+                      }),
+                    t("alertAt", { percent: b.alert_percent }),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <NewBudget currency={cur} admin={admin} workspaces={me.data.workspaces} />
+    </Card>
+  );
+}
+
+function NewBudget({
+  currency,
+  admin,
+  workspaces,
+}: {
+  currency: string;
+  admin: boolean;
+  workspaces: { id: string; name: string; role: string }[];
+}) {
+  const t = useTranslations("settings.budgets");
+  const tc = useTranslations();
+  const create = useCreateBudget();
+  const notify = useNotify();
+  const [scope, setScope] = useState("user");
+  const [workspace, setWorkspace] = useState<string | null>(null);
+  const [period, setPeriod] = useState("month");
+  const [money, setMoney] = useState<string | number>("");
+  const [tokens, setTokens] = useState<string | number>("");
+  const [alert, setAlert] = useState<string | number>(80);
+  const [hard, setHard] = useState(true);
+  const errs = fieldErrors(create.error, tc);
+  const managed = workspaces.filter((w) => w.role === "owner" || w.role === "admin");
+  const scopes = ["user", "agent", ...(managed.length ? ["workspace"] : []), ...(admin ? ["instance"] : [])];
+  const moneyMicros = money === "" ? null : toMicros(money);
+  const tokenLimit = tokens === "" ? null : Number(tokens);
+  const valid = (moneyMicros || tokenLimit) && (scope !== "workspace" || workspace);
+
+  return (
+    <form
+      className="flex flex-col gap-3 border-t border-line pt-4"
+      aria-label={t("add")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          {
+            scope,
+            workspace_id: scope === "workspace" ? workspace : null,
+            period,
+            limit_micros: moneyMicros,
+            limit_tokens: tokenLimit,
+            alert_percent: Number(alert) || 80,
+            hard_stop: hard,
+          },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              setMoney("");
+              setTokens("");
+              notify.saved();
+            },
+          },
+        );
+      }}
+    >
+      <p className="m-0 text-sm font-medium">{t("add")}</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Select
+          size="xs"
+          label={t("scopeLabel")}
+          value={scope}
+          allowDeselect={false}
+          onChange={(v) => setScope(v ?? "user")}
+          data={scopes.map((s) => ({ value: s, label: t(`scope.${s}`) }))}
+        />
+        {scope === "workspace" ? (
+          <Select
+            size="xs"
+            label={t("workspace")}
+            value={workspace}
+            onChange={setWorkspace}
+            data={managed.map((w) => ({ value: w.id, label: w.name }))}
+          />
+        ) : (
+          <Select
+            size="xs"
+            label={t("periodLabel")}
+            value={period}
+            allowDeselect={false}
+            onChange={(v) => setPeriod(v ?? "month")}
+            data={PERIODS.map((p) => ({ value: p, label: t(`period.${p}`) }))}
+          />
+        )}
+        {scope === "workspace" && (
+          <Select
+            size="xs"
+            label={t("periodLabel")}
+            value={period}
+            allowDeselect={false}
+            onChange={(v) => setPeriod(v ?? "month")}
+            data={PERIODS.map((p) => ({ value: p, label: t(`period.${p}`) }))}
+          />
+        )}
+        <NumberInput
+          size="xs"
+          label={t("moneyLimit", { currency })}
+          min={0}
+          decimalScale={2}
+          value={money}
+          onChange={setMoney}
+          error={errs.limit_micros}
+        />
+        <NumberInput
+          size="xs"
+          label={t("tokenLimit")}
+          min={0}
+          allowDecimal={false}
+          thousandSeparator=" "
+          value={tokens}
+          onChange={setTokens}
+          error={errs.limit_tokens}
+        />
+        <NumberInput
+          size="xs"
+          label={t("alertPercent")}
+          min={1}
+          max={100}
+          suffix=" %"
+          value={alert}
+          onChange={setAlert}
+          error={errs.alert_percent}
+        />
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Switch
+          size="sm"
+          label={t("hardStop")}
+          description={hard ? t("hardHelp") : t("softHelp")}
+          checked={hard}
+          onChange={(e) => setHard(e.currentTarget.checked)}
+        />
+        <Button type="submit" size="compact-sm" ml="auto" disabled={!valid} loading={create.isPending}>
+          {t("create")}
+        </Button>
+      </div>
+      <p className="m-0 text-[11px] text-muted">{t("limitHelp")}</p>
+    </form>
+  );
+}
+
+function UsageTable() {
+  const t = useTranslations("settings.usage");
+  const format = useFormatter();
+  const usage = useUsage(30);
+  const budgets = useBudgets();
+  const totals = useMemo(() => {
+    const rows = usage.data ?? [];
+    return rows.reduce(
+      (a, r) => ({
+        calls: a.calls + r.calls,
+        tokens: a.tokens + r.tokens_in + r.tokens_out,
+        cost: a.cost + r.cost_micros,
+        unpriced: a.unpriced + r.unpriced_calls,
+        estimated: a.estimated + r.estimated_calls,
+      }),
+      { calls: 0, tokens: 0, cost: 0, unpriced: 0, estimated: 0 },
+    );
+  }, [usage.data]);
+  if (!usage.data || !budgets.data) return <Loader color="accent" size="sm" />;
+  const cur = budgets.data.currency;
+
+  return (
+    <Card id="usage-title" title={t("title")} intro={t("intro")}>
+      {usage.data.length === 0 ? (
+        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
+          {t("none")}
+        </p>
+      ) : (
+        <>
+          <dl className="m-0 grid grid-cols-3 gap-3">
+            {[
+              [t("calls"), format.number(totals.calls)],
+              [t("tokens"), format.number(totals.tokens)],
+              [t("cost"), formatMoney(format, totals.cost, cur)],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-xl border border-line px-3 py-2">
+                <dt className="text-[11px] text-muted">{k}</dt>
+                <dd className="m-0 text-sm font-semibold tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-xs" data-testid="usage-table">
+              <thead>
+                <tr className="text-left text-muted">
+                  <th className="py-1.5 pr-3 font-medium">{t("day")}</th>
+                  <th className="py-1.5 pr-3 font-medium">{t("model")}</th>
+                  <th className="py-1.5 pr-3 text-right font-medium">{t("calls")}</th>
+                  <th className="py-1.5 pr-3 text-right font-medium">{t("tokens")}</th>
+                  <th className="py-1.5 text-right font-medium">{t("cost")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {usage.data.map((r) => (
+                  <tr key={`${r.day}-${r.model}`} className="border-t border-line">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">
+                      {format.dateTime(new Date(`${r.day}T00:00:00Z`), {
+                        day: "numeric",
+                        month: "short",
+                        timeZone: "UTC",
+                      })}
+                    </td>
+                    <td className="max-w-[180px] truncate py-1.5 pr-3">{r.model}</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">{format.number(r.calls)}</td>
+                    <td className="py-1.5 pr-3 text-right tabular-nums">
+                      {format.number(r.tokens_in + r.tokens_out)}
+                    </td>
+                    <td className="py-1.5 text-right tabular-nums">
+                      {r.unpriced_calls === r.calls ? t("unknown") : formatMoney(format, r.cost_micros, cur)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {(totals.unpriced > 0 || totals.estimated > 0) && (
+            <p className="m-0 text-[11px] text-muted">
+              {[
+                totals.unpriced > 0 && t("unpricedNote", { count: totals.unpriced }),
+                totals.estimated > 0 && t("estimatedNote", { count: totals.estimated }),
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            </p>
+          )}
+        </>
+      )}
+    </Card>
+  );
+}
+
+function Prices() {
+  const t = useTranslations("settings.prices");
+  const tc = useTranslations();
+  const format = useFormatter();
+  const prices = usePrices();
+  const providers = useProviders();
+  const budgets = useBudgets();
+  const add = useAddPrice();
+  const del = useDeletePrice();
+  const notify = useNotify();
+  const [provider, setProvider] = useState<string | null>(null);
+  const [model, setModel] = useState("");
+  const [input, setInput] = useState<string | number>("");
+  const [output, setOutput] = useState<string | number>("");
+  const [cached, setCached] = useState<string | number>("");
+  const [from, setFrom] = useState("");
+  const [note, setNote] = useState("");
+  const errs = fieldErrors(add.error, tc);
+
+  if (!prices.data || !providers.data || !budgets.data) return <Loader color="accent" size="sm" />;
+  const cur = budgets.data.currency;
+  const label = (id: string) => providers.data.find((p) => p.id === id)?.label ?? "—";
+  const inMicros = input === "" ? null : toMicros(input);
+  const outMicros = output === "" ? null : toMicros(output);
+  const valid = provider && model.trim() && inMicros != null && outMicros != null;
+
+  return (
+    <Card id="prices-title" title={t("title")} intro={t("intro", { currency: cur })}>
+      {prices.data.length === 0 ? (
+        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
+          {t("none")}
+        </p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {prices.data.map((p) => (
+            <li
+              key={p.id}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2"
+              data-testid="price"
+            >
+              <span className="min-w-0 text-sm font-medium">
+                {p.model} <span className="font-normal text-muted">· {label(p.provider_id)}</span>
+              </span>
+              <span className="text-xs text-muted tabular-nums">
+                {t("rates", {
+                  input: formatMoney(format, p.input_per_mtok, p.currency),
+                  output: formatMoney(format, p.output_per_mtok, p.currency),
+                })}
+                {p.cached_input_per_mtok != null &&
+                  ` · ${t("cachedRate", { cached: formatMoney(format, p.cached_input_per_mtok, p.currency) })}`}
+              </span>
+              <span className="text-xs text-muted">
+                {t("since", { date: format.dateTime(new Date(p.effective_from), { dateStyle: "medium" }) })}
+                {p.note && ` · ${p.note}`}
+              </span>
+              <ActionIcon
+                className="ml-auto"
+                variant="subtle"
+                color="gray"
+                aria-label={t("delete", { model: p.model })}
+                loading={del.isPending && del.variables === p.id}
+                onClick={() => del.mutate(p.id, { onError: notify.error })}
+              >
+                <IconTrash size={16} />
+              </ActionIcon>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form
+        className="flex flex-col gap-3 border-t border-line pt-4"
+        aria-label={t("add")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!valid) return;
+          add.mutate(
+            {
+              provider_id: provider,
+              model: model.trim(),
+              input_per_mtok: inMicros,
+              output_per_mtok: outMicros,
+              cached_input_per_mtok: cached === "" ? null : toMicros(cached),
+              effective_from: from ? new Date(`${from}T00:00:00Z`).toISOString() : null,
+              note: note.trim() || null,
+            },
+            {
+              onError: notify.error,
+              onSuccess: () => {
+                setModel("");
+                setInput("");
+                setOutput("");
+                setCached("");
+                setNote("");
+                notify.saved();
+              },
+            },
+          );
+        }}
+      >
+        <p className="m-0 text-sm font-medium">{t("add")}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Select
+            size="xs"
+            label={t("provider")}
+            value={provider}
+            onChange={setProvider}
+            data={providers.data.map((p) => ({ value: p.id, label: p.label }))}
+          />
+          <TextInput
+            size="xs"
+            label={t("model")}
+            value={model}
+            onChange={(e) => setModel(e.currentTarget.value)}
+            error={errs.model}
+          />
+          <NumberInput
+            size="xs"
+            label={t("input", { currency: cur })}
+            min={0}
+            decimalScale={6}
+            value={input}
+            onChange={setInput}
+            error={errs.input_per_mtok}
+          />
+          <NumberInput
+            size="xs"
+            label={t("output", { currency: cur })}
+            min={0}
+            decimalScale={6}
+            value={output}
+            onChange={setOutput}
+            error={errs.output_per_mtok}
+          />
+          <NumberInput
+            size="xs"
+            label={t("cached", { currency: cur })}
+            min={0}
+            decimalScale={6}
+            value={cached}
+            onChange={setCached}
+            error={errs.cached_input_per_mtok}
+          />
+          <TextInput
+            size="xs"
+            type="date"
+            label={t("from")}
+            value={from}
+            onChange={(e) => setFrom(e.currentTarget.value)}
+            error={errs.effective_from}
+          />
+        </div>
+        <TextInput
+          size="xs"
+          label={t("note")}
+          placeholder={t("notePlaceholder")}
+          maxLength={200}
+          value={note}
+          onChange={(e) => setNote(e.currentTarget.value)}
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="m-0 flex-1 text-[11px] text-muted">{t("help")}</p>
+          <Button type="submit" size="compact-sm" disabled={!valid} loading={add.isPending}>
+            {t("save")}
+          </Button>
+        </div>
+      </form>
+    </Card>
+  );
+}

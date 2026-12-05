@@ -21,6 +21,8 @@ pub const MAX_ACTIVE_RUNS: i64 = 5;
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Run {
     pub id: Uuid,
+    pub workspace_id: Uuid,
+    pub agent_id: Uuid,
     pub conversation_id: Uuid,
     pub input_message_id: Option<Uuid>,
     pub status: String,
@@ -53,7 +55,7 @@ impl Run {
     }
 }
 
-const RUN_COLUMNS: &str = "id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
+const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
      tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
      plan, stop_reason, created_at, started_at, finished_at";
 
@@ -657,40 +659,6 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         }
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
     }
-    tx.commit().await.map_err(db_err)?;
-    Ok(())
-}
-
-/// Worker: adds a model call's usage to the run totals and emits a `usage` event.
-pub async fn record_usage(
-    db: &Db,
-    scope: Scope,
-    id: Uuid,
-    model: &str,
-    usage: crate::steps::StepUsage,
-) -> Result<(), Error> {
-    let mut tx = db.scoped(scope).await?;
-    sqlx::query(
-        "UPDATE runs SET model = $2, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,
-             cost_micros = cost_micros + $5 WHERE id = $1",
-    )
-    .bind(id)
-    .bind(model)
-    .bind(usage.tokens_in)
-    .bind(usage.tokens_out)
-    .bind(usage.cost_micros)
-    .execute(&mut *tx)
-    .await
-    .map_err(db_err)?;
-    events::append(
-        &mut tx,
-        scope.tenant_id,
-        id,
-        None,
-        EventType::Usage,
-        json!({ "model": model, "tokens_in": usage.tokens_in, "tokens_out": usage.tokens_out, "cost_micros": usage.cost_micros }),
-    )
-    .await?;
     tx.commit().await.map_err(db_err)?;
     Ok(())
 }

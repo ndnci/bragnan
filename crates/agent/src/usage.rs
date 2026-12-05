@@ -1,0 +1,492 @@
+//! Prices, usage accounting and budget holds (P-003, P-005, P-006; ADR-0010).
+//!
+//! - Prices are entered by people, dated, and never invented. A call's cost uses the price in
+//!   force when it happened; without a known price the cost is unknown (`None`), not zero.
+//! - Every model call writes one `usage_records` row: the provider's reported tokens, or an
+//!   estimate (marked as such) when the provider reports nothing.
+//! - Before a call, [`reserve`] holds its worst-case cost and tokens against every budget that
+//!   applies (instance, workspace, user, agent); the strictest refuses. [`record`] writes the real
+//!   usage, releases the hold and reports the alerts it raised, in one transaction.
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::ids::new_id;
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use serde::Serialize;
+use serde_json::json;
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+use crate::events;
+use crate::protocol::EventType;
+use crate::runs::Run;
+
+/// Rough tokens for a text when a provider reports none (about 4 characters per token).
+pub fn estimate_tokens(chars: usize) -> u64 {
+    chars.div_ceil(4) as u64
+}
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct Price {
+    pub id: Uuid,
+    pub provider_id: Uuid,
+    pub model: String,
+    pub currency: String,
+    /// Millionths of the currency unit per million tokens.
+    pub input_per_mtok: i64,
+    pub output_per_mtok: i64,
+    pub cached_input_per_mtok: Option<i64>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub effective_from: OffsetDateTime,
+    pub note: Option<String>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+}
+
+const PRICE_COLUMNS: &str = "id, provider_id, model, currency, input_per_mtok, output_per_mtok,
+     cached_input_per_mtok, effective_from, note, created_at";
+
+/// Tokens of one model call. `tokens_in` includes cached input; `tokens_out` includes reasoning.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct CallUsage {
+    pub tokens_in: u64,
+    pub tokens_out: u64,
+    pub cached: u64,
+    pub reasoning: u64,
+    pub estimated: bool,
+}
+
+impl Price {
+    /// Cost in millionths of the currency unit, rounded up (never under-reports).
+    pub fn cost(&self, u: &CallUsage) -> i64 {
+        let cached = u.cached.min(u.tokens_in) as i128;
+        let fresh = u.tokens_in as i128 - cached;
+        let cached_rate = self.cached_input_per_mtok.unwrap_or(self.input_per_mtok) as i128;
+        let total = fresh * self.input_per_mtok as i128
+            + cached * cached_rate
+            + u.tokens_out as i128 * self.output_per_mtok as i128;
+        let micros = (total + 999_999) / 1_000_000;
+        micros.clamp(0, i64::MAX as i128) as i64
+    }
+}
+
+pub async fn instance_currency(tx: &mut Tx) -> Result<String, Error> {
+    Ok(sqlx::query_scalar("SELECT currency FROM instance_settings")
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .unwrap_or_else(|| "USD".into()))
+}
+
+/// The price in force for `model` of `provider_id` at `at`.
+pub async fn price_at(
+    tx: &mut Tx,
+    provider_id: Uuid,
+    model: &str,
+    at: OffsetDateTime,
+) -> Result<Option<Price>, Error> {
+    sqlx::query_as::<_, Price>(sqlx::AssertSqlSafe(format!(
+        "SELECT {PRICE_COLUMNS} FROM model_prices
+         WHERE provider_id = $1 AND model = $2 AND effective_from <= $3
+         ORDER BY effective_from DESC, created_at DESC LIMIT 1"
+    )))
+    .bind(provider_id)
+    .bind(model)
+    .bind(at)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+pub async fn list_prices(tx: &mut Tx) -> Result<Vec<Price>, Error> {
+    sqlx::query_as::<_, Price>(sqlx::AssertSqlSafe(format!(
+        "SELECT {PRICE_COLUMNS} FROM model_prices ORDER BY provider_id, model, effective_from DESC LIMIT 1000"
+    )))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+#[derive(Debug, Clone)]
+pub struct NewPrice {
+    pub provider_id: Uuid,
+    pub model: String,
+    pub input_per_mtok: i64,
+    pub output_per_mtok: i64,
+    pub cached_input_per_mtok: Option<i64>,
+    pub effective_from: Option<OffsetDateTime>,
+    pub note: Option<String>,
+}
+
+/// Maximum accepted price: 1,000 currency units per million tokens (catches unit mistakes).
+const MAX_PRICE_MICROS_PER_MTOK: i64 = 1_000_000_000;
+
+fn rls_denied(e: sqlx::Error) -> Error {
+    match e.as_database_error().and_then(|d| d.code()) {
+        Some(code) if code == "42501" => Error::new(
+            ErrorKind::Forbidden,
+            "You cannot change this. Ask an administrator.",
+        ),
+        _ => db_err(e),
+    }
+}
+
+/// Adds a dated price. Prices are in the instance currency (no conversion is ever guessed).
+pub async fn add_price(tx: &mut Tx, scope: Scope, p: NewPrice) -> Result<Price, Error> {
+    let model = p.model.trim();
+    if model.is_empty() || model.chars().count() > 200 {
+        return Err(Error::field("model", "invalid"));
+    }
+    for (field, v) in [
+        ("input_per_mtok", Some(p.input_per_mtok)),
+        ("output_per_mtok", Some(p.output_per_mtok)),
+        ("cached_input_per_mtok", p.cached_input_per_mtok),
+    ] {
+        if let Some(v) = v
+            && !(0..=MAX_PRICE_MICROS_PER_MTOK).contains(&v)
+        {
+            return Err(Error::field(field, "out_of_range"));
+        }
+    }
+    let note = p.note.map(|n| n.trim().to_string()).filter(|n| !n.is_empty());
+    if note.as_ref().is_some_and(|n| n.chars().count() > 200) {
+        return Err(Error::field("note", "too_long"));
+    }
+    let visible: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM model_providers WHERE id = $1)")
+        .bind(p.provider_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if !visible {
+        return Err(Error::not_found());
+    }
+    let currency = instance_currency(tx).await?;
+    sqlx::query_as::<_, Price>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO model_prices (id, tenant_id, provider_id, model, currency, input_per_mtok, output_per_mtok,
+                                   cached_input_per_mtok, effective_from, note, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9, now()), $10, $11) RETURNING {PRICE_COLUMNS}"
+    )))
+    .bind(new_id())
+    .bind(scope.tenant_id)
+    .bind(p.provider_id)
+    .bind(model)
+    .bind(currency)
+    .bind(p.input_per_mtok)
+    .bind(p.output_per_mtok)
+    .bind(p.cached_input_per_mtok)
+    .bind(p.effective_from)
+    .bind(note)
+    .bind(scope.user_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(rls_denied)
+}
+
+pub async fn delete_price(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    let n = sqlx::query("DELETE FROM model_prices WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(rls_denied)?
+        .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    Ok(())
+}
+
+/// A budget that refused a hold, or raised an alert.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct BudgetHit {
+    pub budget_id: Uuid,
+    /// `instance`, `workspace`, `user` or `agent`.
+    pub scope: String,
+    /// `day`, `week`, `month` or `total`.
+    pub period: String,
+    pub limit_micros: Option<i64>,
+    pub limit_tokens: Option<i64>,
+    pub spent_micros: i64,
+    pub spent_tokens: i64,
+}
+
+impl BudgetHit {
+    /// Plain-language reason, for the user and the run's final message.
+    pub fn describe(&self) -> String {
+        let whose = match self.scope.as_str() {
+            "instance" => "this instance's",
+            "workspace" => "this workspace's",
+            "agent" => "your agent's",
+            _ => "your",
+        };
+        let period = match self.period.as_str() {
+            "day" => "daily ",
+            "week" => "weekly ",
+            "month" => "monthly ",
+            _ => "",
+        };
+        format!("{whose} {period}budget is used up")
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Hold {
+    Granted(Uuid),
+    Refused(BudgetHit),
+}
+
+type HitRow = (
+    Option<Uuid>,
+    Option<Uuid>,
+    Option<String>,
+    Option<String>,
+    Option<i64>,
+    Option<i64>,
+    Option<i64>,
+    Option<i64>,
+);
+
+/// Holds the worst-case cost and tokens of a call before making it.
+pub async fn reserve(db: &Db, scope: Scope, run_id: Uuid, micros: i64, tokens: i64) -> Result<Hold, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let row: HitRow = sqlx::query_as(
+        "SELECT reservation_id, budget_id, scope::text, period::text, limit_micros, limit_tokens,
+                spent_micros, spent_tokens
+         FROM budget_reserve($1, $2, $3)",
+    )
+    .bind(run_id)
+    .bind(micros.max(0))
+    .bind(tokens.max(0))
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(match row {
+        (Some(id), ..) => Hold::Granted(id),
+        (None, Some(budget_id), scope, period, limit_micros, limit_tokens, spent_micros, spent_tokens) => {
+            Hold::Refused(BudgetHit {
+                budget_id,
+                scope: scope.unwrap_or_default(),
+                period: period.unwrap_or_default(),
+                limit_micros,
+                limit_tokens,
+                spent_micros: spent_micros.unwrap_or(0),
+                spent_tokens: spent_tokens.unwrap_or(0),
+            })
+        }
+        _ => {
+            return Err(Error::new(
+                ErrorKind::Internal,
+                "budget_reserve returned no decision",
+            ));
+        }
+    })
+}
+
+type AlertRow = (Uuid, String, String, String, Option<i64>, Option<i64>, i64, i64);
+
+/// What [`record`] wrote.
+#[derive(Debug, Clone)]
+pub struct Recorded {
+    pub cost_micros: Option<i64>,
+    pub currency: String,
+    pub alerts: Vec<(String, BudgetHit)>,
+}
+
+pub struct CallRecord<'a> {
+    pub run: &'a Run,
+    pub step_id: Option<Uuid>,
+    pub provider_id: Option<Uuid>,
+    pub model: &'a str,
+    pub usage: CallUsage,
+    pub reservation: Option<Uuid>,
+}
+
+/// Records a call's usage and cost, updates the run's totals, releases its hold and emits `usage`
+/// and any `budget.alert` events, atomically.
+pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let currency = instance_currency(&mut tx).await?;
+    let price = match c.provider_id {
+        Some(p) => price_at(&mut tx, p, c.model, OffsetDateTime::now_utc()).await?,
+        None => None,
+    };
+    let price = price.filter(|p| p.currency == currency);
+    let cost = price.as_ref().map(|p| p.cost(&c.usage));
+    let u = c.usage;
+    sqlx::query(
+        "INSERT INTO usage_records (id, tenant_id, workspace_id, user_id, agent_id, run_id, step_id, provider_id,
+                                    model, tokens_in, tokens_out, cached_tokens, reasoning_tokens, estimated,
+                                    cost_micros, currency, price_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)",
+    )
+    .bind(new_id())
+    .bind(scope.tenant_id)
+    .bind(c.run.workspace_id)
+    .bind(scope.user_id)
+    .bind(c.run.agent_id)
+    .bind(c.run.id)
+    .bind(c.step_id)
+    .bind(c.provider_id)
+    .bind(c.model)
+    .bind(u.tokens_in as i64)
+    .bind(u.tokens_out as i64)
+    .bind(u.cached as i64)
+    .bind(u.reasoning as i64)
+    .bind(u.estimated)
+    .bind(cost)
+    .bind(&currency)
+    .bind(price.as_ref().map(|p| p.id))
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE runs SET model = $2, tokens_in = tokens_in + $3, tokens_out = tokens_out + $4,
+             cost_micros = cost_micros + $5 WHERE id = $1",
+    )
+    .bind(c.run.id)
+    .bind(c.model)
+    .bind(u.tokens_in as i64)
+    .bind(u.tokens_out as i64)
+    .bind(cost.unwrap_or(0))
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        c.run.id,
+        c.step_id,
+        EventType::Usage,
+        json!({ "model": c.model, "tokens_in": u.tokens_in, "tokens_out": u.tokens_out,
+                "cached_tokens": u.cached, "reasoning_tokens": u.reasoning, "estimated": u.estimated,
+                "cost_micros": cost, "currency": currency }),
+    )
+    .await?;
+    let rows: Vec<AlertRow> = sqlx::query_as(
+        "SELECT budget_id, scope::text, period::text, level, limit_micros, limit_tokens, spent_micros, spent_tokens
+         FROM budget_settle($1, $2)",
+    )
+    .bind(c.run.id)
+    .bind(c.reservation)
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let mut alerts = Vec::new();
+    for (budget_id, scope_s, period, level, limit_micros, limit_tokens, spent_micros, spent_tokens) in rows {
+        let hit = BudgetHit {
+            budget_id,
+            scope: scope_s,
+            period,
+            limit_micros,
+            limit_tokens,
+            spent_micros,
+            spent_tokens,
+        };
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            c.run.id,
+            None,
+            EventType::BudgetAlert,
+            json!({ "level": level, "budget": hit, "currency": currency }),
+        )
+        .await?;
+        alerts.push((level, hit));
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Recorded {
+        cost_micros: cost,
+        currency,
+        alerts,
+    })
+}
+
+/// Releases a hold whose call never happened (provider unreachable before any token).
+pub async fn release(db: &Db, scope: Scope, run_id: Uuid, reservation: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("SELECT count(*) FROM budget_settle($1, $2)")
+        .bind(run_id)
+        .bind(reservation)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn price(input: i64, output: i64, cached: Option<i64>) -> Price {
+        Price {
+            id: Uuid::nil(),
+            provider_id: Uuid::nil(),
+            model: "m".into(),
+            currency: "USD".into(),
+            input_per_mtok: input,
+            output_per_mtok: output,
+            cached_input_per_mtok: cached,
+            effective_from: OffsetDateTime::UNIX_EPOCH,
+            note: None,
+            created_at: OffsetDateTime::UNIX_EPOCH,
+        }
+    }
+
+    #[test]
+    fn cost_uses_cached_rate_and_rounds_up() {
+        // $3 / $15 per Mtok, cached $0.30.
+        let p = price(3_000_000, 15_000_000, Some(300_000));
+        let u = CallUsage {
+            tokens_in: 1_000,
+            tokens_out: 500,
+            cached: 400,
+            ..CallUsage::default()
+        };
+        // 600*3 + 400*0.3 + 500*15 = 1800 + 120 + 7500 = 9420 micro-dollars.
+        assert_eq!(p.cost(&u), 9_420);
+        let tiny = CallUsage {
+            tokens_in: 1,
+            ..CallUsage::default()
+        };
+        assert_eq!(p.cost(&tiny), 3);
+        assert_eq!(
+            price(1, 0, None).cost(&tiny),
+            1,
+            "rounded up, never zero for paid usage"
+        );
+        assert_eq!(price(0, 0, None).cost(&u), 0);
+    }
+
+    #[test]
+    fn cached_tokens_never_exceed_input() {
+        let p = price(1_000_000, 0, Some(0));
+        let u = CallUsage {
+            tokens_in: 10,
+            cached: 50,
+            ..CallUsage::default()
+        };
+        assert_eq!(p.cost(&u), 0);
+    }
+
+    #[test]
+    fn estimates_round_up() {
+        assert_eq!(estimate_tokens(0), 0);
+        assert_eq!(estimate_tokens(1), 1);
+        assert_eq!(estimate_tokens(8), 2);
+        assert_eq!(estimate_tokens(9), 3);
+    }
+
+    #[test]
+    fn hits_are_described_plainly() {
+        let hit = BudgetHit {
+            budget_id: Uuid::nil(),
+            scope: "workspace".into(),
+            period: "day".into(),
+            limit_micros: Some(1),
+            limit_tokens: None,
+            spent_micros: 1,
+            spent_tokens: 0,
+        };
+        assert_eq!(hit.describe(), "this workspace's daily budget is used up");
+    }
+}

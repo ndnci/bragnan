@@ -48,6 +48,53 @@
         }
       }
     },
+    "/api/v1/admin/currency": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "setInstanceCurrency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/agent/halt": {
       "put": {
         "tags": [
@@ -295,6 +342,183 @@
         }
       }
     },
+    "/api/v1/budgets": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "listBudgets",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "createBudget",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBudgetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/budgets/{id}": {
+      "delete": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "deleteBudget",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "updateBudget",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetPatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/conversations": {
       "get": {
         "tags": [
@@ -424,6 +648,227 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MeDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/prices": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "listModelPrices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PriceDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "addModelPrice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPriceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/prices/{id}": {
+      "delete": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "deleteModelPrice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/profile": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "setModelProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelProfilesDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/profiles": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "getModelProfiles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelProfilesDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/profiles/{profile}/routes": {
+      "put": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "setModelRoutes",
+        "parameters": [
+          {
+            "name": "profile",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetRoutesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelProfilesDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -1348,6 +1793,43 @@
         }
       }
     },
+    "/api/v1/usage": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "operationId": "getUsage",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "description": "1–366, default 30.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsageDayDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces": {
       "post": {
         "tags": [
@@ -1562,6 +2044,156 @@
           "token": {
             "type": "string",
             "description": "One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`."
+          }
+        }
+      },
+      "BudgetDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "scope",
+          "period",
+          "alert_percent",
+          "hard_stop",
+          "set_by_admin",
+          "spent_micros",
+          "spent_tokens",
+          "period_start",
+          "editable"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "alert_percent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "Whether the caller may change or remove it."
+          },
+          "hard_stop": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Millionths of the instance currency."
+          },
+          "limit_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "period": {
+            "type": "string",
+            "description": "`day`, `week`, `month` (UTC) or `total`."
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope": {
+            "type": "string",
+            "description": "`instance`, `workspace`, `user` or `agent`."
+          },
+          "set_by_admin": {
+            "type": "boolean",
+            "description": "Set by an administrator: only administrators can change it."
+          },
+          "spent_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "spent_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "BudgetPatchRequest": {
+        "type": "object",
+        "properties": {
+          "alert_percent": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "hard_stop": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "`null` removes the money limit."
+          },
+          "limit_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "`null` removes the token limit."
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "BudgetsDto": {
+        "type": "object",
+        "required": [
+          "currency",
+          "budgets"
+        ],
+        "properties": {
+          "budgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BudgetDto"
+            }
+          },
+          "currency": {
+            "type": "string"
           }
         }
       },
@@ -1780,6 +2412,18 @@
           }
         }
       },
+      "CurrencyRequest": {
+        "type": "object",
+        "required": [
+          "currency"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered."
+          }
+        }
+      },
       "DecideApprovalRequest": {
         "type": "object",
         "required": [
@@ -1965,6 +2609,191 @@
           }
         }
       },
+      "ModelProfilesDto": {
+        "type": "object",
+        "required": [
+          "effective",
+          "routes"
+        ],
+        "properties": {
+          "effective": {
+            "type": "string",
+            "description": "The profile used now."
+          },
+          "profile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The user's own choice (`economical`, `balanced`, `performance`, `local_private`); null follows the workspace."
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteDto"
+            },
+            "description": "The user's and their workspaces' ordered models per profile."
+          }
+        }
+      },
+      "NewBudgetRequest": {
+        "type": "object",
+        "required": [
+          "scope",
+          "period"
+        ],
+        "properties": {
+          "alert_percent": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "hard_stop": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "limit_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "period": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Administrators only: put a limit on another user."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "NewPriceRequest": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model",
+          "input_per_mtok",
+          "output_per_mtok"
+        ],
+        "properties": {
+          "cached_input_per_mtok": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "effective_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Defaults to now. A later price replaces an earlier one from its date on."
+          },
+          "input_per_mtok": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "model": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output_per_mtok": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "PriceDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "provider_id",
+          "model",
+          "currency",
+          "input_per_mtok",
+          "output_per_mtok",
+          "effective_from"
+        ],
+        "properties": {
+          "cached_input_per_mtok": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input_per_mtok": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Millionths of the currency unit per million tokens."
+          },
+          "model": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output_per_mtok": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "Problem": {
         "type": "object",
         "required": [
@@ -2109,6 +2938,55 @@
           },
           "status": {
             "type": "string"
+          }
+        }
+      },
+      "RouteDto": {
+        "type": "object",
+        "required": [
+          "profile",
+          "position",
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set for a workspace's shared routes; absent for the user's own."
+          }
+        }
+      },
+      "RouteModel": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -2296,6 +3174,41 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "SetProfileRequest": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null follows the workspace's profile."
+          }
+        }
+      },
+      "SetRoutesRequest": {
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteModel"
+            },
+            "description": "Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set the workspace's shared routes instead of your own (workspace owners and admins)."
           }
         }
       },
@@ -2502,6 +3415,65 @@
           }
         }
       },
+      "UsageDayDto": {
+        "type": "object",
+        "required": [
+          "day",
+          "model",
+          "calls",
+          "tokens_in",
+          "tokens_out",
+          "cached_tokens",
+          "reasoning_tokens",
+          "cost_micros",
+          "unpriced_calls",
+          "estimated_calls"
+        ],
+        "properties": {
+          "cached_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Known costs only; see `unpriced_calls`."
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "estimated_calls": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Calls whose tokens were estimated because the provider reported none."
+          },
+          "model": {
+            "type": "string"
+          },
+          "reasoning_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unpriced_calls": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Calls without a known price (cost unknown, not zero)."
+          }
+        }
+      },
       "UserDto": {
         "type": "object",
         "required": [
@@ -2602,6 +3574,10 @@
     {
       "name": "agent",
       "description": "Tools, permissions, approvals and kill switches"
+    },
+    {
+      "name": "billing",
+      "description": "Model profiles, prices, usage and budgets"
     },
     {
       "name": "providers",

@@ -3,6 +3,7 @@
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
+  IconCoins,
   IconCpu,
   IconDevices,
   IconLogout,
@@ -18,6 +19,7 @@ import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useUi } from "@/lib/store";
+import { BudgetsSettings } from "./BudgetsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 
@@ -35,6 +37,9 @@ export default function SettingsPanel() {
         <Tabs.Tab value="models" leftSection={<IconCpu size={16} />}>
           {t("tabs.models")}
         </Tabs.Tab>
+        <Tabs.Tab value="budgets" leftSection={<IconCoins size={16} />}>
+          {t("tabs.budgets")}
+        </Tabs.Tab>
         <Tabs.Tab value="permissions" leftSection={<IconShieldLock size={16} />}>
           {t("tabs.permissions")}
         </Tabs.Tab>
@@ -50,6 +55,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="models">
         <ModelsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="budgets">
+        <BudgetsSettings />
       </Tabs.Panel>
       <Tabs.Panel value="permissions">
         <PermissionsSettings />

@@ -4,19 +4,22 @@ import { Badge, Button, Loader, SegmentedControl } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
+  IconArrowsExchange,
   IconCheck,
   IconCircle,
   IconCircleDashed,
+  IconCoins,
   IconPlayerPause,
   IconPlayerPlay,
   IconShieldQuestion,
   IconX,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useDecideApproval, usePauseRun, useResumeRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { formatMoney } from "@/lib/money";
 import { type PendingApproval, type RunStep, isTerminal, useRunStream } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 
@@ -38,6 +41,7 @@ export function RunResult({
 }) {
   const t = useTranslations("run");
   const tc = useTranslations();
+  const format = useFormatter();
   const view = useRunStream(runId);
   const qc = useQueryClient();
   const openPanel = useUi((s) => s.openPanel);
@@ -51,7 +55,8 @@ export function RunResult({
     if (done) void qc.invalidateQueries();
   }, [done, qc]);
 
-  const needsModels = view.error && ["no_model_provider", "no_model_selected"].includes(view.error.code);
+  const needsModels =
+    view.error && ["no_model_provider", "no_model_selected", "no_local_model"].includes(view.error.code);
   const pending = view.approvals.filter((a) => a.status === "pending");
   const onError = (e: unknown) =>
     notifications.show({
@@ -139,6 +144,28 @@ export function RunResult({
           ))}
         </ul>
       )}
+      {(view.fallbacks.length > 0 || view.budgets.length > 0) && (
+        <ul className="m-0 flex shrink-0 list-none flex-col gap-1.5 p-0" data-testid="run-notices">
+          {view.fallbacks.map((f, i) => (
+            <li key={`f${i}`} className="flex items-start gap-2 text-xs text-muted">
+              <IconArrowsExchange size={14} className="mt-px shrink-0 text-warn" aria-hidden="true" />
+              {t("fallback", { from: f.fromModel, to: f.toModel, provider: f.toProvider })}
+            </li>
+          ))}
+          {view.budgets.map((b, i) => (
+            <li
+              key={`b${i}`}
+              className={`flex items-start gap-2 text-xs ${b.level === "exceeded" ? "text-danger" : "text-muted"}`}
+            >
+              <IconCoins size={14} className="mt-px shrink-0 text-warn" aria-hidden="true" />
+              {t(b.level === "exceeded" ? "budgetExceeded" : "budgetAlert", {
+                scope: t(`budgetScope.${b.scope}`),
+                period: t(`budgetPeriod.${b.period}`),
+              })}
+            </li>
+          ))}
+        </ul>
+      )}
       {view.phase === "paused" && <p className="m-0 shrink-0 text-xs text-muted">{t("paused")}</p>}
       <div className="shrink-0">
         <p className="m-0 mb-1.5 text-xs font-medium text-accent">{t("agent", { name: agentName })}</p>
@@ -170,6 +197,11 @@ export function RunResult({
       {done && view.model && view.phase === "succeeded" && (
         <p className="m-0 shrink-0 text-[11px] text-muted">
           {t("usage", { model: view.model, tokens: view.tokens })}
+          {view.currency && !view.costUnknown && (
+            <> · {formatMoney(format, view.costMicros, view.currency)}</>
+          )}
+          {view.costUnknown && <> · {t("costUnknown")}</>}
+          {view.estimated && <> · {t("estimated")}</>}
         </p>
       )}
     </section>

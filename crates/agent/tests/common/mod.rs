@@ -1,0 +1,80 @@
+#![allow(dead_code, clippy::unwrap_used, clippy::expect_used)]
+//! Fixtures shared by the agent integration tests.
+
+use std::sync::Arc;
+
+use bragnan_agent::runs::{self, RunJob, StartRun};
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_vault::{Envelope, Keyring};
+use uuid::Uuid;
+
+/// A user with a personal workspace and an agent named Nova.
+pub async fn seed(db: &Db, tenant: Uuid, email: &str, admin: bool) -> Scope {
+    let (user, ws, agent) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+    let pool = db.system();
+    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't') ON CONFLICT DO NOTHING")
+        .bind(tenant)
+        .execute(pool)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'Ada', $4)")
+        .bind(user)
+        .bind(tenant)
+        .bind(email)
+        .bind(admin)
+        .execute(pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
+    )
+    .bind(ws)
+    .bind(tenant)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(tenant)
+    .bind(ws)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')")
+        .bind(agent)
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .execute(pool)
+        .await
+        .unwrap();
+    Scope {
+        tenant_id: tenant,
+        user_id: user,
+    }
+}
+
+pub fn env() -> Envelope {
+    Envelope::new(Arc::new(Keyring::from_key(1, [3u8; 32])))
+}
+
+pub async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
+    let (run, _) = runs::start(
+        db,
+        scope,
+        StartRun {
+            text: text.into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    RunJob {
+        run_id: run.id,
+        tenant_id: scope.tenant_id,
+        user_id: scope.user_id,
+    }
+}

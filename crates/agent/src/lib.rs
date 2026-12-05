@@ -9,16 +9,19 @@
 //!   whether a call may run (ADR-0009).
 
 pub mod approvals;
+pub mod budgets;
 pub mod events;
 pub mod executor;
 pub mod hub;
 pub mod policy;
 pub mod protocol;
 pub mod providers;
+pub mod routing;
 pub mod runs;
 pub mod steps;
 pub mod tools;
 pub mod turns;
+pub mod usage;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";

@@ -699,3 +699,127 @@ async fn permissions_kill_switches_and_run_controls() {
     .await;
     assert_eq!(b["instance_halted"], false);
 }
+
+#[tokio::test]
+async fn profiles_prices_budgets_and_usage() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Option<Value>| {
+        Request::builder()
+            .method(method)
+            .uri(uri)
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(body.map_or_else(Body::empty, |v| Body::from(v.to_string())))
+            .unwrap()
+    };
+
+    let (s, _, p) = call(&app, send("GET", "/api/v1/models/profiles", None)).await;
+    assert_eq!(s, StatusCode::OK, "{p}");
+    assert_eq!(
+        (p["profile"].clone(), p["effective"].clone()),
+        (Value::Null, json!("balanced"))
+    );
+    let (s, _, p) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/models/profile",
+            Some(json!({"profile": "economical"})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{p}");
+    assert_eq!(p["effective"], "economical");
+    let (s, _, _) = call(
+        &app,
+        send("PUT", "/api/v1/models/profile", Some(json!({"profile": "free"}))),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    // Prices need a provider the caller manages (the offline model is available in test mode).
+    let (s, _, prov) = call(
+        &app,
+        send("POST", "/api/v1/providers", Some(json!({"kind": "fake"}))),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{prov}");
+    let pid = prov["id"].as_str().unwrap();
+    let (s, _, price) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/models/prices",
+            Some(json!({"provider_id": pid, "model": "bragnan-offline-echo", "input_per_mtok": 500000, "output_per_mtok": 1500000})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{price}");
+    assert_eq!(price["currency"], "USD");
+    let (s, _, _) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/models/profiles/balanced/routes",
+            Some(json!({"models": [{"provider_id": pid, "model": "bragnan-offline-echo"}]})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+
+    let (s, _, b) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/budgets",
+            Some(
+                json!({"scope": "user", "period": "month", "limit_micros": 10000000, "limit_tokens": 100000}),
+            ),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{b}");
+    assert_eq!(b["currency"], "USD");
+    let budget = &b["budgets"][0];
+    assert_eq!(budget["editable"], true);
+    let id = budget["id"].as_str().unwrap();
+    let (s, _, b) = call(
+        &app,
+        send(
+            "PATCH",
+            &format!("/api/v1/budgets/{id}"),
+            Some(json!({"limit_tokens": null})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert!(b["budgets"][0]["limit_tokens"].is_null());
+    let (s, _, _) = call(
+        &app,
+        send(
+            "PATCH",
+            &format!("/api/v1/budgets/{id}"),
+            Some(json!({"limit_micros": null})),
+        ),
+    )
+    .await;
+    assert_eq!(
+        s,
+        StatusCode::UNPROCESSABLE_ENTITY,
+        "a budget needs at least one limit"
+    );
+
+    let (s, _, u) = call(&app, send("GET", "/api/v1/usage?days=7", None)).await;
+    assert_eq!((s, u), (StatusCode::OK, json!([])));
+    let (s, _, b) = call(
+        &app,
+        send("PUT", "/api/v1/admin/currency", Some(json!({"currency": "eur"}))),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert_eq!(b["currency"], "EUR");
+    let (s, _, _) = call(&app, send("DELETE", &format!("/api/v1/budgets/{id}"), None)).await;
+    assert_eq!(s, StatusCode::OK);
+}

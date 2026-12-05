@@ -1,5 +1,6 @@
-//! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens and finished jobs
-//! past their retention period. Idempotent by construction (pure deletes by age).
+//! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
+//! their retention period and budget holds left behind by interrupted runs (they expire after 15
+//! minutes and no longer count; this only removes the rows). Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -43,7 +44,12 @@ impl Handler for Purge {
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?
             .rows_affected();
-            tracing::info!(sessions, tokens, jobs, "maintenance purge done");
+            let holds = sqlx::query("DELETE FROM budget_reservations WHERE expires_at <= now()")
+                .execute(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?
+                .rows_affected();
+            tracing::info!(sessions, tokens, jobs, holds, "maintenance purge done");
             Ok(())
         })
     }

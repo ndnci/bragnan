@@ -150,6 +150,54 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("budgets: model order, a price, a spending limit and the cost of a run", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Models" }).click();
+  const profile = page.getByRole("region", { name: "Model profile" });
+  await profile.getByRole("button", { name: "Add a model" }).click();
+  await profile.getByRole("combobox", { name: "Provider 1" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await profile.getByRole("combobox", { name: "Model 1" }).fill("bragnan-offline-echo");
+  await profile.getByRole("button", { name: "Save order" }).click();
+  await expect(page.getByText("Saved").first()).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Add a fallback" })).toBeVisible();
+  await profile.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/settings-profile.png" });
+
+  await page.getByRole("tab", { name: "Usage & budgets" }).click();
+  // Runs so far had no price: their cost is unknown, never zero.
+  await expect(page.getByTestId("usage-table")).toBeVisible();
+  await expect(page.getByText(/no known price/)).toBeVisible();
+  const prices = page.getByRole("form", { name: "New price" });
+  await prices.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await prices.getByRole("textbox", { name: "Model" }).fill("bragnan-offline-echo");
+  await prices.getByRole("textbox", { name: "Input (USD / M tokens)" }).fill("1");
+  await prices.getByRole("textbox", { name: "Output (USD / M tokens)" }).fill("2");
+  await prices.getByRole("button", { name: "Add price" }).click();
+  await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
+
+  const limit = page.getByRole("form", { name: "New limit" });
+  await limit.getByRole("textbox", { name: "Amount (USD)" }).fill("5");
+  await limit.getByRole("button", { name: "Add limit" }).click();
+  const budget = page.getByTestId("budget");
+  await expect(budget).toContainText("You · Monthly");
+  await expect(budget).toContainText("of $5.00");
+  await page.getByRole("region", { name: "Spending limits" }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/settings-budgets.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A priced run shows its cost.
+  await page.getByRole("textbox", { name: "Message your agent" }).fill("How much does this cost?");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByText(/bragnan-offline-echo · \d+ tokens · \$0\.\d{4}/)).toBeVisible({
+    timeout: 30_000,
+  });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/run-cost.png" });
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

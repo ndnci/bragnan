@@ -14,3 +14,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0007](0007-demo-and-fake-providers.md) | Fake providers restricted to test and demo modes | Accepted |
 | [0008](0008-commercial-cloud-boundary.md) | Boundary with the private commercial cloud | Accepted |
 | [0009](0009-tools-policy-and-agent-loop.md) | Agent tools, permission policy and the bounded agent loop | Accepted |
+| [0010](0010-model-profiles-usage-and-budgets.md) | Model profiles, usage accounting and budgets | Accepted |

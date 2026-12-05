@@ -147,6 +147,12 @@ pub enum EventType {
     ApprovalRequested,
     #[serde(rename = "approval.resolved")]
     ApprovalResolved,
+    /// A model failed before answering and the next model of the profile took over.
+    #[serde(rename = "model.fallback")]
+    ModelFallback,
+    /// A budget reached its alert threshold or its limit.
+    #[serde(rename = "budget.alert")]
+    BudgetAlert,
 }
 
 impl EventType {
@@ -160,6 +166,8 @@ impl EventType {
             EventType::PlanUpdated => "plan.updated",
             EventType::ApprovalRequested => "approval.requested",
             EventType::ApprovalResolved => "approval.resolved",
+            EventType::ModelFallback => "model.fallback",
+            EventType::BudgetAlert => "budget.alert",
         }
     }
 }

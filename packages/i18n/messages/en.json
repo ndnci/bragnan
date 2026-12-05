@@ -135,7 +135,8 @@
       "agent": "Agent",
       "sessions": "Devices",
       "models": "Models",
-      "permissions": "Permissions"
+      "permissions": "Permissions",
+      "budgets": "Usage & budgets"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -233,6 +234,114 @@
       "remembered": "Allowed from one of your answers.",
       "rememberedUntil": "Allowed from one of your answers until {date}.",
       "instancePaused": "Paused"
+    },
+    "profiles": {
+      "title": "Model profile",
+      "intro": "Choose how your agent balances cost, speed and quality, and which models it uses in which order.",
+      "profile": "Your profile",
+      "inherit": "Follow the workspace ({profile})",
+      "names": {
+        "economical": "Economical",
+        "balanced": "Balanced",
+        "performance": "Performance",
+        "local_private": "Private (local only)"
+      },
+      "help": {
+        "economical": "Prefers the cheapest models that do the job.",
+        "balanced": "A sensible default between cost and quality.",
+        "performance": "Uses the most capable models, at a higher cost.",
+        "local_private": "Only models on this machine or your local network. Nothing leaves your infrastructure."
+      },
+      "modelsFor": "Models for",
+      "none": "No models chosen: the default provider’s model is used.",
+      "noneLocal": "No models chosen: the default provider is used only if it is local.",
+      "primary": "First",
+      "fallback": "Fallback {n}",
+      "provider": "Provider {n}",
+      "model": "Model {n}",
+      "chooseProvider": "Provider",
+      "chooseModel": "Model",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove",
+      "fallbackHelp": "A fallback is only tried when the model before it fails before answering. You are told each time.",
+      "addModel": "Add a model",
+      "addFallback": "Add a fallback",
+      "save": "Save order"
+    },
+    "budgets": {
+      "title": "Spending limits",
+      "intro": "Limits in money and/or tokens. A hard limit stops the agent; a soft one only warns you.",
+      "currency": "Currency",
+      "saveCurrency": "Change currency",
+      "currencyHelp": "ISO code (EUR, USD…). Prices and limits are not converted: re-enter them in the new currency.",
+      "none": "No spending limit yet.",
+      "label": "{scope} · {period}",
+      "scope": {
+        "instance": "Whole instance",
+        "workspace": "Workspace",
+        "user": "You",
+        "agent": "Your agent"
+      },
+      "period": {
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly",
+        "total": "Total"
+      },
+      "hard": "Hard",
+      "soft": "Soft",
+      "byAdmin": "Set by an administrator",
+      "hardStop": "Stop when reached",
+      "delete": "Delete this limit",
+      "progress": "Share of the limit used",
+      "spentOf": "{spent} of {limit}",
+      "tokensOf": "{spent} of {limit} tokens",
+      "alertAt": "alert at {percent}%",
+      "add": "New limit",
+      "scopeLabel": "Applies to",
+      "workspace": "Workspace",
+      "periodLabel": "Period",
+      "moneyLimit": "Amount ({currency})",
+      "tokenLimit": "Tokens",
+      "alertPercent": "Alert at",
+      "hardHelp": "The agent stops and tells you why.",
+      "softHelp": "You are warned; work continues.",
+      "create": "Add limit",
+      "limitHelp": "Set an amount, a number of tokens, or both. Periods follow UTC. Models without a known price only count towards token limits."
+    },
+    "usage": {
+      "title": "Usage, last 30 days",
+      "intro": "Every model call, by day and model. Costs come from the prices below.",
+      "none": "No usage yet.",
+      "calls": "Calls",
+      "tokens": "Tokens",
+      "cost": "Cost",
+      "day": "Day",
+      "model": "Model",
+      "unknown": "unknown",
+      "unpricedNote": "{count, plural, one {# call has} other {# calls have}} no known price: their cost is unknown, not zero.",
+      "estimatedNote": "{count, plural, one {# call was} other {# calls were}} estimated because the provider reported no token counts."
+    },
+    "prices": {
+      "title": "Model prices",
+      "intro": "Prices you enter, per million tokens in {currency}. Bragnan never guesses a price: without one, the cost stays unknown.",
+      "none": "No prices yet.",
+      "rates": "in {input} · out {output}",
+      "cachedRate": "cached {cached}",
+      "since": "since {date}",
+      "delete": "Delete the price of {model}",
+      "add": "New price",
+      "provider": "Provider",
+      "model": "Model",
+      "input": "Input ({currency} / M tokens)",
+      "output": "Output ({currency} / M tokens)",
+      "cached": "Cached input (optional)",
+      "from": "Effective from",
+      "note": "Source (optional)",
+      "notePlaceholder": "e.g. provider price page, checked today",
+      "help": "A new price applies from its date; older usage keeps the price it had.",
+      "save": "Add price"
     }
   },
   "guide": {
@@ -272,7 +381,22 @@
       "invalid": "This value is not valid.",
       "unsupported": "This option is not supported.",
       "contains_email": "Don’t include your email in your password.",
-      "too_repetitive": "This password is too repetitive."
+      "too_repetitive": "This password is too repetitive.",
+      "duplicate": "Listed twice.",
+      "invalid_model": "Choose a valid model.",
+      "not_local": "Private mode only accepts local models.",
+      "out_of_range": "Value out of range.",
+      "range": "Value out of range.",
+      "too_many": "Too many items.",
+      "too_large": "Too large.",
+      "length": "Wrong length.",
+      "contains_secret": "Looks like a secret: store it in the vault instead.",
+      "critical_requires_approval": "Critical actions always need your approval.",
+      "local_requires_admin": "Only an administrator can allow local addresses.",
+      "not_allowed": "Not allowed.",
+      "object_required": "Must be an object.",
+      "self": "You cannot do this to yourself.",
+      "shared_only": "Only shared providers can be used here."
     }
   },
   "run": {
@@ -319,6 +443,23 @@
       "everyTime": "Critical actions ask every time.",
       "approve": "Allow",
       "deny": "Refuse"
-    }
+    },
+    "fallback": "{from} did not answer; switched to {to} ({provider}).",
+    "budgetAlert": "Spending alert: {scope}, {period} limit nearly reached.",
+    "budgetExceeded": "Spending limit reached: {scope}, {period}.",
+    "budgetScope": {
+      "instance": "instance",
+      "workspace": "workspace",
+      "user": "you",
+      "agent": "your agent"
+    },
+    "budgetPeriod": {
+      "day": "daily",
+      "week": "weekly",
+      "month": "monthly",
+      "total": "total"
+    },
+    "costUnknown": "cost unknown",
+    "estimated": "estimated"
   }
 }

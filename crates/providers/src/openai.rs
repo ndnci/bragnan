@@ -251,6 +251,10 @@ impl Decoder for ChunkDecoder {
                     .pointer("/prompt_tokens_details/cached_tokens")
                     .and_then(Value::as_u64)
                     .unwrap_or(0),
+                reasoning_tokens: u
+                    .pointer("/completion_tokens_details/reasoning_tokens")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0),
             }));
         }
         Ok(out)
@@ -431,14 +435,15 @@ mod tests {
         );
         let e = feed(
             &mut d,
-            r#"{"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":4}}}"#,
+            r#"{"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":4},"completion_tokens_details":{"reasoning_tokens":1}}}"#,
         );
         assert_eq!(
             e,
             vec![ChatEvent::Usage(Usage {
                 input_tokens: 12,
                 output_tokens: 3,
-                cached_input_tokens: 4
+                cached_input_tokens: 4,
+                reasoning_tokens: 1
             })]
         );
         assert!(feed(&mut d, "[DONE]").is_empty());

@@ -216,3 +216,29 @@ async fn missing_identity_denies_everything() {
         .expect("count");
     assert_eq!(n, 0, "no identity set => no rows");
 }
+
+#[tokio::test]
+async fn users_cannot_grant_themselves_privileges() {
+    let db = fresh_db().await;
+    let f = seed_user(&db, Uuid::now_v7(), "mallory@example.test").await;
+    let (tenant, user) = (f.tenant, f.user);
+    let scope = Scope {
+        tenant_id: tenant,
+        user_id: user,
+    };
+    let mut tx = db.scoped(scope).await.unwrap();
+    let err = sqlx::query("UPDATE users SET is_instance_admin = true WHERE id = $1")
+        .bind(user)
+        .execute(&mut *tx)
+        .await
+        .unwrap_err();
+    assert!(err.to_string().contains("permission denied"), "{err}");
+    drop(tx);
+    let mut tx = db.scoped(scope).await.unwrap();
+    let ok = sqlx::query("UPDATE users SET display_name = 'Ada L.' WHERE id = $1")
+        .bind(user)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(ok.rows_affected(), 1);
+}

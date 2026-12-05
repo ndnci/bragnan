@@ -154,6 +154,7 @@ impl Decoder for EventDecoder {
                     input_tokens: input + cached,
                     output_tokens: 0,
                     cached_input_tokens: cached,
+                    reasoning_tokens: 0,
                 })]
             }
             "content_block_start" => {
@@ -205,6 +206,7 @@ impl Decoder for EventDecoder {
                         input_tokens: 0,
                         output_tokens: o,
                         cached_input_tokens: 0,
+                        reasoning_tokens: 0,
                     }));
                 }
                 if let Some(r) = v.pointer("/delta/stop_reason").and_then(Value::as_str) {
@@ -300,7 +302,8 @@ mod tests {
             vec![ChatEvent::Usage(Usage {
                 input_tokens: 15,
                 output_tokens: 0,
-                cached_input_tokens: 5
+                cached_input_tokens: 5,
+                reasoning_tokens: 0
             })]
         );
         let delta = r#"{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hi"}}"#;

@@ -20,6 +20,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/currency": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setInstanceCurrency"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/agent/halt": {
         parameters: {
             query?: never;
@@ -132,6 +148,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/budgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listBudgets"];
+        put?: never;
+        post: operations["createBudget"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/budgets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteBudget"];
+        options?: never;
+        head?: never;
+        patch: operations["updateBudget"];
+        trace?: never;
+    };
     "/api/v1/conversations": {
         parameters: {
             query?: never;
@@ -178,6 +226,86 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["update_me"];
+        trace?: never;
+    };
+    "/api/v1/models/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listModelPrices"];
+        put?: never;
+        post: operations["addModelPrice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/prices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteModelPrice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setModelProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getModelProfiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profiles/{profile}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setModelRoutes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/providers": {
@@ -441,6 +569,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces": {
         parameters: {
             query?: never;
@@ -537,6 +681,60 @@ export interface components {
             /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
             token: string;
         };
+        BudgetDto: {
+            /** Format: uuid */
+            agent_id?: string | null;
+            /** Format: int32 */
+            alert_percent: number;
+            /** @description Whether the caller may change or remove it. */
+            editable: boolean;
+            hard_stop: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the instance currency.
+             */
+            limit_micros?: number | null;
+            /** Format: int64 */
+            limit_tokens?: number | null;
+            /** @description `day`, `week`, `month` (UTC) or `total`. */
+            period: string;
+            /** Format: date-time */
+            period_start: string;
+            /** @description `instance`, `workspace`, `user` or `agent`. */
+            scope: string;
+            /** @description Set by an administrator: only administrators can change it. */
+            set_by_admin: boolean;
+            /** Format: int64 */
+            spent_micros: number;
+            /** Format: int64 */
+            spent_tokens: number;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        BudgetPatchRequest: {
+            /** Format: int32 */
+            alert_percent?: number | null;
+            hard_stop?: boolean | null;
+            /**
+             * Format: int64
+             * @description `null` removes the money limit.
+             */
+            limit_micros?: number | null;
+            /**
+             * Format: int64
+             * @description `null` removes the token limit.
+             */
+            limit_tokens?: number | null;
+            period?: string | null;
+        };
+        BudgetsDto: {
+            budgets: components["schemas"]["BudgetDto"][];
+            currency: string;
+        };
         /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
         CapabilitiesDto: {
             chat: boolean;
@@ -604,6 +802,10 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        CurrencyRequest: {
+            /** @description ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered. */
+            currency: string;
+        };
         DecideApprovalRequest: {
             approve: boolean;
             /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
@@ -656,6 +858,69 @@ export interface components {
             display_name?: string | null;
             id: string;
         };
+        ModelProfilesDto: {
+            /** @description The profile used now. */
+            effective: string;
+            /** @description The user's own choice (`economical`, `balanced`, `performance`, `local_private`); null follows the workspace. */
+            profile?: string | null;
+            /** @description The user's and their workspaces' ordered models per profile. */
+            routes: components["schemas"]["RouteDto"][];
+        };
+        NewBudgetRequest: {
+            /** Format: int32 */
+            alert_percent?: number | null;
+            hard_stop?: boolean | null;
+            /** Format: int64 */
+            limit_micros?: number | null;
+            /** Format: int64 */
+            limit_tokens?: number | null;
+            period: string;
+            scope: string;
+            /**
+             * Format: uuid
+             * @description Administrators only: put a limit on another user.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        NewPriceRequest: {
+            /** Format: int64 */
+            cached_input_per_mtok?: number | null;
+            /**
+             * Format: date-time
+             * @description Defaults to now. A later price replaces an earlier one from its date on.
+             */
+            effective_from?: string | null;
+            /** Format: int64 */
+            input_per_mtok: number;
+            model: string;
+            note?: string | null;
+            /** Format: int64 */
+            output_per_mtok: number;
+            /** Format: uuid */
+            provider_id: string;
+        };
+        PriceDto: {
+            /** Format: int64 */
+            cached_input_per_mtok?: number | null;
+            currency: string;
+            /** Format: date-time */
+            effective_from: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the currency unit per million tokens.
+             */
+            input_per_mtok: number;
+            model: string;
+            note?: string | null;
+            /** Format: int64 */
+            output_per_mtok: number;
+            /** Format: uuid */
+            provider_id: string;
+        };
         Problem: {
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
@@ -696,6 +961,24 @@ export interface components {
             database: string;
             migrations: string;
             status: string;
+        };
+        RouteDto: {
+            model: string;
+            /** Format: int32 */
+            position: number;
+            profile: string;
+            /** Format: uuid */
+            provider_id: string;
+            /**
+             * Format: uuid
+             * @description Set for a workspace's shared routes; absent for the user's own.
+             */
+            workspace_id?: string | null;
+        };
+        RouteModel: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
         };
         RunDto: {
             cancel_requested: boolean;
@@ -766,6 +1049,19 @@ export interface components {
             last_seen_at: string;
             user_agent?: string | null;
         };
+        SetProfileRequest: {
+            /** @description Null follows the workspace's profile. */
+            profile?: string | null;
+        };
+        SetRoutesRequest: {
+            /** @description Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile. */
+            models: components["schemas"]["RouteModel"][];
+            /**
+             * Format: uuid
+             * @description Set the workspace's shared routes instead of your own (workspace owners and admins).
+             */
+            workspace_id?: string | null;
+        };
         SetToolPolicyRequest: {
             /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
             decision: string;
@@ -821,6 +1117,36 @@ export interface components {
             is_default?: boolean | null;
             label?: string | null;
         };
+        UsageDayDto: {
+            /** Format: int64 */
+            cached_tokens: number;
+            /** Format: int64 */
+            calls: number;
+            /**
+             * Format: int64
+             * @description Known costs only; see `unpriced_calls`.
+             */
+            cost_micros: number;
+            /** Format: date */
+            day: string;
+            /**
+             * Format: int64
+             * @description Calls whose tokens were estimated because the provider reported none.
+             */
+            estimated_calls: number;
+            model: string;
+            /** Format: int64 */
+            reasoning_tokens: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /**
+             * Format: int64
+             * @description Calls without a known price (cost unknown, not zero).
+             */
+            unpriced_calls: number;
+        };
         UserDto: {
             display_name: string;
             email: string;
@@ -873,6 +1199,45 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceCurrency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrencyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1091,6 +1456,150 @@ export interface operations {
             };
         };
     };
+    listBudgets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+        };
+    };
+    createBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBudgetRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listConversations: {
         parameters: {
             query?: {
@@ -1181,6 +1690,190 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listModelPrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceDto"][];
+                };
+            };
+        };
+    };
+    addModelPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPriceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteModelPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setModelProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetProfileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getModelProfiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+        };
+    };
+    setModelRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRoutesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             422: {
@@ -1862,6 +2555,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getUsage: {
+        parameters: {
+            query?: {
+                /** @description 1–366, default 30. */
+                days?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageDayDto"][];
                 };
             };
         };

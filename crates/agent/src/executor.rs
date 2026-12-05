@@ -18,6 +18,7 @@
 //! run parks in `waiting_user`; the user's answer (or its expiry) schedules the run again.
 
 use std::collections::{BTreeSet, HashMap};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use bragnan_core::config::Mode;
@@ -36,12 +37,13 @@ use tokio_util::sync::CancellationToken;
 
 use crate::approvals;
 use crate::policy::{self, Decision};
-use crate::protocol::{RunStatus, StepKind, StepStatus};
+use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::runs::{self, Outcome, Run, RunJob};
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tools::builtin::{DELEGATE, UPDATE_PLAN};
 use crate::tools::{Effect, Registry, ToolCtx, ToolDef, ToolError};
-use crate::{RUN_JOB_KIND, events, providers, turns};
+use crate::usage::{self, CallRecord, CallUsage, Hold};
+use crate::{RUN_JOB_KIND, events, providers, routing, turns};
 
 /// History sent to the model, newest first, until this many characters.
 const HISTORY_CHAR_BUDGET: usize = 48_000;
@@ -262,64 +264,87 @@ async fn fail(db: &Db, scope: Scope, run_id: uuid::Uuid, code: &str, message: &s
     .map_err(retry)
 }
 
-type Resolved = Result<(Box<dyn ChatProvider>, String), (String, String)>;
+/// One model the run may use, in the profile's order (ADR-0010).
+pub struct Candidate {
+    pub provider: Box<dyn ChatProvider>,
+    pub model: String,
+    /// `None` for the offline model of test/demo mode.
+    pub provider_id: Option<uuid::Uuid>,
+    pub label: String,
+}
 
-/// Resolves the model to use: the user's provider, or the offline model in test/demo mode.
-async fn resolve_provider(db: &Db, env: &Envelope, mode: Mode, scope: Scope) -> Result<Resolved, JobError> {
-    let resolved = {
-        let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let row = providers::resolve(&mut tx).await.map_err(retry)?;
-        match row {
-            Some(r) => Some(
-                providers::config(&mut tx, env, scope, r.id)
-                    .await
-                    .map_err(retry)?,
-            ),
-            None => None,
-        }
+type Resolved = Result<Vec<Candidate>, (String, String)>;
+
+async fn resolve_provider(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    scope: Scope,
+    workspace_id: uuid::Uuid,
+) -> Result<Resolved, JobError> {
+    let mut tx = db.scoped(scope).await.map_err(retry)?;
+    let (_profile, choices) = routing::choices(&mut tx, scope, workspace_id)
+        .await
+        .map_err(retry)?;
+    let choices = match choices {
+        Err(no) => return Ok(Err((no.code.into(), no.message.into()))),
+        Ok(c) => c,
     };
-    let (cfg, model) = match resolved {
-        Some((row, cfg)) => {
-            let model = row.default_model.clone().or_else(|| {
-                row.models
-                    .as_ref()?
-                    .as_array()?
-                    .first()?
-                    .get("id")?
-                    .as_str()
-                    .map(str::to_string)
-            });
-            let Some(model) = model else {
-                return Ok(Err((
-                    "no_model_selected".into(),
-                    "Choose a model for your provider in Settings → Models.".into(),
-                )));
-            };
-            (cfg, model)
-        }
-        None if mode.allows_fake_providers() => (
-            ProviderConfig {
-                kind: ProviderKind::Fake,
-                base_url: None,
-                api_key: None,
-                allow_private: false,
-            },
-            bragnan_providers::fake::MODEL.to_string(),
-        ),
-        None => {
+    let Some(choices) = choices else {
+        tx.commit().await.map_err(retry_db)?;
+        if !mode.allows_fake_providers() {
             return Ok(Err((
                 "no_model_provider".into(),
                 "No AI model is connected yet. Add a provider in Settings → Models.".into(),
             )));
         }
+        let cfg = ProviderConfig {
+            kind: ProviderKind::Fake,
+            base_url: None,
+            api_key: None,
+            allow_private: false,
+        };
+        return Ok(match build(cfg, mode) {
+            Ok(p) => Ok(vec![Candidate {
+                provider: p,
+                model: bragnan_providers::fake::MODEL.to_string(),
+                provider_id: None,
+                label: "Offline test model".into(),
+            }]),
+            Err(e) => Err((e.kind.code().into(), e.message)),
+        });
     };
-    Ok(match build(cfg, mode) {
-        Ok(p) => Ok((p, model)),
-        Err(e) => Err((
-            e.kind.code().into(),
-            format!("The model provider is misconfigured: {}", e.message),
-        )),
-    })
+    let mut out = Vec::new();
+    let mut first_err = None;
+    for c in choices {
+        let (_, cfg) = providers::config(&mut tx, env, scope, c.provider.id)
+            .await
+            .map_err(retry)?;
+        match build(cfg, mode) {
+            Ok(p) => out.push(Candidate {
+                provider: p,
+                model: c.model,
+                provider_id: Some(c.provider.id),
+                label: c.provider.label,
+            }),
+            Err(e) => {
+                first_err.get_or_insert((
+                    e.kind.code().to_string(),
+                    format!("The model provider is misconfigured: {}", e.message),
+                ));
+            }
+        }
+    }
+    tx.commit().await.map_err(retry_db)?;
+    if out.is_empty() {
+        return Ok(Err(first_err.unwrap_or_else(|| {
+            (
+                "no_model_provider".into(),
+                "No AI model is connected yet. Add a provider in Settings → Models.".into(),
+            )
+        })));
+    }
+    Ok(Ok(out))
 }
 
 pub async fn execute(
@@ -349,12 +374,13 @@ pub async fn execute(
         return fail(db, scope, run.id, "agent_halted", reason).await;
     }
 
-    let (provider, model) = match resolve_provider(db, env, mode, scope).await? {
-        Ok(p) => p,
+    let candidates = match resolve_provider(db, env, mode, scope, run.workspace_id).await? {
+        Ok(c) => c,
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
+    let active = AtomicUsize::new(0);
     let ctx = load_context(db, scope, &run).await.map_err(retry)?;
-    let offered: BTreeSet<String> = if provider.capabilities().tools {
+    let offered: BTreeSet<String> = if candidates[0].provider.capabilities().tools {
         tools.defs().map(|d| d.name.to_string()).collect()
     } else {
         BTreeSet::new()
@@ -363,8 +389,8 @@ pub async fn execute(
     let mut agent = AgentLoop {
         db,
         scope,
-        provider: provider.as_ref(),
-        model: &model,
+        candidates: &candidates,
+        active: &active,
         registry: tools,
         offered,
         system,
@@ -461,8 +487,9 @@ enum CallResult {
 struct AgentLoop<'a> {
     db: &'a Db,
     scope: Scope,
-    provider: &'a dyn ChatProvider,
-    model: &'a str,
+    /// The profile's models in order; `active` is the one in use (shared with helpers).
+    candidates: &'a [Candidate],
+    active: &'a AtomicUsize,
     registry: &'a Registry,
     /// Tool names offered to the model in this run (a subset of the registry).
     offered: BTreeSet<String>,
@@ -531,6 +558,19 @@ fn unique_call_ids(used: &BTreeSet<String>, turn: usize, calls: Vec<Part>) -> Ve
             other => other,
         })
         .collect()
+}
+
+/// Characters of a message, for usage estimates (an image counts as about 1,000 tokens).
+fn message_chars(m: &ChatMessage) -> usize {
+    m.parts
+        .iter()
+        .map(|p| match p {
+            Part::Text { text } => text.len(),
+            Part::Image { .. } => 4_000,
+            Part::ToolCall { name, arguments, .. } => name.len() + arguments.to_string().len(),
+            Part::ToolResult { content, .. } => content.len(),
+        })
+        .sum()
 }
 
 fn call_signature(name: &str, args: &Value) -> String {
@@ -698,7 +738,102 @@ impl AgentLoop<'_> {
         }
     }
 
-    /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure).
+    fn current(&self) -> &Candidate {
+        let i = self
+            .active
+            .load(Ordering::Relaxed)
+            .min(self.candidates.len().saturating_sub(1));
+        &self.candidates[i]
+    }
+
+    /// The next model of the profile able to take this request (tools need a tool-capable model).
+    fn next_candidate(&self, needs_tools: bool) -> Option<usize> {
+        let from = self.active.load(Ordering::Relaxed) + 1;
+        (from..self.candidates.len())
+            .find(|&i| !needs_tools || self.candidates[i].provider.capabilities().tools)
+    }
+
+    /// Worst-case cost and tokens of a call, held against the budgets before making it.
+    async fn worst_case(&self, cand: &Candidate, messages: &[ChatMessage]) -> Result<(i64, i64), JobError> {
+        let chars = self.system.len() + messages.iter().map(message_chars).sum::<usize>();
+        let estimate = CallUsage {
+            tokens_in: usage::estimate_tokens(chars),
+            tokens_out: u64::from(MAX_OUTPUT_TOKENS),
+            ..CallUsage::default()
+        };
+        let micros = match cand.provider_id {
+            Some(pid) => {
+                let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                let currency = usage::instance_currency(&mut tx).await.map_err(retry)?;
+                let price = usage::price_at(&mut tx, pid, &cand.model, OffsetDateTime::now_utc())
+                    .await
+                    .map_err(retry)?;
+                tx.commit().await.map_err(retry_db)?;
+                price
+                    .filter(|p| p.currency == currency)
+                    .map_or(0, |p| p.cost(&estimate))
+            }
+            None => 0,
+        };
+        Ok((micros, (estimate.tokens_in + estimate.tokens_out) as i64))
+    }
+
+    /// A budget refused the next call: stop before going over, and say so.
+    async fn budget_stop(&self, run: &Run, hit: &usage::BudgetHit) -> Result<LoopEnd, JobError> {
+        runs::set_stop_reason(self.db, self.scope, run.id, "spending_limit")
+            .await
+            .map_err(retry)?;
+        Ok(LoopEnd::Answered(format!(
+            "I stopped before going over a spending limit: {}. It can be raised in Settings → Budgets.",
+            hit.describe()
+        )))
+    }
+
+    /// Switches to the next model of the profile after a failure. `false` when there is none.
+    async fn fall_back(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        reason: &str,
+        needs_tools: bool,
+    ) -> Result<bool, JobError> {
+        let Some(next) = self.next_candidate(needs_tools) else {
+            return Ok(false);
+        };
+        let (from, to) = (self.current(), &self.candidates[next]);
+        steps::finish(
+            self.db,
+            self.scope,
+            run.id,
+            step,
+            StepStatus::Failed,
+            Some(&format!(
+                "{} failed ({reason}); switching to {}.",
+                from.model, to.model
+            )),
+            StepUsage::default(),
+        )
+        .await
+        .map_err(retry)?;
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            Some(step),
+            EventType::ModelFallback,
+            json!({ "from_model": from.model, "from_provider": from.label,
+                    "to_model": to.model, "to_provider": to.label, "reason": reason }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        tracing::info!(run_id = %run.id, from = %from.model, to = %to.model, "model fallback");
+        self.active.store(next, Ordering::Relaxed);
+        Ok(true)
+    }
+
+    /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
     async fn call_model(
         &self,
         run: &Run,
@@ -706,136 +841,215 @@ impl AgentLoop<'_> {
         tools: Vec<ToolSpec>,
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
-        let step = steps::start(
-            self.db,
-            self.scope,
-            NewStep {
-                run_id: run.id,
-                parent: None,
-                kind: StepKind::Model,
-                title,
-                model: Some(self.model),
-                tool: None,
-            },
-        )
-        .await
-        .map_err(retry)?;
-        let request = ChatRequest {
-            model: self.model.to_string(),
-            system: Some(self.system.clone()),
-            messages,
-            max_tokens: MAX_OUTPUT_TOKENS,
-            temperature: None,
-            tools,
-        };
-        let mut stream = match self.provider.chat(request).await {
-            Ok(s) => s,
-            Err(e) => {
-                steps::finish(
-                    self.db,
-                    self.scope,
-                    run.id,
-                    step,
-                    StepStatus::Failed,
-                    Some(&e.message),
-                    StepUsage::default(),
-                )
+        loop {
+            let cand = self.current();
+            let (micros, tokens) = self.worst_case(cand, &messages).await?;
+            let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
-                .map_err(retry)?;
+                .map_err(retry)?
+            {
+                Hold::Granted(id) => id,
+                Hold::Refused(hit) => return Ok(Err(self.budget_stop(run, &hit).await?)),
+            };
+            let step = steps::start(
+                self.db,
+                self.scope,
+                NewStep {
+                    run_id: run.id,
+                    parent: None,
+                    kind: StepKind::Model,
+                    title,
+                    model: Some(&cand.model),
+                    tool: None,
+                },
+            )
+            .await
+            .map_err(retry)?;
+            let request = ChatRequest {
+                model: cand.model.clone(),
+                system: Some(self.system.clone()),
+                messages: messages.clone(),
+                max_tokens: MAX_OUTPUT_TOKENS,
+                temperature: None,
+                tools: tools.clone(),
+            };
+            let mut stream = match cand.provider.chat(request).await {
+                Ok(s) => s,
+                Err(e) => {
+                    usage::release(self.db, self.scope, run.id, reservation)
+                        .await
+                        .map_err(retry)?;
+                    if self.fall_back(run, step, &e.message, !tools.is_empty()).await? {
+                        continue;
+                    }
+                    steps::finish(
+                        self.db,
+                        self.scope,
+                        run.id,
+                        step,
+                        StepStatus::Failed,
+                        Some(&e.message),
+                        StepUsage::default(),
+                    )
+                    .await
+                    .map_err(retry)?;
+                    return Ok(Err(LoopEnd::Failed {
+                        code: e.kind.code().into(),
+                        message: format!("The model provider returned an error: {}", e.message),
+                    }));
+                }
+            };
+
+            let (mut text, mut pending) = (String::new(), String::new());
+            let mut calls = Vec::new();
+            let mut reported = CallUsage::default();
+            let mut any_usage = false;
+            let (mut last_flush, mut last_check) = (Instant::now(), Instant::now());
+            let mut provider_error = None;
+            let mut cancelled = false;
+            loop {
+                tokio::select! {
+                    _ = self.cancel.cancelled() => {
+                        if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
+                        return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                    }
+                    item = stream.next() => match item {
+                        None => break,
+                        Some(Ok(ChatEvent::Delta(t))) => {
+                            text.push_str(&t);
+                            pending.push_str(&t);
+                            if text.len() > MAX_REPLY_CHARS { break; }
+                        }
+                        Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
+                            calls.push(Part::ToolCall { id, name, arguments, signature });
+                        }
+                        Some(Ok(ChatEvent::Usage(u))) => {
+                            any_usage = true;
+                            reported.tokens_in += u.input_tokens;
+                            reported.tokens_out += u.output_tokens;
+                            reported.cached += u.cached_input_tokens;
+                            reported.reasoning += u.reasoning_tokens;
+                        }
+                        Some(Ok(ChatEvent::Done { .. })) => {}
+                        Some(Err(e)) => { provider_error = Some(e); break; }
+                    }
+                }
+                if self.publish_deltas
+                    && !pending.is_empty()
+                    && (pending.len() > 400 || last_flush.elapsed() >= DELTA_FLUSH)
+                {
+                    flush(self.db, run.id, &mut pending).await;
+                    last_flush = Instant::now();
+                }
+                if last_check.elapsed() >= CONTROL_CHECK {
+                    last_check = Instant::now();
+                    if runs::controls(self.db, self.scope, self.control_run)
+                        .await
+                        .map_err(retry)?
+                        .cancel
+                    {
+                        cancelled = true;
+                        break;
+                    }
+                }
+            }
+            if self.publish_deltas {
+                flush(self.db, run.id, &mut pending).await;
+            }
+            let produced = !text.is_empty() || !calls.is_empty();
+
+            // Failed before producing anything: nothing to bill unless the provider said so.
+            if let Some(e) = &provider_error
+                && !produced
+                && !cancelled
+                && !any_usage
+            {
+                usage::release(self.db, self.scope, run.id, reservation)
+                    .await
+                    .map_err(retry)?;
+                if self.fall_back(run, step, &e.message, !tools.is_empty()).await? {
+                    continue;
+                }
+            }
+
+            let call_usage = if any_usage {
+                reported
+            } else if produced {
+                let chars = self.system.len() + messages.iter().map(message_chars).sum::<usize>();
+                let out_chars = text.len()
+                    + calls
+                        .iter()
+                        .map(|c| {
+                            message_chars(&ChatMessage {
+                                role: Role::Assistant,
+                                parts: vec![c.clone()],
+                            })
+                        })
+                        .sum::<usize>();
+                CallUsage {
+                    tokens_in: usage::estimate_tokens(chars),
+                    tokens_out: usage::estimate_tokens(out_chars),
+                    estimated: true,
+                    ..CallUsage::default()
+                }
+            } else {
+                CallUsage::default()
+            };
+            let recorded = usage::record(
+                self.db,
+                self.scope,
+                CallRecord {
+                    run,
+                    step_id: Some(step),
+                    provider_id: cand.provider_id,
+                    model: &cand.model,
+                    usage: call_usage,
+                    reservation: Some(reservation),
+                },
+            )
+            .await
+            .map_err(retry)?;
+            let step_usage = StepUsage {
+                tokens_in: call_usage.tokens_in as i64,
+                tokens_out: call_usage.tokens_out as i64,
+                cost_micros: recorded.cost_micros.unwrap_or(0),
+            };
+
+            let (status, summary) = if cancelled {
+                (StepStatus::Cancelled, "Stopped at your request.".to_string())
+            } else if let Some(e) = &provider_error {
+                (StepStatus::Failed, e.message.clone())
+            } else if calls.is_empty() {
+                (StepStatus::Succeeded, format!("Answered with {}.", cand.model))
+            } else {
+                (
+                    StepStatus::Succeeded,
+                    format!("{} requested {} action(s).", cand.model, calls.len()),
+                )
+            };
+            steps::finish(
+                self.db,
+                self.scope,
+                run.id,
+                step,
+                status,
+                Some(&summary),
+                step_usage,
+            )
+            .await
+            .map_err(retry)?;
+            if let Some(e) = provider_error {
                 return Ok(Err(LoopEnd::Failed {
                     code: e.kind.code().into(),
                     message: format!("The model provider returned an error: {}", e.message),
                 }));
             }
-        };
-
-        let (mut text, mut pending) = (String::new(), String::new());
-        let mut calls = Vec::new();
-        let (mut tokens_in, mut tokens_out) = (0u64, 0u64);
-        let (mut last_flush, mut last_check) = (Instant::now(), Instant::now());
-        let mut provider_error = None;
-        let mut cancelled = false;
-        loop {
-            tokio::select! {
-                _ = self.cancel.cancelled() => {
-                    if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
-                    return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
-                }
-                item = stream.next() => match item {
-                    None => break,
-                    Some(Ok(ChatEvent::Delta(t))) => {
-                        text.push_str(&t);
-                        pending.push_str(&t);
-                        if text.len() > MAX_REPLY_CHARS { break; }
-                    }
-                    Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
-                        calls.push(Part::ToolCall { id, name, arguments, signature });
-                    }
-                    Some(Ok(ChatEvent::Usage(u))) => {
-                        tokens_in += u.input_tokens;
-                        tokens_out += u.output_tokens;
-                    }
-                    Some(Ok(ChatEvent::Done { .. })) => {}
-                    Some(Err(e)) => { provider_error = Some(e); break; }
-                }
-            }
-            if self.publish_deltas
-                && !pending.is_empty()
-                && (pending.len() > 400 || last_flush.elapsed() >= DELTA_FLUSH)
-            {
-                flush(self.db, run.id, &mut pending).await;
-                last_flush = Instant::now();
-            }
-            if last_check.elapsed() >= CONTROL_CHECK {
-                last_check = Instant::now();
-                if runs::controls(self.db, self.scope, self.control_run)
-                    .await
-                    .map_err(retry)?
-                    .cancel
-                {
-                    cancelled = true;
-                    break;
-                }
-            }
-        }
-        if self.publish_deltas {
-            flush(self.db, run.id, &mut pending).await;
-        }
-        let usage = StepUsage {
-            tokens_in: tokens_in as i64,
-            tokens_out: tokens_out as i64,
-            cost_micros: 0,
-        };
-        runs::record_usage(self.db, self.scope, run.id, self.model, usage)
-            .await
-            .map_err(retry)?;
-
-        let (status, summary) = if cancelled {
-            (StepStatus::Cancelled, "Stopped at your request.".to_string())
-        } else if let Some(e) = &provider_error {
-            (StepStatus::Failed, e.message.clone())
-        } else if calls.is_empty() {
-            (StepStatus::Succeeded, format!("Answered with {}.", self.model))
-        } else {
-            (
-                StepStatus::Succeeded,
-                format!("{} requested {} action(s).", self.model, calls.len()),
-            )
-        };
-        steps::finish(self.db, self.scope, run.id, step, status, Some(&summary), usage)
-            .await
-            .map_err(retry)?;
-        if let Some(e) = provider_error {
-            return Ok(Err(LoopEnd::Failed {
-                code: e.kind.code().into(),
-                message: format!("The model provider returned an error: {}", e.message),
+            return Ok(Ok(ModelTurn {
+                text,
+                calls: if cancelled { vec![] } else { calls },
+                cancelled,
             }));
         }
-        Ok(Ok(ModelTurn {
-            text,
-            calls: if cancelled { vec![] } else { calls },
-            cancelled,
-        }))
     }
 
     /// Runs (or replays) the tool calls of the last model turn.
@@ -1245,8 +1459,8 @@ impl AgentLoop<'_> {
         let mut helper = AgentLoop {
             db: self.db,
             scope: self.scope,
-            provider: self.provider,
-            model: self.model,
+            candidates: self.candidates,
+            active: self.active,
             registry: self.registry,
             system: format!(
                 "{}\nYou are working as a helper on one sub-task for the main agent. Do only this \

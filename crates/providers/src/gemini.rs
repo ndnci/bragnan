@@ -198,13 +198,14 @@ impl Decoder for ChunkDecoder {
             }
         }
         if let Some(u) = v.get("usageMetadata") {
+            let get = |k: &str| u.get(k).and_then(Value::as_u64).unwrap_or(0);
+            // Thinking tokens are billed as output but reported apart from the answer.
+            let thoughts = get("thoughtsTokenCount");
             out.push(ChatEvent::Usage(Usage {
-                input_tokens: u.get("promptTokenCount").and_then(Value::as_u64).unwrap_or(0),
-                output_tokens: u.get("candidatesTokenCount").and_then(Value::as_u64).unwrap_or(0),
-                cached_input_tokens: u
-                    .get("cachedContentTokenCount")
-                    .and_then(Value::as_u64)
-                    .unwrap_or(0),
+                input_tokens: get("promptTokenCount"),
+                output_tokens: get("candidatesTokenCount") + thoughts,
+                cached_input_tokens: get("cachedContentTokenCount"),
+                reasoning_tokens: thoughts,
             }));
         }
         Ok(out)
@@ -376,7 +377,8 @@ mod tests {
             ChatEvent::Usage(Usage {
                 input_tokens: 9,
                 output_tokens: 2,
-                cached_input_tokens: 0
+                cached_input_tokens: 0,
+                reasoning_tokens: 0
             })
         );
     }

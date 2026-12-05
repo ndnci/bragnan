@@ -33,6 +33,19 @@ export interface PendingApproval {
   status: string;
 }
 
+export interface ModelFallback {
+  fromModel: string;
+  toModel: string;
+  toProvider: string;
+}
+
+export interface BudgetNotice {
+  /** `alert` (threshold reached) or `exceeded`. */
+  level: string;
+  scope: string;
+  period: string;
+}
+
 export interface RunView {
   phase: RunPhase;
   pauseRequested: boolean;
@@ -46,6 +59,13 @@ export interface RunView {
   error: { code: string; message: string } | null;
   model: string | null;
   tokens: number;
+  /** Sum of known costs, in micro-units of `currency`; `costUnknown` when a call had no price. */
+  costMicros: number;
+  costUnknown: boolean;
+  currency: string | null;
+  estimated: boolean;
+  fallbacks: ModelFallback[];
+  budgets: BudgetNotice[];
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -67,6 +87,12 @@ export function useRunStream(runId: string): RunView {
     error: null,
     model: null,
     tokens: 0,
+    costMicros: 0,
+    costUnknown: false,
+    currency: null,
+    estimated: false,
+    fallbacks: [],
+    budgets: [],
   });
   const setPresence = useUi((s) => s.setPresence);
 
@@ -175,11 +201,49 @@ export function useRunStream(runId: string): RunView {
         model?: string;
         tokens_in?: number;
         tokens_out?: number;
+        cost_micros?: number | null;
+        currency?: string;
+        estimated?: boolean;
       };
       setView((v) => ({
         ...v,
         model: p.model ?? v.model,
         tokens: v.tokens + (p.tokens_in ?? 0) + (p.tokens_out ?? 0),
+        costMicros: v.costMicros + (p.cost_micros ?? 0),
+        costUnknown: v.costUnknown || p.cost_micros == null,
+        currency: p.currency ?? v.currency,
+        estimated: v.estimated || !!p.estimated,
+      }));
+    });
+    source.addEventListener("model.fallback", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        from_model?: string;
+        to_model?: string;
+        to_provider?: string;
+      };
+      setView((v) => ({
+        ...v,
+        fallbacks: [
+          ...v.fallbacks,
+          { fromModel: p.from_model ?? "", toModel: p.to_model ?? "", toProvider: p.to_provider ?? "" },
+        ],
+      }));
+    });
+    source.addEventListener("budget.alert", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        level?: string;
+        budget?: { scope?: string; period?: string };
+      };
+      setView((v) => ({
+        ...v,
+        budgets: [
+          ...v.budgets,
+          {
+            level: p.level ?? "alert",
+            scope: p.budget?.scope ?? "user",
+            period: p.budget?.period ?? "total",
+          },
+        ],
       }));
     });
     source.addEventListener("run.status", (e) => {

@@ -1,75 +1,24 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Run executor and provider settings, end to end against PostgreSQL and a local model server.
 
-use std::sync::Arc;
 use std::time::Duration;
 
 use axum::{Router, body::Body, http::HeaderMap, response::Response, routing::post};
 use bragnan_agent::executor::execute;
 use bragnan_agent::providers::{self, NewProvider, ProviderUpdate};
-use bragnan_agent::runs::{self, RunJob, StartRun};
+use bragnan_agent::runs::{self, RunJob};
 use bragnan_agent::tools::Registry;
 use bragnan_agent::{events, steps};
 use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
-use bragnan_vault::{Envelope, Keyring};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
+mod common;
+use common::{env, run_job, seed};
+
 const KEY: &str = "sk-local-test-key-42";
-
-async fn seed(db: &Db, tenant: Uuid, email: &str, admin: bool) -> Scope {
-    let (user, ws, agent) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
-    let pool = db.system();
-    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't') ON CONFLICT DO NOTHING")
-        .bind(tenant)
-        .execute(pool)
-        .await
-        .unwrap();
-    sqlx::query("INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'Ada', $4)")
-        .bind(user)
-        .bind(tenant)
-        .bind(email)
-        .bind(admin)
-        .execute(pool)
-        .await
-        .unwrap();
-    sqlx::query(
-        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
-    )
-    .bind(ws)
-    .bind(tenant)
-    .bind(user)
-    .execute(pool)
-    .await
-    .unwrap();
-    sqlx::query(
-        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
-    )
-    .bind(tenant)
-    .bind(ws)
-    .bind(user)
-    .execute(pool)
-    .await
-    .unwrap();
-    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')")
-        .bind(agent)
-        .bind(tenant)
-        .bind(ws)
-        .bind(user)
-        .execute(pool)
-        .await
-        .unwrap();
-    Scope {
-        tenant_id: tenant,
-        user_id: user,
-    }
-}
-
-fn env() -> Envelope {
-    Envelope::new(Arc::new(Keyring::from_key(1, [3u8; 32])))
-}
 
 async fn model_server() -> String {
     let app = Router::new()
@@ -132,24 +81,6 @@ fn tokio_stream_from(
 
 mod futures_core_stream {
     pub use futures_util::stream::{Stream, poll_fn};
-}
-
-async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
-    let (run, _) = runs::start(
-        db,
-        scope,
-        StartRun {
-            text: text.into(),
-            ..Default::default()
-        },
-    )
-    .await
-    .unwrap();
-    RunJob {
-        run_id: run.id,
-        tenant_id: scope.tenant_id,
-        user_id: scope.user_id,
-    }
 }
 
 async fn event_types(db: &Db, scope: Scope, run: Uuid) -> Vec<String> {

@@ -137,6 +137,9 @@ pub struct Usage {
     pub output_tokens: u64,
     /// Input tokens served from the provider's prompt cache, when reported.
     pub cached_input_tokens: u64,
+    /// Output tokens spent on hidden reasoning, when reported. Already included in
+    /// `output_tokens` (they are billed as output).
+    pub reasoning_tokens: u64,
 }
 
 #[derive(Debug, Clone, PartialEq)]

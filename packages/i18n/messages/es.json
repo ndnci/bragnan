@@ -135,7 +135,8 @@
       "agent": "Agente",
       "sessions": "Dispositivos",
       "models": "Modelos",
-      "permissions": "Permisos"
+      "permissions": "Permisos",
+      "budgets": "Uso y presupuestos"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -233,6 +234,114 @@
       "remembered": "Permitido por una de tus respuestas.",
       "rememberedUntil": "Permitido por una de tus respuestas hasta el {date}.",
       "instancePaused": "En pausa"
+    },
+    "profiles": {
+      "title": "Perfil de modelos",
+      "intro": "Elige cómo tu agente equilibra coste, velocidad y calidad, y qué modelos usa y en qué orden.",
+      "profile": "Tu perfil",
+      "inherit": "Seguir el espacio ({profile})",
+      "names": {
+        "economical": "Económico",
+        "balanced": "Equilibrado",
+        "performance": "Rendimiento",
+        "local_private": "Privado (solo local)"
+      },
+      "help": {
+        "economical": "Prefiere los modelos más baratos que hacen el trabajo.",
+        "balanced": "Un equilibrio razonable entre coste y calidad.",
+        "performance": "Usa los modelos más capaces, con un coste mayor.",
+        "local_private": "Solo modelos en esta máquina o tu red local. Nada sale de tu infraestructura."
+      },
+      "modelsFor": "Modelos para",
+      "none": "Ningún modelo elegido: se usa el modelo del proveedor predeterminado.",
+      "noneLocal": "Ningún modelo elegido: el proveedor predeterminado solo se usa si es local.",
+      "primary": "Principal",
+      "fallback": "Respaldo {n}",
+      "provider": "Proveedor {n}",
+      "model": "Modelo {n}",
+      "chooseProvider": "Proveedor",
+      "chooseModel": "Modelo",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "remove": "Quitar",
+      "fallbackHelp": "Un respaldo solo se prueba cuando el modelo anterior falla antes de responder. Se te avisa cada vez.",
+      "addModel": "Añadir un modelo",
+      "addFallback": "Añadir un respaldo",
+      "save": "Guardar el orden"
+    },
+    "budgets": {
+      "title": "Límites de gasto",
+      "intro": "Límites en dinero y/o tokens. Un límite estricto detiene al agente; uno flexible solo te avisa.",
+      "currency": "Moneda",
+      "saveCurrency": "Cambiar moneda",
+      "currencyHelp": "Código ISO (EUR, USD…). Los precios y límites no se convierten: vuelve a introducirlos en la nueva moneda.",
+      "none": "Aún no hay límites de gasto.",
+      "label": "{scope} · {period}",
+      "scope": {
+        "instance": "Toda la instancia",
+        "workspace": "Espacio",
+        "user": "Tú",
+        "agent": "Tu agente"
+      },
+      "period": {
+        "day": "Diario",
+        "week": "Semanal",
+        "month": "Mensual",
+        "total": "Total"
+      },
+      "hard": "Estricto",
+      "soft": "Flexible",
+      "byAdmin": "Fijado por un administrador",
+      "hardStop": "Detener al alcanzarlo",
+      "delete": "Eliminar este límite",
+      "progress": "Parte del límite usada",
+      "spentOf": "{spent} de {limit}",
+      "tokensOf": "{spent} de {limit} tokens",
+      "alertAt": "aviso al {percent} %",
+      "add": "Nuevo límite",
+      "scopeLabel": "Se aplica a",
+      "workspace": "Espacio",
+      "periodLabel": "Periodo",
+      "moneyLimit": "Importe ({currency})",
+      "tokenLimit": "Tokens",
+      "alertPercent": "Aviso al",
+      "hardHelp": "El agente se detiene y te dice por qué.",
+      "softHelp": "Se te avisa; el trabajo continúa.",
+      "create": "Añadir límite",
+      "limitHelp": "Indica un importe, un número de tokens o ambos. Los periodos siguen la hora UTC. Los modelos sin precio conocido solo cuentan para los límites de tokens."
+    },
+    "usage": {
+      "title": "Consumo, últimos 30 días",
+      "intro": "Cada llamada a un modelo, por día y modelo. Los costes vienen de los precios de abajo.",
+      "none": "Aún no hay consumo.",
+      "calls": "Llamadas",
+      "tokens": "Tokens",
+      "cost": "Coste",
+      "day": "Día",
+      "model": "Modelo",
+      "unknown": "desconocido",
+      "unpricedNote": "{count, plural, one {# llamada no tiene} other {# llamadas no tienen}} precio conocido: su coste es desconocido, no cero.",
+      "estimatedNote": "{count, plural, one {# llamada se estimó} other {# llamadas se estimaron}} porque el proveedor no indicó los tokens."
+    },
+    "prices": {
+      "title": "Precios de los modelos",
+      "intro": "Los precios que introduces, por millón de tokens en {currency}. Bragnan nunca adivina un precio: sin él, el coste sigue siendo desconocido.",
+      "none": "Aún no hay precios.",
+      "rates": "entrada {input} · salida {output}",
+      "cachedRate": "en caché {cached}",
+      "since": "desde el {date}",
+      "delete": "Eliminar el precio de {model}",
+      "add": "Nuevo precio",
+      "provider": "Proveedor",
+      "model": "Modelo",
+      "input": "Entrada ({currency} / M tokens)",
+      "output": "Salida ({currency} / M tokens)",
+      "cached": "Entrada en caché (opcional)",
+      "from": "Vigente desde",
+      "note": "Fuente (opcional)",
+      "notePlaceholder": "p. ej. página de precios del proveedor, revisada hoy",
+      "help": "Un nuevo precio se aplica desde su fecha; el consumo anterior conserva su precio.",
+      "save": "Añadir precio"
     }
   },
   "guide": {
@@ -272,7 +381,22 @@
       "invalid": "Este valor no es válido.",
       "unsupported": "Esta opción no es compatible.",
       "contains_email": "No incluyas tu correo en la contraseña.",
-      "too_repetitive": "Esta contraseña es demasiado repetitiva."
+      "too_repetitive": "Esta contraseña es demasiado repetitiva.",
+      "duplicate": "Aparece dos veces.",
+      "invalid_model": "Elige un modelo válido.",
+      "not_local": "El modo privado solo acepta modelos locales.",
+      "out_of_range": "Valor fuera de rango.",
+      "range": "Valor fuera de rango.",
+      "too_many": "Demasiados elementos.",
+      "too_large": "Demasiado grande.",
+      "length": "Longitud incorrecta.",
+      "contains_secret": "Parece un secreto: guárdalo en la bóveda.",
+      "critical_requires_approval": "Las acciones críticas siempre requieren tu aprobación.",
+      "local_requires_admin": "Solo un administrador puede permitir direcciones locales.",
+      "not_allowed": "No permitido.",
+      "object_required": "Debe ser un objeto.",
+      "self": "No puedes hacerlo contigo mismo.",
+      "shared_only": "Aquí solo se pueden usar proveedores compartidos."
     }
   },
   "run": {
@@ -319,6 +443,23 @@
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "approve": "Permitir",
       "deny": "Rechazar"
-    }
+    },
+    "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
+    "budgetAlert": "Aviso de gasto: {scope}, límite {period} casi alcanzado.",
+    "budgetExceeded": "Límite de gasto alcanzado: {scope}, {period}.",
+    "budgetScope": {
+      "instance": "instancia",
+      "workspace": "espacio",
+      "user": "tú",
+      "agent": "tu agente"
+    },
+    "budgetPeriod": {
+      "day": "diario",
+      "week": "semanal",
+      "month": "mensual",
+      "total": "total"
+    },
+    "costUnknown": "coste desconocido",
+    "estimated": "estimado"
   }
 }

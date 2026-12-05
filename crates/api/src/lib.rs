@@ -58,6 +58,33 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::agent::set_instance_halted),
         )
         .route("/approvals", get(routes::agent::list_approvals))
+        .route("/models/profiles", get(routes::billing::get_profiles))
+        .route(
+            "/models/profile",
+            axum::routing::put(routes::billing::set_profile),
+        )
+        .route(
+            "/models/profiles/{profile}/routes",
+            axum::routing::put(routes::billing::set_routes),
+        )
+        .route(
+            "/models/prices",
+            get(routes::billing::list_prices).post(routes::billing::add_price),
+        )
+        .route("/models/prices/{id}", delete(routes::billing::delete_price))
+        .route(
+            "/budgets",
+            get(routes::billing::list_budgets).post(routes::billing::create_budget),
+        )
+        .route(
+            "/budgets/{id}",
+            axum::routing::patch(routes::billing::update_budget).delete(routes::billing::delete_budget),
+        )
+        .route("/usage", get(routes::billing::usage_days))
+        .route(
+            "/admin/currency",
+            axum::routing::put(routes::billing::set_currency),
+        )
         .route("/approvals/{id}/decide", post(routes::agent::decide_approval))
         .route("/runs/{id}/events", get(routes::runs::events_page))
         .route("/runs/{id}/events/stream", get(routes::runs::stream))

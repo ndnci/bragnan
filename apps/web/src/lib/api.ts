@@ -236,3 +236,135 @@ export function useDecideApproval() {
     onSuccess: () => qc.invalidateQueries({ queryKey: toolKeys.list }),
   });
 }
+
+// ── Profiles, prices, budgets and usage ──────────────────────────────────────
+
+export const billingKeys = {
+  profiles: ["models", "profiles"] as const,
+  prices: ["models", "prices"] as const,
+  budgets: ["budgets"] as const,
+  usage: (days: number) => ["usage", days] as const,
+};
+
+export function useModelProfiles() {
+  return useQuery({
+    queryKey: billingKeys.profiles,
+    queryFn: () => unwrap(api.GET("/api/v1/models/profiles")),
+  });
+}
+
+export function useSetModelProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (profile: string | null) => unwrap(api.PUT("/api/v1/models/profile", { body: { profile } })),
+    onSuccess: (data) => qc.setQueryData(billingKeys.profiles, data),
+  });
+}
+
+export function useSetModelRoutes() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      profile,
+      models,
+    }: {
+      profile: string;
+      models: { provider_id: string; model: string }[];
+    }) =>
+      unwrap(
+        api.PUT("/api/v1/models/profiles/{profile}/routes", {
+          params: { path: { profile } },
+          body: { models },
+        }),
+      ),
+    onSuccess: (data) => qc.setQueryData(billingKeys.profiles, data),
+  });
+}
+
+export function usePrices() {
+  return useQuery({ queryKey: billingKeys.prices, queryFn: () => unwrap(api.GET("/api/v1/models/prices")) });
+}
+
+export type NewPrice = {
+  provider_id: string;
+  model: string;
+  input_per_mtok: number;
+  output_per_mtok: number;
+  cached_input_per_mtok?: number | null;
+  effective_from?: string | null;
+  note?: string | null;
+};
+
+export function useAddPrice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewPrice) => unwrap(api.POST("/api/v1/models/prices", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: billingKeys.prices }),
+  });
+}
+
+export function useDeletePrice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/models/prices/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: billingKeys.prices }),
+  });
+}
+
+export function useBudgets() {
+  return useQuery({ queryKey: billingKeys.budgets, queryFn: () => unwrap(api.GET("/api/v1/budgets")) });
+}
+
+export type NewBudget = {
+  scope: string;
+  workspace_id?: string | null;
+  period: string;
+  limit_micros?: number | null;
+  limit_tokens?: number | null;
+  alert_percent?: number | null;
+  hard_stop?: boolean | null;
+};
+
+export function useCreateBudget() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewBudget) => unwrap(api.POST("/api/v1/budgets", { body })),
+    onSuccess: (data) => qc.setQueryData(billingKeys.budgets, data),
+  });
+}
+
+export function useDeleteBudget() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/budgets/{id}", { params: { path: { id } } })),
+    onSuccess: (data) => qc.setQueryData(billingKeys.budgets, data),
+  });
+}
+
+export function useUpdateBudget() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, hard_stop }: { id: string; hard_stop: boolean }) =>
+      unwrap(api.PATCH("/api/v1/budgets/{id}", { params: { path: { id } }, body: { hard_stop } })),
+    onSuccess: (data) => qc.setQueryData(billingKeys.budgets, data),
+  });
+}
+
+export function useSetCurrency() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (currency: string) => unwrap(api.PUT("/api/v1/admin/currency", { body: { currency } })),
+    onSuccess: (data) => {
+      qc.setQueryData(billingKeys.budgets, data);
+      void qc.invalidateQueries({ queryKey: billingKeys.prices });
+    },
+  });
+}
+
+export function useUsage(days: number) {
+  return useQuery({
+    queryKey: billingKeys.usage(days),
+    queryFn: () => unwrap(api.GET("/api/v1/usage", { params: { query: { days } } })),
+  });
+}

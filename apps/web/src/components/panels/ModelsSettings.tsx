@@ -16,6 +16,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { ProfileSettings } from "./ProfileSettings";
 
 type Provider = Schemas["ProviderDto"];
 type CatalogEntry = Schemas["CatalogEntryDto"];
@@ -51,6 +52,7 @@ export function ModelsSettings() {
         </ul>
       )}
       <AddProvider catalog={kinds} />
+      {(providers.data ?? []).length > 0 && <ProfileSettings />}
     </div>
   );
 }
@@ -274,7 +276,7 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
   return (
     <form
       onSubmit={submit}
-      className="flex flex-col gap-3 rounded-2xl border border-line p-4"
+      className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
       aria-label={t("add")}
     >
       <h4 className="m-0 text-[15px] font-semibold">{t("add")}</h4>
