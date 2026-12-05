@@ -107,6 +107,46 @@ test("models: add a provider, test it and pick its model", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("tools: a sensitive action waits for approval, then runs; rules live in Permissions", async () => {
+  await page
+    .getByRole("textbox", { name: "Message your agent" })
+    .fill('Call yourself Vega [[tool:rename_agent {"name":"Vega"}]]');
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const card = page.getByTestId("approval-card");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await expect(card).toContainText("Allow: Change the agent's name?");
+  await expect(card).toContainText('"name":"Vega"');
+  await expect(page.getByText("Waiting for your confirmation")).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/approval.png" });
+  await card.getByText("Always", { exact: true }).click();
+  await expect(card.getByRole("radio", { name: "Always" })).toBeChecked();
+  await card.getByRole("button", { name: "Allow" }).click();
+  await expect(card).toHaveCount(0);
+  const steps = page.getByTestId("run-steps");
+  await expect(steps).toContainText("Renamed the agent to Vega.", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Permissions" }).click();
+  const rename = page.getByTestId("tool-rename_agent");
+  await expect(rename).toContainText("Now: runs on its own");
+  await expect(rename).toContainText("Allowed from one of your answers.");
+  // Back to the default: sensitive actions ask first.
+  await rename.getByText("Default", { exact: true }).click();
+  await expect(rename).toContainText("Now: asks you first");
+  // The kill switch.
+  const kill = page.getByRole("switch", { name: "Stop my agent" });
+  // Controlled by the server state: click, then wait for the answer.
+  await kill.click({ force: true });
+  await expect(kill).toBeChecked();
+  await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
+  await kill.click({ force: true });
+  await expect(kill).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Agent" }).click();

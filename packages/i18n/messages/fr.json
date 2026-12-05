@@ -97,7 +97,9 @@
     "sendHint": "Ctrl+Entrée pour envoyer",
     "newTopic": "Nouveau sujet",
     "newTopicActive": "Le prochain message démarre un nouveau sujet",
-    "unavailable": "Votre agent ne peut pas encore agir : connectez un fournisseur de modèles dans les Paramètres."
+    "unavailable": "Votre agent ne peut pas encore agir : connectez un fournisseur de modèles dans les Paramètres.",
+    "steer": "Ajouter à la demande en cours",
+    "steerPlaceholder": "Ajoutez une instruction pendant que votre agent travaille…"
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
@@ -132,7 +134,8 @@
       "general": "Général",
       "agent": "Agent",
       "sessions": "Appareils",
-      "models": "Modèles"
+      "models": "Modèles",
+      "permissions": "Permissions"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -191,6 +194,43 @@
         "transcription": "Transcription",
         "speech": "Synthèse vocale"
       }
+    },
+    "permissions": {
+      "killTitle": "Arrêter mon agent",
+      "killHelp": "Arrête immédiatement toutes les demandes et empêche votre agent d’agir jusqu’à ce que vous le réactiviez.",
+      "stopped": "Arrêté",
+      "active": "Actif",
+      "instanceHaltedNotice": "Un administrateur a mis en pause tous les agents de cette instance.",
+      "instanceTitle": "Mettre en pause tous les agents de l’instance",
+      "instanceHelp": "Arrêt d’urgence administrateur : arrête les agents de tous les utilisateurs jusqu’à sa désactivation.",
+      "toolsTitle": "Ce que votre agent peut faire",
+      "toolsHelp": "Par défaut, les actions à faible risque s’exécutent seules et tout ce qui est sensible vous est demandé. Votre agent ne peut jamais modifier ces règles.",
+      "risk": {
+        "low": "Risque faible",
+        "sensitive": "Sensible",
+        "critical": "Critique"
+      },
+      "effect": {
+        "read": "Lecture",
+        "write": "Modifie des données",
+        "external": "Agit à l’extérieur"
+      },
+      "effective": "Actuellement : {decision}",
+      "decision": {
+        "allow": "s’exécute seul",
+        "ask": "vous demande d’abord",
+        "deny": "bloqué"
+      },
+      "ruleFor": "Règle pour {tool}",
+      "rule": {
+        "default": "Par défaut",
+        "allow": "Autoriser",
+        "ask": "Demander",
+        "deny": "Bloquer"
+      },
+      "criticalNote": "Les actions critiques demandent à chaque fois.",
+      "remembered": "Autorisé suite à l’une de vos réponses.",
+      "rememberedUntil": "Autorisé suite à l’une de vos réponses jusqu’au {date}."
     }
   },
   "guide": {
@@ -240,6 +280,43 @@
     "openModels": "Ouvrir les réglages des modèles",
     "thinking": "Réflexion…",
     "usage": "{model} · {tokens} jetons",
-    "agent": "{name}"
+    "agent": "{name}",
+    "pause": "Pause",
+    "pausing": "Mise en pause…",
+    "resume": "Reprendre",
+    "paused": "En pause. Reprenez quand vous voulez.",
+    "plan": "Plan",
+    "planStatus": {
+      "pending": "à faire",
+      "in_progress": "en cours",
+      "done": "fait"
+    },
+    "actions": "Actions",
+    "stepStatus": {
+      "pending": "en attente",
+      "running": "en cours",
+      "waiting_user": "attend votre réponse",
+      "paused": "en pause",
+      "succeeded": "fait",
+      "failed": "échec",
+      "cancelled": "annulé",
+      "uncertain": "résultat inconnu"
+    },
+    "steered": "Instruction ajoutée. Votre agent va en tenir compte.",
+    "approval": {
+      "title": "Autoriser : {action} ?",
+      "risk": {
+        "low": "Risque faible",
+        "sensitive": "Sensible",
+        "critical": "Critique"
+      },
+      "remember": "Mémoriser cette réponse",
+      "once": "Cette fois",
+      "day": "Pendant 24 heures",
+      "always": "Toujours",
+      "everyTime": "Les actions critiques demandent à chaque fois.",
+      "approve": "Autoriser",
+      "deny": "Refuser"
+    }
   }
 }

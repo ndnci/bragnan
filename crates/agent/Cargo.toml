@@ -1,6 +1,6 @@
 [package]
 name = "bragnan-agent"
-description = "Agent core: run/step/event protocol, event store, run lifecycle and live event hub."
+description = "Agent core: run protocol and event store, the tool-calling loop, tools, policy and approvals."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -27,6 +27,9 @@ time.workspace = true
 tracing.workspace = true
 tokio.workspace = true
 tokio-util.workspace = true
+jsonschema.workspace = true
+jiff.workspace = true
+sha2.workspace = true
 
 [dev-dependencies]
 tokio.workspace = true

@@ -4,7 +4,8 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
 load_env
-CARGO="${CARGO:-$(command -v cc >/dev/null && echo cargo || echo scripts/cargo-docker.sh)}"
+CARGO="${CARGO:-$(host_cargo)}"
+CARGO="${CARGO:-scripts/cargo-docker.sh}"
 pids=()
 cleanup() { for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done; wait 2>/dev/null || true; }
 trap cleanup EXIT INT TERM

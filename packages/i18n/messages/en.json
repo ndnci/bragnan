@@ -97,7 +97,9 @@
     "sendHint": "Ctrl+Enter to send",
     "newTopic": "New topic",
     "newTopicActive": "Next message starts a new topic",
-    "unavailable": "Your agent can’t act yet: connect a model provider in Settings."
+    "unavailable": "Your agent can’t act yet: connect a model provider in Settings.",
+    "steer": "Add to the current request",
+    "steerPlaceholder": "Add an instruction while your agent works…"
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -132,7 +134,8 @@
       "general": "General",
       "agent": "Agent",
       "sessions": "Devices",
-      "models": "Models"
+      "models": "Models",
+      "permissions": "Permissions"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -191,6 +194,43 @@
         "transcription": "Transcription",
         "speech": "Speech"
       }
+    },
+    "permissions": {
+      "killTitle": "Stop my agent",
+      "killHelp": "Stops every request at once and keeps your agent from acting until you turn it back on.",
+      "stopped": "Stopped",
+      "active": "Active",
+      "instanceHaltedNotice": "An administrator has paused every agent on this instance.",
+      "instanceTitle": "Pause every agent on this instance",
+      "instanceHelp": "Administrator kill switch: stops all agents for all users until turned off.",
+      "toolsTitle": "What your agent may do",
+      "toolsHelp": "By default, low-risk actions run on their own and anything sensitive asks you first. Your agent can never change these rules.",
+      "risk": {
+        "low": "Low risk",
+        "sensitive": "Sensitive",
+        "critical": "Critical"
+      },
+      "effect": {
+        "read": "Reads",
+        "write": "Changes data",
+        "external": "Acts outside"
+      },
+      "effective": "Now: {decision}",
+      "decision": {
+        "allow": "runs on its own",
+        "ask": "asks you first",
+        "deny": "blocked"
+      },
+      "ruleFor": "Rule for {tool}",
+      "rule": {
+        "default": "Default",
+        "allow": "Allow",
+        "ask": "Ask",
+        "deny": "Block"
+      },
+      "criticalNote": "Critical actions ask every time.",
+      "remembered": "Allowed from one of your answers.",
+      "rememberedUntil": "Allowed from one of your answers until {date}."
     }
   },
   "guide": {
@@ -240,6 +280,43 @@
     "openModels": "Open model settings",
     "thinking": "Thinking…",
     "usage": "{model} · {tokens} tokens",
-    "agent": "{name}"
+    "agent": "{name}",
+    "pause": "Pause",
+    "pausing": "Pausing…",
+    "resume": "Resume",
+    "paused": "Paused. Resume when you’re ready.",
+    "plan": "Plan",
+    "planStatus": {
+      "pending": "to do",
+      "in_progress": "in progress",
+      "done": "done"
+    },
+    "actions": "Actions",
+    "stepStatus": {
+      "pending": "pending",
+      "running": "in progress",
+      "waiting_user": "waiting for you",
+      "paused": "paused",
+      "succeeded": "done",
+      "failed": "failed",
+      "cancelled": "cancelled",
+      "uncertain": "outcome unknown"
+    },
+    "steered": "Instruction added. Your agent will take it into account.",
+    "approval": {
+      "title": "Allow: {action}?",
+      "risk": {
+        "low": "Low risk",
+        "sensitive": "Sensitive",
+        "critical": "Critical"
+      },
+      "remember": "Remember this answer",
+      "once": "This time",
+      "day": "For 24 hours",
+      "always": "Always",
+      "everyTime": "Critical actions ask every time.",
+      "approve": "Allow",
+      "deny": "Refuse"
+    }
   }
 }

@@ -1,6 +1,7 @@
 //! The caller's profile, agent and workspaces.
 
 use axum::{Json, extract::State};
+use bragnan_agent::policy;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -17,6 +18,8 @@ pub struct MeDto {
     pub user: UserDto,
     pub agent: Option<AgentDto>,
     pub workspaces: Vec<WorkspaceDto>,
+    /// An administrator paused every agent on this instance.
+    pub instance_halted: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -36,6 +39,8 @@ pub struct UserDto {
 pub struct AgentDto {
     pub id: Uuid,
     pub name: String,
+    /// The user's kill switch is on (Settings → Permissions).
+    pub halted: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -65,6 +70,7 @@ impl From<Me> for MeDto {
             agent: m.agent.map(|a| AgentDto {
                 id: a.id,
                 name: a.name,
+                halted: false,
             }),
             workspaces: m
                 .workspaces
@@ -76,14 +82,31 @@ impl From<Me> for MeDto {
                     role: w.role,
                 })
                 .collect(),
+            instance_halted: false,
         }
     }
+}
+
+/// Adds the kill-switch state, which lives with the agent runtime rather than the profile.
+async fn with_halt_state(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    mut dto: MeDto,
+) -> Result<MeDto, bragnan_core::Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    dto.instance_halted = policy::instance_halted(&mut tx).await?;
+    if let Some(agent) = dto.agent.as_mut() {
+        agent.halted = policy::agent_halted(&mut tx, scope).await?;
+    }
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(dto)
 }
 
 #[utoipa::path(get, path = "/api/v1/me", tag = "profile",
     responses((status = 200, body = MeDto), (status = 401, body = Problem)))]
 pub async fn get_me(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<MeDto>> {
-    Ok(Json(profile::me(&state.db, ctx.scope()).await?.into()))
+    let me = profile::me(&state.db, ctx.scope()).await?;
+    Ok(Json(with_halt_state(&state, ctx.scope(), me.into()).await?))
 }
 
 #[derive(Deserialize, ToSchema, Default)]
@@ -116,5 +139,5 @@ pub async fn update_me(
         },
     )
     .await?;
-    Ok(Json(me.into()))
+    Ok(Json(with_halt_state(&state, ctx.scope(), me.into()).await?))
 }

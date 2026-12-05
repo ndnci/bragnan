@@ -10,6 +10,180 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/admin/agents/halt": {
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setInstanceAgentsHalted",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaltRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/halt": {
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setAgentHalted",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaltRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/approvals": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "listPendingApprovals",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApprovalDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/approvals/{id}/decide": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "decideApproval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideApprovalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "tags": [
@@ -806,6 +980,169 @@
         }
       }
     },
+    "/api/v1/runs/{id}/pause": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "pauseRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/resume": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "resumeRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/steer": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "steerRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SteerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setup/bootstrap": {
       "post": {
         "tags": [
@@ -883,6 +1220,127 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SetupStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "listTools",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/{name}/policy": {
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setToolPolicy",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetToolPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "resetToolPolicy",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -982,14 +1440,92 @@
         "type": "object",
         "required": [
           "id",
-          "name"
+          "name",
+          "halted"
         ],
         "properties": {
+          "halted": {
+            "type": "boolean",
+            "description": "The user's kill switch is on (Settings → Permissions)."
+          },
           "id": {
             "type": "string",
             "format": "uuid"
           },
           "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ApprovalDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "run_id",
+          "tool",
+          "title",
+          "risk",
+          "summary",
+          "arguments",
+          "status",
+          "can_remember",
+          "expires_at",
+          "created_at"
+        ],
+        "properties": {
+          "arguments": {
+            "description": "Arguments of the call (secrets redacted)."
+          },
+          "can_remember": {
+            "type": "boolean",
+            "description": "False for critical tools: the answer counts for this call only."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "remember": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`once`, `day` or `always` once answered."
+          },
+          "risk": {
+            "type": "string",
+            "description": "`low`, `sensitive` or `critical`."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `approved`, `denied`, `expired` or `cancelled`."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Readable description of the call (secrets redacted)."
+          },
+          "title": {
+            "type": "string"
+          },
+          "tool": {
             "type": "string"
           }
         }
@@ -1244,6 +1780,36 @@
           }
         }
       },
+      "DecideApprovalRequest": {
+        "type": "object",
+        "required": [
+          "approve"
+        ],
+        "properties": {
+          "approve": {
+            "type": "boolean"
+          },
+          "remember": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`once` (default), `day` or `always`. Only `once` is accepted for critical tools."
+          }
+        }
+      },
+      "HaltRequest": {
+        "type": "object",
+        "required": [
+          "halted"
+        ],
+        "properties": {
+          "halted": {
+            "type": "boolean",
+            "description": "True stops the agent at once (and every active request); false turns it back on."
+          }
+        }
+      },
       "Liveness": {
         "type": "object",
         "required": [
@@ -1307,7 +1873,8 @@
         "type": "object",
         "required": [
           "user",
-          "workspaces"
+          "workspaces",
+          "instance_halted"
         ],
         "properties": {
           "agent": {
@@ -1319,6 +1886,10 @@
                 "type": "null"
               }
             ]
+          },
+          "instance_halted": {
+            "type": "boolean",
+            "description": "An administrator paused every agent on this instance."
           },
           "user": {
             "$ref": "#/components/schemas/UserDto"
@@ -1548,6 +2119,7 @@
           "conversation_id",
           "status",
           "cancel_requested",
+          "pause_requested",
           "tokens_in",
           "tokens_out",
           "cost_micros",
@@ -1605,6 +2177,21 @@
               "null"
             ]
           },
+          "parent_run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Helper runs (delegation) point to the run that started them."
+          },
+          "pause_requested": {
+            "type": "boolean",
+            "description": "The user asked to pause; the run stops at its next checkpoint."
+          },
+          "plan": {
+            "description": "The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`."
+          },
           "started_at": {
             "type": [
               "string",
@@ -1615,6 +2202,13 @@
           "status": {
             "type": "string",
             "description": "`queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`."
+          },
+          "stop_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`)."
           },
           "tokens_in": {
             "type": "integer",
@@ -1705,6 +2299,18 @@
           }
         }
       },
+      "SetToolPolicyRequest": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "`allow`, `ask` or `deny`. `allow` is refused for critical tools."
+          }
+        }
+      },
       "SetupStatus": {
         "type": "object",
         "required": [
@@ -1714,6 +2320,102 @@
           "initialized": {
             "type": "boolean",
             "description": "`false` until the first administrator has been created."
+          }
+        }
+      },
+      "SteerRequest": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Extra instruction for the running agent, read at its next step."
+          }
+        }
+      },
+      "ToolDto": {
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "description",
+          "effect",
+          "risk",
+          "effective",
+          "can_allow"
+        ],
+        "properties": {
+          "can_allow": {
+            "type": "boolean",
+            "description": "False for critical tools: they ask every time."
+          },
+          "description": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string",
+            "description": "`read`, `write` or `external`."
+          },
+          "effective": {
+            "type": "string",
+            "description": "What happens on the next call: `allow`, `ask` or `deny`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string",
+            "description": "`low`, `sensitive` or `critical`."
+          },
+          "rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The user's rule, if any: `allow`, `ask` or `deny`."
+          },
+          "rule_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "rule_origin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`user` (set in Settings) or `approval` (remembered from an answer)."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ToolsDto": {
+        "type": "object",
+        "required": [
+          "tools",
+          "halted",
+          "instance_halted"
+        ],
+        "properties": {
+          "halted": {
+            "type": "boolean",
+            "description": "The user's kill switch is on: the agent does nothing until it is turned off."
+          },
+          "instance_halted": {
+            "type": "boolean",
+            "description": "An administrator paused every agent on this instance."
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolDto"
+            }
           }
         }
       },
@@ -1896,6 +2598,10 @@
     {
       "name": "runs",
       "description": "Agent runs, live events and conversations"
+    },
+    {
+      "name": "agent",
+      "description": "Tools, permissions, approvals and kill switches"
     },
     {
       "name": "providers",

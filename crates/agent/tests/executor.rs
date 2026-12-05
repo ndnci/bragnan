@@ -8,6 +8,7 @@ use axum::{Router, body::Body, http::HeaderMap, response::Response, routing::pos
 use bragnan_agent::executor::execute;
 use bragnan_agent::providers::{self, NewProvider, ProviderUpdate};
 use bragnan_agent::runs::{self, RunJob, StartRun};
+use bragnan_agent::tools::Registry;
 use bragnan_agent::{events, steps};
 use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
@@ -166,9 +167,16 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
     let job = run_job(&db, ada, "What is on my agenda?").await;
-    execute(&db, &env(), Mode::Test, &job, &CancellationToken::new())
-        .await
-        .unwrap();
+    execute(
+        &db,
+        &env(),
+        Mode::Test,
+        &Registry::builtin(),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
 
     let mut tx = db.scoped(ada).await.unwrap();
     let run = runs::get(&mut tx, job.run_id).await.unwrap();
@@ -186,17 +194,24 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
             "run.status",
             "step.created",
             "usage",
-            "message.created",
             "step.updated",
+            "message.created",
             "run.status"
         ]
     );
 
     // Production: no provider configured → explicit failure, no fake fallback.
     let job = run_job(&db, ada, "Hello?").await;
-    execute(&db, &env(), Mode::Production, &job, &CancellationToken::new())
-        .await
-        .unwrap();
+    execute(
+        &db,
+        &env(),
+        Mode::Production,
+        &Registry::builtin(),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
     let mut tx = db.scoped(ada).await.unwrap();
     let run = runs::get(&mut tx, job.run_id).await.unwrap();
     assert_eq!(
@@ -240,9 +255,16 @@ async fn configured_provider_streams_with_decrypted_key() {
     assert!(!ct.windows(8).any(|w| w == b"sk-local"));
 
     let job = run_job(&db, ada, "Say hello").await;
-    execute(&db, &env(), Mode::Production, &job, &CancellationToken::new())
-        .await
-        .unwrap();
+    execute(
+        &db,
+        &env(),
+        Mode::Production,
+        &Registry::builtin(),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
     let mut tx = db.scoped(ada).await.unwrap();
     let run = runs::get(&mut tx, job.run_id).await.unwrap();
     assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
@@ -278,7 +300,15 @@ async fn cancellation_mid_stream_keeps_partial_answer() {
     let job = run_job(&db, ada, "Write a long text").await;
     let (db2, job2) = (db.clone(), job.clone());
     let task = tokio::spawn(async move {
-        execute(&db2, &env(), Mode::Production, &job2, &CancellationToken::new()).await
+        execute(
+            &db2,
+            &env(),
+            Mode::Production,
+            &Registry::builtin(),
+            &job2,
+            &CancellationToken::new(),
+        )
+        .await
     });
     tokio::time::sleep(Duration::from_millis(900)).await;
     runs::cancel(&db, ada, job.run_id).await.unwrap();
@@ -503,4 +533,449 @@ async fn provider_settings_access_rules() {
     // The decrypted config carries the key; listing never does.
     let (_, cfg) = providers::config(&mut tx, &env(), bob, mine.id).await.unwrap();
     assert_eq!(cfg.api_key.unwrap().as_str(), "sk-0123456789abcdef");
+}
+
+// ── Agent loop: tools, policy, approvals, stop rules, checkpoints ───────────
+
+use bragnan_agent::approvals::{self, Remember};
+use bragnan_agent::policy::{self, Origin, Rule};
+use bragnan_agent::turns;
+use bragnan_providers::{ChatMessage, Part, Role};
+
+async fn run_once(db: &Db, job: &RunJob) {
+    execute(
+        db,
+        &env(),
+        Mode::Test,
+        &Registry::builtin(),
+        job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
+}
+
+async fn run_state(db: &Db, scope: Scope, id: Uuid) -> runs::Run {
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::get(&mut tx, id).await.unwrap()
+}
+
+async fn last_agent_message(db: &Db, scope: Scope, run: &runs::Run) -> String {
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::messages(&mut tx, run.conversation_id, 50)
+        .await
+        .unwrap()
+        .into_iter()
+        .rfind(|m| m.role == "agent")
+        .map(|m| m.content)
+        .unwrap_or_default()
+}
+
+async fn tool_steps(db: &Db, run: Uuid) -> Vec<(String, String)> {
+    sqlx::query_as(
+        "SELECT tool, status::text FROM run_steps WHERE run_id = $1 AND kind = 'tool' ORDER BY created_at",
+    )
+    .bind(run)
+    .fetch_all(db.system())
+    .await
+    .unwrap()
+}
+
+async fn agent_name(db: &Db, scope: Scope) -> String {
+    sqlx::query_scalar("SELECT name FROM agents WHERE owner_user_id = $1")
+        .bind(scope.user_id)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+async fn pending_approval(db: &Db, scope: Scope) -> approvals::Approval {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut list = approvals::list_pending(&mut tx).await.unwrap();
+    assert_eq!(list.len(), 1, "one pending approval expected");
+    list.remove(0)
+}
+
+fn def(name: &str) -> bragnan_agent::tools::ToolDef {
+    Registry::builtin().get(name).unwrap().def().clone()
+}
+
+#[tokio::test]
+async fn low_risk_tool_runs_and_its_result_reaches_the_model() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(
+        &db,
+        ada,
+        r#"What time is it? [[tool:get_current_time {"timezone":"Europe/Paris"}]]"#,
+    )
+    .await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    let reply = last_agent_message(&db, ada, &run).await;
+    assert!(
+        reply.contains("get_current_time returned:") && reply.contains("Europe/Paris"),
+        "{reply}"
+    );
+    assert_eq!(
+        tool_steps(&db, run.id).await,
+        vec![("get_current_time".into(), "succeeded".into())]
+    );
+    // Checkpoint: the call and its result are in the transcript.
+    let t = turns::load(&db, ada, run.id).await.unwrap();
+    assert_eq!((t.len(), t[0].role, t[1].role), (2, Role::Assistant, Role::User));
+}
+
+#[tokio::test]
+async fn invalid_arguments_are_explained_to_the_model() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(&db, ada, r#"[[tool:get_current_time {"timezone": 5}]]"#).await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    let reply = last_agent_message(&db, ada, &run).await;
+    assert!(
+        reply.contains("get_current_time failed: invalid arguments"),
+        "{reply}"
+    );
+}
+
+#[tokio::test]
+async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+
+    // 1. Ask → the run parks, nothing changes yet.
+    let job = run_job(
+        &db,
+        ada,
+        r#"Call yourself Orion [[tool:rename_agent {"name":"Orion"}]]"#,
+    )
+    .await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "waiting_user");
+    assert_eq!(agent_name(&db, ada).await, "Nova");
+    let a = pending_approval(&db, ada).await;
+    assert_eq!((a.tool.as_str(), a.risk.as_str()), ("rename_agent", "sensitive"));
+    assert!(a.summary.contains("Orion"));
+    assert!(
+        event_types(&db, ada, run.id)
+            .await
+            .contains(&"approval.requested".to_string())
+    );
+    // Re-delivering the job while waiting does nothing (the run is not queued).
+    run_once(&db, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
+
+    // 2. Approve once → re-queued, then executed.
+    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("rename_agent")))
+        .await
+        .unwrap();
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "queued");
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    assert_eq!(agent_name(&db, ada).await, "Orion");
+    // Answering twice is refused.
+    assert!(
+        approvals::decide(&db, ada, a.id, false, Remember::Once, None)
+            .await
+            .is_err()
+    );
+
+    // 3. "Once" grants nothing lasting: the next rename asks again; declining is respected.
+    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Vega"}]]"#).await;
+    run_once(&db, &job).await;
+    let a = pending_approval(&db, ada).await;
+    approvals::decide(
+        &db,
+        ada,
+        a.id,
+        false,
+        Remember::Always,
+        Some(&def("rename_agent")),
+    )
+    .await
+    .unwrap();
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(agent_name(&db, ada).await, "Orion");
+    assert!(last_agent_message(&db, ada, &run).await.contains("declined"));
+    assert_eq!(
+        tool_steps(&db, run.id).await,
+        vec![("rename_agent".into(), "cancelled".into())]
+    );
+
+    // 4. "Always" creates a rule: the next rename runs without asking.
+    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Lyra"}]]"#).await;
+    run_once(&db, &job).await;
+    let a = pending_approval(&db, ada).await;
+    approvals::decide(&db, ada, a.id, true, Remember::Always, Some(&def("rename_agent")))
+        .await
+        .unwrap();
+    run_once(&db, &job).await;
+    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Atlas"}]]"#).await;
+    run_once(&db, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert_eq!(agent_name(&db, ada).await, "Atlas");
+    let mut tx = db.scoped(ada).await.unwrap();
+    let rules = policy::list(&mut tx).await.unwrap();
+    assert_eq!(
+        (rules[0].tool.as_str(), rules[0].origin.as_str()),
+        ("rename_agent", "approval")
+    );
+}
+
+#[tokio::test]
+async fn user_rules_and_kill_switch_block_tools() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    policy::set(
+        &mut tx,
+        ada,
+        &def("get_current_time"),
+        Rule::Deny,
+        Origin::User,
+        None,
+    )
+    .await
+    .unwrap();
+    // Internal tools have no setting; nothing may be allowed for critical tools (none built in).
+    assert!(
+        policy::set(&mut tx, ada, &def("update_plan"), Rule::Deny, Origin::User, None)
+            .await
+            .is_err()
+    );
+    tx.commit().await.unwrap();
+
+    let job = run_job(&db, ada, "[[tool:get_current_time {}]]").await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert!(
+        last_agent_message(&db, ada, &run).await.contains("Not allowed"),
+        "blocked by rule"
+    );
+
+    // Kill switch: active runs stop at once, new runs fail honestly.
+    let queued = run_job(&db, ada, "hello").await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert_eq!(policy::set_agent_halted(&mut tx, ada, true).await.unwrap(), 1);
+    tx.commit().await.unwrap();
+    assert_eq!(run_state(&db, ada, queued.run_id).await.status, "cancelled");
+    let job = run_job(&db, ada, "hello again").await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(
+        (run.status.as_str(), run.error_code.as_deref()),
+        ("failed", Some("agent_halted"))
+    );
+
+    // Only instance administrators can halt every agent.
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(policy::set_instance_halted(&mut tx, true).await.is_err());
+}
+
+#[tokio::test]
+async fn interrupted_calls_are_replayed_only_when_safe() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(&db, ada, "do two things").await;
+    // Simulate a crash: the model asked for two calls, both were started, neither finished.
+    turns::push(
+        &db,
+        ada,
+        job.run_id,
+        &ChatMessage {
+            role: Role::Assistant,
+            parts: vec![
+                Part::ToolCall {
+                    id: "c1".into(),
+                    name: "get_current_time".into(),
+                    arguments: serde_json::json!({}),
+                    signature: None,
+                },
+                Part::ToolCall {
+                    id: "c2".into(),
+                    name: "rename_agent".into(),
+                    arguments: serde_json::json!({"name": "Orion"}),
+                    signature: None,
+                },
+            ],
+        },
+    )
+    .await
+    .unwrap();
+    for (call, tool) in [("c1", "get_current_time"), ("c2", "rename_agent")] {
+        steps::tool_step(&db, ada, job.run_id, call, "t", tool)
+            .await
+            .unwrap();
+    }
+    sqlx::query("UPDATE runs SET status = 'running' WHERE id = $1")
+        .bind(job.run_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    // The read is re-run; the write is never replayed blindly.
+    assert_eq!(
+        tool_steps(&db, run.id).await,
+        vec![
+            ("get_current_time".into(), "succeeded".into()),
+            ("rename_agent".into(), "uncertain".into())
+        ]
+    );
+    assert_eq!(agent_name(&db, ada).await, "Nova");
+    let reply = last_agent_message(&db, ada, &run).await;
+    assert!(reply.contains("uncertain"), "{reply}");
+}
+
+#[tokio::test]
+async fn pause_resume_steer_and_cancel_while_waiting() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(&db, ada, "hello").await;
+    assert_eq!(runs::pause(&db, ada, job.run_id).await.unwrap().status, "paused");
+    run_once(&db, &job).await; // a paused run does not execute
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "paused");
+    assert_eq!(runs::resume(&db, ada, job.run_id).await.unwrap().status, "queued");
+    run_once(&db, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert!(runs::pause(&db, ada, job.run_id).await.is_err());
+
+    // Steering while an approval is pending: the instruction and the result both reach the model.
+    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Orion"}]]"#).await;
+    run_once(&db, &job).await;
+    runs::steer(&db, ada, job.run_id, "and keep it short")
+        .await
+        .unwrap();
+    let a = pending_approval(&db, ada).await;
+    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("rename_agent")))
+        .await
+        .unwrap();
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    assert_eq!(agent_name(&db, ada).await, "Orion");
+
+    // Cancelling a run that waits for approval ends it at once and withdraws the approval.
+    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Vega"}]]"#).await;
+    run_once(&db, &job).await;
+    assert_eq!(
+        runs::cancel(&db, ada, job.run_id).await.unwrap().status,
+        "cancelled"
+    );
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(approvals::list_pending(&mut tx).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn delegation_runs_a_bounded_helper() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(
+        &db,
+        ada,
+        r#"[[tool:delegate {"task":"check [[tool:get_current_time {}]]","tools":["get_current_time","rename_agent","delegate"]}]]"#,
+    )
+    .await;
+    run_once(&db, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    let reply = last_agent_message(&db, ada, &run).await;
+    assert!(
+        reply.contains("delegate returned:") && reply.contains("get_current_time returned"),
+        "{reply}"
+    );
+    let (child, depth, status): (Uuid, i16, String) =
+        sqlx::query_as("SELECT id, depth, status::text FROM runs WHERE parent_run_id = $1")
+            .bind(run.id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!((depth, status.as_str()), (1, "succeeded"));
+    assert_eq!(
+        tool_steps(&db, child).await,
+        vec![("get_current_time".into(), "succeeded".into())]
+    );
+}
+
+/// A model that calls the same tool forever, and answers plainly when given no tools.
+async fn looping_model() -> String {
+    let app = Router::new().route(
+        "/v1/chat/completions",
+        post(|body: String| async move {
+            let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+            let chunks = if v.get("tools").is_some() {
+                vec![
+                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_x\",\"function\":{\"name\":\"get_current_time\",\"arguments\":\"{}\"}}]}}]}\n\n".to_string(),
+                    "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\n".to_string(),
+                ]
+            } else {
+                vec!["data: {\"choices\":[{\"delta\":{\"content\":\"I kept checking the time; stopping.\"},\"finish_reason\":\"stop\"}]}\n\n".to_string()]
+            };
+            Response::builder()
+                .header("content-type", "text/event-stream")
+                .body(Body::from(chunks.concat()))
+                .unwrap()
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    format!("http://{addr}")
+}
+
+#[tokio::test]
+async fn repeated_identical_calls_stop_the_loop_with_an_honest_summary() {
+    let db = fresh_db().await;
+    let base = looping_model().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    providers::create(
+        &mut tx,
+        &env(),
+        ada,
+        Mode::Production,
+        NewProvider {
+            kind: "openai_compatible".into(),
+            label: None,
+            base_url: Some(format!("{base}/v1")),
+            api_key: None,
+            default_model: Some("loop-model".into()),
+            // A local test server: private addresses need an administrator-shared provider.
+            shared: true,
+            allow_private: true,
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+
+    let job = run_job(&db, ada, "what time is it").await;
+    execute(
+        &db,
+        &env(),
+        Mode::Production,
+        &Registry::builtin(),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    assert_eq!(run.stop_reason.as_deref(), Some("loop_detected"));
+    assert_eq!(
+        last_agent_message(&db, ada, &run).await,
+        "I kept checking the time; stopping."
+    );
+    let steps = tool_steps(&db, run.id).await;
+    assert_eq!(steps.iter().filter(|(_, s)| s == "succeeded").count(), 3);
+    assert_eq!(steps.last().unwrap().1, "cancelled");
 }

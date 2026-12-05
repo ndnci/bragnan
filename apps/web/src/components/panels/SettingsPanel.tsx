@@ -2,7 +2,7 @@
 
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconCpu, IconDevices, IconLogout, IconUser, IconSparkles } from "@tabler/icons-react";
+import { IconCpu, IconDevices, IconLogout, IconShieldLock, IconUser, IconSparkles } from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -12,6 +12,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useUi } from "@/lib/store";
 import { ModelsSettings } from "./ModelsSettings";
+import { PermissionsSettings } from "./PermissionsSettings";
 
 export default function SettingsPanel() {
   const t = useTranslations("settings");
@@ -27,6 +28,9 @@ export default function SettingsPanel() {
         <Tabs.Tab value="models" leftSection={<IconCpu size={16} />}>
           {t("tabs.models")}
         </Tabs.Tab>
+        <Tabs.Tab value="permissions" leftSection={<IconShieldLock size={16} />}>
+          {t("tabs.permissions")}
+        </Tabs.Tab>
         <Tabs.Tab value="sessions" leftSection={<IconDevices size={16} />}>
           {t("tabs.sessions")}
         </Tabs.Tab>
@@ -39,6 +43,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="models">
         <ModelsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="permissions">
+        <PermissionsSettings />
       </Tabs.Panel>
       <Tabs.Panel value="sessions">
         <Sessions />

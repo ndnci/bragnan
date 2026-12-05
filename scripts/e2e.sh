@@ -13,10 +13,12 @@ WEB_PORT=13000
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 worker_pid=""
+api_pid=""
 cleanup() {
   # The web server runs in its own process group (setsid): stop the whole group, not just pnpm.
   [ -n "$web_pid" ] && kill -- "-$web_pid" 2>/dev/null || true
   [ -n "$worker_pid" ] && kill "$worker_pid" 2>/dev/null || true
+  [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
   echo "logs: $LOG_DIR"
@@ -32,22 +34,23 @@ export DATABASE_URL="${DATABASE_URL%/*}/$DB"
 export BRAGNAN_MODE=test BRAGNAN_PUBLIC_URL="http://localhost:$WEB_PORT" BRAGNAN_BIND_ADDR="127.0.0.1:$API_PORT"
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
-run_bin() { # <docker-name> <package>
-  if command -v cc >/dev/null; then
-    cargo run -q -p "$2"
-  else
-    BRAGNAN_DOCKER_NAME="$1" scripts/cargo-docker.sh run -q -p "$2"
-  fi
-}
-if command -v cc >/dev/null; then
-  cargo build -q -p bragnan-api -p bragnan-worker
+HOST_CARGO="$(host_cargo)"
+if [ -n "$HOST_CARGO" ]; then
+  "$HOST_CARGO" build -q -p bragnan-api -p bragnan-worker
+  # Run the binaries directly so the cleanup stops the real processes.
+  target/debug/bragnan-api >"$LOG_DIR/api.log" 2>&1 &
+  api_pid=$!
 else
   scripts/cargo-docker.sh build -q -p bragnan-api -p bragnan-worker
+  BRAGNAN_DOCKER_NAME=bragnan-e2e-api scripts/cargo-docker.sh run -q -p bragnan-api >"$LOG_DIR/api.log" 2>&1 &
 fi
-run_bin bragnan-e2e-api bragnan-api >"$LOG_DIR/api.log" 2>&1 &
 for _ in $(seq 1 120); do curl -sf "localhost:$API_PORT/readyz" >/dev/null && break; sleep 1; done
 curl -sf "localhost:$API_PORT/readyz" >/dev/null || die "API did not start (see $LOG_DIR/api.log)"
-run_bin bragnan-e2e-worker bragnan-worker >"$LOG_DIR/worker.log" 2>&1 &
+if [ -n "$HOST_CARGO" ]; then
+  target/debug/bragnan-worker >"$LOG_DIR/worker.log" 2>&1 &
+else
+  BRAGNAN_DOCKER_NAME=bragnan-e2e-worker scripts/cargo-docker.sh run -q -p bragnan-worker >"$LOG_DIR/worker.log" 2>&1 &
+fi
 worker_pid=$!
 SETUP_TOKEN="$(grep -o 'token=bgb_[A-Za-z0-9_-]*' "$LOG_DIR/api.log" | head -1 | cut -d= -f2)"
 [ -n "$SETUP_TOKEN" ] || die "no setup token in API output"

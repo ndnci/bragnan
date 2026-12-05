@@ -1,0 +1,276 @@
+//! Agent tools (ADR-0009).
+//!
+//! A [`Tool`] declares what it does ([`Effect`]), how risky it is ([`Risk`]), its JSON Schema
+//! arguments and a timeout. The executor validates arguments against the schema, asks the policy
+//! engine ([`crate::policy`]) before every call, runs the tool with a timeout and cancellation, and
+//! records the result on the tool step so a crash never replays a finished call.
+//!
+//! Calls with an external effect receive an idempotency key (`run_id:call_id`) that they must pass
+//! to the outside system when it supports one; [`Tool::reconcile`] lets a tool find out after a
+//! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
+//! is never retried automatically.
+
+pub mod builtin;
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+use std::time::Duration;
+
+use bragnan_core::error::Error;
+use bragnan_db::{Db, Scope};
+use bragnan_providers::{BoxFuture, ToolSpec};
+use serde::Serialize;
+use serde_json::Value;
+use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Effect {
+    /// Reads data; can be re-run safely.
+    Read,
+    /// Changes data inside Bragnan (transactional).
+    Write,
+    /// Acts outside Bragnan (sends, books, pays...): needs idempotency or reconciliation.
+    External,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Risk {
+    /// Allowed by default.
+    Low,
+    /// Asks the user by default; the user may grant it for a day or permanently.
+    Sensitive,
+    /// Asks the user every time; no lasting grant is possible.
+    Critical,
+}
+
+impl Risk {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Risk::Low => "low",
+            Risk::Sensitive => "sensitive",
+            Risk::Critical => "critical",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct ToolDef {
+    /// `[a-z0-9_]{1,64}`, unique.
+    pub name: &'static str,
+    /// Shown to the model.
+    pub description: &'static str,
+    /// Short label for people (Activity, approvals).
+    pub title: &'static str,
+    /// JSON Schema of the arguments (an object schema).
+    pub parameters: Value,
+    pub effect: Effect,
+    pub risk: Risk,
+    pub timeout: Duration,
+    /// Executed by the loop itself (plan, delegation): always available, never asks.
+    pub internal: bool,
+}
+
+impl ToolDef {
+    pub fn spec(&self) -> ToolSpec {
+        ToolSpec {
+            name: self.name.into(),
+            description: self.description.into(),
+            parameters: self.parameters.clone(),
+        }
+    }
+}
+
+/// Everything a tool may use. The database handle is always used inside the user's scope (RLS).
+#[derive(Clone)]
+pub struct ToolCtx {
+    pub db: Db,
+    pub scope: Scope,
+    pub run_id: Uuid,
+    pub step_id: Uuid,
+    /// Stable across retries of the same call: `run_id:call_id`.
+    pub idempotency_key: String,
+    pub cancel: CancellationToken,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
+pub struct ToolOutput {
+    /// Given back to the model (bounded by the executor).
+    pub content: String,
+    /// Public, factual one-liner for Activity.
+    pub summary: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum ToolError {
+    /// The arguments or the request are wrong: the model may correct itself.
+    Invalid(String),
+    /// The tool failed; the message is safe to show and to give to the model.
+    Failed(String),
+}
+
+impl From<Error> for ToolError {
+    fn from(e: Error) -> Self {
+        ToolError::Failed(e.message)
+    }
+}
+
+pub trait Tool: Send + Sync {
+    fn def(&self) -> &ToolDef;
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>>;
+
+    /// After a crash during an External call: `Some(output)` if the effect is known to have
+    /// happened (e.g. found by idempotency key), `None` if unknown. Default: unknown.
+    fn reconcile(&self, _ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
+        Box::pin(async { Ok(None) })
+    }
+}
+
+/// Validates `args` against the tool's schema; the error lists what is wrong, for the model.
+pub fn validate(def: &ToolDef, args: &Value) -> Result<(), String> {
+    let validator = jsonschema::validator_for(&def.parameters)
+        .map_err(|e| format!("the tool's schema is invalid: {e}"))?;
+    let errors: Vec<String> = validator
+        .iter_errors(args)
+        .take(5)
+        .map(|e| e.to_string())
+        .collect();
+    if errors.is_empty() {
+        Ok(())
+    } else {
+        Err(format!("invalid arguments: {}", errors.join("; ")))
+    }
+}
+
+fn valid_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= 64
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+}
+
+/// Tools available to agents. Construction refuses invalid or duplicate names, invalid schemas,
+/// and any tool that could change permissions (the model can never widen its own scope).
+#[derive(Clone, Default)]
+pub struct Registry {
+    tools: BTreeMap<&'static str, Arc<dyn Tool>>,
+}
+
+impl Registry {
+    pub fn register(&mut self, tool: Arc<dyn Tool>) -> Result<(), String> {
+        let def = tool.def();
+        if !valid_name(def.name) {
+            return Err(format!("invalid tool name: {}", def.name));
+        }
+        if ["policy", "permission", "approval", "grant", "halt"]
+            .iter()
+            .any(|w| def.name.contains(w))
+        {
+            return Err(format!(
+                "tool {} would let the agent change its own permissions",
+                def.name
+            ));
+        }
+        if !def.parameters.is_object() || jsonschema::validator_for(&def.parameters).is_err() {
+            return Err(format!("tool {} has an invalid argument schema", def.name));
+        }
+        if self.tools.contains_key(def.name) {
+            return Err(format!("duplicate tool: {}", def.name));
+        }
+        self.tools.insert(def.name, tool);
+        Ok(())
+    }
+
+    pub fn get(&self, name: &str) -> Option<&Arc<dyn Tool>> {
+        self.tools.get(name)
+    }
+
+    pub fn defs(&self) -> impl Iterator<Item = &ToolDef> {
+        self.tools.values().map(|t| t.def())
+    }
+
+    /// The built-in tools.
+    pub fn builtin() -> Self {
+        let mut r = Self::default();
+        for t in builtin::all() {
+            // Built-ins are covered by tests; a failure here is a programming error.
+            if let Err(e) = r.register(t) {
+                tracing::error!(error = %e, "built-in tool rejected");
+            }
+        }
+        r
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+    use serde_json::json;
+
+    struct Named(ToolDef);
+    impl Tool for Named {
+        fn def(&self) -> &ToolDef {
+            &self.0
+        }
+        fn call(&self, _: ToolCtx, _: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+            Box::pin(async { Err(ToolError::Failed("unused".into())) })
+        }
+    }
+
+    fn def(name: &'static str, parameters: Value) -> ToolDef {
+        ToolDef {
+            name,
+            description: "d",
+            title: "t",
+            parameters,
+            effect: Effect::Read,
+            risk: Risk::Low,
+            timeout: Duration::from_secs(1),
+            internal: false,
+        }
+    }
+
+    #[test]
+    fn registry_refuses_permission_tools_and_bad_definitions() {
+        let mut r = Registry::default();
+        let obj = json!({"type": "object"});
+        assert!(
+            r.register(Arc::new(Named(def("set_policy", obj.clone()))))
+                .is_err()
+        );
+        assert!(
+            r.register(Arc::new(Named(def("grant_access", obj.clone()))))
+                .is_err()
+        );
+        assert!(r.register(Arc::new(Named(def("Bad-Name", obj.clone())))).is_err());
+        assert!(
+            r.register(Arc::new(Named(def("ok", json!("not a schema")))))
+                .is_err()
+        );
+        assert!(r.register(Arc::new(Named(def("ok", obj.clone())))).is_ok());
+        assert!(r.register(Arc::new(Named(def("ok", obj)))).is_err());
+    }
+
+    #[test]
+    fn builtins_register_cleanly() {
+        let r = Registry::builtin();
+        assert_eq!(r.defs().count(), builtin::all().len());
+    }
+
+    #[test]
+    fn arguments_are_validated_against_the_schema() {
+        let d = def(
+            "t",
+            json!({"type": "object", "properties": {"n": {"type": "integer", "minimum": 1}}, "required": ["n"], "additionalProperties": false}),
+        );
+        assert!(validate(&d, &json!({"n": 2})).is_ok());
+        let e = validate(&d, &json!({"n": 0, "x": 1})).unwrap_err();
+        assert!(e.starts_with("invalid arguments"), "{e}");
+        assert!(validate(&d, &json!("{not json")).is_err());
+    }
+}

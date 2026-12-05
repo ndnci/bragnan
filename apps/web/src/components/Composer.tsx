@@ -41,9 +41,19 @@ export interface ComposerProps {
   attachments?: boolean;
   onSend?: (text: string, files: File[], newTopic: boolean) => void;
   onStop?: () => void;
+  /** While busy, sending adds an instruction to the request in progress. */
+  onSteer?: (text: string) => void;
 }
 
-export function Composer({ canSend, busy, locale, attachments = false, onSend, onStop }: ComposerProps) {
+export function Composer({
+  canSend,
+  busy,
+  locale,
+  attachments = false,
+  onSend,
+  onStop,
+  onSteer,
+}: ComposerProps) {
   const t = useTranslations("composer");
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -134,7 +144,13 @@ export function Composer({ canSend, busy, locale, attachments = false, onSend, o
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
-    if (!canSend || busy || (!text.trim() && files.length === 0)) return;
+    if (busy) {
+      if (!onSteer || !text.trim()) return;
+      onSteer(text.trim());
+      setText("");
+      return;
+    }
+    if (!canSend || (!text.trim() && files.length === 0)) return;
     onSend?.(text.trim(), files, newTopic);
     setText("");
     setFiles([]);
@@ -156,7 +172,7 @@ export function Composer({ canSend, busy, locale, attachments = false, onSend, o
       >
         <Textarea
           aria-label={t("label")}
-          placeholder={t("placeholder")}
+          placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}
           onChange={(e) => setText(e.currentTarget.value)}
           onKeyDown={(e) => {
@@ -242,9 +258,18 @@ export function Composer({ canSend, busy, locale, attachments = false, onSend, o
           </Tooltip>
           <span className="ml-auto hidden text-[11px] text-muted sm:inline">{t("sendHint")}</span>
           {busy ? (
-            <ActionIcon size={38} radius={13} aria-label={t("stop")} onClick={onStop}>
-              <IconPlayerStopFilled size={18} />
-            </ActionIcon>
+            <>
+              {onSteer && text.trim() && (
+                <Tooltip label={t("steer")}>
+                  <ActionIcon type="submit" variant="light" size={38} radius={13} aria-label={t("steer")}>
+                    <IconArrowUp size={20} stroke={1.8} />
+                  </ActionIcon>
+                </Tooltip>
+              )}
+              <ActionIcon size={38} radius={13} aria-label={t("stop")} onClick={onStop}>
+                <IconPlayerStopFilled size={18} />
+              </ActionIcon>
+            </>
           ) : (
             <Tooltip label={canSend ? t("send") : t("unavailable")} multiline w={260} disabled={canSend}>
               <span>

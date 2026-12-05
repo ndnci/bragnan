@@ -1,0 +1,363 @@
+//! Tool policy (ADR-0009): deny by default, decided before every call.
+//!
+//! - Unknown tools are refused (the registry is the allow-list).
+//! - Kill switches (the user's agent, or the whole instance) refuse everything.
+//! - A user rule for the tool wins: `deny` blocks, `ask` always asks, `allow` runs without asking
+//!   (except `critical` tools, which ask every time whatever the rules say).
+//! - Without a rule: `low` risk runs, `sensitive` and `critical` ask.
+//!
+//! Rules are written only by the user, through the API (Settings → Permissions) or by answering an
+//! approval with "remember". No tool can write them (see `tools::Registry::register`).
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::ids::new_id;
+use bragnan_db::{Scope, Tx, db_err, sqlx};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use time::OffsetDateTime;
+
+use crate::events;
+use crate::protocol::EventType;
+use crate::tools::{Risk, ToolDef};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Rule {
+    Allow,
+    Ask,
+    Deny,
+}
+
+impl Rule {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Rule::Allow => "allow",
+            Rule::Ask => "ask",
+            Rule::Deny => "deny",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "allow" => Some(Rule::Allow),
+            "ask" => Some(Rule::Ask),
+            "deny" => Some(Rule::Deny),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Decision {
+    Allow,
+    Ask,
+    /// Refused; the reason is shown to the user and given to the model.
+    Deny(String),
+}
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct PolicyRow {
+    pub tool: String,
+    pub decision: String,
+    pub origin: String,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub expires_at: Option<OffsetDateTime>,
+    pub max_uses: Option<i32>,
+    pub uses: i32,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+}
+
+const ACTIVE: &str = "revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())
+     AND (max_uses IS NULL OR uses < max_uses)";
+
+/// Why the agent may not act at all right now, if it may not.
+pub async fn halted(tx: &mut Tx, scope: Scope) -> Result<Option<&'static str>, Error> {
+    let instance: bool = sqlx::query_scalar("SELECT agents_halted FROM instance_settings")
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .unwrap_or(false);
+    if instance {
+        return Ok(Some("An administrator has paused all agents on this instance."));
+    }
+    let agent: Option<OffsetDateTime> =
+        sqlx::query_scalar("SELECT halted_at FROM agents WHERE owner_user_id = $1")
+            .bind(scope.user_id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .flatten();
+    Ok(agent.map(|_| "Your agent is stopped (kill switch). Turn it back on in Settings → Permissions."))
+}
+
+async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
+    let row: Option<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+        "SELECT decision::text FROM tool_policies WHERE tool = $1 AND {ACTIVE}"
+    )))
+    .bind(tool)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row.as_deref().and_then(Rule::parse))
+}
+
+/// Decides whether `def` may run now for the scoped user.
+pub async fn decide(tx: &mut Tx, scope: Scope, def: &ToolDef) -> Result<Decision, Error> {
+    if let Some(reason) = halted(tx, scope).await? {
+        return Ok(Decision::Deny(reason.into()));
+    }
+    if def.internal {
+        return Ok(Decision::Allow);
+    }
+    Ok(effective(active_rule(tx, def.name).await?, def))
+}
+
+/// What happens to a call of `def` under the user's rule (ignoring kill switches).
+pub fn effective(rule: Option<Rule>, def: &ToolDef) -> Decision {
+    if def.internal {
+        return Decision::Allow;
+    }
+    match (rule, def.risk) {
+        (Some(Rule::Deny), _) => {
+            Decision::Deny(format!("You blocked “{}” in Settings → Permissions.", def.title))
+        }
+        (Some(Rule::Ask), _) | (_, Risk::Critical) => Decision::Ask,
+        (Some(Rule::Allow), _) | (None, Risk::Low) => Decision::Allow,
+        (None, Risk::Sensitive) => Decision::Ask,
+    }
+}
+
+impl Decision {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Decision::Allow => "allow",
+            Decision::Ask => "ask",
+            Decision::Deny(_) => "deny",
+        }
+    }
+}
+
+/// Counts one use of a limited `allow` rule (after the call actually ran).
+pub async fn consume(tx: &mut Tx, tool: &str) -> Result<(), Error> {
+    sqlx::query(sqlx::AssertSqlSafe(format!(
+        "UPDATE tool_policies SET uses = uses + 1 WHERE tool = $1 AND decision = 'allow' AND max_uses IS NOT NULL AND {ACTIVE}"
+    )))
+    .bind(tool)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+pub async fn list(tx: &mut Tx) -> Result<Vec<PolicyRow>, Error> {
+    sqlx::query_as::<_, PolicyRow>(sqlx::AssertSqlSafe(format!(
+        "SELECT tool, decision::text AS decision, origin, expires_at, max_uses, uses, created_at
+         FROM tool_policies WHERE {ACTIVE} ORDER BY tool"
+    )))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Origin of a rule: set in Settings, or remembered from an approval.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Origin {
+    User,
+    Approval,
+}
+
+/// Replaces the user's rule for `tool`. `allow` is refused for critical tools.
+pub async fn set(
+    tx: &mut Tx,
+    scope: Scope,
+    def: &ToolDef,
+    rule: Rule,
+    origin: Origin,
+    expires_at: Option<OffsetDateTime>,
+) -> Result<(), Error> {
+    if def.internal {
+        return Err(Error::new(
+            ErrorKind::Validation,
+            "This tool is part of the agent itself and has no permission setting.",
+        ));
+    }
+    if rule == Rule::Allow && def.risk == Risk::Critical {
+        return Err(Error::field("decision", "critical_requires_approval"));
+    }
+    reset(tx, def.name).await?;
+    sqlx::query(
+        "INSERT INTO tool_policies (id, tenant_id, user_id, tool, decision, origin, expires_at)
+         VALUES ($1, $2, $3, $4, $5::policy_decision, $6, $7)",
+    )
+    .bind(new_id())
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(def.name)
+    .bind(rule.as_str())
+    .bind(match origin {
+        Origin::User => "user",
+        Origin::Approval => "approval",
+    })
+    .bind(expires_at)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+/// Removes the user's rule (back to the default for the tool's risk).
+pub async fn reset(tx: &mut Tx, tool: &str) -> Result<(), Error> {
+    sqlx::query("UPDATE tool_policies SET revoked_at = now() WHERE tool = $1 AND revoked_at IS NULL")
+        .bind(tool)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// The user's kill switch. Engaging it also stops every active run at once.
+pub async fn set_agent_halted(tx: &mut Tx, scope: Scope, halted: bool) -> Result<u64, Error> {
+    sqlx::query(
+        "UPDATE agents SET halted_at = CASE WHEN $2 THEN coalesce(halted_at, now()) ELSE NULL END
+         WHERE owner_user_id = $1",
+    )
+    .bind(scope.user_id)
+    .bind(halted)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if !halted {
+        return Ok(0);
+    }
+    stop_all_runs(tx, scope).await
+}
+
+/// Cancels the user's runs: idle ones immediately, running ones at their next checkpoint.
+pub async fn stop_all_runs(tx: &mut Tx, scope: Scope) -> Result<u64, Error> {
+    let idle: Vec<uuid::Uuid> = sqlx::query_scalar(
+        "UPDATE runs SET status = 'cancelled', cancel_requested = true, finished_at = now()
+         WHERE user_id = $1 AND status IN ('queued', 'paused', 'waiting_user') RETURNING id",
+    )
+    .bind(scope.user_id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let running: Vec<uuid::Uuid> = sqlx::query_scalar(
+        "UPDATE runs SET cancel_requested = true WHERE user_id = $1 AND status = 'running' RETURNING id",
+    )
+    .bind(scope.user_id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE approvals SET status = 'cancelled', decided_at = now() WHERE user_id = $1 AND status = 'pending'",
+    )
+    .bind(scope.user_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for id in &idle {
+        events::append(
+            tx,
+            scope.tenant_id,
+            *id,
+            None,
+            EventType::RunStatus,
+            json!({ "status": "cancelled" }),
+        )
+        .await?;
+    }
+    for id in &running {
+        events::append(
+            tx,
+            scope.tenant_id,
+            *id,
+            None,
+            EventType::RunStatus,
+            json!({ "status": "running", "cancel_requested": true }),
+        )
+        .await?;
+    }
+    Ok((idle.len() + running.len()) as u64)
+}
+
+/// Instance-wide kill switch (administrators only; enforced by the database function).
+pub async fn set_instance_halted(tx: &mut Tx, halted: bool) -> Result<(), Error> {
+    sqlx::query("SELECT set_agents_halted($1)")
+        .bind(halted)
+        .execute(&mut **tx)
+        .await
+        .map_err(|e| match e.as_database_error().and_then(|d| d.code()) {
+            Some(code) if code == "42501" => {
+                Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.")
+            }
+            _ => db_err(e),
+        })?;
+    Ok(())
+}
+
+pub async fn instance_halted(tx: &mut Tx) -> Result<bool, Error> {
+    Ok(sqlx::query_scalar("SELECT agents_halted FROM instance_settings")
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .unwrap_or(false))
+}
+
+pub async fn agent_halted(tx: &mut Tx, scope: Scope) -> Result<bool, Error> {
+    Ok(sqlx::query_scalar::<_, Option<OffsetDateTime>>(
+        "SELECT halted_at FROM agents WHERE owner_user_id = $1",
+    )
+    .bind(scope.user_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .flatten()
+    .is_some())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tools::Effect;
+    use serde_json::json;
+    use std::time::Duration;
+
+    fn def(risk: Risk, internal: bool) -> ToolDef {
+        ToolDef {
+            name: "t",
+            description: "d",
+            title: "T",
+            parameters: json!({"type": "object"}),
+            effect: Effect::Read,
+            risk,
+            timeout: Duration::from_secs(1),
+            internal,
+        }
+    }
+
+    #[test]
+    fn defaults_follow_risk_and_critical_always_asks() {
+        assert_eq!(effective(None, &def(Risk::Low, false)), Decision::Allow);
+        assert_eq!(effective(None, &def(Risk::Sensitive, false)), Decision::Ask);
+        assert_eq!(effective(None, &def(Risk::Critical, false)), Decision::Ask);
+        assert_eq!(
+            effective(Some(Rule::Allow), &def(Risk::Sensitive, false)),
+            Decision::Allow
+        );
+        assert_eq!(
+            effective(Some(Rule::Allow), &def(Risk::Critical, false)),
+            Decision::Ask
+        );
+        assert_eq!(effective(Some(Rule::Ask), &def(Risk::Low, false)), Decision::Ask);
+        assert!(matches!(
+            effective(Some(Rule::Deny), &def(Risk::Low, false)),
+            Decision::Deny(_)
+        ));
+        assert_eq!(
+            effective(Some(Rule::Deny), &def(Risk::Low, true)),
+            Decision::Allow
+        );
+    }
+}

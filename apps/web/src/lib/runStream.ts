@@ -3,10 +3,50 @@
 import { useEffect, useState } from "react";
 import { useUi } from "./store";
 
-export type RunPhase = "queued" | "running" | "succeeded" | "failed" | "cancelled";
+export type RunPhase =
+  | "queued"
+  | "running"
+  | "waiting_user"
+  | "paused"
+  | "succeeded"
+  | "failed"
+  | "cancelled";
+
+export interface RunStep {
+  id: string;
+  kind: string;
+  title: string;
+  tool: string | null;
+  status: string;
+  summary: string | null;
+}
+
+export interface PlanStep {
+  title: string;
+  status: "pending" | "in_progress" | "done";
+}
+
+export interface PendingApproval {
+  id: string;
+  tool: string;
+  title: string;
+  risk: "low" | "sensitive" | "critical";
+  summary: string;
+  canRemember: boolean;
+  /** Unix seconds. */
+  expiresAt: number;
+  /** `pending` until answered, then the resolution. */
+  status: string;
+}
 
 export interface RunView {
   phase: RunPhase;
+  pauseRequested: boolean;
+  cancelRequested: boolean;
+  /** Tool calls and helper work, in order (model steps are not listed). */
+  steps: RunStep[];
+  plan: PlanStep[];
+  approvals: PendingApproval[];
   /** Streamed text, replaced by the persisted message when it arrives. */
   text: string;
   error: { code: string; message: string } | null;
@@ -24,6 +64,11 @@ const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 export function useRunStream(runId: string): RunView {
   const [view, setView] = useState<RunView>({
     phase: "queued",
+    pauseRequested: false,
+    cancelRequested: false,
+    steps: [],
+    plan: [],
+    approvals: [],
     text: "",
     error: null,
     model: null,
@@ -55,8 +100,79 @@ export function useRunStream(runId: string): RunView {
       setView((v) => ({ ...v, phase: "running", text: v.text + text }));
     });
     source.addEventListener("message.created", (e) => {
-      const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string };
+      const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
+      // User messages (instructions added while working) do not replace the answer.
+      if (payload.role === "user") return;
       if (payload.content) setView((v) => ({ ...v, text: payload.content ?? v.text }));
+    });
+    source.addEventListener("step.created", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        step_id?: string;
+        kind?: string;
+        title?: string;
+        tool?: string | null;
+        status?: string;
+      };
+      setPresence(streamed ? "speaking" : p.kind === "tool" ? "working" : "thinking");
+      if (!p.step_id || p.kind === "model") return;
+      const step: RunStep = {
+        id: p.step_id,
+        kind: p.kind ?? "tool",
+        title: p.title ?? p.tool ?? "",
+        tool: p.tool ?? null,
+        status: p.status ?? "running",
+        summary: null,
+      };
+      setView((v) => (v.steps.some((s) => s.id === step.id) ? v : { ...v, steps: [...v.steps, step] }));
+    });
+    source.addEventListener("step.updated", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        step_id?: string;
+        status?: string;
+        summary?: string | null;
+      };
+      if (!p.step_id) return;
+      setView((v) => ({
+        ...v,
+        steps: v.steps.map((s) =>
+          s.id === p.step_id ? { ...s, status: p.status ?? s.status, summary: p.summary ?? s.summary } : s,
+        ),
+      }));
+    });
+    source.addEventListener("plan.updated", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as { steps?: PlanStep[] };
+      if (Array.isArray(p.steps)) setView((v) => ({ ...v, plan: p.steps ?? [] }));
+    });
+    source.addEventListener("approval.requested", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        approval_id?: string;
+        tool?: string;
+        title?: string;
+        risk?: PendingApproval["risk"];
+        summary?: string;
+        can_remember?: boolean;
+        expires_at?: number;
+      };
+      if (!p.approval_id) return;
+      const a: PendingApproval = {
+        id: p.approval_id,
+        tool: p.tool ?? "",
+        title: p.title ?? p.tool ?? "",
+        risk: p.risk ?? "sensitive",
+        summary: p.summary ?? "",
+        canRemember: p.can_remember ?? false,
+        expiresAt: p.expires_at ?? 0,
+        status: "pending",
+      };
+      setPresence("waitingConfirmation");
+      setView((v) => (v.approvals.some((x) => x.id === a.id) ? v : { ...v, approvals: [...v.approvals, a] }));
+    });
+    source.addEventListener("approval.resolved", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as { approval_id?: string; status?: string };
+      setView((v) => ({
+        ...v,
+        approvals: v.approvals.map((a) => (a.id === p.approval_id ? { ...a, status: p.status ?? a.status } : a)),
+      }));
     });
     source.addEventListener("usage", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
@@ -70,15 +186,24 @@ export function useRunStream(runId: string): RunView {
         tokens: v.tokens + (p.tokens_in ?? 0) + (p.tokens_out ?? 0),
       }));
     });
-    source.addEventListener("step.created", () => setPresence(streamed ? "speaking" : "thinking"));
     source.addEventListener("run.status", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
         status?: RunPhase;
         error?: { code: string; message: string };
+        pause_requested?: boolean;
+        cancel_requested?: boolean;
       };
       const phase = p.status;
       if (!phase) return;
-      setView((v) => ({ ...v, phase, error: p.error ?? v.error }));
+      setView((v) => ({
+        ...v,
+        phase,
+        error: p.error ?? v.error,
+        pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
+        cancelRequested: p.cancel_requested ?? v.cancelRequested,
+      }));
+      if (phase === "paused") setPresence("idle");
+      if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();
         if (phase === "succeeded") {

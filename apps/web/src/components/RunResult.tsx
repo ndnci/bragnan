@@ -1,15 +1,28 @@
 "use client";
 
-import { Button } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { Badge, Button, Loader, SegmentedControl } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconCircle,
+  IconCircleDashed,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconShieldQuestion,
+  IconX,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
-import { useRunStream, isTerminal } from "@/lib/runStream";
+import { useEffect, useState } from "react";
+import { useDecideApproval, usePauseRun, useResumeRun } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
+import { type PendingApproval, type RunStep, isTerminal, useRunStream } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 
 /**
- * The contextual result surface for the current request: the user's words, then the agent's
- * answer as it streams. Plain text only (no HTML injection); whitespace and line breaks kept.
+ * The contextual result surface for the current request: the user's words, the agent's plan and
+ * actions, any confirmation it needs, then its answer as it streams. Plain text only (no HTML
+ * injection); whitespace and line breaks kept.
  */
 export function RunResult({
   runId,
@@ -23,13 +36,24 @@ export function RunResult({
   onPhase: (terminal: boolean) => void;
 }) {
   const t = useTranslations("run");
+  const tc = useTranslations();
   const view = useRunStream(runId);
   const openPanel = useUi((s) => s.openPanel);
+  const pause = usePauseRun();
+  const resume = useResumeRun();
   const done = isTerminal(view.phase);
 
   useEffect(() => onPhase(done), [done, onPhase]);
 
   const needsModels = view.error && ["no_model_provider", "no_model_selected"].includes(view.error.code);
+  const pending = view.approvals.filter((a) => a.status === "pending");
+  const onError = (e: unknown) =>
+    notifications.show({
+      message: errorMessage(e, tc),
+      color: "red",
+      closeButtonProps: { "aria-label": tc("common.close") },
+    });
+  const canPause = (view.phase === "running" || view.phase === "queued") && !view.pauseRequested;
 
   return (
     <section
@@ -37,18 +61,85 @@ export function RunResult({
       aria-busy={!done}
       className="mt-5 flex min-h-0 w-[min(680px,92vw)] flex-col rounded-[20px] border border-line bg-surface/80 px-5 py-4 text-left shadow-[var(--shadow)] backdrop-blur"
     >
-      <p className="m-0 text-xs text-muted">
-        <span className="font-medium">{t("you")}</span> ·{" "}
-        <span className="whitespace-pre-wrap">{question}</span>
-      </p>
+      <div className="flex items-start gap-2">
+        <p className="m-0 min-w-0 flex-1 text-xs text-muted">
+          <span className="font-medium">{t("you")}</span> ·{" "}
+          <span className="whitespace-pre-wrap">{question}</span>
+        </p>
+        {!done && view.phase !== "waiting_user" && (
+          <>
+            {view.phase === "paused" ? (
+              <Button
+                size="compact-xs"
+                variant="light"
+                leftSection={<IconPlayerPlay size={14} />}
+                loading={resume.isPending}
+                onClick={() => resume.mutate(runId, { onError })}
+              >
+                {t("resume")}
+              </Button>
+            ) : (
+              <Button
+                size="compact-xs"
+                variant="subtle"
+                color="gray"
+                leftSection={<IconPlayerPause size={14} />}
+                disabled={!canPause}
+                loading={pause.isPending}
+                onClick={() => pause.mutate(runId, { onError })}
+              >
+                {view.pauseRequested ? t("pausing") : t("pause")}
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+      {/* Questions for the user stay in view, outside the scrolling area. */}
+      {pending.length > 0 && (
+        <div className="mt-3 shrink-0">
+          {pending.map((a) => (
+            <ApprovalCard key={a.id} approval={a} />
+          ))}
+        </div>
+      )}
       <div className="mt-3 min-h-0 overflow-y-auto pr-1">
+        {view.plan.length > 0 && (
+          <div className="mb-3" data-testid="run-plan">
+            <p className="m-0 mb-1 text-xs font-medium text-muted">{t("plan")}</p>
+            <ol className="m-0 list-none space-y-0.5 p-0">
+              {view.plan.map((s, i) => (
+                <li key={`${i}-${s.title}`} className="flex items-center gap-2 text-sm">
+                  {s.status === "done" ? (
+                    <IconCheck size={14} className="shrink-0 text-ok" aria-hidden="true" />
+                  ) : s.status === "in_progress" ? (
+                    <IconCircleDashed size={14} className="shrink-0 animate-spin text-accent" aria-hidden="true" />
+                  ) : (
+                    <IconCircle size={14} className="shrink-0 text-muted" aria-hidden="true" />
+                  )}
+                  <span className={s.status === "done" ? "text-muted line-through" : undefined}>{s.title}</span>
+                  <span className="sr-only">{t(`planStatus.${s.status}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {view.steps.length > 0 && (
+          <ul className="m-0 mb-3 list-none space-y-1 p-0" aria-label={t("actions")} data-testid="run-steps">
+            {view.steps.map((s) => (
+              <StepLine key={s.id} step={s} />
+            ))}
+          </ul>
+        )}
+        {view.phase === "paused" && <p className="m-0 mb-2 text-xs text-muted">{t("paused")}</p>}
         <p className="m-0 mb-1 text-xs font-medium text-accent">{t("agent", { name: agentName })}</p>
         {view.text ? (
           <p className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed" data-testid="agent-reply">
             {view.text}
           </p>
         ) : (
-          !done && <p className="m-0 text-sm text-muted">{t("thinking")}</p>
+          !done &&
+          view.phase !== "paused" &&
+          view.phase !== "waiting_user" && <p className="m-0 text-sm text-muted">{t("thinking")}</p>
         )}
         {view.phase === "cancelled" && <p className="m-0 mt-2 text-xs text-muted">{t("stopped")}</p>}
         {view.phase === "failed" && (
@@ -72,5 +163,91 @@ export function RunResult({
         </p>
       )}
     </section>
+  );
+}
+
+function StepLine({ step }: { step: RunStep }) {
+  const t = useTranslations("run");
+  const icon =
+    step.status === "succeeded" ? (
+      <IconCheck size={14} className="text-ok" aria-hidden="true" />
+    ) : step.status === "running" ? (
+      <Loader size={12} aria-hidden="true" />
+    ) : step.status === "waiting_user" ? (
+      <IconShieldQuestion size={14} className="text-warn" aria-hidden="true" />
+    ) : (
+      <IconX size={14} className="text-danger" aria-hidden="true" />
+    );
+  return (
+    <li className="flex items-start gap-2 text-[13px]">
+      <span className="mt-0.5 grid w-3.5 shrink-0 place-items-center">{icon}</span>
+      <span className="min-w-0">
+        <span className="font-medium">{step.title}</span>
+        <span className="sr-only"> · {t(`stepStatus.${step.status}`)}</span>
+        {step.summary && <span className="text-muted"> · {step.summary}</span>}
+      </span>
+    </li>
+  );
+}
+
+function ApprovalCard({ approval }: { approval: PendingApproval }) {
+  const t = useTranslations("run.approval");
+  const tc = useTranslations();
+  const decide = useDecideApproval();
+  const [remember, setRemember] = useState<"once" | "day" | "always">("once");
+  const answer = (approve: boolean) =>
+    decide.mutate(
+      { id: approval.id, approve, remember: approve ? remember : "once" },
+      {
+        onError: (e) =>
+          notifications.show({
+            message: errorMessage(e, tc),
+            color: "red",
+            closeButtonProps: { "aria-label": tc("common.close") },
+          }),
+      },
+    );
+  return (
+    <div
+      role="group"
+      aria-labelledby={`approval-${approval.id}`}
+      className="mb-1 rounded-2xl border border-accent/40 bg-bg p-3"
+      data-testid="approval-card"
+    >
+      <div className="flex items-center gap-2">
+        <IconShieldQuestion size={18} className="shrink-0 text-accent" aria-hidden="true" />
+        <p id={`approval-${approval.id}`} className="m-0 flex-1 text-sm font-medium">
+          {t("title", { action: approval.title })}
+        </p>
+        <Badge size="xs" variant="light" color={approval.risk === "critical" ? "red" : "yellow"}>
+          {t(`risk.${approval.risk}`)}
+        </Badge>
+      </div>
+      <p className="m-0 mt-1.5 whitespace-pre-wrap break-words text-xs text-muted">{approval.summary}</p>
+      {approval.canRemember ? (
+        <SegmentedControl
+          mt="xs"
+          size="xs"
+          value={remember}
+          onChange={(v) => setRemember(v as typeof remember)}
+          aria-label={t("remember")}
+          data={[
+            { value: "once", label: t("once") },
+            { value: "day", label: t("day") },
+            { value: "always", label: t("always") },
+          ]}
+        />
+      ) : (
+        <p className="m-0 mt-1.5 text-[11px] text-muted">{t("everyTime")}</p>
+      )}
+      <div className="mt-2 flex gap-2">
+        <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
+          {t("approve")}
+        </Button>
+        <Button size="compact-sm" variant="default" disabled={decide.isPending} onClick={() => answer(false)}>
+          {t("deny")}
+        </Button>
+      </div>
+    </div>
   );
 }

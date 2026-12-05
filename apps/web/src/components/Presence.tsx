@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAgentReady, useCancelRun, useMe, useSetupStatus, useStartRun } from "@/lib/api";
+import { useAgentReady, useCancelRun, useMe, useSetupStatus, useStartRun, useSteerRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useUi } from "@/lib/store";
@@ -44,6 +44,7 @@ export function Presence() {
   const agent = useAgentReady();
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
+  const steerRun = useSteerRun();
   const [run, setRun] = useState<{ id: string; question: string } | null>(null);
   const [running, setRunning] = useState(false);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
@@ -194,6 +195,26 @@ export function Presence() {
         locale={locale}
         onSend={send}
         onStop={() => run && cancelRun.mutate(run.id)}
+        onSteer={(text) =>
+          run &&
+          steerRun.mutate(
+            { id: run.id, text },
+            {
+              onSuccess: () =>
+                notifications.show({
+                  message: t("run.steered"),
+                  color: "accent",
+                  closeButtonProps: { "aria-label": t("common.close") },
+                }),
+              onError: (e) =>
+                notifications.show({
+                  message: errorMessage(e, t),
+                  color: "red",
+                  closeButtonProps: { "aria-label": t("common.close") },
+                }),
+            },
+          )
+        }
       />
       <PanelHost />
       <Guide />

@@ -82,6 +82,20 @@ impl StepStatus {
             StepStatus::Succeeded | StepStatus::Failed | StepStatus::Cancelled | StepStatus::Uncertain
         )
     }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Some(match s {
+            "pending" => StepStatus::Pending,
+            "running" => StepStatus::Running,
+            "waiting_user" => StepStatus::WaitingUser,
+            "paused" => StepStatus::Paused,
+            "succeeded" => StepStatus::Succeeded,
+            "failed" => StepStatus::Failed,
+            "cancelled" => StepStatus::Cancelled,
+            "uncertain" => StepStatus::Uncertain,
+            _ => return None,
+        })
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -127,6 +141,12 @@ pub enum EventType {
     MessageCreated,
     #[serde(rename = "usage")]
     Usage,
+    #[serde(rename = "plan.updated")]
+    PlanUpdated,
+    #[serde(rename = "approval.requested")]
+    ApprovalRequested,
+    #[serde(rename = "approval.resolved")]
+    ApprovalResolved,
 }
 
 impl EventType {
@@ -137,6 +157,9 @@ impl EventType {
             EventType::StepUpdated => "step.updated",
             EventType::MessageCreated => "message.created",
             EventType::Usage => "usage",
+            EventType::PlanUpdated => "plan.updated",
+            EventType::ApprovalRequested => "approval.requested",
+            EventType::ApprovalResolved => "approval.resolved",
         }
     }
 }

@@ -32,6 +32,13 @@ pub struct Run {
     pub error_code: Option<String>,
     pub error_message: Option<String>,
     pub last_seq: i64,
+    pub parent_run_id: Option<Uuid>,
+    pub depth: i16,
+    pub pause_requested: bool,
+    /// The agent's current plan (`update_plan` tool), shown in Activity.
+    pub plan: Option<serde_json::Value>,
+    /// Why the loop stopped early (loop detected, step limit, budget...), when it did.
+    pub stop_reason: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -47,7 +54,8 @@ impl Run {
 }
 
 const RUN_COLUMNS: &str = "id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
-     tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, created_at, started_at, finished_at";
+     tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
+     plan, stop_reason, created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -220,20 +228,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         json!({ "status": "queued" }),
     )
     .await?;
-    let job = NewJob::new(
-        RUN_QUEUE,
-        RUN_JOB_KIND,
-        serde_json::to_value(RunJob {
-            run_id,
-            tenant_id: scope.tenant_id,
-            user_id: scope.user_id,
-        })
-        .map_err(Error::internal)?,
-    )
-    .tenant(scope.tenant_id)
-    .max_attempts(3)
-    .idempotency_key(format!("run:{run_id}"));
-    Queue::enqueue_in(&mut tx, job).await?;
+    enqueue(&mut tx, scope, run_id, &format!("run:{run_id}")).await?;
     tx.commit().await.map_err(db_err)?;
     Ok((Run { last_seq: 1, ..run }, message))
 }
@@ -286,25 +281,271 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
     Ok(rows)
 }
 
-/// Requests cancellation. A queued run is cancelled immediately; a running one is flagged and the
-/// executor stops at its next checkpoint (never in the middle of an external side effect).
-pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
-    let mut tx = db.scoped(scope).await?;
+/// Schedules (or reschedules) the execution of a run. `key` makes the enqueue idempotent.
+pub async fn enqueue(tx: &mut Tx, scope: Scope, run_id: Uuid, key: &str) -> Result<(), Error> {
+    let job = NewJob::new(
+        RUN_QUEUE,
+        RUN_JOB_KIND,
+        serde_json::to_value(RunJob {
+            run_id,
+            tenant_id: scope.tenant_id,
+            user_id: scope.user_id,
+        })
+        .map_err(Error::internal)?,
+    )
+    .tenant(scope.tenant_id)
+    .max_attempts(3)
+    .idempotency_key(key.to_string());
+    Queue::enqueue_in(tx, job).await?;
+    Ok(())
+}
+
+async fn status_for_update(tx: &mut Tx, id: Uuid) -> Result<RunStatus, Error> {
     let (status,): (String,) = sqlx::query_as("SELECT status::text FROM runs WHERE id = $1 FOR UPDATE")
         .bind(id)
-        .fetch_optional(&mut *tx)
+        .fetch_optional(&mut **tx)
         .await
         .map_err(db_err)?
         .ok_or_else(Error::not_found)?;
-    let status = RunStatus::parse(&status).unwrap_or(RunStatus::Failed);
+    Ok(RunStatus::parse(&status).unwrap_or(RunStatus::Failed))
+}
+
+async fn set_status(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    status: RunStatus,
+    extra: serde_json::Value,
+) -> Result<(), Error> {
+    sqlx::query("UPDATE runs SET status = $2::run_status WHERE id = $1")
+        .bind(id)
+        .bind(status.as_str())
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let mut payload = json!({ "status": status.as_str() });
+    if let (Some(p), Some(e)) = (payload.as_object_mut(), extra.as_object()) {
+        p.extend(e.clone());
+    }
+    events::append(tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
+    Ok(())
+}
+
+/// Asks a run to pause at its next checkpoint (a queued run pauses at once).
+pub async fn pause(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
+    match status {
+        RunStatus::Queued => {
+            sqlx::query("UPDATE runs SET pause_requested = true WHERE id = $1")
+                .bind(id)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            set_status(&mut tx, scope, id, RunStatus::Paused, json!({})).await?;
+        }
+        RunStatus::Running => {
+            sqlx::query("UPDATE runs SET pause_requested = true WHERE id = $1")
+                .bind(id)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            events::append(
+                &mut tx,
+                scope.tenant_id,
+                id,
+                None,
+                EventType::RunStatus,
+                json!({ "status": "running", "pause_requested": true }),
+            )
+            .await?;
+        }
+        _ => {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "Only a request in progress can be paused.",
+            ));
+        }
+    }
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// Resumes a paused run.
+pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
+    if status != RunStatus::Paused {
+        return Err(Error::new(ErrorKind::Conflict, "This request is not paused."));
+    }
+    sqlx::query("UPDATE runs SET pause_requested = false WHERE id = $1")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    set_status(&mut tx, scope, id, RunStatus::Queued, json!({})).await?;
+    let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    enqueue(&mut tx, scope, id, &format!("run:{id}:resume:{seq}")).await?;
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// Adds an instruction from the user to a run in progress ("replan"). The agent reads it before
+/// its next model call; the message is also kept in the conversation.
+pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Message, Error> {
+    let text = text.trim();
+    if text.is_empty() {
+        return Err(Error::field("text", "required"));
+    }
+    if text.chars().count() > MAX_INPUT_CHARS {
+        return Err(Error::field("text", "too_long"));
+    }
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
     if status.is_terminal() {
         return Err(Error::new(
             ErrorKind::Conflict,
             "This request has already finished.",
         ));
     }
-    if status == RunStatus::Queued {
+    let run = get(&mut tx, id).await?;
+    let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id)
+         VALUES ($1, $2, $3, $4, 'user', $5, $6) RETURNING {MESSAGE_COLUMNS}"
+    )))
+    .bind(new_id())
+    .bind(scope.tenant_id)
+    .bind(run.conversation_id)
+    .bind(scope.user_id)
+    .bind(text)
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    crate::turns::append(
+        &mut tx,
+        scope,
+        id,
+        &bragnan_providers::ChatMessage::text(
+            bragnan_providers::Role::User,
+            format!("[New instruction from the user while you were working] {text}"),
+        ),
+    )
+    .await?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::MessageCreated,
+        json!({ "message_id": message.id, "role": "user", "content": text }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(message)
+}
+
+/// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper.
+pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let id = new_id();
+    let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
+                           parent_run_id, depth, started_at)
+         SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now()
+         FROM runs WHERE id = $2 RETURNING {RUN_COLUMNS}"
+    )))
+    .bind(id)
+    .bind(parent.id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::RunStatus,
+        json!({ "status": "running", "parent_run_id": parent.id }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
+/// Worker: what the user asked since the run started (checked between steps).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Controls {
+    pub cancel: bool,
+    pub pause: bool,
+}
+
+pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let (cancel, pause): (bool, bool) =
+        sqlx::query_as("SELECT cancel_requested, pause_requested FROM runs WHERE id = $1")
+            .bind(id)
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Controls { cancel, pause })
+}
+
+/// Worker: parks the run (paused, or waiting for the user's approval). The job ends; resuming or
+/// answering the approval schedules it again.
+pub async fn park(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    status: RunStatus,
+    extra: serde_json::Value,
+) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    set_status(&mut tx, scope, id, status, extra).await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Worker: records why the loop stopped early.
+pub async fn set_stop_reason(db: &Db, scope: Scope, id: Uuid, reason: &str) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE runs SET stop_reason = $2 WHERE id = $1")
+        .bind(id)
+        .bind(reason)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Requests cancellation. A run that is not executing (queued, paused, waiting for the user) is
+/// cancelled immediately; a running one is flagged and the executor stops at its next checkpoint
+/// (never in the middle of an external side effect).
+pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let status = status_for_update(&mut tx, id).await?;
+    if status.is_terminal() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This request has already finished.",
+        ));
+    }
+    if matches!(
+        status,
+        RunStatus::Queued | RunStatus::Paused | RunStatus::WaitingUser
+    ) {
         sqlx::query("UPDATE runs SET status = 'cancelled', cancel_requested = true, finished_at = now() WHERE id = $1")
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        sqlx::query("UPDATE approvals SET status = 'cancelled', decided_at = now() WHERE run_id = $1 AND status = 'pending'")
             .bind(id)
             .execute(&mut *tx)
             .await

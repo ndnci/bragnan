@@ -97,7 +97,9 @@
     "sendHint": "Ctrl+Invio per inviare",
     "newTopic": "Nuovo argomento",
     "newTopicActive": "Il prossimo messaggio avvia un nuovo argomento",
-    "unavailable": "Il tuo agente non può ancora agire: collega un fornitore di modelli nelle Impostazioni."
+    "unavailable": "Il tuo agente non può ancora agire: collega un fornitore di modelli nelle Impostazioni.",
+    "steer": "Aggiungi alla richiesta in corso",
+    "steerPlaceholder": "Aggiungi un’istruzione mentre il tuo agente lavora…"
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -132,7 +134,8 @@
       "general": "Generale",
       "agent": "Agente",
       "sessions": "Dispositivi",
-      "models": "Modelli"
+      "models": "Modelli",
+      "permissions": "Permessi"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -191,6 +194,43 @@
         "transcription": "Trascrizione",
         "speech": "Sintesi vocale"
       }
+    },
+    "permissions": {
+      "killTitle": "Ferma il mio agente",
+      "killHelp": "Ferma subito ogni richiesta e impedisce al tuo agente di agire finché non lo riattivi.",
+      "stopped": "Fermo",
+      "active": "Attivo",
+      "instanceHaltedNotice": "Un amministratore ha messo in pausa tutti gli agenti di questa istanza.",
+      "instanceTitle": "Metti in pausa tutti gli agenti dell’istanza",
+      "instanceHelp": "Arresto di emergenza dell’amministratore: ferma gli agenti di tutti gli utenti finché non viene disattivato.",
+      "toolsTitle": "Cosa può fare il tuo agente",
+      "toolsHelp": "Per impostazione predefinita, le azioni a basso rischio procedono da sole e quelle sensibili ti chiedono prima. Il tuo agente non può mai cambiare queste regole.",
+      "risk": {
+        "low": "Rischio basso",
+        "sensitive": "Sensibile",
+        "critical": "Critico"
+      },
+      "effect": {
+        "read": "Legge",
+        "write": "Modifica dati",
+        "external": "Agisce all’esterno"
+      },
+      "effective": "Ora: {decision}",
+      "decision": {
+        "allow": "procede da solo",
+        "ask": "ti chiede prima",
+        "deny": "bloccato"
+      },
+      "ruleFor": "Regola per {tool}",
+      "rule": {
+        "default": "Predefinito",
+        "allow": "Consenti",
+        "ask": "Chiedi",
+        "deny": "Blocca"
+      },
+      "criticalNote": "Le azioni critiche chiedono ogni volta.",
+      "remembered": "Consentito da una tua risposta.",
+      "rememberedUntil": "Consentito da una tua risposta fino al {date}."
     }
   },
   "guide": {
@@ -240,6 +280,43 @@
     "openModels": "Apri le impostazioni dei modelli",
     "thinking": "Sto pensando…",
     "usage": "{model} · {tokens} token",
-    "agent": "{name}"
+    "agent": "{name}",
+    "pause": "Pausa",
+    "pausing": "In pausa…",
+    "resume": "Riprendi",
+    "paused": "In pausa. Riprendi quando vuoi.",
+    "plan": "Piano",
+    "planStatus": {
+      "pending": "da fare",
+      "in_progress": "in corso",
+      "done": "fatto"
+    },
+    "actions": "Azioni",
+    "stepStatus": {
+      "pending": "in attesa",
+      "running": "in corso",
+      "waiting_user": "attende te",
+      "paused": "in pausa",
+      "succeeded": "fatto",
+      "failed": "non riuscito",
+      "cancelled": "annullato",
+      "uncertain": "esito sconosciuto"
+    },
+    "steered": "Istruzione aggiunta. Il tuo agente ne terrà conto.",
+    "approval": {
+      "title": "Consentire: {action}?",
+      "risk": {
+        "low": "Rischio basso",
+        "sensitive": "Sensibile",
+        "critical": "Critico"
+      },
+      "remember": "Ricorda questa risposta",
+      "once": "Questa volta",
+      "day": "Per 24 ore",
+      "always": "Sempre",
+      "everyTime": "Le azioni critiche chiedono ogni volta.",
+      "approve": "Consenti",
+      "deny": "Rifiuta"
+    }
   }
 }

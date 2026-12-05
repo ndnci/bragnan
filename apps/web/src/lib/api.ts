@@ -165,3 +165,64 @@ export function useCancelRun() {
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/cancel", { params: { path: { id } } })),
   });
 }
+
+export function usePauseRun() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/pause", { params: { path: { id } } })),
+  });
+}
+
+export function useResumeRun() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/resume", { params: { path: { id } } })),
+  });
+}
+
+export function useSteerRun() {
+  return useMutation({
+    mutationFn: ({ id, text }: { id: string; text: string }) =>
+      unwrap(api.POST("/api/v1/runs/{id}/steer", { params: { path: { id } }, body: { text } })),
+  });
+}
+
+// ── Tools, permissions and approvals ─────────────────────────────────────────
+
+export const toolKeys = { list: ["tools"] as const };
+
+export function useTools() {
+  return useQuery({ queryKey: toolKeys.list, queryFn: () => unwrap(api.GET("/api/v1/tools")) });
+}
+
+export function useSetToolPolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ name, decision }: { name: string; decision: "allow" | "ask" | "deny" | null }) =>
+      decision
+        ? unwrap(api.PUT("/api/v1/tools/{name}/policy", { params: { path: { name } }, body: { decision } }))
+        : unwrap(api.DELETE("/api/v1/tools/{name}/policy", { params: { path: { name } } })),
+    onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
+  });
+}
+
+export function useSetHalted(scope: "agent" | "instance") {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (halted: boolean) =>
+      scope === "agent"
+        ? unwrap(api.PUT("/api/v1/agent/halt", { body: { halted } }))
+        : unwrap(api.PUT("/api/v1/admin/agents/halt", { body: { halted } })),
+    onSuccess: (data) => {
+      qc.setQueryData(toolKeys.list, data);
+      void qc.invalidateQueries({ queryKey: keys.me });
+    },
+  });
+}
+
+export function useDecideApproval() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, approve, remember }: { id: string; approve: boolean; remember?: "once" | "day" | "always" }) =>
+      unwrap(api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: toolKeys.list }),
+  });
+}

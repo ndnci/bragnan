@@ -4,14 +4,21 @@
 //! - [`events`]: append-only, gapless per-run event log (persist first, then notify).
 //! - [`runs`]: run lifecycle — creation from a user message, cancellation, state transitions.
 //! - [`hub`]: process-local fan-out of PostgreSQL notifications to live subscribers (SSE).
+//! - [`executor`]: the tool-calling agent loop, with checkpoints ([`turns`]) and stop rules.
+//! - [`tools`]: tool definitions, validation and the registry; [`policy`] and [`approvals`] decide
+//!   whether a call may run (ADR-0009).
 
+pub mod approvals;
 pub mod events;
 pub mod executor;
 pub mod hub;
+pub mod policy;
 pub mod protocol;
 pub mod providers;
 pub mod runs;
 pub mod steps;
+pub mod tools;
+pub mod turns;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";

@@ -6,8 +6,11 @@ use std::time::Duration;
 use axum::{
     Json,
     extract::{Path, Query, State},
-    http::{HeaderMap, StatusCode},
-    response::sse::{Event, KeepAlive, Sse},
+    http::{HeaderMap, HeaderName, StatusCode, header},
+    response::{
+        IntoResponse,
+        sse::{Event, KeepAlive, Sse},
+    },
 };
 use bragnan_agent::{
     events::{self, RunEvent},
@@ -17,7 +20,6 @@ use bragnan_agent::{
 };
 use bragnan_core::Error;
 use bragnan_db::Scope;
-use futures_core::Stream;
 use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast::error::RecvError;
 use utoipa::{IntoParams, ToSchema};
@@ -47,6 +49,14 @@ pub struct RunDto {
     /// `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`.
     pub status: String,
     pub cancel_requested: bool,
+    /// The user asked to pause; the run stops at its next checkpoint.
+    pub pause_requested: bool,
+    /// Helper runs (delegation) point to the run that started them.
+    pub parent_run_id: Option<Uuid>,
+    /// The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`.
+    pub plan: Option<serde_json::Value>,
+    /// Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`).
+    pub stop_reason: Option<String>,
     pub model: Option<String>,
     pub tokens_in: i64,
     pub tokens_out: i64,
@@ -76,6 +86,10 @@ impl From<Run> for RunDto {
             conversation_id: r.conversation_id,
             status: r.status,
             cancel_requested: r.cancel_requested,
+            pause_requested: r.pause_requested,
+            parent_run_id: r.parent_run_id,
+            plan: r.plan,
+            stop_reason: r.stop_reason,
             model: r.model,
             tokens_in: r.tokens_in,
             tokens_out: r.tokens_out,
@@ -232,6 +246,45 @@ pub async fn cancel(
     Ok(Json(runs::cancel(&state.db, ctx.scope(), id).await?.into()))
 }
 
+#[utoipa::path(post, operation_id = "pauseRun", path = "/api/v1/runs/{id}/pause", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn pause(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RunDto>> {
+    Ok(Json(runs::pause(&state.db, ctx.scope(), id).await?.into()))
+}
+
+#[utoipa::path(post, operation_id = "resumeRun", path = "/api/v1/runs/{id}/resume", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn resume(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<RunDto>> {
+    Ok(Json(runs::resume(&state.db, ctx.scope(), id).await?.into()))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SteerRequest {
+    /// Extra instruction for the running agent, read at its next step.
+    pub text: String,
+}
+
+#[utoipa::path(post, operation_id = "steerRun", path = "/api/v1/runs/{id}/steer", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = SteerRequest,
+    responses((status = 201, body = MessageDto), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn steer(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SteerRequest>,
+) -> ApiResult<(StatusCode, Json<MessageDto>)> {
+    let m = runs::steer(&state.db, ctx.scope(), id, &req.text).await?;
+    Ok((StatusCode::CREATED, Json(m.into())))
+}
+
 #[derive(Deserialize, IntoParams)]
 pub struct EventsQuery {
     /// Return events with a sequence number greater than this (resume cursor). Default 0.
@@ -281,7 +334,7 @@ pub async fn stream(
     Path(id): Path<Uuid>,
     Query(q): Query<EventsQuery>,
     headers: HeaderMap,
-) -> ApiResult<Sse<impl Stream<Item = Result<Event, Infallible>>>> {
+) -> ApiResult<impl IntoResponse> {
     let scope = ctx.scope();
     // Authorize first (RLS): unknown and foreign runs are both 404.
     {
@@ -308,7 +361,7 @@ pub async fn stream(
                         let kind = e.kind.clone();
                         let dto = RunEventDto::from(e);
                         if let Ok(ev) = Event::default().id(cursor.to_string()).event(kind).json_data(&dto) {
-                            yield Ok(ev);
+                            yield Ok::<Event, Infallible>(ev);
                         }
                         if done {
                             break 'outer;
@@ -326,7 +379,7 @@ pub async fn stream(
                 match tokio::time::timeout_at(deadline, rx.recv()).await {
                     Ok(Ok(HubMessage::Delta { run_id, data })) if run_id == id => {
                         if let Ok(ev) = Event::default().event(DELTA_EVENT).json_data(&data) {
-                            yield Ok(ev);
+                            yield Ok::<Event, Infallible>(ev);
                         }
                     }
                     Ok(Ok(HubMessage::Event { run_id, seq })) if run_id == id && seq > cursor => break,
@@ -338,7 +391,15 @@ pub async fn stream(
             }
         }
     };
-    Ok(Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(15))))
+    // `no-transform` stops compressing proxies (including the Next.js dev/standalone server) from
+    // buffering the stream; `X-Accel-Buffering` does the same for nginx.
+    Ok((
+        [
+            (header::CACHE_CONTROL, "no-store, no-transform"),
+            (HeaderName::from_static("x-accel-buffering"), "no"),
+        ],
+        Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(15))),
+    ))
 }
 
 #[derive(Deserialize, IntoParams)]

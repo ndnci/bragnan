@@ -14,3 +14,14 @@ load_env() {
   . "$f"; set +a
 }
 compose_dev() { docker compose --env-file "${ENV_FILE:-$BRAGNAN_ROOT/.env}" -f "$BRAGNAN_ROOT/deploy/compose/compose.dev.yml" "$@"; }
+
+# Prints the host cargo when native builds are possible (a C toolchain and cargo, from PATH or
+# ~/.cargo/bin); prints nothing otherwise, and callers fall back to scripts/cargo-docker.sh.
+host_cargo() {
+  command -v cc >/dev/null 2>&1 || return 0
+  if command -v cargo >/dev/null 2>&1; then
+    command -v cargo
+  elif [ -x "$HOME/.cargo/bin/cargo" ]; then
+    echo "$HOME/.cargo/bin/cargo"
+  fi
+}

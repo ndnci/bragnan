@@ -1,4 +1,5 @@
 use bragnan_agent::hub::EventHub;
+use bragnan_agent::tools::Registry;
 use bragnan_vault::Envelope;
 use std::{sync::Arc, time::Duration};
 use tokio_util::sync::CancellationToken;
@@ -19,6 +20,8 @@ pub struct AppState {
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
     pub envelope: Envelope,
+    /// Tools the agents can use (same registry as the worker), for Settings → Permissions.
+    pub tools: Registry,
 }
 
 impl AppState {
@@ -28,6 +31,7 @@ impl AppState {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
             envelope,
+            tools: Registry::builtin(),
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),

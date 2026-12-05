@@ -77,7 +77,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(s, StatusCode::OK);
     assert_eq!(b["initialized"], false);
     assert_eq!(h["x-content-type-options"], "nosniff");
-    assert_eq!(h["cache-control"], "no-store");
+    assert_eq!(h["cache-control"], "no-store, no-transform");
     assert!(h.contains_key("x-request-id"));
 
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
@@ -356,6 +356,7 @@ async fn runs_conversations_and_event_stream() {
             .unwrap()
             .starts_with("text/event-stream")
     );
+    assert_eq!(res.headers()[header::CACHE_CONTROL], "no-store, no-transform");
     let text = tokio::time::timeout(std::time::Duration::from_secs(10), res.into_body().collect())
         .await
         .expect("stream ends after the terminal event")
@@ -526,4 +527,175 @@ async fn provider_settings_never_return_keys() {
     )
     .await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn permissions_kill_switches_and_run_controls() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: String, body: Option<Value>| {
+        let b = Request::builder()
+            .method(method)
+            .uri(uri)
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .header(header::CONTENT_TYPE, "application/json");
+        b.body(body.map_or_else(Body::empty, |v| Body::from(v.to_string())))
+            .unwrap()
+    };
+    let tool = |b: &Value, name: &str| {
+        b["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["name"] == name)
+            .cloned()
+            .unwrap_or(Value::Null)
+    };
+
+    // Defaults follow risk; internal tools are not listed.
+    let (s, _, b) = call(&app, send("GET", "/api/v1/tools".into(), None)).await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert_eq!(tool(&b, "get_current_time")["effective"], "allow");
+    assert_eq!(tool(&b, "rename_agent")["effective"], "ask");
+    assert_eq!(tool(&b, "rename_agent")["risk"], "sensitive");
+    assert!(tool(&b, "update_plan").is_null());
+    assert_eq!(b["halted"], false);
+
+    // The user's rules.
+    let (s, _, b) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/tools/rename_agent/policy".into(),
+            Some(json!({"decision": "allow"})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert_eq!(tool(&b, "rename_agent")["effective"], "allow");
+    assert_eq!(tool(&b, "rename_agent")["rule_origin"], "user");
+    let (_, _, b) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/tools/get_current_time/policy".into(),
+            Some(json!({"decision": "deny"})),
+        ),
+    )
+    .await;
+    assert_eq!(tool(&b, "get_current_time")["effective"], "deny");
+    let (_, _, b) = call(
+        &app,
+        send("DELETE", "/api/v1/tools/rename_agent/policy".into(), None),
+    )
+    .await;
+    assert_eq!(tool(&b, "rename_agent")["effective"], "ask");
+    assert!(tool(&b, "rename_agent")["rule"].is_null());
+    let (s, _, _) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/tools/update_plan/policy".into(),
+            Some(json!({"decision": "deny"})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/tools/rename_agent/policy".into(),
+            Some(json!({"decision": "sudo"})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    // Run controls on a queued run (no worker here).
+    let (_, _, created) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/runs".into(),
+            Some(json!({"text": "Plan my trip"})),
+        ),
+    )
+    .await;
+    let run_id = created["run"]["id"].as_str().unwrap().to_string();
+    let (s, _, r) = call(&app, send("POST", format!("/api/v1/runs/{run_id}/pause"), None)).await;
+    assert_eq!((s, r["status"].as_str()), (StatusCode::OK, Some("paused")), "{r}");
+    let (s, _, _) = call(&app, send("POST", format!("/api/v1/runs/{run_id}/pause"), None)).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    let (s, _, m) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{run_id}/steer"),
+            Some(json!({"text": "Only trains, please"})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{m}");
+    assert_eq!(m["role"], "user");
+    let (_, _, r) = call(&app, send("POST", format!("/api/v1/runs/{run_id}/resume"), None)).await;
+    assert_eq!(r["status"], "queued");
+
+    // No approvals yet; unknown ones are 404.
+    let (_, _, a) = call(&app, send("GET", "/api/v1/approvals".into(), None)).await;
+    assert_eq!(a, json!([]));
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/approvals/{}/decide", uuid::Uuid::new_v4()),
+            Some(json!({"approve": true})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // The user's kill switch stops the queued run at once and shows in /me.
+    let (_, _, b) = call(
+        &app,
+        send("PUT", "/api/v1/agent/halt".into(), Some(json!({"halted": true}))),
+    )
+    .await;
+    assert_eq!(b["halted"], true);
+    let (_, _, r) = call(&app, send("GET", format!("/api/v1/runs/{run_id}"), None)).await;
+    assert_eq!(r["status"], "cancelled");
+    let (_, _, me) = call(&app, send("GET", "/api/v1/me".into(), None)).await;
+    assert_eq!(me["agent"]["halted"], true);
+    let (_, _, b) = call(
+        &app,
+        send("PUT", "/api/v1/agent/halt".into(), Some(json!({"halted": false}))),
+    )
+    .await;
+    assert_eq!(b["halted"], false);
+
+    // The first user is the instance administrator.
+    let (s, _, b) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/admin/agents/halt".into(),
+            Some(json!({"halted": true})),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert_eq!(b["instance_halted"], true);
+    let (_, _, me) = call(&app, send("GET", "/api/v1/me".into(), None)).await;
+    assert_eq!(me["instance_halted"], true);
+    let (_, _, b) = call(
+        &app,
+        send(
+            "PUT",
+            "/api/v1/admin/agents/halt".into(),
+            Some(json!({"halted": false})),
+        ),
+    )
+    .await;
+    assert_eq!(b["instance_halted"], false);
 }

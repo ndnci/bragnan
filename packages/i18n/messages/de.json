@@ -97,7 +97,9 @@
     "sendHint": "Strg+Enter zum Senden",
     "newTopic": "Neues Thema",
     "newTopicActive": "Die nächste Nachricht beginnt ein neues Thema",
-    "unavailable": "Dein Agent kann noch nicht handeln: Verbinde einen Modellanbieter in den Einstellungen."
+    "unavailable": "Dein Agent kann noch nicht handeln: Verbinde einen Modellanbieter in den Einstellungen.",
+    "steer": "Zur laufenden Anfrage hinzufügen",
+    "steerPlaceholder": "Füge eine Anweisung hinzu, während dein Agent arbeitet…"
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -132,7 +134,8 @@
       "general": "Allgemein",
       "agent": "Agent",
       "sessions": "Geräte",
-      "models": "Modelle"
+      "models": "Modelle",
+      "permissions": "Berechtigungen"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -191,6 +194,43 @@
         "transcription": "Transkription",
         "speech": "Sprachausgabe"
       }
+    },
+    "permissions": {
+      "killTitle": "Meinen Agenten stoppen",
+      "killHelp": "Stoppt sofort alle Anfragen und hindert deinen Agenten am Handeln, bis du ihn wieder einschaltest.",
+      "stopped": "Gestoppt",
+      "active": "Aktiv",
+      "instanceHaltedNotice": "Ein Administrator hat alle Agenten dieser Instanz pausiert.",
+      "instanceTitle": "Alle Agenten dieser Instanz pausieren",
+      "instanceHelp": "Not-Aus für Administratoren: stoppt die Agenten aller Nutzer, bis er ausgeschaltet wird.",
+      "toolsTitle": "Was dein Agent tun darf",
+      "toolsHelp": "Standardmäßig laufen Aktionen mit geringem Risiko selbstständig, alles Sensible fragt dich vorher. Dein Agent kann diese Regeln nie ändern.",
+      "risk": {
+        "low": "Geringes Risiko",
+        "sensitive": "Sensibel",
+        "critical": "Kritisch"
+      },
+      "effect": {
+        "read": "Liest",
+        "write": "Ändert Daten",
+        "external": "Handelt extern"
+      },
+      "effective": "Aktuell: {decision}",
+      "decision": {
+        "allow": "läuft selbstständig",
+        "ask": "fragt dich vorher",
+        "deny": "blockiert"
+      },
+      "ruleFor": "Regel für {tool}",
+      "rule": {
+        "default": "Standard",
+        "allow": "Erlauben",
+        "ask": "Fragen",
+        "deny": "Blockieren"
+      },
+      "criticalNote": "Kritische Aktionen fragen jedes Mal.",
+      "remembered": "Durch eine deiner Antworten erlaubt.",
+      "rememberedUntil": "Durch eine deiner Antworten erlaubt bis {date}."
     }
   },
   "guide": {
@@ -240,6 +280,43 @@
     "openModels": "Modelleinstellungen öffnen",
     "thinking": "Denke nach…",
     "usage": "{model} · {tokens} Tokens",
-    "agent": "{name}"
+    "agent": "{name}",
+    "pause": "Pausieren",
+    "pausing": "Wird pausiert…",
+    "resume": "Fortsetzen",
+    "paused": "Pausiert. Setze fort, wann du willst.",
+    "plan": "Plan",
+    "planStatus": {
+      "pending": "offen",
+      "in_progress": "läuft",
+      "done": "erledigt"
+    },
+    "actions": "Aktionen",
+    "stepStatus": {
+      "pending": "wartend",
+      "running": "läuft",
+      "waiting_user": "wartet auf dich",
+      "paused": "pausiert",
+      "succeeded": "erledigt",
+      "failed": "fehlgeschlagen",
+      "cancelled": "abgebrochen",
+      "uncertain": "Ergebnis unbekannt"
+    },
+    "steered": "Anweisung hinzugefügt. Dein Agent berücksichtigt sie.",
+    "approval": {
+      "title": "Erlauben: {action}?",
+      "risk": {
+        "low": "Geringes Risiko",
+        "sensitive": "Sensibel",
+        "critical": "Kritisch"
+      },
+      "remember": "Diese Antwort merken",
+      "once": "Dieses Mal",
+      "day": "Für 24 Stunden",
+      "always": "Immer",
+      "everyTime": "Kritische Aktionen fragen jedes Mal.",
+      "approve": "Erlauben",
+      "deny": "Ablehnen"
+    }
   }
 }

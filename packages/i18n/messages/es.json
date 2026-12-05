@@ -97,7 +97,9 @@
     "sendHint": "Ctrl+Intro para enviar",
     "newTopic": "Nuevo tema",
     "newTopicActive": "El próximo mensaje inicia un tema nuevo",
-    "unavailable": "Tu agente aún no puede actuar: conecta un proveedor de modelos en Ajustes."
+    "unavailable": "Tu agente aún no puede actuar: conecta un proveedor de modelos en Ajustes.",
+    "steer": "Añadir a la solicitud en curso",
+    "steerPlaceholder": "Añade una instrucción mientras tu agente trabaja…"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -132,7 +134,8 @@
       "general": "General",
       "agent": "Agente",
       "sessions": "Dispositivos",
-      "models": "Modelos"
+      "models": "Modelos",
+      "permissions": "Permisos"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -191,6 +194,43 @@
         "transcription": "Transcripción",
         "speech": "Síntesis de voz"
       }
+    },
+    "permissions": {
+      "killTitle": "Detener mi agente",
+      "killHelp": "Detiene al instante todas las solicitudes e impide que tu agente actúe hasta que lo vuelvas a activar.",
+      "stopped": "Detenido",
+      "active": "Activo",
+      "instanceHaltedNotice": "Un administrador ha pausado todos los agentes de esta instancia.",
+      "instanceTitle": "Pausar todos los agentes de la instancia",
+      "instanceHelp": "Parada de emergencia del administrador: detiene los agentes de todos los usuarios hasta que se desactive.",
+      "toolsTitle": "Lo que tu agente puede hacer",
+      "toolsHelp": "Por defecto, las acciones de bajo riesgo se ejecutan solas y todo lo sensible te pregunta antes. Tu agente nunca puede cambiar estas reglas.",
+      "risk": {
+        "low": "Riesgo bajo",
+        "sensitive": "Sensible",
+        "critical": "Crítico"
+      },
+      "effect": {
+        "read": "Lee",
+        "write": "Cambia datos",
+        "external": "Actúa fuera"
+      },
+      "effective": "Ahora: {decision}",
+      "decision": {
+        "allow": "se ejecuta solo",
+        "ask": "te pregunta antes",
+        "deny": "bloqueado"
+      },
+      "ruleFor": "Regla para {tool}",
+      "rule": {
+        "default": "Por defecto",
+        "allow": "Permitir",
+        "ask": "Preguntar",
+        "deny": "Bloquear"
+      },
+      "criticalNote": "Las acciones críticas preguntan cada vez.",
+      "remembered": "Permitido por una de tus respuestas.",
+      "rememberedUntil": "Permitido por una de tus respuestas hasta el {date}."
     }
   },
   "guide": {
@@ -240,6 +280,43 @@
     "openModels": "Abrir ajustes de modelos",
     "thinking": "Pensando…",
     "usage": "{model} · {tokens} tokens",
-    "agent": "{name}"
+    "agent": "{name}",
+    "pause": "Pausar",
+    "pausing": "Pausando…",
+    "resume": "Reanudar",
+    "paused": "En pausa. Reanuda cuando quieras.",
+    "plan": "Plan",
+    "planStatus": {
+      "pending": "pendiente",
+      "in_progress": "en curso",
+      "done": "hecho"
+    },
+    "actions": "Acciones",
+    "stepStatus": {
+      "pending": "pendiente",
+      "running": "en curso",
+      "waiting_user": "espera tu respuesta",
+      "paused": "en pausa",
+      "succeeded": "hecho",
+      "failed": "fallido",
+      "cancelled": "cancelado",
+      "uncertain": "resultado desconocido"
+    },
+    "steered": "Instrucción añadida. Tu agente la tendrá en cuenta.",
+    "approval": {
+      "title": "¿Permitir: {action}?",
+      "risk": {
+        "low": "Riesgo bajo",
+        "sensitive": "Sensible",
+        "critical": "Crítico"
+      },
+      "remember": "Recordar esta respuesta",
+      "once": "Esta vez",
+      "day": "Durante 24 horas",
+      "always": "Siempre",
+      "everyTime": "Las acciones críticas preguntan cada vez.",
+      "approve": "Permitir",
+      "deny": "Rechazar"
+    }
   }
 }

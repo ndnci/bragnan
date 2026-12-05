@@ -3,6 +3,7 @@
 use bragnan_core::error::Error;
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, db_err, sqlx};
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use uuid::Uuid;
 
@@ -98,13 +99,14 @@ pub async fn finish(
 }
 
 /// After a crash, steps left "running" are closed: steps that may have had an external side effect
-/// (tools) become `uncertain` (never retried blindly), the others `failed`. Returns how many.
+/// (tools) become `uncertain` (never retried blindly), the others `failed`. Tool steps tied to a
+/// model tool call are left to the agent loop, which replays or reconciles them. Returns how many.
 pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u64, Error> {
     let mut tx = db.scoped(scope).await?;
     let rows: Vec<(Uuid, String)> = sqlx::query_as(
         "UPDATE run_steps SET status = CASE WHEN kind = 'tool' THEN 'uncertain'::step_status ELSE 'failed'::step_status END,
              public_summary = coalesce(public_summary, 'Interrupted (the worker stopped).'), finished_at = now()
-         WHERE run_id = $1 AND status = 'running' RETURNING id, status::text",
+         WHERE run_id = $1 AND status = 'running' AND tool_call_id IS NULL RETURNING id, status::text",
     )
     .bind(run_id)
     .fetch_all(&mut *tx)
@@ -123,4 +125,148 @@ pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u6
     }
     tx.commit().await.map_err(db_err)?;
     Ok(rows.len() as u64)
+}
+
+/// What a tool call produced, as given back to the model (kept for replay after a crash).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ToolResultRecord {
+    pub content: String,
+    pub is_error: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct ToolStep {
+    pub id: Uuid,
+    pub status: StepStatus,
+    pub result: Option<ToolResultRecord>,
+    /// Created by this call (false: found from an earlier attempt).
+    pub created: bool,
+}
+
+/// The step of a model tool call: created on first sight, found again on resume.
+pub async fn tool_step(
+    db: &Db,
+    scope: Scope,
+    run_id: Uuid,
+    call_id: &str,
+    title: &str,
+    tool: &str,
+) -> Result<ToolStep, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let id = new_id();
+    let inserted: Option<Uuid> = sqlx::query_scalar(
+        "INSERT INTO run_steps (id, tenant_id, run_id, kind, status, title, tool, tool_call_id, idempotency_key, started_at)
+         VALUES ($1, $2, $3, 'tool', 'running', $4, $5, $6, $7, now())
+         ON CONFLICT (run_id, tool_call_id) WHERE tool_call_id IS NOT NULL DO NOTHING RETURNING id",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(run_id)
+    .bind(title)
+    .bind(tool)
+    .bind(call_id)
+    .bind(format!("{run_id}:{call_id}"))
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let step = if let Some(id) = inserted {
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            run_id,
+            Some(id),
+            EventType::StepCreated,
+            json!({ "step_id": id, "parent_step_id": null, "kind": "tool", "status": "running",
+                    "title": title, "model": null, "tool": tool }),
+        )
+        .await?;
+        ToolStep {
+            id,
+            status: StepStatus::Running,
+            result: None,
+            created: true,
+        }
+    } else {
+        let (id, status, result): (Uuid, String, Option<serde_json::Value>) = sqlx::query_as(
+            "SELECT id, status::text, tool_result FROM run_steps WHERE run_id = $1 AND tool_call_id = $2",
+        )
+        .bind(run_id)
+        .bind(call_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        ToolStep {
+            id,
+            status: StepStatus::parse(&status).unwrap_or(StepStatus::Failed),
+            result: result.and_then(|v| serde_json::from_value(v).ok()),
+            created: false,
+        }
+    };
+    tx.commit().await.map_err(db_err)?;
+    Ok(step)
+}
+
+/// Non-terminal status change (running ⇄ waiting for the user).
+pub async fn set_status(
+    db: &Db,
+    scope: Scope,
+    run_id: Uuid,
+    step_id: Uuid,
+    status: StepStatus,
+    summary: Option<&str>,
+) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE run_steps SET status = $2::step_status, public_summary = coalesce($3, public_summary) WHERE id = $1")
+        .bind(step_id)
+        .bind(status.as_str())
+        .bind(summary)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::StepUpdated,
+        json!({ "step_id": step_id, "status": status.as_str(), "summary": summary }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Terminal status of a tool step, with the result kept for replay (one transaction: a crash never
+/// leaves a recorded result on a step that still looks unfinished).
+pub async fn finish_tool(
+    db: &Db,
+    scope: Scope,
+    run_id: Uuid,
+    step_id: Uuid,
+    status: StepStatus,
+    summary: &str,
+    result: &ToolResultRecord,
+) -> Result<(), Error> {
+    let summary: String = summary.chars().take(4000).collect();
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "UPDATE run_steps SET status = $2::step_status, public_summary = $3, tool_result = $4, finished_at = now()
+         WHERE id = $1",
+    )
+    .bind(step_id)
+    .bind(status.as_str())
+    .bind(&summary)
+    .bind(serde_json::to_value(result).map_err(Error::internal)?)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::StepUpdated,
+        json!({ "step_id": step_id, "status": status.as_str(), "summary": summary }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
 }

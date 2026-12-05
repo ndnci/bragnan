@@ -45,14 +45,22 @@ fn last_user(req: &ChatRequest) -> Option<&crate::ChatMessage> {
     req.messages.iter().rev().find(|m| m.role == Role::User)
 }
 
-/// Parses `[[tool:NAME {json}]]` from the text.
+/// Parses `[[tool:NAME {json}]]` from the text (the JSON may itself contain `]]`).
 fn tool_directive(text: &str) -> Option<(String, Value)> {
     let start = text.find("[[tool:")? + "[[tool:".len();
-    let end = start + text[start..].find("]]")?;
-    let inner = text[start..end].trim();
-    let (name, args) = inner.split_once(char::is_whitespace).unwrap_or((inner, "{}"));
-    let args = serde_json::from_str(args.trim()).unwrap_or_else(|_| json!({}));
-    Some((name.to_string(), args))
+    let rest = &text[start..];
+    let name_end = rest.find(|c: char| c.is_whitespace() || c == ']')?;
+    let name = rest[..name_end].to_string();
+    let after = rest[name_end..].trim_start();
+    if after.starts_with("]]") {
+        return Some((name, json!({})));
+    }
+    let mut values = serde_json::Deserializer::from_str(after).into_iter::<Value>();
+    let args = values.next()?.ok()?;
+    after[values.byte_offset()..]
+        .trim_start()
+        .starts_with("]]")
+        .then_some((name, args))
 }
 
 enum Plan {
@@ -288,6 +296,17 @@ mod tests {
             }
             Plan::Text(_) => panic!("expected a tool call"),
         }
+    }
+
+    #[test]
+    fn directives_may_nest() {
+        let (name, args) = tool_directive(r#"x [[tool:delegate {"task":"do [[tool:t {}]]"}]] y"#).unwrap();
+        assert_eq!(
+            (name.as_str(), args["task"].as_str()),
+            ("delegate", Some("do [[tool:t {}]]"))
+        );
+        assert_eq!(tool_directive("[[tool:now]]").unwrap().1, json!({}));
+        assert!(tool_directive("[[tool:now {broken").is_none());
     }
 
     #[test]

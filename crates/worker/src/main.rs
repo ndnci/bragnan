@@ -42,7 +42,9 @@ async fn main() -> anyhow::Result<()> {
     .register(bragnan_agent::executor::RunExecutor {
         envelope,
         mode: cfg.mode,
-    });
+        tools: bragnan_agent::tools::Registry::builtin(),
+    })
+    .register(bragnan_agent::approvals::ExpireApprovals);
 
     let shutdown = CancellationToken::new();
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));

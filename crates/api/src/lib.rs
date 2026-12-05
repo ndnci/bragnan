@@ -44,6 +44,21 @@ pub fn router(state: AppState) -> Router {
         .route("/runs", post(routes::runs::create).get(routes::runs::list))
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
+        .route("/runs/{id}/pause", post(routes::runs::pause))
+        .route("/runs/{id}/resume", post(routes::runs::resume))
+        .route("/runs/{id}/steer", post(routes::runs::steer))
+        .route("/tools", get(routes::agent::list_tools))
+        .route(
+            "/tools/{name}/policy",
+            axum::routing::put(routes::agent::set_policy).delete(routes::agent::reset_policy),
+        )
+        .route("/agent/halt", axum::routing::put(routes::agent::set_agent_halted))
+        .route(
+            "/admin/agents/halt",
+            axum::routing::put(routes::agent::set_instance_halted),
+        )
+        .route("/approvals", get(routes::agent::list_approvals))
+        .route("/approvals/{id}/decide", post(routes::agent::decide_approval))
         .route("/runs/{id}/events", get(routes::runs::events_page))
         .route("/runs/{id}/events/stream", get(routes::runs::stream))
         .route("/providers/catalog", get(routes::providers::catalog_list))
@@ -107,7 +122,11 @@ async fn security_headers(req: Request, next: Next, hsts: bool) -> Response {
         HeaderValue::from_static("same-origin"),
     );
     if is_api {
-        h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        // `no-transform` keeps compressing proxies from buffering event streams.
+        h.insert(
+            header::CACHE_CONTROL,
+            HeaderValue::from_static("no-store, no-transform"),
+        );
     }
     if hsts {
         h.insert(
