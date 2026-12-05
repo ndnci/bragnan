@@ -30,6 +30,7 @@ impl RunStarter for Starter {
                     text,
                     new_topic: true,
                     automation: Some(automation),
+                    attachments: Vec::new(),
                     ..Default::default()
                 },
             )

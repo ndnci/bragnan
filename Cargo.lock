@@ -395,13 +395,16 @@ name = "bragnan-agent"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-files",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-storage",
  "bragnan-tasks",
  "bragnan-vault",
  "futures-util",

@@ -110,4 +110,9 @@ MinIO…), without new infrastructure for small installs.
   the store.
 - Range requests are not supported yet: media plays from the start without seeking until they are.
 - Files are not indexed into memory automatically; documents meant for the agent's memory go
-  through Memory → Documents (ADR-0011). Attaching files to messages builds on this ADR.
+  through Memory → Documents (ADR-0011).
+- **Attachments**: the composer uploads files to Files first, then sends their ids with the message
+  (`message_attachments`, at most 10, only files the sender can read, never trashed or quarantined
+  ones). The model sees every attachment named; for the message a run answers, images (≤ 4 MB) go
+  inline when the main model has vision, and small text files (≤ 64 KB) go as their contents,
+  framed as data from the file rather than instructions.

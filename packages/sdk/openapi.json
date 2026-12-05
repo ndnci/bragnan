@@ -9118,6 +9118,14 @@
           "text"
         ],
         "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Files to attach (upload them to Files first). At most 10."
+          },
           "context_id": {
             "type": [
               "string",
@@ -11391,9 +11399,18 @@
           "role",
           "content",
           "ephemeral",
+          "attachments",
           "created_at"
         ],
         "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Attached files (ids in Files), in order."
+          },
           "content": {
             "type": "string"
           },

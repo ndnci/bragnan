@@ -628,6 +628,25 @@ async function fakeBucket(): Promise<{ endpoint: string; objects: Map<string, Bu
   return { endpoint: `http://127.0.0.1:${port}`, objects, close: () => server.close() };
 }
 
+test("composer: attached files go to Files and the agent receives them", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator('form input[type="file"]').setInputFiles({
+    name: "brief.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Launch on Monday."),
+  });
+  await expect(page.getByRole("list", { name: "Attach files" })).toContainText("brief.txt");
+  await page.getByRole("textbox", { name: "Message your agent" }).fill("Summarize this");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByLabel("Attached files")).toContainText("brief.txt");
+  const reply = page.getByTestId("agent-reply");
+  // The model got the file named, with its contents as data.
+  await expect(reply).toContainText("Attached file: brief.txt", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/composer-attachment.png" });
+});
+
 test("files: sorting rules preview, suggest, accept and undo", async () => {
   await openMenuItem("Files");
   const dialog = page.getByRole("dialog");
@@ -716,11 +735,11 @@ test("storage: add a bucket, then move every file there with checks, a switch an
     await wizard.getByRole("combobox", { name: "To" }).click();
     await page.getByRole("option", { name: "Office bucket" }).click();
     await wizard.getByRole("button", { name: "Check" }).click();
-    await expect(wizard.getByRole("status")).toContainText("4 file versions");
+    await expect(wizard.getByRole("status")).toContainText("5 file versions");
     await wizard.getByRole("button", { name: "Start copying" }).click();
     await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-    await expect(wizard).toContainText("4 of 4 copied");
-    expect(bucket.objects.size).toBe(4);
+    await expect(wizard).toContainText("5 of 5 copied");
+    expect(bucket.objects.size).toBe(5);
     await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
     await wizard.getByRole("button", { name: "Switch now" }).click();
     await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
@@ -742,6 +761,38 @@ test("storage: add a bucket, then move every file there with checks, a switch an
     page.removeAllListeners("dialog");
     bucket.close();
   }
+});
+
+test("search: Ctrl K finds settings sections and files; settings list their sections on the left", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.keyboard.press("Control+k");
+  const spot = page.getByRole("dialog", { name: "Search" });
+  const search = spot.getByRole("textbox", { name: "Search places, settings, files, tasks, people…" });
+  await expect(search).toBeFocused();
+  // Words from inside a section find it.
+  await search.fill("quiet hours");
+  await expect(spot.getByRole("button", { name: /^Notifications/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/search.png", fullPage: true });
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true");
+  const sections = page.getByRole("tablist", { name: "Settings sections" });
+  await expect(sections).toHaveAttribute("aria-orientation", "vertical");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400); // let the panel finish fading in
+  await page.screenshot({ path: "e2e/.results/settings-sections.png", fullPage: true });
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).first().click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Live results: a file by name opens in Files.
+  await page
+    .getByRole("button", { name: /^Search/ })
+    .first()
+    .click();
+  await search.fill("Q3 notes");
+  await spot.getByRole("button", { name: /^Q3 notes\.txt/ }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Q3 notes.txt" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("settings: rename agent, switch theme and language", async () => {

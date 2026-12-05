@@ -164,8 +164,12 @@ export function useAgentReady() {
 
 export function useStartRun() {
   return useMutation({
-    mutationFn: (body: { text: string; new_topic?: boolean; conversation_id?: string }) =>
-      unwrap(api.POST("/api/v1/runs", { body })),
+    mutationFn: (body: {
+      text: string;
+      new_topic?: boolean;
+      conversation_id?: string;
+      attachments?: string[];
+    }) => unwrap(api.POST("/api/v1/runs", { body })),
   });
 }
 

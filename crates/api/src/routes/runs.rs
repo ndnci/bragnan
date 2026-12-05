@@ -42,6 +42,9 @@ pub struct CreateRunRequest {
     pub new_topic: bool,
     /// Work in this context (topic); without it the agent files the message itself.
     pub context_id: Option<Uuid>,
+    /// Files to attach (upload them to Files first). At most 10.
+    #[serde(default)]
+    pub attachments: Vec<Uuid>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -121,6 +124,8 @@ pub struct MessageDto {
     pub context_id: Option<Uuid>,
     /// Written in private mode: deleted after a day, never remembered.
     pub ephemeral: bool,
+    /// Attached files (ids in Files), in order.
+    pub attachments: Vec<Uuid>,
     #[schema(format = DateTime)]
     pub created_at: String,
 }
@@ -135,6 +140,7 @@ impl From<Message> for MessageDto {
             run_id: m.run_id,
             context_id: m.context_id,
             ephemeral: m.ephemeral,
+            attachments: m.attachments,
             created_at: rfc3339(m.created_at),
         }
     }
@@ -207,6 +213,7 @@ pub async fn create(
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,
+            attachments: req.attachments,
         },
     )
     .await?;

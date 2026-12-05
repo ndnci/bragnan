@@ -24,6 +24,8 @@ bragnan-memory.workspace = true
 bragnan-tasks.workspace = true
 bragnan-automations.workspace = true
 bragnan-net.workspace = true
+bragnan-files.workspace = true
+base64.workspace = true
 futures-util.workspace = true
 zeroize.workspace = true
 sqlx.workspace = true
@@ -39,5 +41,6 @@ jiff.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+bragnan-storage.workspace = true
 tokio.workspace = true
 axum.workspace = true

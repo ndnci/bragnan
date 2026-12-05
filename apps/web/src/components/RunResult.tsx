@@ -6,6 +6,7 @@ import {
   IconAlertTriangle,
   IconArrowsExchange,
   IconFeather,
+  IconPaperclip,
   IconBrain,
   IconCheck,
   IconCircle,
@@ -33,11 +34,14 @@ import { useUi } from "@/lib/store";
 export function RunResult({
   runId,
   question,
+  files = [],
   agentName,
   onPhase,
 }: {
   runId: string;
   question: string;
+  /** Names of the attached files. */
+  files?: string[];
   agentName: string;
   onPhase: (terminal: boolean) => void;
 }) {
@@ -81,6 +85,19 @@ export function RunResult({
         <p className="m-0 min-w-0 flex-1 text-xs text-muted">
           <span className="font-medium">{t("you")}</span> ·{" "}
           <span className="whitespace-pre-wrap">{question}</span>
+          {files.length > 0 && (
+            <span className="mt-1 flex flex-wrap gap-1.5" aria-label={t("attached")}>
+              {files.map((name, i) => (
+                <span
+                  key={`${name}-${i}`}
+                  className="inline-flex items-center gap-1 rounded-lg bg-surface-2 px-2 py-0.5"
+                >
+                  <IconPaperclip size={12} aria-hidden="true" />
+                  {name}
+                </span>
+              ))}
+            </span>
+          )}
         </p>
         {!done && view.phase !== "waiting_user" && (
           <>

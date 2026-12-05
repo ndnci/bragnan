@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, CloseButton, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, CloseButton, Progress, Textarea, Tooltip } from "@mantine/core";
 import {
   IconArrowUp,
   IconMicrophone,
@@ -39,6 +39,8 @@ export interface ComposerProps {
   locale: string;
   /** Attachments are offered only when file storage is available to receive them. */
   attachments?: boolean;
+  /** Progress (0..1) of the attachments being uploaded before the message is sent. */
+  uploading?: number | null;
   onSend?: (text: string, files: File[], newTopic: boolean) => void;
   onStop?: () => void;
   /** While busy, sending adds an instruction to the request in progress. */
@@ -50,6 +52,7 @@ export function Composer({
   busy,
   locale,
   attachments = false,
+  uploading = null,
   onSend,
   onStop,
   onSteer,
@@ -145,7 +148,7 @@ export function Composer({
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (busy) {
-      if (!onSteer || !text.trim()) return;
+      if (uploading !== null || !onSteer || !text.trim()) return;
       onSteer(text.trim());
       setText("");
       return;
@@ -200,6 +203,18 @@ export function Composer({
               </li>
             ))}
           </ul>
+        )}
+        {uploading !== null && (
+          <div className="flex items-center gap-2 px-2 pb-1" role="status">
+            <Progress
+              className="flex-1"
+              size="xs"
+              color="accent"
+              value={Math.round(uploading * 100)}
+              aria-label={t("uploading")}
+            />
+            <span className="text-[11px] text-muted">{t("uploading")}</span>
+          </div>
         )}
         {voiceNote && (
           <p className="px-2 pb-1 text-[11px] text-muted" role="status">

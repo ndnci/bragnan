@@ -2,18 +2,8 @@
 
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import {
-  IconBell,
-  IconBrain,
-  IconCoins,
-  IconCpu,
-  IconDatabase,
-  IconDevices,
-  IconLogout,
-  IconShieldLock,
-  IconUser,
-  IconSparkles,
-} from "@tabler/icons-react";
+import { useMediaQuery } from "@mantine/hooks";
+import { IconDevices, IconLogout } from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -21,6 +11,7 @@ import { useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
+import { settingsTabs } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { BudgetsSettings } from "./BudgetsSettings";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
@@ -31,38 +22,36 @@ import { StorageSettings } from "./StorageSettings";
 
 export default function SettingsPanel() {
   const t = useTranslations("settings");
-  // A notification may open a given tab (e.g. the test notification opens Notifications).
+  // A notification or the search may open a given tab (e.g. the test notification opens Notifications).
   const settingsTab = useUi((s) => s.settingsTab);
+  // Sections on the left; across the top on small screens.
+  const narrow = useMediaQuery("(max-width: 640px)") ?? false;
   return (
-    <Tabs key={settingsTab ?? "default"} defaultValue={settingsTab ?? "general"} variant="pills" radius="md">
-      <Tabs.List mb="md">
-        <Tabs.Tab value="general" leftSection={<IconUser size={16} />}>
-          {t("tabs.general")}
-        </Tabs.Tab>
-        <Tabs.Tab value="agent" leftSection={<IconSparkles size={16} />}>
-          {t("tabs.agent")}
-        </Tabs.Tab>
-        <Tabs.Tab value="models" leftSection={<IconCpu size={16} />}>
-          {t("tabs.models")}
-        </Tabs.Tab>
-        <Tabs.Tab value="budgets" leftSection={<IconCoins size={16} />}>
-          {t("tabs.budgets")}
-        </Tabs.Tab>
-        <Tabs.Tab value="memory" leftSection={<IconBrain size={16} />}>
-          {t("tabs.memory")}
-        </Tabs.Tab>
-        <Tabs.Tab value="storage" leftSection={<IconDatabase size={16} />}>
-          {t("tabs.storage")}
-        </Tabs.Tab>
-        <Tabs.Tab value="notifications" leftSection={<IconBell size={16} />}>
-          {t("tabs.notifications")}
-        </Tabs.Tab>
-        <Tabs.Tab value="permissions" leftSection={<IconShieldLock size={16} />}>
-          {t("tabs.permissions")}
-        </Tabs.Tab>
-        <Tabs.Tab value="sessions" leftSection={<IconDevices size={16} />}>
-          {t("tabs.sessions")}
-        </Tabs.Tab>
+    <Tabs
+      key={settingsTab ?? "default"}
+      defaultValue={settingsTab ?? "general"}
+      variant="pills"
+      radius="md"
+      orientation={narrow ? "horizontal" : "vertical"}
+      classNames={{ panel: narrow ? "pt-4" : "min-w-0 pl-5" }}
+      styles={narrow ? undefined : { tabLabel: { textAlign: "start" }, list: { width: 200, gap: 4 } }}
+    >
+      <Tabs.List
+        aria-label={t("sections")}
+        className={
+          narrow ? "flex-nowrap overflow-x-auto pb-1" : "shrink-0 self-start border-r border-line pr-4"
+        }
+      >
+        {settingsTabs.map(({ id, icon: Icon }) => (
+          <Tabs.Tab
+            key={id}
+            value={id}
+            leftSection={<Icon size={16} aria-hidden="true" />}
+            className={narrow ? "shrink-0" : undefined}
+          >
+            {t(`tabs.${id}`)}
+          </Tabs.Tab>
+        ))}
       </Tabs.List>
       <Tabs.Panel value="general">
         <General />

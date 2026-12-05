@@ -25,6 +25,7 @@ impl RunStarter for AgentStarter {
                     text,
                     new_topic: true,
                     automation: Some(automation),
+                    attachments: Vec::new(),
                     ..Default::default()
                 },
             )

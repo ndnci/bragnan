@@ -7,7 +7,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAgentReady, useCancelRun, useMe, useSetupStatus, useStartRun, useSteerRun } from "@/lib/api";
+import {
+  uploadFile,
+  useAgentReady,
+  useCancelRun,
+  useMe,
+  useSetupStatus,
+  useStartRun,
+  useSteerRun,
+} from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
@@ -47,24 +55,43 @@ export function Presence() {
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
-  const [run, setRun] = useState<{ id: string; question: string } | null>(null);
+  const [run, setRun] = useState<{ id: string; question: string; files: string[] } | null>(null);
+  // Attachments go to Files first (progress 0..1), then ride with the message.
+  const [uploading, setUploading] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
 
-  const send = (text: string, _files: File[], newTopic: boolean) => {
+  const fail = (e: unknown) =>
+    notifications.show({
+      message: errorMessage(e, t),
+      color: "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+
+  const send = async (text: string, files: File[], newTopic: boolean) => {
+    const attachments: string[] = [];
+    if (files.length > 0) {
+      setUploading(0);
+      try {
+        for (const [i, file] of files.entries()) {
+          const f = await uploadFile(file, { name: file.name }, (p) => setUploading((i + p) / files.length));
+          attachments.push(f.id);
+        }
+      } catch (e) {
+        fail(e);
+        return;
+      } finally {
+        setUploading(null);
+      }
+    }
     startRun.mutate(
-      { text, new_topic: newTopic },
+      { text, new_topic: newTopic, attachments },
       {
         onSuccess: (created) => {
-          setRun({ id: created.run.id, question: text });
+          setRun({ id: created.run.id, question: text, files: files.map((f) => f.name) });
           setRunning(true);
         },
-        onError: (e) =>
-          notifications.show({
-            message: errorMessage(e, t),
-            color: "red",
-            closeButtonProps: { "aria-label": t("common.close") },
-          }),
+        onError: fail,
       },
     );
   };
@@ -181,6 +208,7 @@ export function Presence() {
             key={run.id}
             runId={run.id}
             question={run.question}
+            files={run.files}
             agentName={me.data.agent?.name ?? "Bragnan"}
             onPhase={onPhase}
           />
@@ -195,9 +223,11 @@ export function Presence() {
       </main>
       <Composer
         canSend={agent.ready || agent.loading}
-        busy={running || startRun.isPending}
+        busy={running || startRun.isPending || uploading !== null}
         locale={locale}
-        onSend={send}
+        attachments
+        uploading={uploading}
+        onSend={(text, files, newTopic) => void send(text, files, newTopic)}
         onStop={() => run && cancelRun.mutate(run.id)}
         onSteer={(text) =>
           run &&

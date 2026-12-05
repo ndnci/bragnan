@@ -99,6 +99,7 @@ async fn serve() -> anyhow::Result<()> {
         mode: cfg.mode,
         tools: bragnan_agent::tools::Registry::builtin(),
         embedders,
+        files: Some(stores.clone()),
     })
     .register(bragnan_agent::approvals::ExpireApprovals);
 

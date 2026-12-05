@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@mantine/core/styles.css" layer(mantine);
 @import "@mantine/notifications/styles.css" layer(mantine);
+@import "@mantine/spotlight/styles.css" layer(mantine);
 
 /*
  * Design tokens: defined once as CSS variables, consumed by Mantine's theme (src/lib/theme.ts)

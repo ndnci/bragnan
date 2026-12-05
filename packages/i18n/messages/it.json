@@ -99,7 +99,8 @@
     "newTopicActive": "Il prossimo messaggio avvia un nuovo argomento",
     "unavailable": "Il tuo agente non può ancora agire: collega un fornitore di modelli nelle Impostazioni.",
     "steer": "Aggiungi alla richiesta in corso",
-    "steerPlaceholder": "Aggiungi un’istruzione mentre il tuo agente lavora…"
+    "steerPlaceholder": "Aggiungi un’istruzione mentre il tuo agente lavora…",
+    "uploading": "Caricamento degli allegati…"
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -382,7 +383,8 @@
       "allowRemote": "Consenti l'invio di testi privati a questo fornitore",
       "allowRemoteHelp": "Necessario per fornitori fuori dalla tua rete. I tuoi ricordi e documenti lascerebbero questo server.",
       "save": "Salva"
-    }
+    },
+    "sections": "Sezioni delle impostazioni"
   },
   "guide": {
     "steps": {
@@ -526,7 +528,8 @@
       "confirmed": "confermato",
       "inferred": "dedotto",
       "hypothesis": "supposizione"
-    }
+    },
+    "attached": "File allegati"
   },
   "memory": {
     "tabs": {
@@ -1434,6 +1437,26 @@
       "rollbackConfirm": "Leggere di nuovo tutti i file dal vecchio archivio? Le copie sul nuovo archivio verranno eliminate.",
       "deleteSource": "Elimina le vecchie copie",
       "deleteSourceConfirm": "Eliminare da «{name}» tutti i file spostati? Non potrai più tornare indietro."
+    }
+  },
+  "search": {
+    "open": "Cerca (Ctrl K)",
+    "trigger": "Cerca",
+    "shortcut": "Ctrl K",
+    "title": "Ricerca",
+    "close": "Chiudi la ricerca",
+    "placeholder": "Cerca sezioni, impostazioni, file, attività, persone…",
+    "inSettings": "Impostazioni",
+    "empty": "Nessun risultato.",
+    "searching": "Ricerca…",
+    "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
+    "keyboardHelp": "↑ ↓ per spostarti · Invio per aprire · Esc per chiudere",
+    "groups": {
+      "places": "Vai a",
+      "settings": "Impostazioni",
+      "files": "File",
+      "tasks": "Attività",
+      "people": "Persone"
     }
   }
 }

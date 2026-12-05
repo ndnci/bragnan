@@ -99,7 +99,8 @@
     "newTopicActive": "El próximo mensaje inicia un tema nuevo",
     "unavailable": "Tu agente aún no puede actuar: conecta un proveedor de modelos en Ajustes.",
     "steer": "Añadir a la solicitud en curso",
-    "steerPlaceholder": "Añade una instrucción mientras tu agente trabaja…"
+    "steerPlaceholder": "Añade una instrucción mientras tu agente trabaja…",
+    "uploading": "Subiendo adjuntos…"
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -382,7 +383,8 @@
       "allowRemote": "Permitir enviar textos privados a este proveedor",
       "allowRemoteHelp": "Necesario para proveedores fuera de tu red. Tus recuerdos y documentos saldrían de este servidor.",
       "save": "Guardar"
-    }
+    },
+    "sections": "Secciones de ajustes"
   },
   "guide": {
     "steps": {
@@ -526,7 +528,8 @@
       "confirmed": "confirmado",
       "inferred": "deducido",
       "hypothesis": "suposición"
-    }
+    },
+    "attached": "Archivos adjuntos"
   },
   "memory": {
     "tabs": {
@@ -1434,6 +1437,26 @@
       "rollbackConfirm": "¿Leer de nuevo todos los archivos del almacenamiento antiguo? Se borrarán las copias del nuevo almacenamiento.",
       "deleteSource": "Borrar las copias antiguas",
       "deleteSourceConfirm": "¿Borrar de «{name}» todos los archivos movidos? Ya no podrás volver atrás."
+    }
+  },
+  "search": {
+    "open": "Buscar (Ctrl K)",
+    "trigger": "Buscar",
+    "shortcut": "Ctrl K",
+    "title": "Búsqueda",
+    "close": "Cerrar la búsqueda",
+    "placeholder": "Buscar secciones, ajustes, archivos, tareas, personas…",
+    "inSettings": "Ajustes",
+    "empty": "Sin resultados.",
+    "searching": "Buscando…",
+    "results": "{count, plural, =0 {Sin resultados} one {# resultado} other {# resultados}}",
+    "keyboardHelp": "↑ ↓ para moverte · Intro para abrir · Esc para cerrar",
+    "groups": {
+      "places": "Ir a",
+      "settings": "Ajustes",
+      "files": "Archivos",
+      "tasks": "Tareas",
+      "people": "Personas"
     }
   }
 }

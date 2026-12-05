@@ -99,7 +99,8 @@
     "newTopicActive": "Le prochain message démarre un nouveau sujet",
     "unavailable": "Votre agent ne peut pas encore agir : connectez un fournisseur de modèles dans les Paramètres.",
     "steer": "Ajouter à la demande en cours",
-    "steerPlaceholder": "Ajoutez une instruction pendant que votre agent travaille…"
+    "steerPlaceholder": "Ajoutez une instruction pendant que votre agent travaille…",
+    "uploading": "Envoi des pièces jointes…"
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
@@ -382,7 +383,8 @@
       "allowRemote": "Autoriser l’envoi de textes privés à ce fournisseur",
       "allowRemoteHelp": "Nécessaire pour un fournisseur hors de votre réseau. Vos souvenirs et documents quitteraient ce serveur.",
       "save": "Enregistrer"
-    }
+    },
+    "sections": "Sections des paramètres"
   },
   "guide": {
     "steps": {
@@ -526,7 +528,8 @@
       "confirmed": "confirmé",
       "inferred": "déduit",
       "hypothesis": "supposition"
-    }
+    },
+    "attached": "Fichiers joints"
   },
   "memory": {
     "tabs": {
@@ -1434,6 +1437,26 @@
       "rollbackConfirm": "Lire à nouveau tous les fichiers depuis l’ancien stockage ? Les copies sur le nouveau stockage seront supprimées.",
       "deleteSource": "Supprimer les anciennes copies",
       "deleteSourceConfirm": "Supprimer de « {name} » tous les fichiers déplacés ? Vous ne pourrez plus revenir en arrière."
+    }
+  },
+  "search": {
+    "open": "Rechercher (Ctrl K)",
+    "trigger": "Rechercher",
+    "shortcut": "Ctrl K",
+    "title": "Recherche",
+    "close": "Fermer la recherche",
+    "placeholder": "Rechercher des espaces, réglages, fichiers, tâches, personnes…",
+    "inSettings": "Paramètres",
+    "empty": "Aucun résultat.",
+    "searching": "Recherche…",
+    "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+    "keyboardHelp": "↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer",
+    "groups": {
+      "places": "Aller à",
+      "settings": "Paramètres",
+      "files": "Fichiers",
+      "tasks": "Tâches",
+      "people": "Personnes"
     }
   }
 }

@@ -72,12 +72,17 @@ pub struct Message {
     pub context_id: Option<Uuid>,
     /// Written in private mode: not remembered, deleted after a day.
     pub ephemeral: bool,
+    /// Attached files, in order (those the sender can still read).
+    pub attachments: Vec<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
 
 const MESSAGE_COLUMNS: &str =
-    "id, conversation_id, role::text AS role, content, run_id, context_id, ephemeral, created_at";
+    "id, conversation_id, role::text AS role, content, run_id, context_id, ephemeral,
+    ARRAY(SELECT a.file_id FROM message_attachments a WHERE a.message_id = messages.id ORDER BY a.position)
+        AS attachments,
+    created_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Conversation {
@@ -101,7 +106,12 @@ pub struct StartRun {
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
+    /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
+    pub attachments: Vec<Uuid>,
 }
+
+/// Files one message can carry.
+pub const MAX_ATTACHMENTS: usize = 10;
 
 /// Payload of the `agent.run` job.
 #[derive(Debug, Clone, Serialize, serde::Deserialize)]
@@ -124,8 +134,17 @@ fn title_from(text: &str) -> String {
 /// the job, so a run is never created without being scheduled (and vice versa).
 pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Message), Error> {
     let text = input.text.trim();
-    if text.is_empty() {
+    if text.is_empty() && input.attachments.is_empty() {
         return Err(Error::field("text", "required"));
+    }
+    let mut attachments: Vec<Uuid> = Vec::new();
+    for id in &input.attachments {
+        if !attachments.contains(id) {
+            attachments.push(*id);
+        }
+    }
+    if attachments.len() > MAX_ATTACHMENTS {
+        return Err(Error::field("attachments", "too_many"));
     }
     if text.chars().count() > MAX_INPUT_CHARS {
         return Err(Error::field("text", "too_long"));
@@ -245,6 +264,29 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
+    if !attachments.is_empty() {
+        // Only files the sender can read now, outside the trash and not quarantined.
+        let usable: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM files WHERE id = ANY ($1) AND deleted_at IS NULL AND scan_status <> 'infected'",
+        )
+        .bind(&attachments)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        if usable != attachments.len() as i64 {
+            return Err(Error::field("attachments", "invalid"));
+        }
+        sqlx::query(
+            "INSERT INTO message_attachments (message_id, file_id, tenant_id, position)
+             SELECT $1, f, $2, (o - 1)::smallint FROM unnest($3::uuid[]) WITH ORDINALITY AS t(f, o)",
+        )
+        .bind(message_id)
+        .bind(scope.tenant_id)
+        .bind(&attachments)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    }
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "UPDATE messages SET run_id = $2 WHERE id = $1 RETURNING {MESSAGE_COLUMNS}"
     )))

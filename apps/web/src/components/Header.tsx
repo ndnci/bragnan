@@ -7,6 +7,7 @@ import { useMe, useUpdateMe } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { Brand } from "./BrandMark";
 import { Inbox } from "./Inbox";
+import { Search } from "./Search";
 
 export function Header() {
   const t = useTranslations();
@@ -26,6 +27,7 @@ export function Header() {
         <Brand />
       </div>
       <div className="pointer-events-auto flex items-center gap-2">
+        {me && <Search />}
         {me && <Inbox />}
         <Tooltip label={t("settings.replayGuide")}>
           <ActionIcon

@@ -1,0 +1,202 @@
+"use client";
+
+import { ActionIcon, CloseButton, Kbd, UnstyledButton } from "@mantine/core";
+import { useDebouncedValue } from "@mantine/hooks";
+import { createSpotlight, Spotlight } from "@mantine/spotlight";
+import { IconChecklist, IconFile, IconSearch, IconUser } from "@tabler/icons-react";
+import { unwrap } from "@bragnan/sdk";
+import { useQuery } from "@tanstack/react-query";
+import { useMessages, useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
+import { api } from "@/lib/api";
+import { menuItems } from "@/lib/menu";
+import { matchesSearch, messageStrings } from "@/lib/search";
+import { settingsTabs } from "@/lib/settingsTabs";
+import { useUi } from "@/lib/store";
+
+const [store, spotlight] = createSpotlight();
+
+/** Live results need at least this many characters. */
+const MIN_LIVE = 2;
+
+type Result = {
+  key: string;
+  label: string;
+  description?: string;
+  icon: ReactNode;
+  /** Shown first when the query is in the label itself. */
+  strong: boolean;
+  run: () => void;
+};
+
+/** Global search (Ctrl/⌘ K): places, settings sections, files, tasks and people. */
+export function Search() {
+  const t = useTranslations("search");
+  const tm = useTranslations("menu.items");
+  const ts = useTranslations("settings.tabs");
+  const tt = useTranslations("tasks.statuses");
+  const messages = useMessages();
+  const ui = useUi.getState();
+  const [query, setQuery] = useState("");
+  const [q] = useDebouncedValue(query.trim(), 200);
+  const live = q.length >= MIN_LIVE;
+
+  const files = useQuery({
+    queryKey: ["search", "files", q],
+    enabled: live,
+    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { q } } })),
+  });
+  const tasks = useQuery({
+    queryKey: ["search", "tasks", q],
+    enabled: live,
+    queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query: { q, place: "all" } } })),
+  });
+  const people = useQuery({
+    queryKey: ["search", "people", q],
+    enabled: live,
+    queryFn: () => unwrap(api.GET("/api/v1/people", { params: { query: { q } } })),
+  });
+
+  const rank = (rs: Result[]) => [...rs.filter((r) => r.strong), ...rs.filter((r) => !r.strong)];
+  const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
+
+  const places: Result[] = rank(
+    menuItems
+      .map(({ id, icon: Icon }) => ({
+        key: `panel-${id}`,
+        label: tm(`${id}.label`),
+        description: tm(`${id}.description`),
+        icon: <Icon size={20} stroke={1.6} aria-hidden="true" />,
+        strong: strong(tm(`${id}.label`)),
+        run: () => ui.openPanel(id),
+      }))
+      .filter((r) => matchesSearch(query, r.label, r.description)),
+  );
+  const settings: Result[] = rank(
+    settingsTabs
+      .map(({ id, icon: Icon, search }) => ({
+        key: `settings-${id}`,
+        label: ts(id),
+        description: t("inSettings"),
+        icon: <Icon size={20} stroke={1.6} aria-hidden="true" />,
+        strong: strong(ts(id)),
+        run: () => ui.openSettings(id),
+        keywords: messageStrings(messages, search),
+      }))
+      .filter((r) => matchesSearch(query, r.label, r.keywords)),
+  );
+  const found = (data: Result[] | undefined) => (live ? (data ?? []).slice(0, 6) : []);
+  const fileResults = found(
+    files.data?.files.map((f) => ({
+      key: `file-${f.id}`,
+      label: f.name,
+      description: f.tags.map((x) => `#${x}`).join(" ") || undefined,
+      icon: <IconFile size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.openFile(f.id),
+    })),
+  );
+  const taskResults = found(
+    tasks.data?.map((x) => ({
+      key: `task-${x.id}`,
+      label: x.title,
+      description: tt(x.status),
+      icon: <IconChecklist size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.openTask(x.id),
+    })),
+  );
+  const personResults = found(
+    people.data?.map((p) => ({
+      key: `person-${p.entity_id}`,
+      label: p.name,
+      icon: <IconUser size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.openPerson(p.entity_id),
+    })),
+  );
+
+  const groups: [string, Result[]][] = [
+    ["places", places],
+    ["settings", settings],
+    ["files", fileResults],
+    ["tasks", taskResults],
+    ["people", personResults],
+  ];
+  const count = groups.reduce((n, [, rs]) => n + rs.length, 0);
+  const loading = live && (files.isFetching || tasks.isFetching || people.isFetching);
+
+  return (
+    <>
+      <UnstyledButton
+        onClick={spotlight.open}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        className="flex h-10 items-center gap-2 rounded-[13px] border border-line bg-surface px-3 text-sm text-muted hover:border-accent max-sm:hidden"
+      >
+        <IconSearch size={18} stroke={1.6} aria-hidden="true" />
+        <span>{t("trigger")}</span>
+        <Kbd size="xs">{t("shortcut")}</Kbd>
+      </UnstyledButton>
+      <ActionIcon
+        variant="default"
+        size={40}
+        radius={13}
+        aria-label={t("open")}
+        onClick={spotlight.open}
+        className="sm:hidden"
+      >
+        <IconSearch size={20} stroke={1.6} />
+      </ActionIcon>
+      <Spotlight.Root
+        store={store}
+        query={query}
+        onQueryChange={setQuery}
+        onSpotlightClose={() => setQuery("")}
+        shortcut={["mod + K"]}
+        tagsToIgnore={[]}
+        triggerOnContentEditable
+        scrollable
+        maxHeight="min(460px, 55dvh)"
+        size="lg"
+        radius="lg"
+        title={t("title")}
+        styles={{ header: { padding: "var(--mantine-spacing-md)", minHeight: 0 } }}
+      >
+        <Spotlight.Search
+          data-autofocus
+          placeholder={t("placeholder")}
+          aria-label={t("placeholder")}
+          leftSection={<IconSearch size={20} stroke={1.6} aria-hidden="true" />}
+          rightSection={<CloseButton aria-label={t("close")} onClick={spotlight.close} />}
+          rightSectionPointerEvents="all"
+        />
+        <Spotlight.ActionsList>
+          {groups.map(([group, rs]) =>
+            rs.length > 0 ? (
+              <Spotlight.ActionsGroup key={group} label={t(`groups.${group}`)}>
+                {rs.map((r) => (
+                  <Spotlight.Action
+                    key={r.key}
+                    label={r.label}
+                    description={r.description}
+                    leftSection={r.icon}
+                    highlightQuery
+                    onClick={r.run}
+                  />
+                ))}
+              </Spotlight.ActionsGroup>
+            ) : null,
+          )}
+          {count === 0 && <Spotlight.Empty>{loading ? t("searching") : t("empty")}</Spotlight.Empty>}
+        </Spotlight.ActionsList>
+        <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-2 text-xs text-muted">
+          <span role="status" aria-live="polite">
+            {loading ? t("searching") : t("results", { count })}
+          </span>
+          <span>{t("keyboardHelp")}</span>
+        </div>
+      </Spotlight.Root>
+    </>
+  );
+}

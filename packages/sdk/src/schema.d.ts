@@ -2697,6 +2697,8 @@ export interface components {
             shared?: boolean;
         };
         CreateRunRequest: {
+            /** @description Files to attach (upload them to Files first). At most 10. */
+            attachments?: string[];
             /**
              * Format: uuid
              * @description Work in this context (topic); without it the agent files the message itself.
@@ -3394,6 +3396,8 @@ export interface components {
             drop: string;
         };
         MessageDto: {
+            /** @description Attached files (ids in Files), in order. */
+            attachments: string[];
             content: string;
             /**
              * Format: uuid

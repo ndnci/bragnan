@@ -36,6 +36,7 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 
 use crate::approvals;
+use crate::attachments;
 use crate::memory::{self, Embedders, Recall};
 use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
@@ -75,6 +76,8 @@ pub struct RunExecutor {
     pub mode: Mode,
     pub tools: Registry,
     pub embedders: Embedders,
+    /// Reads attached files (images and small text files go to the model inline).
+    pub files: Option<std::sync::Arc<bragnan_files::Stores>>,
 }
 
 impl Handler for RunExecutor {
@@ -87,6 +90,7 @@ impl Handler for RunExecutor {
         let mode = self.mode;
         let tools = self.tools.clone();
         let embedders = self.embedders.clone();
+        let files = self.files.clone();
         Box::pin(async move {
             let payload: RunJob = serde_json::from_value(job.payload.clone())
                 .map_err(|e| JobError::Permanent(format!("invalid run job payload: {e}")))?;
@@ -95,7 +99,18 @@ impl Handler for RunExecutor {
                 user_id: payload.user_id,
             };
             let last_attempt = job.attempts >= job.max_attempts;
-            match execute(ctx.db(), &env, mode, &tools, &embedders, &payload, &ctx.cancel).await {
+            match execute_with_files(
+                ctx.db(),
+                &env,
+                mode,
+                &tools,
+                &embedders,
+                files.as_deref(),
+                &payload,
+                &ctx.cancel,
+            )
+            .await
+            {
                 Ok(()) => Ok(()),
                 Err(e) => {
                     if last_attempt {
@@ -140,7 +155,13 @@ struct PromptContext {
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
 const RECENT_MESSAGES: usize = 4;
 
-async fn load_context(db: &Db, scope: Scope, run: &Run, recall: Recall) -> Result<PromptContext, Error> {
+async fn load_context(
+    db: &Db,
+    scope: Scope,
+    run: &Run,
+    recall: Recall,
+    inline: attachments::Inline<'_>,
+) -> Result<PromptContext, Error> {
     let mut tx = db.scoped(scope).await?;
     let (agent_name, display_name, locale, timezone): (String, String, String, String) = sqlx::query_as(
         "SELECT a.name, u.display_name, u.locale, u.timezone FROM users u JOIN agents a ON a.owner_user_id = u.id
@@ -188,7 +209,17 @@ async fn load_context(db: &Db, scope: Scope, run: &Run, recall: Recall) -> Resul
             break;
         }
         used += m.content.len();
-        picked.push(ChatMessage::text(role, m.content.clone()));
+        let mut msg = ChatMessage::text(role, m.content.clone());
+        if !m.attachments.is_empty() {
+            // Contents only for the message this run answers; earlier ones are named.
+            let current = Some(m.id) == run.input_message_id;
+            if m.content.trim().is_empty() {
+                msg.parts.clear();
+            }
+            msg.parts
+                .extend(attachments::parts(db, scope, &m.attachments, current.then_some(inline)).await);
+        }
+        picked.push(msg);
     }
     picked.reverse();
     let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len());
@@ -452,6 +483,21 @@ pub async fn execute(
     job: &RunJob,
     cancel: &CancellationToken,
 ) -> Result<(), JobError> {
+    execute_with_files(db, env, mode, tools, embedders, None, job, cancel).await
+}
+
+/// [`execute`], reading attached files from `files`.
+#[allow(clippy::too_many_arguments)]
+pub async fn execute_with_files(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    tools: &Registry,
+    embedders: &Embedders,
+    files: Option<&bragnan_files::Stores>,
+    job: &RunJob,
+    cancel: &CancellationToken,
+) -> Result<(), JobError> {
     let scope = Scope {
         tenant_id: job.tenant_id,
         user_id: job.user_id,
@@ -477,7 +523,13 @@ pub async fn execute(
     };
     let recall = memory::recall(db, embedders, scope, &run, true).await;
     let ambiguous = !recall.ask_between.is_empty();
-    let ctx = load_context(db, scope, &run, recall).await.map_err(retry)?;
+    let inline = attachments::Inline {
+        stores: files,
+        vision: models.candidates[models.main_from].provider.capabilities().vision,
+    };
+    let ctx = load_context(db, scope, &run, recall, inline)
+        .await
+        .map_err(retry)?;
     let embedder = embedders.for_search(db, scope).await;
     // The request: the last user turn (the run's input, with any instructions merged into it).
     let (request, has_images) = ctx

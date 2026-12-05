@@ -99,7 +99,8 @@
     "newTopicActive": "Next message starts a new topic",
     "unavailable": "Your agent can’t act yet: connect a model provider in Settings.",
     "steer": "Add to the current request",
-    "steerPlaceholder": "Add an instruction while your agent works…"
+    "steerPlaceholder": "Add an instruction while your agent works…",
+    "uploading": "Uploading attachments…"
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -382,7 +383,8 @@
       "allowRemote": "Allow sending private text to this provider",
       "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
       "save": "Save"
-    }
+    },
+    "sections": "Settings sections"
   },
   "guide": {
     "steps": {
@@ -526,7 +528,8 @@
       "confirmed": "confirmed",
       "inferred": "inferred",
       "hypothesis": "guess"
-    }
+    },
+    "attached": "Attached files"
   },
   "memory": {
     "tabs": {
@@ -1434,6 +1437,26 @@
       "rollbackConfirm": "Read every file from the old storage again? Copies on the new storage will be deleted.",
       "deleteSource": "Delete old copies",
       "deleteSourceConfirm": "Delete every moved file from “{name}”? You will not be able to go back."
+    }
+  },
+  "search": {
+    "open": "Search (Ctrl K)",
+    "trigger": "Search",
+    "shortcut": "Ctrl K",
+    "title": "Search",
+    "close": "Close the search",
+    "placeholder": "Search places, settings, files, tasks, people…",
+    "inSettings": "Settings",
+    "empty": "Nothing found.",
+    "searching": "Searching…",
+    "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "keyboardHelp": "↑ ↓ to move · Enter to open · Esc to close",
+    "groups": {
+      "places": "Go to",
+      "settings": "Settings",
+      "files": "Files",
+      "tasks": "Tasks",
+      "people": "People"
     }
   }
 }
