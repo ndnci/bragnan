@@ -26,6 +26,8 @@ bragnan-identity = { path = "crates/identity" }
 bragnan-vault = { path = "crates/vault" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
+bragnan-storage = { path = "crates/storage" }
+bragnan-files = { path = "crates/files" }
 bragnan-providers = { path = "crates/providers" }
 bragnan-memory = { path = "crates/memory" }
 bragnan-evals = { path = "crates/evals" }
@@ -35,7 +37,7 @@ bragnan-tasks = { path = "crates/tasks" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
-tokio-util = "0.7"
+tokio-util = { version = "0.7", features = ["io"] }
 axum = { version = "0.8.9", features = ["macros"] }
 axum-extra = { version = "0.12", features = ["cookie", "typed-header"] }
 tower = "0.5"
@@ -44,6 +46,7 @@ http = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "json", "http2", "charset", "multipart"] }
 url = "2.5"
 futures-util = "0.3"
+bytes = "1"
 async-stream = "0.3"
 futures-core = "0.3"
 

@@ -138,6 +138,7 @@
       "permissions": "Permessi",
       "budgets": "Uso e budget",
       "memory": "Memoria",
+      "storage": "Archiviazione",
       "notifications": "Notifiche"
     },
     "appearance": "Aspetto",
@@ -448,8 +449,10 @@
       "too_far": "È troppo lontano nel futuro.",
       "read_only": "Questo non si può modificare.",
       "before_start": "Deve essere dopo l'inizio.",
-      "never": "Questo orario non si avvia mai."
-    }
+      "never": "Questo orario non si avvia mai.",
+      "quota": "Il tuo spazio è pieno. Svuota il cestino o elimina dei file per liberare spazio."
+    },
+    "payload_too_large": "Supera la dimensione consentita."
   },
   "run": {
     "you": "Tu",
@@ -913,6 +916,9 @@
         "notice": "Automazione",
         "failed": "Automazione non riuscita",
         "budget": "Budget dell'automazione raggiunto"
+      },
+      "file": {
+        "quarantined": "File in quarantena"
       }
     }
   },
@@ -1144,6 +1150,161 @@
         "user_disabled": "account disattivato",
         "failed": "l'esecuzione dell'agente non è riuscita"
       }
+    }
+  },
+  "files": {
+    "title": "File",
+    "views": {
+      "label": "Mostra",
+      "all": "Tutti i file",
+      "favorites": "Preferiti",
+      "trash": "Cestino"
+    },
+    "search": "Cerca per nome",
+    "clearSearch": "Cancella la ricerca",
+    "root": "Tutti i file",
+    "empty": "Ancora nessun file qui. Caricane alcuni o trascinali qui.",
+    "emptyFavorites": "Ancora nessun preferito. Aggiungi una stella a un file per ritrovarlo qui.",
+    "emptyTrash": "Il cestino è vuoto.",
+    "noMatch": "Nessun file corrisponde alla ricerca.",
+    "folderName": "Nome della cartella",
+    "create": "Crea",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "newFolder": "Nuova cartella",
+    "upload": "Carica file",
+    "uploaded": "{count, plural, one {# file caricato} other {# file caricati}}",
+    "uploads": "Caricamenti in corso",
+    "uploadFailed": "Caricamento non riuscito",
+    "dismiss": "Chiudi",
+    "progress": "Caricamento di {name}",
+    "dropHint": "Trascina qui i file per caricarli in questa cartella.",
+    "emptyTrashAction": "Svuota il cestino",
+    "emptyTrashConfirm": "Eliminare definitivamente tutto il contenuto del cestino? L’operazione è irreversibile.",
+    "trashEmptied": "Cestino svuotato",
+    "usage": {
+      "label": "Spazio utilizzato",
+      "title": "Il tuo spazio",
+      "intro": "Conta ogni versione dei file che carichi, cestino compreso.",
+      "ofQuota": "{used} usati su {quota}",
+      "unlimited": "{used} usati",
+      "inTrash": "{size} nel cestino"
+    },
+    "byAgent": "Dal tuo agente",
+    "scan": {
+      "infected": "In quarantena",
+      "pending": "Analisi in corso",
+      "quarantined": "Un’analisi antimalware ha segnalato questo file ({detail}). Non può essere aperto, scaricato né condiviso."
+    },
+    "modifiedOn": "Modificato il {date}",
+    "deletedOn": "Eliminato il {date}",
+    "versionsCount": "{count, plural, one {# versione} other {# versioni}}",
+    "restore": "Ripristina",
+    "restoreNamed": "Ripristina {name}",
+    "deleteForever": "Elimina definitivamente",
+    "deleteForeverNamed": "Elimina definitivamente {name}",
+    "deleteForeverConfirm": "Eliminare definitivamente «{name}» e tutte le sue versioni? L’operazione è irreversibile.",
+    "favorite": "Aggiungi ai preferiti",
+    "unfavorite": "Rimuovi dai preferiti",
+    "favoriteNamed": "Aggiungi {name} ai preferiti",
+    "unfavoriteNamed": "Rimuovi {name} dai preferiti",
+    "download": "Scarica",
+    "downloadNamed": "Scarica {name}",
+    "trash": "Sposta nel cestino",
+    "trashNamed": "Sposta {name} nel cestino",
+    "trashed": "Spostato nel cestino",
+    "rename": "Rinomina",
+    "renameNamed": "Rinomina {name}",
+    "missing": "Questo file non esiste più o non hai più accesso.",
+    "back": "Torna ai file",
+    "preview": "Anteprima",
+    "noPreview": "Nessuna anteprima per questo tipo di file.",
+    "fields": {
+      "name": "Nome",
+      "folder": "Cartella",
+      "tags": "Etichette",
+      "source": "Origine",
+      "created": "Aggiunto",
+      "modified": "Modificato",
+      "checksum": "SHA-256"
+    },
+    "sources": {
+      "agent": "Creato dal tuo agente",
+      "upload": "Caricato"
+    },
+    "versions": {
+      "title": "Versioni",
+      "intro": "Caricare di nuovo un file conserva le versioni precedenti. Puoi ripristinarne una in qualsiasi momento.",
+      "upload": "Carica una nuova versione",
+      "uploaded": "Nuova versione caricata",
+      "number": "Versione {n}",
+      "current": "Attuale",
+      "downloadNamed": "Scarica la versione {n}",
+      "restore": "Rendi attuale",
+      "restoreNamed": "Rendi attuale la versione {n}",
+      "delete": "Elimina questa versione",
+      "deleteNamed": "Elimina la versione {n}",
+      "deleteConfirm": "Eliminare definitivamente la versione {n}?"
+    },
+    "links": {
+      "title": "Link di condivisione",
+      "intro": "Chiunque abbia un link può scaricare la versione attuale finché non scade, viene revocato o raggiunge il limite di download.",
+      "expires": "Scade dopo",
+      "expiry": "{hours, plural, =1 {1 ora} =24 {1 giorno} =168 {7 giorni} =720 {30 giorni} other {90 giorni}}",
+      "maxDownloads": "Limite di download",
+      "unlimited": "Illimitato",
+      "create": "Crea un link",
+      "once": "Copia ora questo link: non verrà più mostrato.",
+      "url": "Link di condivisione",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "empty": "Ancora nessun link di condivisione.",
+      "summary": "Creato il {created} · scade il {expires} · {max, plural, =0 {{downloads} download} other {{downloads} su # download}}",
+      "states": {
+        "active": "Attivo",
+        "expired": "Scaduto",
+        "used": "Limite raggiunto",
+        "revoked": "Revocato"
+      },
+      "revoke": "Revoca questo link"
+    },
+    "path": "Percorso della cartella",
+    "results": "Risultati per «{q}»"
+  },
+  "storage": {
+    "title": "Dove sono archiviati i file",
+    "intro": "I nuovi caricamenti vanno all’archivio attivo. I file esistenti restano dove sono.",
+    "add": "Aggiungi archivio S3",
+    "local": "Disco di questo server",
+    "localHelp": "Archiviato nella cartella dati di questa istanza",
+    "holds": "{count, plural, one {# versione di file} other {# versioni di file}} · {size}",
+    "keyHint": "Chiave che termina con {hint}",
+    "active": "In uso",
+    "testOk": "Test superato",
+    "testFailed": "Test non riuscito",
+    "lastTest": "Ultimo test il {date}",
+    "test": "Prova",
+    "activate": "Usa per i nuovi caricamenti",
+    "activateConfirm": "Inviare i nuovi caricamenti a «{name}»?",
+    "activated": "I nuovi caricamenti ora vanno in questo archivio",
+    "delete": "Rimuovi",
+    "deleteConfirm": "Rimuovere l’archivio «{name}»?",
+    "s3Help": "Qualsiasi servizio compatibile S3: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Le chiavi sono cifrate su questo server e non vengono più mostrate. Un test scrive, legge ed elimina un piccolo file.",
+    "cancel": "Annulla",
+    "save": "Aggiungi e prova",
+    "fields": {
+      "label": "Nome",
+      "endpoint": "URL dell’endpoint",
+      "region": "Regione",
+      "bucket": "Bucket",
+      "prefix": "Cartella nel bucket",
+      "prefixHelp": "Facoltativo, ad es. bragnan",
+      "accessKey": "ID chiave di accesso",
+      "secretKey": "Chiave di accesso segreta",
+      "pathStyle": "Indirizzamento a percorso",
+      "pathStyleHelp": "Necessario per MinIO e alcuni altri servizi self-hosted.",
+      "allowPrivate": "Consenti un indirizzo di rete privata",
+      "allowPrivateHelp": "Per un server di archiviazione su questa macchina o sulla tua rete locale."
     }
   }
 }

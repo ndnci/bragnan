@@ -1,6 +1,7 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
 pub mod automation_jobs;
+pub mod file_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
 pub mod notify_jobs;
@@ -72,6 +73,20 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(automations).await {
             tracing::warn!(error = %e, "could not schedule automations");
+        }
+        // Malware scans of new files, every minute (a no-op without a scanner).
+        let scan = NewJob::new(DEFAULT_QUEUE, file_jobs::SCAN_KIND, serde_json::json!({}))
+            .idempotency_key(format!("files.scan:{}", now.unix_timestamp() / 60))
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(scan).await {
+            tracing::warn!(error = %e, "could not schedule file scans");
+        }
+        // Expired trash and orphaned objects, every quarter of an hour.
+        let purge = NewJob::new(MAINTENANCE_QUEUE, file_jobs::PURGE_KIND, serde_json::json!({}))
+            .idempotency_key(format!("files.purge:{}", now.unix_timestamp() / 900))
+            .max_attempts(3);
+        if let Err(e) = queue.enqueue(purge).await {
+            tracing::warn!(error = %e, "could not schedule the file purge");
         }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))

@@ -138,6 +138,7 @@
       "permissions": "Berechtigungen",
       "budgets": "Nutzung & Budgets",
       "memory": "Gedächtnis",
+      "storage": "Speicher",
       "notifications": "Benachrichtigungen"
     },
     "appearance": "Darstellung",
@@ -448,8 +449,10 @@
       "too_far": "Das liegt zu weit in der Zukunft.",
       "read_only": "Das kann nicht geändert werden.",
       "before_start": "Muss nach dem Beginn liegen.",
-      "never": "Dieser Zeitplan läuft nie."
-    }
+      "never": "Dieser Zeitplan läuft nie.",
+      "quota": "Dein Speicher ist voll. Leere den Papierkorb oder lösche Dateien, um Platz zu schaffen."
+    },
+    "payload_too_large": "Das ist größer als erlaubt."
   },
   "run": {
     "you": "Du",
@@ -913,6 +916,9 @@
         "notice": "Automation",
         "failed": "Automation fehlgeschlagen",
         "budget": "Automationsbudget erreicht"
+      },
+      "file": {
+        "quarantined": "Datei in Quarantäne"
       }
     }
   },
@@ -1144,6 +1150,161 @@
         "user_disabled": "Konto deaktiviert",
         "failed": "die Agenten-Ausführung ist fehlgeschlagen"
       }
+    }
+  },
+  "files": {
+    "title": "Dateien",
+    "views": {
+      "label": "Anzeigen",
+      "all": "Alle Dateien",
+      "favorites": "Favoriten",
+      "trash": "Papierkorb"
+    },
+    "search": "Nach Name suchen",
+    "clearSearch": "Suche löschen",
+    "root": "Alle Dateien",
+    "empty": "Hier gibt es noch keine Dateien. Lade welche hoch oder zieh sie hierher.",
+    "emptyFavorites": "Noch keine Favoriten. Markiere eine Datei mit einem Stern, um sie hier zu finden.",
+    "emptyTrash": "Der Papierkorb ist leer.",
+    "noMatch": "Keine Datei entspricht dieser Suche.",
+    "folderName": "Ordnername",
+    "create": "Erstellen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "newFolder": "Neuer Ordner",
+    "upload": "Dateien hochladen",
+    "uploaded": "{count, plural, one {# Datei hochgeladen} other {# Dateien hochgeladen}}",
+    "uploads": "Laufende Uploads",
+    "uploadFailed": "Upload fehlgeschlagen",
+    "dismiss": "Ausblenden",
+    "progress": "{name} wird hochgeladen",
+    "dropHint": "Zieh Dateien hierher, um sie in diesen Ordner hochzuladen.",
+    "emptyTrashAction": "Papierkorb leeren",
+    "emptyTrashConfirm": "Alles im Papierkorb endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+    "trashEmptied": "Papierkorb geleert",
+    "usage": {
+      "label": "Belegter Speicher",
+      "title": "Dein Speicher",
+      "intro": "Jede Version der hochgeladenen Dateien zählt, auch im Papierkorb.",
+      "ofQuota": "{used} von {quota} belegt",
+      "unlimited": "{used} belegt",
+      "inTrash": "{size} im Papierkorb"
+    },
+    "byAgent": "Von deinem Agenten",
+    "scan": {
+      "infected": "In Quarantäne",
+      "pending": "Wird geprüft",
+      "quarantined": "Ein Malware-Scan hat diese Datei gemeldet ({detail}). Sie kann weder geöffnet, heruntergeladen noch geteilt werden."
+    },
+    "modifiedOn": "Geändert am {date}",
+    "deletedOn": "Gelöscht am {date}",
+    "versionsCount": "{count, plural, one {# Version} other {# Versionen}}",
+    "restore": "Wiederherstellen",
+    "restoreNamed": "{name} wiederherstellen",
+    "deleteForever": "Endgültig löschen",
+    "deleteForeverNamed": "{name} endgültig löschen",
+    "deleteForeverConfirm": "„{name}“ und alle Versionen endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+    "favorite": "Zu Favoriten hinzufügen",
+    "unfavorite": "Aus Favoriten entfernen",
+    "favoriteNamed": "{name} zu Favoriten hinzufügen",
+    "unfavoriteNamed": "{name} aus Favoriten entfernen",
+    "download": "Herunterladen",
+    "downloadNamed": "{name} herunterladen",
+    "trash": "In den Papierkorb",
+    "trashNamed": "{name} in den Papierkorb verschieben",
+    "trashed": "In den Papierkorb verschoben",
+    "rename": "Umbenennen",
+    "renameNamed": "{name} umbenennen",
+    "missing": "Diese Datei existiert nicht mehr oder du hast keinen Zugriff mehr.",
+    "back": "Zurück zu den Dateien",
+    "preview": "Vorschau",
+    "noPreview": "Keine Vorschau für diesen Dateityp.",
+    "fields": {
+      "name": "Name",
+      "folder": "Ordner",
+      "tags": "Schlagwörter",
+      "source": "Herkunft",
+      "created": "Hinzugefügt",
+      "modified": "Geändert",
+      "checksum": "SHA-256"
+    },
+    "sources": {
+      "agent": "Von deinem Agenten erstellt",
+      "upload": "Hochgeladen"
+    },
+    "versions": {
+      "title": "Versionen",
+      "intro": "Lädst du eine Datei erneut hoch, bleiben die früheren Versionen erhalten. Du kannst jederzeit eine wiederherstellen.",
+      "upload": "Neue Version hochladen",
+      "uploaded": "Neue Version hochgeladen",
+      "number": "Version {n}",
+      "current": "Aktuell",
+      "downloadNamed": "Version {n} herunterladen",
+      "restore": "Zur aktuellen machen",
+      "restoreNamed": "Version {n} zur aktuellen machen",
+      "delete": "Diese Version löschen",
+      "deleteNamed": "Version {n} löschen",
+      "deleteConfirm": "Version {n} endgültig löschen?"
+    },
+    "links": {
+      "title": "Freigabelinks",
+      "intro": "Wer einen Link hat, kann die aktuelle Version herunterladen, bis er abläuft, widerrufen wird oder sein Download-Limit erreicht.",
+      "expires": "Läuft ab nach",
+      "expiry": "{hours, plural, =1 {1 Stunde} =24 {1 Tag} =168 {7 Tagen} =720 {30 Tagen} other {90 Tagen}}",
+      "maxDownloads": "Download-Limit",
+      "unlimited": "Unbegrenzt",
+      "create": "Link erstellen",
+      "once": "Kopiere diesen Link jetzt: Er wird nicht noch einmal angezeigt.",
+      "url": "Freigabelink",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "empty": "Noch kein Freigabelink.",
+      "summary": "Erstellt am {created} · läuft ab am {expires} · {max, plural, =0 {{downloads} Downloads} other {{downloads} von # Downloads}}",
+      "states": {
+        "active": "Aktiv",
+        "expired": "Abgelaufen",
+        "used": "Limit erreicht",
+        "revoked": "Widerrufen"
+      },
+      "revoke": "Diesen Link widerrufen"
+    },
+    "path": "Ordnerpfad",
+    "results": "Ergebnisse für „{q}“"
+  },
+  "storage": {
+    "title": "Wo Dateien gespeichert werden",
+    "intro": "Neue Uploads landen im aktiven Speicher. Vorhandene Dateien bleiben, wo sie sind.",
+    "add": "S3-Speicher hinzufügen",
+    "local": "Festplatte dieses Servers",
+    "localHelp": "Im Datenverzeichnis dieser Instanz gespeichert",
+    "holds": "{count, plural, one {# Dateiversion} other {# Dateiversionen}} · {size}",
+    "keyHint": "Schlüssel endet auf {hint}",
+    "active": "In Verwendung",
+    "testOk": "Test bestanden",
+    "testFailed": "Test fehlgeschlagen",
+    "lastTest": "Zuletzt getestet am {date}",
+    "test": "Testen",
+    "activate": "Für neue Uploads verwenden",
+    "activateConfirm": "Neue Uploads an „{name}“ senden?",
+    "activated": "Neue Uploads landen jetzt in diesem Speicher",
+    "delete": "Entfernen",
+    "deleteConfirm": "Den Speicher „{name}“ entfernen?",
+    "s3Help": "Jeder S3-kompatible Dienst: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO … Die Schlüssel werden auf diesem Server verschlüsselt und nie wieder angezeigt. Ein Test schreibt, liest und löscht eine kleine Datei.",
+    "cancel": "Abbrechen",
+    "save": "Hinzufügen und testen",
+    "fields": {
+      "label": "Name",
+      "endpoint": "Endpunkt-URL",
+      "region": "Region",
+      "bucket": "Bucket",
+      "prefix": "Ordner im Bucket",
+      "prefixHelp": "Optional, z. B. bragnan",
+      "accessKey": "Zugriffsschlüssel-ID",
+      "secretKey": "Geheimer Zugriffsschlüssel",
+      "pathStyle": "Pfadbasierte Adressierung",
+      "pathStyleHelp": "Für MinIO und einige andere selbst gehostete Dienste erforderlich.",
+      "allowPrivate": "Private Netzwerkadresse erlauben",
+      "allowPrivateHelp": "Für einen Speicherserver auf diesem Rechner oder in deinem lokalen Netzwerk."
     }
   }
 }

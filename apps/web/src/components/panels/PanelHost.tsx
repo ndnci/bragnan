@@ -12,12 +12,14 @@ const SettingsPanel = dynamic(() => import("./SettingsPanel"));
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
 const TasksPanel = dynamic(() => import("./TasksPanel"));
 const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
+const FilesPanel = dynamic(() => import("./FilesPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
   memory: MemoryPanel,
   tasks: TasksPanel,
   automations: AutomationsPanel,
+  files: FilesPanel,
 };
 
 export function PanelHost() {

@@ -32,6 +32,8 @@ crates/
   api/             Axum HTTP server, OpenAPI, SSE, middleware
   worker/          job runner + scheduler binary
   cli/             `bragnan` admin CLI
+  storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
+  files/           folders, files, versions, trash, quotas, scans, share links, backends
   ...              further domain crates are added per ADR-0001 (agent-core, memory, vault, ...)
 apps/web           Next.js app (the "presence" UI)
 apps/mobile        Expo app            apps/extension  WXT browser extension

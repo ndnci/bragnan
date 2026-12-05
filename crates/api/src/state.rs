@@ -24,6 +24,10 @@ pub struct AppState {
     pub tools: Registry,
     /// The instance's embedder (memory search), rebuilt when the settings change.
     pub embedders: bragnan_agent::memory::Embedders,
+    /// File storage backends (local disk and S3-compatible stores).
+    pub files: Arc<bragnan_files::Stores>,
+    /// Signs short-lived file URLs (key loaded from the database on first use).
+    pub url_signer: Arc<tokio::sync::OnceCell<bragnan_files::links::UrlSigner>>,
 }
 
 impl AppState {
@@ -37,6 +41,8 @@ impl AppState {
                 cfg.mode,
                 cfg.storage_dir.join("models").join("embeddings"),
             ),
+            files: bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone()),
+            url_signer: Arc::new(tokio::sync::OnceCell::new()),
             envelope,
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.

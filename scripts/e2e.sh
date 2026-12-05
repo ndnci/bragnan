@@ -32,6 +32,8 @@ done
 compose_dev exec -T postgres createdb -U postgres -O bragnan_owner "$DB"
 export DATABASE_URL="${DATABASE_URL%/*}/$DB"
 export BRAGNAN_MODE=test BRAGNAN_PUBLIC_URL="http://localhost:$WEB_PORT" BRAGNAN_BIND_ADDR="127.0.0.1:$API_PORT"
+# Uploaded files of this run stay with its logs, away from the development data.
+export BRAGNAN_STORAGE_DIR="$LOG_DIR/objects"
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
 HOST_CARGO="$(host_cargo)"

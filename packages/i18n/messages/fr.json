@@ -138,6 +138,7 @@
       "permissions": "Permissions",
       "budgets": "Usage et budgets",
       "memory": "Mémoire",
+      "storage": "Stockage",
       "notifications": "Notifications"
     },
     "appearance": "Apparence",
@@ -448,8 +449,10 @@
       "too_far": "C’est trop loin dans le futur.",
       "read_only": "Ceci ne peut pas être modifié.",
       "before_start": "Doit être après le début.",
-      "never": "Cet horaire ne s'exécute jamais."
-    }
+      "never": "Cet horaire ne s'exécute jamais.",
+      "quota": "Votre stockage est plein. Videz la corbeille ou supprimez des fichiers pour libérer de la place."
+    },
+    "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
   "run": {
     "you": "Vous",
@@ -913,6 +916,9 @@
         "notice": "Automatisation",
         "failed": "Échec d'une automatisation",
         "budget": "Budget d'automatisation atteint"
+      },
+      "file": {
+        "quarantined": "Fichier en quarantaine"
       }
     }
   },
@@ -1144,6 +1150,161 @@
         "user_disabled": "compte désactivé",
         "failed": "l'exécution de l'agent a échoué"
       }
+    }
+  },
+  "files": {
+    "title": "Fichiers",
+    "views": {
+      "label": "Afficher",
+      "all": "Tous les fichiers",
+      "favorites": "Favoris",
+      "trash": "Corbeille"
+    },
+    "search": "Rechercher par nom",
+    "clearSearch": "Effacer la recherche",
+    "root": "Tous les fichiers",
+    "empty": "Aucun fichier ici pour l’instant. Importez-en ou déposez-les ici.",
+    "emptyFavorites": "Aucun favori pour l’instant. Ajoutez une étoile à un fichier pour le retrouver ici.",
+    "emptyTrash": "La corbeille est vide.",
+    "noMatch": "Aucun fichier ne correspond à cette recherche.",
+    "folderName": "Nom du dossier",
+    "create": "Créer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "newFolder": "Nouveau dossier",
+    "upload": "Importer des fichiers",
+    "uploaded": "{count, plural, one {# fichier importé} other {# fichiers importés}}",
+    "uploads": "Imports en cours",
+    "uploadFailed": "Échec de l’import",
+    "dismiss": "Masquer",
+    "progress": "Import de {name}",
+    "dropHint": "Déposez des fichiers ici pour les importer dans ce dossier.",
+    "emptyTrashAction": "Vider la corbeille",
+    "emptyTrashConfirm": "Supprimer définitivement tout le contenu de la corbeille ? Cette action est irréversible.",
+    "trashEmptied": "Corbeille vidée",
+    "usage": {
+      "label": "Stockage utilisé",
+      "title": "Votre stockage",
+      "intro": "Chaque version des fichiers que vous importez compte, corbeille comprise.",
+      "ofQuota": "{used} utilisés sur {quota}",
+      "unlimited": "{used} utilisés",
+      "inTrash": "{size} dans la corbeille"
+    },
+    "byAgent": "Par votre agent",
+    "scan": {
+      "infected": "En quarantaine",
+      "pending": "Analyse en cours",
+      "quarantined": "Une analyse antivirus a signalé ce fichier ({detail}). Il ne peut être ni ouvert, ni téléchargé, ni partagé."
+    },
+    "modifiedOn": "Modifié le {date}",
+    "deletedOn": "Supprimé le {date}",
+    "versionsCount": "{count, plural, one {# version} other {# versions}}",
+    "restore": "Restaurer",
+    "restoreNamed": "Restaurer {name}",
+    "deleteForever": "Supprimer définitivement",
+    "deleteForeverNamed": "Supprimer définitivement {name}",
+    "deleteForeverConfirm": "Supprimer définitivement « {name} » et toutes ses versions ? Cette action est irréversible.",
+    "favorite": "Ajouter aux favoris",
+    "unfavorite": "Retirer des favoris",
+    "favoriteNamed": "Ajouter {name} aux favoris",
+    "unfavoriteNamed": "Retirer {name} des favoris",
+    "download": "Télécharger",
+    "downloadNamed": "Télécharger {name}",
+    "trash": "Mettre à la corbeille",
+    "trashNamed": "Mettre {name} à la corbeille",
+    "trashed": "Placé dans la corbeille",
+    "rename": "Renommer",
+    "renameNamed": "Renommer {name}",
+    "missing": "Ce fichier n’existe plus ou vous n’y avez plus accès.",
+    "back": "Retour aux fichiers",
+    "preview": "Aperçu",
+    "noPreview": "Pas d’aperçu pour ce type de fichier.",
+    "fields": {
+      "name": "Nom",
+      "folder": "Dossier",
+      "tags": "Étiquettes",
+      "source": "Origine",
+      "created": "Ajouté",
+      "modified": "Modifié",
+      "checksum": "SHA-256"
+    },
+    "sources": {
+      "agent": "Créé par votre agent",
+      "upload": "Importé"
+    },
+    "versions": {
+      "title": "Versions",
+      "intro": "Importer à nouveau un fichier conserve les versions précédentes. Restaurez-en une à tout moment.",
+      "upload": "Importer une nouvelle version",
+      "uploaded": "Nouvelle version importée",
+      "number": "Version {n}",
+      "current": "Actuelle",
+      "downloadNamed": "Télécharger la version {n}",
+      "restore": "Rendre actuelle",
+      "restoreNamed": "Rendre la version {n} actuelle",
+      "delete": "Supprimer cette version",
+      "deleteNamed": "Supprimer la version {n}",
+      "deleteConfirm": "Supprimer définitivement la version {n} ?"
+    },
+    "links": {
+      "title": "Liens de partage",
+      "intro": "Toute personne disposant d’un lien peut télécharger la version actuelle jusqu’à son expiration, sa révocation ou sa limite de téléchargements.",
+      "expires": "Expire après",
+      "expiry": "{hours, plural, =1 {1 heure} =24 {1 jour} =168 {7 jours} =720 {30 jours} other {90 jours}}",
+      "maxDownloads": "Limite de téléchargements",
+      "unlimited": "Illimité",
+      "create": "Créer un lien",
+      "once": "Copiez ce lien maintenant : il ne sera plus affiché.",
+      "url": "Lien de partage",
+      "copy": "Copier",
+      "copied": "Copié",
+      "empty": "Aucun lien de partage pour l’instant.",
+      "summary": "Créé le {created} · expire le {expires} · {max, plural, =0 {{downloads} téléchargements} other {{downloads} sur # téléchargements}}",
+      "states": {
+        "active": "Actif",
+        "expired": "Expiré",
+        "used": "Limite atteinte",
+        "revoked": "Révoqué"
+      },
+      "revoke": "Révoquer ce lien"
+    },
+    "path": "Chemin du dossier",
+    "results": "Résultats pour « {q} »"
+  },
+  "storage": {
+    "title": "Où sont stockés les fichiers",
+    "intro": "Les nouveaux imports vont vers le stockage actif. Les fichiers existants restent où ils sont.",
+    "add": "Ajouter un stockage S3",
+    "local": "Disque de ce serveur",
+    "localHelp": "Stocké dans le dossier de données de cette instance",
+    "holds": "{count, plural, one {# version de fichier} other {# versions de fichiers}} · {size}",
+    "keyHint": "Clé se terminant par {hint}",
+    "active": "Utilisé",
+    "testOk": "Test réussi",
+    "testFailed": "Échec du test",
+    "lastTest": "Dernier test le {date}",
+    "test": "Tester",
+    "activate": "Utiliser pour les nouveaux imports",
+    "activateConfirm": "Envoyer les nouveaux imports vers « {name} » ?",
+    "activated": "Les nouveaux imports vont désormais vers ce stockage",
+    "delete": "Retirer",
+    "deleteConfirm": "Retirer le stockage « {name} » ?",
+    "s3Help": "Tout service compatible S3 : Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Les clés sont chiffrées sur ce serveur et ne sont plus jamais affichées. Un test écrit, lit puis supprime un petit fichier.",
+    "cancel": "Annuler",
+    "save": "Ajouter et tester",
+    "fields": {
+      "label": "Nom",
+      "endpoint": "URL du point de terminaison",
+      "region": "Région",
+      "bucket": "Bucket",
+      "prefix": "Dossier dans le bucket",
+      "prefixHelp": "Facultatif, par ex. bragnan",
+      "accessKey": "ID de clé d’accès",
+      "secretKey": "Clé d’accès secrète",
+      "pathStyle": "Adressage par chemin",
+      "pathStyleHelp": "Nécessaire pour MinIO et certains autres services auto-hébergés.",
+      "allowPrivate": "Autoriser une adresse de réseau privé",
+      "allowPrivateHelp": "Pour un serveur de stockage sur cette machine ou votre réseau local."
     }
   }
 }

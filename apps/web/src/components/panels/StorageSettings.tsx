@@ -1,0 +1,316 @@
+"use client";
+
+import { Badge, Button, Loader, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
+import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
+import {
+  useActivateStorageBackend,
+  useCreateStorageBackend,
+  useDeleteStorageBackend,
+  useMe,
+  useStorageBackends,
+  useStorageUsage,
+  useTestStorageBackend,
+  type NewS3Backend,
+  type StorageBackend,
+} from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
+import { formatBytes } from "./files/format";
+import { Card, useNotify } from "./ui";
+
+/** Settings → Storage: your usage, and for administrators where files are stored (S-001). */
+export function StorageSettings() {
+  const me = useMe();
+  const admin = !!me.data?.user.is_instance_admin;
+  return (
+    <div className="flex flex-col gap-4">
+      <UsageCard />
+      {admin && <Backends />}
+    </div>
+  );
+}
+
+function UsageCard() {
+  const t = useTranslations("files");
+  const usage = useStorageUsage();
+  if (!usage.data) return <Loader color="accent" size="sm" />;
+  const { used, quota, in_trash } = usage.data;
+  return (
+    <Card id="storage-usage" title={t("usage.title")} intro={t("usage.intro")}>
+      <div className="flex flex-col gap-2">
+        <span className="text-sm">
+          {quota
+            ? t("usage.ofQuota", { used: formatBytes(used), quota: formatBytes(quota) })
+            : t("usage.unlimited", { used: formatBytes(used) })}
+        </span>
+        {quota ? (
+          <Progress
+            value={Math.min(100, (used / quota) * 100)}
+            color="accent"
+            size="sm"
+            aria-label={t("usage.label")}
+          />
+        ) : null}
+        {in_trash > 0 && (
+          <span className="text-xs text-muted">{t("usage.inTrash", { size: formatBytes(in_trash) })}</span>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function Backends() {
+  const t = useTranslations("storage");
+  const list = useStorageBackends(true);
+  const [adding, setAdding] = useState(false);
+  return (
+    <Card
+      id="storage-backends"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        !adding && (
+          <Button
+            size="compact-sm"
+            leftSection={<IconPlus size={14} aria-hidden="true" />}
+            onClick={() => setAdding(true)}
+          >
+            {t("add")}
+          </Button>
+        )
+      }
+    >
+      {adding && <NewBackend onDone={() => setAdding(false)} />}
+      {!list.data ? (
+        <Loader color="accent" size="sm" />
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
+          {list.data.map((b) => (
+            <BackendRow key={b.id} backend={b} />
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function BackendRow({ backend: b }: { backend: StorageBackend }) {
+  const t = useTranslations("storage");
+  const format = useFormatter();
+  const notify = useNotify();
+  const test = useTestStorageBackend();
+  const activate = useActivateStorageBackend();
+  const remove = useDeleteStorageBackend();
+  const cfg = b.config as { endpoint?: string; bucket?: string; prefix?: string };
+  return (
+    <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm">{b.kind === "local" ? t("local") : b.label}</span>
+          <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
+            {b.kind === "s3" ? (
+              <span className="truncate">
+                {cfg.endpoint} · {cfg.bucket}
+                {cfg.prefix ? `/${cfg.prefix}` : ""}
+              </span>
+            ) : (
+              <span>{t("localHelp")}</span>
+            )}
+            <span aria-hidden="true">·</span>
+            <span>{t("holds", { count: b.objects, size: formatBytes(b.bytes) })}</span>
+            {b.key_hint && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{t("keyHint", { hint: b.key_hint })}</span>
+              </>
+            )}
+          </span>
+        </span>
+        {b.is_active && (
+          <Badge size="sm" variant="light" color="accent">
+            {t("active")}
+          </Badge>
+        )}
+        {b.last_test_ok != null && (
+          <Badge size="sm" variant="light" color={b.last_test_ok ? "accent" : "red"}>
+            {b.last_test_ok ? t("testOk") : t("testFailed")}
+          </Badge>
+        )}
+      </div>
+      {b.last_test_ok === false && b.last_test_error && (
+        <p className="m-0 text-xs text-red-500">{b.last_test_error}</p>
+      )}
+      {b.last_test_at && (
+        <p className="m-0 text-xs text-muted">
+          {t("lastTest", {
+            date: format.dateTime(new Date(b.last_test_at), { dateStyle: "medium", timeStyle: "short" }),
+          })}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          size="compact-sm"
+          variant="default"
+          leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+          loading={test.isPending}
+          onClick={() => test.mutate(b.id, { onError: notify.error })}
+        >
+          {t("test")}
+        </Button>
+        {!b.is_active && (
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconCheck size={14} aria-hidden="true" />}
+            loading={activate.isPending}
+            disabled={b.kind === "s3" && b.last_test_ok !== true}
+            onClick={() => {
+              if (window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))) {
+                activate.mutate(b.id, {
+                  onError: notify.error,
+                  onSuccess: () => notify.saved(t("activated")),
+                });
+              }
+            }}
+          >
+            {t("activate")}
+          </Button>
+        )}
+        {b.kind === "s3" && !b.is_active && b.objects === 0 && (
+          <Button
+            size="compact-sm"
+            variant="subtle"
+            color="red"
+            leftSection={<IconTrash size={14} aria-hidden="true" />}
+            loading={remove.isPending}
+            onClick={() => {
+              if (window.confirm(t("deleteConfirm", { name: b.label })))
+                remove.mutate(b.id, { onError: notify.error });
+            }}
+          >
+            {t("delete")}
+          </Button>
+        )}
+      </div>
+    </li>
+  );
+}
+
+const EMPTY: NewS3Backend = {
+  label: "",
+  endpoint: "",
+  region: "",
+  bucket: "",
+  prefix: "",
+  path_style: false,
+  access_key: "",
+  secret_key: "",
+  allow_private: false,
+};
+
+function NewBackend({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("storage");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const create = useCreateStorageBackend();
+  const test = useTestStorageBackend();
+  const [form, setForm] = useState<NewS3Backend>(EMPTY);
+  const errors = fieldErrors(create.error, tc);
+  const set = (k: keyof NewS3Backend) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm({ ...form, [k]: e.currentTarget.value });
+
+  return (
+    <form
+      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(form, {
+          onSuccess: (b) => {
+            // Test right away: activation needs a successful test.
+            test.mutate(b.id, { onError: notify.error });
+            onDone();
+          },
+          onError: notify.error,
+        });
+      }}
+    >
+      <p className="m-0 text-xs text-muted">{t("s3Help")}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <TextInput
+          label={t("fields.label")}
+          value={form.label}
+          onChange={set("label")}
+          required
+          error={errors.label}
+        />
+        <TextInput
+          label={t("fields.endpoint")}
+          placeholder="https://s3.eu-west-3.amazonaws.com"
+          value={form.endpoint}
+          onChange={set("endpoint")}
+          required
+          error={errors.endpoint}
+        />
+        <TextInput
+          label={t("fields.region")}
+          placeholder="eu-west-3"
+          value={form.region}
+          onChange={set("region")}
+          required
+          error={errors.region}
+        />
+        <TextInput
+          label={t("fields.bucket")}
+          value={form.bucket}
+          onChange={set("bucket")}
+          required
+          error={errors.bucket}
+        />
+        <TextInput
+          label={t("fields.prefix")}
+          description={t("fields.prefixHelp")}
+          value={form.prefix}
+          onChange={set("prefix")}
+          error={errors.prefix}
+        />
+        <TextInput
+          label={t("fields.accessKey")}
+          value={form.access_key}
+          onChange={set("access_key")}
+          required
+          autoComplete="off"
+          error={errors.access_key}
+        />
+        <PasswordInput
+          label={t("fields.secretKey")}
+          value={form.secret_key}
+          onChange={set("secret_key")}
+          required
+          autoComplete="new-password"
+          error={errors.secret_key}
+        />
+      </div>
+      <Switch
+        label={t("fields.pathStyle")}
+        description={t("fields.pathStyleHelp")}
+        checked={form.path_style}
+        onChange={(e) => setForm({ ...form, path_style: e.currentTarget.checked })}
+      />
+      <Switch
+        label={t("fields.allowPrivate")}
+        description={t("fields.allowPrivateHelp")}
+        checked={form.allow_private}
+        onChange={(e) => setForm({ ...form, allow_private: e.currentTarget.checked })}
+      />
+      <div className="flex justify-end gap-2">
+        <Button variant="subtle" color="gray" onClick={onDone}>
+          {t("cancel")}
+        </Button>
+        <Button type="submit" loading={create.isPending}>
+          {t("save")}
+        </Button>
+      </div>
+    </form>
+  );
+}

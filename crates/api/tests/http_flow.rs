@@ -13,10 +13,12 @@ use tower::ServiceExt;
 
 async fn app() -> (Router, bragnan_db::Db) {
     let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-api-{}", uuid::Uuid::now_v7()));
     let cfg = Config::from_lookup(|k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         _ => None,
     })
     .expect("config");
@@ -1083,4 +1085,267 @@ async fn automations_crud_preview_and_signed_webhooks() {
     assert_eq!(s, StatusCode::NO_CONTENT);
     let (s, _, _) = call(&app, get(&format!("/api/v1/automations/{id}"))).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn files_upload_download_share_and_storage_admin() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: &str| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+    let raw = |uri: &str| {
+        let req = get(uri);
+        let app = app.clone();
+        async move { raw_call(app, req).await }
+    };
+    async fn raw_call(app: Router, req: Request<Body>) -> (StatusCode, http::HeaderMap, axum::body::Bytes) {
+        let res = app.oneshot(req).await.unwrap();
+        let (status, headers) = (res.status(), res.headers().clone());
+        (
+            status,
+            headers,
+            res.into_body().collect().await.unwrap().to_bytes(),
+        )
+    }
+    let put_bytes = |uri: &str, bytes: &'static [u8]| {
+        Request::post(uri)
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .header(header::CONTENT_TYPE, "application/octet-stream")
+            .body(Body::from(bytes))
+            .unwrap()
+    };
+
+    // A folder, then an upload into it (streamed body, name in the query).
+    let (s, _, folder) = call(
+        &app,
+        send("POST", "/api/v1/folders", json!({ "name": "Reports" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{folder}");
+    let fid = folder["id"].as_str().unwrap();
+    let (s, _, f) = call(
+        &app,
+        put_bytes(
+            &format!("/api/v1/files/upload?name=q3%20notes.txt&folder_id={fid}"),
+            b"quarterly numbers",
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{f}");
+    assert_eq!(
+        (f["name"].as_str(), f["mime"].as_str(), f["size"].as_i64()),
+        (Some("q3 notes.txt"), Some("text/plain"), Some(17))
+    );
+    let id = f["id"].as_str().unwrap().to_owned();
+
+    // Inline for safe types; HTML is never rendered by the browser.
+    let (s, h, body) = raw(&format!("/api/v1/files/{id}/content")).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(&body[..], b"quarterly numbers");
+    assert!(
+        h[header::CONTENT_DISPOSITION]
+            .to_str()
+            .unwrap()
+            .starts_with("inline")
+    );
+    assert_eq!(h[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    assert!(
+        h[header::CONTENT_SECURITY_POLICY]
+            .to_str()
+            .unwrap()
+            .contains("sandbox")
+    );
+    let (_, _, page) = call(
+        &app,
+        put_bytes(
+            "/api/v1/files/upload?name=page.txt",
+            b"<!DOCTYPE html><script>alert(1)</script>",
+        ),
+    )
+    .await;
+    let (_, h, _) = raw(&format!("/api/v1/files/{}/content", page["id"].as_str().unwrap())).await;
+    assert_eq!(h[header::CONTENT_TYPE], "application/octet-stream");
+    assert!(
+        h[header::CONTENT_DISPOSITION]
+            .to_str()
+            .unwrap()
+            .starts_with("attachment")
+    );
+
+    // Listing, rename and a new version.
+    let (_, _, l) = call(&app, get(&format!("/api/v1/files?folder_id={fid}"))).await;
+    assert_eq!(l["files"].as_array().unwrap().len(), 1);
+    assert_eq!(l["folder"]["name"], "Reports");
+    let (s, _, f) = call(
+        &app,
+        send(
+            "PATCH",
+            &format!("/api/v1/files/{id}"),
+            json!({ "name": "Q3.txt", "tags": ["Finance"] }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{f}");
+    assert_eq!(f["tags"], json!(["finance"]));
+    let (s, _, f) = call(
+        &app,
+        put_bytes(
+            &format!("/api/v1/files/upload?name=x&replace={id}"),
+            b"quarterly numbers v2",
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{f}");
+    let (_, _, v) = call(&app, get(&format!("/api/v1/files/{id}/versions"))).await;
+    assert_eq!(v.as_array().unwrap().len(), 2);
+
+    // A signed URL works without credentials, once checked; a tampered one does not.
+    let (s, _, u) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/files/{id}/url"),
+            json!({ "download": true }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{u}");
+    let url = u["url"].as_str().unwrap();
+    let res = app
+        .clone()
+        .oneshot(Request::get(url).body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert!(
+        res.headers()[header::CONTENT_DISPOSITION]
+            .to_str()
+            .unwrap()
+            .starts_with("attachment")
+    );
+    let tampered = url.replace("v=2", "v=1");
+    let res = app
+        .clone()
+        .oneshot(Request::get(&tampered).body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+
+    // Share link: token once, public download, then revoked.
+    let (s, _, link) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/files/{id}/links"),
+            json!({ "expires_in_hours": 24, "max_downloads": 5 }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{link}");
+    let token = link["token"].as_str().unwrap();
+    let res = app
+        .clone()
+        .oneshot(
+            Request::get(format!("/api/v1/share/{token}"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(
+        &res.into_body().collect().await.unwrap().to_bytes()[..],
+        b"quarterly numbers v2"
+    );
+    let (_, _, ls) = call(&app, get(&format!("/api/v1/files/{id}/links"))).await;
+    assert_eq!(ls[0]["downloads"], 1);
+    assert!(ls[0].get("token").is_none(), "tokens are never listed");
+    let (s, _, _) = call(
+        &app,
+        send(
+            "DELETE",
+            &format!("/api/v1/files/links/{}", link["link"]["id"].as_str().unwrap()),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let res = app
+        .clone()
+        .oneshot(
+            Request::get(format!("/api/v1/share/{token}"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+
+    // Trash, restore, usage, delete forever.
+    let (s, _, _) = call(&app, send("DELETE", &format!("/api/v1/files/{id}"), json!({}))).await;
+    assert_eq!(s, StatusCode::OK);
+    let (_, _, t) = call(&app, get("/api/v1/files?trash=true")).await;
+    assert_eq!(t["files"].as_array().unwrap().len(), 1);
+    let (_, _, u) = call(&app, get("/api/v1/files/usage")).await;
+    assert_eq!(u["in_trash"], 37);
+    assert_eq!(u["quota"], 10240_i64 * 1024 * 1024);
+    let (s, _, _) = call(
+        &app,
+        send("DELETE", &format!("/api/v1/files/{id}/forever"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+
+    // Storage backends: the local disk by default; an S3 store must pass a test before use.
+    let (s, _, b) = call(&app, get("/api/v1/admin/storage")).await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert_eq!(b.as_array().unwrap().len(), 1);
+    assert_eq!(
+        (b[0]["kind"].as_str(), b[0]["is_active"].as_bool()),
+        (Some("local"), Some(true))
+    );
+    let s3 = json!({ "label": "Bucket", "endpoint": "https://127.0.0.1:9", "region": "us-east-1", "bucket": "bragnan",
+                     "access_key": "AKIDEXAMPLE", "secret_key": "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY" });
+    let (s, _, nb) = call(&app, send("POST", "/api/v1/admin/storage", s3)).await;
+    assert_eq!(s, StatusCode::CREATED, "{nb}");
+    assert!(
+        !nb.to_string().contains("wJalrXUtnFEMI"),
+        "secrets never come back"
+    );
+    assert_eq!(nb["key_hint"], "MPLE");
+    let sid = nb["id"].as_str().unwrap();
+    let (s, _, _) = call(
+        &app,
+        send("PUT", &format!("/api/v1/admin/storage/{sid}/active"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "untested stores are refused");
+    let (s, _, tb) = call(
+        &app,
+        send("POST", &format!("/api/v1/admin/storage/{sid}/test"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{tb}");
+    assert_eq!(
+        tb["last_test_ok"], false,
+        "a private endpoint is refused by the egress guard"
+    );
+    let (s, _, _) = call(
+        &app,
+        send("DELETE", &format!("/api/v1/admin/storage/{sid}"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
 }

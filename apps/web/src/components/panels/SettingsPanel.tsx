@@ -7,6 +7,7 @@ import {
   IconBrain,
   IconCoins,
   IconCpu,
+  IconDatabase,
   IconDevices,
   IconLogout,
   IconShieldLock,
@@ -26,6 +27,7 @@ import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
+import { StorageSettings } from "./StorageSettings";
 
 export default function SettingsPanel() {
   const t = useTranslations("settings");
@@ -48,6 +50,9 @@ export default function SettingsPanel() {
         </Tabs.Tab>
         <Tabs.Tab value="memory" leftSection={<IconBrain size={16} />}>
           {t("tabs.memory")}
+        </Tabs.Tab>
+        <Tabs.Tab value="storage" leftSection={<IconDatabase size={16} />}>
+          {t("tabs.storage")}
         </Tabs.Tab>
         <Tabs.Tab value="notifications" leftSection={<IconBell size={16} />}>
           {t("tabs.notifications")}
@@ -73,6 +78,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="memory">
         <EmbeddingsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="storage">
+        <StorageSettings />
       </Tabs.Panel>
       <Tabs.Panel value="notifications">
         <NotificationsSettings />

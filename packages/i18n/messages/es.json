@@ -138,6 +138,7 @@
       "permissions": "Permisos",
       "budgets": "Uso y presupuestos",
       "memory": "Memoria",
+      "storage": "Almacenamiento",
       "notifications": "Notificaciones"
     },
     "appearance": "Apariencia",
@@ -448,8 +449,10 @@
       "too_far": "Está demasiado lejos en el futuro.",
       "read_only": "Esto no se puede cambiar.",
       "before_start": "Debe ser posterior al inicio.",
-      "never": "Este horario nunca se ejecuta."
-    }
+      "never": "Este horario nunca se ejecuta.",
+      "quota": "Tu almacenamiento está lleno. Vacía la papelera o elimina archivos para liberar espacio."
+    },
+    "payload_too_large": "Supera el tamaño permitido."
   },
   "run": {
     "you": "Tú",
@@ -913,6 +916,9 @@
         "notice": "Automatización",
         "failed": "Falló una automatización",
         "budget": "Presupuesto de automatización alcanzado"
+      },
+      "file": {
+        "quarantined": "Archivo en cuarentena"
       }
     }
   },
@@ -1144,6 +1150,161 @@
         "user_disabled": "cuenta desactivada",
         "failed": "la ejecución del agente falló"
       }
+    }
+  },
+  "files": {
+    "title": "Archivos",
+    "views": {
+      "label": "Mostrar",
+      "all": "Todos los archivos",
+      "favorites": "Favoritos",
+      "trash": "Papelera"
+    },
+    "search": "Buscar por nombre",
+    "clearSearch": "Borrar la búsqueda",
+    "root": "Todos los archivos",
+    "empty": "Todavía no hay archivos aquí. Sube algunos o suéltalos aquí.",
+    "emptyFavorites": "Todavía no hay favoritos. Marca un archivo con una estrella para encontrarlo aquí.",
+    "emptyTrash": "La papelera está vacía.",
+    "noMatch": "Ningún archivo coincide con la búsqueda.",
+    "folderName": "Nombre de la carpeta",
+    "create": "Crear",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "newFolder": "Nueva carpeta",
+    "upload": "Subir archivos",
+    "uploaded": "{count, plural, one {# archivo subido} other {# archivos subidos}}",
+    "uploads": "Subidas en curso",
+    "uploadFailed": "Error al subir",
+    "dismiss": "Descartar",
+    "progress": "Subiendo {name}",
+    "dropHint": "Suelta archivos aquí para subirlos a esta carpeta.",
+    "emptyTrashAction": "Vaciar la papelera",
+    "emptyTrashConfirm": "¿Eliminar definitivamente todo lo que hay en la papelera? No se puede deshacer.",
+    "trashEmptied": "Papelera vaciada",
+    "usage": {
+      "label": "Almacenamiento usado",
+      "title": "Tu almacenamiento",
+      "intro": "Cuenta cada versión de los archivos que subes, incluida la papelera.",
+      "ofQuota": "{used} usados de {quota}",
+      "unlimited": "{used} usados",
+      "inTrash": "{size} en la papelera"
+    },
+    "byAgent": "Por tu agente",
+    "scan": {
+      "infected": "En cuarentena",
+      "pending": "Analizando",
+      "quarantined": "Un análisis antimalware ha marcado este archivo ({detail}). No se puede abrir, descargar ni compartir."
+    },
+    "modifiedOn": "Modificado el {date}",
+    "deletedOn": "Eliminado el {date}",
+    "versionsCount": "{count, plural, one {# versión} other {# versiones}}",
+    "restore": "Restaurar",
+    "restoreNamed": "Restaurar {name}",
+    "deleteForever": "Eliminar definitivamente",
+    "deleteForeverNamed": "Eliminar definitivamente {name}",
+    "deleteForeverConfirm": "¿Eliminar definitivamente «{name}» y todas sus versiones? No se puede deshacer.",
+    "favorite": "Añadir a favoritos",
+    "unfavorite": "Quitar de favoritos",
+    "favoriteNamed": "Añadir {name} a favoritos",
+    "unfavoriteNamed": "Quitar {name} de favoritos",
+    "download": "Descargar",
+    "downloadNamed": "Descargar {name}",
+    "trash": "Mover a la papelera",
+    "trashNamed": "Mover {name} a la papelera",
+    "trashed": "Movido a la papelera",
+    "rename": "Cambiar nombre",
+    "renameNamed": "Cambiar el nombre de {name}",
+    "missing": "Este archivo ya no existe o ya no tienes acceso.",
+    "back": "Volver a los archivos",
+    "preview": "Vista previa",
+    "noPreview": "No hay vista previa para este tipo de archivo.",
+    "fields": {
+      "name": "Nombre",
+      "folder": "Carpeta",
+      "tags": "Etiquetas",
+      "source": "Origen",
+      "created": "Añadido",
+      "modified": "Modificado",
+      "checksum": "SHA-256"
+    },
+    "sources": {
+      "agent": "Creado por tu agente",
+      "upload": "Subido"
+    },
+    "versions": {
+      "title": "Versiones",
+      "intro": "Volver a subir un archivo conserva las versiones anteriores. Restaura una cuando quieras.",
+      "upload": "Subir una nueva versión",
+      "uploaded": "Nueva versión subida",
+      "number": "Versión {n}",
+      "current": "Actual",
+      "downloadNamed": "Descargar la versión {n}",
+      "restore": "Hacer actual",
+      "restoreNamed": "Hacer actual la versión {n}",
+      "delete": "Eliminar esta versión",
+      "deleteNamed": "Eliminar la versión {n}",
+      "deleteConfirm": "¿Eliminar definitivamente la versión {n}?"
+    },
+    "links": {
+      "title": "Enlaces para compartir",
+      "intro": "Cualquiera con un enlace puede descargar la versión actual hasta que caduque, se revoque o alcance su límite de descargas.",
+      "expires": "Caduca tras",
+      "expiry": "{hours, plural, =1 {1 hora} =24 {1 día} =168 {7 días} =720 {30 días} other {90 días}}",
+      "maxDownloads": "Límite de descargas",
+      "unlimited": "Ilimitado",
+      "create": "Crear un enlace",
+      "once": "Copia este enlace ahora: no se volverá a mostrar.",
+      "url": "Enlace para compartir",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "empty": "Todavía no hay enlaces para compartir.",
+      "summary": "Creado el {created} · caduca el {expires} · {max, plural, =0 {{downloads} descargas} other {{downloads} de # descargas}}",
+      "states": {
+        "active": "Activo",
+        "expired": "Caducado",
+        "used": "Límite alcanzado",
+        "revoked": "Revocado"
+      },
+      "revoke": "Revocar este enlace"
+    },
+    "path": "Ruta de la carpeta",
+    "results": "Resultados para «{q}»"
+  },
+  "storage": {
+    "title": "Dónde se guardan los archivos",
+    "intro": "Las nuevas subidas van al almacenamiento activo. Los archivos existentes se quedan donde están.",
+    "add": "Añadir almacenamiento S3",
+    "local": "Disco de este servidor",
+    "localHelp": "Guardado en el directorio de datos de esta instancia",
+    "holds": "{count, plural, one {# versión de archivo} other {# versiones de archivos}} · {size}",
+    "keyHint": "Clave que termina en {hint}",
+    "active": "En uso",
+    "testOk": "Prueba superada",
+    "testFailed": "Prueba fallida",
+    "lastTest": "Última prueba el {date}",
+    "test": "Probar",
+    "activate": "Usar para nuevas subidas",
+    "activateConfirm": "¿Enviar las nuevas subidas a «{name}»?",
+    "activated": "Las nuevas subidas van ahora a este almacenamiento",
+    "delete": "Quitar",
+    "deleteConfirm": "¿Quitar el almacenamiento «{name}»?",
+    "s3Help": "Cualquier servicio compatible con S3: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Las claves se cifran en este servidor y no se vuelven a mostrar. Una prueba escribe, lee y elimina un archivo pequeño.",
+    "cancel": "Cancelar",
+    "save": "Añadir y probar",
+    "fields": {
+      "label": "Nombre",
+      "endpoint": "URL del endpoint",
+      "region": "Región",
+      "bucket": "Bucket",
+      "prefix": "Carpeta en el bucket",
+      "prefixHelp": "Opcional, p. ej. bragnan",
+      "accessKey": "ID de clave de acceso",
+      "secretKey": "Clave de acceso secreta",
+      "pathStyle": "Direccionamiento por ruta",
+      "pathStyleHelp": "Necesario para MinIO y otros servicios autoalojados.",
+      "allowPrivate": "Permitir una dirección de red privada",
+      "allowPrivateHelp": "Para un servidor de almacenamiento en esta máquina o tu red local."
     }
   }
 }

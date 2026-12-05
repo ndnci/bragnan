@@ -194,6 +194,58 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route("/files", get(routes::files::list))
+        .route("/files/usage", get(routes::files::usage))
+        .route("/files/trash/empty", post(routes::files::empty_trash))
+        .route("/files/links/{id}", delete(routes::files::revoke_link))
+        .route("/files/signed/{id}", get(routes::files::signed))
+        .route(
+            "/files/{id}",
+            get(routes::files::get)
+                .patch(routes::files::update)
+                .delete(routes::files::trash),
+        )
+        .route("/files/{id}/content", get(routes::files::content))
+        .route("/files/{id}/url", post(routes::files::sign_url))
+        .route(
+            "/files/{id}/favorite",
+            axum::routing::put(routes::files::set_favorite),
+        )
+        .route("/files/{id}/restore", post(routes::files::restore))
+        .route("/files/{id}/forever", delete(routes::files::delete_forever))
+        .route("/files/{id}/versions", get(routes::files::versions))
+        .route(
+            "/files/{id}/versions/{version}/restore",
+            post(routes::files::restore_version),
+        )
+        .route(
+            "/files/{id}/versions/{version}",
+            delete(routes::files::delete_version),
+        )
+        .route(
+            "/files/{id}/links",
+            get(routes::files::list_links).post(routes::files::create_link),
+        )
+        .route("/share/{token}", get(routes::files::shared))
+        .route(
+            "/folders",
+            get(routes::files::list_folders).post(routes::files::create_folder),
+        )
+        .route(
+            "/folders/{id}",
+            axum::routing::patch(routes::files::update_folder).delete(routes::files::trash_folder),
+        )
+        .route("/folders/{id}/restore", post(routes::files::restore_folder))
+        .route(
+            "/admin/storage",
+            get(routes::files::list_backends).post(routes::files::create_backend),
+        )
+        .route("/admin/storage/{id}", delete(routes::files::delete_backend))
+        .route("/admin/storage/{id}/test", post(routes::files::test_backend))
+        .route(
+            "/admin/storage/{id}/active",
+            axum::routing::put(routes::files::activate_backend),
+        )
         .route("/memory/status", get(routes::memory::status))
         .route("/memory/private", axum::routing::put(routes::memory::set_private))
         .route(
@@ -275,7 +327,23 @@ pub fn router(state: AppState) -> Router {
         .route("/memory/import", post(routes::memory::import_memory))
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
-    let api = api.merge(large);
+    let api = api.merge(large).layer(TimeoutLayer::with_status_code(
+        http::StatusCode::REQUEST_TIMEOUT,
+        Duration::from_secs(60),
+    ));
+
+    // File uploads are streamed to a staging file that enforces BRAGNAN_MAX_UPLOAD_MB itself.
+    let uploads = Router::new()
+        .route("/files/upload", post(routes::files::upload))
+        .layer(axum::extract::DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(
+            usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(3600),
+        ));
+    let api = api.merge(uploads);
 
     let hsts = state.cfg.secure_cookies();
     Router::new()
@@ -298,8 +366,7 @@ pub fn router(state: AppState) -> Router {
                         tracing::info_span!("http", method = %req.method(), path = %req.uri().path(), request_id = %id)
                     }),
                 )
-                .layer(PropagateRequestIdLayer::new(REQUEST_ID))
-                .layer(TimeoutLayer::with_status_code(http::StatusCode::REQUEST_TIMEOUT, Duration::from_secs(60))),
+                .layer(PropagateRequestIdLayer::new(REQUEST_ID)),
         )
         .with_state(state)
 }
@@ -313,12 +380,17 @@ async fn security_headers(req: Request, next: Next, hsts: bool) -> Response {
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),
     );
-    h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    // A handler may set stricter or more specific framing and CSP (file contents do).
+    if !h.contains_key(header::X_FRAME_OPTIONS) {
+        h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    }
     h.insert(header::REFERRER_POLICY, HeaderValue::from_static("no-referrer"));
-    h.insert(
-        header::CONTENT_SECURITY_POLICY,
-        HeaderValue::from_static("default-src 'none'; frame-ancestors 'none'"),
-    );
+    if !h.contains_key(header::CONTENT_SECURITY_POLICY) {
+        h.insert(
+            header::CONTENT_SECURITY_POLICY,
+            HeaderValue::from_static("default-src 'none'; frame-ancestors 'none'"),
+        );
+    }
     h.insert(
         HeaderName::from_static("cross-origin-resource-policy"),
         HeaderValue::from_static("same-origin"),

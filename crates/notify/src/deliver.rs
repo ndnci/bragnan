@@ -354,6 +354,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
         (Some("automation"), Some(id)) if Uuid::parse_str(id).is_ok() => {
             format!("{public_url}/?automation={id}")
         }
+        (Some("file"), Some(id)) if Uuid::parse_str(id).is_ok() => format!("{public_url}/?file={id}"),
         _ => format!("{public_url}/"),
     }
 }
@@ -852,6 +853,13 @@ mod tests {
                 &json!({"kind": "automation", "id": id.to_string()})
             ),
             format!("https://b.example/?automation={id}")
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "file", "id": id.to_string()})
+            ),
+            format!("https://b.example/?file={id}")
         );
         assert_eq!(link("https://b.example", &json!({})), "https://b.example/");
     }

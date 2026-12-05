@@ -27,6 +27,7 @@ bragnan-memory.workspace = true
 bragnan-tasks.workspace = true
 bragnan-notify.workspace = true
 bragnan-automations.workspace = true
+bragnan-files.workspace = true
 bragnan-providers.workspace = true
 serde.workspace = true
 uuid.workspace = true

@@ -1,0 +1,646 @@
+//! Files (S-001..S-003): folders, uploads and versions, the trash, favorites and tags, downloads,
+//! signed URLs, share links, storage usage, and the administrators' storage backends.
+//!
+//! - Uploads are the raw request body, streamed to a private staging file (size-limited and
+//!   hashed) before they reach the store.
+//! - Downloads are streamed. Types a browser could execute (HTML, SVG, scripts…) are always sent
+//!   as attachments; quarantined files are never sent.
+
+use axum::{
+    Json,
+    body::Body,
+    extract::{Path, Query, State},
+    http::{HeaderValue, StatusCode, header},
+    response::{IntoResponse, Response},
+};
+use bragnan_core::{Error, error::ErrorKind};
+use bragnan_db::{AuditEntry, Scope, db_err};
+use bragnan_files::{
+    self as files, Download, File, Folder, Limits, Listing, Patch, Upload, Usage, Version,
+    backends::{self, Backend, NewS3},
+    links::{self, Created, Link, NewLink, UrlSigner},
+    names, sniff,
+};
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+fn limits(state: &AppState) -> Limits {
+    Limits {
+        default_quota: state.cfg.files.default_quota_bytes,
+        scanning: state.cfg.files.clamav_addr.is_some(),
+    }
+}
+
+async fn audit(
+    tx: &mut bragnan_db::Tx,
+    scope: Scope,
+    action: &str,
+    target: &str,
+    id: Uuid,
+) -> Result<(), Error> {
+    bragnan_db::audit(
+        tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "user",
+            actor_id: Some(scope.user_id),
+            target_type: Some(target),
+            target_id: Some(id.to_string()),
+            ..AuditEntry::new(action, "success")
+        },
+    )
+    .await
+}
+
+// ── Listing and metadata ────────────────────────────────────────────────────
+
+#[utoipa::path(get, operation_id = "listFiles", path = "/api/v1/files", tag = "files",
+    params(files::Query), responses((status = 200, body = Listing), (status = 404, body = Problem)))]
+pub async fn list(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<files::Query>,
+) -> ApiResult<Json<Listing>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let l = files::list(&mut tx, &q).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(l))
+}
+
+#[utoipa::path(get, operation_id = "getStorageUsage", path = "/api/v1/files/usage", tag = "files",
+    responses((status = 200, body = Usage)))]
+pub async fn usage(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Usage>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let u = files::usage(&mut tx, state.cfg.files.default_quota_bytes).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(u))
+}
+
+#[utoipa::path(get, operation_id = "getFile", path = "/api/v1/files/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = File), (status = 404, body = Problem)))]
+pub async fn get(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+#[utoipa::path(patch, operation_id = "updateFile", path = "/api/v1/files/{id}", tag = "files",
+    params(("id" = Uuid, Path)), request_body = Patch,
+    responses((status = 200, body = File), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(p): Json<Patch>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::update(&mut tx, id, &p).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct FavoriteRequest {
+    pub favorite: bool,
+}
+
+#[utoipa::path(put, operation_id = "setFileFavorite", path = "/api/v1/files/{id}/favorite", tag = "files",
+    params(("id" = Uuid, Path)), request_body = FavoriteRequest, responses((status = 200, body = File)))]
+pub async fn set_favorite(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<FavoriteRequest>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::set_favorite(&mut tx, id, req.favorite).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+/// Moves a file to the trash.
+#[utoipa::path(delete, operation_id = "trashFile", path = "/api/v1/files/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = File), (status = 403, body = Problem)))]
+pub async fn trash(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::trash(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+#[utoipa::path(post, operation_id = "restoreFile", path = "/api/v1/files/{id}/restore", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = File)))]
+pub async fn restore(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::restore(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+/// Deletes a trashed file and all its versions for good.
+#[utoipa::path(delete, operation_id = "deleteFileForever", path = "/api/v1/files/{id}/forever", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 409, body = Problem)))]
+pub async fn delete_forever(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    files::delete_forever(&mut tx, id).await?;
+    audit(&mut tx, ctx.scope(), "file.delete", "file", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct WorkspaceParam {
+    pub workspace_id: Option<Uuid>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct EmptiedTrash {
+    pub files: u64,
+}
+
+#[utoipa::path(post, operation_id = "emptyTrash", path = "/api/v1/files/trash/empty", tag = "files",
+    params(WorkspaceParam), responses((status = 200, body = EmptiedTrash)))]
+pub async fn empty_trash(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<WorkspaceParam>,
+) -> ApiResult<Json<EmptiedTrash>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let n = files::empty_trash(&mut tx, q.workspace_id).await?;
+    audit(
+        &mut tx,
+        ctx.scope(),
+        "file.trash_empty",
+        "workspace",
+        q.workspace_id.unwrap_or_default(),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(EmptiedTrash { files: n }))
+}
+
+#[utoipa::path(get, operation_id = "listFileVersions", path = "/api/v1/files/{id}/versions", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = [Version])))]
+pub async fn versions(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<Version>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let v = files::versions(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(v))
+}
+
+#[utoipa::path(post, operation_id = "restoreFileVersion", path = "/api/v1/files/{id}/versions/{version}/restore", tag = "files",
+    params(("id" = Uuid, Path), ("version" = i32, Path)), responses((status = 200, body = File)))]
+pub async fn restore_version(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, version)): Path<(Uuid, i32)>,
+) -> ApiResult<Json<File>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::restore_version(&mut tx, id, version).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+#[utoipa::path(delete, operation_id = "deleteFileVersion", path = "/api/v1/files/{id}/versions/{version}", tag = "files",
+    params(("id" = Uuid, Path), ("version" = i32, Path)), responses((status = 204), (status = 409, body = Problem)))]
+pub async fn delete_version(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, version)): Path<(Uuid, i32)>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    files::delete_version(&mut tx, id, version).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+// ── Folders ─────────────────────────────────────────────────────────────────
+
+#[derive(Deserialize, ToSchema)]
+pub struct NewFolder {
+    pub workspace_id: Option<Uuid>,
+    pub parent_id: Option<Uuid>,
+    pub name: String,
+}
+
+#[utoipa::path(get, operation_id = "listFolders", path = "/api/v1/folders", tag = "files",
+    params(WorkspaceParam), responses((status = 200, body = [Folder])))]
+pub async fn list_folders(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<WorkspaceParam>,
+) -> ApiResult<Json<Vec<Folder>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = files::all_folders(&mut tx, q.workspace_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+#[utoipa::path(post, operation_id = "createFolder", path = "/api/v1/folders", tag = "files",
+    request_body = NewFolder, responses((status = 201, body = Folder), (status = 422, body = Problem)))]
+pub async fn create_folder(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<NewFolder>,
+) -> ApiResult<(StatusCode, Json<Folder>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::create_folder(&mut tx, req.workspace_id, req.parent_id, &req.name).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(f)))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct FolderPatch {
+    pub name: Option<String>,
+    /// Move under this folder (`null`: the workspace root).
+    #[serde(default, deserialize_with = "some")]
+    #[schema(value_type = Option<Uuid>)]
+    pub parent_id: Option<Option<Uuid>>,
+}
+
+fn some<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<Option<Uuid>>, D::Error> {
+    Option::<Uuid>::deserialize(d).map(Some)
+}
+
+#[utoipa::path(patch, operation_id = "updateFolder", path = "/api/v1/folders/{id}", tag = "files",
+    params(("id" = Uuid, Path)), request_body = FolderPatch,
+    responses((status = 200, body = Folder), (status = 422, body = Problem)))]
+pub async fn update_folder(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<FolderPatch>,
+) -> ApiResult<Json<Folder>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::update_folder(&mut tx, id, req.name.as_deref(), req.parent_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+/// Moves a folder and its contents to the trash.
+#[utoipa::path(delete, operation_id = "trashFolder", path = "/api/v1/folders/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 204)))]
+pub async fn trash_folder(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    files::trash_folder(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[utoipa::path(post, operation_id = "restoreFolder", path = "/api/v1/folders/{id}/restore", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Folder)))]
+pub async fn restore_folder(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Folder>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::restore_folder(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+// ── Upload ──────────────────────────────────────────────────────────────────
+
+#[derive(Deserialize, IntoParams)]
+pub struct UploadParams {
+    /// The file name (the type is detected from the content).
+    pub name: String,
+    pub workspace_id: Option<Uuid>,
+    pub folder_id: Option<Uuid>,
+    /// Upload a new version of this file.
+    pub replace: Option<Uuid>,
+}
+
+/// Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).
+#[utoipa::path(post, operation_id = "uploadFile", path = "/api/v1/files/upload", tag = "files",
+    params(UploadParams), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
+    responses((status = 201, body = File), (status = 413, body = Problem), (status = 422, body = Problem)))]
+pub async fn upload(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<UploadParams>,
+    body: Body,
+) -> ApiResult<(StatusCode, Json<File>)> {
+    let staged = bragnan_storage::stage(
+        &state.files.staging_dir(),
+        body.into_data_stream(),
+        state.cfg.files.max_upload_bytes,
+    )
+    .await
+    .map_err(backends::store_err)?;
+    let up = Upload {
+        workspace_id: q.workspace_id,
+        folder_id: q.folder_id,
+        name: q.name,
+        replace: q.replace,
+        provenance: None,
+    };
+    let r = files::store_upload(&state.db, &state.files, ctx.scope(), &up, &staged, limits(&state)).await;
+    staged.discard().await;
+    Ok((StatusCode::CREATED, Json(r?)))
+}
+
+// ── Download ────────────────────────────────────────────────────────────────
+
+/// Streams a stored version with headers that keep active content from running.
+async fn serve(state: &AppState, d: Download, attachment: bool) -> Result<Response, Error> {
+    let stream = files::open(&state.files, state.db.system(), &d).await?;
+    let forced = attachment || sniff::must_download(&d.mime);
+    let content_type = if sniff::must_download(&d.mime) {
+        "application/octet-stream".to_owned()
+    } else {
+        d.mime.clone()
+    };
+    let disposition = names::content_disposition(if forced { "attachment" } else { "inline" }, &d.name);
+    let mut res = Body::from_stream(stream).into_response();
+    let h = res.headers_mut();
+    let value =
+        |s: &str| HeaderValue::from_str(s).map_err(|_| Error::new(ErrorKind::Internal, "invalid header"));
+    h.insert(header::CONTENT_TYPE, value(&content_type)?);
+    h.insert(header::CONTENT_DISPOSITION, value(&disposition)?);
+    h.insert(header::CONTENT_LENGTH, HeaderValue::from(d.size.max(0) as u64));
+    h.insert(header::ETAG, value(&format!("\"{}\"", d.sha256))?);
+    // Shown inside the app (images, video, PDF): framing by the app itself only, nothing runs.
+    h.insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static("default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox; frame-ancestors 'self'"),
+    );
+    h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("SAMEORIGIN"));
+    Ok(res)
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct ContentParams {
+    /// A version number; the current one by default.
+    pub version: Option<i32>,
+    /// Always as an attachment.
+    #[serde(default)]
+    pub download: bool,
+}
+
+#[utoipa::path(get, operation_id = "downloadFile", path = "/api/v1/files/{id}/content", tag = "files",
+    params(("id" = Uuid, Path), ContentParams),
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn content(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<ContentParams>,
+) -> ApiResult<Response> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let d = files::download(&mut tx, id, q.version).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(serve(&state, d, q.download).await?)
+}
+
+async fn signer(state: &AppState) -> Result<&UrlSigner, Error> {
+    state
+        .url_signer
+        .get_or_try_init(|| UrlSigner::load(state.db.system(), &state.envelope))
+        .await
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SignedUrlRequest {
+    pub version: Option<i32>,
+    #[serde(default)]
+    pub download: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct SignedUrl {
+    /// Relative to the instance; valid for five minutes.
+    pub url: String,
+    #[serde(with = "time::serde::rfc3339")]
+    pub expires_at: OffsetDateTime,
+}
+
+/// A short-lived URL that downloads a version without credentials (for a new tab or a player).
+#[utoipa::path(post, operation_id = "signFileUrl", path = "/api/v1/files/{id}/url", tag = "files",
+    params(("id" = Uuid, Path)), request_body = SignedUrlRequest, responses((status = 200, body = SignedUrl)))]
+pub async fn sign_url(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SignedUrlRequest>,
+) -> ApiResult<Json<SignedUrl>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::get(&mut tx, id).await?;
+    let version = req.version.unwrap_or(f.current_version);
+    files::download(&mut tx, id, Some(version)).await?;
+    tx.commit().await.map_err(db_err)?;
+    let now = OffsetDateTime::now_utc();
+    let query = signer(&state).await?.sign(id, version, req.download, now);
+    Ok(Json(SignedUrl {
+        url: format!("/api/v1/files/signed/{id}?{query}"),
+        expires_at: now + links::SIGNED_URL_TTL,
+    }))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct SignedParams {
+    pub v: i32,
+    pub exp: i64,
+    #[serde(default)]
+    pub dl: u8,
+    pub sig: String,
+}
+
+#[utoipa::path(get, operation_id = "downloadSignedFile", path = "/api/v1/files/signed/{id}", tag = "files",
+    params(("id" = Uuid, Path), SignedParams),
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 404, body = Problem)))]
+pub async fn signed(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    Query(q): Query<SignedParams>,
+) -> ApiResult<Response> {
+    let now = OffsetDateTime::now_utc();
+    if !signer(&state)
+        .await?
+        .verify(id, q.v, q.exp, q.dl == 1, &q.sig, now)
+    {
+        return Err(Error::not_found().into());
+    }
+    let d = files::download_system(state.db.system(), id, Some(q.v)).await?;
+    Ok(serve(&state, d, q.dl == 1).await?)
+}
+
+// ── Share links ─────────────────────────────────────────────────────────────
+
+#[utoipa::path(get, operation_id = "listFileLinks", path = "/api/v1/files/{id}/links", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = [Link])))]
+pub async fn list_links(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<Link>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let l = links::list(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(l))
+}
+
+/// Creates a share link; its token is returned once.
+#[utoipa::path(post, operation_id = "createFileLink", path = "/api/v1/files/{id}/links", tag = "files",
+    params(("id" = Uuid, Path)), request_body = NewLink,
+    responses((status = 201, body = Created), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn create_link(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<NewLink>,
+) -> ApiResult<(StatusCode, Json<Created>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let c = links::create(&mut tx, id, &req, OffsetDateTime::now_utc()).await?;
+    audit(&mut tx, ctx.scope(), "file.link_create", "file", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(c)))
+}
+
+#[utoipa::path(delete, operation_id = "revokeFileLink", path = "/api/v1/files/links/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn revoke_link(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    links::revoke(&mut tx, id).await?;
+    audit(&mut tx, ctx.scope(), "file.link_revoke", "file_link", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Public: downloads the file behind a share link (always as an attachment).
+#[utoipa::path(get, operation_id = "downloadSharedFile", path = "/api/v1/share/{token}", tag = "files",
+    params(("token" = String, Path)),
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 404, body = Problem)))]
+pub async fn shared(State(state): State<AppState>, Path(token): Path<String>) -> ApiResult<Response> {
+    let d = links::resolve(state.db.system(), &token, OffsetDateTime::now_utc()).await?;
+    Ok(serve(&state, d, true).await?)
+}
+
+// ── Storage backends (instance administrators) ──────────────────────────────
+
+fn require_admin(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
+    if ctx.is_instance_admin {
+        Ok(())
+    } else {
+        Err(Error::forbidden())
+    }
+}
+
+#[utoipa::path(get, operation_id = "listStorageBackends", path = "/api/v1/admin/storage", tag = "files",
+    responses((status = 200, body = [Backend]), (status = 403, body = Problem)))]
+pub async fn list_backends(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<Backend>>> {
+    require_admin(&ctx)?;
+    backends::ensure_local(state.db.system(), ctx.tenant_id).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = backends::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+#[utoipa::path(post, operation_id = "createStorageBackend", path = "/api/v1/admin/storage", tag = "files",
+    request_body = NewS3, responses((status = 201, body = Backend), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn create_backend(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<NewS3>,
+) -> ApiResult<(StatusCode, Json<Backend>)> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let b = backends::create_s3(&mut tx, &state.envelope, ctx.tenant_id, &req).await?;
+    audit(&mut tx, ctx.scope(), "storage.create", "storage_backend", b.id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(b)))
+}
+
+/// Writes, reads back and deletes a test object.
+#[utoipa::path(post, operation_id = "testStorageBackend", path = "/api/v1/admin/storage/{id}/test", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Backend), (status = 403, body = Problem)))]
+pub async fn test_backend(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Backend>> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    backends::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    // The outcome is recorded on the backend (`last_test_ok`, `last_test_error`).
+    let _outcome = state.files.test(state.db.system(), id).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let b = backends::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(b))
+}
+
+/// New uploads go to this backend; existing files stay where they are.
+#[utoipa::path(put, operation_id = "activateStorageBackend", path = "/api/v1/admin/storage/{id}/active", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Backend), (status = 409, body = Problem)))]
+pub async fn activate_backend(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Backend>> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let b = backends::activate(&mut tx, id).await?;
+    audit(&mut tx, ctx.scope(), "storage.activate", "storage_backend", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(b))
+}
+
+#[utoipa::path(delete, operation_id = "deleteStorageBackend", path = "/api/v1/admin/storage/{id}", tag = "files",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 409, body = Problem)))]
+pub async fn delete_backend(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    require_admin(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    backends::delete(&mut tx, id).await?;
+    audit(&mut tx, ctx.scope(), "storage.delete", "storage_backend", id).await?;
+    tx.commit().await.map_err(db_err)?;
+    state.files.forget(id);
+    Ok(StatusCode::NO_CONTENT)
+}

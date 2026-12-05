@@ -5,10 +5,10 @@ import { openSubject } from "./store";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
-/** Reads `?task=<id>` or `?automation=<id>` (links in emails and push notifications) into a subject. */
+/** Reads `?task=<id>`, `?automation=<id>` or `?file=<id>` (links in emails and push notifications) into a subject. */
 export function subjectFromUrl(url: string): { kind: string; id: string } | null {
   const params = new URL(url, "http://local").searchParams;
-  for (const kind of ["task", "automation"]) {
+  for (const kind of ["task", "automation", "file"]) {
     const id = params.get(kind);
     if (id && UUID.test(id)) return { kind, id };
   }

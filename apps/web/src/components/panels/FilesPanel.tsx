@@ -1,0 +1,424 @@
+"use client";
+
+import {
+  ActionIcon,
+  Anchor,
+  Breadcrumbs,
+  Button,
+  FileButton,
+  Loader,
+  Progress,
+  SegmentedControl,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
+import { useDebouncedValue } from "@mantine/hooks";
+import { IconFolderPlus, IconRestore, IconSearch, IconTrash, IconUpload, IconX } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useState, useSyncExternalStore } from "react";
+import {
+  fileKeys,
+  uploadFile,
+  useCreateFolder,
+  useEmptyTrash,
+  useFiles,
+  useStorageUsage,
+  type FileQuery,
+} from "@/lib/api";
+import { useUi } from "@/lib/store";
+import { FileDetails } from "./files/FileDetails";
+import { FileRow, FolderRow } from "./files/Rows";
+import { formatBytes } from "./files/format";
+import { Card, Empty, useNotify } from "./ui";
+
+type View = "all" | "favorites" | "trash";
+
+type Upload = { key: string; name: string; progress: number; error?: string };
+
+/** Files (S-002/S-003): folders, uploads, versions, favorites and tags, the trash and share links. */
+export default function FilesPanel() {
+  const t = useTranslations("files");
+  const focus = useUi((s) => s.focusFile);
+  const setFocus = useUi((s) => s.setFocusFile);
+  const [view, setView] = useState<View>("all");
+  const [folder, setFolder] = useState<string | undefined>();
+  const [search, setSearch] = useState("");
+  const [q] = useDebouncedValue(search.trim(), 250);
+
+  const query: FileQuery =
+    view === "trash"
+      ? { trash: true }
+      : view === "favorites"
+        ? { favorites: true }
+        : q
+          ? { q }
+          : { folder_id: folder };
+  const list = useFiles(query);
+
+  if (focus) {
+    return (
+      <FileDetails
+        id={focus}
+        onClose={() => setFocus(null)}
+        onOpenFolder={(id) => {
+          setFocus(null);
+          setView("all");
+          setSearch("");
+          setFolder(id ?? undefined);
+        }}
+      />
+    );
+  }
+
+  const listing = list.data;
+  const empty = listing && listing.folders.length === 0 && listing.files.length === 0;
+  const inFolder = view === "all" && !q;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card
+        id="files-title"
+        title={
+          view !== "all" ? t(`views.${view}`) : q ? t("results", { q }) : (listing?.folder?.name ?? t("root"))
+        }
+        actions={inFolder && <Actions folder={folder} workspace={listing?.workspace_id} />}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <SegmentedControl
+            size="xs"
+            value={view}
+            onChange={(v) => setView(v as View)}
+            data={[
+              { value: "all", label: t("views.all") },
+              { value: "favorites", label: t("views.favorites") },
+              { value: "trash", label: t("views.trash") },
+            ]}
+            aria-label={t("views.label")}
+          />
+          {view === "all" && (
+            <TextInput
+              className="min-w-[180px] flex-1"
+              size="xs"
+              value={search}
+              onChange={(e) => setSearch(e.currentTarget.value)}
+              placeholder={t("search")}
+              aria-label={t("search")}
+              leftSection={<IconSearch size={14} aria-hidden="true" />}
+              rightSection={
+                search && (
+                  <ActionIcon
+                    size="sm"
+                    variant="subtle"
+                    color="gray"
+                    aria-label={t("clearSearch")}
+                    onClick={() => setSearch("")}
+                  >
+                    <IconX size={14} aria-hidden="true" />
+                  </ActionIcon>
+                )
+              }
+            />
+          )}
+          {view === "trash" && <EmptyTrash disabled={!!empty} workspace={listing?.workspace_id} />}
+        </div>
+
+        {inFolder && listing && (
+          <nav aria-label={t("path")}>
+            <Breadcrumbs separator="›" separatorMargin={6} className="text-sm">
+              <Anchor component="button" type="button" size="sm" onClick={() => setFolder(undefined)}>
+                {t("root")}
+              </Anchor>
+              {listing.path.map((p) => (
+                <Anchor key={p.id} component="button" type="button" size="sm" onClick={() => setFolder(p.id)}>
+                  {p.name}
+                </Anchor>
+              ))}
+              {listing.folder && <span className="text-sm">{listing.folder.name}</span>}
+            </Breadcrumbs>
+          </nav>
+        )}
+
+        <DropZone folder={inFolder ? folder : undefined} workspace={listing?.workspace_id} enabled={inFolder}>
+          {!listing ? (
+            <Loader color="accent" size="sm" />
+          ) : empty ? (
+            <Empty>
+              {t(
+                view === "trash"
+                  ? "emptyTrash"
+                  : view === "favorites"
+                    ? "emptyFavorites"
+                    : q
+                      ? "noMatch"
+                      : "empty",
+              )}
+            </Empty>
+          ) : (
+            <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
+              {listing.folders.map((f) => (
+                <FolderRow key={f.id} folder={f} trash={view === "trash"} onOpen={() => setFolder(f.id)} />
+              ))}
+              {listing.files.map((f) => (
+                <FileRow key={f.id} file={f} trash={view === "trash"} onOpen={() => setFocus(f.id)} />
+              ))}
+            </ul>
+          )}
+        </DropZone>
+      </Card>
+      <UsageBar />
+    </div>
+  );
+}
+
+function Actions({ folder, workspace }: { folder?: string; workspace?: string }) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const create = useCreateFolder();
+  const [naming, setNaming] = useState(false);
+  const [name, setName] = useState("");
+  const uploads = useUploads();
+
+  if (naming) {
+    return (
+      <form
+        className="flex items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!name.trim()) return;
+          create.mutate(
+            { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
+            {
+              onSuccess: () => {
+                setNaming(false);
+                setName("");
+              },
+              onError: notify.error,
+            },
+          );
+        }}
+      >
+        <TextInput
+          size="xs"
+          autoFocus
+          value={name}
+          onChange={(e) => setName(e.currentTarget.value)}
+          placeholder={t("folderName")}
+          aria-label={t("folderName")}
+        />
+        <Button size="compact-sm" type="submit" loading={create.isPending}>
+          {t("create")}
+        </Button>
+        <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setNaming(false)}>
+          {t("cancel")}
+        </Button>
+      </form>
+    );
+  }
+  return (
+    <>
+      <Button
+        size="compact-sm"
+        variant="default"
+        leftSection={<IconFolderPlus size={14} aria-hidden="true" />}
+        onClick={() => setNaming(true)}
+      >
+        {t("newFolder")}
+      </Button>
+      <FileButton multiple onChange={(files) => uploads.start(files, { folder, workspace })}>
+        {(props) => (
+          <Button {...props} size="compact-sm" leftSection={<IconUpload size={14} aria-hidden="true" />}>
+            {t("upload")}
+          </Button>
+        )}
+      </FileButton>
+    </>
+  );
+}
+
+const NO_UPLOADS: Upload[] = [];
+const noUploads = () => NO_UPLOADS;
+
+/** Uploads in progress, shared by the button and the drop zone. */
+const uploadStore = (() => {
+  let listeners: (() => void)[] = [];
+  let items: Upload[] = [];
+  return {
+    get: () => items,
+    set: (next: Upload[]) => {
+      items = next;
+      listeners.forEach((l) => l());
+    },
+    subscribe: (l: () => void) => {
+      listeners.push(l);
+      return () => {
+        listeners = listeners.filter((x) => x !== l);
+      };
+    },
+  };
+})();
+
+function useUploads() {
+  const t = useTranslations("files");
+  const qc = useQueryClient();
+  const notify = useNotify();
+  const update = (key: string, patch: Partial<Upload>) =>
+    uploadStore.set(uploadStore.get().map((u) => (u.key === key ? { ...u, ...patch } : u)));
+  return {
+    start: async (files: File[], target: { folder?: string; workspace?: string }) => {
+      const batch = files.map((f, i) => ({ key: `${Date.now()}-${i}-${f.name}`, name: f.name, progress: 0 }));
+      uploadStore.set([...uploadStore.get(), ...batch]);
+      let done = 0;
+      for (const [i, file] of files.entries()) {
+        const key = batch[i]?.key ?? "";
+        try {
+          await uploadFile(
+            file,
+            { name: file.name, folder_id: target.folder, workspace_id: target.workspace },
+            (p) => update(key, { progress: p }),
+          );
+          done += 1;
+          uploadStore.set(uploadStore.get().filter((u) => u.key !== key));
+        } catch (e) {
+          update(key, { error: "failed" });
+          notify.error(e);
+        }
+        await qc.invalidateQueries({ queryKey: fileKeys.all });
+      }
+      if (done > 0) notify.saved(t("uploaded", { count: done }));
+    },
+  };
+}
+
+function UploadList() {
+  const t = useTranslations("files");
+  const items = useSyncExternalStore(uploadStore.subscribe, uploadStore.get, noUploads);
+  if (items.length === 0) return null;
+  return (
+    <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("uploads")}>
+      {items.map((u) => (
+        <li
+          key={u.key}
+          className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-sm"
+        >
+          <span className="min-w-0 flex-1 truncate">{u.name}</span>
+          {u.error ? (
+            <>
+              <span className="text-xs text-red-500">{t("uploadFailed")}</span>
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="gray"
+                aria-label={t("dismiss")}
+                onClick={() => uploadStore.set(uploadStore.get().filter((x) => x.key !== u.key))}
+              >
+                <IconX size={14} aria-hidden="true" />
+              </ActionIcon>
+            </>
+          ) : (
+            <Progress
+              className="w-32"
+              value={u.progress * 100}
+              color="accent"
+              aria-label={t("progress", { name: u.name })}
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DropZone({
+  folder,
+  workspace,
+  enabled,
+  children,
+}: {
+  folder?: string;
+  workspace?: string;
+  enabled: boolean;
+  children: React.ReactNode;
+}) {
+  const t = useTranslations("files");
+  const uploads = useUploads();
+  const [over, setOver] = useState(false);
+  return (
+    <div
+      className={`flex flex-col gap-3 rounded-xl ${over ? "outline-2 outline-dashed outline-accent" : ""}`}
+      onDragOver={(e) => {
+        if (!enabled || !e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        if (!enabled) return;
+        e.preventDefault();
+        setOver(false);
+        const files = [...e.dataTransfer.files];
+        if (files.length) void uploads.start(files, { folder, workspace });
+      }}
+    >
+      <UploadList />
+      {children}
+      {enabled && <p className="m-0 text-xs text-muted">{t("dropHint")}</p>}
+    </div>
+  );
+}
+
+function EmptyTrash({ disabled, workspace }: { disabled: boolean; workspace?: string }) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const empty = useEmptyTrash();
+  return (
+    <Button
+      size="compact-sm"
+      variant="default"
+      color="red"
+      leftSection={<IconTrash size={14} aria-hidden="true" />}
+      disabled={disabled}
+      loading={empty.isPending}
+      onClick={() => {
+        if (window.confirm(t("emptyTrashConfirm"))) {
+          empty.mutate(workspace, {
+            onError: notify.error,
+            onSuccess: () => notify.saved(t("trashEmptied")),
+          });
+        }
+      }}
+    >
+      {t("emptyTrashAction")}
+    </Button>
+  );
+}
+
+function UsageBar() {
+  const t = useTranslations("files");
+  const usage = useStorageUsage();
+  if (!usage.data) return null;
+  const { used, quota, in_trash } = usage.data;
+  const pct = quota ? Math.min(100, (used / quota) * 100) : 0;
+  return (
+    <div className="flex flex-col gap-2 px-1" aria-label={t("usage.label")}>
+      <div className="flex flex-wrap justify-between gap-2 text-xs text-muted">
+        <span>
+          {quota
+            ? t("usage.ofQuota", { used: formatBytes(used), quota: formatBytes(quota) })
+            : t("usage.unlimited", { used: formatBytes(used) })}
+        </span>
+        {in_trash > 0 && (
+          <span className="flex items-center gap-1">
+            <IconRestore size={12} aria-hidden="true" />
+            {t("usage.inTrash", { size: formatBytes(in_trash) })}
+          </span>
+        )}
+      </div>
+      {quota ? (
+        <Tooltip label={`${Math.round(pct)}%`}>
+          <Progress value={pct} color={pct > 90 ? "red" : "accent"} size="sm" aria-label={t("usage.label")} />
+        </Tooltip>
+      ) : null}
+    </div>
+  );
+}

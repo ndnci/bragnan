@@ -19,3 +19,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0012](0012-cost-aware-calls.md) | Cost-aware model calls: prompt caching, tool subsets and a light model | Accepted |
 | [0013](0013-tasks-and-notifications.md) | Tasks, attribution and review, notifications and their delivery (email, Web Push, birthdays) | Accepted |
 | [0014](0014-automations.md) | Automations: schedules, events, signed webhooks, exactly-once runs, budgets and no loops | Accepted |
+| [0015](0015-files-and-storage.md) | Files, versions, trash, quotas, malware scans, share links and storage backends (local, S3) | Accepted |

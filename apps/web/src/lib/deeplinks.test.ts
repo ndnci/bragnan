@@ -9,6 +9,7 @@ describe("subjectFromUrl", () => {
     expect(subjectFromUrl("/?task=../../admin")).toBeNull();
     expect(subjectFromUrl(`/?automation=${id}`)).toEqual({ kind: "automation", id });
     expect(subjectFromUrl("/?automation=x")).toBeNull();
+    expect(subjectFromUrl(`/?file=${id}`)).toEqual({ kind: "file", id });
     expect(subjectFromUrl("/")).toBeNull();
   });
 });

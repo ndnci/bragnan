@@ -138,6 +138,7 @@
       "permissions": "Permissions",
       "budgets": "Usage & budgets",
       "memory": "Memory",
+      "storage": "Storage",
       "notifications": "Notifications"
     },
     "appearance": "Appearance",
@@ -448,8 +449,10 @@
       "too_far": "This is too far in the future.",
       "read_only": "This cannot be changed.",
       "before_start": "Must be after the start.",
-      "never": "This schedule never runs."
-    }
+      "never": "This schedule never runs.",
+      "quota": "Your storage is full. Empty the trash or delete files to make room."
+    },
+    "payload_too_large": "This is larger than allowed."
   },
   "run": {
     "you": "You",
@@ -913,6 +916,9 @@
         "notice": "Automation",
         "failed": "Automation failed",
         "budget": "Automation budget reached"
+      },
+      "file": {
+        "quarantined": "File quarantined"
       }
     }
   },
@@ -1144,6 +1150,161 @@
         "user_disabled": "account disabled",
         "failed": "the agent run failed"
       }
+    }
+  },
+  "files": {
+    "title": "Files",
+    "views": {
+      "label": "Show",
+      "all": "All files",
+      "favorites": "Favorites",
+      "trash": "Trash"
+    },
+    "search": "Search by name",
+    "clearSearch": "Clear the search",
+    "root": "All files",
+    "empty": "No files here yet. Upload some or drop them here.",
+    "emptyFavorites": "No favorites yet. Star a file to find it here.",
+    "emptyTrash": "The trash is empty.",
+    "noMatch": "No file matches this search.",
+    "folderName": "Folder name",
+    "create": "Create",
+    "cancel": "Cancel",
+    "save": "Save",
+    "newFolder": "New folder",
+    "upload": "Upload files",
+    "uploaded": "{count, plural, one {# file uploaded} other {# files uploaded}}",
+    "uploads": "Uploads in progress",
+    "uploadFailed": "Upload failed",
+    "dismiss": "Dismiss",
+    "progress": "Uploading {name}",
+    "dropHint": "Drop files here to upload them to this folder.",
+    "emptyTrashAction": "Empty the trash",
+    "emptyTrashConfirm": "Delete everything in the trash for good? This cannot be undone.",
+    "trashEmptied": "Trash emptied",
+    "usage": {
+      "label": "Storage used",
+      "title": "Your storage",
+      "intro": "Every version of the files you upload counts, including the trash.",
+      "ofQuota": "{used} of {quota} used",
+      "unlimited": "{used} used",
+      "inTrash": "{size} in the trash"
+    },
+    "byAgent": "By your agent",
+    "scan": {
+      "infected": "Quarantined",
+      "pending": "Scanning",
+      "quarantined": "A malware scan flagged this file ({detail}). It cannot be opened, downloaded or shared."
+    },
+    "modifiedOn": "Modified {date}",
+    "deletedOn": "Deleted {date}",
+    "versionsCount": "{count, plural, one {# version} other {# versions}}",
+    "restore": "Restore",
+    "restoreNamed": "Restore {name}",
+    "deleteForever": "Delete for good",
+    "deleteForeverNamed": "Delete {name} for good",
+    "deleteForeverConfirm": "Delete “{name}” and all its versions for good? This cannot be undone.",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "favoriteNamed": "Add {name} to favorites",
+    "unfavoriteNamed": "Remove {name} from favorites",
+    "download": "Download",
+    "downloadNamed": "Download {name}",
+    "trash": "Move to trash",
+    "trashNamed": "Move {name} to the trash",
+    "trashed": "Moved to the trash",
+    "rename": "Rename",
+    "renameNamed": "Rename {name}",
+    "missing": "This file no longer exists or you no longer have access to it.",
+    "back": "Back to files",
+    "preview": "Preview",
+    "noPreview": "No preview for this type of file.",
+    "fields": {
+      "name": "Name",
+      "folder": "Folder",
+      "tags": "Tags",
+      "source": "Origin",
+      "created": "Added",
+      "modified": "Modified",
+      "checksum": "SHA-256"
+    },
+    "sources": {
+      "agent": "Created by your agent",
+      "upload": "Uploaded"
+    },
+    "versions": {
+      "title": "Versions",
+      "intro": "Uploading a file again keeps the previous versions. Restore one at any time.",
+      "upload": "Upload a new version",
+      "uploaded": "New version uploaded",
+      "number": "Version {n}",
+      "current": "Current",
+      "downloadNamed": "Download version {n}",
+      "restore": "Make current",
+      "restoreNamed": "Make version {n} current",
+      "delete": "Delete this version",
+      "deleteNamed": "Delete version {n}",
+      "deleteConfirm": "Delete version {n} for good?"
+    },
+    "links": {
+      "title": "Share links",
+      "intro": "Anyone with a link can download the current version until it expires, is revoked or reaches its download limit.",
+      "expires": "Expires after",
+      "expiry": "{hours, plural, =1 {1 hour} =24 {1 day} =168 {7 days} =720 {30 days} other {90 days}}",
+      "maxDownloads": "Download limit",
+      "unlimited": "Unlimited",
+      "create": "Create a link",
+      "once": "Copy this link now: it will not be shown again.",
+      "url": "Share link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "empty": "No share link yet.",
+      "summary": "Created {created} · expires {expires} · {max, plural, =0 {{downloads} downloads} other {{downloads} of # downloads}}",
+      "states": {
+        "active": "Active",
+        "expired": "Expired",
+        "used": "Limit reached",
+        "revoked": "Revoked"
+      },
+      "revoke": "Revoke this link"
+    },
+    "path": "Folder path",
+    "results": "Results for “{q}”"
+  },
+  "storage": {
+    "title": "Where files are stored",
+    "intro": "New uploads go to the active storage. Existing files stay where they are.",
+    "add": "Add S3 storage",
+    "local": "This server's disk",
+    "localHelp": "Stored in the data directory of this instance",
+    "holds": "{count, plural, one {# file version} other {# file versions}} · {size}",
+    "keyHint": "Key ending in {hint}",
+    "active": "In use",
+    "testOk": "Test passed",
+    "testFailed": "Test failed",
+    "lastTest": "Last tested {date}",
+    "test": "Test",
+    "activate": "Use for new uploads",
+    "activateConfirm": "Send new uploads to “{name}”?",
+    "activated": "New uploads now go to this storage",
+    "delete": "Remove",
+    "deleteConfirm": "Remove the storage “{name}”?",
+    "s3Help": "Any S3-compatible service: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… The keys are encrypted on this server and never shown again. A test writes, reads and deletes a small file.",
+    "cancel": "Cancel",
+    "save": "Add and test",
+    "fields": {
+      "label": "Name",
+      "endpoint": "Endpoint URL",
+      "region": "Region",
+      "bucket": "Bucket",
+      "prefix": "Folder in the bucket",
+      "prefixHelp": "Optional, e.g. bragnan",
+      "accessKey": "Access key ID",
+      "secretKey": "Secret access key",
+      "pathStyle": "Path-style addressing",
+      "pathStyleHelp": "Needed by MinIO and some other self-hosted services.",
+      "allowPrivate": "Allow a private network address",
+      "allowPrivateHelp": "For a storage server on this machine or your local network."
     }
   }
 }

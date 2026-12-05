@@ -46,6 +46,7 @@ async fn serve() -> anyhow::Result<()> {
         cfg.public_url.clone(),
         cfg.push_contact.clone(),
     ));
+    let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
     let queue = Queue::new(db);
     let embedders = bragnan_agent::memory::Embedders::new(
         envelope.clone(),
@@ -72,6 +73,14 @@ async fn serve() -> anyhow::Result<()> {
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)
     .register(bragnan_worker::automation_jobs::Tick)
+    .register(bragnan_worker::file_jobs::Scan {
+        stores: stores.clone(),
+        clamd: cfg.files.clamav_addr.clone(),
+    })
+    .register(bragnan_worker::file_jobs::Purge {
+        stores: stores.clone(),
+        trash_days: cfg.files.trash_days,
+    })
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),
     })

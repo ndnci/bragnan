@@ -1077,3 +1077,274 @@ export function useRotateWebhookSecret() {
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
+
+// ── Files (S-001..S-003) ────────────────────────────────────────────────────
+
+export type FileEntry = Schemas["FileEntry"];
+export type Folder = Schemas["Folder"];
+export type FolderListing = Schemas["FolderListing"];
+export type FileVersion = Schemas["FileVersion"];
+export type FileLink = Schemas["FileLink"];
+export type StorageUsage = Schemas["StorageUsage"];
+export type StorageBackend = Schemas["StorageBackend"];
+export type NewS3Backend = Schemas["NewS3Backend"];
+
+export type FileQuery = {
+  workspace_id?: string;
+  folder_id?: string;
+  q?: string;
+  tag?: string;
+  favorites?: boolean;
+  trash?: boolean;
+};
+
+export const fileKeys = {
+  all: ["files"] as const,
+  list: (q: FileQuery) => ["files", "list", q] as const,
+  usage: ["files", "usage"] as const,
+  versions: (id: string) => ["files", "versions", id] as const,
+  links: (id: string) => ["files", "links", id] as const,
+  backends: ["storage-backends"] as const,
+};
+
+/** Where a file's bytes are served (same origin, so the session cookie applies). */
+export function fileContentUrl(id: string, opts: { version?: number; download?: boolean } = {}): string {
+  const q = new URLSearchParams();
+  if (opts.version) q.set("version", String(opts.version));
+  if (opts.download) q.set("download", "true");
+  const s = q.toString();
+  return `/api/v1/files/${id}/content${s ? `?${s}` : ""}`;
+}
+
+export function useFiles(q: FileQuery) {
+  return useQuery({
+    queryKey: fileKeys.list(q),
+    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
+  });
+}
+
+export function useFile(id: string | null) {
+  return useQuery({
+    queryKey: [...fileKeys.all, "one", id ?? ""] as const,
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useFolders(workspace_id?: string) {
+  return useQuery({
+    queryKey: [...fileKeys.all, "folders", workspace_id ?? ""] as const,
+    queryFn: () => unwrap(api.GET("/api/v1/folders", { params: { query: { workspace_id } } })),
+  });
+}
+
+export function useStorageUsage() {
+  return useQuery({ queryKey: fileKeys.usage, queryFn: () => unwrap(api.GET("/api/v1/files/usage")) });
+}
+
+function useFilesMutation<A, R>(fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: fileKeys.all }),
+  });
+}
+
+export function useCreateFolder() {
+  return useFilesMutation((body: { name: string; parent_id?: string | null; workspace_id?: string | null }) =>
+    unwrap(api.POST("/api/v1/folders", { body })),
+  );
+}
+
+export function useUpdateFolder() {
+  return useFilesMutation(({ id, ...body }: { id: string; name?: string; parent_id?: string | null }) =>
+    unwrap(api.PATCH("/api/v1/folders/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useTrashFolder() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/folders/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useRestoreFolder() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.POST("/api/v1/folders/{id}/restore", { params: { path: { id } } })),
+  );
+}
+
+export function useUpdateFile() {
+  return useFilesMutation(
+    ({ id, ...body }: { id: string; name?: string; folder_id?: string | null; tags?: string[] }) =>
+      unwrap(api.PATCH("/api/v1/files/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useSetFileFavorite() {
+  return useFilesMutation(({ id, favorite }: { id: string; favorite: boolean }) =>
+    unwrap(api.PUT("/api/v1/files/{id}/favorite", { params: { path: { id } }, body: { favorite } })),
+  );
+}
+
+export function useTrashFile() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/files/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useRestoreFile() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.POST("/api/v1/files/{id}/restore", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteFileForever() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/files/{id}/forever", { params: { path: { id } } })),
+  );
+}
+
+export function useEmptyTrash() {
+  return useFilesMutation((workspace_id?: string) =>
+    unwrap(api.POST("/api/v1/files/trash/empty", { params: { query: { workspace_id } } })),
+  );
+}
+
+export function useFileVersions(id: string | null) {
+  return useQuery({
+    queryKey: fileKeys.versions(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/versions", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useRestoreFileVersion() {
+  return useFilesMutation(({ id, version }: { id: string; version: number }) =>
+    unwrap(api.POST("/api/v1/files/{id}/versions/{version}/restore", { params: { path: { id, version } } })),
+  );
+}
+
+export function useDeleteFileVersion() {
+  return useFilesMutation(({ id, version }: { id: string; version: number }) =>
+    unwrap(api.DELETE("/api/v1/files/{id}/versions/{version}", { params: { path: { id, version } } })),
+  );
+}
+
+export function useFileLinks(id: string | null) {
+  return useQuery({
+    queryKey: fileKeys.links(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/links", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useCreateFileLink() {
+  return useFilesMutation(
+    ({
+      id,
+      expires_in_hours,
+      max_downloads,
+    }: {
+      id: string;
+      expires_in_hours: number;
+      max_downloads?: number | null;
+    }) =>
+      unwrap(
+        api.POST("/api/v1/files/{id}/links", {
+          params: { path: { id } },
+          body: { expires_in_hours, max_downloads },
+        }),
+      ),
+  );
+}
+
+export function useRevokeFileLink() {
+  return useFilesMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/files/links/{id}", { params: { path: { id } } })),
+  );
+}
+
+export type UploadParams = { name: string; folder_id?: string; workspace_id?: string; replace?: string };
+
+function csrfToken(): string | undefined {
+  const m = document.cookie.match(/(?:^|;\s*)bragnan_csrf=([^;]+)/);
+  return m?.[1] ? decodeURIComponent(m[1]) : undefined;
+}
+
+/**
+ * Uploads one file as the raw request body, reporting progress (0..1). XMLHttpRequest is used
+ * because fetch cannot report upload progress.
+ */
+export function uploadFile(
+  file: Blob,
+  params: UploadParams,
+  onProgress?: (fraction: number) => void,
+  signal?: AbortSignal,
+): Promise<FileEntry> {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api/v1/files/upload?${q.toString()}`);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("content-type", "application/octet-stream");
+    const csrf = csrfToken();
+    if (csrf) xhr.setRequestHeader("x-csrf-token", csrf);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      let body: unknown;
+      try {
+        body = xhr.responseText ? JSON.parse(xhr.responseText) : undefined;
+      } catch {
+        body = undefined;
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as FileEntry);
+      else reject(new ApiError(xhr.status, body as ConstructorParameters<typeof ApiError>[1]));
+    };
+    xhr.onerror = () => reject(new ApiError(0, undefined));
+    xhr.onabort = () => reject(new ApiError(0, undefined));
+    signal?.addEventListener("abort", () => xhr.abort());
+    xhr.send(file);
+  });
+}
+
+export function useStorageBackends(enabled: boolean) {
+  return useQuery({
+    queryKey: fileKeys.backends,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/storage")),
+  });
+}
+
+function useBackendMutation<A, R>(fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: fileKeys.backends }),
+  });
+}
+
+export function useCreateStorageBackend() {
+  return useBackendMutation((body: NewS3Backend) => unwrap(api.POST("/api/v1/admin/storage", { body })));
+}
+
+export function useTestStorageBackend() {
+  return useBackendMutation((id: string) =>
+    unwrap(api.POST("/api/v1/admin/storage/{id}/test", { params: { path: { id } } })),
+  );
+}
+
+export function useActivateStorageBackend() {
+  return useBackendMutation((id: string) =>
+    unwrap(api.PUT("/api/v1/admin/storage/{id}/active", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteStorageBackend() {
+  return useBackendMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/admin/storage/{id}", { params: { path: { id } } })),
+  );
+}

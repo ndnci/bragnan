@@ -25,6 +25,10 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 | Automation events (`app_events`) | 7 days after being processed | Identifiers and task fields used by filters only (priority, list, assignee); no titles. |
 | Webhook replay digests | About 10 minutes | A hash of each accepted signature, to refuse replays. |
+| Files and folders in the trash | `BRAGNAN_TRASH_DAYS` (30 days by default) | Then deleted for good with every version, by the worker's `files.purge` job. |
+| Stored bytes of deleted versions | Until the next `files.purge` run (15 minutes) | Queued by the database when a version is deleted, then removed from the store, with retries. |
+| Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
+| Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 
 ## Kept until you delete them
 
@@ -36,6 +40,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |
 | People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |
 | Tasks, with their subtasks, links, reminders and history | **Tasks → a task → Delete** (subtasks go with it), or the agent's `delete_task` tool (it needs your approval). Deleting a list keeps its tasks: they go back to the inbox. A deletion leaves an entry in the audit log with the task's id and how many tasks were removed, never their titles. |
+| Files, with their versions, tags, favorites and share links | **Files → Move to trash**, then **Delete for good** or **Empty the trash**. Deleting a file for good leaves an audit entry with its id, never its name. |
+| Storage backends and their credentials | **Settings → Storage → Remove** (administrators; only when not in use and empty). |
 | Automations, with their run history | **Automations → Delete** removes an automation, its runs and its webhook secret. Runs keep a reason code, the cost and links to the task or agent run they produced; webhook bodies live only in the run's input. |
 | Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
 | Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the full Vault screen is planned (V-*). |

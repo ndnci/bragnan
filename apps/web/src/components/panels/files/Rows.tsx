@@ -1,0 +1,310 @@
+"use client";
+
+import { ActionIcon, Badge, Button, TextInput, Tooltip } from "@mantine/core";
+import {
+  IconDownload,
+  IconFile,
+  IconFileText,
+  IconFileTypePdf,
+  IconFileZip,
+  IconFolder,
+  IconMovie,
+  IconMusic,
+  IconPencil,
+  IconPhoto,
+  IconRestore,
+  IconStar,
+  IconStarFilled,
+  IconTrash,
+  IconTrashX,
+} from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
+import {
+  fileContentUrl,
+  useDeleteFileForever,
+  useRestoreFile,
+  useRestoreFolder,
+  useSetFileFavorite,
+  useTrashFile,
+  useTrashFolder,
+  useUpdateFolder,
+  type FileEntry,
+  type Folder,
+} from "@/lib/api";
+import { useNotify } from "../ui";
+import { formatBytes } from "./format";
+
+export function FileIcon({ mime, size = 18 }: { mime: string; size?: number }) {
+  const props = { size, stroke: 1.6, "aria-hidden": true } as const;
+  if (mime.startsWith("image/")) return <IconPhoto {...props} />;
+  if (mime.startsWith("video/")) return <IconMovie {...props} />;
+  if (mime.startsWith("audio/")) return <IconMusic {...props} />;
+  if (mime === "application/pdf") return <IconFileTypePdf {...props} />;
+  if (mime.startsWith("text/")) return <IconFileText {...props} />;
+  if (mime.includes("zip") || mime.includes("compressed") || mime.includes("tar"))
+    return <IconFileZip {...props} />;
+  return <IconFile {...props} />;
+}
+
+/** Badges shared by the list and the details: who made it and its malware scan state. */
+export function FileBadges({ file }: { file: FileEntry }) {
+  const t = useTranslations("files");
+  const source = (file.provenance as { source?: string } | null)?.source;
+  return (
+    <>
+      {source === "agent" && (
+        <Badge size="xs" variant="light" color="accent">
+          {t("byAgent")}
+        </Badge>
+      )}
+      {file.scan_status === "infected" && (
+        <Badge size="xs" variant="light" color="red">
+          {t("scan.infected")}
+        </Badge>
+      )}
+      {file.scan_status === "pending" && (
+        <Badge size="xs" variant="light" color="yellow">
+          {t("scan.pending")}
+        </Badge>
+      )}
+    </>
+  );
+}
+
+export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: boolean; onOpen: () => void }) {
+  const t = useTranslations("files");
+  const format = useFormatter();
+  const notify = useNotify();
+  const favorite = useSetFileFavorite();
+  const toTrash = useTrashFile();
+  const restore = useRestoreFile();
+  const forever = useDeleteFileForever();
+  const when = new Date(trash && f.deleted_at ? f.deleted_at : f.updated_at);
+  return (
+    <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+      <span className="text-accent">
+        <FileIcon mime={f.mime} />
+      </span>
+      <button type="button" className="min-w-0 flex-1 cursor-pointer text-left" onClick={onOpen}>
+        <span className="block truncate text-sm">{f.name}</span>
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+          <span>
+            {t(trash ? "deletedOn" : "modifiedOn", { date: format.dateTime(when, { dateStyle: "medium" }) })}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{formatBytes(f.size)}</span>
+          {f.versions > 1 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{t("versionsCount", { count: f.versions })}</span>
+            </>
+          )}
+          {f.tags.map((tag) => (
+            <Badge key={tag} size="xs" variant="outline" color="gray">
+              {tag}
+            </Badge>
+          ))}
+          <FileBadges file={f} />
+        </span>
+      </button>
+      <div className="flex items-center gap-1">
+        {trash ? (
+          f.can_edit && (
+            <>
+              <Tooltip label={t("restore")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("restoreNamed", { name: f.name })}
+                  loading={restore.isPending}
+                  onClick={() => restore.mutate(f.id, { onError: notify.error })}
+                >
+                  <IconRestore size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+              <Tooltip label={t("deleteForever")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="red"
+                  aria-label={t("deleteForeverNamed", { name: f.name })}
+                  loading={forever.isPending}
+                  onClick={() => {
+                    if (window.confirm(t("deleteForeverConfirm", { name: f.name }))) {
+                      forever.mutate(f.id, { onError: notify.error });
+                    }
+                  }}
+                >
+                  <IconTrashX size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+            </>
+          )
+        ) : (
+          <>
+            <Tooltip label={f.favorite ? t("unfavorite") : t("favorite")}>
+              <ActionIcon
+                variant="subtle"
+                color={f.favorite ? "yellow" : "gray"}
+                aria-label={t(f.favorite ? "unfavoriteNamed" : "favoriteNamed", { name: f.name })}
+                aria-pressed={f.favorite}
+                onClick={() =>
+                  favorite.mutate({ id: f.id, favorite: !f.favorite }, { onError: notify.error })
+                }
+              >
+                {f.favorite ? (
+                  <IconStarFilled size={16} aria-hidden="true" />
+                ) : (
+                  <IconStar size={16} aria-hidden="true" />
+                )}
+              </ActionIcon>
+            </Tooltip>
+            {f.scan_status !== "infected" && (
+              <Tooltip label={t("download")}>
+                <ActionIcon
+                  component="a"
+                  href={fileContentUrl(f.id, { download: true })}
+                  download
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("downloadNamed", { name: f.name })}
+                >
+                  <IconDownload size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+            )}
+            {f.can_edit && (
+              <Tooltip label={t("trash")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("trashNamed", { name: f.name })}
+                  loading={toTrash.isPending}
+                  onClick={() =>
+                    toTrash.mutate(f.id, {
+                      onError: notify.error,
+                      onSuccess: () => notify.saved(t("trashed")),
+                    })
+                  }
+                >
+                  <IconTrash size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+            )}
+          </>
+        )}
+      </div>
+    </li>
+  );
+}
+
+export function FolderRow({
+  folder: d,
+  trash,
+  onOpen,
+}: {
+  folder: Folder;
+  trash: boolean;
+  onOpen: () => void;
+}) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const rename = useUpdateFolder();
+  const toTrash = useTrashFolder();
+  const restore = useRestoreFolder();
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(d.name);
+  return (
+    <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+      <span className="text-accent">
+        <IconFolder size={18} stroke={1.6} aria-hidden="true" />
+      </span>
+      {editing ? (
+        <form
+          className="flex min-w-0 flex-1 items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            rename.mutate(
+              { id: d.id, name: name.trim() },
+              { onSuccess: () => setEditing(false), onError: notify.error },
+            );
+          }}
+        >
+          <TextInput
+            className="flex-1"
+            size="xs"
+            autoFocus
+            value={name}
+            onChange={(e) => setName(e.currentTarget.value)}
+            aria-label={t("folderName")}
+          />
+          <Button size="compact-sm" type="submit" loading={rename.isPending}>
+            {t("save")}
+          </Button>
+          <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setEditing(false)}>
+            {t("cancel")}
+          </Button>
+        </form>
+      ) : trash ? (
+        <span className="min-w-0 flex-1 truncate text-sm">{d.name}</span>
+      ) : (
+        <button
+          type="button"
+          className="min-w-0 flex-1 cursor-pointer truncate text-left text-sm"
+          onClick={onOpen}
+        >
+          {d.name}
+        </button>
+      )}
+      {!editing && (
+        <div className="flex items-center gap-1">
+          {trash ? (
+            <Tooltip label={t("restore")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                aria-label={t("restoreNamed", { name: d.name })}
+                loading={restore.isPending}
+                onClick={() => restore.mutate(d.id, { onError: notify.error })}
+              >
+                <IconRestore size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+          ) : (
+            <>
+              <Tooltip label={t("rename")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("renameNamed", { name: d.name })}
+                  onClick={() => {
+                    setName(d.name);
+                    setEditing(true);
+                  }}
+                >
+                  <IconPencil size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+              <Tooltip label={t("trash")}>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  aria-label={t("trashNamed", { name: d.name })}
+                  loading={toTrash.isPending}
+                  onClick={() =>
+                    toTrash.mutate(d.id, {
+                      onError: notify.error,
+                      onSuccess: () => notify.saved(t("trashed")),
+                    })
+                  }
+                >
+                  <IconTrash size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+            </>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}

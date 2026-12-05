@@ -43,6 +43,8 @@ interface UiState {
   settingsTab: string | null;
   /** The automation open in the Automations panel (set from a notification too). */
   focusAutomation: string | null;
+  /** A file to show in the Files panel (from a notification). */
+  focusFile: string | null;
   setPresence: (s: PresenceState) => void;
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
@@ -55,6 +57,8 @@ interface UiState {
   openSettings: (tab: string) => void;
   openAutomation: (id: string) => void;
   setFocusAutomation: (id: string | null) => void;
+  openFile: (id: string) => void;
+  setFocusFile: (id: string | null) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -67,6 +71,7 @@ export const useUi = create<UiState>((set) => ({
   focusPerson: null,
   settingsTab: null,
   focusAutomation: null,
+  focusFile: null,
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   // Opened from the menu: no focused person or preselected tab.
@@ -78,6 +83,7 @@ export const useUi = create<UiState>((set) => ({
       focusPerson: null,
       settingsTab: null,
       focusAutomation: null,
+      focusFile: null,
     }),
   closePanel: () => set({ panel: null }),
   setGuideStep: (guideStep) => set({ guideStep }),
@@ -90,6 +96,8 @@ export const useUi = create<UiState>((set) => ({
   openAutomation: (focusAutomation) =>
     set({ panel: "automations", lastPanel: "automations", menuOpen: false, focusAutomation }),
   setFocusAutomation: (focusAutomation) => set({ focusAutomation }),
+  openFile: (focusFile) => set({ panel: "files", lastPanel: "files", menuOpen: false, focusFile }),
+  setFocusFile: (focusFile) => set({ focusFile }),
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */
@@ -100,6 +108,7 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
   else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
   else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);
+  else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else return false;
   return true;
 }

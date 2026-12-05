@@ -87,6 +87,21 @@ pub struct Config {
     /// Contact sent to Web Push services with every request (`mailto:` or `https:` URI, RFC 8292).
     /// Defaults to the public URL.
     pub push_contact: String,
+    /// Files: upload limits, quotas, trash and malware scanning.
+    pub files: FilesConfig,
+}
+
+#[derive(Debug, Clone)]
+pub struct FilesConfig {
+    /// Largest single upload (`BRAGNAN_MAX_UPLOAD_MB`, default 512).
+    pub max_upload_bytes: u64,
+    /// Default storage per person (`BRAGNAN_STORAGE_QUOTA_MB`, default 10240; 0 = unlimited).
+    /// An administrator can set another quota for one person.
+    pub default_quota_bytes: Option<u64>,
+    /// Days a deleted file stays in the trash (`BRAGNAN_TRASH_DAYS`, default 30).
+    pub trash_days: u32,
+    /// ClamAV daemon (`BRAGNAN_CLAMAV_ADDR`, `host:port`). Unset: files are marked "not scanned".
+    pub clamav_addr: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -182,6 +197,30 @@ impl Config {
             None => public_url.clone(),
         };
 
+        let max_upload_mb: u64 = parse_or(&get, "BRAGNAN_MAX_UPLOAD_MB", 512)?;
+        let quota_mb: u64 = parse_or(&get, "BRAGNAN_STORAGE_QUOTA_MB", 10_240)?;
+        let trash_days: u32 = parse_or(&get, "BRAGNAN_TRASH_DAYS", 30)?;
+        if max_upload_mb == 0 || max_upload_mb > 100 * 1024 {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_MAX_UPLOAD_MB",
+                reason: "must be between 1 and 102400".into(),
+            });
+        }
+        if !(1..=3650).contains(&trash_days) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_TRASH_DAYS",
+                reason: "must be between 1 and 3650".into(),
+            });
+        }
+        let files = FilesConfig {
+            max_upload_bytes: max_upload_mb * 1024 * 1024,
+            default_quota_bytes: (quota_mb > 0).then_some(quota_mb * 1024 * 1024),
+            trash_days,
+            clamav_addr: get("BRAGNAN_CLAMAV_ADDR")
+                .map(|v| v.trim().to_owned())
+                .filter(|v| !v.is_empty()),
+        };
+
         Ok(Config {
             mode,
             public_url,
@@ -197,6 +236,7 @@ impl Config {
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),
             smtp,
             push_contact,
+            files,
         })
     }
 

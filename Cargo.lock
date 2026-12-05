@@ -432,11 +432,13 @@ dependencies = [
  "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-files",
  "bragnan-identity",
  "bragnan-memory",
  "bragnan-notify",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-storage",
  "bragnan-tasks",
  "bragnan-vault",
  "dotenvy",
@@ -546,6 +548,31 @@ dependencies = [
  "time",
  "tokio",
  "uuid",
+]
+
+[[package]]
+name = "bragnan-files"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "base64 0.22.1",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-notify",
+ "bragnan-storage",
+ "bragnan-vault",
+ "futures-util",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sqlx",
+ "thiserror",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
+ "zeroize",
 ]
 
 [[package]]
@@ -662,6 +689,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-storage"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "bragnan-core",
+ "bragnan-net",
+ "bytes",
+ "futures-util",
+ "serde",
+ "sha2 0.11.3",
+ "thiserror",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "bragnan-tasks"
 version = "0.1.0"
 dependencies = [
@@ -708,6 +756,7 @@ dependencies = [
  "bragnan-automations",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-files",
  "bragnan-memory",
  "bragnan-notify",
  "bragnan-providers",

@@ -1,0 +1,556 @@
+"use client";
+
+import {
+  ActionIcon,
+  Badge,
+  Button,
+  CopyButton,
+  FileButton,
+  Loader,
+  NumberInput,
+  Select,
+  TagsInput,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
+import {
+  IconArrowLeft,
+  IconCheck,
+  IconCopy,
+  IconDownload,
+  IconLink,
+  IconLinkOff,
+  IconRestore,
+  IconTrash,
+  IconUpload,
+} from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useFormatter, useNow, useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import {
+  fileContentUrl,
+  fileKeys,
+  uploadFile,
+  useCreateFileLink,
+  useDeleteFileVersion,
+  useFile,
+  useFileLinks,
+  useFileVersions,
+  useFolders,
+  useRestoreFileVersion,
+  useRevokeFileLink,
+  useTrashFile,
+  useUpdateFile,
+  type FileEntry,
+} from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
+import { Card, Empty, useNotify } from "../ui";
+import { formatBytes, previewKind } from "./format";
+import { FileBadges, FileIcon } from "./Rows";
+
+/** One file: preview, name, folder and tags, versions and share links. */
+export function FileDetails({
+  id,
+  onClose,
+  onOpenFolder,
+}: {
+  id: string;
+  onClose: () => void;
+  onOpenFolder: (folder: string | null) => void;
+}) {
+  const t = useTranslations("files");
+  const file = useFile(id);
+  if (file.isError) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Back onClose={onClose} />
+        <Empty>{t("missing")}</Empty>
+      </div>
+    );
+  }
+  if (!file.data) return <Loader color="accent" size="sm" />;
+  const f = file.data;
+  return (
+    <div className="flex flex-col gap-4">
+      <Back onClose={onClose} />
+      <Preview file={f} />
+      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} />
+      <Versions file={f} />
+      {f.can_edit && f.scan_status !== "infected" && !f.deleted_at && <Links file={f} />}
+    </div>
+  );
+}
+
+function Back({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("files");
+  return (
+    <div>
+      <Button
+        size="compact-sm"
+        variant="subtle"
+        color="gray"
+        leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
+        onClick={onClose}
+      >
+        {t("back")}
+      </Button>
+    </div>
+  );
+}
+
+function Preview({ file: f }: { file: FileEntry }) {
+  const t = useTranslations("files");
+  const kind = f.scan_status === "infected" ? null : previewKind(f.mime);
+  const src = fileContentUrl(f.id, { version: f.current_version });
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    if (kind !== "text") return;
+    const ctl = new AbortController();
+    fetch(src, { credentials: "include", signal: ctl.signal })
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then((body) => setText(body.slice(0, 20_000)))
+      .catch(() => setText(null));
+    return () => ctl.abort();
+  }, [kind, src]);
+
+  return (
+    <section
+      className="flex min-h-[120px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"
+      aria-label={t("preview")}
+    >
+      {f.scan_status === "infected" ? (
+        <p className="m-0 p-6 text-center text-sm text-red-500">
+          {t("scan.quarantined", { detail: f.scan_detail ?? "" })}
+        </p>
+      ) : kind === "image" ? (
+        // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
+        <img src={src} alt={f.name} className="max-h-[420px] max-w-full object-contain" />
+      ) : kind === "video" ? (
+        <video src={src} controls className="max-h-[420px] w-full" aria-label={f.name} />
+      ) : kind === "audio" ? (
+        <audio src={src} controls className="w-full p-4" aria-label={f.name} />
+      ) : kind === "pdf" ? (
+        <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
+      ) : kind === "text" ? (
+        <pre className="m-0 max-h-[420px] w-full overflow-auto p-4 text-xs whitespace-pre-wrap">
+          {text ?? "…"}
+        </pre>
+      ) : (
+        <div className="flex flex-col items-center gap-2 p-6 text-muted">
+          <FileIcon mime={f.mime} size={36} />
+          <span className="text-xs">{t("noPreview")}</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Details({
+  file: f,
+  onOpenFolder,
+}: {
+  file: FileEntry;
+  onOpenFolder: (folder: string | null) => void;
+}) {
+  const t = useTranslations("files");
+  const format = useFormatter();
+  const notify = useNotify();
+  const update = useUpdateFile();
+  const toTrash = useTrashFile();
+  const folders = useFolders(f.workspace_id);
+  const [name, setName] = useState(f.name);
+  const [tags, setTags] = useState<string[]>(f.tags);
+  const [folder, setFolder] = useState<string>(f.folder_id ?? "");
+  const tc = useTranslations();
+  const errors = fieldErrors(update.error, tc);
+
+  // Full paths ("Docs / Inner") for the folder picker.
+  const options = useMemo(() => {
+    const all = folders.data ?? [];
+    const byId = new Map(all.map((d) => [d.id, d]));
+    const path = (id: string): string => {
+      const parts: string[] = [];
+      let cur = byId.get(id);
+      for (let i = 0; cur && i < 64; i += 1) {
+        parts.unshift(cur.name);
+        cur = cur.parent_id ? byId.get(cur.parent_id) : undefined;
+      }
+      return parts.join(" / ");
+    };
+    return [
+      { value: "", label: t("root") },
+      ...all.map((d) => ({ value: d.id, label: path(d.id) })).sort((a, b) => a.label.localeCompare(b.label)),
+    ];
+  }, [folders.data, t]);
+
+  const dirty =
+    name.trim() !== f.name || folder !== (f.folder_id ?? "") || tags.join("\u0000") !== f.tags.join("\u0000");
+  const source = (f.provenance as { source?: string } | null)?.source ?? "upload";
+
+  return (
+    <Card
+      id="file-details"
+      title={f.name}
+      intro={`${formatBytes(f.size)} · ${f.mime}`}
+      actions={
+        <>
+          <FileBadges file={f} />
+          {f.scan_status !== "infected" && (
+            <Button
+              component="a"
+              href={fileContentUrl(f.id, { download: true })}
+              download
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconDownload size={14} aria-hidden="true" />}
+            >
+              {t("download")}
+            </Button>
+          )}
+        </>
+      }
+    >
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          update.mutate(
+            { id: f.id, name: name.trim(), tags, folder_id: folder || null },
+            { onSuccess: () => notify.saved(), onError: notify.error },
+          );
+        }}
+      >
+        <TextInput
+          label={t("fields.name")}
+          value={name}
+          onChange={(e) => setName(e.currentTarget.value)}
+          disabled={!f.can_edit}
+          error={errors.name}
+        />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Select
+            label={t("fields.folder")}
+            data={options}
+            value={folder}
+            onChange={(v) => setFolder(v ?? "")}
+            disabled={!f.can_edit}
+            allowDeselect={false}
+            searchable
+          />
+          <TagsInput
+            label={t("fields.tags")}
+            value={tags}
+            onChange={setTags}
+            disabled={!f.can_edit}
+            maxTags={20}
+            error={errors.tags}
+          />
+        </div>
+        <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs text-muted">
+          <dt>{t("fields.source")}</dt>
+          <dd className="m-0">{t(`sources.${source === "agent" ? "agent" : "upload"}`)}</dd>
+          <dt>{t("fields.created")}</dt>
+          <dd className="m-0">
+            {format.dateTime(new Date(f.created_at), { dateStyle: "medium", timeStyle: "short" })}
+          </dd>
+          <dt>{t("fields.modified")}</dt>
+          <dd className="m-0">
+            {format.dateTime(new Date(f.updated_at), { dateStyle: "medium", timeStyle: "short" })}
+          </dd>
+          <dt>{t("fields.checksum")}</dt>
+          <dd className="m-0 truncate font-mono" title={f.sha256}>
+            {f.sha256.slice(0, 16)}…
+          </dd>
+        </dl>
+        {f.can_edit && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              color="red"
+              leftSection={<IconTrash size={14} aria-hidden="true" />}
+              loading={toTrash.isPending}
+              onClick={() =>
+                toTrash.mutate(f.id, {
+                  onSuccess: () => {
+                    notify.saved(t("trashed"));
+                    onOpenFolder(f.folder_id ?? null);
+                  },
+                  onError: notify.error,
+                })
+              }
+            >
+              {t("trash")}
+            </Button>
+            <Button size="compact-sm" type="submit" disabled={!dirty} loading={update.isPending}>
+              {t("save")}
+            </Button>
+          </div>
+        )}
+      </form>
+    </Card>
+  );
+}
+
+function Versions({ file: f }: { file: FileEntry }) {
+  const t = useTranslations("files");
+  const format = useFormatter();
+  const notify = useNotify();
+  const qc = useQueryClient();
+  const versions = useFileVersions(f.id);
+  const restore = useRestoreFileVersion();
+  const remove = useDeleteFileVersion();
+  const [progress, setProgress] = useState<number | null>(null);
+
+  return (
+    <Card
+      id="file-versions"
+      title={t("versions.title")}
+      intro={t("versions.intro")}
+      actions={
+        f.can_edit &&
+        !f.deleted_at && (
+          <FileButton
+            onChange={async (file) => {
+              if (!file) return;
+              setProgress(0);
+              try {
+                await uploadFile(file, { name: file.name, replace: f.id }, setProgress);
+                notify.saved(t("versions.uploaded"));
+              } catch (e) {
+                notify.error(e);
+              } finally {
+                setProgress(null);
+                await qc.invalidateQueries({ queryKey: fileKeys.all });
+              }
+            }}
+          >
+            {(props) => (
+              <Button
+                {...props}
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconUpload size={14} aria-hidden="true" />}
+                loading={progress !== null}
+              >
+                {t("versions.upload")}
+              </Button>
+            )}
+          </FileButton>
+        )
+      }
+    >
+      {!versions.data ? (
+        <Loader color="accent" size="sm" />
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("versions.title")}>
+          {versions.data.map((v) => {
+            const current = v.version === f.current_version;
+            return (
+              <li
+                key={v.id}
+                className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+              >
+                <span className="min-w-0 flex-1 text-sm">
+                  {t("versions.number", { n: v.version })}
+                  <span className="ml-2 text-xs text-muted">
+                    {format.dateTime(new Date(v.created_at), { dateStyle: "medium", timeStyle: "short" })} ·{" "}
+                    {formatBytes(v.size)}
+                  </span>
+                </span>
+                {current && (
+                  <Badge size="xs" variant="light" color="accent">
+                    {t("versions.current")}
+                  </Badge>
+                )}
+                <div className="flex items-center gap-1">
+                  {f.scan_status !== "infected" && (
+                    <Tooltip label={t("download")}>
+                      <ActionIcon
+                        component="a"
+                        href={fileContentUrl(f.id, { version: v.version, download: true })}
+                        download
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("versions.downloadNamed", { n: v.version })}
+                      >
+                        <IconDownload size={16} aria-hidden="true" />
+                      </ActionIcon>
+                    </Tooltip>
+                  )}
+                  {f.can_edit && !current && !f.deleted_at && (
+                    <>
+                      <Tooltip label={t("versions.restore")}>
+                        <ActionIcon
+                          variant="subtle"
+                          color="gray"
+                          aria-label={t("versions.restoreNamed", { n: v.version })}
+                          loading={restore.isPending}
+                          onClick={() =>
+                            restore.mutate({ id: f.id, version: v.version }, { onError: notify.error })
+                          }
+                        >
+                          <IconRestore size={16} aria-hidden="true" />
+                        </ActionIcon>
+                      </Tooltip>
+                      <Tooltip label={t("versions.delete")}>
+                        <ActionIcon
+                          variant="subtle"
+                          color="gray"
+                          aria-label={t("versions.deleteNamed", { n: v.version })}
+                          loading={remove.isPending}
+                          onClick={() => {
+                            if (window.confirm(t("versions.deleteConfirm", { n: v.version }))) {
+                              remove.mutate({ id: f.id, version: v.version }, { onError: notify.error });
+                            }
+                          }}
+                        >
+                          <IconTrash size={16} aria-hidden="true" />
+                        </ActionIcon>
+                      </Tooltip>
+                    </>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+const EXPIRY = [1, 24, 24 * 7, 24 * 30, 24 * 90];
+
+function Links({ file: f }: { file: FileEntry }) {
+  const t = useTranslations("files");
+  const format = useFormatter();
+  const notify = useNotify();
+  const links = useFileLinks(f.id);
+  const create = useCreateFileLink();
+  const revoke = useRevokeFileLink();
+  const [hours, setHours] = useState("168");
+  const [max, setMax] = useState<number | string>("");
+  const [created, setCreated] = useState<string | null>(null);
+  const now = useNow({ updateInterval: 60_000 }).getTime();
+
+  return (
+    <Card id="file-links" title={t("links.title")} intro={t("links.intro")}>
+      <form
+        className="flex flex-wrap items-end gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          create.mutate(
+            {
+              id: f.id,
+              expires_in_hours: Number(hours),
+              max_downloads: typeof max === "number" ? max : null,
+            },
+            {
+              onSuccess: (c) => setCreated(`${window.location.origin}/api/v1/share/${c.token}`),
+              onError: notify.error,
+            },
+          );
+        }}
+      >
+        <Select
+          label={t("links.expires")}
+          data={EXPIRY.map((h) => ({ value: String(h), label: t("links.expiry", { hours: h }) }))}
+          value={hours}
+          onChange={(v) => setHours(v ?? "168")}
+          allowDeselect={false}
+          className="w-44"
+        />
+        <NumberInput
+          label={t("links.maxDownloads")}
+          placeholder={t("links.unlimited")}
+          value={max}
+          onChange={setMax}
+          min={1}
+          max={10000}
+          className="w-44"
+        />
+        <Button
+          type="submit"
+          leftSection={<IconLink size={14} aria-hidden="true" />}
+          loading={create.isPending}
+        >
+          {t("links.create")}
+        </Button>
+      </form>
+      {created && (
+        <div className="flex flex-col gap-2 rounded-xl border border-accent/40 bg-surface px-3 py-2">
+          <span className="text-xs text-muted">{t("links.once")}</span>
+          <div className="flex items-center gap-2">
+            <code className="min-w-0 flex-1 truncate text-xs" aria-label={t("links.url")}>
+              {created}
+            </code>
+            <CopyButton value={created}>
+              {({ copied, copy }) => (
+                <Button
+                  size="compact-sm"
+                  variant="default"
+                  onClick={copy}
+                  leftSection={
+                    copied ? (
+                      <IconCheck size={14} aria-hidden="true" />
+                    ) : (
+                      <IconCopy size={14} aria-hidden="true" />
+                    )
+                  }
+                >
+                  {copied ? t("links.copied") : t("links.copy")}
+                </Button>
+              )}
+            </CopyButton>
+          </div>
+        </div>
+      )}
+      {links.data && links.data.length === 0 ? (
+        <Empty>{t("links.empty")}</Empty>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("links.title")}>
+          {(links.data ?? []).map((l) => {
+            const expired = new Date(l.expires_at).getTime() <= now;
+            const used = l.max_downloads != null && l.downloads >= l.max_downloads;
+            const state = l.revoked_at ? "revoked" : expired ? "expired" : used ? "used" : "active";
+            return (
+              <li
+                key={l.id}
+                className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+              >
+                <span className="min-w-0 flex-1 text-xs text-muted">
+                  {t("links.summary", {
+                    created: format.dateTime(new Date(l.created_at), { dateStyle: "medium" }),
+                    expires: format.dateTime(new Date(l.expires_at), {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    }),
+                    downloads: l.downloads,
+                    max: l.max_downloads ?? 0,
+                  })}
+                </span>
+                <Badge size="xs" variant="light" color={state === "active" ? "accent" : "gray"}>
+                  {t(`links.states.${state}`)}
+                </Badge>
+                {state === "active" && (
+                  <Tooltip label={t("links.revoke")}>
+                    <ActionIcon
+                      variant="subtle"
+                      color="gray"
+                      aria-label={t("links.revoke")}
+                      loading={revoke.isPending}
+                      onClick={() => revoke.mutate(l.id, { onError: notify.error })}
+                    >
+                      <IconLinkOff size={16} aria-hidden="true" />
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}

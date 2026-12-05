@@ -24,7 +24,7 @@ test("first run: setup link creates the administrator", async () => {
   test.skip(!token, "SETUP_TOKEN not provided");
   await page.goto(`/setup#token=${token}`);
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
-  expect(page.url()).not.toContain("token="); // fragment removed from the address bar
+  await expect(page).not.toHaveURL(/token=/); // fragment removed from the address bar
   await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
@@ -454,8 +454,14 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   // By hand: a notification, run now; the worker carries it out.
   await dialog.getByRole("button", { name: "New automation" }).click();
   await dialog.getByLabel("Name").fill("Water the plants");
-  await dialog.locator("label").filter({ hasText: /^By hand$/ }).click();
-  await dialog.locator("label").filter({ hasText: /^Notify me$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^By hand$/ })
+    .click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Notify me$/ })
+    .click();
   await dialog.getByLabel("Title").fill("Time to water the plants");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
   await dialog.getByRole("button", { name: "Back to the list" }).click();
@@ -472,8 +478,14 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   // A webhook: the secret is shown once, then only its existence.
   await dialog.getByRole("button", { name: "New automation" }).click();
   await dialog.getByLabel("Name").fill("Inbound orders");
-  await dialog.locator("label").filter({ hasText: /^Webhook$/ }).click();
-  await dialog.locator("label").filter({ hasText: /^Notify me$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Webhook$/ })
+    .click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Notify me$/ })
+    .click();
   await dialog.getByLabel("Title").fill("A new order arrived");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
   await expect(dialog.getByText("No secret yet: deliveries are refused.")).toBeVisible();
@@ -484,6 +496,103 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/automations-webhook.png", fullPage: true });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("files: folders, uploads with versions, tags, share links, the trash and storage", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("No files here yet.", { exact: false })).toBeVisible();
+
+  // A folder, then two files uploaded into it.
+  await dialog.getByRole("button", { name: "New folder" }).click();
+  await dialog.getByRole("textbox", { name: "Folder name" }).fill("Reports");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  const list = dialog.getByRole("list", { name: "Files" });
+  await list.getByRole("button", { name: "Reports", exact: true }).click();
+  await expect(dialog.getByRole("navigation", { name: "Folder path" })).toContainText("Reports");
+  await dialog.locator('input[type="file"]').setInputFiles([
+    { name: "q3-notes.txt", mimeType: "text/plain", buffer: Buffer.from("Quarterly numbers, first draft.") },
+    {
+      name: "chart.png",
+      mimeType: "image/png",
+      buffer: Buffer.from("89504e470d0a1a0a0000000d49484452", "hex"),
+    },
+  ]);
+  await expect(page.getByText("2 files uploaded")).toBeVisible();
+  await expect(list.getByRole("button", { name: /^q3-notes\.txt/ })).toBeVisible();
+
+  // Details: a text preview, a rename with tags, then a new version.
+  await list.getByRole("button", { name: /^q3-notes\.txt/ }).click();
+  await expect(dialog.getByRole("region", { name: "Preview" })).toContainText(
+    "Quarterly numbers, first draft.",
+  );
+  await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Q3 notes.txt");
+  await dialog.getByLabel("Tags").fill("finance");
+  await page.keyboard.press("Enter");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("heading", { name: "Q3 notes.txt" })).toBeVisible();
+  await dialog
+    .getByRole("region", { name: "Versions" })
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "q3.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Quarterly numbers, final."),
+    });
+  await expect(page.getByText("New version uploaded")).toBeVisible();
+  const versions = dialog.getByRole("list", { name: "Versions" });
+  await expect(versions.getByRole("listitem")).toHaveCount(2);
+  await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Quarterly numbers, final.");
+
+  // A share link: shown once, it downloads (a public route), then it is revoked.
+  await dialog.getByRole("button", { name: "Create a link" }).click();
+  const shareUrl = dialog.getByLabel("Share link", { exact: true });
+  await expect(shareUrl).toBeVisible();
+  const url = await shareUrl.textContent();
+  expect(url).toContain("/api/v1/share/bfl_");
+  const shared = await page.request.fetch(url ?? "");
+  expect(shared.status()).toBe(200);
+  expect(await shared.text()).toBe("Quarterly numbers, final.");
+  expect(shared.headers()["content-disposition"]).toContain("attachment");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/files-details.png", fullPage: true });
+  await dialog.getByRole("button", { name: "Revoke this link" }).click();
+  await expect(dialog.getByRole("list", { name: "Share links" })).toContainText("Revoked");
+  expect((await page.request.fetch(url ?? "")).status()).toBe(404);
+
+  // The trash: move, find, restore.
+  await dialog.getByRole("button", { name: "Move to trash" }).click();
+  await expect(list.getByRole("button", { name: /^Q3 notes\.txt/ })).toHaveCount(0);
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Trash$/ })
+    .click();
+  await list.getByRole("button", { name: "Restore Q3 notes.txt" }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^All files$/ })
+    .click();
+  // Back where it was: the restored file is in its folder again.
+  await expect(dialog.getByRole("navigation", { name: "Folder path" })).toContainText("Reports");
+  await expect(list.getByRole("button", { name: /^Q3 notes\.txt/ })).toBeVisible();
+  await expect(list).toContainText("finance");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/files-list.png", fullPage: true });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Settings → Storage: usage and the local disk in use.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Storage" }).click();
+  const settings = page.getByRole("dialog");
+  await expect(settings.getByRole("region", { name: "Your storage" })).toContainText("used");
+  const backends = settings.getByRole("list", { name: "Where files are stored" });
+  await expect(backends).toContainText("This server's disk");
+  await expect(backends).toContainText("In use");
+  await page.screenshot({ path: "e2e/.results/settings-storage.png", fullPage: true });
+  await settings.getByRole("button", { name: "Close" }).first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
