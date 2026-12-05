@@ -1641,14 +1641,17 @@
         "update_fields": "Contenuto modificato",
         "share": "Condiviso",
         "unshare": "Accesso revocato",
-        "delete": "Eliminato"
+        "delete": "Eliminato",
+        "grant": "Prestato all’agente"
       },
       "reasons": {
         "reveal": "mostrato",
         "copy": "copiato",
         "totp": "codice monouso",
-        "edit": "modificato"
-      }
+        "edit": "modificato",
+        "broker": "usato da {tool}"
+      },
+      "agent": "l’agente di {name}"
     }
   }
 }

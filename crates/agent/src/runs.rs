@@ -652,6 +652,9 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
         .await?;
     }
     let run = get(&mut tx, id).await?;
+    if run.status().is_terminal() {
+        bragnan_vault::broker::revoke_run(&mut tx, id).await?;
+    }
     tx.commit().await.map_err(db_err)?;
     Ok(run)
 }
@@ -733,6 +736,8 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
         }
         events::append(&mut tx, scope.tenant_id, id, None, EventType::RunStatus, payload).await?;
     }
+    // Credential handles never outlive their run.
+    bragnan_vault::broker::revoke_run(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(())
 }

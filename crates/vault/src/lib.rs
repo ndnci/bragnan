@@ -9,6 +9,7 @@
 //! Bragnan is not zero-knowledge: the server can decrypt to act for its users. Plaintext is returned in
 //! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
 
+pub mod broker;
 pub mod crypto;
 pub mod items;
 pub mod keyring;

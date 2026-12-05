@@ -233,10 +233,16 @@ export function ItemDetail({
                   {t(`history.actions.${h.action.replace("vault.", "")}`)}
                   {h.reason?.startsWith("user.")
                     ? ` · ${t(`history.reasons.${h.reason.slice(5)}`)}`
-                    : h.reason
-                      ? ` · ${h.reason}`
+                    : h.reason?.startsWith("broker:")
+                      ? ` · ${t("history.reasons.broker", { tool: h.reason.slice(7) })}`
+                      : h.reason
+                        ? ` · ${h.reason}`
+                        : ""}
+                  {h.actor_type === "agent"
+                    ? ` · ${t("history.agent", { name: h.actor_name ?? "?" })}`
+                    : h.actor_name
+                      ? ` · ${h.actor_name}`
                       : ""}
-                  {h.actor_name ? ` · ${h.actor_name}` : ""}
                 </span>
                 <time className="text-muted" dateTime={h.created_at}>
                   {format.dateTime(new Date(h.created_at), { dateStyle: "medium", timeStyle: "short" })}

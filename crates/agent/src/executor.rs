@@ -267,7 +267,9 @@ fn system_prompt(c: &PromptContext, tools: bool) -> Prompt {
         "\nWhen the user tells you a lasting fact about themselves, a preference, a decision or details \
          about someone they know, save it with remember (set user_stated only when the user said it \
          themselves). Use recall to look something up in their memory and documents. Never store \
-         passwords, keys, card numbers or other secrets in memory."
+         passwords, keys, card numbers or other secrets in memory. Never ask for a password or key in \
+         the conversation: to call a service with the user's saved credentials, get a handle with \
+         find_credentials and pass it to call_api."
     } else {
         ""
     };
@@ -585,6 +587,7 @@ pub async fn execute_with_files(
     let prompt = system_prompt(&ctx, !offered.is_empty());
     let mut agent = AgentLoop {
         db,
+        envelope: env,
         scope,
         candidates: &models.candidates,
         main_from,
@@ -686,6 +689,8 @@ enum CallResult {
 
 struct AgentLoop<'a> {
     db: &'a Db,
+    /// For the secret broker (credential tools).
+    envelope: &'a Envelope,
     scope: Scope,
     /// The run's models: the light model (if any) then the profile's models in order; `active`
     /// is the one in use (shared with helpers).
@@ -1493,6 +1498,7 @@ impl AgentLoop<'_> {
                 idempotency_key: format!("{}:{call_id}", run.id),
                 cancel: self.cancel.clone(),
                 embedder: self.embedder.clone(),
+                envelope: self.envelope.clone(),
             };
             return match t.reconcile(ctx, args).await {
                 Ok(Some(out)) => {
@@ -1544,6 +1550,7 @@ impl AgentLoop<'_> {
             idempotency_key: format!("{}:{call_id}", run.id),
             cancel: self.cancel.clone(),
             embedder: self.embedder.clone(),
+            envelope: self.envelope.clone(),
         };
 
         if let Err(msg) = crate::tools::validate(&def, &args) {
@@ -1778,6 +1785,7 @@ impl AgentLoop<'_> {
             offered,
             history: vec![ChatMessage::text(Role::User, task)],
             embedder: self.embedder.clone(),
+            envelope: self.envelope,
             cancel: self.cancel,
             control_run: self.control_run,
             can_ask: false,

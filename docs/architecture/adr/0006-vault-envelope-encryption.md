@@ -42,3 +42,20 @@ Status: Accepted · Date: 2026-12-04
 - The interface masks values, hides revealed ones after 30 s, generates passwords with the
   platform CSPRNG (no look-alike characters, every class present, no modulo bias) and states
   plainly that the server can decrypt items: Bragnan is not zero-knowledge.
+
+## Secret broker (V-003)
+- The agent never receives a secret. `find_credentials` (sensitive: asks first by default) looks
+  up logins and API keys by site or name and returns opaque handles `vh_…` (32 random bytes).
+  Only their SHA-256 is stored (`secret_grants`, RLS per user).
+- A handle is bound to one run, one tool (`call_api`) and one site (the host and its subdomains),
+  lives 15 minutes (1 hour at most) and is revoked when the run finishes or is cancelled. Any
+  mismatch, an unknown, expired or revoked handle get the same refusal. Provider keys, connector
+  tokens and expired items are never handed out.
+- `call_api` (external, sensitive) resolves the handle just before one HTTPS request to a public
+  address through the egress guard (resolve-then-check, pinned addresses, no redirects), and
+  sends it as bearer, basic, a named header or a query parameter. Authorization and cookie headers
+  cannot be set by hand. Header values are marked sensitive; the answer is limited to 16 KiB,
+  framed as data, and every value of the credential (plain and Base64) is replaced with
+  `[secret]` in it and in any `Location`.
+- Each grant (`vault.grant`, actor `agent`) and each use (`vault.reveal`, reason
+  `broker:<tool>`) is in the item's history.

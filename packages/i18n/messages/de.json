@@ -1641,14 +1641,17 @@
         "update_fields": "Inhalt geändert",
         "share": "Geteilt",
         "unshare": "Zugriff entzogen",
-        "delete": "Gelöscht"
+        "delete": "Gelöscht",
+        "grant": "Dem Agenten überlassen"
       },
       "reasons": {
         "reveal": "angezeigt",
         "copy": "kopiert",
         "totp": "Einmalcode",
-        "edit": "bearbeitet"
-      }
+        "edit": "bearbeitet",
+        "broker": "genutzt von {tool}"
+      },
+      "agent": "Agent von {name}"
     }
   }
 }

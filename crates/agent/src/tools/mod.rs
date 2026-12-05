@@ -12,6 +12,7 @@
 
 pub mod automations;
 pub mod builtin;
+pub mod credentials;
 pub mod memory;
 pub mod tasks;
 
@@ -101,6 +102,8 @@ pub struct ToolCtx {
     pub cancel: CancellationToken,
     /// The instance's embedder for memory search, when vectors are available.
     pub embedder: Option<bragnan_memory::embed::SharedEmbedder>,
+    /// Opens vault items for the secret broker (never given to the model).
+    pub envelope: bragnan_vault::Envelope,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
@@ -215,6 +218,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
+            .chain(credentials::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -281,7 +285,11 @@ mod tests {
         let r = Registry::builtin();
         assert_eq!(
             r.defs().count(),
-            builtin::all().len() + memory::all().len() + tasks::all().len() + automations::all().len()
+            builtin::all().len()
+                + memory::all().len()
+                + tasks::all().len()
+                + automations::all().len()
+                + credentials::all().len()
         );
     }
 

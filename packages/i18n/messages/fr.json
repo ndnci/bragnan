@@ -1641,14 +1641,17 @@
         "update_fields": "Contenu modifié",
         "share": "Partagé",
         "unshare": "Accès retiré",
-        "delete": "Supprimé"
+        "delete": "Supprimé",
+        "grant": "Prêté à l’agent"
       },
       "reasons": {
         "reveal": "affiché",
         "copy": "copié",
         "totp": "code à usage unique",
-        "edit": "modifié"
-      }
+        "edit": "modifié",
+        "broker": "utilisé par {tool}"
+      },
+      "agent": "l’agent de {name}"
     }
   }
 }
