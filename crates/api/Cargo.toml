@@ -20,6 +20,7 @@ bragnan-db.workspace = true
 bragnan-queue.workspace = true
 bragnan-identity.workspace = true
 bragnan-agent.workspace = true
+bragnan-memory.workspace = true
 bragnan-vault.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true

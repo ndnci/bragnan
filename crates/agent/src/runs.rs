@@ -41,6 +41,8 @@ pub struct Run {
     pub plan: Option<serde_json::Value>,
     /// Why the loop stopped early (loop detected, step limit, budget...), when it did.
     pub stop_reason: Option<String>,
+    /// The context (topic) the run works in.
+    pub context_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -57,7 +59,7 @@ impl Run {
 
 const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
      tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
-     plan, stop_reason, created_at, started_at, finished_at";
+     plan, stop_reason, context_id, created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -66,11 +68,16 @@ pub struct Message {
     pub role: String,
     pub content: String,
     pub run_id: Option<Uuid>,
+    /// The context (topic) it was routed to.
+    pub context_id: Option<Uuid>,
+    /// Written in private mode: not remembered, deleted after a day.
+    pub ephemeral: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
 
-const MESSAGE_COLUMNS: &str = "id, conversation_id, role::text AS role, content, run_id, created_at";
+const MESSAGE_COLUMNS: &str =
+    "id, conversation_id, role::text AS role, content, run_id, context_id, ephemeral, created_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Conversation {
@@ -89,6 +96,8 @@ pub struct StartRun {
     pub conversation_id: Option<Uuid>,
     /// Force a new conversation (the composer's "new topic").
     pub new_topic: bool,
+    /// Work in this context (the user picked a topic); otherwise the router decides.
+    pub context_id: Option<Uuid>,
 }
 
 /// Payload of the `agent.run` job.
@@ -188,8 +197,23 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let message_id = new_id();
     let run_id = new_id();
+    if let Some(c) = input.context_id {
+        let ok: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM contexts WHERE id = $1 AND user_id = $2 AND merged_into IS NULL)",
+        )
+        .bind(c)
+        .bind(scope.user_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        if !ok {
+            return Err(Error::field("context_id", "invalid"));
+        }
+    }
+    // In private mode the message is ephemeral: never remembered, deleted after a day.
     sqlx::query(
-        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content) VALUES ($1, $2, $3, $4, 'user', $5)",
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, ephemeral)
+         VALUES ($1, $2, $3, $4, 'user', $5, (SELECT private_mode FROM users WHERE id = $4))",
     )
     .bind(message_id)
     .bind(scope.tenant_id)
@@ -200,8 +224,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .await
     .map_err(db_err)?;
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING {RUN_COLUMNS}"
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -210,6 +234,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(agent_id)
     .bind(conversation_id)
     .bind(message_id)
+    .bind(input.context_id)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -667,8 +692,11 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
     let mut tx = db.scoped(scope).await?;
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id)
-         VALUES ($1, $2, $3, $4, 'agent', $5, $6) RETURNING {MESSAGE_COLUMNS}"
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id, context_id, ephemeral)
+         SELECT $1, $2, $3, $4, 'agent', $5, $6, r.context_id,
+                coalesce((SELECT ephemeral FROM messages i WHERE i.id = r.input_message_id), u.private_mode)
+         FROM runs r JOIN users u ON u.id = r.user_id WHERE r.id = $6
+         RETURNING {MESSAGE_COLUMNS}"
     )))
     .bind(new_id())
     .bind(scope.tenant_id)

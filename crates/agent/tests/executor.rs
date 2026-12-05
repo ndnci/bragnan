@@ -103,6 +103,11 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
         &env(),
         Mode::Test,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Test,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         &job,
         &CancellationToken::new(),
     )
@@ -123,6 +128,7 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
         vec![
             "run.status",
             "run.status",
+            "context.routed",
             "step.created",
             "usage",
             "step.updated",
@@ -138,6 +144,11 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
         &env(),
         Mode::Production,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Production,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         &job,
         &CancellationToken::new(),
     )
@@ -191,6 +202,11 @@ async fn configured_provider_streams_with_decrypted_key() {
         &env(),
         Mode::Production,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Production,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         &job,
         &CancellationToken::new(),
     )
@@ -236,6 +252,11 @@ async fn cancellation_mid_stream_keeps_partial_answer() {
             &env(),
             Mode::Production,
             &Registry::builtin(),
+            &bragnan_agent::memory::Embedders::new(
+                env(),
+                Mode::Production,
+                std::env::temp_dir().join("bragnan-no-models"),
+            ),
             &job2,
             &CancellationToken::new(),
         )
@@ -479,6 +500,11 @@ async fn run_once(db: &Db, job: &RunJob) {
         &env(),
         Mode::Test,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Test,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         job,
         &CancellationToken::new(),
     )
@@ -894,6 +920,11 @@ async fn repeated_identical_calls_stop_the_loop_with_an_honest_summary() {
         &env(),
         Mode::Production,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Production,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         &job,
         &CancellationToken::new(),
     )

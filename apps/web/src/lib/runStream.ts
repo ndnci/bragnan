@@ -46,6 +46,23 @@ export interface BudgetNotice {
   period: string;
 }
 
+export interface RoutedContext {
+  id: string;
+  title: string;
+  /** The context was created for this message. */
+  created: boolean;
+  /** How it was chosen (`explicit`, `pinned`, `mention`, `continuation`, `similar`, `recent`, `new`...). */
+  decision: string;
+}
+
+export interface UsedMemory {
+  kind: "memory" | "chunk";
+  id: string;
+  snippet: string;
+  status: string;
+  sourceTitle: string | null;
+}
+
 export interface RunView {
   phase: RunPhase;
   pauseRequested: boolean;
@@ -66,6 +83,8 @@ export interface RunView {
   estimated: boolean;
   fallbacks: ModelFallback[];
   budgets: BudgetNotice[];
+  context: RoutedContext | null;
+  memory: UsedMemory[];
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -93,6 +112,8 @@ export function useRunStream(runId: string): RunView {
     estimated: false,
     fallbacks: [],
     budgets: [],
+    context: null,
+    memory: [],
   });
   const setPresence = useUi((s) => s.setPresence);
 
@@ -244,6 +265,44 @@ export function useRunStream(runId: string): RunView {
             period: p.budget?.period ?? "total",
           },
         ],
+      }));
+    });
+    source.addEventListener("context.routed", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        context_id?: string;
+        title?: string;
+        created?: boolean;
+        decision?: string;
+      };
+      setView((v) => ({
+        ...v,
+        context: {
+          id: p.context_id ?? "",
+          title: p.title ?? "",
+          created: !!p.created,
+          decision: p.decision ?? "",
+        },
+      }));
+    });
+    source.addEventListener("memory.used", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+        items?: {
+          kind?: string;
+          id?: string;
+          snippet?: string;
+          status?: string;
+          source_title?: string | null;
+        }[];
+      };
+      setView((v) => ({
+        ...v,
+        memory: (p.items ?? []).map((i) => ({
+          kind: i.kind === "chunk" ? "chunk" : "memory",
+          id: i.id ?? "",
+          snippet: i.snippet ?? "",
+          status: i.status ?? "",
+          sourceTitle: i.source_title ?? null,
+        })),
       }));
     });
     source.addEventListener("run.status", (e) => {

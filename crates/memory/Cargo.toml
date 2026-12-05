@@ -1,0 +1,42 @@
+[package]
+name = "bragnan-memory"
+description = "Memory, contexts and retrieval: the context router, memory items, ingestion, embeddings and hybrid search."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Local multilingual embeddings on the CPU (ONNX Runtime loaded at run time, model files on disk).
+local-embeddings = ["dep:fastembed", "dep:tokenizers"]
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-providers.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+time.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+tokio.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+html2text = "0.17"
+mail-parser = "1.0"
+pdf-extract = "0.12"
+unicode-segmentation = "1.13"
+fastembed = { version = "7.8", default-features = false, features = ["ort-load-dynamic"], optional = true }
+# fastembed leaves the tokenizer regex engine to the application: the pure-Rust one.
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"], optional = true }
+
+[dev-dependencies]
+tokio.workspace = true
+serde_json.workspace = true

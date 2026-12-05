@@ -36,6 +36,11 @@ enum Command {
         #[command(subcommand)]
         action: VaultAction,
     },
+    /// Local embedding models (semantic memory search)
+    Embeddings {
+        #[command(subcommand)]
+        action: EmbeddingsAction,
+    },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
     /// Check that the API answers its readiness probe
@@ -69,6 +74,198 @@ enum VaultAction {
 }
 
 #[derive(Subcommand)]
+enum EmbeddingsAction {
+    /// Show the embedding settings, the installed models and how much is indexed
+    Status,
+    /// Install a local model from a directory holding its ONNX export (nothing is downloaded)
+    Install {
+        /// Directory with model.onnx, tokenizer.json, config.json, special_tokens_map.json and
+        /// tokenizer_config.json
+        #[arg(long)]
+        from: std::path::PathBuf,
+        /// Name of the model on this instance
+        #[arg(long, default_value = "multilingual-e5-small")]
+        name: String,
+        /// Version recorded with every vector (change it when the files change)
+        #[arg(long, default_value = "1")]
+        version: String,
+        /// Also make it the instance's embedding model
+        #[arg(long)]
+        activate: bool,
+    },
+    /// Use an installed local model (vectors are rebuilt in the background; search switches when done)
+    Use { name: String },
+    /// Turn embeddings off (search uses words only)
+    Off,
+    /// Queue a catch-up of missing vectors now
+    Reindex,
+}
+
+/// Files of a local model, as produced by an ONNX export of a sentence-embedding model.
+const MODEL_FILES: [&str; 5] = [
+    "model.onnx",
+    "tokenizer.json",
+    "config.json",
+    "special_tokens_map.json",
+    "tokenizer_config.json",
+];
+
+fn valid_model_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= 100
+        && !name.starts_with('.')
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+}
+
+fn sha256_file(path: &std::path::Path) -> anyhow::Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+    let mut f = std::fs::File::open(path)?;
+    let mut h = Sha256::new();
+    let mut buf = vec![0u8; 1 << 16];
+    loop {
+        let n = f.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        h.update(&buf[..n]);
+    }
+    Ok(h.finalize().iter().map(|b| format!("{b:02x}")).collect())
+}
+
+async fn queue_sweep(db: Db) -> anyhow::Result<()> {
+    let job = bragnan_queue::NewJob::new("memory", "memory.sweep", serde_json::json!({}))
+        .idempotency_key(format!("memory.sweep:cli:{}", bragnan_core::ids::new_id()))
+        .max_attempts(2);
+    bragnan_queue::Queue::new(db).enqueue(job).await?;
+    Ok(())
+}
+
+async fn set_local_model(db: &Db, name: Option<&str>) -> anyhow::Result<()> {
+    let (mode, model) = match name {
+        Some(n) => ("local", Some(n)),
+        None => ("off", None),
+    };
+    bragnan_db::sqlx::query(
+        "UPDATE instance_settings SET embedding_mode = $1, embedding_model = $2, embedding_provider_id = NULL",
+    )
+    .bind(mode)
+    .bind(model)
+    .execute(db.system())
+    .await?;
+    Ok(())
+}
+
+async fn embeddings(action: EmbeddingsAction) -> anyhow::Result<()> {
+    let (cfg, db) = connect().await?;
+    let dir = cfg.storage_dir.join("models").join("embeddings");
+    match action {
+        EmbeddingsAction::Status => {
+            let (mode, model, active): (String, Option<String>, Option<String>) = bragnan_db::sqlx::query_as(
+                "SELECT embedding_mode, embedding_model, embedding_active FROM instance_settings LIMIT 1",
+            )
+            .fetch_one(db.system())
+            .await?;
+            println!("mode:   {mode}");
+            println!("model:  {}", model.as_deref().unwrap_or("(default)"));
+            println!(
+                "active: {}",
+                active.as_deref().unwrap_or("none (search uses words only)")
+            );
+            if let Some(a) = &active {
+                let (done, total) = bragnan_memory::embed::coverage(db.system(), a).await?;
+                println!("indexed: {done} of {total} texts");
+            }
+            println!("installed in {}:", dir.display());
+            let mut found = false;
+            if let Ok(entries) = std::fs::read_dir(&dir) {
+                for e in entries.flatten() {
+                    let p = e.path();
+                    if p.join("model.onnx").is_file() {
+                        found = true;
+                        let version = std::fs::read_to_string(p.join("VERSION")).unwrap_or_default();
+                        println!(
+                            "  {} (version {})",
+                            e.file_name().to_string_lossy(),
+                            version.trim()
+                        );
+                    }
+                }
+            }
+            if !found {
+                println!("  none");
+            }
+            if !cfg!(feature = "local-embeddings") {
+                println!(
+                    "note: this build was made without the local-embeddings feature; the worker must have it"
+                );
+            }
+        }
+        EmbeddingsAction::Install {
+            from,
+            name,
+            version,
+            activate,
+        } => {
+            if !valid_model_name(&name) {
+                bail!("invalid model name: use letters, digits, '-', '_' and '.'");
+            }
+            if version.trim().is_empty() || version.len() > 50 {
+                bail!("invalid version");
+            }
+            for f in MODEL_FILES {
+                if !from.join(f).is_file() {
+                    bail!("{} is missing {f}", from.display());
+                }
+            }
+            let target = dir.join(&name);
+            let staging = dir.join(format!(".{name}.installing"));
+            let _ = std::fs::remove_dir_all(&staging);
+            std::fs::create_dir_all(&staging).context("cannot create the model directory")?;
+            let mut manifest = String::new();
+            for f in MODEL_FILES {
+                std::fs::copy(from.join(f), staging.join(f)).with_context(|| format!("cannot copy {f}"))?;
+                manifest.push_str(&format!("{}  {f}\n", sha256_file(&staging.join(f))?));
+            }
+            std::fs::write(staging.join("VERSION"), format!("{}\n", version.trim()))?;
+            std::fs::write(staging.join("SHA256SUMS"), manifest)?;
+            // Replace atomically: the worker never sees a half-copied model.
+            let _ = std::fs::remove_dir_all(&target);
+            std::fs::rename(&staging, &target).context("cannot move the model into place")?;
+            println!(
+                "installed {name} (version {}) in {}",
+                version.trim(),
+                target.display()
+            );
+            if activate {
+                set_local_model(&db, Some(&name)).await?;
+                queue_sweep(db).await?;
+                println!("now the instance's embedding model; vectors are being rebuilt in the background");
+            }
+        }
+        EmbeddingsAction::Use { name } => {
+            if !valid_model_name(&name) || !dir.join(&name).join("model.onnx").is_file() {
+                bail!("{name} is not installed (see `bragnan embeddings status`)");
+            }
+            set_local_model(&db, Some(&name)).await?;
+            queue_sweep(db).await?;
+            println!("using {name}; search switches to it once every text has a vector");
+        }
+        EmbeddingsAction::Off => {
+            set_local_model(&db, None).await?;
+            println!("embeddings turned off; search uses words only");
+        }
+        EmbeddingsAction::Reindex => {
+            queue_sweep(db).await?;
+            println!("catch-up queued; the worker computes missing vectors in the background");
+        }
+    }
+    Ok(())
+}
+
+#[derive(Subcommand)]
 enum DemoAction {
     /// Create a fictional demo administrator (only in demo/test mode)
     Seed {
@@ -87,6 +284,7 @@ async fn main() -> anyhow::Result<()> {
     let _ = dotenvy::dotenv();
     let cli = Cli::parse();
     match cli.command {
+        Command::Embeddings { action } => embeddings(action).await?,
         Command::Openapi => {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);
         }

@@ -136,7 +136,8 @@
       "sessions": "Devices",
       "models": "Models",
       "permissions": "Permissions",
-      "budgets": "Usage & budgets"
+      "budgets": "Usage & budgets",
+      "memory": "Memory"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -342,6 +343,32 @@
       "notePlaceholder": "e.g. provider price page, checked today",
       "help": "A new price applies from its date; older usage keeps the price it had.",
       "save": "Add price"
+    },
+    "embeddings": {
+      "title": "Semantic search",
+      "adminOnly": "Only an administrator can change how memory search works.",
+      "intro": "Embeddings let memory search understand meaning, not just words. A local model keeps your text on this server.",
+      "state": "Model in use:",
+      "unavailable": "None (words only)",
+      "local": "On this server",
+      "remote": "Remote",
+      "active": "Search uses it.",
+      "switching": "Indexing; search switches to it when done.",
+      "coverage": "Indexing progress",
+      "covered": "{done} of {total} texts indexed",
+      "modes": {
+        "local": "Local model",
+        "provider": "A provider",
+        "off": "Words only"
+      },
+      "localModel": "Installed model",
+      "noneInstalled": "No local model is installed. An administrator installs one on the server with `bragnan embeddings install`.",
+      "installHelp": "Models are installed on the server with `bragnan embeddings install`.",
+      "provider": "Shared provider",
+      "model": "Embedding model",
+      "allowRemote": "Allow sending private text to this provider",
+      "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
+      "save": "Save"
     }
   },
   "guide": {
@@ -396,7 +423,9 @@
       "not_allowed": "Not allowed.",
       "object_required": "Must be an object.",
       "self": "You cannot do this to yourself.",
-      "shared_only": "Only shared providers can be used here."
+      "shared_only": "Only shared providers can be used here.",
+      "mismatch": "This does not match.",
+      "count": "Wrong number of items."
     }
   },
   "run": {
@@ -460,6 +489,218 @@
       "total": "total"
     },
     "costUnknown": "cost unknown",
-    "estimated": "estimated"
+    "estimated": "estimated",
+    "topic": "Topic: {title}",
+    "topicNew": "New topic: {title}",
+    "memoryUsed": "{count, plural, one {used # memory} other {used # memories}}",
+    "fromDocument": "from “{title}”",
+    "memoryStatus": {
+      "confirmed": "confirmed",
+      "inferred": "inferred",
+      "hypothesis": "guess"
+    }
+  },
+  "memory": {
+    "tabs": {
+      "memories": "Memories",
+      "topics": "Topics",
+      "documents": "Documents",
+      "graph": "Graph",
+      "people": "People"
+    },
+    "counts": {
+      "items": "{count, plural, one {# memory} other {# memories}}",
+      "topics": "{count, plural, one {# topic} other {# topics}}",
+      "documents": "{count, plural, one {# document} other {# documents}}",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "review": "{count, plural, one {# to review} other {# to review}}"
+    },
+    "search": {
+      "hybrid": "Search by meaning and words",
+      "lexical": "Search by words"
+    },
+    "private": {
+      "label": "Private mode",
+      "on": "Nothing is remembered; messages are deleted after a day.",
+      "off": "Your agent learns from your conversations."
+    },
+    "memories": {
+      "title": "What your agent knows",
+      "intro": "Everything it remembers, where it comes from and how sure it is. You can correct or forget anything.",
+      "search": "Search memory and documents",
+      "searchPlaceholder": "e.g. where does Anna work?",
+      "searchButton": "Search",
+      "all": "All",
+      "review": "To review",
+      "layer": "Kind",
+      "allLayers": "All kinds",
+      "nothingToReview": "Nothing to review: no contradictions or unverified guesses.",
+      "none": "Nothing remembered yet. Tell your agent about yourself, or add a memory below.",
+      "noResults": "Nothing matches.",
+      "results": "Search results",
+      "fromDocument": "From “{title}”",
+      "why": "Why does it know this?",
+      "content": "Text",
+      "version": "version {n}",
+      "shared": "Shared",
+      "conflict": "This contradicts something your agent knew. Which is right?",
+      "keepThis": "Keep this one",
+      "keepOld": "Keep the previous one"
+    },
+    "statuses": {
+      "confirmed": "Confirmed",
+      "inferred": "Inferred",
+      "hypothesis": "Guess"
+    },
+    "layers": {
+      "profile": "About you",
+      "episodic": "Event",
+      "semantic": "Fact",
+      "procedural": "How-to"
+    },
+    "authors": {
+      "user": "Added by you",
+      "agent": "Learned by your agent",
+      "document": "From a document",
+      "import": "Imported"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "edit": "Edit",
+      "forget": "Forget"
+    },
+    "why": {
+      "title": "Where this comes from",
+      "status": "Status",
+      "author": "Origin",
+      "observed": "Learned",
+      "lastUsed": "Last used",
+      "about": "About",
+      "fromMessage": "From your message",
+      "fromDocument": "From “{title}”",
+      "history": "History"
+    },
+    "add": {
+      "title": "Add a memory",
+      "intro": "Something your agent should always keep in mind. What you add yourself is confirmed.",
+      "content": "Memory",
+      "placeholder": "I prefer short answers in the morning.",
+      "submit": "Remember"
+    },
+    "outcomes": {
+      "created": "Remembered.",
+      "duplicate": "Already known.",
+      "superseded": "Updated; the previous version is kept as history.",
+      "conflict": "Saved; it contradicts something else, see “To review”.",
+      "forgotten": "You asked to forget this earlier, so it was not learned again.",
+      "private": "Private mode is on: nothing new is remembered."
+    },
+    "export": "Export",
+    "import": "Import",
+    "imported": "{count, plural, one {# memory imported} other {# memories imported}}",
+    "importInvalid": "This file is not a Bragnan memory export.",
+    "forgetAll": {
+      "title": "Forget everything",
+      "intro": "Deletes all your memories, topics, documents and people cards. Your conversations stay. This cannot be undone.",
+      "phrase": "forget everything",
+      "type": "Type “{phrase}” to confirm",
+      "button": "Forget everything",
+      "done": "Everything was forgotten."
+    },
+    "topics": {
+      "title": "Topics",
+      "intro": "Your agent files each message under a topic so it brings back the right context. Rename, pin, merge or split them.",
+      "showArchived": "Show archived",
+      "none": "No topics yet: they appear as you talk with your agent.",
+      "new": "New topic",
+      "create": "Create",
+      "rename": "Rename",
+      "messages": "{count, plural, one {# message} other {# messages}}",
+      "memories": "{count, plural, one {# memory} other {# memories}}",
+      "pinned": "Pinned",
+      "pin": "Pin to this conversation",
+      "unpin": "Unpin",
+      "archive": "Archive",
+      "unarchive": "Restore",
+      "noMessages": "No messages in this topic.",
+      "you": "You",
+      "agent": "Agent",
+      "splitTitle": "New topic for the selected messages",
+      "split": "{count, plural, one {Move # message} other {Move # messages}}",
+      "mergeInto": "Merge into",
+      "merge": "Merge"
+    },
+    "documents": {
+      "title": "Documents",
+      "intro": "Text, Markdown, web pages, emails and PDFs your agent can search and quote. Up to 25 MB each.",
+      "tooLarge": "This file is larger than 25 MB.",
+      "queued": "Added; it is being read now.",
+      "unchanged": "This document was already added.",
+      "upload": "Add a document",
+      "none": "No documents yet.",
+      "statuses": {
+        "pending": "Reading…",
+        "indexed": "Ready",
+        "failed": "Could not be read"
+      },
+      "passages": "{count, plural, one {# passage} other {# passages}}",
+      "share": "Share",
+      "passagesButton": "Show passages",
+      "download": "Download the original"
+    },
+    "notes": {
+      "title": "Write a note",
+      "intro": "A note is a small document: your agent can search and quote it.",
+      "name": "Title",
+      "text": "Note (Markdown)",
+      "save": "Save note"
+    },
+    "graph": {
+      "title": "Knowledge graph",
+      "intro": "People, projects, places and documents your agent knows, and how they connect. This is your knowledge, not the model's internals.",
+      "whole": "Whole graph",
+      "filter": "Show only",
+      "empty": "Nothing to show yet.",
+      "explore": "Explore {name}",
+      "selected": "{name} · {kind}. Its direct connections are shown.",
+      "hint": "Select a node to see what connects to it.",
+      "hidden": "{count, plural, one {# more not shown.} other {# more not shown.}}"
+    },
+    "kinds": {
+      "person": "People",
+      "project": "Projects",
+      "topic": "Topics",
+      "organization": "Organizations",
+      "place": "Places",
+      "event": "Events",
+      "document": "Documents",
+      "context": "Conversations",
+      "thing": "Other"
+    },
+    "people": {
+      "title": "People",
+      "intro": "The people you mention. What you confirm yourself is never overwritten by your agent.",
+      "add": "Add a person",
+      "search": "Search people",
+      "none": "No one yet.",
+      "age": "{age} years old",
+      "mentions": "{count, plural, one {mentioned once} other {mentioned # times}}",
+      "fromAgent": "Partly learned",
+      "name": "Name",
+      "relationship": "Relationship",
+      "nickname": "Nickname",
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "notes": "Notes",
+      "remind": "Remind me before their birthday",
+      "birthdays": "Upcoming birthdays",
+      "turns": "turns {age}",
+      "duplicates": "Possible duplicates",
+      "duplicatesIntro": "These cards may be the same person. Merging keeps the card you choose and moves everything to it.",
+      "keep": "Keep “{name}”"
+    }
   }
 }

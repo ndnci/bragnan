@@ -11,6 +11,7 @@
 //! is never retried automatically.
 
 pub mod builtin;
+pub mod memory;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -93,6 +94,8 @@ pub struct ToolCtx {
     /// Stable across retries of the same call: `run_id:call_id`.
     pub idempotency_key: String,
     pub cancel: CancellationToken,
+    /// The instance's embedder for memory search, when vectors are available.
+    pub embedder: Option<bragnan_memory::embed::SharedEmbedder>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
@@ -196,7 +199,7 @@ impl Registry {
     /// The built-in tools.
     pub fn builtin() -> Self {
         let mut r = Self::default();
-        for t in builtin::all() {
+        for t in builtin::all().into_iter().chain(memory::all()) {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
                 tracing::error!(error = %e, "built-in tool rejected");
@@ -259,7 +262,7 @@ mod tests {
     #[test]
     fn builtins_register_cleanly() {
         let r = Registry::builtin();
-        assert_eq!(r.defs().count(), builtin::all().len());
+        assert_eq!(r.defs().count(), builtin::all().len() + memory::all().len());
     }
 
     #[test]

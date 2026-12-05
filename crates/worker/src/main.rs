@@ -4,11 +4,25 @@ use anyhow::Context;
 use bragnan_core::config::Config;
 use bragnan_db::Db;
 use bragnan_queue::{Queue, Worker, WorkerConfig};
-use bragnan_worker::{DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, run_maintenance_schedule};
+use bragnan_worker::{DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule};
 use tokio_util::sync::CancellationToken;
 
-#[tokio::main]
-async fn main() -> anyhow::Result<()> {
+fn main() -> anyhow::Result<std::process::ExitCode> {
+    // Isolated document extraction (see memory_jobs): no configuration, no runtime, no database.
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("extract") {
+        return Ok(bragnan_worker::memory_jobs::extract_main(
+            args.get(2).map(String::as_str).unwrap_or(""),
+        ));
+    }
+    tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()?
+        .block_on(serve())?;
+    Ok(std::process::ExitCode::SUCCESS)
+}
+
+async fn serve() -> anyhow::Result<()> {
     let _ = dotenvy::dotenv();
     let cfg = Config::from_env().context("invalid configuration")?;
     bragnan_core::telemetry::init(cfg.log_format);
@@ -21,6 +35,11 @@ async fn main() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     let queue = Queue::new(db);
+    let embedders = bragnan_agent::memory::Embedders::new(
+        envelope.clone(),
+        cfg.mode,
+        cfg.storage_dir.join("models").join("embeddings"),
+    );
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
@@ -32,6 +51,7 @@ async fn main() -> anyhow::Result<()> {
                 bragnan_agent::RUN_QUEUE.into(),
                 DEFAULT_QUEUE.into(),
                 MAINTENANCE_QUEUE.into(),
+                bragnan_agent::memory::MEMORY_QUEUE.into(),
             ],
         ),
     )
@@ -39,10 +59,18 @@ async fn main() -> anyhow::Result<()> {
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),
     })
+    .register(memory_jobs::Ingest)
+    .register(memory_jobs::Embed {
+        embedders: embedders.clone(),
+    })
+    .register(memory_jobs::Sweep {
+        embedders: embedders.clone(),
+    })
     .register(bragnan_agent::executor::RunExecutor {
         envelope,
         mode: cfg.mode,
         tools: bragnan_agent::tools::Registry::builtin(),
+        embedders,
     })
     .register(bragnan_agent::approvals::ExpireApprovals);
 

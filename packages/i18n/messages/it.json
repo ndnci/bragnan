@@ -136,7 +136,8 @@
       "sessions": "Dispositivi",
       "models": "Modelli",
       "permissions": "Permessi",
-      "budgets": "Uso e budget"
+      "budgets": "Uso e budget",
+      "memory": "Memoria"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -342,6 +343,32 @@
       "notePlaceholder": "es. pagina prezzi del fornitore, verificata oggi",
       "help": "Un nuovo prezzo vale dalla sua data; i consumi precedenti mantengono il loro prezzo.",
       "save": "Aggiungi prezzo"
+    },
+    "embeddings": {
+      "title": "Ricerca semantica",
+      "adminOnly": "Solo un amministratore può cambiare il funzionamento della ricerca in memoria.",
+      "intro": "Gli embedding permettono alla ricerca di capire il significato, non solo le parole. Un modello locale mantiene i tuoi testi su questo server.",
+      "state": "Modello in uso:",
+      "unavailable": "Nessuno (solo parole)",
+      "local": "Su questo server",
+      "remote": "Remoto",
+      "active": "La ricerca lo usa.",
+      "switching": "Indicizzazione in corso; la ricerca passerà a questo modello alla fine.",
+      "coverage": "Avanzamento dell'indicizzazione",
+      "covered": "{done} testi indicizzati su {total}",
+      "modes": {
+        "local": "Modello locale",
+        "provider": "Un fornitore",
+        "off": "Solo parole"
+      },
+      "localModel": "Modello installato",
+      "noneInstalled": "Nessun modello locale installato. Un amministratore lo installa sul server con `bragnan embeddings install`.",
+      "installHelp": "I modelli si installano sul server con `bragnan embeddings install`.",
+      "provider": "Fornitore condiviso",
+      "model": "Modello di embedding",
+      "allowRemote": "Consenti l'invio di testi privati a questo fornitore",
+      "allowRemoteHelp": "Necessario per fornitori fuori dalla tua rete. I tuoi ricordi e documenti lascerebbero questo server.",
+      "save": "Salva"
     }
   },
   "guide": {
@@ -396,7 +423,9 @@
       "not_allowed": "Non consentito.",
       "object_required": "Deve essere un oggetto.",
       "self": "Non puoi farlo su te stesso.",
-      "shared_only": "Qui si possono usare solo fornitori condivisi."
+      "shared_only": "Qui si possono usare solo fornitori condivisi.",
+      "mismatch": "Non corrisponde.",
+      "count": "Numero di elementi errato."
     }
   },
   "run": {
@@ -460,6 +489,218 @@
       "total": "totale"
     },
     "costUnknown": "costo sconosciuto",
-    "estimated": "stimato"
+    "estimated": "stimato",
+    "topic": "Argomento: {title}",
+    "topicNew": "Nuovo argomento: {title}",
+    "memoryUsed": "{count, plural, one {# ricordo usato} other {# ricordi usati}}",
+    "fromDocument": "da «{title}»",
+    "memoryStatus": {
+      "confirmed": "confermato",
+      "inferred": "dedotto",
+      "hypothesis": "supposizione"
+    }
+  },
+  "memory": {
+    "tabs": {
+      "memories": "Ricordi",
+      "topics": "Argomenti",
+      "documents": "Documenti",
+      "graph": "Grafo",
+      "people": "Persone"
+    },
+    "counts": {
+      "items": "{count, plural, one {# ricordo} other {# ricordi}}",
+      "topics": "{count, plural, one {# argomento} other {# argomenti}}",
+      "documents": "{count, plural, one {# documento} other {# documenti}}",
+      "people": "{count, plural, one {# persona} other {# persone}}",
+      "review": "{count, plural, one {# da verificare} other {# da verificare}}"
+    },
+    "search": {
+      "hybrid": "Ricerca per significato e parole",
+      "lexical": "Ricerca per parole"
+    },
+    "private": {
+      "label": "Modalità privata",
+      "on": "Non viene ricordato nulla; i messaggi vengono eliminati dopo un giorno.",
+      "off": "Il tuo agente impara dalle tue conversazioni."
+    },
+    "memories": {
+      "title": "Cosa sa il tuo agente",
+      "intro": "Tutto ciò che ricorda, da dove viene e quanto ne è sicuro. Puoi correggere o dimenticare qualsiasi cosa.",
+      "search": "Cerca nella memoria e nei documenti",
+      "searchPlaceholder": "es. dove lavora Anna?",
+      "searchButton": "Cerca",
+      "all": "Tutto",
+      "review": "Da verificare",
+      "layer": "Tipo",
+      "allLayers": "Tutti i tipi",
+      "nothingToReview": "Niente da verificare: nessuna contraddizione o supposizione.",
+      "none": "Ancora nessun ricordo. Parla di te al tuo agente o aggiungi un ricordo qui sotto.",
+      "noResults": "Nessun risultato.",
+      "results": "Risultati",
+      "fromDocument": "Da «{title}»",
+      "why": "Perché lo sa?",
+      "content": "Testo",
+      "version": "versione {n}",
+      "shared": "Condiviso",
+      "conflict": "Questo contraddice ciò che sapeva il tuo agente. Quale è giusto?",
+      "keepThis": "Tieni questo",
+      "keepOld": "Tieni il precedente"
+    },
+    "statuses": {
+      "confirmed": "Confermato",
+      "inferred": "Dedotto",
+      "hypothesis": "Supposizione"
+    },
+    "layers": {
+      "profile": "Su di te",
+      "episodic": "Evento",
+      "semantic": "Fatto",
+      "procedural": "Procedura"
+    },
+    "authors": {
+      "user": "Aggiunto da te",
+      "agent": "Appreso dal tuo agente",
+      "document": "Da un documento",
+      "import": "Importato"
+    },
+    "actions": {
+      "save": "Salva",
+      "cancel": "Annulla",
+      "confirm": "Conferma",
+      "edit": "Modifica",
+      "forget": "Dimentica"
+    },
+    "why": {
+      "title": "Da dove viene",
+      "status": "Stato",
+      "author": "Origine",
+      "observed": "Appreso il",
+      "lastUsed": "Ultimo utilizzo",
+      "about": "Riguarda",
+      "fromMessage": "Dal tuo messaggio",
+      "fromDocument": "Da «{title}»",
+      "history": "Cronologia"
+    },
+    "add": {
+      "title": "Aggiungi un ricordo",
+      "intro": "Qualcosa che il tuo agente deve sempre tenere a mente. Ciò che aggiungi tu è confermato.",
+      "content": "Ricordo",
+      "placeholder": "Al mattino preferisco risposte brevi.",
+      "submit": "Ricorda"
+    },
+    "outcomes": {
+      "created": "Ricordato.",
+      "duplicate": "Già noto.",
+      "superseded": "Aggiornato; la versione precedente resta nella cronologia.",
+      "conflict": "Salvato; ne contraddice un altro, vedi «Da verificare».",
+      "forgotten": "Avevi chiesto di dimenticarlo, quindi non è stato riappreso.",
+      "private": "La modalità privata è attiva: non viene ricordato nulla di nuovo."
+    },
+    "export": "Esporta",
+    "import": "Importa",
+    "imported": "{count, plural, one {# ricordo importato} other {# ricordi importati}}",
+    "importInvalid": "Questo file non è un'esportazione della memoria di Bragnan.",
+    "forgetAll": {
+      "title": "Dimentica tutto",
+      "intro": "Elimina tutti i tuoi ricordi, argomenti, documenti e schede delle persone. Le conversazioni restano. Non si può annullare.",
+      "phrase": "dimentica tutto",
+      "type": "Scrivi «{phrase}» per confermare",
+      "button": "Dimentica tutto",
+      "done": "È stato dimenticato tutto."
+    },
+    "topics": {
+      "title": "Argomenti",
+      "intro": "Il tuo agente classifica ogni messaggio in un argomento per recuperare il contesto giusto. Rinominali, fissali, uniscili o dividili.",
+      "showArchived": "Mostra archiviati",
+      "none": "Ancora nessun argomento: compaiono man mano che parli con il tuo agente.",
+      "new": "Nuovo argomento",
+      "create": "Crea",
+      "rename": "Rinomina",
+      "messages": "{count, plural, one {# messaggio} other {# messaggi}}",
+      "memories": "{count, plural, one {# ricordo} other {# ricordi}}",
+      "pinned": "Fissato",
+      "pin": "Fissa a questa conversazione",
+      "unpin": "Sblocca",
+      "archive": "Archivia",
+      "unarchive": "Ripristina",
+      "noMessages": "Nessun messaggio in questo argomento.",
+      "you": "Tu",
+      "agent": "Agente",
+      "splitTitle": "Nuovo argomento per i messaggi scelti",
+      "split": "{count, plural, one {Sposta # messaggio} other {Sposta # messaggi}}",
+      "mergeInto": "Unisci in",
+      "merge": "Unisci"
+    },
+    "documents": {
+      "title": "Documenti",
+      "intro": "Testi, Markdown, pagine web, email e PDF che il tuo agente può cercare e citare. Massimo 25 MB ciascuno.",
+      "tooLarge": "Questo file supera i 25 MB.",
+      "queued": "Aggiunto; lettura in corso.",
+      "unchanged": "Questo documento era già stato aggiunto.",
+      "upload": "Aggiungi un documento",
+      "none": "Ancora nessun documento.",
+      "statuses": {
+        "pending": "Lettura…",
+        "indexed": "Pronto",
+        "failed": "Illeggibile"
+      },
+      "passages": "{count, plural, one {# passaggio} other {# passaggi}}",
+      "share": "Condividi",
+      "passagesButton": "Mostra i passaggi",
+      "download": "Scarica l'originale"
+    },
+    "notes": {
+      "title": "Scrivi una nota",
+      "intro": "Una nota è un piccolo documento: il tuo agente può cercarla e citarla.",
+      "name": "Titolo",
+      "text": "Nota (Markdown)",
+      "save": "Salva la nota"
+    },
+    "graph": {
+      "title": "Grafo della conoscenza",
+      "intro": "Persone, progetti, luoghi e documenti che il tuo agente conosce, e come sono collegati. È la tua conoscenza, non il funzionamento interno del modello.",
+      "whole": "Grafo completo",
+      "filter": "Mostra solo",
+      "empty": "Ancora niente da mostrare.",
+      "explore": "Esplora {name}",
+      "selected": "{name} · {kind}. Sono mostrati i collegamenti diretti.",
+      "hint": "Scegli un nodo per vedere cosa vi è collegato.",
+      "hidden": "{count, plural, one {# altro non mostrato.} other {# altri non mostrati.}}"
+    },
+    "kinds": {
+      "person": "Persone",
+      "project": "Progetti",
+      "topic": "Temi",
+      "organization": "Organizzazioni",
+      "place": "Luoghi",
+      "event": "Eventi",
+      "document": "Documenti",
+      "context": "Conversazioni",
+      "thing": "Altro"
+    },
+    "people": {
+      "title": "Persone",
+      "intro": "Le persone di cui parli. Ciò che confermi tu non viene mai sovrascritto dal tuo agente.",
+      "add": "Aggiungi una persona",
+      "search": "Cerca persone",
+      "none": "Ancora nessuno.",
+      "age": "{age} anni",
+      "mentions": "{count, plural, one {menzionato una volta} other {menzionato # volte}}",
+      "fromAgent": "In parte appreso",
+      "name": "Nome",
+      "relationship": "Relazione",
+      "nickname": "Soprannome",
+      "day": "Giorno",
+      "month": "Mese",
+      "year": "Anno",
+      "notes": "Note",
+      "remind": "Ricordami il suo compleanno",
+      "birthdays": "Prossimi compleanni",
+      "turns": "compie {age} anni",
+      "duplicates": "Possibili duplicati",
+      "duplicatesIntro": "Queste schede potrebbero riguardare la stessa persona. L'unione mantiene la scheda scelta e vi sposta tutto.",
+      "keep": "Tieni «{name}»"
+    }
   }
 }

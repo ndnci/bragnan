@@ -1,0 +1,334 @@
+//! Text extractors: plain text, Markdown, HTML, email (RFC 5322) and PDF.
+//!
+//! Parsers of untrusted documents can crash or blow up; the worker runs [`extract`] in a separate
+//! process with CPU, memory and time limits (see `bragnan-worker extract`). Inputs and outputs are
+//! bounded here too.
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::chunking::Format;
+
+/// Largest document accepted for ingestion.
+pub const MAX_INPUT_BYTES: usize = 25 * 1024 * 1024;
+/// Largest extracted text kept (the rest is dropped and the source is marked truncated).
+pub const MAX_TEXT_BYTES: usize = 8 * 1024 * 1024;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    Text,
+    Markdown,
+    Html,
+    Email,
+    Pdf,
+}
+
+impl Kind {
+    /// From a MIME type, or else from the file name's extension.
+    pub fn detect(mime: &str, file_name: Option<&str>) -> Option<Kind> {
+        let mime = mime.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+        let by_mime = match mime.as_str() {
+            "text/plain" => Some(Kind::Text),
+            "text/markdown" | "text/x-markdown" => Some(Kind::Markdown),
+            "text/html" | "application/xhtml+xml" => Some(Kind::Html),
+            "message/rfc822" => Some(Kind::Email),
+            "application/pdf" => Some(Kind::Pdf),
+            _ => None,
+        };
+        let ext = file_name
+            .and_then(|n| n.rsplit_once('.'))
+            .map(|(_, e)| e.to_ascii_lowercase());
+        let by_ext = match ext.as_deref() {
+            Some("txt" | "text" | "log" | "csv") => Some(Kind::Text),
+            Some("md" | "markdown") => Some(Kind::Markdown),
+            Some("html" | "htm" | "xhtml") => Some(Kind::Html),
+            Some("eml") => Some(Kind::Email),
+            Some("pdf") => Some(Kind::Pdf),
+            _ => None,
+        };
+        // A precise extension beats a generic text/plain (e.g. notes.md sent as text/plain).
+        match (by_mime, by_ext) {
+            (Some(Kind::Text), Some(e)) => Some(e),
+            (Some(m), _) => Some(m),
+            (None, e) => e,
+        }
+    }
+
+    pub fn mime(self) -> &'static str {
+        match self {
+            Kind::Text => "text/plain",
+            Kind::Markdown => "text/markdown",
+            Kind::Html => "text/html",
+            Kind::Email => "message/rfc822",
+            Kind::Pdf => "application/pdf",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Extracted {
+    pub text: String,
+    pub markdown: bool,
+    pub title: Option<String>,
+    pub metadata: Value,
+}
+
+impl Extracted {
+    pub fn format(&self) -> Format {
+        if self.markdown {
+            Format::Markdown
+        } else {
+            Format::Plain
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error, Serialize, Deserialize)]
+pub enum ExtractError {
+    #[error("the document is larger than the limit")]
+    TooLarge,
+    #[error("the document contains no text")]
+    Empty,
+    #[error("the document could not be read: {0}")]
+    Unreadable(String),
+}
+
+/// Decodes text: UTF-8 (with or without BOM), UTF-16 with BOM, otherwise lossy UTF-8.
+pub fn decode_text(bytes: &[u8]) -> String {
+    if let Some(rest) = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]) {
+        return String::from_utf8_lossy(rest).into_owned();
+    }
+    let utf16 = |rest: &[u8], le: bool| {
+        let units: Vec<u16> = rest
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|p| {
+                if le {
+                    u16::from_le_bytes(*p)
+                } else {
+                    u16::from_be_bytes(*p)
+                }
+            })
+            .collect();
+        String::from_utf16_lossy(&units)
+    };
+    if let Some(rest) = bytes.strip_prefix(&[0xFF, 0xFE]) {
+        return utf16(rest, true);
+    }
+    if let Some(rest) = bytes.strip_prefix(&[0xFE, 0xFF]) {
+        return utf16(rest, false);
+    }
+    String::from_utf8_lossy(bytes).into_owned()
+}
+
+/// Unix newlines, no control characters except tab and newline, at most three blank lines in a
+/// row, bounded size.
+pub fn clean(text: &str) -> (String, bool) {
+    let mut out = String::with_capacity(text.len().min(MAX_TEXT_BYTES));
+    let mut newlines = 0;
+    let mut truncated = false;
+    for c in text.replace("\r\n", "\n").replace('\r', "\n").chars() {
+        if c == '\n' {
+            newlines += 1;
+            if newlines > 3 {
+                continue;
+            }
+        } else if c.is_control() && c != '\t' {
+            continue;
+        } else {
+            newlines = 0;
+        }
+        if out.len() + c.len_utf8() > MAX_TEXT_BYTES {
+            truncated = true;
+            break;
+        }
+        out.push(c);
+    }
+    (out.trim().to_string(), truncated)
+}
+
+fn html_title(html: &str) -> Option<String> {
+    let lower = html.to_ascii_lowercase();
+    let start = lower.find("<title")?;
+    let open_end = start + lower[start..].find('>')? + 1;
+    let end = open_end + lower[open_end..].find("</title")?;
+    let title = html
+        .get(open_end..end)?
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    (!title.is_empty()).then(|| title.chars().take(300).collect())
+}
+
+fn html_to_text(html: &[u8]) -> Result<String, ExtractError> {
+    html2text::config::plain()
+        .link_footnotes(false)
+        .string_from_read(html, 100_000)
+        .map_err(|e| ExtractError::Unreadable(e.to_string()))
+}
+
+pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
+    if bytes.len() > MAX_INPUT_BYTES {
+        return Err(ExtractError::TooLarge);
+    }
+    let (raw, markdown, title, metadata) = match kind {
+        Kind::Text => (decode_text(bytes), false, None, json!({})),
+        Kind::Markdown => {
+            let text = decode_text(bytes);
+            let title = text
+                .lines()
+                .find_map(|l| l.strip_prefix("# ").map(|t| t.trim().to_string()));
+            (text, true, title, json!({}))
+        }
+        Kind::Html => {
+            let source = decode_text(bytes);
+            let title = html_title(&source);
+            (html_to_text(source.as_bytes())?, true, title, json!({}))
+        }
+        Kind::Email => email(bytes)?,
+        Kind::Pdf => {
+            let text = pdf_extract::extract_text_from_mem(bytes)
+                .map_err(|e| ExtractError::Unreadable(e.to_string()))?;
+            (text, false, None, json!({}))
+        }
+    };
+    let (text, truncated) = clean(&raw);
+    if text.is_empty() {
+        return Err(ExtractError::Empty);
+    }
+    let mut metadata = metadata;
+    if truncated {
+        metadata["truncated"] = json!(true);
+    }
+    Ok(Extracted {
+        text,
+        markdown,
+        title,
+        metadata,
+    })
+}
+
+type Parts = (String, bool, Option<String>, Value);
+
+fn email(bytes: &[u8]) -> Result<Parts, ExtractError> {
+    let msg = mail_parser::MessageParser::default()
+        .parse(bytes)
+        .ok_or_else(|| ExtractError::Unreadable("not an email message".into()))?;
+    let subject = msg.subject().map(str::to_string);
+    let from = msg
+        .from()
+        .and_then(|a| a.first())
+        .map(|a| match (a.name(), a.address()) {
+            (Some(n), Some(e)) => format!("{n} <{e}>"),
+            (Some(n), None) => n.to_string(),
+            (None, Some(e)) => e.to_string(),
+            (None, None) => String::new(),
+        });
+    let to: Vec<String> = msg
+        .to()
+        .map(|a| {
+            a.mailboxes()
+                .filter_map(|x| x.address().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+    let date = msg.date().map(|d| d.to_rfc3339());
+    let body = match msg.body_text(0) {
+        Some(t) => t.into_owned(),
+        None => match msg.body_html(0) {
+            Some(h) => html_to_text(h.as_bytes())?,
+            None => String::new(),
+        },
+    };
+    let mut head = String::new();
+    if let Some(s) = &subject {
+        head.push_str(&format!("Subject: {s}\n"));
+    }
+    if let Some(f) = &from {
+        head.push_str(&format!("From: {f}\n"));
+    }
+    if let Some(d) = &date {
+        head.push_str(&format!("Date: {d}\n"));
+    }
+    let attachments: Vec<String> = msg
+        .attachments()
+        .filter_map(|a| a.attachment_name().map(str::to_string))
+        .take(50)
+        .collect();
+    Ok((
+        format!("{head}\n{body}"),
+        false,
+        subject.clone(),
+        json!({ "subject": subject, "from": from, "to": to, "date": date, "attachments": attachments }),
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+    use super::*;
+
+    #[test]
+    fn detects_kinds_from_mime_and_extension() {
+        assert_eq!(Kind::detect("text/plain", Some("notes.md")), Some(Kind::Markdown));
+        assert_eq!(Kind::detect("application/pdf", None), Some(Kind::Pdf));
+        assert_eq!(
+            Kind::detect("application/octet-stream", Some("mail.EML")),
+            Some(Kind::Email)
+        );
+        assert_eq!(Kind::detect("image/png", Some("a.png")), None);
+    }
+
+    #[test]
+    fn decodes_boms_and_cleans_controls() {
+        assert_eq!(decode_text(&[0xEF, 0xBB, 0xBF, b'h', b'i']), "hi");
+        let utf16: Vec<u8> = [0xFF, 0xFE]
+            .into_iter()
+            .chain("é!".encode_utf16().flat_map(u16::to_le_bytes))
+            .collect();
+        assert_eq!(decode_text(&utf16), "é!");
+        let (text, truncated) = clean("a\r\nb\u{0}c\n\n\n\n\n\nd");
+        assert_eq!(text, "a\nbc\n\n\nd");
+        assert!(!truncated);
+    }
+
+    #[test]
+    fn html_keeps_text_and_title_but_not_scripts() {
+        let html = b"<html><head><title> My  page </title><script>alert(1)</script></head>\
+                     <body><h1>Hello</h1><p>World <b>bold</b></p></body></html>";
+        let out = extract(Kind::Html, html).unwrap();
+        assert_eq!(out.title.as_deref(), Some("My page"));
+        assert!(out.text.contains("Hello"));
+        assert!(out.text.contains("World"));
+        assert!(!out.text.contains("alert"));
+    }
+
+    #[test]
+    fn email_headers_and_body() {
+        let raw = b"From: Anna <anna@example.org>\r\nTo: me@example.org\r\nSubject: Dinner\r\n\
+                    Date: Tue, 1 Dec 2026 10:00:00 +0000\r\n\r\nSee you at 8.\r\n";
+        let out = extract(Kind::Email, raw).unwrap();
+        assert_eq!(out.title.as_deref(), Some("Dinner"));
+        assert!(
+            out.text
+                .starts_with("Subject: Dinner\nFrom: Anna <anna@example.org>")
+        );
+        assert!(out.text.contains("See you at 8."));
+        assert_eq!(out.metadata["to"][0], "me@example.org");
+    }
+
+    #[test]
+    fn empty_and_oversized_inputs_are_refused() {
+        assert_eq!(extract(Kind::Text, b"  \n "), Err(ExtractError::Empty));
+        assert_eq!(
+            extract(Kind::Text, &vec![b'a'; MAX_INPUT_BYTES + 1]),
+            Err(ExtractError::TooLarge)
+        );
+        assert!(matches!(
+            extract(Kind::Pdf, b"not a pdf"),
+            Err(ExtractError::Unreadable(_))
+        ));
+    }
+}

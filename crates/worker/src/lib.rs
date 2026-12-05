@@ -1,6 +1,7 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
 pub mod maintenance;
+pub mod memory_jobs;
 
 use std::time::Duration;
 
@@ -33,6 +34,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(3);
         if let Err(e) = queue.enqueue(job).await {
             tracing::warn!(error = %e, "could not schedule maintenance");
+        }
+        // Embedding catch-up every two minutes.
+        let sweep = NewJob::new(
+            bragnan_agent::memory::MEMORY_QUEUE,
+            bragnan_agent::memory::SWEEP_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("memory.sweep:{}", now.unix_timestamp() / 120))
+        .max_attempts(2);
+        if let Err(e) = queue.enqueue(sweep).await {
+            tracing::warn!(error = %e, "could not schedule the memory sweep");
         }
     }
 }

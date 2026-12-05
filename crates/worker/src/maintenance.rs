@@ -1,6 +1,6 @@
 //! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
-//! their retention period and budget holds left behind by interrupted runs (they expire after 15
-//! minutes and no longer count; this only removes the rows). Idempotent by construction (pure deletes by age).
+//! their retention period, budget holds left behind by interrupted runs and messages written in
+//! private mode after a day. Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -10,6 +10,8 @@ pub const PURGE_KIND: &str = "maintenance.purge";
 /// Retention periods (days). Documented in docs/security/data-retention.md.
 pub const SESSION_RETENTION_DAYS: i32 = 30;
 pub const JOB_RETENTION_DAYS: i32 = 14;
+/// Messages written in private mode.
+pub const EPHEMERAL_RETENTION_DAYS: i32 = 1;
 
 pub struct Purge;
 
@@ -49,7 +51,16 @@ impl Handler for Purge {
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?
                 .rows_affected();
-            tracing::info!(sessions, tokens, jobs, holds, "maintenance purge done");
+            // Private mode: messages are kept one day so the conversation stays readable, then deleted.
+            let ephemeral = sqlx::query(
+                "DELETE FROM messages WHERE ephemeral AND created_at < now() - make_interval(days => $1)",
+            )
+            .bind(EPHEMERAL_RETENTION_DAYS)
+            .execute(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?
+            .rows_affected();
+            tracing::info!(sessions, tokens, jobs, holds, ephemeral, "maintenance purge done");
             Ok(())
         })
     }

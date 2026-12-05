@@ -11,10 +11,9 @@ import {
   Switch,
   TextInput,
 } from "@mantine/core";
-import { notifications } from "@mantine/notifications";
 import { IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { type ReactNode, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   useAddPrice,
   useBudgets,
@@ -28,52 +27,11 @@ import {
   useUpdateBudget,
   useUsage,
 } from "@/lib/api";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
+import { Card, Empty, useNotify } from "./ui";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
-
-function Card({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>
-      <div>
-        <h3 id={id} className="m-0 text-[15px] font-semibold">
-          {title}
-        </h3>
-        {intro && <p className="m-0 mt-1 text-xs text-muted">{intro}</p>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function useNotify() {
-  const tc = useTranslations();
-  return {
-    error: (e: unknown) =>
-      notifications.show({
-        message: errorMessage(e, tc),
-        color: "red",
-        closeButtonProps: { "aria-label": tc("common.close") },
-      }),
-    saved: () =>
-      notifications.show({
-        message: tc("common.saved"),
-        color: "accent",
-        closeButtonProps: { "aria-label": tc("common.close") },
-      }),
-  };
-}
 
 /** Usage, spending limits and model prices (P-003, P-005, P-006). */
 export function BudgetsSettings() {
@@ -136,9 +94,7 @@ function Budgets() {
         </div>
       )}
       {budgets.data.budgets.length === 0 ? (
-        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
-          {t("none")}
-        </p>
+        <Empty>{t("none")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {budgets.data.budgets.map((b) => {
@@ -381,9 +337,7 @@ function UsageTable() {
   return (
     <Card id="usage-title" title={t("title")} intro={t("intro")}>
       {usage.data.length === 0 ? (
-        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
-          {t("none")}
-        </p>
+        <Empty>{t("none")}</Empty>
       ) : (
         <>
           <dl className="m-0 grid grid-cols-3 gap-3">
@@ -477,9 +431,7 @@ function Prices() {
   return (
     <Card id="prices-title" title={t("title")} intro={t("intro", { currency: cur })}>
       {prices.data.length === 0 ? (
-        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
-          {t("none")}
-        </p>
+        <Empty>{t("none")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {prices.data.map((p) => (

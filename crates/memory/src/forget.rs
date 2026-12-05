@@ -1,0 +1,337 @@
+//! Forgetting (M-007).
+//!
+//! Forgetting an item removes every version of it, its vectors, the relations derived from it,
+//! entities the agent created only for it, and marks the summaries that covered it as stale. A
+//! tombstone (content hash only) keeps the same statement from being learned again from other
+//! material; the user can still add it back explicitly. Forgetting a source or a message removes
+//! what was derived from it the same way. Everything happens in the caller's transaction, so a
+//! failure leaves nothing half-deleted.
+
+use std::collections::HashSet;
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{Tx, db_err, sqlx};
+use serde::Serialize;
+use uuid::Uuid;
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, utoipa::ToSchema)]
+pub struct Forgotten {
+    pub items: u64,
+    pub sources: u64,
+    pub chunks: u64,
+    pub entities: u64,
+    pub messages: u64,
+}
+
+impl Forgotten {
+    fn add(&mut self, o: Forgotten) {
+        self.items += o.items;
+        self.sources += o.sources;
+        self.chunks += o.chunks;
+        self.entities += o.entities;
+        self.messages += o.messages;
+    }
+}
+
+async fn tombstone_and_collect(
+    tx: &mut Tx,
+    item_ids: &[Uuid],
+) -> Result<(HashSet<Uuid>, HashSet<Uuid>), Error> {
+    if item_ids.is_empty() {
+        return Ok(Default::default());
+    }
+    sqlx::query(
+        "INSERT INTO memory_tombstones (tenant_id, user_id, content_hash)
+         SELECT tenant_id, user_id, content_hash FROM memory_items WHERE id = ANY($1) AND user_id = app_user()
+         ON CONFLICT DO NOTHING",
+    )
+    .bind(item_ids)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let contexts: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT DISTINCT context_id FROM memory_items WHERE id = ANY($1) AND context_id IS NOT NULL",
+    )
+    .bind(item_ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let entities: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT entity_id FROM memory_mentions WHERE memory_id = ANY($1)
+         UNION SELECT subject_id FROM memory_items WHERE id = ANY($1) AND subject_id IS NOT NULL",
+    )
+    .bind(item_ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok((contexts.into_iter().collect(), entities.into_iter().collect()))
+}
+
+/// Entities the agent created that nothing refers to any more.
+async fn drop_orphans(tx: &mut Tx, candidates: &HashSet<Uuid>) -> Result<u64, Error> {
+    if candidates.is_empty() {
+        return Ok(0);
+    }
+    let ids: Vec<Uuid> = candidates.iter().copied().collect();
+    let n = sqlx::query(
+        "DELETE FROM entities e WHERE e.id = ANY($1) AND e.user_id = app_user() AND e.author <> 'user'
+           AND NOT EXISTS (SELECT 1 FROM memory_mentions mm WHERE mm.entity_id = e.id)
+           AND NOT EXISTS (SELECT 1 FROM memory_items m WHERE m.subject_id = e.id)
+           AND NOT EXISTS (SELECT 1 FROM relations r WHERE r.from_id = e.id OR r.to_id = e.id)
+           AND NOT EXISTS (SELECT 1 FROM people p WHERE p.entity_id = e.id
+                           AND (p.notes IS NOT NULL OR p.birth_day IS NOT NULL OR p.remind_birthday))",
+    )
+    .bind(&ids)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    Ok(n)
+}
+
+async fn mark_stale(tx: &mut Tx, contexts: &HashSet<Uuid>) -> Result<(), Error> {
+    if contexts.is_empty() {
+        return Ok(());
+    }
+    let ids: Vec<Uuid> = contexts.iter().copied().collect();
+    sqlx::query("UPDATE contexts SET summary_stale = true, updated_at = now() WHERE id = ANY($1)")
+        .bind(&ids)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+async fn owned_item(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    let owner: Option<bool> =
+        sqlx::query_scalar("SELECT user_id = app_user() FROM memory_items WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    match owner {
+        None => Err(Error::not_found()),
+        Some(false) => Err(Error::new(
+            ErrorKind::Forbidden,
+            "This memory was shared with you: only its owner can delete it.",
+        )),
+        Some(true) => Ok(()),
+    }
+}
+
+/// Forgets an item and all its versions.
+pub async fn forget_item(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
+    owned_item(tx, id).await?;
+    let ids: Vec<Uuid> = crate::store::versions(tx, id)
+        .await?
+        .into_iter()
+        .map(|v| v.id)
+        .collect();
+    // Items in conflict with one of these are about the same thing: they go too.
+    let conflicting: Vec<Uuid> =
+        sqlx::query_scalar("SELECT id FROM memory_items WHERE conflicts_with = ANY($1)")
+            .bind(&ids)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let all: Vec<Uuid> = ids.into_iter().chain(conflicting).collect();
+    let (contexts, entities) = tombstone_and_collect(tx, &all).await?;
+    let items = sqlx::query("DELETE FROM memory_items WHERE id = ANY($1) AND user_id = app_user()")
+        .bind(&all)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    mark_stale(tx, &contexts).await?;
+    let entities = drop_orphans(tx, &entities).await?;
+    Ok(Forgotten {
+        items,
+        entities,
+        ..Default::default()
+    })
+}
+
+/// Forgets a document (and its earlier versions): text, chunks, vectors and what was learned from it.
+pub async fn forget_source(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
+    let owner: Option<bool> = sqlx::query_scalar("SELECT user_id = app_user() FROM sources WHERE id = $1")
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    match owner {
+        None => return Err(Error::not_found()),
+        Some(false) => {
+            return Err(Error::new(
+                ErrorKind::Forbidden,
+                "Only its owner can delete this document.",
+            ));
+        }
+        Some(true) => {}
+    }
+    let sources: Vec<Uuid> = sqlx::query_scalar(
+        "WITH RECURSIVE chain(id, replaces_id) AS (
+             SELECT id, replaces_id FROM sources WHERE id = $1
+             UNION SELECT s.id, s.replaces_id FROM sources s JOIN chain c ON s.id = c.replaces_id
+         ) SELECT id FROM chain",
+    )
+    .bind(id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let items: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM memory_items WHERE source_id = ANY($1)")
+        .bind(&sources)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let (mut contexts, entities) = tombstone_and_collect(tx, &items).await?;
+    let ctx: Vec<Uuid> =
+        sqlx::query_scalar("SELECT context_id FROM sources WHERE id = ANY($1) AND context_id IS NOT NULL")
+            .bind(&sources)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    contexts.extend(ctx);
+    let chunks: i64 = sqlx::query_scalar("SELECT count(*) FROM chunks WHERE source_id = ANY($1)")
+        .bind(&sources)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    // Memory items, chunks, vectors (trigger) and relations go with the source (cascade).
+    let n = sqlx::query("DELETE FROM sources WHERE id = ANY($1) AND user_id = app_user()")
+        .bind(&sources)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    mark_stale(tx, &contexts).await?;
+    let entities = drop_orphans(tx, &entities).await?;
+    Ok(Forgotten {
+        items: items.len() as u64,
+        sources: n,
+        chunks: chunks as u64,
+        entities,
+        messages: 0,
+    })
+}
+
+/// Deletes a message and what was learned from it; the context's routing words are rebuilt.
+pub async fn forget_message(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
+    let row: Option<(bool, Option<Uuid>)> =
+        sqlx::query_as("SELECT user_id = app_user(), context_id FROM messages WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let Some((true, context)) = row else {
+        return Err(Error::not_found());
+    };
+    let items: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM memory_items WHERE message_id = $1")
+        .bind(id)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let mut out = Forgotten::default();
+    for item in items {
+        if let Ok(f) = forget_item(tx, item).await {
+            out.add(f);
+        }
+    }
+    out.messages = sqlx::query("DELETE FROM messages WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    if let Some(c) = context {
+        crate::contexts::rebuild_keywords(tx, c).await?;
+        mark_stale(tx, &HashSet::from([c])).await?;
+    }
+    Ok(out)
+}
+
+/// Forgets a context: its memories, its documents and, when asked, its messages.
+pub async fn forget_context(tx: &mut Tx, id: Uuid, with_messages: bool) -> Result<Forgotten, Error> {
+    let owned: Option<bool> = sqlx::query_scalar("SELECT user_id = app_user() FROM contexts WHERE id = $1")
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if owned != Some(true) {
+        return Err(Error::not_found());
+    }
+    let mut out = Forgotten::default();
+    let items: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM memory_items WHERE context_id = $1 AND superseded_at IS NULL AND user_id = app_user()",
+    )
+    .bind(id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for item in items {
+        if let Ok(f) = forget_item(tx, item).await {
+            out.add(f);
+        }
+    }
+    let sources: Vec<Uuid> =
+        sqlx::query_scalar("SELECT id FROM sources WHERE context_id = $1 AND user_id = app_user()")
+            .bind(id)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    for s in sources {
+        if let Ok(f) = forget_source(tx, s).await {
+            out.add(f);
+        }
+    }
+    if with_messages {
+        out.messages = sqlx::query("DELETE FROM messages WHERE context_id = $1 AND user_id = app_user()")
+            .bind(id)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .rows_affected();
+    }
+    sqlx::query("DELETE FROM contexts WHERE id = $1 OR merged_into = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(out)
+}
+
+/// Erases the user's whole memory (items, documents, entities, contexts, vectors, tombstones).
+/// Conversations stay unless deleted separately.
+pub async fn forget_everything(tx: &mut Tx) -> Result<Forgotten, Error> {
+    let mut out = Forgotten::default();
+    for (sql, slot) in [
+        ("DELETE FROM memory_items WHERE user_id = app_user()", 0),
+        ("DELETE FROM chunks WHERE user_id = app_user()", 2),
+        ("DELETE FROM sources WHERE user_id = app_user()", 1),
+        ("DELETE FROM entities WHERE user_id = app_user()", 3),
+        (
+            "UPDATE messages SET context_id = NULL WHERE user_id = app_user()",
+            9,
+        ),
+        (
+            "UPDATE conversations SET context_id = NULL WHERE user_id = app_user()",
+            9,
+        ),
+        ("DELETE FROM contexts WHERE user_id = app_user()", 9),
+        ("DELETE FROM embeddings WHERE user_id = app_user()", 9),
+        ("DELETE FROM memory_tombstones WHERE user_id = app_user()", 9),
+    ] {
+        let n = sqlx::query(sql)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .rows_affected();
+        match slot {
+            0 => out.items = n,
+            1 => out.sources = n,
+            2 => out.chunks = n,
+            3 => out.entities = n,
+            _ => {}
+        }
+    }
+    Ok(out)
+}

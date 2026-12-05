@@ -153,6 +153,12 @@ pub enum EventType {
     /// A budget reached its alert threshold or its limit.
     #[serde(rename = "budget.alert")]
     BudgetAlert,
+    /// The message was filed under a context (topic), and why.
+    #[serde(rename = "context.routed")]
+    ContextRouted,
+    /// What was retrieved from memory and documents for this run.
+    #[serde(rename = "memory.used")]
+    MemoryUsed,
 }
 
 impl EventType {
@@ -168,6 +174,8 @@ impl EventType {
             EventType::ApprovalResolved => "approval.resolved",
             EventType::ModelFallback => "model.fallback",
             EventType::BudgetAlert => "budget.alert",
+            EventType::ContextRouted => "context.routed",
+            EventType::MemoryUsed => "memory.used",
         }
     }
 }

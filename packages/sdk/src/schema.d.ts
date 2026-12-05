@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/embeddings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEmbeddingSettings"];
+        put: operations["setEmbeddingSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/agent/halt": {
         parameters: {
             query?: never;
@@ -228,6 +244,488 @@ export interface paths {
         patch: operations["update_me"];
         trace?: never;
     };
+    "/api/v1/memory/contexts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContexts"];
+        put?: never;
+        post: operations["createContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetContext"];
+        options?: never;
+        head?: never;
+        patch: operations["updateContext"];
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContextEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mergeContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContextMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["splitContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/entities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listEntities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/entities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteEntity"];
+        options?: never;
+        head?: never;
+        patch: operations["updateEntity"];
+        trace?: never;
+    };
+    "/api/v1/memory/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportMemory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/forget-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["forgetEverything"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["importMemory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryItems"];
+        put?: never;
+        post: operations["createMemoryItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetMemoryItem"];
+        options?: never;
+        head?: never;
+        patch: operations["updateMemoryItem"];
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmMemoryItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/provenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryProvenance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resolveMemoryConflict"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/private": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setPrivateMode"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createRelation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/relations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteRelation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["searchMemory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
+        post: operations["uploadSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSource"];
+        put?: never;
+        post?: never;
+        delete: operations["forgetSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/chunks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSourceChunks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/original": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The original file, as a download (never rendered by the browser). */
+        get: operations["downloadSource"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["shareSource"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/models/prices": {
         parameters: {
             query?: never;
@@ -302,6 +800,86 @@ export interface paths {
         get?: never;
         put: operations["setModelRoutes"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPeople"];
+        put?: never;
+        post: operations["createPerson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/birthdays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["upcomingBirthdays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPeopleDuplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPerson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updatePerson"];
+        trace?: never;
+    };
+    "/api/v1/people/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mergePerson"];
         delete?: never;
         options?: never;
         head?: never;
@@ -637,6 +1215,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AddedSource: {
+            /** @description False when the same content was already added (nothing new to index). */
+            queued: boolean;
+            source: components["schemas"]["Source"];
+        };
         AgentDto: {
             /** @description The user's kill switch is on (Settings → Permissions). */
             halted: boolean;
@@ -669,6 +1252,14 @@ export interface components {
             summary: string;
             title: string;
             tool: string;
+        };
+        BirthdayDto: {
+            /** Format: int32 */
+            day: number;
+            /** Format: int32 */
+            month: number;
+            /** Format: int32 */
+            year?: number | null;
         };
         BootstrapRequest: {
             /** @description The name the user gives to their personal agent. */
@@ -757,6 +1348,87 @@ export interface components {
             local: boolean;
             requires_key: boolean;
         };
+        ChunkRef: {
+            /** Format: int32 */
+            end_offset: number;
+            excerpt: string;
+            heading?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            start_offset: number;
+        };
+        ChunkView: {
+            content: string;
+            /** Format: int32 */
+            end_offset: number;
+            heading?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            ordinal: number;
+            /** Format: int32 */
+            start_offset: number;
+        };
+        Citation: {
+            /** Format: int32 */
+            end_offset?: number | null;
+            heading?: string | null;
+            /** Format: uuid */
+            message_id?: string | null;
+            /** Format: date-time */
+            observed_at: string;
+            /**
+             * Format: uuid
+             * @description `memory`: the item; `chunk`: the document.
+             */
+            source_id?: string | null;
+            source_title?: string | null;
+            /** Format: int32 */
+            start_offset?: number | null;
+        };
+        Context: {
+            /** Format: date-time */
+            archived_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: date-time */
+            last_active_at: string;
+            /** Format: int64 */
+            memory_count: number;
+            /** Format: uuid */
+            merged_into?: string | null;
+            /** Format: int32 */
+            message_count: number;
+            pinned: boolean;
+            summary?: string | null;
+            summary_stale: boolean;
+            title: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        ContextEvent: {
+            actor: string;
+            /** Format: uuid */
+            context_id: string;
+            /** Format: date-time */
+            created_at: string;
+            details: Record<string, never>;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+        };
+        ContextMessage: {
+            content: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            role: string;
+        };
         ConversationDto: {
             /** Format: date-time */
             created_at: string;
@@ -765,6 +1437,29 @@ export interface components {
             title?: string | null;
             /** Format: date-time */
             updated_at: string;
+        };
+        CreateContextRequest: {
+            /** @description `topic`, `project`, `person`, `task` or `session` (default `topic`). */
+            kind?: string | null;
+            title: string;
+        };
+        CreateItemRequest: {
+            about?: components["schemas"]["EntityRefDto"][];
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** @description One current value per key (e.g. `user.city`): a new value replaces the old one. */
+            fact_key?: string | null;
+            /** Format: float */
+            importance?: number | null;
+            /** @description Default `semantic`. */
+            layer?: string | null;
+            /** @description `normal`, `personal` or `sensitive`. */
+            sensitivity?: string | null;
+            /** @description Share with the workspace (read only for the other members). */
+            shared?: boolean;
+            /** Format: uuid */
+            workspace_id?: string | null;
         };
         CreateProviderRequest: {
             /** @description Allow private-network destinations such as a local Ollama (administrators only, shared providers). */
@@ -779,6 +1474,11 @@ export interface components {
             shared?: boolean;
         };
         CreateRunRequest: {
+            /**
+             * Format: uuid
+             * @description Work in this context (topic); without it the agent files the message itself.
+             */
+            context_id?: string | null;
             /**
              * Format: uuid
              * @description Continue this conversation (defaults to the most recent one).
@@ -811,9 +1511,243 @@ export interface components {
             /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
             remember?: string | null;
         };
+        DuplicatePair: {
+            /** Format: uuid */
+            a: string;
+            a_name: string;
+            /** Format: uuid */
+            b: string;
+            b_name: string;
+            /** @description Why they look alike. */
+            reason: string;
+            /** Format: float */
+            similarity: number;
+        };
+        Edge: {
+            /** Format: uuid */
+            from: string;
+            /** @description A relation kind, `mentioned_with`, `in_context` or `mentions`. */
+            kind: string;
+            /**
+             * Format: uuid
+             * @description Present for typed relations (they can be deleted).
+             */
+            relation_id?: string | null;
+            /** Format: uuid */
+            to: string;
+            /** Format: int64 */
+            weight: number;
+        };
+        EmbedderStateDto: {
+            /** @description The model search uses now (switches once every text has a vector). */
+            active?: string | null;
+            /** @description The model runs on this machine or the local network. */
+            local: boolean;
+            /** @description The model's id when it is available. */
+            model?: string | null;
+            /** @description Why embeddings are unavailable. */
+            reason?: string | null;
+        };
+        EmbeddingSettingsDto: {
+            /** @description Allow private text to be sent to a remote embedding provider. */
+            allow_remote: boolean;
+            /**
+             * Format: int64
+             * @description Texts with a vector for the configured model, out of all texts.
+             */
+            covered: number;
+            /** @description Local models installed on the server. */
+            installed: string[];
+            /** @description `local`, `provider` or `off`. */
+            mode: string;
+            /** @description Local model directory name, or the provider's embedding model. */
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+            state: components["schemas"]["EmbedderStateDto"];
+            /** Format: int64 */
+            total: number;
+        };
+        EmbeddingSettingsRequest: {
+            allow_remote?: boolean;
+            /** @description `local`, `provider` or `off`. */
+            mode: string;
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+        };
+        Entity: {
+            aliases: string[];
+            author: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            description?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /**
+             * Format: int64
+             * @description Memories that mention it.
+             */
+            mentions: number;
+            name: string;
+            owned: boolean;
+            shared: boolean;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        EntityRefDto: {
+            /** @description `person`, `project`, `topic`, `organization`, `place`, `document`, `event` or `thing`. */
+            kind?: string | null;
+            name: string;
+        };
+        Export: {
+            contexts: components["schemas"]["ExportContext"][];
+            entities: components["schemas"]["ExportEntity"][];
+            /** Format: date-time */
+            exported_at: string;
+            format: string;
+            items: components["schemas"]["ExportItem"][];
+            people: components["schemas"]["ExportPerson"][];
+            relations: components["schemas"]["ExportRelation"][];
+            sources: components["schemas"]["ExportSource"][];
+            /** Format: int32 */
+            version: number;
+        };
+        ExportContext: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            summary?: string | null;
+            title: string;
+        };
+        ExportEntity: {
+            aliases: string[];
+            description?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            name: string;
+        };
+        ExportItem: {
+            /** @description Entities it mentions (ids in this export). */
+            about?: string[];
+            author: string;
+            /** Format: float */
+            confidence: number;
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            fact_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: float */
+            importance: number;
+            layer: string;
+            /** Format: date-time */
+            observed_at: string;
+            sensitivity: string;
+            /** Format: uuid */
+            source_id?: string | null;
+            status: string;
+            /** Format: date-time */
+            superseded_at?: string | null;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
+            /** Format: int32 */
+            version: number;
+        };
+        ExportPerson: {
+            /** Format: int32 */
+            birth_day?: number | null;
+            /** Format: int32 */
+            birth_month?: number | null;
+            /** Format: int32 */
+            birth_year?: number | null;
+            /** Format: uuid */
+            entity_id: string;
+            first_name?: string | null;
+            last_name?: string | null;
+            nickname?: string | null;
+            notes?: string | null;
+            relationship?: string | null;
+            remind_birthday: boolean;
+        };
+        ExportRelation: {
+            /** Format: uuid */
+            from_id: string;
+            kind: string;
+            status: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        ExportSource: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            mime: string;
+            origin?: string | null;
+            text?: string | null;
+            title: string;
+        };
+        ForgetEverythingRequest: {
+            /** @description Must be exactly `forget everything`. */
+            confirm: string;
+        };
+        Forgotten: {
+            /** Format: int64 */
+            chunks: number;
+            /** Format: int64 */
+            entities: number;
+            /** Format: int64 */
+            items: number;
+            /** Format: int64 */
+            messages: number;
+            /** Format: int64 */
+            sources: number;
+        };
+        Graph: {
+            edges: components["schemas"]["Edge"][];
+            /** @description Nodes left out because of the limit, by kind. */
+            hidden: {
+                [key: string]: number;
+            };
+            nodes: components["schemas"]["Node"][];
+        };
         HaltRequest: {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
+        };
+        Hit: {
+            citation: components["schemas"]["Citation"];
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["HitKind"];
+            layer?: string | null;
+            /** Format: float */
+            score: number;
+            /** @description `confirmed`, `inferred`, `hypothesis` (memories) or `document`. */
+            status: string;
+        };
+        /** @enum {string} */
+        HitKind: "memory" | "chunk";
+        ImportReport: {
+            contexts: number;
+            duplicates: number;
+            entities: number;
+            items: number;
+            relations: number;
+            skipped: number;
+            sources: number;
         };
         Liveness: {
             status: string;
@@ -839,18 +1773,125 @@ export interface components {
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
+        MemoryItem: {
+            /** @description `user`, `agent`, `document` or `import`. */
+            author: string;
+            /** Format: uuid */
+            chunk_id?: string | null;
+            /** Format: float */
+            confidence: number;
+            /** Format: uuid */
+            conflicts_with?: string | null;
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            fact_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: float */
+            importance: number;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description `profile`, `episodic`, `semantic` or `procedural`. */
+            layer: string;
+            /** Format: int32 */
+            mentions: number;
+            /** Format: uuid */
+            message_id?: string | null;
+            /** Format: date-time */
+            observed_at: string;
+            /** @description The caller owns it (otherwise it is shared with them, read-only). */
+            owned: boolean;
+            /** Format: uuid */
+            previous_id?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** @description `normal`, `personal` or `sensitive`. */
+            sensitivity: string;
+            shared: boolean;
+            /** Format: uuid */
+            source_id?: string | null;
+            /** @description `confirmed`, `inferred` or `hypothesis`. */
+            status: string;
+            /** Format: uuid */
+            subject_id?: string | null;
+            /** Format: date-time */
+            superseded_at?: string | null;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
+            /** Format: int32 */
+            version: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        MemoryStatus: {
+            /** Format: int64 */
+            contexts: number;
+            /** Format: int64 */
+            items: number;
+            /** Format: int64 */
+            people: number;
+            /** @description Nothing new is remembered; messages are deleted after a day. */
+            private_mode: boolean;
+            /** @description `hybrid` (words and meaning) or `lexical` (words only). */
+            search: string;
+            /** Format: int64 */
+            sources: number;
+            /**
+             * Format: int64
+             * @description Contradictions and hypotheses waiting for the user.
+             */
+            to_review: number;
+        };
+        MergeContextRequest: {
+            /**
+             * Format: uuid
+             * @description The context that receives this one's messages and memories.
+             */
+            into: string;
+        };
+        MergePersonRequest: {
+            /**
+             * Format: uuid
+             * @description The card merged into this one, then removed.
+             */
+            drop: string;
+        };
         MessageDto: {
             content: string;
+            /**
+             * Format: uuid
+             * @description The context (topic) it belongs to.
+             */
+            context_id?: string | null;
             /** Format: uuid */
             conversation_id: string;
             /** Format: date-time */
             created_at: string;
+            /** @description Written in private mode: deleted after a day, never remembered. */
+            ephemeral: boolean;
             /** Format: uuid */
             id: string;
             /** @description `user`, `agent` or `system`. */
             role: string;
             /** Format: uuid */
             run_id?: string | null;
+        };
+        MessageRef: {
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            excerpt: string;
+            /** Format: uuid */
+            id: string;
+            role: string;
         };
         ModelDto: {
             /** Format: int64 */
@@ -901,6 +1942,76 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        Node: {
+            /** Format: uuid */
+            id: string;
+            /** @description An entity kind, `context` or `document`. */
+            kind: string;
+            label: string;
+            /**
+             * Format: int64
+             * @description Importance for sizing: mentions, messages or chunks.
+             */
+            weight: number;
+        };
+        NoteRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            shared?: boolean;
+            /** @description Markdown. */
+            text: string;
+            title?: string | null;
+        };
+        Person: components["schemas"]["PersonRow"] & {
+            /**
+             * Format: int32
+             * @description Computed for today; `None` without a birth year.
+             */
+            age?: number | null;
+            /**
+             * Format: date
+             * @description Next birthday (today included); `None` without day and month.
+             */
+            next_birthday?: string | null;
+        };
+        PersonRequest: {
+            birthday?: components["schemas"]["BirthdayDto"] | null;
+            first_name?: string | null;
+            last_name?: string | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            nickname?: string | null;
+            notes?: string | null;
+            relationship?: string | null;
+            /** @description Remind the user before this person's birthday. */
+            remind_birthday?: boolean | null;
+        };
+        PersonRow: {
+            aliases: string[];
+            /** Format: int32 */
+            birth_day?: number | null;
+            /** Format: int32 */
+            birth_month?: number | null;
+            /** Format: int32 */
+            birth_year?: number | null;
+            /** Format: uuid */
+            entity_id: string;
+            field_status: Record<string, never>;
+            first_name?: string | null;
+            /** Format: date-time */
+            last_contact_at?: string | null;
+            last_name?: string | null;
+            /** Format: int64 */
+            mentions: number;
+            name: string;
+            nickname?: string | null;
+            notes?: string | null;
+            owned: boolean;
+            relationship?: string | null;
+            remind_birthday: boolean;
+            /** Format: date-time */
+            updated_at: string;
+        };
         PriceDto: {
             /** Format: int64 */
             cached_input_per_mtok?: number | null;
@@ -921,6 +2032,9 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        PrivateModeRequest: {
+            on: boolean;
+        };
         Problem: {
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
@@ -934,6 +2048,16 @@ export interface components {
         ProblemField: {
             code: string;
             field: string;
+        };
+        /** @description "Why does the agent know this?" */
+        Provenance: {
+            chunk?: components["schemas"]["ChunkRef"] | null;
+            conflicts_with?: components["schemas"]["MemoryItem"] | null;
+            entities: components["schemas"]["Entity"][];
+            item: components["schemas"]["MemoryItem"];
+            message?: components["schemas"]["MessageRef"] | null;
+            source?: components["schemas"]["SourceRef"] | null;
+            versions: components["schemas"]["MemoryItem"][];
         };
         ProviderDto: {
             allow_private: boolean;
@@ -962,6 +2086,59 @@ export interface components {
             migrations: string;
             status: string;
         };
+        RelateRequest: {
+            /** Format: uuid */
+            from_id: string;
+            /** @description e.g. `works_at`, `sister_of`, `part_of`. */
+            kind: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        Relation: {
+            /** Format: float */
+            confidence: number;
+            /** Format: uuid */
+            from_id: string;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: uuid */
+            memory_id?: string | null;
+            status: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        Remembered: {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "created";
+        } | {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "duplicate";
+        } | {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "superseded";
+            /** Format: uuid */
+            previous_id: string;
+        } | {
+            /** Format: uuid */
+            existing_id: string;
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "conflict";
+        } | {
+            /** @enum {string} */
+            outcome: "forgotten";
+        } | {
+            /** @enum {string} */
+            outcome: "private";
+        };
+        ResolveRequest: {
+            /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
+            keep_new: boolean;
+        };
         RouteDto: {
             model: string;
             /** Format: int32 */
@@ -982,6 +2159,11 @@ export interface components {
         };
         RunDto: {
             cancel_requested: boolean;
+            /**
+             * Format: uuid
+             * @description The context (topic) the run works in.
+             */
+            context_id?: string | null;
             /** Format: uuid */
             conversation_id: string;
             /**
@@ -1034,6 +2216,22 @@ export interface components {
             /** @description `run.status`, `step.created`, `step.updated`, `message.created` or `usage`. */
             type: string;
         };
+        SearchRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** @description Search documents (default true). */
+            documents?: boolean | null;
+            /** @description 1–50, default 12. */
+            limit?: number | null;
+            /** @description Search memories (default true). */
+            memories?: boolean | null;
+            query: string;
+        };
+        SearchResult: {
+            hits: components["schemas"]["Hit"][];
+            /** @description `hybrid` (words and meaning) or `lexical` (words only). */
+            strategy: string;
+        };
         SessionDto: {
             /** Format: date-time */
             created_at: string;
@@ -1070,6 +2268,50 @@ export interface components {
             /** @description `false` until the first administrator has been created. */
             initialized: boolean;
         };
+        ShareRequest: {
+            shared: boolean;
+        };
+        Source: {
+            /** Format: int64 */
+            bytes: number;
+            /** Format: int64 */
+            chunks: number;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            error?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            indexed_at?: string | null;
+            kind: string;
+            /** Format: int64 */
+            memories: number;
+            metadata: Record<string, never>;
+            mime: string;
+            origin?: string | null;
+            owned: boolean;
+            shared: boolean;
+            status: string;
+            title: string;
+            /** Format: int32 */
+            version: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        SourceRef: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            origin?: string | null;
+            title: string;
+        };
+        SplitContextRequest: {
+            /** @description Messages moved to the new context. */
+            message_ids: string[];
+            title: string;
+        };
         SteerRequest: {
             /** @description Extra instruction for the running agent, read at its next step. */
             text: string;
@@ -1099,6 +2341,35 @@ export interface components {
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
+        };
+        UpdateContextRequest: {
+            archived?: boolean | null;
+            kind?: string | null;
+            /** @description Keep this conversation's messages in this context. */
+            pinned?: boolean | null;
+            summary?: string | null;
+            title?: string | null;
+        };
+        UpdateEntityRequest: {
+            aliases?: string[] | null;
+            description?: string | null;
+            name?: string | null;
+            shared?: boolean | null;
+        };
+        UpdateItemRequest: {
+            /** @description A new text creates a new version (the old one stays as history). */
+            content?: string | null;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: float */
+            importance?: number | null;
+            layer?: string | null;
+            sensitivity?: string | null;
+            shared?: boolean | null;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
         };
         UpdateMeRequest: {
             agent_name?: string | null;
@@ -1227,6 +2498,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getEmbeddingSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setEmbeddingSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmbeddingSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
                 };
             };
             403: {
@@ -1702,6 +3039,1123 @@ export interface operations {
             };
         };
     };
+    listContexts: {
+        parameters: {
+            query?: {
+                archived?: boolean;
+                /** @description 1–500, default 100. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"][];
+                };
+            };
+        };
+    };
+    createContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateContextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetContext: {
+        parameters: {
+            query?: {
+                /** @description Also delete the conversation messages filed under it. */
+                with_messages?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateContextRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContextEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContextEvent"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    mergeContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeContextRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContextMessages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContextMessage"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    splitContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitContextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listEntities: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                q?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entity"][];
+                };
+            };
+        };
+    };
+    deleteEntity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateEntity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEntityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entity"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Export"];
+                };
+            };
+        };
+    };
+    forgetEverything: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgetEverythingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryGraph: {
+        parameters: {
+            query?: {
+                /** @description Local view around this node. */
+                center?: string | null;
+                /** @description Steps from the center (1–3, default 2). */
+                depth?: number | null;
+                /** @description Comma-separated node kinds. */
+                kinds?: string | null;
+                /** @description 10–500 nodes, default 150. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Graph"];
+                };
+            };
+        };
+    };
+    importMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Export"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportReport"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryItems: {
+        parameters: {
+            query?: {
+                /** @description `profile`, `episodic`, `semantic` or `procedural`. */
+                layer?: string | null;
+                /** @description `confirmed`, `inferred` or `hypothesis`. */
+                status?: string | null;
+                context_id?: string | null;
+                /** @description Items about this entity. */
+                subject_id?: string | null;
+                /** @description Only contradictions and hypotheses waiting for a decision. */
+                review?: boolean;
+                /** @description Items updated before this instant (RFC 3339), for the next page. */
+                before?: string | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"][];
+                };
+            };
+        };
+    };
+    createMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateItemRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Remembered"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateItemRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    confirmMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryProvenance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provenance"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resolveMemoryConflict: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPrivateMode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrivateModeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryStatus"];
+                };
+            };
+        };
+    };
+    createRelation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Relation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteRelation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResult"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSources: {
+        parameters: {
+            query?: {
+                context_id?: string | null;
+                /** @description 1–500, default 100. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"][];
+                };
+            };
+        };
+    };
+    addNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    uploadSource: {
+        parameters: {
+            query: {
+                /** @description The file's name (its extension helps recognise the format). */
+                file_name: string;
+                title?: string | null;
+                context_id?: string | null;
+                /** @description Share with the workspace (read only for the other members). */
+                shared?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSourceChunks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChunkView"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryStatus"];
+                };
+            };
+        };
+    };
     listModelPrices: {
         parameters: {
             query?: never;
@@ -1869,6 +4323,219 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPeople: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    createPerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    upcomingBirthdays: {
+        parameters: {
+            query?: {
+                /** @description 1–366, default 30. */
+                days?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    listPeopleDuplicates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicatePair"][];
+                };
+            };
+        };
+    };
+    getPerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    mergePerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergePersonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -91,6 +91,11 @@ async fn run(db: &Db, scope: Scope, text: &str) -> runs::Run {
         &env(),
         Mode::Production,
         &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Production,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
         &job,
         &CancellationToken::new(),
     )

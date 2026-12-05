@@ -3,6 +3,7 @@
 import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
+  IconBrain,
   IconCoins,
   IconCpu,
   IconDevices,
@@ -20,6 +21,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useUi } from "@/lib/store";
 import { BudgetsSettings } from "./BudgetsSettings";
+import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 
@@ -40,6 +42,9 @@ export default function SettingsPanel() {
         <Tabs.Tab value="budgets" leftSection={<IconCoins size={16} />}>
           {t("tabs.budgets")}
         </Tabs.Tab>
+        <Tabs.Tab value="memory" leftSection={<IconBrain size={16} />}>
+          {t("tabs.memory")}
+        </Tabs.Tab>
         <Tabs.Tab value="permissions" leftSection={<IconShieldLock size={16} />}>
           {t("tabs.permissions")}
         </Tabs.Tab>
@@ -58,6 +63,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="budgets">
         <BudgetsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="memory">
+        <EmbeddingsSettings />
       </Tabs.Panel>
       <Tabs.Panel value="permissions">
         <PermissionsSettings />

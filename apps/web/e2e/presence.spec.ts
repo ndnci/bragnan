@@ -198,6 +198,112 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
+async function openMenuItem(name: string) {
+  const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
+  if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click();
+  await page.getByRole("menuitem", { name }).click();
+}
+
+async function send(text: string) {
+  await page.getByRole("textbox", { name: "Message your agent" }).fill(text);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+}
+
+test("memory: remember, recall, documents, topics, graph, people and private mode", async () => {
+  // The agent saves what the user says, under a new topic.
+  await send(
+    'I live in Lyon now. [[tool:remember {"content":"The user lives in Lyon","layer":"profile","fact_key":"user.city","user_stated":true}]]',
+  );
+  await expect(page.getByTestId("run-steps")).toContainText("Saved something to memory.", {
+    timeout: 30_000,
+  });
+  // Filed under a topic (a new one, or the conversation's current one).
+  await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // A later question brings it back, and says so.
+  await send("Which city do I live in?");
+  const used = page.getByTestId("run-memory");
+  await expect(used).toContainText("used 1 memory", { timeout: 30_000 });
+  await used.locator("summary").click();
+  await expect(used).toContainText("The user lives in Lyon");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/run-memory.png" });
+
+  await openMenuItem("Memory");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("The user lives in Lyon")).toBeVisible();
+  await expect(dialog.getByText("Confirmed", { exact: true }).first()).toBeVisible();
+  await dialog.getByRole("button", { name: "Why does it know this?" }).first().click();
+  await expect(page.getByText("From your message")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-why.png" });
+  await page
+    .getByRole("dialog", { name: "Where this comes from" })
+    .getByRole("button", { name: "Close" })
+    .click();
+  await page.screenshot({ path: "e2e/.results/memory-list.png" });
+
+  // A document is read in an isolated process, then found by search with its source.
+  await dialog.getByRole("tab", { name: "Documents" }).click();
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "lisbon-trip.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from(
+      "# Lisbon trip\n\nWe fly on 12 March.\n\n## Hotel\n\nThe hotel is in Alfama, near the castle.\n",
+    ),
+  });
+  await expect(dialog.getByText("lisbon-trip.md")).toBeVisible();
+  await expect(dialog.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await dialog.getByRole("button", { name: "Show passages" }).click();
+  await expect(dialog.getByText("The hotel is in Alfama, near the castle.")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-documents.png" });
+
+  await dialog.getByRole("tab", { name: "Memories" }).click();
+  await dialog.getByRole("textbox", { name: "Search memory and documents" }).fill("Alfama hotel");
+  await dialog.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(dialog.getByText("From “lisbon-trip.md”").first()).toBeVisible();
+
+  // Topics.
+  await dialog.getByRole("tab", { name: "Topics" }).click();
+  await expect(dialog.getByRole("region", { name: "Topics" })).toContainText(/\d+ messages/);
+  await page.screenshot({ path: "e2e/.results/memory-topics.png" });
+
+  // People: a card with a birthday.
+  await dialog.getByRole("tab", { name: "People" }).click();
+  await dialog.getByRole("button", { name: "Add a person" }).click();
+  await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Anna Example");
+  await dialog.getByRole("textbox", { name: "Relationship" }).fill("sister");
+  await dialog.getByRole("textbox", { name: "Day", exact: true }).fill("3");
+  await dialog.getByRole("textbox", { name: "Month", exact: true }).fill("4");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByText("Anna Example")).toBeVisible();
+  await expect(dialog.getByText("sister")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-people.png" });
+
+  // The graph shows the person and the document.
+  await dialog.getByRole("tab", { name: "Graph" }).click();
+  await expect(dialog.getByRole("button", { name: "Explore Anna Example" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Explore lisbon-trip.md" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-graph.png" });
+
+  // Private mode: nothing new is remembered.
+  const privateMode = dialog.getByRole("switch", { name: "Private mode" });
+  await privateMode.click({ force: true });
+  await expect(privateMode).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await send('[[tool:remember {"content":"The user likes jazz","layer":"profile","user_stated":true}]]');
+  await expect(page.getByTestId("run-steps")).toContainText("Not saved: private mode.", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await openMenuItem("Memory");
+  await expect(page.getByRole("dialog").getByText("The user likes jazz")).toHaveCount(0);
+  await page.getByRole("dialog").getByRole("switch", { name: "Private mode" }).click({ force: true });
+  await expect(page.getByRole("dialog").getByRole("switch", { name: "Private mode" })).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

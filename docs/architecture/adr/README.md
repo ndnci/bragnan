@@ -15,3 +15,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0008](0008-commercial-cloud-boundary.md) | Boundary with the private commercial cloud | Accepted |
 | [0009](0009-tools-policy-and-agent-loop.md) | Agent tools, permission policy and the bounded agent loop | Accepted |
 | [0010](0010-model-profiles-usage-and-budgets.md) | Model profiles, usage accounting and budgets | Accepted |
+| [0011](0011-memory-contexts-and-retrieval.md) | Memory, contexts, document ingestion and retrieval | Accepted |

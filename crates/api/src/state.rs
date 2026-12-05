@@ -22,19 +22,26 @@ pub struct AppState {
     pub envelope: Envelope,
     /// Tools the agents can use (same registry as the worker), for Settings → Permissions.
     pub tools: Registry,
+    /// The instance's embedder (memory search), rebuilt when the settings change.
+    pub embedders: bragnan_agent::memory::Embedders,
 }
 
 impl AppState {
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
         Self {
-            cfg: Arc::new(cfg),
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
-            envelope,
             tools: Registry::builtin(),
+            embedders: bragnan_agent::memory::Embedders::new(
+                envelope.clone(),
+                cfg.mode,
+                cfg.storage_dir.join("models").join("embeddings"),
+            ),
+            envelope,
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            cfg: Arc::new(cfg),
         }
     }
 }

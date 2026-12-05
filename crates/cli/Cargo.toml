@@ -14,6 +14,10 @@ workspace = true
 name = "bragnan"
 path = "src/main.rs"
 
+[features]
+# Informational only: the worker is the process that runs local models.
+local-embeddings = []
+
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
@@ -21,6 +25,8 @@ bragnan-identity.workspace = true
 bragnan-queue.workspace = true
 bragnan-vault.workspace = true
 bragnan-api = { path = "../api" }
+bragnan-memory.workspace = true
+sha2.workspace = true
 clap.workspace = true
 tokio.workspace = true
 serde_json.workspace = true

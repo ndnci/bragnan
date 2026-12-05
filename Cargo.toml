@@ -27,9 +27,10 @@ bragnan-vault = { path = "crates/vault" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
 bragnan-providers = { path = "crates/providers" }
+bragnan-memory = { path = "crates/memory" }
 
 # Async / web
-tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
 tokio-util = "0.7"
 axum = { version = "0.8.9", features = ["macros"] }
 axum-extra = { version = "0.12", features = ["cookie", "typed-header"] }
@@ -73,6 +74,7 @@ jiff = { version = "1.1", features = ["tzdb-bundle-always"] }
 utoipa = { version = "6", features = ["axum_extras", "uuid", "time"] }
 dotenvy = "0.15"
 clap = { version = "4.6", features = ["derive", "env"] }
+rlimit = "0.10"
 
 [profile.dev]
 # Faster incremental builds: minimal debuginfo for deps, full for workspace crates.

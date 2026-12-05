@@ -1,0 +1,53 @@
+# Data retention
+
+This page lists what Bragnan keeps, for how long, and what deletes it. All data stays in your own
+PostgreSQL database and storage directory. Bragnan sends nothing elsewhere unless you connect a
+remote provider.
+
+Automatic deletions run in the worker's `maintenance.purge` job. The job is idempotent: it only
+deletes rows older than a fixed age. The retention periods are constants in
+`crates/worker/src/maintenance.rs`.
+
+## Deleted automatically
+
+| Data | Kept for | Notes |
+|---|---|---|
+| Sessions, once revoked or expired | 30 days after revocation or expiry | Kept so you can review recent sign-ins. |
+| Bootstrap tokens | Until used, or 1 day after expiry | Single use. |
+| Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
+| Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
+| Messages written in **private mode** | 1 day | Never routed to a topic, never learned from and never embedded. They are kept for a day only so the conversation stays readable. |
+| Vectors of a previous embedding model | Until the new model covers everything | Deleted when the switch completes (see ADR-0011). |
+
+## Kept until you delete them
+
+| Data | How to delete it |
+|---|---|
+| Conversations, messages, runs and their events | Forgetting a topic with its messages removes them. Deleting a whole conversation from the history view is planned (W-*); until then, deleting the user removes everything. |
+| Memories, with their versions and provenance | **Memory → Memories → Forget** on one item, the agent's `forget_memory` tool (it needs your approval), or **Forget everything**, which requires a typed confirmation. |
+| Topics (contexts) | **Memory → Topics → Forget** keeps the messages; the API (`with_messages`) can delete them too. |
+| Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |
+| People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |
+| Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
+| Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the full Vault screen is planned (V-*). |
+
+Forgetting is done in a single transaction. It removes every version of a memory, its vectors and
+everything derived from it, and marks the summaries that covered it as stale. A **tombstone**
+stores only a hash of the content (never the text), so the same statement is not learned again from
+other material. If you add the statement back yourself, the tombstone is cleared.
+
+## Kept by design
+
+- **Audit log.** Security-relevant actions (sign-ins, role changes, settings, approvals and
+  embedding changes) are kept so administrators can investigate them. Entries hold identifiers and
+  action names, never secrets or message content.
+- **Backups.** Your backups follow your own backup policy. Data you forget in Bragnan stays in older
+  backups until those backups expire.
+
+## Secrets
+
+Secrets never appear in logs, prompts, URLs or embeddings:
+- Vault values are encrypted (ADR-0006) and reach tools only through the secret broker.
+- Memory refuses content that looks like a credential.
+- In document passages, credential-looking lines are masked before embedding and before a passage
+  reaches a model or an event.

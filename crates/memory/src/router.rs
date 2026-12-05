@@ -1,0 +1,465 @@
+//! Context router (M-002).
+//!
+//! Decides which context a new message belongs to, cheapest rule first:
+//! 1. an explicit choice (the user picked a topic),
+//! 2. a pinned context on the conversation,
+//! 3. a mention of a context by `#tag` or by its exact title,
+//! 4. a short follow-up seconds after the previous message (continuation),
+//! 5. hybrid similarity against existing contexts (full-text + vectors), with thresholds calibrated
+//!    per embedding model (`bragnan eval calibrate`); a clear winner is attached, close candidates
+//!    are ambiguous (the agent asks when it matters), and no reliable link opens a new context.
+//!
+//! No language model is called here: routing is deterministic and costs no tokens.
+
+use bragnan_core::error::Error;
+use bragnan_db::{Scope, Tx, db_err, sqlx};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+use crate::contexts;
+use crate::embed::{EmbedKind, Embedder, cosine, from_sql, to_sql};
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Thresholds {
+    /// Similarity at or above which a context is a reliable match.
+    pub attach: f32,
+    /// Below this, nothing is related (a new context unless the conversation just moved on).
+    pub new_below: f32,
+    /// Minimum lead of the best candidate over the second for an unambiguous match.
+    pub margin: f32,
+}
+
+impl Thresholds {
+    /// Defaults per similarity scale. `bragnan eval calibrate` measures better ones on the
+    /// instance's embedding model and stores them in `instance_settings.router_calibration`.
+    pub fn default_for(model: Option<&str>) -> Self {
+        match model {
+            None => Self {
+                attach: 0.25,
+                new_below: 0.08,
+                margin: 0.05,
+            }, // lexical rank / (rank + 1)
+            Some(m) if m.starts_with("test:hashed-bow") => Self {
+                attach: 0.35,
+                new_below: 0.15,
+                margin: 0.05,
+            },
+            Some(m) if m.to_ascii_lowercase().contains("e5") => Self {
+                attach: 0.84,
+                new_below: 0.78,
+                margin: 0.015,
+            },
+            Some(_) => Self {
+                attach: 0.75,
+                new_below: 0.55,
+                margin: 0.03,
+            },
+        }
+    }
+}
+
+/// Thresholds for the model: calibrated if available, else defaults.
+pub async fn thresholds(tx: &mut Tx, model: Option<&str>) -> Result<Thresholds, Error> {
+    let cal: Option<serde_json::Value> =
+        sqlx::query_scalar("SELECT router_calibration FROM instance_settings LIMIT 1")
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .flatten();
+    let key = model.unwrap_or("lexical");
+    Ok(cal
+        .and_then(|c| c.get(key).cloned())
+        .and_then(|v| serde_json::from_value(v).ok())
+        .unwrap_or_else(|| Thresholds::default_for(model)))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Decision {
+    Explicit,
+    Pinned,
+    Mention,
+    Continuation,
+    Similar,
+    Ambiguous,
+    Recent,
+    New,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Candidate {
+    pub id: Uuid,
+    pub title: String,
+    pub score: f32,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Routed {
+    pub context_id: Uuid,
+    pub title: String,
+    pub decision: Decision,
+    pub confidence: f32,
+    pub created: bool,
+    /// The best candidates considered (for transparency and for asking).
+    pub candidates: Vec<Candidate>,
+    /// Ambiguous and consequential: the agent should ask which topic is meant.
+    pub ask: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct RouteInput {
+    pub message_id: Uuid,
+    pub conversation_id: Uuid,
+    pub text: String,
+    pub explicit_context: Option<Uuid>,
+    /// The request may act on something (send, delete, buy...): ambiguity is worth a question.
+    pub consequential: bool,
+}
+
+/// Seconds since the previous user message of the conversation, and its context.
+async fn previous(tx: &mut Tx, input: &RouteInput) -> Result<Option<(Uuid, i64)>, Error> {
+    let row: Option<(Option<Uuid>, OffsetDateTime)> = sqlx::query_as(
+        "SELECT context_id, created_at FROM messages
+         WHERE conversation_id = $1 AND id <> $2 AND role = 'user'
+         ORDER BY created_at DESC LIMIT 1",
+    )
+    .bind(input.conversation_id)
+    .bind(input.message_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row.and_then(|(c, at)| c.map(|c| (c, (OffsetDateTime::now_utc() - at).whole_seconds()))))
+}
+
+/// Context titles mentioned in the text: `#tag` (spaces as `-` or `_`) or the exact title as a
+/// phrase (titles of at least 4 characters).
+pub fn mentioned<'a>(text: &str, titles: &'a [(Uuid, String)]) -> Vec<&'a (Uuid, String)> {
+    let lower = text.to_lowercase();
+    let tags: Vec<String> = lower
+        .split_whitespace()
+        .filter_map(|w| w.strip_prefix('#'))
+        .map(|t| {
+            t.trim_matches(|c: char| !c.is_alphanumeric())
+                .replace(['-', '_'], " ")
+        })
+        .filter(|t| !t.is_empty())
+        .collect();
+    let bounded = |hay: &str, needle: &str| {
+        hay.match_indices(needle).any(|(i, _)| {
+            let before = hay[..i].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
+            let after = hay[i + needle.len()..]
+                .chars()
+                .next()
+                .is_none_or(|c| !c.is_alphanumeric());
+            before && after
+        })
+    };
+    titles
+        .iter()
+        .filter(|(_, title)| {
+            let t = title.to_lowercase();
+            tags.contains(&t) || (t.chars().count() >= 4 && bounded(&lower, &t))
+        })
+        .collect()
+}
+
+/// Ranks candidates from lexical and vector scores; pure, for tests and the evaluation.
+pub fn decide(
+    scored: &[Candidate],
+    th: Thresholds,
+    previous: Option<(Uuid, i64)>,
+    consequential: bool,
+) -> (Option<Uuid>, Decision, f32, bool) {
+    let recent_prev = previous.filter(|(_, gap)| *gap < 30 * 60).map(|(c, _)| c);
+    let best = scored.first();
+    let second = scored.get(1).map(|c| c.score).unwrap_or(0.0);
+    match best {
+        Some(b) if b.score >= th.attach && b.score - second >= th.margin => {
+            (Some(b.id), Decision::Similar, b.score, false)
+        }
+        Some(b) if b.score >= th.attach => {
+            // Close call: stay in the current topic if it is one of the contenders.
+            let pick = match recent_prev {
+                Some(p) if scored.iter().take(2).any(|c| c.id == p) => p,
+                _ => b.id,
+            };
+            (Some(pick), Decision::Ambiguous, b.score, consequential)
+        }
+        Some(b) if b.score >= th.new_below => match recent_prev {
+            Some(p) => (Some(p), Decision::Recent, b.score, false),
+            None => (None, Decision::New, b.score, false),
+        },
+        _ => match previous.filter(|(_, gap)| *gap < 10 * 60) {
+            Some((p, _)) => (
+                Some(p),
+                Decision::Recent,
+                best.map(|b| b.score).unwrap_or(0.0),
+                false,
+            ),
+            None => (None, Decision::New, best.map(|b| b.score).unwrap_or(0.0), false),
+        },
+    }
+}
+
+async fn score(
+    tx: &mut Tx,
+    embedder: Option<&dyn Embedder>,
+    text: &str,
+    config: &str,
+) -> Result<(Vec<Candidate>, Option<&'static str>), Error> {
+    let lexical: Vec<(Uuid, String, f32)> = sqlx::query_as(
+        "WITH q AS (SELECT
+             (SELECT coalesce(string_agg(quote_literal(l), ' | '), '')::tsquery
+                FROM unnest(tsvector_to_array(to_tsvector($2::regconfig, $1))) l)
+          || (SELECT coalesce(string_agg(quote_literal(l), ' | '), '')::tsquery
+                FROM unnest(tsvector_to_array(to_tsvector('simple', $1))) l) AS query)
+         SELECT c.id, c.title, ts_rank_cd(c.tsv, q.query, 32)::real
+         FROM contexts c, q
+         WHERE c.user_id = app_user() AND c.merged_into IS NULL AND c.archived_at IS NULL
+           AND numnode(q.query) > 0 AND c.tsv @@ q.query
+         ORDER BY 3 DESC LIMIT 10",
+    )
+    .bind(text)
+    .bind(config)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+
+    let vector = match embedder {
+        Some(e) => match e.embed(vec![text.to_string()], EmbedKind::Query).await {
+            Ok(mut v) => v.pop().map(|v| (e.model().to_string(), v)),
+            Err(err) => {
+                tracing::warn!(error = %err.message, "routing embedding failed; lexical routing");
+                None
+            }
+        },
+        None => None,
+    };
+    let Some((model, v)) = vector else {
+        let out = lexical
+            .into_iter()
+            .map(|(id, title, score)| Candidate { id, title, score })
+            .collect();
+        return Ok((out, None));
+    };
+    let dim = v.len();
+    let rows: Vec<(Uuid, String, String)> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT c.id, c.title, e.embedding::text FROM embeddings e JOIN contexts c ON c.id = e.target_id
+         WHERE e.target_kind = 'context' AND e.model = $1 AND e.dim = {dim} AND c.user_id = app_user()
+           AND c.merged_into IS NULL AND c.archived_at IS NULL
+         ORDER BY e.embedding::vector({dim}) <=> $2::vector({dim}) LIMIT 10"
+    )))
+    .bind(&model)
+    .bind(to_sql(&v))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut out: Vec<Candidate> = rows
+        .into_iter()
+        .map(|(id, title, emb)| Candidate {
+            id,
+            title,
+            score: cosine(&v, &from_sql(&emb)),
+        })
+        .collect();
+    // Lexical evidence breaks ties between close vector scores.
+    for c in out.iter_mut() {
+        if let Some((_, _, l)) = lexical.iter().find(|(id, _, _)| *id == c.id) {
+            c.score += 0.02 * l;
+        }
+    }
+    // A context matched lexically but without a vector yet still competes on its lexical score.
+    for (id, title, l) in lexical {
+        if !out.iter().any(|c| c.id == id) {
+            out.push(Candidate {
+                id,
+                title,
+                score: l.min(Thresholds::default_for(None).attach),
+            });
+        }
+    }
+    out.sort_by(|a, b| b.score.total_cmp(&a.score));
+    Ok((out, Some("vector")))
+}
+
+/// Routes the message and attaches it. Creates a context when none fits.
+pub async fn route(
+    tx: &mut Tx,
+    scope: Scope,
+    embedder: Option<&dyn Embedder>,
+    input: &RouteInput,
+) -> Result<Routed, Error> {
+    let workspace_id: Uuid = sqlx::query_scalar("SELECT workspace_id FROM conversations WHERE id = $1")
+        .bind(input.conversation_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let locale = crate::store::user_locale(tx).await?;
+    let config = crate::store::text_config(&input.text, &locale);
+
+    let fixed: Option<(Uuid, Decision)> = if let Some(c) = input.explicit_context {
+        Some((c, Decision::Explicit))
+    } else {
+        let pinned: Option<Uuid> = sqlx::query_scalar(
+            "SELECT c.id FROM conversations v JOIN contexts c ON c.id = v.context_id
+             WHERE v.id = $1 AND c.pinned AND c.merged_into IS NULL",
+        )
+        .bind(input.conversation_id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        match pinned {
+            Some(p) => Some((p, Decision::Pinned)),
+            None => {
+                let titles: Vec<(Uuid, String)> = sqlx::query_as(
+                    "SELECT id, title FROM contexts WHERE user_id = app_user() AND merged_into IS NULL
+                     ORDER BY last_active_at DESC LIMIT 500",
+                )
+                .fetch_all(&mut **tx)
+                .await
+                .map_err(db_err)?;
+                let hits = mentioned(&input.text, &titles);
+                (hits.len() == 1).then(|| (hits[0].0, Decision::Mention))
+            }
+        }
+    };
+
+    let prev = previous(tx, input).await?;
+    let short = input.text.split_whitespace().count() <= 6;
+    let (chosen, decision, confidence, ask, candidates) = match fixed {
+        Some((c, d)) => (Some(c), d, 1.0, false, Vec::new()),
+        None => match prev.filter(|(_, gap)| short && *gap < 5 * 60) {
+            Some((p, _)) => (Some(p), Decision::Continuation, 0.9, false, Vec::new()),
+            None => {
+                let (scored, _) = score(tx, embedder, &input.text, config).await?;
+                let th = thresholds(tx, embedder.map(|e| e.model())).await?;
+                let (c, d, conf, ask) = decide(&scored, th, prev, input.consequential);
+                (c, d, conf, ask, scored.into_iter().take(3).collect())
+            }
+        },
+    };
+
+    let (context_id, created) = match chosen {
+        Some(c) => (c, false),
+        None => {
+            let ctx = contexts::create(
+                tx,
+                scope,
+                workspace_id,
+                &contexts::title_from(&input.text),
+                "topic",
+                config,
+                "system",
+            )
+            .await?;
+            (ctx.id, true)
+        }
+    };
+    let actor = if decision == Decision::Explicit {
+        "user"
+    } else {
+        "system"
+    };
+    contexts::attach_message(
+        tx,
+        scope,
+        input.message_id,
+        context_id,
+        actor,
+        json!({ "decision": decision, "confidence": confidence, "candidates": candidates }),
+    )
+    .await?;
+    sqlx::query(
+        "UPDATE conversations SET context_id = $2 WHERE id = $1
+           AND (context_id IS NULL OR NOT EXISTS (SELECT 1 FROM contexts c WHERE c.id = conversations.context_id AND c.pinned))",
+    )
+    .bind(input.conversation_id)
+    .bind(context_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let title: String = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
+        .bind(context_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(Routed {
+        context_id,
+        title,
+        decision,
+        confidence,
+        created,
+        candidates,
+        ask,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+    use super::*;
+
+    fn c(n: u128, score: f32) -> Candidate {
+        Candidate {
+            id: Uuid::from_u128(n),
+            title: format!("c{n}"),
+            score,
+        }
+    }
+
+    const TH: Thresholds = Thresholds {
+        attach: 0.8,
+        new_below: 0.6,
+        margin: 0.05,
+    };
+
+    #[test]
+    fn clear_winner_is_attached() {
+        let (id, d, _, ask) = decide(&[c(1, 0.9), c(2, 0.7)], TH, None, true);
+        assert_eq!((id, d, ask), (Some(Uuid::from_u128(1)), Decision::Similar, false));
+    }
+
+    #[test]
+    fn close_call_prefers_current_topic_and_asks_when_consequential() {
+        let prev = Some((Uuid::from_u128(2), 60));
+        let (id, d, _, ask) = decide(&[c(1, 0.86), c(2, 0.84)], TH, prev, true);
+        assert_eq!(
+            (id, d, ask),
+            (Some(Uuid::from_u128(2)), Decision::Ambiguous, true)
+        );
+        let (_, _, _, ask) = decide(&[c(1, 0.86), c(2, 0.84)], TH, prev, false);
+        assert!(!ask);
+    }
+
+    #[test]
+    fn nothing_related_opens_a_new_context_unless_just_talking() {
+        let (id, d, _, _) = decide(&[c(1, 0.3)], TH, None, false);
+        assert_eq!((id, d), (None, Decision::New));
+        let (id, d, _, _) = decide(&[c(1, 0.3)], TH, Some((Uuid::from_u128(5), 120)), false);
+        assert_eq!((id, d), (Some(Uuid::from_u128(5)), Decision::Recent));
+        let (id, d, _, _) = decide(&[], TH, Some((Uuid::from_u128(5), 3600)), false);
+        assert_eq!((id, d), (None, Decision::New));
+    }
+
+    #[test]
+    fn mentions_by_tag_or_title() {
+        let titles = vec![
+            (Uuid::from_u128(1), "Kitchen renovation".to_string()),
+            (Uuid::from_u128(2), "Tax".to_string()),
+            (Uuid::from_u128(3), "Lisbon trip".to_string()),
+        ];
+        let ids = |t: &str| {
+            mentioned(t, &titles)
+                .iter()
+                .map(|x| x.0.as_u128())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(ids("about the kitchen renovation, the tiles"), vec![1]);
+        assert_eq!(ids("#lisbon-trip flights?"), vec![3]);
+        // Short titles need a tag; words inside other words do not count.
+        assert!(ids("taxis are expensive").is_empty());
+        assert_eq!(ids("#tax deadline"), vec![2]);
+    }
+}

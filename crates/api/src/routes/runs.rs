@@ -40,6 +40,8 @@ pub struct CreateRunRequest {
     /// Start a new conversation ("new topic").
     #[serde(default)]
     pub new_topic: bool,
+    /// Work in this context (topic); without it the agent files the message itself.
+    pub context_id: Option<Uuid>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -57,6 +59,8 @@ pub struct RunDto {
     pub plan: Option<serde_json::Value>,
     /// Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`).
     pub stop_reason: Option<String>,
+    /// The context (topic) the run works in.
+    pub context_id: Option<Uuid>,
     pub model: Option<String>,
     pub tokens_in: i64,
     pub tokens_out: i64,
@@ -90,6 +94,7 @@ impl From<Run> for RunDto {
             parent_run_id: r.parent_run_id,
             plan: r.plan,
             stop_reason: r.stop_reason,
+            context_id: r.context_id,
             model: r.model,
             tokens_in: r.tokens_in,
             tokens_out: r.tokens_out,
@@ -112,6 +117,10 @@ pub struct MessageDto {
     pub role: String,
     pub content: String,
     pub run_id: Option<Uuid>,
+    /// The context (topic) it belongs to.
+    pub context_id: Option<Uuid>,
+    /// Written in private mode: deleted after a day, never remembered.
+    pub ephemeral: bool,
     #[schema(format = DateTime)]
     pub created_at: String,
 }
@@ -124,6 +133,8 @@ impl From<Message> for MessageDto {
             role: m.role,
             content: m.content,
             run_id: m.run_id,
+            context_id: m.context_id,
+            ephemeral: m.ephemeral,
             created_at: rfc3339(m.created_at),
         }
     }
@@ -194,6 +205,7 @@ pub async fn create(
             text: req.text,
             conversation_id: req.conversation_id,
             new_topic: req.new_topic,
+            context_id: req.context_id,
         },
     )
     .await?;

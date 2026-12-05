@@ -368,3 +368,291 @@ export function useUsage(days: number) {
     queryFn: () => unwrap(api.GET("/api/v1/usage", { params: { query: { days } } })),
   });
 }
+
+// ── Memory (ADR-0011) ──────────────────────────────────────────────────────
+
+export const memoryKeys = {
+  all: ["memory"] as const,
+  status: ["memory", "status"] as const,
+  items: (filter: object) => ["memory", "items", filter] as const,
+  item: (id: string) => ["memory", "item", id] as const,
+  contexts: (archived: boolean) => ["memory", "contexts", archived] as const,
+  contextMessages: (id: string) => ["memory", "context-messages", id] as const,
+  sources: ["memory", "sources"] as const,
+  chunks: (id: string) => ["memory", "chunks", id] as const,
+  graph: (center: string | null, kinds: string) => ["memory", "graph", center, kinds] as const,
+  people: (q: string) => ["memory", "people", q] as const,
+  duplicates: ["memory", "people-duplicates"] as const,
+  birthdays: ["memory", "birthdays"] as const,
+  embeddings: ["memory", "embeddings"] as const,
+};
+
+/** Invalidates everything memory-related (cheap: only mounted queries refetch). */
+function useMemoryMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: memoryKeys.all }),
+  });
+}
+
+export function useMemoryStatus() {
+  return useQuery({ queryKey: memoryKeys.status, queryFn: () => unwrap(api.GET("/api/v1/memory/status")) });
+}
+
+export function useSetPrivateMode() {
+  return useMemoryMutation((on: boolean) => unwrap(api.PUT("/api/v1/memory/private", { body: { on } })));
+}
+
+export type MemoryFilter = { layer?: string; status?: string; review?: boolean; context_id?: string };
+
+export function useMemoryItems(filter: MemoryFilter) {
+  return useQuery({
+    queryKey: memoryKeys.items(filter),
+    queryFn: () => unwrap(api.GET("/api/v1/memory/items", { params: { query: { ...filter, limit: 200 } } })),
+  });
+}
+
+export function useMemorySearch() {
+  return useMutation({
+    mutationFn: (query: string) => unwrap(api.POST("/api/v1/memory/search", { body: { query, limit: 30 } })),
+  });
+}
+
+export function useCreateMemory() {
+  return useMemoryMutation(
+    (body: { content: string; layer?: string; fact_key?: string; context_id?: string }) =>
+      unwrap(api.POST("/api/v1/memory/items", { body: { ...body, about: [], shared: false } })),
+  );
+}
+
+export function useUpdateMemory() {
+  return useMemoryMutation(
+    ({ id, ...body }: { id: string; content?: string; layer?: string; shared?: boolean }) =>
+      unwrap(api.PATCH("/api/v1/memory/items/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useForgetMemory() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/memory/items/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useConfirmMemory() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/items/{id}/confirm", { params: { path: { id } } })),
+  );
+}
+
+export function useResolveMemory() {
+  return useMemoryMutation(({ id, keep_new }: { id: string; keep_new: boolean }) =>
+    unwrap(api.POST("/api/v1/memory/items/{id}/resolve", { params: { path: { id } }, body: { keep_new } })),
+  );
+}
+
+export function useProvenance(id: string | null) {
+  return useQuery({
+    queryKey: memoryKeys.item(id ?? ""),
+    enabled: !!id,
+    queryFn: async () => {
+      const path = { id: id ?? "" };
+      const [provenance, versions] = await Promise.all([
+        unwrap(api.GET("/api/v1/memory/items/{id}/provenance", { params: { path } })),
+        unwrap(api.GET("/api/v1/memory/items/{id}/versions", { params: { path } })),
+      ]);
+      return { provenance, versions };
+    },
+  });
+}
+
+export function useForgetEverything() {
+  return useMemoryMutation(() =>
+    unwrap(api.POST("/api/v1/memory/forget-all", { body: { confirm: "forget everything" } })),
+  );
+}
+
+export function useContexts(archived: boolean) {
+  return useQuery({
+    queryKey: memoryKeys.contexts(archived),
+    queryFn: () => unwrap(api.GET("/api/v1/memory/contexts", { params: { query: { archived } } })),
+  });
+}
+
+export function useCreateContext() {
+  return useMemoryMutation((title: string) =>
+    unwrap(api.POST("/api/v1/memory/contexts", { body: { title } })),
+  );
+}
+
+export function useUpdateContext() {
+  return useMemoryMutation(
+    ({ id, ...body }: { id: string; title?: string; pinned?: boolean; archived?: boolean }) =>
+      unwrap(api.PATCH("/api/v1/memory/contexts/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useForgetContext() {
+  return useMemoryMutation(({ id, with_messages }: { id: string; with_messages: boolean }) =>
+    unwrap(
+      api.DELETE("/api/v1/memory/contexts/{id}", { params: { path: { id }, query: { with_messages } } }),
+    ),
+  );
+}
+
+export function useMergeContext() {
+  return useMemoryMutation(({ id, into }: { id: string; into: string }) =>
+    unwrap(api.POST("/api/v1/memory/contexts/{id}/merge", { params: { path: { id } }, body: { into } })),
+  );
+}
+
+export function useSplitContext() {
+  return useMemoryMutation(
+    ({ id, title, message_ids }: { id: string; title: string; message_ids: string[] }) =>
+      unwrap(
+        api.POST("/api/v1/memory/contexts/{id}/split", {
+          params: { path: { id } },
+          body: { title, message_ids },
+        }),
+      ),
+  );
+}
+
+export function useContextMessages(id: string | null) {
+  return useQuery({
+    queryKey: memoryKeys.contextMessages(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/memory/contexts/{id}/messages", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useSources() {
+  return useQuery({
+    queryKey: memoryKeys.sources,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/sources")),
+    // Documents are indexed in the background: poll while some are pending.
+    refetchInterval: (q) => (q.state.data?.some((s) => s.status === "pending") ? 2000 : false),
+  });
+}
+
+export function useUploadSource() {
+  return useMemoryMutation((file: File) =>
+    unwrap(
+      api.POST("/api/v1/memory/sources/upload", {
+        params: { query: { file_name: file.name, shared: false } },
+        // The raw file is the body; its type tells the server the format.
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": file.type || "application/octet-stream" },
+      }),
+    ),
+  );
+}
+
+export function useAddNote() {
+  return useMemoryMutation((body: { title?: string; text: string }) =>
+    unwrap(api.POST("/api/v1/memory/sources/note", { body: { ...body, shared: false } })),
+  );
+}
+
+export function useForgetSource() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/memory/sources/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useShareSource() {
+  return useMemoryMutation(({ id, shared }: { id: string; shared: boolean }) =>
+    unwrap(api.PUT("/api/v1/memory/sources/{id}/shared", { params: { path: { id } }, body: { shared } })),
+  );
+}
+
+export function useSourceChunks(id: string | null) {
+  return useQuery({
+    queryKey: memoryKeys.chunks(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/memory/sources/{id}/chunks", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useGraph(center: string | null, kinds: string[]) {
+  const k = kinds.join(",");
+  return useQuery({
+    queryKey: memoryKeys.graph(center, k),
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/memory/graph", {
+          params: { query: { center: center ?? undefined, kinds: k || undefined, limit: 120 } },
+        }),
+      ),
+  });
+}
+
+export function usePeople(q: string) {
+  return useQuery({
+    queryKey: memoryKeys.people(q),
+    queryFn: () => unwrap(api.GET("/api/v1/people", { params: { query: { q: q || undefined } } })),
+  });
+}
+
+export type PersonInput = {
+  name?: string;
+  relationship?: string | null;
+  nickname?: string | null;
+  notes?: string | null;
+  birthday?: { day: number; month: number; year?: number | null } | null;
+  remind_birthday?: boolean;
+};
+
+export function useCreatePerson() {
+  return useMemoryMutation((body: PersonInput) => unwrap(api.POST("/api/v1/people", { body })));
+}
+
+export function useUpdatePerson() {
+  return useMemoryMutation(({ id, ...body }: PersonInput & { id: string }) =>
+    unwrap(api.PATCH("/api/v1/people/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function usePeopleDuplicates() {
+  return useQuery({
+    queryKey: memoryKeys.duplicates,
+    queryFn: () => unwrap(api.GET("/api/v1/people/duplicates")),
+  });
+}
+
+export function useMergePerson() {
+  return useMemoryMutation(({ keep, drop }: { keep: string; drop: string }) =>
+    unwrap(api.POST("/api/v1/people/{id}/merge", { params: { path: { id: keep } }, body: { drop } })),
+  );
+}
+
+export function useBirthdays() {
+  return useQuery({
+    queryKey: memoryKeys.birthdays,
+    queryFn: () => unwrap(api.GET("/api/v1/people/birthdays", { params: { query: { days: 60 } } })),
+  });
+}
+
+export function useImportMemory() {
+  return useMemoryMutation((body: unknown) =>
+    unwrap(api.POST("/api/v1/memory/import", { body: body as never })),
+  );
+}
+
+export function useEmbeddingSettings(enabled: boolean) {
+  return useQuery({
+    queryKey: memoryKeys.embeddings,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/embeddings")),
+  });
+}
+
+export function useSetEmbeddingSettings() {
+  return useMemoryMutation(
+    (body: { mode: string; provider_id?: string | null; model?: string | null; allow_remote: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/embeddings", { body })),
+  );
+}

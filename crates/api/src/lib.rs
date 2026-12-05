@@ -28,6 +28,9 @@ use tower_http::{
 
 pub use state::AppState;
 
+/// Largest document upload or memory import (the extractor's own limit, plus some room).
+const LARGE_BODY_BYTES: usize = 26 * 1024 * 1024;
+
 const REQUEST_ID: HeaderName = HeaderName::from_static("x-request-id");
 
 /// Builds the full application router with middleware.
@@ -99,7 +102,89 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/conversations", get(routes::runs::conversations))
-        .route("/conversations/{id}/messages", get(routes::runs::messages));
+        .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/memory/status", get(routes::memory::status))
+        .route("/memory/private", axum::routing::put(routes::memory::set_private))
+        .route(
+            "/memory/items",
+            get(routes::memory::list_items).post(routes::memory::create_item),
+        )
+        .route(
+            "/memory/items/{id}",
+            axum::routing::patch(routes::memory::update_item).delete(routes::memory::forget_item),
+        )
+        .route("/memory/items/{id}/versions", get(routes::memory::versions))
+        .route("/memory/items/{id}/provenance", get(routes::memory::provenance))
+        .route("/memory/items/{id}/confirm", post(routes::memory::confirm))
+        .route("/memory/items/{id}/resolve", post(routes::memory::resolve))
+        .route("/memory/search", post(routes::memory::search_memory))
+        .route("/memory/forget-all", post(routes::memory::forget_everything))
+        .route(
+            "/memory/contexts",
+            get(routes::memory::list_contexts).post(routes::memory::create_context),
+        )
+        .route(
+            "/memory/contexts/{id}",
+            axum::routing::patch(routes::memory::update_context).delete(routes::memory::forget_context),
+        )
+        .route("/memory/contexts/{id}/merge", post(routes::memory::merge_context))
+        .route("/memory/contexts/{id}/split", post(routes::memory::split_context))
+        .route(
+            "/memory/contexts/{id}/events",
+            get(routes::memory::context_events),
+        )
+        .route(
+            "/memory/contexts/{id}/messages",
+            get(routes::memory::context_messages),
+        )
+        .route("/memory/sources", get(routes::memory::list_sources))
+        .route("/memory/sources/note", post(routes::memory::add_note))
+        .route(
+            "/memory/sources/{id}",
+            get(routes::memory::get_source).delete(routes::memory::forget_source),
+        )
+        .route("/memory/sources/{id}/chunks", get(routes::memory::source_chunks))
+        .route(
+            "/memory/sources/{id}/original",
+            get(routes::memory::source_original),
+        )
+        .route(
+            "/memory/sources/{id}/shared",
+            axum::routing::put(routes::memory::share_source),
+        )
+        .route("/memory/graph", get(routes::memory::get_graph))
+        .route("/memory/entities", get(routes::memory::list_entities))
+        .route(
+            "/memory/entities/{id}",
+            axum::routing::patch(routes::memory::update_entity).delete(routes::memory::delete_entity),
+        )
+        .route("/memory/relations", post(routes::memory::create_relation))
+        .route("/memory/relations/{id}", delete(routes::memory::delete_relation))
+        .route("/memory/export", get(routes::memory::export_memory))
+        .route(
+            "/people",
+            get(routes::memory::list_people).post(routes::memory::create_person),
+        )
+        .route("/people/duplicates", get(routes::memory::people_duplicates))
+        .route("/people/birthdays", get(routes::memory::birthdays))
+        .route(
+            "/people/{id}",
+            get(routes::memory::get_person).patch(routes::memory::update_person),
+        )
+        .route("/people/{id}/merge", post(routes::memory::merge_person))
+        .route(
+            "/admin/embeddings",
+            get(routes::memory::get_embeddings).put(routes::memory::set_embeddings),
+        )
+        .layer(RequestBodyLimitLayer::new(1024 * 1024));
+
+    // Documents and memory imports are larger than ordinary requests.
+    let large = Router::new()
+        .route("/memory/sources/upload", post(routes::memory::upload_source))
+        .route("/memory/import", post(routes::memory::import_memory))
+        .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
+        .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
+    let api = api.merge(large);
 
     let hsts = state.cfg.secure_cookies();
     Router::new()
@@ -123,8 +208,7 @@ pub fn router(state: AppState) -> Router {
                     }),
                 )
                 .layer(PropagateRequestIdLayer::new(REQUEST_ID))
-                .layer(TimeoutLayer::with_status_code(http::StatusCode::REQUEST_TIMEOUT, Duration::from_secs(60)))
-                .layer(RequestBodyLimitLayer::new(1024 * 1024)),
+                .layer(TimeoutLayer::with_status_code(http::StatusCode::REQUEST_TIMEOUT, Duration::from_secs(60))),
         )
         .with_state(state)
 }

@@ -1,0 +1,486 @@
+//! Memory tools: remember, recall, forget and keep people's cards (ADR-0011).
+//!
+//! What the agent stores is marked as its own (`author = agent`): confirmed only when the user
+//! said it in this very message, otherwise inferred. Secrets are refused. In private mode nothing
+//! is stored. Forgetting asks the user first (sensitive).
+
+use std::sync::{Arc, LazyLock};
+use std::time::Duration;
+
+use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_memory::forget;
+use bragnan_memory::graph::EntityRef;
+use bragnan_memory::people::{self, PersonFields};
+use bragnan_memory::search::{self, Query};
+use bragnan_memory::store::{self, NewMemory, Remembered};
+use bragnan_providers::BoxFuture;
+use serde_json::{Value, json};
+use uuid::Uuid;
+
+use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+
+pub fn all() -> Vec<Arc<dyn Tool>> {
+    vec![
+        Arc::new(Remember),
+        Arc::new(Recall),
+        Arc::new(ForgetMemory),
+        Arc::new(SavePerson),
+    ]
+}
+
+fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
+    args.get(key)
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+}
+
+fn words(text: &str) -> Vec<String> {
+    text.to_lowercase()
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.chars().count() >= 3)
+        .map(str::to_string)
+        .collect()
+}
+
+/// Share of the memory's significant words found in the user's message.
+pub fn overlap(content: &str, message: &str) -> f32 {
+    let c = words(content);
+    if c.is_empty() {
+        return 0.0;
+    }
+    let m = words(message);
+    c.iter().filter(|w| m.contains(w)).count() as f32 / c.len() as f32
+}
+
+/// The run's input message (id, text).
+async fn input_message(tx: &mut Tx, run_id: Uuid) -> Result<(Option<Uuid>, String, Option<Uuid>), ToolError> {
+    let row: Option<(Option<Uuid>, Option<String>, Option<Uuid>)> = sqlx::query_as(
+        "SELECT r.input_message_id, m.content, r.context_id FROM runs r
+         LEFT JOIN messages m ON m.id = r.input_message_id
+         WHERE r.id = coalesce((SELECT parent_run_id FROM runs WHERE id = $1), $1)",
+    )
+    .bind(run_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row
+        .map(|(id, text, ctx)| (id, text.unwrap_or_default(), ctx))
+        .unwrap_or((None, String::new(), None)))
+}
+
+// ── remember ────────────────────────────────────────────────────────────────
+
+struct Remember;
+
+static REMEMBER: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "remember",
+    title: "Remember something",
+    description: "Saves a lasting fact, preference, decision or procedure about the user or people they \
+                  know, as one short self-contained sentence. Set user_stated to true only when the user \
+                  said it themselves in their message. Use fact_key (e.g. \"user.city\", \"anna.employer\") \
+                  for facts that have one current value, so a new value replaces the old one. Never use \
+                  this for passwords, keys, card numbers or other secrets.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "content": { "type": "string", "minLength": 3, "maxLength": 2000 },
+            "layer": { "type": "string", "enum": ["profile", "episodic", "semantic", "procedural"] },
+            "fact_key": { "type": "string", "pattern": "^[a-z0-9_.-]{1,100}$" },
+            "about": {
+                "type": "array", "maxItems": 5,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "kind": { "type": "string", "enum": ["person", "organization", "place", "project", "thing", "event"] }
+                    },
+                    "required": ["name"],
+                    "additionalProperties": false
+                }
+            },
+            "sensitivity": { "type": "string", "enum": ["normal", "personal", "sensitive"] },
+            "importance": { "type": "number", "minimum": 0, "maximum": 1 },
+            "user_stated": { "type": "boolean" }
+        },
+        "required": ["content", "layer", "user_stated"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(20),
+    internal: false,
+});
+
+fn describe(r: &Remembered) -> (String, String) {
+    match r {
+        Remembered::Created { item } => (
+            format!("Saved to memory ({}): {}", item.status, item.content),
+            "Saved something to memory.".into(),
+        ),
+        Remembered::Duplicate { item } => (
+            format!("Already known: {}", item.content),
+            "Already in memory.".into(),
+        ),
+        Remembered::Superseded { item, .. } => (
+            format!(
+                "Updated in memory (the previous value is kept as history): {}",
+                item.content
+            ),
+            "Updated a memory.".into(),
+        ),
+        Remembered::Conflict { item, .. } => (
+            format!(
+                "Saved aside: “{}” contradicts something more reliable the user told you. Tell the user; \
+                 they can choose which is right in Memory.",
+                item.content
+            ),
+            "Saved a memory that contradicts another; the user will decide.".into(),
+        ),
+        Remembered::Forgotten => (
+            "Not saved: the user asked you to forget this. Do not try again; they can add it themselves."
+                .into(),
+            "Not saved: the user asked to forget it.".into(),
+        ),
+        Remembered::Private => (
+            "Not saved: private mode is on, nothing from this conversation is remembered.".into(),
+            "Not saved: private mode.".into(),
+        ),
+    }
+}
+
+impl Tool for Remember {
+    fn def(&self) -> &ToolDef {
+        &REMEMBER
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let content = str_arg(&args, "content").unwrap_or_default().to_string();
+            if bragnan_core::redact::looks_like_secret(&content) {
+                return Err(ToolError::Invalid(
+                    "this looks like a secret (password, key or card number): secrets are never stored in \
+                     memory. Tell the user to keep it in the vault."
+                        .into(),
+                ));
+            }
+            let about: Vec<EntityRef> = args
+                .get("about")
+                .cloned()
+                .map(serde_json::from_value)
+                .transpose()
+                .map_err(|e| ToolError::Invalid(format!("invalid about: {e}")))?
+                .unwrap_or_default();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let (message_id, message, context_id) = input_message(&mut tx, ctx.run_id).await?;
+            let stated = args.get("user_stated").and_then(Value::as_bool).unwrap_or(false);
+            // The model's claim is checked: the user's own words must carry the fact.
+            let confirmed = stated && overlap(&content, &message) >= 0.6;
+            let r = store::remember(
+                &mut tx,
+                ctx.scope,
+                NewMemory {
+                    context_id,
+                    layer: str_arg(&args, "layer").unwrap_or("semantic").into(),
+                    content,
+                    fact_key: str_arg(&args, "fact_key").map(str::to_string),
+                    about,
+                    status: if confirmed { "confirmed" } else { "inferred" }.into(),
+                    importance: args.get("importance").and_then(Value::as_f64).map(|v| v as f32),
+                    sensitivity: str_arg(&args, "sensitivity").map(str::to_string),
+                    author: "agent".into(),
+                    message_id,
+                    run_id: Some(ctx.run_id),
+                    ..Default::default()
+                },
+            )
+            .await?;
+            if r.item().is_some() {
+                crate::memory::request_embedding(&mut tx, ctx.scope).await?;
+            }
+            tx.commit().await.map_err(db_err)?;
+            let (content, summary) = describe(&r);
+            Ok(ToolOutput { content, summary })
+        })
+    }
+}
+
+// ── recall ──────────────────────────────────────────────────────────────────
+
+struct Recall;
+
+static RECALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "recall",
+    title: "Search memory",
+    description: "Searches the user's memory and documents. Returns numbered results with their status \
+                  and source; cite them as given.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "query": { "type": "string", "minLength": 2, "maxLength": 500 },
+            "documents": { "type": "boolean" },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 20 }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Read,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(20),
+    internal: false,
+});
+
+impl Tool for Recall {
+    fn def(&self) -> &ToolDef {
+        &RECALL
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let query = str_arg(&args, "query").unwrap_or_default().to_string();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let locale = store::user_locale(&mut tx).await?;
+            let (_, _, context_id) = input_message(&mut tx, ctx.run_id).await?;
+            let mut q = Query::new(query.clone(), locale);
+            q.context_id = context_id;
+            q.chunks = args.get("documents").and_then(Value::as_bool).unwrap_or(true);
+            q.limit = args.get("limit").and_then(Value::as_u64).unwrap_or(8) as usize;
+            let hits = search::search(&mut tx, ctx.embedder.as_deref(), &q).await?;
+            let used: Vec<Uuid> = hits
+                .iter()
+                .filter(|h| h.kind == search::HitKind::Memory)
+                .map(|h| h.id)
+                .collect();
+            if !used.is_empty() && !store::private_mode(&mut tx).await? {
+                store::mark_used(&mut tx, &used).await?;
+            }
+            tx.commit().await.map_err(db_err)?;
+            if hits.is_empty() {
+                return Ok(ToolOutput {
+                    content: format!("Nothing in memory or documents matches “{query}”."),
+                    summary: "Searched memory: nothing found.".into(),
+                });
+            }
+            Ok(ToolOutput {
+                content: search::render_for_prompt(&hits),
+                summary: format!("Searched memory: {} result(s).", hits.len()),
+            })
+        })
+    }
+}
+
+// ── forget_memory ───────────────────────────────────────────────────────────
+
+struct ForgetMemory;
+
+static FORGET_MEMORY: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "forget_memory",
+    title: "Forget a memory",
+    description: "Forgets what the user asks you to forget: the memories matching the description \
+                  (all their versions). It will not be learned again from other sources.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "what": { "type": "string", "minLength": 2, "maxLength": 500 },
+            "memory_ids": { "type": "array", "items": { "type": "string", "format": "uuid" }, "maxItems": 20 }
+        },
+        "required": ["what"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(20),
+    internal: false,
+});
+
+impl Tool for ForgetMemory {
+    fn def(&self) -> &ToolDef {
+        &FORGET_MEMORY
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let what = str_arg(&args, "what").unwrap_or_default().to_string();
+            let mut ids: Vec<Uuid> = args
+                .get("memory_ids")
+                .and_then(Value::as_array)
+                .map(|a| a.iter().filter_map(|v| v.as_str()?.parse().ok()).collect())
+                .unwrap_or_default();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            if ids.is_empty() {
+                let locale = store::user_locale(&mut tx).await?;
+                let mut q = Query::new(what.clone(), locale);
+                q.chunks = false;
+                q.limit = 5;
+                ids = search::search(&mut tx, ctx.embedder.as_deref(), &q)
+                    .await?
+                    .into_iter()
+                    .filter(|h| h.score > 0.0)
+                    .map(|h| h.id)
+                    .collect();
+            }
+            let mut forgotten = Vec::new();
+            for id in ids {
+                // Only the user's own memories; shared ones belong to someone else.
+                let own: Option<(bool, String)> =
+                    sqlx::query_as("SELECT user_id = app_user(), content FROM memory_items WHERE id = $1")
+                        .bind(id)
+                        .fetch_optional(&mut *tx)
+                        .await
+                        .map_err(db_err)?;
+                let Some((true, content)) = own else { continue };
+                forget::forget_item(&mut tx, id).await?;
+                forgotten.push(content);
+            }
+            tx.commit().await.map_err(db_err)?;
+            if forgotten.is_empty() {
+                return Ok(ToolOutput {
+                    content: format!("No memory matches “{what}”; nothing was forgotten."),
+                    summary: "Nothing to forget.".into(),
+                });
+            }
+            Ok(ToolOutput {
+                content: format!(
+                    "Forgotten ({}):\n{}",
+                    forgotten.len(),
+                    forgotten
+                        .iter()
+                        .map(|c| format!("- {c}"))
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                ),
+                summary: format!("Forgot {} memory item(s).", forgotten.len()),
+            })
+        })
+    }
+}
+
+// ── save_person ─────────────────────────────────────────────────────────────
+
+struct SavePerson;
+
+static SAVE_PERSON: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "save_person",
+    title: "Update a contact card",
+    description: "Creates or updates the card of someone the user knows: relationship, birthday, \
+                  nickname, notes. Fields the user confirmed themselves are never overwritten. \
+                  Birthday as day and month, with the year only when known.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "first_name": { "type": "string", "maxLength": 100 },
+            "last_name": { "type": "string", "maxLength": 100 },
+            "nickname": { "type": "string", "maxLength": 100 },
+            "relationship": { "type": "string", "maxLength": 100 },
+            "birthday": {
+                "type": "object",
+                "properties": {
+                    "day": { "type": "integer", "minimum": 1, "maximum": 31 },
+                    "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+                    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 }
+                },
+                "required": ["day", "month"],
+                "additionalProperties": false
+            },
+            "notes": { "type": "string", "maxLength": 2000 }
+        },
+        "required": ["name"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(20),
+    internal: false,
+});
+
+impl Tool for SavePerson {
+    fn def(&self) -> &ToolDef {
+        &SAVE_PERSON
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let name = str_arg(&args, "name").unwrap_or_default().to_string();
+            let opt = |k: &str| str_arg(&args, k).map(|s| Some(s.to_string()));
+            let birthday = args.get("birthday").map(|b| {
+                Some((
+                    b.get("day").and_then(Value::as_i64).unwrap_or(0) as i16,
+                    b.get("month").and_then(Value::as_i64).unwrap_or(0) as i16,
+                    b.get("year").and_then(Value::as_i64).map(|y| y as i16),
+                ))
+            });
+            if let Some(n) = str_arg(&args, "notes")
+                && bragnan_core::redact::looks_like_secret(n)
+            {
+                return Err(ToolError::Invalid("notes must not contain secrets".into()));
+            }
+            let fields = PersonFields {
+                first_name: opt("first_name"),
+                last_name: opt("last_name"),
+                nickname: opt("nickname"),
+                relationship: opt("relationship"),
+                birthday,
+                notes: opt("notes"),
+                ..Default::default()
+            };
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            if store::private_mode(&mut tx).await? {
+                return Ok(ToolOutput {
+                    content: "Not saved: private mode is on.".into(),
+                    summary: "Not saved: private mode.".into(),
+                });
+            }
+            let existing = people::list(&mut tx, Some(&name), 5)
+                .await?
+                .into_iter()
+                .find(|p| p.row.owned && p.row.name.eq_ignore_ascii_case(&name));
+            let (person, verb) = match existing {
+                Some(p) => (
+                    people::apply(&mut tx, p.row.entity_id, fields, "agent").await?,
+                    "Updated",
+                ),
+                None => (
+                    people::create(&mut tx, ctx.scope, &name, fields, "agent").await?,
+                    "Created",
+                ),
+            };
+            tx.commit().await.map_err(db_err)?;
+            let mut details = Vec::new();
+            if let Some(r) = &person.row.relationship {
+                details.push(format!("relationship: {r}"));
+            }
+            if let (Some(d), Some(m)) = (person.row.birth_day, person.row.birth_month) {
+                details.push(match person.row.birth_year {
+                    Some(y) => format!("born {y}-{m:02}-{d:02}"),
+                    None => format!("birthday {m:02}-{d:02}"),
+                });
+            }
+            if let Some(a) = person.age {
+                details.push(format!("age {a}"));
+            }
+            Ok(ToolOutput {
+                content: format!("{verb} the card of {} ({}).", person.row.name, details.join(", ")),
+                summary: format!("{verb} a contact card."),
+            })
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn overlap_checks_the_users_own_words() {
+        assert!(
+            overlap(
+                "The user lives in Lyon",
+                "I live in Lyon now, the user lives there"
+            ) >= 0.6
+        );
+        assert!(overlap("Anna works at Acme", "Anna works at Acme since May") >= 0.99);
+        assert!(overlap("Anna works at Acme", "what's the weather?") < 0.1);
+        assert_eq!(overlap("", "x"), 0.0);
+    }
+}

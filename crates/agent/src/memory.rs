@@ -1,0 +1,526 @@
+//! Memory in runs (ADR-0011): the instance's embedder, and the memory step that runs before the
+//! agent loop — route the message to a context, retrieve what is relevant, and tell the user what
+//! was used (`context.routed`, `memory.used`).
+
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use bragnan_core::config::Mode;
+use bragnan_core::error::Error;
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_memory::embed::{HashEmbedder, ProviderEmbedder, SharedEmbedder};
+use bragnan_memory::router::{self, RouteInput, Routed};
+use bragnan_memory::search::{self, Hit, Query};
+use bragnan_memory::store;
+use bragnan_providers::ProviderKind;
+use bragnan_vault::Envelope;
+use serde_json::json;
+use tokio::sync::Mutex;
+use uuid::Uuid;
+
+use crate::events;
+use crate::protocol::EventType;
+use crate::runs::Run;
+
+/// How long a built embedder is reused before the settings are read again.
+const SETTINGS_TTL: Duration = Duration::from_secs(60);
+/// The local model used when an administrator has not chosen one.
+pub const DEFAULT_LOCAL_MODEL: &str = "multilingual-e5-small";
+
+#[derive(Debug, Clone, PartialEq, Eq, sqlx::FromRow)]
+pub struct EmbeddingSettings {
+    /// `local`, `provider` or `off`.
+    pub mode: String,
+    pub provider_id: Option<Uuid>,
+    pub model: Option<String>,
+    pub allow_remote: bool,
+    /// The model whose vectors search uses (NULL until a model has covered everything).
+    pub active: Option<String>,
+}
+
+pub async fn settings(tx: &mut Tx) -> Result<EmbeddingSettings, Error> {
+    sqlx::query_as::<_, EmbeddingSettings>(
+        "SELECT embedding_mode AS mode, embedding_provider_id AS provider_id, embedding_model AS model,
+                embedding_allow_remote AS allow_remote, embedding_active AS active
+         FROM instance_settings LIMIT 1",
+    )
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+struct Cached {
+    key: String,
+    at: Instant,
+    value: Option<SharedEmbedder>,
+    /// Why there is no embedder (shown to administrators).
+    reason: Option<String>,
+}
+
+/// The instance's embedder, built from `instance_settings` and reused for a minute.
+#[derive(Clone)]
+pub struct Embedders {
+    envelope: Envelope,
+    mode: Mode,
+    models_dir: PathBuf,
+    cached: Arc<Mutex<Option<Cached>>>,
+}
+
+/// What the instance can embed with right now.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct EmbedderState {
+    pub settings_mode: String,
+    /// The configured model's id (`local:…`, `provider:…`, `test:…`), when it is available.
+    pub model: Option<String>,
+    pub active: Option<String>,
+    pub local: bool,
+    pub reason: Option<String>,
+}
+
+impl Embedders {
+    /// `models_dir` holds local models, one directory per model (`<storage>/models/embeddings`).
+    pub fn new(envelope: Envelope, mode: Mode, models_dir: PathBuf) -> Self {
+        Self {
+            envelope,
+            mode,
+            models_dir,
+            cached: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    pub fn models_dir(&self) -> &std::path::Path {
+        &self.models_dir
+    }
+
+    /// Forget the built embedder (after an administrator changed the settings).
+    pub async fn invalidate(&self) {
+        *self.cached.lock().await = None;
+    }
+
+    /// The configured embedder (to compute vectors), or `None` when off or unavailable.
+    pub async fn configured(&self, db: &Db, scope: Scope) -> Option<SharedEmbedder> {
+        self.state_and_embedder(db, scope)
+            .await
+            .map(|(_, e)| e)
+            .unwrap_or(None)
+    }
+
+    /// The embedder search may use: the configured one once its vectors are active.
+    pub async fn for_search(&self, db: &Db, scope: Scope) -> Option<SharedEmbedder> {
+        match self.state_and_embedder(db, scope).await {
+            Ok((s, Some(e))) if s.active.as_deref() == Some(e.model()) => Some(e),
+            _ => None,
+        }
+    }
+
+    pub async fn state(&self, db: &Db, scope: Scope) -> Result<EmbedderState, Error> {
+        self.state_and_embedder(db, scope).await.map(|(s, _)| s)
+    }
+
+    async fn state_and_embedder(
+        &self,
+        db: &Db,
+        scope: Scope,
+    ) -> Result<(EmbedderState, Option<SharedEmbedder>), Error> {
+        let mut tx = db.scoped(scope).await?;
+        let s = settings(&mut tx).await?;
+        let key = format!("{}|{:?}|{:?}|{}", s.mode, s.provider_id, s.model, s.allow_remote);
+        let mut guard = self.cached.lock().await;
+        let fresh = guard
+            .as_ref()
+            .is_some_and(|c| c.key == key && c.at.elapsed() < SETTINGS_TTL);
+        if !fresh {
+            let (value, reason) = match self.build(&mut tx, scope, &s).await {
+                Ok(e) => (Some(e), None),
+                Err(reason) => {
+                    if s.mode != "off" {
+                        tracing::warn!(reason = %reason, "embeddings unavailable");
+                    }
+                    (None, Some(reason))
+                }
+            };
+            *guard = Some(Cached {
+                key,
+                at: Instant::now(),
+                value,
+                reason,
+            });
+        }
+        tx.commit().await.map_err(db_err)?;
+        let c = guard
+            .as_ref()
+            .ok_or_else(|| Error::new(bragnan_core::error::ErrorKind::Internal, "embedder cache"))?;
+        let state = EmbedderState {
+            settings_mode: s.mode.clone(),
+            model: c.value.as_ref().map(|e| e.model().to_string()),
+            active: s.active.clone(),
+            local: c.value.as_ref().is_some_and(|e| e.local()),
+            reason: c.reason.clone(),
+        };
+        Ok((state, c.value.clone()))
+    }
+
+    async fn build(
+        &self,
+        tx: &mut Tx,
+        scope: Scope,
+        s: &EmbeddingSettings,
+    ) -> Result<SharedEmbedder, String> {
+        match s.mode.as_str() {
+            "off" => Err("Embeddings are turned off: search uses words only.".into()),
+            "provider" => {
+                let (Some(id), Some(model)) = (s.provider_id, s.model.clone()) else {
+                    return Err("Choose a provider and an embedding model.".into());
+                };
+                let (_, cfg) = crate::providers::config(tx, &self.envelope, scope, id)
+                    .await
+                    .map_err(|e| format!("The embedding provider is unavailable: {}", e.message))?;
+                // A provider on this machine or the local network keeps private text at home.
+                let local = cfg.allow_private || cfg.kind == ProviderKind::Ollama;
+                if !local && !s.allow_remote {
+                    return Err(
+                        "The embedding provider is remote and sending private text outside the instance is not allowed."
+                            .into(),
+                    );
+                }
+                let provider = bragnan_providers::build(cfg, self.mode)
+                    .map_err(|e| format!("The embedding provider is misconfigured: {}", e.message))?;
+                let e = ProviderEmbedder::connect(provider, id, model, local)
+                    .await
+                    .map_err(|e| e.message)?;
+                Ok(Arc::new(e))
+            }
+            _ => self.local(s.model.as_deref().unwrap_or(DEFAULT_LOCAL_MODEL)),
+        }
+    }
+
+    fn local(&self, name: &str) -> Result<SharedEmbedder, String> {
+        let dir = self.models_dir.join(name);
+        let installed = valid_model_name(name) && dir.join("model.onnx").is_file();
+        if installed {
+            #[cfg(feature = "local-embeddings")]
+            {
+                let version = std::fs::read_to_string(dir.join("VERSION"))
+                    .map(|v| v.trim().to_string())
+                    .ok()
+                    .filter(|v| !v.is_empty())
+                    .unwrap_or_else(|| "1".into());
+                let threads = std::thread::available_parallelism()
+                    .map(|n| n.get().min(4))
+                    .unwrap_or(1);
+                return bragnan_memory::embed::LocalEmbedder::load(&dir, name, &version, threads)
+                    .map(|e| Arc::new(e) as SharedEmbedder)
+                    .map_err(|e| e.message);
+            }
+        }
+        if let Some(h) = HashEmbedder::new(self.mode) {
+            return Ok(Arc::new(h));
+        }
+        if !installed {
+            return Err(format!(
+                "The local embedding model “{name}” is not installed. Run `bragnan embeddings install` on the server."
+            ));
+        }
+        Err("This build cannot run local embedding models (feature local-embeddings).".into())
+    }
+}
+
+/// Model directory names: letters, digits, `-`, `_` and `.`, no path tricks.
+pub fn valid_model_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= 100
+        && !name.starts_with('.')
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+}
+
+// ── The memory step ─────────────────────────────────────────────────────────
+
+/// What the memory step gives the run.
+#[derive(Debug, Default)]
+pub struct Recall {
+    pub context_id: Option<Uuid>,
+    /// The retrieval block for the system prompt (empty when nothing relevant was found).
+    pub block: String,
+    /// Topics the message could belong to when routing was unsure and the request acts on
+    /// something: the agent should ask which one is meant.
+    pub ask_between: Vec<String>,
+    pub private: bool,
+}
+
+/// Words that announce an action with consequences (several languages). Used only to decide
+/// whether an ambiguous topic is worth a question.
+const ACTION_WORDS: [&str; 40] = [
+    "send",
+    "delete",
+    "remove",
+    "buy",
+    "pay",
+    "book",
+    "cancel",
+    "order",
+    "transfer",
+    "publish",
+    "envoie",
+    "envoyer",
+    "supprime",
+    "supprimer",
+    "achète",
+    "acheter",
+    "paye",
+    "payer",
+    "réserve",
+    "réserver",
+    "annule",
+    "annuler",
+    "commande",
+    "publie",
+    "manda",
+    "invia",
+    "elimina",
+    "compra",
+    "paga",
+    "prenota",
+    "cancela",
+    "borra",
+    "envía",
+    "reserva",
+    "sende",
+    "lösche",
+    "kaufe",
+    "bezahle",
+    "buche",
+    "storniere",
+];
+
+pub fn consequential(text: &str) -> bool {
+    let lower = text.to_lowercase();
+    lower
+        .split(|c: char| !c.is_alphanumeric())
+        .any(|w| ACTION_WORDS.contains(&w))
+}
+
+fn hit_payload(h: &Hit) -> serde_json::Value {
+    let snippet: String = h.content.chars().take(200).collect();
+    json!({
+        "kind": h.kind,
+        "id": h.id,
+        "status": h.status,
+        "layer": h.layer,
+        "score": h.score,
+        "snippet": snippet,
+        "source_id": h.citation.source_id,
+        "source_title": h.citation.source_title,
+        "heading": h.citation.heading,
+    })
+}
+
+/// Routes the run's input message and retrieves relevant memory. Failures are logged and the run
+/// continues without memory: remembering is a help, never a reason for a run to fail.
+pub async fn recall(db: &Db, embedders: &Embedders, scope: Scope, run: &Run, helper_tools: bool) -> Recall {
+    match try_recall(db, embedders, scope, run, helper_tools).await {
+        Ok(r) => r,
+        Err(e) => {
+            tracing::warn!(run_id = %run.id, error = %e.message, "memory step failed");
+            Recall {
+                context_id: run.context_id,
+                ..Default::default()
+            }
+        }
+    }
+}
+
+async fn try_recall(
+    db: &Db,
+    embedders: &Embedders,
+    scope: Scope,
+    run: &Run,
+    _tools: bool,
+) -> Result<Recall, Error> {
+    let Some(message_id) = run.input_message_id else {
+        return Ok(Recall {
+            context_id: run.context_id,
+            ..Default::default()
+        });
+    };
+    let embedder = embedders.for_search(db, scope).await;
+    let emb = embedder.as_deref();
+    let mut tx = db.scoped(scope).await?;
+    let text: String = sqlx::query_scalar("SELECT content FROM messages WHERE id = $1")
+        .bind(message_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let private = store::private_mode(&mut tx).await?;
+    let locale = store::user_locale(&mut tx).await?;
+
+    // In private mode the message is not filed under a topic (it is deleted after a day).
+    let routed: Option<Routed> = if private {
+        None
+    } else {
+        let r = router::route(
+            &mut tx,
+            scope,
+            emb,
+            &RouteInput {
+                message_id,
+                conversation_id: run.conversation_id,
+                text: text.clone(),
+                explicit_context: run.context_id,
+                consequential: consequential(&text),
+            },
+        )
+        .await?;
+        sqlx::query("UPDATE runs SET context_id = $2 WHERE id = $1")
+            .bind(run.id)
+            .bind(r.context_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        sqlx::query("UPDATE messages SET context_id = $2 WHERE id = $1")
+            .bind(message_id)
+            .bind(r.context_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            run.id,
+            None,
+            EventType::ContextRouted,
+            json!({
+                "context_id": r.context_id,
+                "title": r.title,
+                "decision": r.decision,
+                "confidence": r.confidence,
+                "created": r.created,
+                "ask": r.ask,
+                "candidates": r.candidates,
+            }),
+        )
+        .await?;
+        Some(r)
+    };
+    let context_id = routed.as_ref().map(|r| r.context_id).or(run.context_id);
+
+    let mut q = Query::new(text, locale);
+    q.context_id = context_id;
+    let hits = search::search(&mut tx, emb, &q).await?;
+    let used: Vec<Uuid> = hits
+        .iter()
+        .filter(|h| h.kind == search::HitKind::Memory)
+        .map(|h| h.id)
+        .collect();
+    if !used.is_empty() && !private {
+        store::mark_used(&mut tx, &used).await?;
+    }
+    if !hits.is_empty() {
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            run.id,
+            None,
+            EventType::MemoryUsed,
+            json!({
+                "strategy": if emb.is_some() { "hybrid" } else { "lexical" },
+                "items": hits.iter().map(hit_payload).collect::<Vec<_>>(),
+            }),
+        )
+        .await?;
+    }
+    tx.commit().await.map_err(db_err)?;
+
+    let ask_between = match &routed {
+        Some(r) if r.ask => r.candidates.iter().map(|c| c.title.clone()).collect(),
+        _ => Vec::new(),
+    };
+    Ok(Recall {
+        context_id,
+        block: if hits.is_empty() {
+            String::new()
+        } else {
+            search::render_for_prompt(&hits)
+        },
+        ask_between,
+        private,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn action_words_and_model_names() {
+        assert!(consequential("Envoie le devis à Paul"));
+        assert!(consequential("please delete that file"));
+        assert!(!consequential("what did we say about the trip?"));
+        assert!(valid_model_name("multilingual-e5-small"));
+        assert!(!valid_model_name("../etc"));
+        assert!(!valid_model_name(".hidden"));
+        assert!(!valid_model_name("a/b"));
+    }
+}
+
+// ── Background embedding ────────────────────────────────────────────────────
+
+/// Queue and job kinds of memory work (ingestion, embeddings, reindexing).
+pub const MEMORY_QUEUE: &str = "memory";
+pub const EMBED_KIND: &str = "memory.embed";
+
+#[derive(Debug, Clone, Copy, serde::Serialize, serde::Deserialize)]
+pub struct EmbedJob {
+    pub tenant_id: Uuid,
+    pub user_id: Uuid,
+}
+
+/// Asks the worker to compute missing vectors for the user soon. Requests made within the same
+/// few seconds share one job; a periodic sweep catches anything left over.
+pub async fn request_embedding(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
+    let now = time::OffsetDateTime::now_utc();
+    let bucket = now.unix_timestamp() / 15;
+    let job = bragnan_queue::NewJob::new(
+        MEMORY_QUEUE,
+        EMBED_KIND,
+        json!(EmbedJob {
+            tenant_id: scope.tenant_id,
+            user_id: scope.user_id
+        }),
+    )
+    .tenant(scope.tenant_id)
+    .run_at(now + time::Duration::seconds(3))
+    .idempotency_key(format!("memory.embed:{}:{bucket}", scope.user_id));
+    bragnan_queue::Queue::enqueue_in(tx, job).await?;
+    Ok(())
+}
+
+pub const INGEST_KIND: &str = "memory.ingest";
+pub const SWEEP_KIND: &str = "memory.sweep";
+
+#[derive(Debug, Clone, Copy, serde::Serialize, serde::Deserialize)]
+pub struct IngestJob {
+    pub tenant_id: Uuid,
+    pub user_id: Uuid,
+    pub source_id: Uuid,
+}
+
+/// Queues the extraction and indexing of a stored source (in the caller's transaction).
+pub async fn request_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Result<(), Error> {
+    let job = bragnan_queue::NewJob::new(
+        MEMORY_QUEUE,
+        INGEST_KIND,
+        json!(IngestJob {
+            tenant_id: scope.tenant_id,
+            user_id: scope.user_id,
+            source_id
+        }),
+    )
+    .tenant(scope.tenant_id)
+    .max_attempts(3)
+    .idempotency_key(format!("memory.ingest:{source_id}"));
+    bragnan_queue::Queue::enqueue_in(tx, job).await?;
+    Ok(())
+}

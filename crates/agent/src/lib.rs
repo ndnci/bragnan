@@ -13,6 +13,7 @@ pub mod budgets;
 pub mod events;
 pub mod executor;
 pub mod hub;
+pub mod memory;
 pub mod policy;
 pub mod protocol;
 pub mod providers;

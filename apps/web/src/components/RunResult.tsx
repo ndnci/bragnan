@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
   IconArrowsExchange,
+  IconBrain,
   IconCheck,
   IconCircle,
   IconCircleDashed,
@@ -20,7 +21,7 @@ import { useEffect, useState } from "react";
 import { useDecideApproval, usePauseRun, useResumeRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
-import { type PendingApproval, type RunStep, isTerminal, useRunStream } from "@/lib/runStream";
+import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 
 /**
@@ -133,6 +134,7 @@ export function RunResult({
           </ol>
         </div>
       )}
+      {(view.context || view.memory.length > 0) && <MemoryLine view={view} />}
       {view.steps.length > 0 && (
         <ul
           className="m-0 shrink-0 list-none space-y-1.5 p-0"
@@ -297,5 +299,42 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Which topic the message was filed under and what memory was used, with the details on demand. */
+function MemoryLine({ view }: { view: RunView }) {
+  const t = useTranslations("run");
+  const summary = [
+    view.context &&
+      (view.context.created
+        ? t("topicNew", { title: view.context.title })
+        : t("topic", { title: view.context.title })),
+    view.memory.length > 0 && t("memoryUsed", { count: view.memory.length }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <details className="shrink-0 text-xs text-muted" data-testid="run-memory">
+      <summary className="flex cursor-pointer list-none items-center gap-2">
+        <IconBrain size={14} className="shrink-0 text-accent" aria-hidden="true" />
+        <span>{summary}</span>
+      </summary>
+      {view.memory.length > 0 && (
+        <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 pl-[22px]">
+          {view.memory.map((m) => (
+            <li key={`${m.kind}-${m.id}`}>
+              <span className="text-[color:var(--mantine-color-text)]">{m.snippet}</span>
+              <span>
+                {" · "}
+                {m.kind === "chunk"
+                  ? t("fromDocument", { title: m.sourceTitle ?? "—" })
+                  : t(`memoryStatus.${m.status}`)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
   );
 }

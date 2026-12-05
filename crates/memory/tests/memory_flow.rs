@@ -1,0 +1,613 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Memory against a real database: versioning and contradictions, forgetting, ingestion and
+//! hybrid search with isolation, routing, people, the graph and export/import.
+
+use bragnan_core::config::Mode;
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_memory::embed::{HashEmbedder, embed_pending};
+use bragnan_memory::extract::{Kind, extract};
+use bragnan_memory::graph::{EntityRef, GraphQuery};
+use bragnan_memory::router::{Decision, RouteInput};
+use bragnan_memory::search::{HitKind, Query, Strategy};
+use bragnan_memory::store::{ListFilter, MemoryPatch, NewMemory, Remembered};
+use bragnan_memory::{contexts, export, forget, graph, ingest, people, router, search, store};
+use uuid::Uuid;
+
+async fn seed(db: &Db, tenant: Uuid, email: &str) -> (Scope, Uuid) {
+    let (user, ws, agent) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+    let pool = db.system();
+    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't') ON CONFLICT DO NOTHING")
+        .bind(tenant)
+        .execute(pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, locale) VALUES ($1, $2, $3, 'Ada', 'en')",
+    )
+    .bind(user)
+    .bind(tenant)
+    .bind(email)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
+    )
+    .bind(ws)
+    .bind(tenant)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+    )
+    .bind(tenant)
+    .bind(ws)
+    .bind(user)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')")
+        .bind(agent)
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .execute(pool)
+        .await
+        .unwrap();
+    (
+        Scope {
+            tenant_id: tenant,
+            user_id: user,
+        },
+        ws,
+    )
+}
+
+fn fact(content: &str, author: &str, status: &str, key: Option<&str>) -> NewMemory {
+    NewMemory {
+        layer: "semantic".into(),
+        content: content.into(),
+        fact_key: key.map(str::to_string),
+        status: status.into(),
+        author: author.into(),
+        ..Default::default()
+    }
+}
+
+#[tokio::test]
+async fn versions_contradictions_and_forgetting() {
+    let db = fresh_db().await;
+    let (scope, _) = seed(&db, Uuid::now_v7(), "a@example.org").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+
+    // The agent infers a city; the user later states another one: the user's statement supersedes.
+    let first = store::remember(
+        &mut tx,
+        scope,
+        fact("Lives in Lyon", "agent", "inferred", Some("home_city")),
+    )
+    .await
+    .unwrap();
+    let Remembered::Created { item: lyon } = first else {
+        panic!("{first:?}")
+    };
+    let second = store::remember(
+        &mut tx,
+        scope,
+        fact("Lives in Paris", "user", "confirmed", Some("home_city")),
+    )
+    .await
+    .unwrap();
+    let Remembered::Superseded {
+        item: paris,
+        previous_id,
+    } = second
+    else {
+        panic!("{second:?}")
+    };
+    assert_eq!(previous_id, lyon.id);
+    assert_eq!(paris.version, 2);
+
+    // The agent now infers Lyon again: less reliable than the user, so it is kept aside.
+    let third = store::remember(
+        &mut tx,
+        scope,
+        fact("Lives in Marseille", "agent", "inferred", Some("home_city")),
+    )
+    .await
+    .unwrap();
+    let Remembered::Conflict {
+        item: marseille,
+        existing_id,
+    } = third
+    else {
+        panic!("{third:?}")
+    };
+    assert_eq!(existing_id, paris.id);
+    let review = store::list(
+        &mut tx,
+        &ListFilter {
+            needs_review: true,
+            limit: 10,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(review.len(), 1);
+
+    // Same text again: a duplicate, refreshed (and upgraded when the user confirms it).
+    let dup = store::remember(&mut tx, scope, fact("lives in paris.", "agent", "inferred", None))
+        .await
+        .unwrap();
+    assert!(matches!(dup, Remembered::Duplicate { .. }));
+    let p = store::provenance(&mut tx, paris.id).await.unwrap();
+    assert_eq!(p.versions.len(), 2);
+    assert_eq!(p.item.mentions, 2);
+
+    // The user keeps Marseille after all: Paris becomes history.
+    let kept = store::resolve(&mut tx, marseille.id, true).await.unwrap();
+    assert_eq!(kept.status, "confirmed");
+    assert_eq!(kept.version, 3);
+    assert!(
+        store::get(&mut tx, paris.id)
+            .await
+            .unwrap()
+            .superseded_at
+            .is_some()
+    );
+
+    // A user edit creates a new version.
+    let edited = store::update(
+        &mut tx,
+        scope,
+        kept.id,
+        MemoryPatch {
+            content: Some("Lives in Marseille since 2024".into()),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(edited.version, 4);
+    assert_eq!(edited.fact_key.as_deref(), Some("home_city"));
+
+    // Forgetting removes every version and is not undone by the agent re-learning it.
+    let f = forget::forget_item(&mut tx, edited.id).await.unwrap();
+    assert_eq!(f.items, 4);
+    let again = store::remember(&mut tx, scope, fact("Lives in Lyon", "agent", "inferred", None))
+        .await
+        .unwrap();
+    assert!(matches!(again, Remembered::Forgotten));
+    // The user can still add it back explicitly.
+    let back = store::remember(&mut tx, scope, fact("Lives in Lyon", "user", "confirmed", None))
+        .await
+        .unwrap();
+    assert!(matches!(back, Remembered::Created { .. }));
+
+    // Secrets are refused; private mode stops learning.
+    let err = store::remember(
+        &mut tx,
+        scope,
+        fact("API key: sk-live-abcdefghijklmnopqrst", "user", "confirmed", None),
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(err.fields[0].code, "contains_secret");
+    store::set_private_mode(&mut tx, true).await.unwrap();
+    let private = store::remember(&mut tx, scope, fact("Likes jazz", "agent", "inferred", None))
+        .await
+        .unwrap();
+    assert!(matches!(private, Remembered::Private));
+    tx.commit().await.unwrap();
+}
+
+#[tokio::test]
+async fn ingestion_hybrid_search_isolation_and_cascade() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let (ada, _) = seed(&db, tenant, "ada@example.org").await;
+    let (bob, _) = seed(&db, tenant, "bob@example.org").await;
+    let embedder = HashEmbedder::new(Mode::Test).unwrap();
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let doc = "# Garden plan\n\n## Tomatoes\n\nPlant the tomatoes in April along the south fence.\n\n\
+               ## Roses\n\nPrune the roses in February.\n";
+    let added = ingest::add(
+        &mut tx,
+        ada,
+        ingest::NewSource {
+            workspace_id: None,
+            context_id: None,
+            kind: "document".into(),
+            title: None,
+            origin: Some("garden.md".into()),
+            mime: "text/markdown".into(),
+            bytes: doc.as_bytes().to_vec(),
+            shared: false,
+        },
+    )
+    .await
+    .unwrap();
+    let source = added.source().clone();
+    assert_eq!(source.status, "pending");
+    let (kind, raw) = ingest::raw(&mut tx, source.id).await.unwrap();
+    assert_eq!(kind, Kind::Markdown);
+    let indexed = ingest::index(&mut tx, ada, source.id, extract(kind, &raw))
+        .await
+        .unwrap();
+    assert_eq!(indexed.status, "indexed");
+    assert_eq!(indexed.chunks, 2);
+    // Same bytes again: nothing new.
+    let again = ingest::add(
+        &mut tx,
+        ada,
+        ingest::NewSource {
+            workspace_id: None,
+            context_id: None,
+            kind: "document".into(),
+            title: None,
+            origin: Some("garden.md".into()),
+            mime: "text/markdown".into(),
+            bytes: doc.as_bytes().to_vec(),
+            shared: false,
+        },
+    )
+    .await
+    .unwrap();
+    assert!(matches!(again, ingest::Added::Unchanged { .. }));
+
+    let derived = store::remember(
+        &mut tx,
+        ada,
+        NewMemory {
+            source_id: Some(source.id),
+            ..fact(
+                "The tomatoes go along the south fence",
+                "document",
+                "inferred",
+                None,
+            )
+        },
+    )
+    .await
+    .unwrap();
+    store::remember(
+        &mut tx,
+        ada,
+        fact("Ada's favourite flower is the rose", "user", "confirmed", None),
+    )
+    .await
+    .unwrap();
+    assert_eq!(embed_pending(&mut tx, &embedder, 100).await.unwrap(), 4);
+    // Nothing left to embed; identical content reuses vectors.
+    assert_eq!(embed_pending(&mut tx, &embedder, 100).await.unwrap(), 0);
+
+    for strategy in [Strategy::Lexical, Strategy::Vector, Strategy::Hybrid] {
+        let q = Query {
+            strategy,
+            ..Query::new("when should I plant tomatoes?", "en")
+        };
+        let hits = search::search(&mut tx, Some(&embedder), &q).await.unwrap();
+        assert!(!hits.is_empty(), "{strategy:?}");
+        let chunk = hits.iter().find(|h| h.kind == HitKind::Chunk).expect("a chunk");
+        assert!(chunk.content.contains("April"), "{strategy:?}: {hits:?}");
+        assert_eq!(chunk.citation.source_title.as_deref(), Some("garden.md"));
+        assert_eq!(chunk.citation.heading.as_deref(), Some("Garden plan > Tomatoes"));
+    }
+    // French question, English text: exact words still match.
+    let hits = search::search(&mut tx, None, &Query::new("tomatoes avril?", "fr"))
+        .await
+        .unwrap();
+    assert!(hits.iter().any(|h| h.content.contains("tomatoes")));
+    tx.commit().await.unwrap();
+
+    // Bob sees none of it, lexically or by vectors.
+    let mut tx = db.scoped(bob).await.unwrap();
+    for strategy in [Strategy::Lexical, Strategy::Vector, Strategy::Hybrid] {
+        let q = Query {
+            strategy,
+            ..Query::new("tomatoes roses garden", "en")
+        };
+        assert!(
+            search::search(&mut tx, Some(&embedder), &q)
+                .await
+                .unwrap()
+                .is_empty()
+        );
+    }
+    assert!(
+        graph::graph(&mut tx, &GraphQuery::default())
+            .await
+            .unwrap()
+            .nodes
+            .is_empty()
+    );
+    tx.commit().await.unwrap();
+
+    // Forgetting the document removes its chunks, vectors and what was learned from it.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let f = forget::forget_source(&mut tx, source.id).await.unwrap();
+    assert_eq!((f.sources, f.chunks, f.items), (1, 2, 1));
+    assert!(store::get(&mut tx, derived.item().unwrap().id).await.is_err());
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM embeddings WHERE target_kind = 'chunk'")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+    let hits = search::search(&mut tx, Some(&embedder), &Query::new("tomatoes", "en"))
+        .await
+        .unwrap();
+    assert!(hits.iter().all(|h| !h.content.contains("tomatoes")));
+    tx.commit().await.unwrap();
+}
+
+async fn message(db: &Db, scope: Scope, ws: Uuid, conversation: Option<Uuid>, text: &str) -> (Uuid, Uuid) {
+    let pool = db.system();
+    let conv = match conversation {
+        Some(c) => c,
+        None => {
+            let c = Uuid::now_v7();
+            let agent: Uuid = sqlx::query_scalar("SELECT id FROM agents WHERE owner_user_id = $1")
+                .bind(scope.user_id)
+                .fetch_one(pool)
+                .await
+                .unwrap();
+            sqlx::query(
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id) VALUES ($1, $2, $3, $4, $5)",
+            )
+            .bind(c)
+            .bind(scope.tenant_id)
+            .bind(ws)
+            .bind(scope.user_id)
+            .bind(agent)
+            .execute(pool)
+            .await
+            .unwrap();
+            c
+        }
+    };
+    let id = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content) VALUES ($1, $2, $3, $4, 'user', $5)",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(conv)
+    .bind(scope.user_id)
+    .bind(text)
+    .execute(pool)
+    .await
+    .unwrap();
+    (conv, id)
+}
+
+/// Makes the previous messages look old, so routing does not treat the next one as a follow-up.
+async fn age_messages(db: &Db) {
+    sqlx::query("UPDATE messages SET created_at = created_at - interval '2 hours'")
+        .execute(db.system())
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn routing_merge_and_split() {
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "r@example.org").await;
+    let embedder = HashEmbedder::new(Mode::Test).unwrap();
+    let route = |conv: Uuid, msg: Uuid, text: &str| RouteInput {
+        message_id: msg,
+        conversation_id: conv,
+        text: text.into(),
+        explicit_context: None,
+        consequential: false,
+    };
+
+    let (conv, m1) = message(
+        &db,
+        scope,
+        ws,
+        None,
+        "Let's plan the kitchen renovation: new tiles and a sink",
+    )
+    .await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r1 = router::route(
+        &mut tx,
+        scope,
+        Some(&embedder),
+        &route(
+            conv,
+            m1,
+            "Let's plan the kitchen renovation: new tiles and a sink",
+        ),
+    )
+    .await
+    .unwrap();
+    assert!(r1.created);
+    assert_eq!(r1.decision, Decision::New);
+    embed_pending(&mut tx, &embedder, 50).await.unwrap();
+    tx.commit().await.unwrap();
+
+    // A short follow-up right after: continuation.
+    let (_, m2) = message(&db, scope, ws, Some(conv), "and the oven?").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r2 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m2, "and the oven?"))
+        .await
+        .unwrap();
+    assert_eq!(
+        (r2.context_id, r2.decision),
+        (r1.context_id, Decision::Continuation)
+    );
+    tx.commit().await.unwrap();
+
+    // Hours later, an unrelated topic opens a new context.
+    age_messages(&db).await;
+    let text = "Book flights to Lisbon for the conference in May";
+    let (_, m3) = message(&db, scope, ws, Some(conv), text).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r3 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m3, text))
+        .await
+        .unwrap();
+    assert!(r3.created, "{r3:?}");
+    embed_pending(&mut tx, &embedder, 50).await.unwrap();
+    tx.commit().await.unwrap();
+
+    // Back to the kitchen later: attached to the kitchen context by similarity.
+    age_messages(&db).await;
+    let text = "Which tiles did we choose for the kitchen renovation?";
+    let (_, m4) = message(&db, scope, ws, Some(conv), text).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r4 = router::route(&mut tx, scope, Some(&embedder), &route(conv, m4, text))
+        .await
+        .unwrap();
+    assert_eq!(r4.context_id, r1.context_id, "{r4:?}");
+    assert!(
+        matches!(r4.decision, Decision::Similar | Decision::Mention),
+        "{r4:?}"
+    );
+    // Mention by tag wins over everything else.
+    let lisbon = contexts::get(&mut tx, r3.context_id).await.unwrap();
+    let tag = format!(
+        "#{} what about hotels?",
+        lisbon.title.to_lowercase().replace(' ', "-")
+    );
+    tx.commit().await.unwrap();
+    let (_, m5) = message(&db, scope, ws, Some(conv), &tag).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let r5 = router::route(&mut tx, scope, None, &route(conv, m5, &tag))
+        .await
+        .unwrap();
+    assert_eq!((r5.context_id, r5.decision), (r3.context_id, Decision::Mention));
+
+    // Split the oven question out, then merge it back; history is recorded.
+    let oven = contexts::split(&mut tx, scope, r1.context_id, &[m2], "Oven")
+        .await
+        .unwrap();
+    assert_eq!(oven.message_count, 1);
+    let merged = contexts::merge(&mut tx, scope, oven.id, r1.context_id)
+        .await
+        .unwrap();
+    assert_eq!(merged.message_count, 3);
+    let events = contexts::events(&mut tx, r1.context_id, 20).await.unwrap();
+    let kinds: Vec<&str> = events.iter().map(|e| e.kind.as_str()).collect();
+    assert!(
+        kinds.contains(&"merged") && kinds.contains(&"split") && kinds.contains(&"routed"),
+        "{kinds:?}"
+    );
+    // Forgetting a message rebuilds the context's words.
+    forget::forget_message(&mut tx, m4).await.unwrap();
+    let kw: String = sqlx::query_scalar("SELECT keywords FROM contexts WHERE id = $1")
+        .bind(r1.context_id)
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert!(!kw.contains("choose"));
+    tx.commit().await.unwrap();
+}
+
+#[tokio::test]
+async fn people_graph_and_export_import() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let (ada, _) = seed(&db, tenant, "p@example.org").await;
+    let (eve, _) = seed(&db, tenant, "e@example.org").await;
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let anna = people::create(
+        &mut tx,
+        ada,
+        "Anna Moreau",
+        people::PersonFields {
+            relationship: Some(Some("sister".into())),
+            birthday: Some(Some((12, 3, Some(1990)))),
+            ..Default::default()
+        },
+        "user",
+    )
+    .await
+    .unwrap();
+    assert!(anna.age.is_some());
+    assert_eq!(anna.row.field_status["birthday"], "confirmed");
+    // The agent cannot override a confirmed field.
+    let after = people::apply(
+        &mut tx,
+        anna.row.entity_id,
+        people::PersonFields {
+            relationship: Some(Some("cousin".into())),
+            ..Default::default()
+        },
+        "agent",
+    )
+    .await
+    .unwrap();
+    assert_eq!(after.row.relationship.as_deref(), Some("sister"));
+
+    store::remember(
+        &mut tx,
+        ada,
+        NewMemory {
+            about: vec![
+                EntityRef {
+                    name: "Anna Moreau".into(),
+                    kind: "person".into(),
+                },
+                EntityRef {
+                    name: "Lyon".into(),
+                    kind: "place".into(),
+                },
+            ],
+            ..fact("Anna moved to Lyon", "user", "confirmed", None)
+        },
+    )
+    .await
+    .unwrap();
+    // A second card for the same person is suggested as a duplicate, never merged silently.
+    let annie = people::create(
+        &mut tx,
+        ada,
+        "Anna Moreaux",
+        people::PersonFields::default(),
+        "agent",
+    )
+    .await
+    .unwrap();
+    let dups = people::duplicates(&mut tx).await.unwrap();
+    assert_eq!(dups.len(), 1);
+    let merged = people::merge(&mut tx, anna.row.entity_id, annie.row.entity_id)
+        .await
+        .unwrap();
+    assert!(merged.row.aliases.contains(&"Anna Moreaux".to_string()));
+
+    let g = graph::graph(
+        &mut tx,
+        &GraphQuery {
+            center: Some(anna.row.entity_id),
+            depth: 1,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert!(g.nodes.iter().any(|n| n.label == "Lyon"));
+    assert!(g.edges.iter().any(|e| e.kind == "mentioned_with"));
+
+    let dump = export::export(&mut tx).await.unwrap();
+    assert_eq!(dump.people.len(), 1);
+    tx.commit().await.unwrap();
+
+    let json = serde_json::to_string(&dump).unwrap();
+    let parsed: export::Export = serde_json::from_str(&json).unwrap();
+    let mut tx = db.scoped(eve).await.unwrap();
+    let report = export::import(&mut tx, eve, parsed.clone()).await.unwrap();
+    assert_eq!(report.items, 1);
+    let again = export::import(&mut tx, eve, parsed).await.unwrap();
+    assert_eq!((again.items, again.duplicates), (0, 1));
+    let list = people::list(&mut tx, Some("anna"), 10).await.unwrap();
+    assert_eq!(list.len(), 1);
+    assert_eq!(list[0].row.birth_month, Some(3));
+    tx.commit().await.unwrap();
+}
