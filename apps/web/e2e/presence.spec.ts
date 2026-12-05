@@ -314,6 +314,78 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {
+  // Something the agent adds on its own is only proposed.
+  await send(
+    'My passport expires soon. [[tool:create_task {"title":"Renew the passport","user_requested":false}]]',
+  );
+  await expect(page.getByTestId("run-steps")).toContainText("Proposed the task", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  await openMenuItem("Tasks");
+  const dialog = page.getByRole("dialog");
+  const proposals = dialog.getByRole("region", { name: "Proposed by your agent" });
+  await expect(proposals).toContainText("Renew the passport");
+  await page.screenshot({ path: "e2e/.results/tasks-proposal.png" });
+  await proposals.getByRole("button", { name: "Accept" }).click();
+  await expect(dialog.getByRole("region", { name: "Proposed by your agent" })).toHaveCount(0);
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Renew the passport");
+
+  // Quick add, then the editor.
+  await dialog.getByRole("textbox", { name: "New task" }).fill("Book the train");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await dialog.getByRole("button", { name: /^Book the train/ }).click();
+  const editor = dialog.getByRole("region", { name: "Book the train" });
+  await editor.getByLabel("Priority").click();
+  await page.getByRole("option", { name: "High" }).click();
+  await editor.getByLabel("Due date").fill("2031-03-12");
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("High");
+  await editor.getByRole("textbox", { name: "Add a subtask" }).fill("Compare prices");
+  await editor.getByRole("button", { name: "Add", exact: true }).first().click();
+  await expect(editor).toContainText("Compare prices");
+  await editor.getByLabel("Remind me at").fill("2031-03-10T09:00");
+  await editor.getByRole("button", { name: "Add", exact: true }).last().click();
+  await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/tasks-editor.png", fullPage: true });
+  await editor.getByRole("button", { name: "Close" }).click();
+
+  // Board: move a card to the next column.
+  await dialog.getByText("Board", { exact: true }).click();
+  const todo = dialog.getByRole("region", { name: "To do" });
+  await expect(todo).toContainText("Book the train");
+  await todo
+    .getByRole("listitem")
+    .filter({ hasText: "Book the train" })
+    .getByRole("button", { name: "In progress" })
+    .click();
+  await expect(dialog.getByRole("region", { name: "In progress" })).toContainText("Book the train");
+  await page.screenshot({ path: "e2e/.results/tasks-board.png" });
+
+  // Lists and labels.
+  await dialog.getByRole("button", { name: "Lists and labels" }).click();
+  const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
+  await manager.getByRole("textbox", { name: "Name" }).fill("Trip");
+  await manager.getByRole("button", { name: "Add", exact: true }).first().click();
+  await expect(manager).toContainText("Trip");
+  await manager.getByRole("textbox", { name: "Label" }).fill("Errands");
+  await manager.getByRole("button", { name: "Add", exact: true }).last().click();
+  await expect(manager).toContainText("Errands");
+  await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The inbox opens from the header.
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+  await expect(page.getByText("Nothing new.")).toBeVisible();
+  await page.waitForTimeout(300); // let the popover finish its transition
+  await page.screenshot({ path: "e2e/.results/inbox.png" });
+  await page.keyboard.press("Escape");
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

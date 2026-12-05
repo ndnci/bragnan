@@ -436,7 +436,16 @@
       "self": "No puedes hacerlo contigo mismo.",
       "shared_only": "Aquí solo se pueden usar proveedores compartidos.",
       "mismatch": "No coincide.",
-      "count": "Número de elementos incorrecto."
+      "count": "Número de elementos incorrecto.",
+      "taken": "Este nombre ya se usa.",
+      "not_member": "Esta persona no es miembro del espacio.",
+      "cycle": "Las tareas se esperarían entre sí.",
+      "loop": "Una tarea no puede estar dentro de sí misma.",
+      "other_workspace": "Pertenece a otro espacio.",
+      "unknown": "No encontrado o no compartido contigo.",
+      "past": "Esa hora ya pasó.",
+      "too_far": "Está demasiado lejos en el futuro.",
+      "read_only": "Esto no se puede cambiar."
     }
   },
   "run": {
@@ -714,6 +723,185 @@
       "duplicates": "Posibles duplicados",
       "duplicatesIntro": "Estas fichas podrían ser la misma persona. Al fusionar se conserva la ficha elegida y se le pasa todo.",
       "keep": "Conservar «{name}»"
+    }
+  },
+  "tasks": {
+    "place": "Mostrar",
+    "search": "Buscar",
+    "view": "Vista",
+    "views": {
+      "list": "Lista",
+      "board": "Tablero"
+    },
+    "places": {
+      "all": "Todas las tareas",
+      "inbox": "Bandeja de entrada"
+    },
+    "showDone": "Mostrar tareas terminadas y canceladas",
+    "empty": "No hay tareas aquí. Añade una abajo o pídeselo a tu agente.",
+    "noResults": "Ninguna tarea coincide con tu búsqueda.",
+    "new": "Nueva tarea",
+    "newPlaceholder": "¿Qué hay que hacer?",
+    "add": "Añadir",
+    "listLabel": "Tareas",
+    "complete": "Marcar «{title}» como hecha",
+    "reopen": "Reabrir «{title}»",
+    "columnEmpty": "Nada aquí.",
+    "statuses": {
+      "todo": "Por hacer",
+      "in_progress": "En curso",
+      "done": "Hecha",
+      "cancelled": "Cancelada"
+    },
+    "priorities": {
+      "0": "Sin prioridad",
+      "1": "Baja",
+      "2": "Media",
+      "3": "Alta",
+      "4": "Urgente"
+    },
+    "due": "Vence {date}",
+    "overdue": "Vencida desde {date}",
+    "blocked": "En espera",
+    "subtasksDone": "{done}/{total} subtareas",
+    "hasReminder": "Tienes un recordatorio",
+    "byAgent": "Añadida por tu agente",
+    "assignedToAgent": "Para el agente",
+    "proposals": {
+      "title": "Propuestas por tu agente",
+      "intro": "Tu agente las detectó sin que se lo pidieras. Se quedan aquí hasta que las aceptes.",
+      "accept": "Aceptar",
+      "dismiss": "Descartar"
+    },
+    "lists": {
+      "manage": "Listas y etiquetas",
+      "title": "Listas, proyectos y etiquetas",
+      "intro": "Al borrar una lista, sus tareas vuelven a la bandeja de entrada.",
+      "lists": "Listas y proyectos",
+      "name": "Nombre",
+      "kind": "Tipo",
+      "kinds": {
+        "list": "Lista",
+        "project": "Proyecto"
+      },
+      "color": "Color",
+      "none": "Aún no hay listas.",
+      "open": "{count, plural, one {# abierta} other {# abiertas}}",
+      "archive": "Archivar",
+      "unarchive": "Restaurar",
+      "archived": "archivada",
+      "delete": "Borrar {name}",
+      "confirmDelete": "Borrar la lista"
+    },
+    "labels": {
+      "title": "Etiquetas",
+      "name": "Etiqueta",
+      "none": "Aún no hay etiquetas.",
+      "delete": "Borrar la etiqueta {name}"
+    },
+    "colors": {
+      "violet": "Violeta",
+      "blue": "Azul",
+      "green": "Verde",
+      "amber": "Ámbar",
+      "red": "Rojo",
+      "grey": "Gris"
+    },
+    "editor": {
+      "missing": "Esta tarea ya no existe o no está compartida contigo.",
+      "readOnly": "Puedes leer esta tarea pero no cambiarla.",
+      "proposed": "Propuesta por tu agente: acéptala para conservarla.",
+      "subtaskOf": "Subtarea de",
+      "title": "Título",
+      "notes": "Notas",
+      "status": "Estado",
+      "priority": "Prioridad",
+      "dueDate": "Fecha límite",
+      "dueTime": "Hora (opcional)",
+      "list": "Lista",
+      "assignee": "Asignada a",
+      "nobody": "Nadie",
+      "labels": "Etiquetas",
+      "progress": "Progreso",
+      "agent": "Tu agente se encarga",
+      "delete": "Borrar",
+      "confirmDelete": "Borrar definitivamente",
+      "confirmDeleteWithSubtasks": "{count, plural, one {Borrar con su subtarea} other {Borrar con sus # subtareas}}",
+      "subtasks": "Subtareas",
+      "noSubtasks": "Sin subtareas.",
+      "addSubtask": "Añadir una subtarea",
+      "waitsFor": "Espera a",
+      "noDependencies": "No espera a nada.",
+      "removeDependency": "Dejar de esperar a «{title}»",
+      "blocking": "Retiene: {titles}",
+      "addDependency": "Esperar a otra tarea…",
+      "noCandidates": "No hay otra tarea abierta en este espacio.",
+      "links": "Enlaces",
+      "noLinks": "Sin enlaces.",
+      "removeLink": "Quitar el enlace {title}",
+      "addLink": "Añadir un enlace web",
+      "reminders": "Mis recordatorios",
+      "noReminders": "Sin recordatorios. Solo tú ves tus recordatorios.",
+      "removeReminder": "Quitar el recordatorio",
+      "addReminder": "Recuérdamelo el"
+    },
+    "linkKinds": {
+      "run": "conversación",
+      "memory": "recuerdo",
+      "source": "documento",
+      "person": "persona",
+      "context": "tema",
+      "url": "página web"
+    },
+    "history": {
+      "title": "Historial",
+      "show": "Mostrar el historial",
+      "agentOf": "El agente de {name}",
+      "you": "Tú",
+      "someone": "Alguien",
+      "kinds": {
+        "created": "la creó",
+        "status": "cambió el estado",
+        "updated": "la cambió",
+        "dependency_added": "la hizo esperar a otra tarea",
+        "dependency_removed": "quitó una espera",
+        "link_added": "añadió un enlace",
+        "link_removed": "quitó un enlace",
+        "reminder_added": "puso un recordatorio"
+      },
+      "fields": {
+        "title": "título",
+        "notes": "notas",
+        "status": "estado",
+        "priority": "prioridad",
+        "due_at": "fecha límite",
+        "progress": "progreso",
+        "list_id": "lista",
+        "parent_id": "tarea principal",
+        "assignee_user_id": "asignación",
+        "assignee_agent": "agente",
+        "label_ids": "etiquetas",
+        "accepted": "aceptada"
+      }
+    }
+  },
+  "inbox": {
+    "label": "Notificaciones",
+    "labelCount": "{count, plural, one {Notificaciones: # nueva} other {Notificaciones: # nuevas}}",
+    "title": "Notificaciones",
+    "markAll": "Marcar todo como leído",
+    "approvalsTitle": "Esperando tu respuesta",
+    "empty": "Nada nuevo.",
+    "unread": "No leída",
+    "delete": "Quitar esta notificación",
+    "kinds": {
+      "task": {
+        "reminder": "Recordatorio",
+        "assigned": "Asignada a ti"
+      },
+      "person": {
+        "birthday": "Cumpleaños"
+      }
     }
   }
 }

@@ -436,7 +436,16 @@
       "self": "Non puoi farlo su te stesso.",
       "shared_only": "Qui si possono usare solo fornitori condivisi.",
       "mismatch": "Non corrisponde.",
-      "count": "Numero di elementi errato."
+      "count": "Numero di elementi errato.",
+      "taken": "Questo nome è già usato.",
+      "not_member": "Questa persona non è membro dello spazio.",
+      "cycle": "Le attività si attenderebbero a vicenda.",
+      "loop": "Un’attività non può stare dentro sé stessa.",
+      "other_workspace": "Appartiene a un altro spazio.",
+      "unknown": "Non trovato o non condiviso con te.",
+      "past": "Questo momento è già passato.",
+      "too_far": "È troppo lontano nel futuro.",
+      "read_only": "Questo non si può modificare."
     }
   },
   "run": {
@@ -714,6 +723,185 @@
       "duplicates": "Possibili duplicati",
       "duplicatesIntro": "Queste schede potrebbero riguardare la stessa persona. L'unione mantiene la scheda scelta e vi sposta tutto.",
       "keep": "Tieni «{name}»"
+    }
+  },
+  "tasks": {
+    "place": "Mostra",
+    "search": "Cerca",
+    "view": "Vista",
+    "views": {
+      "list": "Elenco",
+      "board": "Bacheca"
+    },
+    "places": {
+      "all": "Tutte le attività",
+      "inbox": "Posta in arrivo"
+    },
+    "showDone": "Mostra attività completate e annullate",
+    "empty": "Nessuna attività qui. Aggiungine una qui sotto o chiedi al tuo agente.",
+    "noResults": "Nessuna attività corrisponde alla ricerca.",
+    "new": "Nuova attività",
+    "newPlaceholder": "Cosa c’è da fare?",
+    "add": "Aggiungi",
+    "listLabel": "Attività",
+    "complete": "Segna «{title}» come completata",
+    "reopen": "Riapri «{title}»",
+    "columnEmpty": "Niente qui.",
+    "statuses": {
+      "todo": "Da fare",
+      "in_progress": "In corso",
+      "done": "Completata",
+      "cancelled": "Annullata"
+    },
+    "priorities": {
+      "0": "Nessuna priorità",
+      "1": "Bassa",
+      "2": "Media",
+      "3": "Alta",
+      "4": "Urgente"
+    },
+    "due": "Scadenza {date}",
+    "overdue": "In ritardo dal {date}",
+    "blocked": "In attesa",
+    "subtasksDone": "{done}/{total} sottoattività",
+    "hasReminder": "Hai un promemoria",
+    "byAgent": "Aggiunta dal tuo agente",
+    "assignedToAgent": "Per l’agente",
+    "proposals": {
+      "title": "Proposte dal tuo agente",
+      "intro": "Il tuo agente le ha notate senza che glielo chiedessi. Restano qui finché non le accetti.",
+      "accept": "Accetta",
+      "dismiss": "Scarta"
+    },
+    "lists": {
+      "manage": "Elenchi ed etichette",
+      "title": "Elenchi, progetti ed etichette",
+      "intro": "Eliminando un elenco, le sue attività tornano nella posta in arrivo.",
+      "lists": "Elenchi e progetti",
+      "name": "Nome",
+      "kind": "Tipo",
+      "kinds": {
+        "list": "Elenco",
+        "project": "Progetto"
+      },
+      "color": "Colore",
+      "none": "Ancora nessun elenco.",
+      "open": "{count, plural, one {# aperta} other {# aperte}}",
+      "archive": "Archivia",
+      "unarchive": "Ripristina",
+      "archived": "archiviato",
+      "delete": "Elimina {name}",
+      "confirmDelete": "Elimina l’elenco"
+    },
+    "labels": {
+      "title": "Etichette",
+      "name": "Etichetta",
+      "none": "Ancora nessuna etichetta.",
+      "delete": "Elimina l’etichetta {name}"
+    },
+    "colors": {
+      "violet": "Viola",
+      "blue": "Blu",
+      "green": "Verde",
+      "amber": "Ambra",
+      "red": "Rosso",
+      "grey": "Grigio"
+    },
+    "editor": {
+      "missing": "Questa attività non esiste più o non è condivisa con te.",
+      "readOnly": "Puoi leggere questa attività ma non modificarla.",
+      "proposed": "Proposta dal tuo agente: accettala per tenerla.",
+      "subtaskOf": "Sottoattività di",
+      "title": "Titolo",
+      "notes": "Note",
+      "status": "Stato",
+      "priority": "Priorità",
+      "dueDate": "Scadenza",
+      "dueTime": "Ora (facoltativa)",
+      "list": "Elenco",
+      "assignee": "Assegnata a",
+      "nobody": "Nessuno",
+      "labels": "Etichette",
+      "progress": "Avanzamento",
+      "agent": "Se ne occupa il tuo agente",
+      "delete": "Elimina",
+      "confirmDelete": "Elimina definitivamente",
+      "confirmDeleteWithSubtasks": "{count, plural, one {Elimina con la sua sottoattività} other {Elimina con le sue # sottoattività}}",
+      "subtasks": "Sottoattività",
+      "noSubtasks": "Nessuna sottoattività.",
+      "addSubtask": "Aggiungi una sottoattività",
+      "waitsFor": "Attende",
+      "noDependencies": "Non attende nulla.",
+      "removeDependency": "Non attendere più «{title}»",
+      "blocking": "Blocca: {titles}",
+      "addDependency": "Attendi un’altra attività…",
+      "noCandidates": "Nessun’altra attività aperta in questo spazio.",
+      "links": "Link",
+      "noLinks": "Nessun link.",
+      "removeLink": "Rimuovi il link {title}",
+      "addLink": "Aggiungi un link web",
+      "reminders": "I miei promemoria",
+      "noReminders": "Nessun promemoria. Solo tu vedi i tuoi promemoria.",
+      "removeReminder": "Rimuovi il promemoria",
+      "addReminder": "Ricordamelo il"
+    },
+    "linkKinds": {
+      "run": "conversazione",
+      "memory": "ricordo",
+      "source": "documento",
+      "person": "persona",
+      "context": "argomento",
+      "url": "pagina web"
+    },
+    "history": {
+      "title": "Cronologia",
+      "show": "Mostra la cronologia",
+      "agentOf": "L’agente di {name}",
+      "you": "Tu",
+      "someone": "Qualcuno",
+      "kinds": {
+        "created": "l’ha creata",
+        "status": "ha cambiato lo stato",
+        "updated": "l’ha modificata",
+        "dependency_added": "l’ha fatta attendere un’altra attività",
+        "dependency_removed": "ha rimosso un’attesa",
+        "link_added": "ha aggiunto un link",
+        "link_removed": "ha rimosso un link",
+        "reminder_added": "ha impostato un promemoria"
+      },
+      "fields": {
+        "title": "titolo",
+        "notes": "note",
+        "status": "stato",
+        "priority": "priorità",
+        "due_at": "scadenza",
+        "progress": "avanzamento",
+        "list_id": "elenco",
+        "parent_id": "attività principale",
+        "assignee_user_id": "assegnazione",
+        "assignee_agent": "agente",
+        "label_ids": "etichette",
+        "accepted": "accettata"
+      }
+    }
+  },
+  "inbox": {
+    "label": "Notifiche",
+    "labelCount": "{count, plural, one {Notifiche: # nuova} other {Notifiche: # nuove}}",
+    "title": "Notifiche",
+    "markAll": "Segna tutto come letto",
+    "approvalsTitle": "In attesa della tua risposta",
+    "empty": "Niente di nuovo.",
+    "unread": "Non letta",
+    "delete": "Rimuovi questa notifica",
+    "kinds": {
+      "task": {
+        "reminder": "Promemoria",
+        "assigned": "Assegnata a te"
+      },
+      "person": {
+        "birthday": "Compleanno"
+      }
     }
   }
 }

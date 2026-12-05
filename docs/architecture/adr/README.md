@@ -17,3 +17,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0010](0010-model-profiles-usage-and-budgets.md) | Model profiles, usage accounting and budgets | Accepted |
 | [0011](0011-memory-contexts-and-retrieval.md) | Memory, contexts, document ingestion and retrieval | Accepted |
 | [0012](0012-cost-aware-calls.md) | Cost-aware model calls: prompt caching, tool subsets and a light model | Accepted |
+| [0013](0013-tasks-and-notifications.md) | Tasks, attribution and review, and the notification inbox | Accepted |

@@ -1,6 +1,6 @@
 //! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
 //! their retention period, budget holds left behind by interrupted runs and messages written in
-//! private mode after a day. Idempotent by construction (pure deletes by age).
+//! private mode after a day, and old notifications. Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -10,6 +10,9 @@ pub const PURGE_KIND: &str = "maintenance.purge";
 /// Retention periods (days). Documented in docs/security/data-retention.md.
 pub const SESSION_RETENTION_DAYS: i32 = 30;
 pub const JOB_RETENTION_DAYS: i32 = 14;
+/// Read notifications, then any notification, are deleted after these periods.
+pub const READ_NOTIFICATION_RETENTION_DAYS: i32 = 90;
+pub const NOTIFICATION_RETENTION_DAYS: i32 = 365;
 /// Messages written in private mode.
 pub const EPHEMERAL_RETENTION_DAYS: i32 = 1;
 
@@ -60,7 +63,26 @@ impl Handler for Purge {
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?
             .rows_affected();
-            tracing::info!(sessions, tokens, jobs, holds, ephemeral, "maintenance purge done");
+            let notifications = sqlx::query(
+                "DELETE FROM notifications
+                 WHERE (read_at IS NOT NULL AND read_at < now() - make_interval(days => $1))
+                    OR created_at < now() - make_interval(days => $2)",
+            )
+            .bind(READ_NOTIFICATION_RETENTION_DAYS)
+            .bind(NOTIFICATION_RETENTION_DAYS)
+            .execute(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?
+            .rows_affected();
+            tracing::info!(
+                sessions,
+                tokens,
+                jobs,
+                holds,
+                ephemeral,
+                notifications,
+                "maintenance purge done"
+            );
             Ok(())
         })
     }

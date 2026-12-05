@@ -56,6 +56,7 @@ async fn serve() -> anyhow::Result<()> {
         ),
     )
     .register(maintenance::Purge)
+    .register(bragnan_worker::task_jobs::Reminders)
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),
     })

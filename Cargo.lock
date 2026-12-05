@@ -389,6 +389,7 @@ dependencies = [
  "bragnan-net",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-tasks",
  "bragnan-vault",
  "futures-util",
  "jiff",
@@ -418,8 +419,10 @@ dependencies = [
  "bragnan-db",
  "bragnan-identity",
  "bragnan-memory",
+ "bragnan-notify",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-tasks",
  "bragnan-vault",
  "dotenvy",
  "futures-core",
@@ -558,6 +561,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-notify"
+version = "0.1.0"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
 name = "bragnan-providers"
 version = "0.1.0"
 dependencies = [
@@ -595,6 +613,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-tasks"
+version = "0.1.0"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-notify",
+ "jiff",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
 name = "bragnan-vault"
 version = "0.1.0"
 dependencies = [
@@ -626,6 +661,7 @@ dependencies = [
  "bragnan-memory",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-tasks",
  "bragnan-vault",
  "dotenvy",
  "rlimit",

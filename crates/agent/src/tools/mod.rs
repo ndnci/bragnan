@@ -12,6 +12,7 @@
 
 pub mod builtin;
 pub mod memory;
+pub mod tasks;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -208,7 +209,11 @@ impl Registry {
     /// The built-in tools.
     pub fn builtin() -> Self {
         let mut r = Self::default();
-        for t in builtin::all().into_iter().chain(memory::all()) {
+        for t in builtin::all()
+            .into_iter()
+            .chain(memory::all())
+            .chain(tasks::all())
+        {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
                 tracing::error!(error = %e, "built-in tool rejected");
@@ -272,7 +277,10 @@ mod tests {
     #[test]
     fn builtins_register_cleanly() {
         let r = Registry::builtin();
-        assert_eq!(r.defs().count(), builtin::all().len() + memory::all().len());
+        assert_eq!(
+            r.defs().count(),
+            builtin::all().len() + memory::all().len() + tasks::all().len()
+        );
     }
 
     #[test]

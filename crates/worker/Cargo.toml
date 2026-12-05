@@ -24,6 +24,7 @@ bragnan-queue.workspace = true
 bragnan-vault.workspace = true
 bragnan-agent.workspace = true
 bragnan-memory.workspace = true
+bragnan-tasks.workspace = true
 bragnan-providers.workspace = true
 serde.workspace = true
 uuid.workspace = true

@@ -18,6 +18,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |
 | Messages written in **private mode** | 1 day | Never routed to a topic, never learned from and never embedded. They are kept for a day only so the conversation stays readable. |
 | Vectors of a previous embedding model | Until the new model covers everything | Deleted when the switch completes (see ADR-0011). |
+| Notifications | 90 days after being read; 365 days if never read | Users can remove one at any time from the inbox. |
+| Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 
 ## Kept until you delete them
 
@@ -28,6 +30,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Topics (contexts) | **Memory → Topics → Forget** keeps the messages; the API (`with_messages`) can delete them too. |
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |
 | People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |
+| Tasks, with their subtasks, links, reminders and history | **Tasks → a task → Delete** (subtasks go with it), or the agent's `delete_task` tool (it needs your approval). Deleting a list keeps its tasks: they go back to the inbox. A deletion leaves an entry in the audit log with the task's id and how many tasks were removed, never their titles. |
 | Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
 | Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the full Vault screen is planned (V-*). |
 

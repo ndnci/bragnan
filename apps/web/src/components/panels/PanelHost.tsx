@@ -10,10 +10,12 @@ import { useUi, type PanelId } from "@/lib/store";
 // Heavy modules are loaded only when their panel opens.
 const SettingsPanel = dynamic(() => import("./SettingsPanel"));
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
+const TasksPanel = dynamic(() => import("./TasksPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
   memory: MemoryPanel,
+  tasks: TasksPanel,
 };
 
 export function PanelHost() {

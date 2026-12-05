@@ -436,7 +436,16 @@
       "self": "You cannot do this to yourself.",
       "shared_only": "Only shared providers can be used here.",
       "mismatch": "This does not match.",
-      "count": "Wrong number of items."
+      "count": "Wrong number of items.",
+      "taken": "This name is already used.",
+      "not_member": "This person is not a member of the workspace.",
+      "cycle": "That would make the tasks wait for each other.",
+      "loop": "A task cannot be inside itself.",
+      "other_workspace": "It belongs to another workspace.",
+      "unknown": "Not found, or not shared with you.",
+      "past": "This time has already passed.",
+      "too_far": "This is too far in the future.",
+      "read_only": "This cannot be changed."
     }
   },
   "run": {
@@ -714,6 +723,185 @@
       "duplicates": "Possible duplicates",
       "duplicatesIntro": "These cards may be the same person. Merging keeps the card you choose and moves everything to it.",
       "keep": "Keep “{name}”"
+    }
+  },
+  "tasks": {
+    "place": "Show",
+    "search": "Search",
+    "view": "View",
+    "views": {
+      "list": "List",
+      "board": "Board"
+    },
+    "places": {
+      "all": "All tasks",
+      "inbox": "Inbox"
+    },
+    "showDone": "Show finished and cancelled tasks",
+    "empty": "No tasks here. Add one below or ask your agent.",
+    "noResults": "No task matches your search.",
+    "new": "New task",
+    "newPlaceholder": "What needs doing?",
+    "add": "Add",
+    "listLabel": "Tasks",
+    "complete": "Mark “{title}” as done",
+    "reopen": "Reopen “{title}”",
+    "columnEmpty": "Nothing here.",
+    "statuses": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "priorities": {
+      "0": "No priority",
+      "1": "Low",
+      "2": "Medium",
+      "3": "High",
+      "4": "Urgent"
+    },
+    "due": "Due {date}",
+    "overdue": "Overdue since {date}",
+    "blocked": "Waiting",
+    "subtasksDone": "{done}/{total} subtasks",
+    "hasReminder": "You have a reminder",
+    "byAgent": "Added by your agent",
+    "assignedToAgent": "For the agent",
+    "proposals": {
+      "title": "Proposed by your agent",
+      "intro": "Your agent noticed these without being asked. They stay here until you accept them.",
+      "accept": "Accept",
+      "dismiss": "Dismiss"
+    },
+    "lists": {
+      "manage": "Lists and labels",
+      "title": "Lists, projects and labels",
+      "intro": "Deleting a list moves its tasks back to the inbox.",
+      "lists": "Lists and projects",
+      "name": "Name",
+      "kind": "Type",
+      "kinds": {
+        "list": "List",
+        "project": "Project"
+      },
+      "color": "Colour",
+      "none": "No lists yet.",
+      "open": "{count, plural, one {# open} other {# open}}",
+      "archive": "Archive",
+      "unarchive": "Restore",
+      "archived": "archived",
+      "delete": "Delete {name}",
+      "confirmDelete": "Delete the list"
+    },
+    "labels": {
+      "title": "Labels",
+      "name": "Label",
+      "none": "No labels yet.",
+      "delete": "Delete the label {name}"
+    },
+    "colors": {
+      "violet": "Violet",
+      "blue": "Blue",
+      "green": "Green",
+      "amber": "Amber",
+      "red": "Red",
+      "grey": "Grey"
+    },
+    "editor": {
+      "missing": "This task no longer exists or is not shared with you.",
+      "readOnly": "You can read this task but not change it.",
+      "proposed": "Proposed by your agent: accept it to keep it.",
+      "subtaskOf": "Subtask of",
+      "title": "Title",
+      "notes": "Notes",
+      "status": "Status",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "dueTime": "Time (optional)",
+      "list": "List",
+      "assignee": "Assigned to",
+      "nobody": "Nobody",
+      "labels": "Labels",
+      "progress": "Progress",
+      "agent": "Your agent works on it",
+      "delete": "Delete",
+      "confirmDelete": "Delete for good",
+      "confirmDeleteWithSubtasks": "{count, plural, one {Delete it and its subtask} other {Delete it and its # subtasks}}",
+      "subtasks": "Subtasks",
+      "noSubtasks": "No subtasks.",
+      "addSubtask": "Add a subtask",
+      "waitsFor": "Waits for",
+      "noDependencies": "Waits for nothing.",
+      "removeDependency": "Stop waiting for “{title}”",
+      "blocking": "Holds up: {titles}",
+      "addDependency": "Wait for another task…",
+      "noCandidates": "No other open task in this workspace.",
+      "links": "Links",
+      "noLinks": "No links.",
+      "removeLink": "Remove the link {title}",
+      "addLink": "Add a web link",
+      "reminders": "My reminders",
+      "noReminders": "No reminder. Only you see your reminders.",
+      "removeReminder": "Remove the reminder",
+      "addReminder": "Remind me at"
+    },
+    "linkKinds": {
+      "run": "conversation",
+      "memory": "memory",
+      "source": "document",
+      "person": "person",
+      "context": "topic",
+      "url": "web page"
+    },
+    "history": {
+      "title": "History",
+      "show": "Show the history",
+      "agentOf": "{name}’s agent",
+      "you": "You",
+      "someone": "Someone",
+      "kinds": {
+        "created": "created it",
+        "status": "changed the status",
+        "updated": "changed it",
+        "dependency_added": "made it wait for another task",
+        "dependency_removed": "removed a wait",
+        "link_added": "added a link",
+        "link_removed": "removed a link",
+        "reminder_added": "set a reminder"
+      },
+      "fields": {
+        "title": "title",
+        "notes": "notes",
+        "status": "status",
+        "priority": "priority",
+        "due_at": "due date",
+        "progress": "progress",
+        "list_id": "list",
+        "parent_id": "parent task",
+        "assignee_user_id": "assignee",
+        "assignee_agent": "agent",
+        "label_ids": "labels",
+        "accepted": "accepted"
+      }
+    }
+  },
+  "inbox": {
+    "label": "Notifications",
+    "labelCount": "{count, plural, one {Notifications: # new} other {Notifications: # new}}",
+    "title": "Notifications",
+    "markAll": "Mark all read",
+    "approvalsTitle": "Waiting for your answer",
+    "empty": "Nothing new.",
+    "unread": "Unread",
+    "delete": "Remove this notification",
+    "kinds": {
+      "task": {
+        "reminder": "Reminder",
+        "assigned": "Assigned to you"
+      },
+      "person": {
+        "birthday": "Birthday"
+      }
     }
   }
 }

@@ -436,7 +436,16 @@
       "self": "Das geht nicht bei dir selbst.",
       "shared_only": "Hier sind nur geteilte Anbieter nutzbar.",
       "mismatch": "Das stimmt nicht überein.",
-      "count": "Falsche Anzahl."
+      "count": "Falsche Anzahl.",
+      "taken": "Dieser Name wird schon verwendet.",
+      "not_member": "Diese Person ist kein Mitglied des Bereichs.",
+      "cycle": "Die Aufgaben würden aufeinander warten.",
+      "loop": "Eine Aufgabe kann nicht in sich selbst liegen.",
+      "other_workspace": "Das gehört zu einem anderen Bereich.",
+      "unknown": "Nicht gefunden oder nicht mit dir geteilt.",
+      "past": "Dieser Zeitpunkt ist schon vorbei.",
+      "too_far": "Das liegt zu weit in der Zukunft.",
+      "read_only": "Das kann nicht geändert werden."
     }
   },
   "run": {
@@ -714,6 +723,185 @@
       "duplicates": "Mögliche Duplikate",
       "duplicatesIntro": "Diese Karten könnten dieselbe Person sein. Beim Zusammenführen bleibt die gewählte Karte und alles wird ihr zugeordnet.",
       "keep": "„{name}“ behalten"
+    }
+  },
+  "tasks": {
+    "place": "Anzeigen",
+    "search": "Suchen",
+    "view": "Ansicht",
+    "views": {
+      "list": "Liste",
+      "board": "Board"
+    },
+    "places": {
+      "all": "Alle Aufgaben",
+      "inbox": "Eingang"
+    },
+    "showDone": "Erledigte und abgebrochene Aufgaben anzeigen",
+    "empty": "Hier gibt es keine Aufgaben. Füge unten eine hinzu oder frag deinen Agenten.",
+    "noResults": "Keine Aufgabe passt zu deiner Suche.",
+    "new": "Neue Aufgabe",
+    "newPlaceholder": "Was ist zu tun?",
+    "add": "Hinzufügen",
+    "listLabel": "Aufgaben",
+    "complete": "„{title}“ als erledigt markieren",
+    "reopen": "„{title}“ wieder öffnen",
+    "columnEmpty": "Nichts hier.",
+    "statuses": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt",
+      "cancelled": "Abgebrochen"
+    },
+    "priorities": {
+      "0": "Keine Priorität",
+      "1": "Niedrig",
+      "2": "Mittel",
+      "3": "Hoch",
+      "4": "Dringend"
+    },
+    "due": "Fällig {date}",
+    "overdue": "Überfällig seit {date}",
+    "blocked": "Wartet",
+    "subtasksDone": "{done}/{total} Teilaufgaben",
+    "hasReminder": "Du hast eine Erinnerung",
+    "byAgent": "Von deinem Agenten hinzugefügt",
+    "assignedToAgent": "Für den Agenten",
+    "proposals": {
+      "title": "Von deinem Agenten vorgeschlagen",
+      "intro": "Dein Agent hat sie bemerkt, ohne gefragt zu werden. Sie bleiben hier, bis du sie annimmst.",
+      "accept": "Annehmen",
+      "dismiss": "Verwerfen"
+    },
+    "lists": {
+      "manage": "Listen und Labels",
+      "title": "Listen, Projekte und Labels",
+      "intro": "Wird eine Liste gelöscht, kommen ihre Aufgaben zurück in den Eingang.",
+      "lists": "Listen und Projekte",
+      "name": "Name",
+      "kind": "Art",
+      "kinds": {
+        "list": "Liste",
+        "project": "Projekt"
+      },
+      "color": "Farbe",
+      "none": "Noch keine Listen.",
+      "open": "{count, plural, one {# offen} other {# offen}}",
+      "archive": "Archivieren",
+      "unarchive": "Wiederherstellen",
+      "archived": "archiviert",
+      "delete": "{name} löschen",
+      "confirmDelete": "Liste löschen"
+    },
+    "labels": {
+      "title": "Labels",
+      "name": "Label",
+      "none": "Noch keine Labels.",
+      "delete": "Label {name} löschen"
+    },
+    "colors": {
+      "violet": "Violett",
+      "blue": "Blau",
+      "green": "Grün",
+      "amber": "Bernstein",
+      "red": "Rot",
+      "grey": "Grau"
+    },
+    "editor": {
+      "missing": "Diese Aufgabe existiert nicht mehr oder ist nicht mit dir geteilt.",
+      "readOnly": "Du kannst diese Aufgabe lesen, aber nicht ändern.",
+      "proposed": "Von deinem Agenten vorgeschlagen: nimm sie an, um sie zu behalten.",
+      "subtaskOf": "Teilaufgabe von",
+      "title": "Titel",
+      "notes": "Notizen",
+      "status": "Status",
+      "priority": "Priorität",
+      "dueDate": "Fälligkeit",
+      "dueTime": "Uhrzeit (optional)",
+      "list": "Liste",
+      "assignee": "Zugewiesen an",
+      "nobody": "Niemand",
+      "labels": "Labels",
+      "progress": "Fortschritt",
+      "agent": "Dein Agent kümmert sich darum",
+      "delete": "Löschen",
+      "confirmDelete": "Endgültig löschen",
+      "confirmDeleteWithSubtasks": "{count, plural, one {Mit ihrer Teilaufgabe löschen} other {Mit ihren # Teilaufgaben löschen}}",
+      "subtasks": "Teilaufgaben",
+      "noSubtasks": "Keine Teilaufgaben.",
+      "addSubtask": "Teilaufgabe hinzufügen",
+      "waitsFor": "Wartet auf",
+      "noDependencies": "Wartet auf nichts.",
+      "removeDependency": "Nicht mehr auf „{title}“ warten",
+      "blocking": "Hält auf: {titles}",
+      "addDependency": "Auf eine andere Aufgabe warten…",
+      "noCandidates": "Keine andere offene Aufgabe in diesem Bereich.",
+      "links": "Links",
+      "noLinks": "Keine Links.",
+      "removeLink": "Link {title} entfernen",
+      "addLink": "Weblink hinzufügen",
+      "reminders": "Meine Erinnerungen",
+      "noReminders": "Keine Erinnerung. Nur du siehst deine Erinnerungen.",
+      "removeReminder": "Erinnerung entfernen",
+      "addReminder": "Erinnere mich am"
+    },
+    "linkKinds": {
+      "run": "Unterhaltung",
+      "memory": "Erinnerung",
+      "source": "Dokument",
+      "person": "Person",
+      "context": "Thema",
+      "url": "Webseite"
+    },
+    "history": {
+      "title": "Verlauf",
+      "show": "Verlauf anzeigen",
+      "agentOf": "Agent von {name}",
+      "you": "Du",
+      "someone": "Jemand",
+      "kinds": {
+        "created": "hat sie erstellt",
+        "status": "hat den Status geändert",
+        "updated": "hat sie geändert",
+        "dependency_added": "ließ sie auf eine andere Aufgabe warten",
+        "dependency_removed": "hat ein Warten entfernt",
+        "link_added": "hat einen Link hinzugefügt",
+        "link_removed": "hat einen Link entfernt",
+        "reminder_added": "hat eine Erinnerung gesetzt"
+      },
+      "fields": {
+        "title": "Titel",
+        "notes": "Notizen",
+        "status": "Status",
+        "priority": "Priorität",
+        "due_at": "Fälligkeit",
+        "progress": "Fortschritt",
+        "list_id": "Liste",
+        "parent_id": "übergeordnete Aufgabe",
+        "assignee_user_id": "Zuweisung",
+        "assignee_agent": "Agent",
+        "label_ids": "Labels",
+        "accepted": "angenommen"
+      }
+    }
+  },
+  "inbox": {
+    "label": "Benachrichtigungen",
+    "labelCount": "{count, plural, one {Benachrichtigungen: # neu} other {Benachrichtigungen: # neu}}",
+    "title": "Benachrichtigungen",
+    "markAll": "Alle als gelesen markieren",
+    "approvalsTitle": "Wartet auf deine Antwort",
+    "empty": "Nichts Neues.",
+    "unread": "Ungelesen",
+    "delete": "Diese Benachrichtigung entfernen",
+    "kinds": {
+      "task": {
+        "reminder": "Erinnerung",
+        "assigned": "Dir zugewiesen"
+      },
+      "person": {
+        "birthday": "Geburtstag"
+      }
     }
   }
 }

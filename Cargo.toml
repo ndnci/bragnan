@@ -29,6 +29,8 @@ bragnan-net = { path = "crates/net" }
 bragnan-providers = { path = "crates/providers" }
 bragnan-memory = { path = "crates/memory" }
 bragnan-evals = { path = "crates/evals" }
+bragnan-notify = { path = "crates/notify" }
+bragnan-tasks = { path = "crates/tasks" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }

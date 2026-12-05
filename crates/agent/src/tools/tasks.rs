@@ -1,0 +1,471 @@
+//! Task tools (T-001): the agent lists, creates, updates and deletes tasks through the same
+//! functions as the API, in the user's scope, and every change is recorded with the run that made
+//! it. A task the user did not ask for is only *proposed*: it waits in the inbox until the user
+//! accepts it. Deleting asks the user first.
+
+use std::sync::{Arc, LazyLock};
+use std::time::Duration;
+
+use bragnan_db::{Tx, db_err};
+use bragnan_providers::BoxFuture;
+use bragnan_tasks::{self as tasks, Actor, Due, Fields, Filter, NewTask, Place, Sort, Status, reminders};
+use serde_json::{Value, json};
+use time::OffsetDateTime;
+use uuid::Uuid;
+
+use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+
+pub const LIST_TASKS: &str = "list_tasks";
+pub const CREATE_TASK: &str = "create_task";
+pub const UPDATE_TASK: &str = "update_task";
+pub const DELETE_TASK: &str = "delete_task";
+
+pub fn all() -> Vec<Arc<dyn Tool>> {
+    vec![
+        Arc::new(ListTasks),
+        Arc::new(CreateTask),
+        Arc::new(UpdateTask),
+        Arc::new(DeleteTask),
+    ]
+}
+
+fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
+    args.get(key)
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+}
+
+fn actor(ctx: &ToolCtx) -> Actor {
+    Actor::agent(ctx.scope.user_id, ctx.run_id)
+}
+
+fn id_arg(args: &Value) -> Result<Uuid, ToolError> {
+    str_arg(args, "id")
+        .and_then(|s| Uuid::parse_str(s).ok())
+        .ok_or_else(|| ToolError::Invalid("id must be a task id from list_tasks".into()))
+}
+
+fn due_arg(args: &Value) -> Result<Option<Option<Due>>, ToolError> {
+    match args.get("due") {
+        None => Ok(None),
+        Some(Value::Null) => Ok(Some(None)),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(Some(None)),
+        Some(Value::String(s)) => Due::parse(s)
+            .map(|d| Some(Some(d)))
+            .ok_or_else(|| ToolError::Invalid("due must be YYYY-MM-DD or an RFC 3339 date and time".into())),
+        Some(_) => Err(ToolError::Invalid("due must be a string or null".into())),
+    }
+}
+
+/// Finds a list by name (case-insensitive); the error names the existing ones.
+async fn list_by_name(tx: &mut Tx, name: &str) -> Result<Uuid, ToolError> {
+    let lists = tasks::lists(tx, false).await?;
+    if let Some(l) = lists.iter().find(|l| l.name.eq_ignore_ascii_case(name)) {
+        return Ok(l.id);
+    }
+    let names: Vec<&str> = lists.iter().map(|l| l.name.as_str()).take(30).collect();
+    Err(ToolError::Invalid(if names.is_empty() {
+        format!("there is no list named “{name}”; the user has no lists yet (leave list empty for the inbox)")
+    } else {
+        format!(
+            "there is no list named “{name}”; existing lists: {}",
+            names.join(", ")
+        )
+    }))
+}
+
+async fn labels_by_name(tx: &mut Tx, names: &[Value]) -> Result<Vec<Uuid>, ToolError> {
+    let labels = tasks::labels(tx).await?;
+    let mut ids = Vec::new();
+    for n in names.iter().filter_map(Value::as_str) {
+        match labels.iter().find(|l| l.name.eq_ignore_ascii_case(n.trim())) {
+            Some(l) => ids.push(l.id),
+            None => {
+                let existing: Vec<&str> = labels.iter().map(|l| l.name.as_str()).take(30).collect();
+                return Err(ToolError::Invalid(format!(
+                    "there is no label named “{n}”; existing labels: {}",
+                    if existing.is_empty() {
+                        "none".into()
+                    } else {
+                        existing.join(", ")
+                    }
+                )));
+            }
+        }
+    }
+    Ok(ids)
+}
+
+fn line(t: &tasks::TaskRow, list_names: &[(Uuid, String)]) -> String {
+    let mut parts = vec![format!("[{}] {}", t.id, t.title), t.status.as_str().to_string()];
+    if let Some(d) = t.due_at {
+        parts.push(if t.due_has_time {
+            format!("due {d}")
+        } else {
+            format!("due {}", d.date())
+        });
+    }
+    if t.priority > 0 {
+        parts.push(format!("priority {}", t.priority));
+    }
+    if let Some(l) = t.list_id.and_then(|id| list_names.iter().find(|(i, _)| *i == id)) {
+        parts.push(format!("list {}", l.1));
+    }
+    if t.blocked {
+        parts.push("blocked".into());
+    }
+    if t.needs_review {
+        parts.push("proposed, not yet accepted".into());
+    }
+    if t.subtasks_total > 0 {
+        parts.push(format!("{}/{} subtasks done", t.subtasks_done, t.subtasks_total));
+    }
+    format!("- {}", parts.join(" · "))
+}
+
+// ── list_tasks ──────────────────────────────────────────────────────────────
+
+struct ListTasks;
+
+static LIST: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: LIST_TASKS,
+    title: "List tasks",
+    description: "Lists the user's tasks (to-dos), including those shared in their workspaces: open ones by \
+                  default, optionally filtered by words, list, due date or status. Returns ids to use with \
+                  update_task.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "status": { "type": "string", "enum": ["open", "done", "cancelled", "all"] },
+            "query": { "type": "string", "maxLength": 200 },
+            "list": { "type": "string", "maxLength": 120, "description": "A list or project name, or \"inbox\"." },
+            "due_within_days": { "type": "integer", "minimum": 0, "maximum": 366 },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        },
+        "additionalProperties": false
+    }),
+    effect: Effect::Read,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for ListTasks {
+    fn def(&self) -> &ToolDef {
+        &LIST
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let statuses = match str_arg(&args, "status").unwrap_or("open") {
+                "done" => vec![Status::Done],
+                "cancelled" => vec![Status::Cancelled],
+                "all" => vec![],
+                _ => vec![Status::Todo, Status::InProgress],
+            };
+            let place = match str_arg(&args, "list") {
+                Some(l) if l.eq_ignore_ascii_case("inbox") => Place::Inbox,
+                Some(l) => Place::List(list_by_name(&mut tx, l).await?),
+                None => Place::All,
+            };
+            let due_before = args
+                .get("due_within_days")
+                .and_then(Value::as_i64)
+                .map(|d| OffsetDateTime::now_utc() + time::Duration::days(d + 1));
+            let limit = args.get("limit").and_then(Value::as_i64).unwrap_or(30);
+            let found = tasks::list(
+                &mut tx,
+                &Filter {
+                    place,
+                    statuses,
+                    due_before,
+                    q: str_arg(&args, "query").map(str::to_string),
+                    sort: if due_before.is_some() {
+                        Sort::Due
+                    } else {
+                        Sort::Priority
+                    },
+                    limit,
+                    ..Default::default()
+                },
+            )
+            .await?;
+            let names: Vec<(Uuid, String)> = tasks::lists(&mut tx, true)
+                .await?
+                .into_iter()
+                .map(|l| (l.id, l.name))
+                .collect();
+            tx.commit().await.map_err(db_err)?;
+            if found.is_empty() {
+                return Ok(ToolOutput {
+                    content: "No matching tasks.".into(),
+                    summary: "Looked at tasks: none matched.".into(),
+                });
+            }
+            let lines: Vec<String> = found.iter().map(|t| line(t, &names)).collect();
+            Ok(ToolOutput {
+                content: lines.join("\n"),
+                summary: format!("Looked at {} task(s).", found.len()),
+            })
+        })
+    }
+}
+
+// ── create_task ─────────────────────────────────────────────────────────────
+
+struct CreateTask;
+
+static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: CREATE_TASK,
+    title: "Create a task",
+    description: "Adds a task (to-do) for the user, optionally with notes, a due date, a priority, a list or \
+                  project, labels, a parent task (subtask) and a reminder. Set user_requested to true only \
+                  when the user asked for this task; otherwise it is proposed and waits for their approval \
+                  in the inbox. Dates: YYYY-MM-DD for a day, or an RFC 3339 date and time with offset.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+            "notes": { "type": "string", "maxLength": 5000 },
+            "due": { "type": "string", "maxLength": 40 },
+            "priority": { "type": "integer", "minimum": 0, "maximum": 4, "description": "0 none, 1 low, 2 medium, 3 high, 4 urgent" },
+            "list": { "type": "string", "maxLength": 120 },
+            "labels": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 60 } },
+            "parent_id": { "type": "string", "format": "uuid" },
+            "remind_at": { "type": "string", "maxLength": 40, "description": "RFC 3339 date and time with offset" },
+            "user_requested": { "type": "boolean" }
+        },
+        "required": ["title", "user_requested"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for CreateTask {
+    fn def(&self) -> &ToolDef {
+        &CREATE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let title = str_arg(&args, "title").unwrap_or_default().to_string();
+            let notes = str_arg(&args, "notes").map(str::to_string);
+            if notes
+                .as_deref()
+                .is_some_and(bragnan_core::redact::looks_like_secret)
+                || bragnan_core::redact::looks_like_secret(&title)
+            {
+                return Err(ToolError::Invalid("tasks must not contain secrets".into()));
+            }
+            let remind_at = match str_arg(&args, "remind_at") {
+                Some(s) => Some(
+                    OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339).map_err(
+                        |_| ToolError::Invalid("remind_at must be an RFC 3339 date and time".into()),
+                    )?,
+                ),
+                None => None,
+            };
+            let parent_id = match str_arg(&args, "parent_id") {
+                Some(p) => Some(
+                    Uuid::parse_str(p)
+                        .map_err(|_| ToolError::Invalid("parent_id must be a task id".into()))?,
+                ),
+                None => None,
+            };
+            let requested = args
+                .get("user_requested")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let list_id = match str_arg(&args, "list") {
+                Some(l) if !l.eq_ignore_ascii_case("inbox") => Some(list_by_name(&mut tx, l).await?),
+                _ => None,
+            };
+            let label_ids = match args.get("labels").and_then(Value::as_array) {
+                Some(names) if !names.is_empty() => Some(labels_by_name(&mut tx, names).await?),
+                _ => None,
+            };
+            let task = tasks::create(
+                &mut tx,
+                actor(&ctx),
+                NewTask {
+                    workspace_id: None,
+                    title,
+                    fields: Fields {
+                        notes: notes.map(Some),
+                        priority: args.get("priority").and_then(Value::as_i64).map(|p| p as i16),
+                        due: due_arg(&args)?,
+                        list_id: list_id.map(Some),
+                        parent_id: parent_id.map(Some),
+                        label_ids,
+                        ..Default::default()
+                    },
+                    proposed: !requested,
+                },
+            )
+            .await
+            .map_err(|e| ToolError::Invalid(field_message(&e)))?;
+            if let Some(at) = remind_at {
+                reminders::add(&mut tx, actor(&ctx), task.id, at)
+                    .await
+                    .map_err(|e| ToolError::Invalid(field_message(&e)))?;
+            }
+            tx.commit().await.map_err(db_err)?;
+            let state = if requested {
+                "Created"
+            } else {
+                "Proposed (waits for the user's approval in the task inbox)"
+            };
+            Ok(ToolOutput {
+                content: format!("{state}: [{}] {}", task.id, task.title),
+                summary: if requested {
+                    format!("Created the task “{}”.", task.title)
+                } else {
+                    format!("Proposed the task “{}”.", task.title)
+                },
+            })
+        })
+    }
+}
+
+/// A validation error as a sentence the model can act on.
+fn field_message(e: &bragnan_core::Error) -> String {
+    if e.fields.is_empty() {
+        return e.message.clone();
+    }
+    e.fields
+        .iter()
+        .map(|f| format!("{}: {}", f.field, f.code.replace('_', " ")))
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
+// ── update_task ─────────────────────────────────────────────────────────────
+
+struct UpdateTask;
+
+static UPDATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: UPDATE_TASK,
+    title: "Update a task",
+    description: "Changes a task found with list_tasks: title, notes, status (todo, in_progress, done, \
+                  cancelled), priority, due date (null removes it), progress or list. A task waiting for \
+                  unfinished tasks cannot be marked done.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+            "notes": { "type": "string", "maxLength": 5000 },
+            "status": { "type": "string", "enum": ["todo", "in_progress", "done", "cancelled"] },
+            "priority": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "due": { "type": ["string", "null"], "maxLength": 40 },
+            "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "list": { "type": "string", "maxLength": 120, "description": "A list name, or \"inbox\"." }
+        },
+        "required": ["id"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for UpdateTask {
+    fn def(&self) -> &ToolDef {
+        &UPDATE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let id = id_arg(&args)?;
+            let notes = str_arg(&args, "notes").map(str::to_string);
+            if notes
+                .as_deref()
+                .is_some_and(bragnan_core::redact::looks_like_secret)
+            {
+                return Err(ToolError::Invalid("tasks must not contain secrets".into()));
+            }
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let list_id = match str_arg(&args, "list") {
+                Some(l) if l.eq_ignore_ascii_case("inbox") => Some(None),
+                Some(l) => Some(Some(list_by_name(&mut tx, l).await?)),
+                None => None,
+            };
+            let task = tasks::update(
+                &mut tx,
+                actor(&ctx),
+                id,
+                Fields {
+                    title: str_arg(&args, "title").map(str::to_string),
+                    notes: notes.map(Some),
+                    status: str_arg(&args, "status").and_then(Status::parse),
+                    priority: args.get("priority").and_then(Value::as_i64).map(|p| p as i16),
+                    due: due_arg(&args)?,
+                    progress: args.get("progress").and_then(Value::as_i64).map(|p| p as i16),
+                    list_id,
+                    ..Default::default()
+                },
+            )
+            .await
+            .map_err(|e| ToolError::Invalid(field_message(&e)))?;
+            tx.commit().await.map_err(db_err)?;
+            Ok(ToolOutput {
+                content: format!("Updated: [{}] {} · {}", task.id, task.title, task.status.as_str()),
+                summary: format!("Updated the task “{}”.", task.title),
+            })
+        })
+    }
+}
+
+// ── delete_task ─────────────────────────────────────────────────────────────
+
+struct DeleteTask;
+
+static DELETE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: DELETE_TASK,
+    title: "Delete a task",
+    description: "Deletes a task and its subtasks for good. Prefer update_task with status cancelled unless \
+                  the user asked to delete it.",
+    parameters: json!({
+        "type": "object",
+        "properties": { "id": { "type": "string", "format": "uuid" } },
+        "required": ["id"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+impl Tool for DeleteTask {
+    fn def(&self) -> &ToolDef {
+        &DELETE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let id = id_arg(&args)?;
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let task = tasks::get(&mut tx, id)
+                .await
+                .map_err(|_| ToolError::Invalid("no such task".into()))?;
+            tasks::delete(&mut tx, actor(&ctx), id).await?;
+            tx.commit().await.map_err(db_err)?;
+            Ok(ToolOutput {
+                content: format!("Deleted: {}", task.title),
+                summary: format!("Deleted the task “{}”.", task.title),
+            })
+        })
+    }
+}

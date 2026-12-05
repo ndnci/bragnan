@@ -1,0 +1,26 @@
+[package]
+name = "bragnan-tasks"
+description = "Tasks: lists and projects, labels, subtasks, dependencies, assignees, links, reminders and events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-notify.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+time.workspace = true
+jiff.workspace = true
+utoipa.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

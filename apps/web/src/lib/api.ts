@@ -233,7 +233,18 @@ export function useDecideApproval() {
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } }),
       ),
-    onSuccess: () => qc.invalidateQueries({ queryKey: toolKeys.list }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: toolKeys.list });
+      void qc.invalidateQueries({ queryKey: ["inbox"] });
+    },
+  });
+}
+
+export function usePendingApprovals(enabled: boolean) {
+  return useQuery({
+    queryKey: ["inbox", "approvals"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/approvals")),
   });
 }
 
@@ -658,4 +669,239 @@ export function useSetEmbeddingSettings() {
     (body: { mode: string; provider_id?: string | null; model?: string | null; allow_remote: boolean }) =>
       unwrap(api.PUT("/api/v1/admin/embeddings", { body })),
   );
+}
+
+// ── Tasks (T-001) ────────────────────────────────────────────────────────────
+
+export const taskKeys = {
+  all: ["tasks"] as const,
+  list: (q: TaskQuery) => ["tasks", "list", q] as const,
+  detail: (id: string) => ["tasks", "detail", id] as const,
+  events: (id: string) => ["tasks", "events", id] as const,
+  lists: (archived: boolean) => ["tasks", "lists", archived] as const,
+  labels: ["tasks", "labels"] as const,
+  assignables: ["tasks", "assignables"] as const,
+};
+
+export type TaskQuery = {
+  place?: "inbox" | "list" | "subtasks" | "all";
+  list_id?: string;
+  parent_id?: string;
+  status?: string;
+  label_id?: string;
+  assignee?: string;
+  review?: boolean;
+  q?: string;
+  sort?: "position" | "due" | "priority" | "updated";
+  due_before?: string;
+};
+
+export function useTasks(q: TaskQuery) {
+  return useQuery({
+    queryKey: taskKeys.list(q),
+    queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query: q } })),
+  });
+}
+
+export function useTask(id: string | null) {
+  return useQuery({
+    queryKey: taskKeys.detail(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useTaskEvents(id: string | null) {
+  return useQuery({
+    queryKey: taskKeys.events(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/tasks/{id}/events", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useTaskLists(archived = false) {
+  return useQuery({
+    queryKey: taskKeys.lists(archived),
+    queryFn: () => unwrap(api.GET("/api/v1/task-lists", { params: { query: { archived } } })),
+  });
+}
+
+export function useTaskLabels() {
+  return useQuery({ queryKey: taskKeys.labels, queryFn: () => unwrap(api.GET("/api/v1/task-labels")) });
+}
+
+export function useAssignables() {
+  return useQuery({
+    queryKey: taskKeys.assignables,
+    queryFn: () => unwrap(api.GET("/api/v1/tasks/assignables")),
+    staleTime: 60_000,
+  });
+}
+
+function useTaskMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: taskKeys.all });
+      void qc.invalidateQueries({ queryKey: inboxKeys.all });
+    },
+  });
+}
+
+export type TaskInput = {
+  title?: string;
+  workspace_id?: string;
+  notes?: string | null;
+  status?: "todo" | "in_progress" | "done" | "cancelled";
+  priority?: number;
+  due?: string | null;
+  progress?: number;
+  list_id?: string | null;
+  parent_id?: string | null;
+  assignee_user_id?: string | null;
+  assignee_agent?: boolean;
+  position?: number;
+  label_ids?: string[];
+  needs_review?: boolean;
+};
+
+export function useCreateTask() {
+  return useTaskMutation((body: TaskInput) => unwrap(api.POST("/api/v1/tasks", { body })));
+}
+
+export function useUpdateTask() {
+  return useTaskMutation(({ id, ...body }: TaskInput & { id: string }) =>
+    unwrap(api.PATCH("/api/v1/tasks/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteTask() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useAddDependency() {
+  return useTaskMutation(({ id, depends_on }: { id: string; depends_on: string }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/dependencies", { params: { path: { id } }, body: { depends_on } })),
+  );
+}
+
+export function useRemoveDependency() {
+  return useTaskMutation(({ id, depends_on }: { id: string; depends_on: string }) =>
+    unwrap(
+      api.DELETE("/api/v1/tasks/{id}/dependencies/{depends_on}", { params: { path: { id, depends_on } } }),
+    ),
+  );
+}
+
+export function useAddTaskLink() {
+  return useTaskMutation(({ id, url, title }: { id: string; url: string; title?: string }) =>
+    unwrap(
+      api.POST("/api/v1/tasks/{id}/links", {
+        params: { path: { id } },
+        body: { kind: "url", url, title: title || undefined },
+      }),
+    ),
+  );
+}
+
+export function useRemoveTaskLink() {
+  return useTaskMutation(({ id, link_id }: { id: string; link_id: string }) =>
+    unwrap(api.DELETE("/api/v1/tasks/{id}/links/{link_id}", { params: { path: { id, link_id } } })),
+  );
+}
+
+export function useAddReminder() {
+  return useTaskMutation(({ id, remind_at }: { id: string; remind_at: string }) =>
+    unwrap(api.POST("/api/v1/tasks/{id}/reminders", { params: { path: { id } }, body: { remind_at } })),
+  );
+}
+
+export function useRemoveReminder() {
+  return useTaskMutation(({ id, reminder_id }: { id: string; reminder_id: string }) =>
+    unwrap(
+      api.DELETE("/api/v1/tasks/{id}/reminders/{reminder_id}", { params: { path: { id, reminder_id } } }),
+    ),
+  );
+}
+
+export type TaskListInput = {
+  name?: string;
+  kind?: "list" | "project";
+  description?: string | null;
+  color?: string;
+  archived?: boolean;
+  workspace_id?: string;
+};
+
+export function useCreateTaskList() {
+  return useTaskMutation((body: TaskListInput) => unwrap(api.POST("/api/v1/task-lists", { body })));
+}
+
+export function useUpdateTaskList() {
+  return useTaskMutation(({ id, ...body }: TaskListInput & { id: string }) =>
+    unwrap(api.PATCH("/api/v1/task-lists/{id}", { params: { path: { id } }, body: body as never })),
+  );
+}
+
+export function useDeleteTaskList() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/task-lists/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useCreateTaskLabel() {
+  return useTaskMutation((body: { name: string; color?: string }) =>
+    unwrap(api.POST("/api/v1/task-labels", { body })),
+  );
+}
+
+export function useDeleteTaskLabel() {
+  return useTaskMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/task-labels/{id}", { params: { path: { id } } })),
+  );
+}
+
+// ── Notifications (T-003) ────────────────────────────────────────────────────
+
+export const inboxKeys = {
+  all: ["inbox"] as const,
+  list: ["inbox", "list"] as const,
+  count: ["inbox", "count"] as const,
+};
+
+export function useInboxCount() {
+  return useQuery({
+    queryKey: inboxKeys.count,
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: false,
+  });
+}
+
+export function useInbox(enabled: boolean) {
+  return useQuery({
+    queryKey: inboxKeys.list,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/notifications", { params: { query: { limit: 50 } } })),
+  });
+}
+
+export function useMarkRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (ids?: string[]) => unwrap(api.POST("/api/v1/notifications/read", { body: { ids } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export function useDeleteNotification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/notifications/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
 }

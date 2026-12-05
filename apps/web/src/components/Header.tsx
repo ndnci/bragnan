@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useMe, useUpdateMe } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { Brand } from "./BrandMark";
+import { Inbox } from "./Inbox";
 
 export function Header() {
   const t = useTranslations();
@@ -22,6 +23,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-10 flex items-center justify-between px-8 py-6 max-sm:px-4 max-sm:py-4">
       <Brand />
       <div className="flex items-center gap-2">
+        {me && <Inbox />}
         <Tooltip label={t("settings.replayGuide")}>
           <ActionIcon
             variant="default"

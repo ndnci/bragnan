@@ -1413,12 +1413,10 @@ impl AgentLoop<'_> {
         name: &str,
         args: Value,
     ) -> Result<CallResult, JobError> {
-        let tool = self
-            .registry
-            .get(name)
-            .filter(|_| offered.contains(name))
-            .cloned();
-        let title = tool.as_ref().map_or("Unknown action", |t| t.def().title);
+        let registered = self.registry.get(name).cloned();
+        // A new call may only use a tool offered in this turn.
+        let tool = registered.clone().filter(|_| offered.contains(name));
+        let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
         let step = steps::tool_step(self.db, self.scope, run.id, call_id, title, name)
             .await
             .map_err(retry)?;
@@ -1427,6 +1425,46 @@ impl AgentLoop<'_> {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
                 error_record("The outcome of this action is unknown.")
             })));
+        }
+
+        // Interrupted while running in an earlier attempt: never re-run an effect blindly. This
+        // holds whatever tools this turn offers (the subset may differ after a restart).
+        if !step.created
+            && step.status == StepStatus::Running
+            && let Some(t) = registered.filter(|t| t.def().effect != Effect::Read)
+        {
+            let ctx = ToolCtx {
+                db: self.db.clone(),
+                scope: self.scope,
+                run_id: run.id,
+                step_id: step.id,
+                idempotency_key: format!("{}:{call_id}", run.id),
+                cancel: self.cancel.clone(),
+                embedder: self.embedder.clone(),
+            };
+            return match t.reconcile(ctx, args).await {
+                Ok(Some(out)) => {
+                    let record = ToolResultRecord {
+                        content: bounded(&out.content),
+                        is_error: false,
+                    };
+                    self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
+                        .await
+                }
+                _ => {
+                    self.finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Uncertain,
+                        "Interrupted: whether this action took effect is unknown.",
+                        error_record(
+                            "The outcome of this action is uncertain (the agent was interrupted while it \
+                             ran). Do not repeat it; tell the user to check.",
+                        ),
+                    )
+                    .await
+                }
+            };
         }
 
         let Some(tool) = tool else {
@@ -1455,33 +1493,6 @@ impl AgentLoop<'_> {
             cancel: self.cancel.clone(),
             embedder: self.embedder.clone(),
         };
-
-        // Interrupted while running in an earlier attempt: never re-run an effect blindly.
-        if !step.created && step.status == StepStatus::Running && def.effect != Effect::Read {
-            return match tool.reconcile(ctx, args).await {
-                Ok(Some(out)) => {
-                    let record = ToolResultRecord {
-                        content: bounded(&out.content),
-                        is_error: false,
-                    };
-                    self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
-                        .await
-                }
-                _ => {
-                    self.finish_call(
-                        run,
-                        step.id,
-                        StepStatus::Uncertain,
-                        "Interrupted: whether this action took effect is unknown.",
-                        error_record(
-                            "The outcome of this action is uncertain (the agent was interrupted while it \
-                             ran). Do not repeat it; tell the user to check.",
-                        ),
-                    )
-                    .await
-                }
-            };
-        }
 
         if let Err(msg) = crate::tools::validate(&def, &args) {
             return self

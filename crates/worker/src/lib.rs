@@ -2,6 +2,7 @@
 
 pub mod maintenance;
 pub mod memory_jobs;
+pub mod task_jobs;
 
 use std::time::Duration;
 
@@ -45,6 +46,14 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         .max_attempts(2);
         if let Err(e) = queue.enqueue(sweep).await {
             tracing::warn!(error = %e, "could not schedule the memory sweep");
+        }
+        // Due reminders, every minute.
+        let reminders = NewJob::new(DEFAULT_QUEUE, task_jobs::REMINDERS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("tasks.reminders:{}", now.unix_timestamp() / 60))
+            .priority(5)
+            .max_attempts(3);
+        if let Err(e) = queue.enqueue(reminders).await {
+            tracing::warn!(error = %e, "could not schedule reminders");
         }
     }
 }

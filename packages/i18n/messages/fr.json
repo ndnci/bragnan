@@ -436,7 +436,16 @@
       "self": "Impossible sur vous-même.",
       "shared_only": "Seuls les fournisseurs partagés sont utilisables ici.",
       "mismatch": "Cela ne correspond pas.",
-      "count": "Nombre d’éléments incorrect."
+      "count": "Nombre d’éléments incorrect.",
+      "taken": "Ce nom est déjà utilisé.",
+      "not_member": "Cette personne n’est pas membre de l’espace.",
+      "cycle": "Les tâches s’attendraient mutuellement.",
+      "loop": "Une tâche ne peut pas être dans elle-même.",
+      "other_workspace": "Elle appartient à un autre espace.",
+      "unknown": "Introuvable, ou non partagé avec vous.",
+      "past": "Ce moment est déjà passé.",
+      "too_far": "C’est trop loin dans le futur.",
+      "read_only": "Ceci ne peut pas être modifié."
     }
   },
   "run": {
@@ -714,6 +723,185 @@
       "duplicates": "Doublons possibles",
       "duplicatesIntro": "Ces fiches désignent peut-être la même personne. La fusion garde la fiche choisie et y rattache tout.",
       "keep": "Garder « {name} »"
+    }
+  },
+  "tasks": {
+    "place": "Afficher",
+    "search": "Rechercher",
+    "view": "Vue",
+    "views": {
+      "list": "Liste",
+      "board": "Tableau"
+    },
+    "places": {
+      "all": "Toutes les tâches",
+      "inbox": "Boîte de réception"
+    },
+    "showDone": "Afficher les tâches terminées et annulées",
+    "empty": "Aucune tâche ici. Ajoutez-en une ci-dessous ou demandez à votre agent.",
+    "noResults": "Aucune tâche ne correspond à votre recherche.",
+    "new": "Nouvelle tâche",
+    "newPlaceholder": "Que faut-il faire ?",
+    "add": "Ajouter",
+    "listLabel": "Tâches",
+    "complete": "Marquer « {title} » comme terminée",
+    "reopen": "Rouvrir « {title} »",
+    "columnEmpty": "Rien ici.",
+    "statuses": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "priorities": {
+      "0": "Sans priorité",
+      "1": "Basse",
+      "2": "Moyenne",
+      "3": "Haute",
+      "4": "Urgente"
+    },
+    "due": "Échéance {date}",
+    "overdue": "En retard depuis {date}",
+    "blocked": "En attente",
+    "subtasksDone": "{done}/{total} sous-tâches",
+    "hasReminder": "Vous avez un rappel",
+    "byAgent": "Ajoutée par votre agent",
+    "assignedToAgent": "Pour l’agent",
+    "proposals": {
+      "title": "Proposées par votre agent",
+      "intro": "Votre agent les a repérées sans que vous le demandiez. Elles restent ici tant que vous ne les acceptez pas.",
+      "accept": "Accepter",
+      "dismiss": "Écarter"
+    },
+    "lists": {
+      "manage": "Listes et étiquettes",
+      "title": "Listes, projets et étiquettes",
+      "intro": "Supprimer une liste renvoie ses tâches dans la boîte de réception.",
+      "lists": "Listes et projets",
+      "name": "Nom",
+      "kind": "Type",
+      "kinds": {
+        "list": "Liste",
+        "project": "Projet"
+      },
+      "color": "Couleur",
+      "none": "Aucune liste pour l’instant.",
+      "open": "{count, plural, one {# ouverte} other {# ouvertes}}",
+      "archive": "Archiver",
+      "unarchive": "Restaurer",
+      "archived": "archivée",
+      "delete": "Supprimer {name}",
+      "confirmDelete": "Supprimer la liste"
+    },
+    "labels": {
+      "title": "Étiquettes",
+      "name": "Étiquette",
+      "none": "Aucune étiquette pour l’instant.",
+      "delete": "Supprimer l’étiquette {name}"
+    },
+    "colors": {
+      "violet": "Violet",
+      "blue": "Bleu",
+      "green": "Vert",
+      "amber": "Ambre",
+      "red": "Rouge",
+      "grey": "Gris"
+    },
+    "editor": {
+      "missing": "Cette tâche n’existe plus ou n’est pas partagée avec vous.",
+      "readOnly": "Vous pouvez lire cette tâche mais pas la modifier.",
+      "proposed": "Proposée par votre agent : acceptez-la pour la garder.",
+      "subtaskOf": "Sous-tâche de",
+      "title": "Titre",
+      "notes": "Notes",
+      "status": "Statut",
+      "priority": "Priorité",
+      "dueDate": "Échéance",
+      "dueTime": "Heure (facultatif)",
+      "list": "Liste",
+      "assignee": "Assignée à",
+      "nobody": "Personne",
+      "labels": "Étiquettes",
+      "progress": "Avancement",
+      "agent": "Votre agent s’en occupe",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer définitivement",
+      "confirmDeleteWithSubtasks": "{count, plural, one {Supprimer avec sa sous-tâche} other {Supprimer avec ses # sous-tâches}}",
+      "subtasks": "Sous-tâches",
+      "noSubtasks": "Aucune sous-tâche.",
+      "addSubtask": "Ajouter une sous-tâche",
+      "waitsFor": "Attend",
+      "noDependencies": "N’attend rien.",
+      "removeDependency": "Ne plus attendre « {title} »",
+      "blocking": "Bloque : {titles}",
+      "addDependency": "Attendre une autre tâche…",
+      "noCandidates": "Aucune autre tâche ouverte dans cet espace.",
+      "links": "Liens",
+      "noLinks": "Aucun lien.",
+      "removeLink": "Retirer le lien {title}",
+      "addLink": "Ajouter un lien web",
+      "reminders": "Mes rappels",
+      "noReminders": "Aucun rappel. Vous seul voyez vos rappels.",
+      "removeReminder": "Retirer le rappel",
+      "addReminder": "Me le rappeler le"
+    },
+    "linkKinds": {
+      "run": "conversation",
+      "memory": "souvenir",
+      "source": "document",
+      "person": "personne",
+      "context": "sujet",
+      "url": "page web"
+    },
+    "history": {
+      "title": "Historique",
+      "show": "Afficher l’historique",
+      "agentOf": "L’agent de {name}",
+      "you": "Vous",
+      "someone": "Quelqu’un",
+      "kinds": {
+        "created": "l’a créée",
+        "status": "a changé le statut",
+        "updated": "l’a modifiée",
+        "dependency_added": "l’a fait attendre une autre tâche",
+        "dependency_removed": "a retiré une attente",
+        "link_added": "a ajouté un lien",
+        "link_removed": "a retiré un lien",
+        "reminder_added": "a programmé un rappel"
+      },
+      "fields": {
+        "title": "titre",
+        "notes": "notes",
+        "status": "statut",
+        "priority": "priorité",
+        "due_at": "échéance",
+        "progress": "avancement",
+        "list_id": "liste",
+        "parent_id": "tâche parente",
+        "assignee_user_id": "assignation",
+        "assignee_agent": "agent",
+        "label_ids": "étiquettes",
+        "accepted": "acceptée"
+      }
+    }
+  },
+  "inbox": {
+    "label": "Notifications",
+    "labelCount": "{count, plural, one {Notifications : # nouvelle} other {Notifications : # nouvelles}}",
+    "title": "Notifications",
+    "markAll": "Tout marquer comme lu",
+    "approvalsTitle": "En attente de votre réponse",
+    "empty": "Rien de nouveau.",
+    "unread": "Non lue",
+    "delete": "Retirer cette notification",
+    "kinds": {
+      "task": {
+        "reminder": "Rappel",
+        "assigned": "Assignée à vous"
+      },
+      "person": {
+        "birthday": "Anniversaire"
+      }
     }
   }
 }

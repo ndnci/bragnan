@@ -7,4 +7,5 @@ pub mod memory;
 pub mod providers;
 pub mod runs;
 pub mod setup;
+pub mod tasks;
 pub mod workspaces;

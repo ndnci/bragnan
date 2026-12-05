@@ -103,6 +103,50 @@ pub fn router(state: AppState) -> Router {
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/conversations", get(routes::runs::conversations))
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route(
+            "/tasks",
+            get(routes::tasks::list_tasks).post(routes::tasks::create_task),
+        )
+        .route("/tasks/assignables", get(routes::tasks::assignables))
+        .route(
+            "/tasks/{id}",
+            get(routes::tasks::get_task)
+                .patch(routes::tasks::update_task)
+                .delete(routes::tasks::delete_task),
+        )
+        .route("/tasks/{id}/events", get(routes::tasks::task_events))
+        .route("/tasks/{id}/dependencies", post(routes::tasks::add_dependency))
+        .route(
+            "/tasks/{id}/dependencies/{depends_on}",
+            delete(routes::tasks::remove_dependency),
+        )
+        .route("/tasks/{id}/links", post(routes::tasks::add_link))
+        .route("/tasks/{id}/links/{link_id}", delete(routes::tasks::remove_link))
+        .route("/tasks/{id}/reminders", post(routes::tasks::add_reminder))
+        .route(
+            "/tasks/{id}/reminders/{reminder_id}",
+            delete(routes::tasks::remove_reminder),
+        )
+        .route(
+            "/task-lists",
+            get(routes::tasks::list_lists).post(routes::tasks::create_list),
+        )
+        .route(
+            "/task-lists/{id}",
+            axum::routing::patch(routes::tasks::update_list).delete(routes::tasks::delete_list),
+        )
+        .route(
+            "/task-labels",
+            get(routes::tasks::list_labels).post(routes::tasks::create_label),
+        )
+        .route(
+            "/task-labels/{id}",
+            axum::routing::patch(routes::tasks::update_label).delete(routes::tasks::delete_label),
+        )
+        .route("/notifications", get(routes::tasks::list_notifications))
+        .route("/notifications/count", get(routes::tasks::count_notifications))
+        .route("/notifications/read", post(routes::tasks::mark_read))
+        .route("/notifications/{id}", delete(routes::tasks::delete_notification))
         .route("/memory/status", get(routes::memory::status))
         .route("/memory/private", axum::routing::put(routes::memory::set_private))
         .route(
