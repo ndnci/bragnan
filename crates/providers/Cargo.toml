@@ -1,6 +1,6 @@
 [package]
 name = "bragnan-providers"
-description = "Model providers: streaming chat adapters (OpenAI-compatible, Anthropic, Gemini) and catalog."
+description = "Model providers: streaming chat with tools and vision, embeddings, transcription and speech (OpenAI-compatible, Anthropic, Gemini) and catalog."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -22,6 +22,8 @@ async-stream.workspace = true
 futures-core.workspace = true
 futures-util.workspace = true
 zeroize.workspace = true
+base64.workspace = true
+sha2.workspace = true
 
 [dev-dependencies]
 axum.workspace = true

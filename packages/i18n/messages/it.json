@@ -182,7 +182,15 @@
       "readOnly": "Gestito da un amministratore.",
       "noModels": "Verifica la connessione per caricare i modelli disponibili.",
       "replaceKey": "Sostituisci chiave",
-      "saveKey": "Salva chiave"
+      "saveKey": "Salva chiave",
+      "caps": {
+        "title": "Funzionalità",
+        "tools": "Strumenti",
+        "vision": "Immagini",
+        "embeddings": "Embedding",
+        "transcription": "Trascrizione",
+        "speech": "Sintesi vocale"
+      }
     }
   },
   "guide": {

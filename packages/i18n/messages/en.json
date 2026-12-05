@@ -182,7 +182,15 @@
       "readOnly": "Managed by an administrator.",
       "noModels": "Test the connection to load the available models.",
       "replaceKey": "Replace key",
-      "saveKey": "Save key"
+      "saveKey": "Save key",
+      "caps": {
+        "title": "Capabilities",
+        "tools": "Tools",
+        "vision": "Images",
+        "embeddings": "Embeddings",
+        "transcription": "Transcription",
+        "speech": "Speech"
+      }
     }
   },
   "guide": {

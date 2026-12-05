@@ -1029,6 +1029,42 @@
           }
         }
       },
+      "CapabilitiesDto": {
+        "type": "object",
+        "description": "What a provider kind offers. A given model may still lack a feature; its error is then shown.",
+        "required": [
+          "chat",
+          "streaming",
+          "tools",
+          "vision",
+          "embeddings",
+          "transcription",
+          "speech"
+        ],
+        "properties": {
+          "chat": {
+            "type": "boolean"
+          },
+          "embeddings": {
+            "type": "boolean"
+          },
+          "speech": {
+            "type": "boolean"
+          },
+          "streaming": {
+            "type": "boolean"
+          },
+          "tools": {
+            "type": "boolean"
+          },
+          "transcription": {
+            "type": "boolean"
+          },
+          "vision": {
+            "type": "boolean"
+          }
+        }
+      },
       "CatalogEntryDto": {
         "type": "object",
         "required": [
@@ -1036,9 +1072,13 @@
           "label",
           "requires_key",
           "custom_base_url",
-          "local"
+          "local",
+          "capabilities"
         ],
         "properties": {
+          "capabilities": {
+            "$ref": "#/components/schemas/CapabilitiesDto"
+          },
           "custom_base_url": {
             "type": "boolean",
             "description": "Whether a custom base URL can be set."

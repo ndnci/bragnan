@@ -99,6 +99,8 @@ test("models: add a provider, test it and pick its model", async () => {
   const card = page.getByRole("listitem", { name: "Offline test model" });
   await expect(card).toBeVisible();
   await expect(card.getByText("Default")).toBeVisible();
+  // The offline model declares every capability.
+  await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(5);
   // Adding tests the connection and selects the first model it reports.
   await expect(card.getByRole("combobox", { name: "Model" })).toHaveValue(/bragnan-offline-echo/);
   await page.keyboard.press("Escape");

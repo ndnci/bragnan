@@ -1,14 +1,21 @@
 //! Model providers (ADR-0007 for the fake provider).
 //!
-//! A [`ChatProvider`] turns a [`ChatRequest`] into a stream of [`ChatEvent`]s (text deltas, usage,
-//! completion). Adapters speak each vendor's official HTTP API; all traffic goes through the
-//! egress guard ([`bragnan_net`]). API keys live in [`zeroize::Zeroizing`] buffers and are only ever
-//! sent in headers — never in URLs, logs or errors.
+//! A [`ChatProvider`] turns a [`ChatRequest`] (text, images, tool definitions and tool results) into
+//! a stream of [`ChatEvent`]s (text deltas, complete tool calls, usage, completion). Providers that
+//! support them also compute embeddings, transcribe audio and synthesize speech. What each provider
+//! kind can do is declared in [`Capabilities`]; [`build`] wraps every adapter so that a request
+//! needing a capability the provider lacks fails with [`ErrorKind::Unsupported`] before any network
+//! call.
+//!
+//! Adapters speak each vendor's official HTTP API; all traffic goes through the egress guard
+//! ([`bragnan_net`]). API keys live in [`zeroize::Zeroizing`] buffers and are only ever sent in
+//! headers — never in URLs, logs or errors.
 
 pub mod anthropic;
 pub mod catalog;
 pub mod fake;
 pub mod gemini;
+mod http;
 pub mod openai;
 mod sse;
 
@@ -18,9 +25,10 @@ use std::time::Duration;
 use bragnan_net::{Policy, Url};
 use futures_core::Stream;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use zeroize::Zeroizing;
 
-pub use catalog::{ProviderKind, catalog};
+pub use catalog::{Capabilities, ProviderKind, catalog};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -29,10 +37,70 @@ pub enum Role {
     Assistant,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+/// One piece of a message. Tool results travel in `User` messages (adapters translate them into
+/// each vendor's shape, e.g. OpenAI `role: "tool"` messages).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Part {
+    Text {
+        text: String,
+    },
+    /// An image given inline, base64-encoded (standard alphabet, no data: prefix).
+    Image {
+        mime: String,
+        data: String,
+    },
+    /// A tool call previously made by the model (replayed in the history).
+    ToolCall {
+        id: String,
+        name: String,
+        arguments: Value,
+        /// Opaque provider token that must be sent back with the call (Gemini thought signatures).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        signature: Option<String>,
+    },
+    /// The outcome of a tool call, answered to the model.
+    ToolResult {
+        call_id: String,
+        name: String,
+        content: String,
+        is_error: bool,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ChatMessage {
     pub role: Role,
-    pub content: String,
+    pub parts: Vec<Part>,
+}
+
+impl ChatMessage {
+    pub fn text(role: Role, text: impl Into<String>) -> Self {
+        Self {
+            role,
+            parts: vec![Part::Text { text: text.into() }],
+        }
+    }
+
+    /// The text parts joined (images, tool calls and results left out).
+    pub fn text_content(&self) -> String {
+        self.parts
+            .iter()
+            .filter_map(|p| match p {
+                Part::Text { text } => Some(text.as_str()),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+}
+
+/// A tool the model may call. `parameters` is a JSON Schema object describing the arguments.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ToolSpec {
+    pub name: String,
+    pub description: String,
+    pub parameters: Value,
 }
 
 #[derive(Debug, Clone)]
@@ -42,6 +110,25 @@ pub struct ChatRequest {
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
+    /// Tools offered for this turn (empty: plain chat).
+    pub tools: Vec<ToolSpec>,
+}
+
+impl ChatRequest {
+    fn has_images(&self) -> bool {
+        self.messages
+            .iter()
+            .any(|m| m.parts.iter().any(|p| matches!(p, Part::Image { .. })))
+    }
+
+    fn uses_tools(&self) -> bool {
+        !self.tools.is_empty()
+            || self.messages.iter().any(|m| {
+                m.parts
+                    .iter()
+                    .any(|p| matches!(p, Part::ToolCall { .. } | Part::ToolResult { .. }))
+            })
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -55,6 +142,14 @@ pub struct Usage {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ChatEvent {
     Delta(String),
+    /// A complete tool call (streamed fragments are assembled by the adapter). `arguments` is the
+    /// parsed JSON, or the raw string when the model produced invalid JSON (validation rejects it).
+    ToolCall {
+        id: String,
+        name: String,
+        arguments: Value,
+        signature: Option<String>,
+    },
     /// Usage as reported by the provider (may arrive once, at the end).
     Usage(Usage),
     Done {
@@ -68,6 +163,55 @@ pub struct ModelInfo {
     pub display_name: Option<String>,
     pub context_window: Option<u64>,
 }
+
+#[derive(Debug, Clone)]
+pub struct EmbedRequest {
+    pub model: String,
+    pub inputs: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Embeddings {
+    /// One vector per input, in input order.
+    pub vectors: Vec<Vec<f32>>,
+    pub usage: Usage,
+}
+
+#[derive(Debug, Clone)]
+pub struct TranscribeRequest {
+    pub model: String,
+    pub audio: Vec<u8>,
+    /// e.g. `audio/webm`, `audio/wav`, `audio/mpeg`.
+    pub mime: String,
+    /// BCP 47 / ISO 639-1 hint, when known.
+    pub language: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Transcript {
+    pub text: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct SpeechRequest {
+    pub model: String,
+    pub text: String,
+    pub voice: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Speech {
+    pub mime: String,
+    pub audio: Vec<u8>,
+}
+
+/// Limits applied before any network call.
+pub const MAX_EMBED_INPUTS: usize = 256;
+pub const MAX_AUDIO_BYTES: usize = 25 * 1024 * 1024;
+pub const MAX_SPEECH_CHARS: usize = 4096;
+pub const MAX_IMAGE_BASE64_BYTES: usize = 20 * 1024 * 1024;
+/// Cap on the arguments of one streamed tool call.
+pub const MAX_TOOL_ARGUMENT_BYTES: usize = 1024 * 1024;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -85,6 +229,8 @@ pub enum ErrorKind {
     Blocked,
     /// The provider answered something we could not understand.
     Protocol,
+    /// The provider kind does not offer this capability (tools, vision, embeddings, audio).
+    Unsupported,
 }
 
 impl ErrorKind {
@@ -99,6 +245,7 @@ impl ErrorKind {
             ErrorKind::Network => "provider_network_error",
             ErrorKind::Blocked => "provider_destination_blocked",
             ErrorKind::Protocol => "provider_protocol_error",
+            ErrorKind::Unsupported => "provider_capability_unsupported",
         }
     }
 }
@@ -117,6 +264,13 @@ impl ProviderError {
             kind,
             message: message.into(),
         }
+    }
+
+    pub(crate) fn unsupported(kind: ProviderKind, what: &str) -> Self {
+        Self::new(
+            ErrorKind::Unsupported,
+            format!("{} does not support {what}", kind.label()),
+        )
     }
 
     /// Maps an HTTP error response; the body is truncated and scrubbed of the key before use.
@@ -169,9 +323,30 @@ pub type BoxFuture<'a, T> = Pin<Box<dyn std::future::Future<Output = T> + Send +
 
 pub trait ChatProvider: Send + Sync {
     fn kind(&self) -> ProviderKind;
+
+    fn capabilities(&self) -> Capabilities {
+        self.kind().capabilities()
+    }
+
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>>;
+
     /// Lists models (free call on every supported API; used for connectivity tests).
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>>;
+
+    fn embed(&self, _req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, "embeddings")) })
+    }
+
+    fn transcribe(&self, _req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, "transcription")) })
+    }
+
+    fn speak(&self, _req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
+        let kind = self.kind();
+        Box::pin(async move { Err(ProviderError::unsupported(kind, "speech synthesis")) })
+    }
 }
 
 /// Connection settings for one configured provider.
@@ -189,6 +364,14 @@ pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(300);
 pub(crate) struct Endpoint {
     pub base: Url,
     pub policy: Policy,
+}
+
+impl Endpoint {
+    pub(crate) fn join(&self, path: &str) -> Result<Url, ProviderError> {
+        self.base
+            .join(path)
+            .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid base URL"))
+    }
 }
 
 pub(crate) fn endpoint(cfg: &ProviderConfig) -> Result<Endpoint, ProviderError> {
@@ -218,7 +401,8 @@ pub(crate) fn endpoint(cfg: &ProviderConfig) -> Result<Endpoint, ProviderError> 
     Ok(Endpoint { base, policy })
 }
 
-/// Builds a provider. The fake provider is refused outside test/demo mode (ADR-0007).
+/// Builds a provider. The fake provider is refused outside test/demo mode (ADR-0007). The result
+/// enforces the kind's [`Capabilities`] and the request limits before delegating to the adapter.
 pub fn build(
     cfg: ProviderConfig,
     mode: bragnan_core::config::Mode,
@@ -229,10 +413,227 @@ pub fn build(
             "an API key is required for this provider",
         ));
     }
-    Ok(match cfg.kind {
+    let inner: Box<dyn ChatProvider> = match cfg.kind {
         ProviderKind::Anthropic => Box::new(anthropic::Anthropic::new(cfg)?),
         ProviderKind::Gemini => Box::new(gemini::Gemini::new(cfg)?),
         ProviderKind::Fake => Box::new(fake::Fake::new(mode)?),
         _ => Box::new(openai::OpenAiCompatible::new(cfg)?),
-    })
+    };
+    Ok(Box::new(Guarded { inner }))
+}
+
+/// Capability and limit checks shared by every adapter.
+struct Guarded {
+    inner: Box<dyn ChatProvider>,
+}
+
+fn require(ok: bool, kind: ProviderKind, what: &str) -> Result<(), ProviderError> {
+    if ok {
+        Ok(())
+    } else {
+        Err(ProviderError::unsupported(kind, what))
+    }
+}
+
+fn check_chat(kind: ProviderKind, caps: Capabilities, req: &ChatRequest) -> Result<(), ProviderError> {
+    if req.has_images() {
+        require(caps.vision, kind, "images")?;
+        let too_big = req
+            .messages
+            .iter()
+            .flat_map(|m| &m.parts)
+            .any(|p| matches!(p, Part::Image { data, .. } if data.len() > MAX_IMAGE_BASE64_BYTES));
+        if too_big {
+            return Err(ProviderError::new(ErrorKind::BadRequest, "an image is too large"));
+        }
+    }
+    if req.uses_tools() {
+        require(caps.tools, kind, "tools")?;
+    }
+    for t in &req.tools {
+        let valid_name = !t.name.is_empty()
+            && t.name.len() <= 64
+            && t.name
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-');
+        if !valid_name || !t.parameters.is_object() {
+            return Err(ProviderError::new(
+                ErrorKind::BadRequest,
+                format!(
+                    "invalid tool definition: {}",
+                    t.name.chars().take(64).collect::<String>()
+                ),
+            ));
+        }
+    }
+    Ok(())
+}
+
+impl ChatProvider for Guarded {
+    fn kind(&self) -> ProviderKind {
+        self.inner.kind()
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        self.inner.capabilities()
+    }
+
+    fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
+        Box::pin(async move {
+            check_chat(self.kind(), self.capabilities(), &req)?;
+            self.inner.chat(req).await
+        })
+    }
+
+    fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
+        self.inner.models()
+    }
+
+    fn embed(&self, req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
+        Box::pin(async move {
+            require(self.capabilities().embeddings, self.kind(), "embeddings")?;
+            if req.inputs.is_empty() {
+                return Ok(Embeddings {
+                    vectors: vec![],
+                    usage: Usage::default(),
+                });
+            }
+            if req.inputs.len() > MAX_EMBED_INPUTS {
+                return Err(ProviderError::new(
+                    ErrorKind::BadRequest,
+                    format!("at most {MAX_EMBED_INPUTS} inputs per embedding request"),
+                ));
+            }
+            let n = req.inputs.len();
+            let out = self.inner.embed(req).await?;
+            if out.vectors.len() != n {
+                return Err(ProviderError::new(
+                    ErrorKind::Protocol,
+                    "the provider returned a different number of embeddings than requested",
+                ));
+            }
+            Ok(out)
+        })
+    }
+
+    fn transcribe(&self, req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
+        Box::pin(async move {
+            require(self.capabilities().transcription, self.kind(), "transcription")?;
+            if req.audio.is_empty() || req.audio.len() > MAX_AUDIO_BYTES {
+                return Err(ProviderError::new(
+                    ErrorKind::BadRequest,
+                    "the audio is empty or larger than 25 MB",
+                ));
+            }
+            if !req.mime.starts_with("audio/") && req.mime != "video/webm" {
+                return Err(ProviderError::new(ErrorKind::BadRequest, "not an audio file"));
+            }
+            self.inner.transcribe(req).await
+        })
+    }
+
+    fn speak(&self, req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
+        Box::pin(async move {
+            require(self.capabilities().speech, self.kind(), "speech synthesis")?;
+            if req.text.trim().is_empty() || req.text.chars().count() > MAX_SPEECH_CHARS {
+                return Err(ProviderError::new(
+                    ErrorKind::BadRequest,
+                    format!("the text must be 1 to {MAX_SPEECH_CHARS} characters"),
+                ));
+            }
+            self.inner.speak(req).await
+        })
+    }
+}
+
+/// Parses tool-call arguments; invalid JSON is kept as a string so validation can explain it.
+pub(crate) fn parse_arguments(raw: &str) -> Value {
+    if raw.trim().is_empty() {
+        return Value::Object(Default::default());
+    }
+    serde_json::from_str(raw).unwrap_or_else(|_| Value::String(raw.to_string()))
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+    use bragnan_core::config::Mode;
+    use serde_json::json;
+
+    fn deepseek() -> Box<dyn ChatProvider> {
+        build(
+            ProviderConfig {
+                kind: ProviderKind::Deepseek,
+                base_url: None,
+                api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
+                allow_private: false,
+            },
+            Mode::Test,
+        )
+        .unwrap()
+    }
+
+    #[tokio::test]
+    async fn unsupported_capabilities_fail_before_any_request() {
+        let p = deepseek();
+        let req = ChatRequest {
+            model: "deepseek-chat".into(),
+            system: None,
+            messages: vec![ChatMessage {
+                role: Role::User,
+                parts: vec![Part::Image {
+                    mime: "image/png".into(),
+                    data: "AAAA".into(),
+                }],
+            }],
+            max_tokens: 10,
+            temperature: None,
+            tools: vec![],
+        };
+        assert_eq!(p.chat(req).await.err().unwrap().kind, ErrorKind::Unsupported);
+        let e = p
+            .embed(EmbedRequest {
+                model: "x".into(),
+                inputs: vec!["a".into()],
+            })
+            .await
+            .unwrap_err();
+        assert_eq!(e.kind, ErrorKind::Unsupported);
+        assert_eq!(e.kind.code(), "provider_capability_unsupported");
+        let e = p
+            .speak(SpeechRequest {
+                model: "x".into(),
+                text: "hi".into(),
+                voice: "alloy".into(),
+            })
+            .await
+            .unwrap_err();
+        assert_eq!(e.kind, ErrorKind::Unsupported);
+    }
+
+    #[tokio::test]
+    async fn invalid_tool_definitions_are_refused() {
+        let p = deepseek();
+        let req = ChatRequest {
+            model: "deepseek-chat".into(),
+            system: None,
+            messages: vec![ChatMessage::text(Role::User, "hi")],
+            max_tokens: 10,
+            temperature: None,
+            tools: vec![ToolSpec {
+                name: "bad name; rm".into(),
+                description: "x".into(),
+                parameters: json!({"type": "object"}),
+            }],
+        };
+        assert_eq!(p.chat(req).await.err().unwrap().kind, ErrorKind::BadRequest);
+    }
+
+    #[test]
+    fn arguments_keep_invalid_json_for_validation() {
+        assert_eq!(parse_arguments(""), json!({}));
+        assert_eq!(parse_arguments(r#"{"a":1}"#), json!({"a": 1}));
+        assert_eq!(parse_arguments("{oops"), json!("{oops"));
+    }
 }

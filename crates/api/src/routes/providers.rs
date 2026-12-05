@@ -31,6 +31,33 @@ pub struct CatalogEntryDto {
     pub default_base_url: Option<String>,
     /// Runs on your own infrastructure.
     pub local: bool,
+    pub capabilities: CapabilitiesDto,
+}
+
+/// What a provider kind offers. A given model may still lack a feature; its error is then shown.
+#[derive(Serialize, ToSchema)]
+pub struct CapabilitiesDto {
+    pub chat: bool,
+    pub streaming: bool,
+    pub tools: bool,
+    pub vision: bool,
+    pub embeddings: bool,
+    pub transcription: bool,
+    pub speech: bool,
+}
+
+impl From<bragnan_providers::Capabilities> for CapabilitiesDto {
+    fn from(c: bragnan_providers::Capabilities) -> Self {
+        Self {
+            chat: c.chat,
+            streaming: c.streaming,
+            tools: c.tools,
+            vision: c.vision,
+            embeddings: c.embeddings,
+            transcription: c.transcription,
+            speech: c.speech,
+        }
+    }
 }
 
 #[utoipa::path(get, operation_id = "listProviderCatalog", path = "/api/v1/providers/catalog", tag = "providers",
@@ -46,6 +73,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 custom_base_url: c.custom_base_url,
                 default_base_url: c.default_base_url.map(Into::into),
                 local: c.local,
+                capabilities: c.capabilities.into(),
             })
             .collect(),
     )

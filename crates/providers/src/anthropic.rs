@@ -1,20 +1,24 @@
-//! Anthropic Messages API (streaming). Docs: docs.anthropic.com/en/api/messages-streaming.
+//! Anthropic Messages API (streaming, tool use, images).
+//! Docs: docs.anthropic.com/en/api/messages-streaming, docs.anthropic.com/en/docs/build-with-claude/tool-use.
+
+use std::collections::BTreeMap;
 
 use bragnan_net::reqwest::header;
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
-use crate::openai::stream_sse;
+use crate::http::{self, Decoder};
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind, ModelInfo,
-    ProviderConfig, ProviderError, ProviderKind, REQUEST_TIMEOUT, Role, Usage, endpoint, network_error,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind,
+    MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, Usage,
+    endpoint, parse_arguments,
 };
 
 const API_VERSION: &str = "2023-06-01";
 
 pub struct Anthropic {
     endpoint: Endpoint,
-    key: Zeroizing<String>,
+    key: Option<Zeroizing<String>>,
 }
 
 impl Anthropic {
@@ -23,37 +27,65 @@ impl Anthropic {
         let key = cfg
             .api_key
             .ok_or_else(|| ProviderError::new(ErrorKind::Auth, "an API key is required"))?;
-        Ok(Self { endpoint, key })
+        Ok(Self {
+            endpoint,
+            key: Some(key),
+        })
     }
 
     fn headers(&self) -> Result<header::HeaderMap, ProviderError> {
         let mut h = header::HeaderMap::new();
-        let mut v = header::HeaderValue::from_str(self.key.as_str())
+        let key = self.key.as_deref().map(String::as_str).unwrap_or_default();
+        let mut v = header::HeaderValue::from_str(key)
             .map_err(|_| ProviderError::new(ErrorKind::Auth, "the API key contains invalid characters"))?;
         v.set_sensitive(true);
         h.insert("x-api-key", v);
         h.insert("anthropic-version", header::HeaderValue::from_static(API_VERSION));
         Ok(h)
     }
+}
 
-    fn url(&self, path: &str) -> Result<bragnan_net::Url, ProviderError> {
-        self.endpoint
-            .base
-            .join(path)
-            .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid base URL"))
+fn block(p: &Part) -> Value {
+    match p {
+        Part::Text { text } => json!({ "type": "text", "text": text }),
+        Part::Image { mime, data } => json!({
+            "type": "image",
+            "source": { "type": "base64", "media_type": mime, "data": data }
+        }),
+        Part::ToolCall {
+            id, name, arguments, ..
+        } => json!({
+            "type": "tool_use",
+            "id": id,
+            "name": name,
+            // The API requires an object; invalid JSON from the model is wrapped so it can be replayed.
+            "input": if arguments.is_object() { arguments.clone() } else { json!({ "raw": arguments }) },
+        }),
+        Part::ToolResult {
+            call_id,
+            content,
+            is_error,
+            ..
+        } => {
+            json!({ "type": "tool_result", "tool_use_id": call_id, "content": content, "is_error": is_error })
+        }
     }
 }
 
-fn body(req: &ChatRequest) -> Value {
+pub(crate) fn body(req: &ChatRequest) -> Value {
     let messages: Vec<Value> = req
         .messages
         .iter()
+        .filter(|m| !m.parts.is_empty())
         .map(|m| {
             let role = match m.role {
                 Role::User => "user",
                 Role::Assistant => "assistant",
             };
-            json!({ "role": role, "content": m.content })
+            // Tool results must come first in a user turn.
+            let mut parts: Vec<&Part> = m.parts.iter().collect();
+            parts.sort_by_key(|p| !matches!(p, Part::ToolResult { .. }));
+            json!({ "role": role, "content": parts.into_iter().map(block).collect::<Vec<_>>() })
         })
         .collect();
     let mut b =
@@ -64,70 +96,148 @@ fn body(req: &ChatRequest) -> Value {
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
     }
+    if !req.tools.is_empty() {
+        b["tools"] = Value::Array(
+            req.tools
+                .iter()
+                .map(
+                    |t| json!({ "name": t.name, "description": t.description, "input_schema": t.parameters }),
+                )
+                .collect(),
+        );
+    }
     b
 }
 
-pub(crate) fn parse_event(event: Option<&str>, data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
-    let v: Value = serde_json::from_str(data)
-        .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
-    let kind = event
-        .or_else(|| v.get("type").and_then(Value::as_str))
-        .unwrap_or("");
-    Ok(match kind {
-        "message_start" => {
-            let u = v.pointer("/message/usage");
-            let input = u
-                .and_then(|u| u.get("input_tokens"))
-                .and_then(Value::as_u64)
-                .unwrap_or(0);
-            let cached = u
-                .and_then(|u| u.get("cache_read_input_tokens"))
-                .and_then(Value::as_u64)
-                .unwrap_or(0);
-            vec![ChatEvent::Usage(Usage {
-                input_tokens: input + cached,
-                output_tokens: 0,
-                cached_input_tokens: cached,
-            })]
-        }
-        "content_block_delta" => match v.pointer("/delta/text").and_then(Value::as_str) {
-            Some(t) if !t.is_empty() => vec![ChatEvent::Delta(t.to_string())],
+struct PendingToolUse {
+    id: String,
+    name: String,
+    json: String,
+}
+
+#[derive(Default)]
+pub(crate) struct EventDecoder {
+    tool_uses: BTreeMap<u64, PendingToolUse>,
+}
+
+impl EventDecoder {
+    fn close(&mut self, index: u64) -> Option<ChatEvent> {
+        self.tool_uses.remove(&index).map(|t| ChatEvent::ToolCall {
+            id: t.id,
+            name: t.name,
+            arguments: parse_arguments(&t.json),
+            signature: None,
+        })
+    }
+}
+
+impl Decoder for EventDecoder {
+    fn feed(&mut self, event: Option<&str>, data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
+        let v: Value = serde_json::from_str(data)
+            .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
+        let kind = event
+            .or_else(|| v.get("type").and_then(Value::as_str))
+            .unwrap_or("");
+        let index = v.get("index").and_then(Value::as_u64).unwrap_or(0);
+        Ok(match kind {
+            "message_start" => {
+                let u = v.pointer("/message/usage");
+                let input = u
+                    .and_then(|u| u.get("input_tokens"))
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
+                let cached = u
+                    .and_then(|u| u.get("cache_read_input_tokens"))
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0);
+                vec![ChatEvent::Usage(Usage {
+                    input_tokens: input + cached,
+                    output_tokens: 0,
+                    cached_input_tokens: cached,
+                })]
+            }
+            "content_block_start" => {
+                if v.pointer("/content_block/type").and_then(Value::as_str) == Some("tool_use") {
+                    let field = |k: &str| {
+                        v.pointer(&format!("/content_block/{k}"))
+                            .and_then(Value::as_str)
+                            .unwrap_or_default()
+                            .to_string()
+                    };
+                    self.tool_uses.insert(
+                        index,
+                        PendingToolUse {
+                            id: field("id"),
+                            name: field("name"),
+                            json: String::new(),
+                        },
+                    );
+                }
+                vec![]
+            }
+            "content_block_delta" => match v.pointer("/delta/type").and_then(Value::as_str) {
+                Some("input_json_delta") => {
+                    let fragment = v
+                        .pointer("/delta/partial_json")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default();
+                    if let Some(t) = self.tool_uses.get_mut(&index) {
+                        if t.json.len() + fragment.len() > MAX_TOOL_ARGUMENT_BYTES {
+                            return Err(ProviderError::new(
+                                ErrorKind::Protocol,
+                                "tool call arguments are too large",
+                            ));
+                        }
+                        t.json.push_str(fragment);
+                    }
+                    vec![]
+                }
+                _ => match v.pointer("/delta/text").and_then(Value::as_str) {
+                    Some(t) if !t.is_empty() => vec![ChatEvent::Delta(t.to_string())],
+                    _ => vec![],
+                },
+            },
+            "content_block_stop" => self.close(index).into_iter().collect(),
+            "message_delta" => {
+                let mut out = Vec::new();
+                if let Some(o) = v.pointer("/usage/output_tokens").and_then(Value::as_u64) {
+                    out.push(ChatEvent::Usage(Usage {
+                        input_tokens: 0,
+                        output_tokens: o,
+                        cached_input_tokens: 0,
+                    }));
+                }
+                if let Some(r) = v.pointer("/delta/stop_reason").and_then(Value::as_str) {
+                    out.push(ChatEvent::Done {
+                        finish_reason: Some(r.to_string()),
+                    });
+                }
+                out
+            }
+            "error" => {
+                let msg = v
+                    .pointer("/error/message")
+                    .and_then(Value::as_str)
+                    .unwrap_or("provider error");
+                let kind = match v.pointer("/error/type").and_then(Value::as_str) {
+                    Some("overloaded_error") => ErrorKind::Unavailable,
+                    Some("rate_limit_error") => ErrorKind::RateLimited,
+                    Some("authentication_error" | "permission_error") => ErrorKind::Auth,
+                    _ => ErrorKind::BadRequest,
+                };
+                return Err(ProviderError::new(
+                    kind,
+                    msg.chars().take(300).collect::<String>(),
+                ));
+            }
             _ => vec![],
-        },
-        "message_delta" => {
-            let mut out = Vec::new();
-            if let Some(o) = v.pointer("/usage/output_tokens").and_then(Value::as_u64) {
-                out.push(ChatEvent::Usage(Usage {
-                    input_tokens: 0,
-                    output_tokens: o,
-                    cached_input_tokens: 0,
-                }));
-            }
-            if let Some(r) = v.pointer("/delta/stop_reason").and_then(Value::as_str) {
-                out.push(ChatEvent::Done {
-                    finish_reason: Some(r.to_string()),
-                });
-            }
-            out
-        }
-        "error" => {
-            let msg = v
-                .pointer("/error/message")
-                .and_then(Value::as_str)
-                .unwrap_or("provider error");
-            let kind = match v.pointer("/error/type").and_then(Value::as_str) {
-                Some("overloaded_error") => ErrorKind::Unavailable,
-                Some("rate_limit_error") => ErrorKind::RateLimited,
-                Some("authentication_error" | "permission_error") => ErrorKind::Auth,
-                _ => ErrorKind::BadRequest,
-            };
-            return Err(ProviderError::new(
-                kind,
-                msg.chars().take(300).collect::<String>(),
-            ));
-        }
-        _ => vec![],
-    })
+        })
+    }
+
+    fn finish(&mut self) -> Vec<ChatEvent> {
+        let open: Vec<u64> = self.tool_uses.keys().copied().collect();
+        open.into_iter().filter_map(|i| self.close(i)).collect()
+    }
 }
 
 impl ChatProvider for Anthropic {
@@ -137,15 +247,14 @@ impl ChatProvider for Anthropic {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
-            let url = self.url("messages")?;
-            let client = bragnan_net::client_for(&url, self.endpoint.policy, REQUEST_TIMEOUT).await?;
-            stream_sse(
-                client,
+            let url = self.endpoint.join("messages")?;
+            http::stream_sse(
+                &self.endpoint,
                 url,
                 self.headers()?,
                 body(&req),
-                Some(self.key.clone()),
-                parse_event,
+                self.key.clone(),
+                Box::new(EventDecoder::default()),
             )
             .await
         })
@@ -153,27 +262,7 @@ impl ChatProvider for Anthropic {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async move {
-            let url = self.url("models?limit=100")?;
-            let client =
-                bragnan_net::client_for(&url, self.endpoint.policy, std::time::Duration::from_secs(30))
-                    .await?;
-            let res = client
-                .get(url)
-                .headers(self.headers()?)
-                .send()
-                .await
-                .map_err(|e| network_error(&e))?;
-            let status = res.status();
-            let text = res.text().await.map_err(|e| network_error(&e))?;
-            if !status.is_success() {
-                return Err(ProviderError::from_status(
-                    status.as_u16(),
-                    &text,
-                    Some(self.key.as_str()),
-                ));
-            }
-            let v: Value = serde_json::from_str(&text)
-                .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected model list"))?;
+            let v = http::get_json(&self.endpoint, "models?limit=100", self.headers()?, &self.key).await?;
             Ok(v.get("data")
                 .and_then(Value::as_array)
                 .map(|a| {
@@ -199,13 +288,15 @@ impl ChatProvider for Anthropic {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+    use crate::{ChatMessage, ToolSpec};
 
     #[test]
     fn parses_stream_events() {
+        let mut d = EventDecoder::default();
         let start =
             r#"{"type":"message_start","message":{"usage":{"input_tokens":10,"cache_read_input_tokens":5}}}"#;
         assert_eq!(
-            parse_event(Some("message_start"), start).unwrap(),
+            d.feed(Some("message_start"), start).unwrap(),
             vec![ChatEvent::Usage(Usage {
                 input_tokens: 15,
                 output_tokens: 0,
@@ -214,17 +305,94 @@ mod tests {
         );
         let delta = r#"{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hi"}}"#;
         assert_eq!(
-            parse_event(Some("content_block_delta"), delta).unwrap(),
+            d.feed(Some("content_block_delta"), delta).unwrap(),
             vec![ChatEvent::Delta("Hi".into())]
         );
         let end =
             r#"{"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":7}}"#;
-        assert_eq!(parse_event(Some("message_delta"), end).unwrap().len(), 2);
+        assert_eq!(d.feed(Some("message_delta"), end).unwrap().len(), 2);
         let err = r#"{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}"#;
         assert_eq!(
-            parse_event(Some("error"), err).unwrap_err().kind,
+            d.feed(Some("error"), err).unwrap_err().kind,
             ErrorKind::Unavailable
         );
-        assert!(parse_event(Some("ping"), "{}").unwrap().is_empty());
+        assert!(d.feed(Some("ping"), "{}").unwrap().is_empty());
+    }
+
+    #[test]
+    fn assembles_tool_use_blocks() {
+        let mut d = EventDecoder::default();
+        d.feed(None, r#"{"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"toolu_1","name":"get_weather","input":{}}}"#).unwrap();
+        d.feed(None, r#"{"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"city\": \"Par"}}"#).unwrap();
+        d.feed(None, r#"{"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"is\"}"}}"#).unwrap();
+        let e = d
+            .feed(None, r#"{"type":"content_block_stop","index":1}"#)
+            .unwrap();
+        assert_eq!(
+            e,
+            vec![ChatEvent::ToolCall {
+                id: "toolu_1".into(),
+                name: "get_weather".into(),
+                arguments: json!({"city": "Paris"}),
+                signature: None
+            }]
+        );
+        // A text block stop emits nothing.
+        assert!(
+            d.feed(None, r#"{"type":"content_block_stop","index":0}"#)
+                .unwrap()
+                .is_empty()
+        );
+    }
+
+    #[test]
+    fn request_body_uses_content_blocks() {
+        let req = ChatRequest {
+            model: "claude-test".into(),
+            system: None,
+            messages: vec![
+                ChatMessage {
+                    role: Role::Assistant,
+                    parts: vec![Part::ToolCall {
+                        id: "toolu_1".into(),
+                        name: "lookup".into(),
+                        arguments: json!({"q": 1}),
+                        signature: None,
+                    }],
+                },
+                ChatMessage {
+                    role: Role::User,
+                    parts: vec![
+                        Part::Text { text: "and?".into() },
+                        Part::ToolResult {
+                            call_id: "toolu_1".into(),
+                            name: "lookup".into(),
+                            content: "denied".into(),
+                            is_error: true,
+                        },
+                        Part::Image {
+                            mime: "image/jpeg".into(),
+                            data: "QQ==".into(),
+                        },
+                    ],
+                },
+            ],
+            max_tokens: 50,
+            temperature: None,
+            tools: vec![ToolSpec {
+                name: "lookup".into(),
+                description: "d".into(),
+                parameters: json!({"type": "object"}),
+            }],
+        };
+        let b = body(&req);
+        assert_eq!(b["messages"][0]["content"][0]["type"], "tool_use");
+        assert_eq!(b["messages"][1]["content"][0]["type"], "tool_result");
+        assert_eq!(b["messages"][1]["content"][0]["is_error"], true);
+        assert_eq!(
+            b["messages"][1]["content"][2]["source"]["media_type"],
+            "image/jpeg"
+        );
+        assert_eq!(b["tools"][0]["input_schema"]["type"], "object");
     }
 }

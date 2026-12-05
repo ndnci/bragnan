@@ -116,10 +116,7 @@ async fn load_context(db: &Db, scope: Scope, run: &Run) -> Result<PromptContext,
             break;
         }
         used += m.content.len();
-        picked.push(ChatMessage {
-            role,
-            content: m.content.clone(),
-        });
+        picked.push(ChatMessage::text(role, m.content.clone()));
     }
     picked.reverse();
     let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len());
@@ -128,10 +125,7 @@ async fn load_context(db: &Db, scope: Scope, run: &Run) -> Result<PromptContext,
             continue;
         }
         match history.last_mut() {
-            Some(last) if last.role == m.role => {
-                last.content.push_str("\n\n");
-                last.content.push_str(&m.content);
-            }
+            Some(last) if last.role == m.role => last.parts.extend(m.parts),
             _ => history.push(m),
         }
     }
@@ -300,6 +294,7 @@ pub async fn execute(
         messages: ctx.history,
         max_tokens: MAX_OUTPUT_TOKENS,
         temperature: None,
+        tools: vec![],
     };
     let step = steps::start(
         db,
@@ -363,7 +358,8 @@ pub async fn execute(
                     tokens_in += u.input_tokens;
                     tokens_out += u.output_tokens;
                 }
-                Some(Ok(ChatEvent::Done { .. })) => {}
+                // No tools are offered on this path, so providers do not emit calls.
+                Some(Ok(ChatEvent::Done { .. } | ChatEvent::ToolCall { .. })) => {}
                 Some(Err(e)) => { provider_error = Some(e); break; }
             }
         }

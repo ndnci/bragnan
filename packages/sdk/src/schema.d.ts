@@ -365,7 +365,18 @@ export interface components {
             /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
             token: string;
         };
+        /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
+        CapabilitiesDto: {
+            chat: boolean;
+            embeddings: boolean;
+            speech: boolean;
+            streaming: boolean;
+            tools: boolean;
+            transcription: boolean;
+            vision: boolean;
+        };
         CatalogEntryDto: {
+            capabilities: components["schemas"]["CapabilitiesDto"];
             /** @description Whether a custom base URL can be set. */
             custom_base_url: boolean;
             default_base_url?: string | null;

@@ -1,15 +1,18 @@
-//! OpenAI Chat Completions API (streaming), also spoken by DeepSeek, Mistral, OpenRouter, Ollama
-//! (`/v1`) and other compatible servers. Docs: platform.openai.com/docs/api-reference/chat.
+//! OpenAI API (Chat Completions streaming, embeddings, audio), also spoken by DeepSeek, Mistral,
+//! OpenRouter, Ollama (`/v1`) and other compatible servers.
+//! Docs: platform.openai.com/docs/api-reference (chat, embeddings, audio).
 
-use bragnan_net::reqwest::{self, header};
-use futures_util::StreamExt;
+use std::collections::BTreeMap;
+
+use bragnan_net::reqwest::{header, multipart};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
-use crate::sse::SseParser;
+use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind, ModelInfo,
-    ProviderConfig, ProviderError, ProviderKind, REQUEST_TIMEOUT, Role, Usage, endpoint, network_error,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
+    ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role,
+    Speech, SpeechRequest, TranscribeRequest, Transcript, Usage, endpoint, parse_arguments,
 };
 
 pub struct OpenAiCompatible {
@@ -25,13 +28,6 @@ impl OpenAiCompatible {
             endpoint: endpoint(&cfg)?,
             key: cfg.api_key,
         })
-    }
-
-    fn url(&self, path: &str) -> Result<bragnan_net::Url, ProviderError> {
-        self.endpoint
-            .base
-            .join(path)
-            .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid base URL"))
     }
 
     fn headers(&self) -> Result<header::HeaderMap, ProviderError> {
@@ -50,127 +46,219 @@ impl OpenAiCompatible {
     }
 }
 
-pub(crate) fn body(req: &ChatRequest) -> Value {
+fn user_content(parts: &[&Part]) -> Value {
+    let has_image = parts.iter().any(|p| matches!(p, Part::Image { .. }));
+    if !has_image {
+        let text: Vec<&str> = parts
+            .iter()
+            .filter_map(|p| match p {
+                Part::Text { text } => Some(text.as_str()),
+                _ => None,
+            })
+            .collect();
+        return json!(text.join("\n"));
+    }
+    Value::Array(
+        parts
+            .iter()
+            .filter_map(|p| match p {
+                Part::Text { text } => Some(json!({ "type": "text", "text": text })),
+                Part::Image { mime, data } => Some(json!({
+                    "type": "image_url",
+                    "image_url": { "url": format!("data:{mime};base64,{data}") }
+                })),
+                _ => None,
+            })
+            .collect(),
+    )
+}
+
+pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
     let mut messages = Vec::with_capacity(req.messages.len() + 1);
     if let Some(s) = &req.system {
         messages.push(json!({ "role": "system", "content": s }));
     }
     for m in &req.messages {
-        let role = match m.role {
-            Role::User => "user",
-            Role::Assistant => "assistant",
-        };
-        messages.push(json!({ "role": role, "content": m.content }));
+        match m.role {
+            Role::User => {
+                // Tool results become `role: "tool"` messages, which must directly follow the
+                // assistant message that made the calls.
+                for p in &m.parts {
+                    if let Part::ToolResult { call_id, content, .. } = p {
+                        messages.push(json!({ "role": "tool", "tool_call_id": call_id, "content": content }));
+                    }
+                }
+                let rest: Vec<&Part> = m
+                    .parts
+                    .iter()
+                    .filter(|p| matches!(p, Part::Text { .. } | Part::Image { .. }))
+                    .collect();
+                if !rest.is_empty() {
+                    messages.push(json!({ "role": "user", "content": user_content(&rest) }));
+                }
+            }
+            Role::Assistant => {
+                let text = m.text_content();
+                let calls: Vec<Value> = m
+                    .parts
+                    .iter()
+                    .filter_map(|p| match p {
+                        Part::ToolCall {
+                            id, name, arguments, ..
+                        } => Some(json!({
+                            "id": id,
+                            "type": "function",
+                            "function": {
+                                "name": name,
+                                "arguments": match arguments {
+                                    Value::String(raw) => raw.clone(),
+                                    v => v.to_string(),
+                                },
+                            }
+                        })),
+                        _ => None,
+                    })
+                    .collect();
+                let mut msg = json!({ "role": "assistant", "content": if text.is_empty() { Value::Null } else { json!(text) } });
+                if !calls.is_empty() {
+                    msg["tool_calls"] = Value::Array(calls);
+                }
+                messages.push(msg);
+            }
+        }
     }
     let mut b = json!({
         "model": req.model,
         "messages": messages,
         "stream": true,
         "stream_options": { "include_usage": true },
-        "max_tokens": req.max_tokens,
     });
+    // OpenAI's current models take `max_completion_tokens`; compatible servers still expect `max_tokens`.
+    if kind == ProviderKind::Openai {
+        b["max_completion_tokens"] = json!(req.max_tokens);
+    } else {
+        b["max_tokens"] = json!(req.max_tokens);
+    }
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
+    }
+    if !req.tools.is_empty() {
+        b["tools"] = Value::Array(
+            req.tools
+                .iter()
+                .map(|t| {
+                    json!({
+                        "type": "function",
+                        "function": { "name": t.name, "description": t.description, "parameters": t.parameters }
+                    })
+                })
+                .collect(),
+        );
     }
     b
 }
 
-/// Parses one `data:` payload of a chat completion chunk.
-pub(crate) fn parse_chunk(data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
-    if data.trim() == "[DONE]" {
-        return Ok(vec![]);
-    }
-    let v: Value = serde_json::from_str(data)
-        .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
-    if let Some(err) = v.get("error") {
-        let msg = err
-            .get("message")
-            .and_then(Value::as_str)
-            .unwrap_or("provider error");
-        return Err(ProviderError::new(
-            ErrorKind::Unavailable,
-            msg.chars().take(300).collect::<String>(),
-        ));
-    }
-    let mut out = Vec::new();
-    if let Some(choice) = v.get("choices").and_then(|c| c.get(0)) {
-        if let Some(text) = choice.pointer("/delta/content").and_then(Value::as_str)
-            && !text.is_empty()
-        {
-            out.push(ChatEvent::Delta(text.to_string()));
-        }
-        if let Some(reason) = choice.get("finish_reason").and_then(Value::as_str) {
-            out.push(ChatEvent::Done {
-                finish_reason: Some(reason.to_string()),
-            });
-        }
-    }
-    if let Some(u) = v.get("usage").filter(|u| !u.is_null()) {
-        out.push(ChatEvent::Usage(Usage {
-            input_tokens: u.get("prompt_tokens").and_then(Value::as_u64).unwrap_or(0),
-            output_tokens: u.get("completion_tokens").and_then(Value::as_u64).unwrap_or(0),
-            cached_input_tokens: u
-                .pointer("/prompt_tokens_details/cached_tokens")
-                .and_then(Value::as_u64)
-                .unwrap_or(0),
-        }));
-    }
-    Ok(out)
+#[derive(Default)]
+struct PendingCall {
+    id: String,
+    name: String,
+    arguments: String,
 }
 
-/// Shared streaming loop: POSTs `body`, parses SSE with `parse`, maps errors.
-pub(crate) async fn stream_sse(
-    client: reqwest::Client,
-    url: bragnan_net::Url,
-    headers: header::HeaderMap,
-    body: Value,
-    key: Option<Zeroizing<String>>,
-    parse: fn(Option<&str>, &str) -> Result<Vec<ChatEvent>, ProviderError>,
-) -> Result<ChatStream, ProviderError> {
-    let res = client
-        .post(url)
-        .headers(headers)
-        .header(header::ACCEPT, "text/event-stream")
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| network_error(&e))?;
-    let status = res.status();
-    if !status.is_success() {
-        let text = res.text().await.unwrap_or_default();
-        return Err(ProviderError::from_status(
-            status.as_u16(),
-            &text,
-            key.as_deref().map(String::as_str),
-        ));
+/// Chat completion chunk decoder; tool-call fragments are keyed by their `index`.
+#[derive(Default)]
+pub(crate) struct ChunkDecoder {
+    calls: BTreeMap<u64, PendingCall>,
+}
+
+impl ChunkDecoder {
+    fn flush(&mut self) -> Vec<ChatEvent> {
+        std::mem::take(&mut self.calls)
+            .into_values()
+            .filter(|c| !c.name.is_empty())
+            .enumerate()
+            .map(|(i, c)| ChatEvent::ToolCall {
+                id: if c.id.is_empty() {
+                    format!("call_{i}")
+                } else {
+                    c.id
+                },
+                name: c.name,
+                arguments: parse_arguments(&c.arguments),
+                signature: None,
+            })
+            .collect()
     }
-    let mut bytes = res.bytes_stream();
-    Ok(Box::pin(async_stream::stream! {
-        let mut parser = SseParser::default();
-        let mut done = false;
-        while let Some(chunk) = bytes.next().await {
-            let chunk = match chunk {
-                Ok(c) => c,
-                Err(e) => { yield Err(network_error(&e)); return; }
-            };
-            let Ok(messages) = parser.push(&chunk) else {
-                yield Err(ProviderError::new(ErrorKind::Protocol, "streaming line too long"));
-                return;
-            };
-            for (event, data) in messages {
-                match parse(event.as_deref(), &data) {
-                    Ok(events) => for e in events {
-                        if matches!(e, ChatEvent::Done { .. }) { done = true; }
-                        yield Ok(e);
-                    },
-                    Err(e) => { yield Err(e); return; }
+}
+
+impl Decoder for ChunkDecoder {
+    fn feed(&mut self, _event: Option<&str>, data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
+        if data.trim() == "[DONE]" {
+            return Ok(vec![]);
+        }
+        let v: Value = serde_json::from_str(data)
+            .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
+        if let Some(err) = v.get("error") {
+            let msg = err
+                .get("message")
+                .and_then(Value::as_str)
+                .unwrap_or("provider error");
+            return Err(ProviderError::new(
+                ErrorKind::Unavailable,
+                msg.chars().take(300).collect::<String>(),
+            ));
+        }
+        let mut out = Vec::new();
+        if let Some(choice) = v.get("choices").and_then(|c| c.get(0)) {
+            if let Some(text) = choice.pointer("/delta/content").and_then(Value::as_str)
+                && !text.is_empty()
+            {
+                out.push(ChatEvent::Delta(text.to_string()));
+            }
+            if let Some(calls) = choice.pointer("/delta/tool_calls").and_then(Value::as_array) {
+                for c in calls {
+                    let index = c.get("index").and_then(Value::as_u64).unwrap_or(0);
+                    let entry = self.calls.entry(index).or_default();
+                    if let Some(id) = c.get("id").and_then(Value::as_str) {
+                        entry.id = id.to_string();
+                    }
+                    if let Some(name) = c.pointer("/function/name").and_then(Value::as_str) {
+                        entry.name.push_str(name);
+                    }
+                    if let Some(args) = c.pointer("/function/arguments").and_then(Value::as_str) {
+                        if entry.arguments.len() + args.len() > MAX_TOOL_ARGUMENT_BYTES {
+                            return Err(ProviderError::new(
+                                ErrorKind::Protocol,
+                                "tool call arguments are too large",
+                            ));
+                        }
+                        entry.arguments.push_str(args);
+                    }
                 }
             }
+            if let Some(reason) = choice.get("finish_reason").and_then(Value::as_str) {
+                out.extend(self.flush());
+                out.push(ChatEvent::Done {
+                    finish_reason: Some(reason.to_string()),
+                });
+            }
         }
-        if !done {
-            yield Ok(ChatEvent::Done { finish_reason: None });
+        if let Some(u) = v.get("usage").filter(|u| !u.is_null()) {
+            out.push(ChatEvent::Usage(Usage {
+                input_tokens: u.get("prompt_tokens").and_then(Value::as_u64).unwrap_or(0),
+                output_tokens: u.get("completion_tokens").and_then(Value::as_u64).unwrap_or(0),
+                cached_input_tokens: u
+                    .pointer("/prompt_tokens_details/cached_tokens")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0),
+            }));
         }
-    }))
+        Ok(out)
+    }
+
+    fn finish(&mut self) -> Vec<ChatEvent> {
+        self.flush()
+    }
 }
 
 impl ChatProvider for OpenAiCompatible {
@@ -180,15 +268,14 @@ impl ChatProvider for OpenAiCompatible {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
-            let url = self.url("chat/completions")?;
-            let client = bragnan_net::client_for(&url, self.endpoint.policy, REQUEST_TIMEOUT).await?;
-            stream_sse(
-                client,
+            let url = self.endpoint.join("chat/completions")?;
+            http::stream_sse(
+                &self.endpoint,
                 url,
                 self.headers()?,
-                body(&req),
+                body(self.kind, &req),
                 self.key.clone(),
-                |_, d| parse_chunk(d),
+                Box::new(ChunkDecoder::default()),
             )
             .await
         })
@@ -196,27 +283,7 @@ impl ChatProvider for OpenAiCompatible {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async move {
-            let url = self.url("models")?;
-            let client =
-                bragnan_net::client_for(&url, self.endpoint.policy, std::time::Duration::from_secs(30))
-                    .await?;
-            let res = client
-                .get(url)
-                .headers(self.headers()?)
-                .send()
-                .await
-                .map_err(|e| network_error(&e))?;
-            let status = res.status();
-            let text = res.text().await.map_err(|e| network_error(&e))?;
-            if !status.is_success() {
-                return Err(ProviderError::from_status(
-                    status.as_u16(),
-                    &text,
-                    self.key.as_deref().map(String::as_str),
-                ));
-            }
-            let v: Value = serde_json::from_str(&text)
-                .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected model list"))?;
+            let v = http::get_json(&self.endpoint, "models", self.headers()?, &self.key).await?;
             let mut models: Vec<ModelInfo> = v
                 .get("data")
                 .and_then(Value::as_array)
@@ -236,25 +303,136 @@ impl ChatProvider for OpenAiCompatible {
             Ok(models)
         })
     }
+
+    fn embed(&self, req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
+        Box::pin(async move {
+            let body = json!({ "model": req.model, "input": req.inputs, "encoding_format": "float" });
+            let v = http::post_json(
+                &self.endpoint,
+                "embeddings",
+                self.headers()?,
+                &body,
+                &self.key,
+                SHORT_TIMEOUT,
+            )
+            .await?;
+            parse_embeddings(&v)
+        })
+    }
+
+    fn transcribe(&self, req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
+        Box::pin(async move {
+            let url = self.endpoint.join("audio/transcriptions")?;
+            let client = bragnan_net::client_for(&url, self.endpoint.policy, crate::REQUEST_TIMEOUT).await?;
+            let file = multipart::Part::bytes(req.audio)
+                .file_name(format!("audio.{}", http::audio_extension(&req.mime)))
+                .mime_str(&req.mime)
+                .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid audio type"))?;
+            let mut form = multipart::Form::new()
+                .text("model", req.model)
+                .text("response_format", "json")
+                .part("file", file);
+            if let Some(lang) = req.language.filter(|l| l.len() <= 16) {
+                form = form.text("language", lang);
+            }
+            let v = http::send_json(
+                client.post(url).headers(self.headers()?).multipart(form),
+                &self.key,
+            )
+            .await?;
+            let text = v
+                .get("text")
+                .and_then(Value::as_str)
+                .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "no transcript in the answer"))?;
+            Ok(Transcript {
+                text: text.trim().to_string(),
+            })
+        })
+    }
+
+    fn speak(&self, req: SpeechRequest) -> BoxFuture<'_, Result<Speech, ProviderError>> {
+        Box::pin(async move {
+            let body = json!({ "model": req.model, "input": req.text, "voice": req.voice, "response_format": "mp3" });
+            let (mime, audio) = http::post_for_bytes(
+                &self.endpoint,
+                "audio/speech",
+                self.headers()?,
+                &body,
+                &self.key,
+                crate::MAX_AUDIO_BYTES,
+            )
+            .await?;
+            let mime = if mime.starts_with("audio/") {
+                mime
+            } else {
+                "audio/mpeg".into()
+            };
+            Ok(Speech { mime, audio })
+        })
+    }
+}
+
+pub(crate) fn parse_embeddings(v: &Value) -> Result<Embeddings, ProviderError> {
+    let data = v
+        .get("data")
+        .and_then(Value::as_array)
+        .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "no embeddings in the answer"))?;
+    let mut rows: Vec<(u64, Vec<f32>)> = Vec::with_capacity(data.len());
+    for (i, d) in data.iter().enumerate() {
+        let vector = d
+            .get("embedding")
+            .and_then(Value::as_array)
+            .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "malformed embedding"))?
+            .iter()
+            .map(|x| x.as_f64().map(|f| f as f32))
+            .collect::<Option<Vec<f32>>>()
+            .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "malformed embedding"))?;
+        let index = d.get("index").and_then(Value::as_u64).unwrap_or(i as u64);
+        rows.push((index, vector));
+    }
+    rows.sort_by_key(|(i, _)| *i);
+    let input = v
+        .pointer("/usage/prompt_tokens")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    Ok(Embeddings {
+        vectors: rows.into_iter().map(|(_, v)| v).collect(),
+        usage: Usage {
+            input_tokens: input,
+            ..Usage::default()
+        },
+    })
 }
 
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+    use crate::{ChatMessage, ToolSpec};
+
+    fn feed(d: &mut ChunkDecoder, data: &str) -> Vec<ChatEvent> {
+        d.feed(None, data).unwrap()
+    }
 
     #[test]
     fn parses_deltas_usage_and_done() {
-        let e = parse_chunk(r#"{"choices":[{"delta":{"content":"Hel"},"finish_reason":null}]}"#).unwrap();
+        let mut d = ChunkDecoder::default();
+        let e = feed(
+            &mut d,
+            r#"{"choices":[{"delta":{"content":"Hel"},"finish_reason":null}]}"#,
+        );
         assert_eq!(e, vec![ChatEvent::Delta("Hel".into())]);
-        let e = parse_chunk(r#"{"choices":[{"delta":{},"finish_reason":"stop"}]}"#).unwrap();
+        let e = feed(&mut d, r#"{"choices":[{"delta":{},"finish_reason":"stop"}]}"#);
         assert_eq!(
             e,
             vec![ChatEvent::Done {
                 finish_reason: Some("stop".into())
             }]
         );
-        let e = parse_chunk(r#"{"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":4}}}"#).unwrap();
+        let e = feed(
+            &mut d,
+            r#"{"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":4}}}"#,
+        );
         assert_eq!(
             e,
             vec![ChatEvent::Usage(Usage {
@@ -263,8 +441,126 @@ mod tests {
                 cached_input_tokens: 4
             })]
         );
-        assert!(parse_chunk("[DONE]").unwrap().is_empty());
-        assert!(parse_chunk("{not json").is_err());
-        assert!(parse_chunk(r#"{"error":{"message":"overloaded"}}"#).is_err());
+        assert!(feed(&mut d, "[DONE]").is_empty());
+        assert!(d.feed(None, "{not json").is_err());
+        assert!(d.feed(None, r#"{"error":{"message":"overloaded"}}"#).is_err());
+    }
+
+    #[test]
+    fn assembles_streamed_tool_calls() {
+        let mut d = ChunkDecoder::default();
+        feed(
+            &mut d,
+            r#"{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_a","type":"function","function":{"name":"get_weather","arguments":""}}]}}]}"#,
+        );
+        feed(
+            &mut d,
+            r#"{"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"city\":"}}]}}]}"#,
+        );
+        feed(
+            &mut d,
+            r#"{"choices":[{"delta":{"tool_calls":[{"index":1,"id":"call_b","function":{"name":"now","arguments":"{}"}}]}}]}"#,
+        );
+        feed(
+            &mut d,
+            r#"{"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"Paris\"}"}}]}}]}"#,
+        );
+        let e = feed(
+            &mut d,
+            r#"{"choices":[{"delta":{},"finish_reason":"tool_calls"}]}"#,
+        );
+        assert_eq!(
+            e,
+            vec![
+                ChatEvent::ToolCall {
+                    id: "call_a".into(),
+                    name: "get_weather".into(),
+                    arguments: json!({"city": "Paris"}),
+                    signature: None
+                },
+                ChatEvent::ToolCall {
+                    id: "call_b".into(),
+                    name: "now".into(),
+                    arguments: json!({}),
+                    signature: None
+                },
+                ChatEvent::Done {
+                    finish_reason: Some("tool_calls".into())
+                },
+            ]
+        );
+    }
+
+    #[test]
+    fn request_body_maps_images_tools_and_results() {
+        let req = ChatRequest {
+            model: "gpt-test".into(),
+            system: Some("sys".into()),
+            messages: vec![
+                ChatMessage {
+                    role: Role::User,
+                    parts: vec![
+                        Part::Text {
+                            text: "What is this?".into(),
+                        },
+                        Part::Image {
+                            mime: "image/png".into(),
+                            data: "QUJD".into(),
+                        },
+                    ],
+                },
+                ChatMessage {
+                    role: Role::Assistant,
+                    parts: vec![Part::ToolCall {
+                        id: "c1".into(),
+                        name: "lookup".into(),
+                        arguments: json!({"q": "x"}),
+                        signature: None,
+                    }],
+                },
+                ChatMessage {
+                    role: Role::User,
+                    parts: vec![Part::ToolResult {
+                        call_id: "c1".into(),
+                        name: "lookup".into(),
+                        content: "found".into(),
+                        is_error: false,
+                    }],
+                },
+            ],
+            max_tokens: 100,
+            temperature: None,
+            tools: vec![ToolSpec {
+                name: "lookup".into(),
+                description: "Look up".into(),
+                parameters: json!({"type": "object", "properties": {"q": {"type": "string"}}}),
+            }],
+        };
+        let b = body(ProviderKind::Openai, &req);
+        assert_eq!(b["max_completion_tokens"], 100);
+        assert!(b.get("max_tokens").is_none());
+        assert_eq!(
+            b["messages"][1]["content"][1]["image_url"]["url"],
+            "data:image/png;base64,QUJD"
+        );
+        assert_eq!(b["messages"][2]["content"], Value::Null);
+        assert_eq!(
+            b["messages"][2]["tool_calls"][0]["function"]["arguments"],
+            r#"{"q":"x"}"#
+        );
+        assert_eq!(
+            b["messages"][3],
+            json!({"role": "tool", "tool_call_id": "c1", "content": "found"})
+        );
+        assert_eq!(b["tools"][0]["function"]["name"], "lookup");
+        assert_eq!(body(ProviderKind::Mistral, &req)["max_tokens"], 100);
+    }
+
+    #[test]
+    fn parses_embeddings_in_index_order() {
+        let v = json!({"data": [{"index": 1, "embedding": [0.5, 1.0]}, {"index": 0, "embedding": [0.25, 0.0]}], "usage": {"prompt_tokens": 6}});
+        let e = parse_embeddings(&v).unwrap();
+        assert_eq!(e.vectors, vec![vec![0.25, 0.0], vec![0.5, 1.0]]);
+        assert_eq!(e.usage.input_tokens, 6);
     }
 }

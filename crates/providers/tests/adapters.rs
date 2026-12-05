@@ -11,7 +11,8 @@ use axum::{
 };
 use bragnan_core::config::Mode;
 use bragnan_providers::{
-    ChatEvent, ChatMessage, ChatRequest, ErrorKind, ProviderConfig, ProviderKind, Role, Usage, build,
+    ChatEvent, ChatMessage, ChatRequest, EmbedRequest, ErrorKind, ProviderConfig, ProviderKind, Role,
+    SpeechRequest, ToolSpec, TranscribeRequest, Usage, build,
 };
 use futures_util::StreamExt;
 use zeroize::Zeroizing;
@@ -66,13 +67,78 @@ async fn server() -> String {
                 ))
             }),
         )
+
+        .route(
+            "/tools/v1/chat/completions",
+            post(|body: String| async move {
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                assert_eq!(v["tools"][0]["function"]["name"], "get_weather");
+                sse(concat!(
+                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"ci\"}}]}}]}\n\n",
+                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"ty\\\":\\\"Oslo\\\"}\"}}]}}]}\n\n",
+                    "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"tool_calls\"}]}\n\n",
+                    "data: [DONE]\n\n"
+                ))
+            }),
+        )
+        .route(
+            "/openai/v1/embeddings",
+            post(|body: String| async move {
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                assert_eq!(v["input"], serde_json::json!(["a", "b"]));
+                r#"{"data":[{"index":1,"embedding":[0.0,1.0]},{"index":0,"embedding":[1.0,0.0]}],"usage":{"prompt_tokens":2}}"#
+            }),
+        )
+        .route(
+            "/openai/v1/audio/transcriptions",
+            post(|h: HeaderMap, body: axum::body::Bytes| async move {
+                let ct = h.get("content-type").unwrap().to_str().unwrap().to_string();
+                assert!(ct.starts_with("multipart/form-data; boundary="));
+                let text = String::from_utf8_lossy(&body);
+                assert!(text.contains("name=\"model\"") && text.contains("whisper-test"));
+                assert!(text.contains("filename=\"audio.webm\"") && text.contains("RIFFAUDIO"));
+                r#"{"text":" Bonjour tout le monde "}"#
+            }),
+        )
+        .route(
+            "/openai/v1/audio/speech",
+            post(|body: String| async move {
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                assert_eq!((v["voice"].as_str(), v["input"].as_str()), (Some("alloy"), Some("Salut")));
+                Response::builder().header("content-type", "audio/mpeg").body(Body::from(vec![0xFFu8, 0xFB, 1, 2])).unwrap()
+            }),
+        )
+        .route(
+            "/anthropic-tools/v1/messages",
+            post(|| async {
+                sse(concat!(
+                    "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_9\",\"name\":\"get_weather\",\"input\":{}}}\n\n",
+                    "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"city\\\":\\\"Lima\\\"}\"}}\n\n",
+                    "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
+                    "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\"},\"usage\":{\"output_tokens\":5}}\n\n"
+                ))
+            }),
+        )
         .route(
             "/gemini/v1beta/models/{call}",
-            post(|Path(call): Path<String>, RawQuery(q): RawQuery, h: HeaderMap| async move {
-                assert_eq!(call, "gemini-test:streamGenerateContent");
-                assert_eq!(q.as_deref(), Some("alt=sse"), "the key must never be in the URL");
+            post(|Path(call): Path<String>, RawQuery(q): RawQuery, h: HeaderMap, body: String| async move {
                 assert!(has(&h, "x-goog-api-key", KEY));
-                sse("data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Ciao\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":4,\"candidatesTokenCount\":1}}\n\n")
+                // The key must never be in the URL: only `alt=sse` for streaming, nothing otherwise.
+                let streaming = call.ends_with(":streamGenerateContent");
+                assert_eq!(q.as_deref(), if streaming { Some("alt=sse") } else { None });
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                match call.as_str() {
+                    "gemini-test:streamGenerateContent" => sse("data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Ciao\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":4,\"candidatesTokenCount\":1}}\n\n"),
+                    "embed-test:batchEmbedContents" => {
+                        assert_eq!(v["requests"][0]["model"], "models/embed-test");
+                        Response::new(Body::from(r#"{"embeddings":[{"values":[0.5,0.5]}]}"#))
+                    }
+                    "gemini-test:generateContent" => {
+                        assert_eq!(v["contents"][0]["parts"][0]["inlineData"]["mimeType"], "audio/wav");
+                        Response::new(Body::from(r#"{"candidates":[{"content":{"parts":[{"text":"Hola"}]}}]}"#))
+                    }
+                    other => panic!("unexpected call {other}"),
+                }
             }),
         )
         .route("/slow/v1/chat/completions", post(|| async { StatusCode::TOO_MANY_REQUESTS }))
@@ -99,18 +165,26 @@ fn req(model: &str) -> ChatRequest {
     ChatRequest {
         model: model.into(),
         system: Some("You are Nova.".into()),
-        messages: vec![ChatMessage {
-            role: Role::User,
-            content: "Hi".into(),
-        }],
+        messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
         temperature: None,
+        tools: vec![],
     }
 }
 
 async fn collect(p: &dyn bragnan_providers::ChatProvider, r: ChatRequest) -> (String, Usage, bool) {
+    let (text, usage, done, _) = collect_all(p, r).await;
+    (text, usage, done)
+}
+
+type Call = (String, String, serde_json::Value);
+
+async fn collect_all(
+    p: &dyn bragnan_providers::ChatProvider,
+    r: ChatRequest,
+) -> (String, Usage, bool, Vec<Call>) {
     let mut s = p.chat(r).await.unwrap();
-    let (mut text, mut usage, mut done) = (String::new(), Usage::default(), false);
+    let (mut text, mut usage, mut done, mut calls) = (String::new(), Usage::default(), false, vec![]);
     while let Some(e) = s.next().await {
         match e.unwrap() {
             ChatEvent::Delta(t) => text.push_str(&t),
@@ -118,10 +192,19 @@ async fn collect(p: &dyn bragnan_providers::ChatProvider, r: ChatRequest) -> (St
                 usage.input_tokens += u.input_tokens;
                 usage.output_tokens += u.output_tokens;
             }
-            ChatEvent::Done { .. } => done = true,
+            ChatEvent::ToolCall {
+                id, name, arguments, ..
+            } => {
+                assert!(!done, "tool calls must come before Done");
+                calls.push((id, name, arguments));
+            }
+            ChatEvent::Done { .. } => {
+                assert!(!done, "exactly one Done");
+                done = true;
+            }
         }
     }
-    (text, usage, done)
+    (text, usage, done, calls)
 }
 
 #[tokio::test]
@@ -275,4 +358,184 @@ async fn fake_provider_only_in_test_or_demo() {
     let (text, usage, done) = collect(p.as_ref(), req("bragnan-offline-echo")).await;
     assert!(text.starts_with("Offline test model") && text.contains("“Hi”"));
     assert!(usage.output_tokens > 0 && done);
+}
+
+fn tool_req(model: &str) -> ChatRequest {
+    let mut r = req(model);
+    r.tools.push(ToolSpec {
+        name: "get_weather".into(),
+        description: "Current weather for a city".into(),
+        parameters: serde_json::json!({"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}),
+    });
+    r
+}
+
+#[tokio::test]
+async fn tool_calls_stream_from_openai_and_anthropic() {
+    let base = server().await;
+    let o = build(
+        cfg(ProviderKind::OpenaiCompatible, format!("{base}/tools/v1"), None),
+        Mode::Production,
+    )
+    .unwrap();
+    let (_, _, done, calls) = collect_all(o.as_ref(), tool_req("m")).await;
+    assert!(done);
+    assert_eq!(
+        calls,
+        vec![(
+            "call_1".into(),
+            "get_weather".into(),
+            serde_json::json!({"city": "Oslo"})
+        )]
+    );
+
+    let a = build(
+        cfg(
+            ProviderKind::Anthropic,
+            format!("{base}/anthropic-tools/v1"),
+            Some(KEY),
+        ),
+        Mode::Production,
+    )
+    .unwrap();
+    let (_, usage, done, calls) = collect_all(a.as_ref(), tool_req("claude-x")).await;
+    assert!(done && usage.output_tokens == 5);
+    assert_eq!(
+        calls,
+        vec![(
+            "toolu_9".into(),
+            "get_weather".into(),
+            serde_json::json!({"city": "Lima"})
+        )]
+    );
+}
+
+#[tokio::test]
+async fn embeddings_transcription_and_speech() {
+    let base = server().await;
+    let o = build(
+        cfg(
+            ProviderKind::OpenaiCompatible,
+            format!("{base}/openai/v1"),
+            Some(KEY),
+        ),
+        Mode::Production,
+    )
+    .unwrap();
+    let e = o
+        .embed(EmbedRequest {
+            model: "embed".into(),
+            inputs: vec!["a".into(), "b".into()],
+        })
+        .await
+        .unwrap();
+    assert_eq!(e.vectors, vec![vec![1.0, 0.0], vec![0.0, 1.0]]);
+    assert_eq!(e.usage.input_tokens, 2);
+
+    let t = o
+        .transcribe(TranscribeRequest {
+            model: "whisper-test".into(),
+            audio: b"RIFFAUDIO".to_vec(),
+            mime: "audio/webm".into(),
+            language: Some("fr".into()),
+        })
+        .await
+        .unwrap();
+    assert_eq!(t.text, "Bonjour tout le monde");
+    let bad = o
+        .transcribe(TranscribeRequest {
+            model: "w".into(),
+            audio: b"x".to_vec(),
+            mime: "text/plain".into(),
+            language: None,
+        })
+        .await
+        .unwrap_err();
+    assert_eq!(bad.kind, ErrorKind::BadRequest);
+
+    let s = o
+        .speak(SpeechRequest {
+            model: "tts".into(),
+            text: "Salut".into(),
+            voice: "alloy".into(),
+        })
+        .await
+        .unwrap();
+    assert_eq!((s.mime.as_str(), s.audio.len()), ("audio/mpeg", 4));
+
+    let g = build(
+        cfg(ProviderKind::Gemini, format!("{base}/gemini/v1beta"), Some(KEY)),
+        Mode::Production,
+    )
+    .unwrap();
+    let e = g
+        .embed(EmbedRequest {
+            model: "embed-test".into(),
+            inputs: vec!["x".into()],
+        })
+        .await
+        .unwrap();
+    assert_eq!(e.vectors, vec![vec![0.5, 0.5]]);
+    let t = g
+        .transcribe(TranscribeRequest {
+            model: "gemini-test".into(),
+            audio: vec![1, 2, 3],
+            mime: "audio/wav".into(),
+            language: None,
+        })
+        .await
+        .unwrap();
+    assert_eq!(t.text, "Hola");
+    // Gemini has no speech synthesis through this adapter: refused before any request.
+    let err = g
+        .speak(SpeechRequest {
+            model: "x".into(),
+            text: "hi".into(),
+            voice: "v".into(),
+        })
+        .await
+        .unwrap_err();
+    assert_eq!(err.kind, ErrorKind::Unsupported);
+}
+
+#[tokio::test]
+async fn fake_provider_covers_every_capability() {
+    let p = build(
+        ProviderConfig {
+            kind: ProviderKind::Fake,
+            base_url: None,
+            api_key: None,
+            allow_private: false,
+        },
+        Mode::Test,
+    )
+    .unwrap();
+    let mut r = tool_req(bragnan_providers::fake::MODEL);
+    r.messages = vec![ChatMessage::text(
+        Role::User,
+        r#"[[tool:get_weather {"city":"Nice"}]]"#,
+    )];
+    let (_, _, done, calls) = collect_all(p.as_ref(), r).await;
+    assert!(done);
+    assert_eq!(calls[0].1, "get_weather");
+    assert_eq!(calls[0].2, serde_json::json!({"city": "Nice"}));
+    let e = p
+        .embed(EmbedRequest {
+            model: "x".into(),
+            inputs: vec!["a b".into()],
+        })
+        .await
+        .unwrap();
+    assert_eq!(e.vectors[0].len(), bragnan_providers::fake::EMBEDDING_DIM);
+    assert!(
+        p.speak(SpeechRequest {
+            model: "x".into(),
+            text: "hi".into(),
+            voice: "v".into()
+        })
+        .await
+        .unwrap()
+        .audio
+        .starts_with(b"RIFF")
+    );
 }

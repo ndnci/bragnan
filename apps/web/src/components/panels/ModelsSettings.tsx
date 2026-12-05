@@ -55,6 +55,25 @@ export function ModelsSettings() {
   );
 }
 
+const CAPABILITY_KEYS = ["tools", "vision", "embeddings", "transcription", "speech"] as const;
+
+/** What a provider kind offers beyond chat, as small labels. */
+function CapabilityList({ entry }: { entry?: CatalogEntry }) {
+  const t = useTranslations("settings.models.caps");
+  if (!entry) return null;
+  const offered = CAPABILITY_KEYS.filter((k) => entry.capabilities[k]);
+  if (offered.length === 0) return null;
+  return (
+    <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0" aria-label={t("title")}>
+      {offered.map((k) => (
+        <li key={k} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] text-muted">
+          {t(k)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: CatalogEntry }) {
   const t = useTranslations("settings.models");
   const tAll = useTranslations();
@@ -99,6 +118,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
         </span>
       </div>
       {p.base_url && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
+      <CapabilityList entry={entry} />
 
       {!p.editable ? (
         <p className="m-0 mt-2 text-xs text-muted">
@@ -270,6 +290,7 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
       />
       {entry && (
         <>
+          <CapabilityList entry={entry} />
           <TextInput
             label={t("label")}
             placeholder={entry.label}

@@ -93,6 +93,59 @@ impl ProviderKind {
     pub fn is_local(self) -> bool {
         matches!(self, ProviderKind::Ollama | ProviderKind::Fake)
     }
+
+    /// What the vendor's official API offers through this adapter. For generic OpenAI-compatible
+    /// servers every endpoint of that protocol is attempted; the server reports what it lacks.
+    pub fn capabilities(self) -> Capabilities {
+        let chat = Capabilities {
+            chat: true,
+            streaming: true,
+            tools: true,
+            ..Capabilities::default()
+        };
+        match self {
+            ProviderKind::Openai | ProviderKind::OpenaiCompatible | ProviderKind::Fake => Capabilities {
+                vision: true,
+                embeddings: true,
+                transcription: true,
+                speech: true,
+                ..chat
+            },
+            ProviderKind::Anthropic | ProviderKind::Openrouter => Capabilities { vision: true, ..chat },
+            // Gemini transcribes audio through generateContent with inline audio.
+            ProviderKind::Gemini => Capabilities {
+                vision: true,
+                embeddings: true,
+                transcription: true,
+                ..chat
+            },
+            ProviderKind::Mistral => Capabilities {
+                vision: true,
+                embeddings: true,
+                transcription: true,
+                ..chat
+            },
+            ProviderKind::Ollama => Capabilities {
+                vision: true,
+                embeddings: true,
+                ..chat
+            },
+            ProviderKind::Deepseek => chat,
+        }
+    }
+}
+
+/// Features a provider kind offers. Individual models may still lack one (e.g. a text-only model
+/// given an image): the provider's error is then reported as is.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
+pub struct Capabilities {
+    pub chat: bool,
+    pub streaming: bool,
+    pub tools: bool,
+    pub vision: bool,
+    pub embeddings: bool,
+    pub transcription: bool,
+    pub speech: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -103,6 +156,7 @@ pub struct CatalogEntry {
     pub custom_base_url: bool,
     pub default_base_url: Option<&'static str>,
     pub local: bool,
+    pub capabilities: Capabilities,
 }
 
 /// Provider kinds offered in the UI. The fake provider is listed only in test/demo mode.
@@ -117,6 +171,7 @@ pub fn catalog(mode: bragnan_core::config::Mode) -> Vec<CatalogEntry> {
             custom_base_url: kind.custom_base_url(),
             default_base_url: kind.default_base_url(),
             local: kind.is_local(),
+            capabilities: kind.capabilities(),
         })
         .collect()
 }

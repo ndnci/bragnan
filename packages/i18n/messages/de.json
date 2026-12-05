@@ -182,7 +182,15 @@
       "readOnly": "Von einem Administrator verwaltet.",
       "noModels": "Teste die Verbindung, um die verfügbaren Modelle zu laden.",
       "replaceKey": "Schlüssel ersetzen",
-      "saveKey": "Schlüssel speichern"
+      "saveKey": "Schlüssel speichern",
+      "caps": {
+        "title": "Fähigkeiten",
+        "tools": "Werkzeuge",
+        "vision": "Bilder",
+        "embeddings": "Embeddings",
+        "transcription": "Transkription",
+        "speech": "Sprachausgabe"
+      }
     }
   },
   "guide": {

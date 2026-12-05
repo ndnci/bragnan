@@ -1,19 +1,29 @@
-//! Google Gemini API, `streamGenerateContent?alt=sse`. The key is sent in the `x-goog-api-key`
-//! header (never as a URL parameter). Docs: ai.google.dev/api/generate-content.
+//! Google Gemini API: `streamGenerateContent?alt=sse` (text, images, function calling),
+//! `batchEmbedContents`, and audio transcription through `generateContent` with inline audio.
+//! The key is sent in the `x-goog-api-key` header (never as a URL parameter).
+//! Docs: ai.google.dev/api/generate-content, ai.google.dev/gemini-api/docs/function-calling,
+//! ai.google.dev/api/embeddings, ai.google.dev/gemini-api/docs/audio.
 
+use base64::Engine;
 use bragnan_net::reqwest::header;
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
-use crate::openai::stream_sse;
+use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::{
-    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind, ModelInfo,
-    ProviderConfig, ProviderError, ProviderKind, REQUEST_TIMEOUT, Role, Usage, endpoint, network_error,
+    BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
+    ErrorKind, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, TranscribeRequest,
+    Transcript, Usage, endpoint,
 };
+
+/// Inline request data is limited to 20 MB, base64 included.
+const MAX_INLINE_AUDIO_BYTES: usize = 14 * 1024 * 1024;
+/// Prefix of call ids Bragnan generates when Gemini returns none (never sent back to Gemini).
+const LOCAL_ID_PREFIX: &str = "gemini_call_";
 
 pub struct Gemini {
     endpoint: Endpoint,
-    key: Zeroizing<String>,
+    key: Option<Zeroizing<String>>,
 }
 
 impl Gemini {
@@ -22,23 +32,32 @@ impl Gemini {
         let key = cfg
             .api_key
             .ok_or_else(|| ProviderError::new(ErrorKind::Auth, "an API key is required"))?;
-        Ok(Self { endpoint, key })
+        Ok(Self {
+            endpoint,
+            key: Some(key),
+        })
     }
 
     fn headers(&self) -> Result<header::HeaderMap, ProviderError> {
         let mut h = header::HeaderMap::new();
-        let mut v = header::HeaderValue::from_str(self.key.as_str())
+        let key = self.key.as_deref().map(String::as_str).unwrap_or_default();
+        let mut v = header::HeaderValue::from_str(key)
             .map_err(|_| ProviderError::new(ErrorKind::Auth, "the API key contains invalid characters"))?;
         v.set_sensitive(true);
         h.insert("x-goog-api-key", v);
         Ok(h)
     }
+}
 
-    fn url(&self, path: &str) -> Result<bragnan_net::Url, ProviderError> {
-        self.endpoint
-            .base
-            .join(path)
-            .map_err(|_| ProviderError::new(ErrorKind::BadRequest, "invalid base URL"))
+fn model_path(model: &str) -> Result<String, ProviderError> {
+    let model = model.strip_prefix("models/").unwrap_or(model);
+    if valid_model_id(model) {
+        Ok(model.to_string())
+    } else {
+        Err(ProviderError::new(
+            ErrorKind::ModelNotFound,
+            "invalid model identifier",
+        ))
     }
 }
 
@@ -49,16 +68,56 @@ fn valid_model_id(model: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '.' | '_'))
 }
 
-fn body(req: &ChatRequest) -> Value {
+fn part(p: &Part) -> Value {
+    match p {
+        Part::Text { text } => json!({ "text": text }),
+        Part::Image { mime, data } => json!({ "inlineData": { "mimeType": mime, "data": data } }),
+        Part::ToolCall {
+            id,
+            name,
+            arguments,
+            signature,
+        } => {
+            let mut call = json!({
+                "name": name,
+                "args": if arguments.is_object() { arguments.clone() } else { json!({ "raw": arguments }) },
+            });
+            if !id.starts_with(LOCAL_ID_PREFIX) {
+                call["id"] = json!(id);
+            }
+            let mut v = json!({ "functionCall": call });
+            if let Some(sig) = signature {
+                v["thoughtSignature"] = json!(sig);
+            }
+            v
+        }
+        Part::ToolResult {
+            call_id,
+            name,
+            content,
+            is_error,
+        } => {
+            let key = if *is_error { "error" } else { "result" };
+            let mut resp = json!({ "name": name, "response": { key: content } });
+            if !call_id.starts_with(LOCAL_ID_PREFIX) {
+                resp["id"] = json!(call_id);
+            }
+            json!({ "functionResponse": resp })
+        }
+    }
+}
+
+pub(crate) fn body(req: &ChatRequest) -> Value {
     let contents: Vec<Value> = req
         .messages
         .iter()
+        .filter(|m| !m.parts.is_empty())
         .map(|m| {
             let role = match m.role {
                 Role::User => "user",
                 Role::Assistant => "model",
             };
-            json!({ "role": role, "parts": [{ "text": m.content }] })
+            json!({ "role": role, "parts": m.parts.iter().map(part).collect::<Vec<_>>() })
         })
         .collect();
     let mut gen_cfg = json!({ "maxOutputTokens": req.max_tokens });
@@ -69,52 +128,87 @@ fn body(req: &ChatRequest) -> Value {
     if let Some(s) = &req.system {
         b["systemInstruction"] = json!({ "parts": [{ "text": s }] });
     }
+    if !req.tools.is_empty() {
+        let decls: Vec<Value> = req
+            .tools
+            .iter()
+            .map(|t| json!({ "name": t.name, "description": t.description, "parametersJsonSchema": t.parameters }))
+            .collect();
+        b["tools"] = json!([{ "functionDeclarations": decls }]);
+    }
     b
 }
 
-pub(crate) fn parse_chunk(_event: Option<&str>, data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
-    let v: Value = serde_json::from_str(data)
-        .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
-    if let Some(err) = v.get("error") {
-        let msg = err
-            .get("message")
-            .and_then(Value::as_str)
-            .unwrap_or("provider error");
-        return Err(ProviderError::new(
-            ErrorKind::Unavailable,
-            msg.chars().take(300).collect::<String>(),
-        ));
-    }
-    let mut out = Vec::new();
-    if let Some(cand) = v.pointer("/candidates/0") {
-        if let Some(parts) = cand.pointer("/content/parts").and_then(Value::as_array) {
-            for p in parts {
-                // Skip "thought" parts: Bragnan never requests nor stores chain-of-thought.
-                if p.get("thought").and_then(Value::as_bool) == Some(true) {
-                    continue;
-                }
-                if let Some(t) = p.get("text").and_then(Value::as_str).filter(|t| !t.is_empty()) {
-                    out.push(ChatEvent::Delta(t.to_string()));
+#[derive(Default)]
+pub(crate) struct ChunkDecoder {
+    calls: usize,
+}
+
+impl Decoder for ChunkDecoder {
+    fn feed(&mut self, _event: Option<&str>, data: &str) -> Result<Vec<ChatEvent>, ProviderError> {
+        let v: Value = serde_json::from_str(data)
+            .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected streaming payload"))?;
+        if let Some(err) = v.get("error") {
+            let msg = err
+                .get("message")
+                .and_then(Value::as_str)
+                .unwrap_or("provider error");
+            return Err(ProviderError::new(
+                ErrorKind::Unavailable,
+                msg.chars().take(300).collect::<String>(),
+            ));
+        }
+        let mut out = Vec::new();
+        if let Some(cand) = v.pointer("/candidates/0") {
+            if let Some(parts) = cand.pointer("/content/parts").and_then(Value::as_array) {
+                for p in parts {
+                    // Skip "thought" parts: Bragnan never requests nor stores chain-of-thought.
+                    if p.get("thought").and_then(Value::as_bool) == Some(true) {
+                        continue;
+                    }
+                    if let Some(call) = p.get("functionCall") {
+                        let id = call
+                            .get("id")
+                            .and_then(Value::as_str)
+                            .map(str::to_string)
+                            .unwrap_or_else(|| format!("{LOCAL_ID_PREFIX}{}", self.calls));
+                        self.calls += 1;
+                        out.push(ChatEvent::ToolCall {
+                            id,
+                            name: call
+                                .get("name")
+                                .and_then(Value::as_str)
+                                .unwrap_or_default()
+                                .to_string(),
+                            arguments: call.get("args").cloned().unwrap_or_else(|| json!({})),
+                            signature: p
+                                .get("thoughtSignature")
+                                .and_then(Value::as_str)
+                                .map(str::to_string),
+                        });
+                    } else if let Some(t) = p.get("text").and_then(Value::as_str).filter(|t| !t.is_empty()) {
+                        out.push(ChatEvent::Delta(t.to_string()));
+                    }
                 }
             }
+            if let Some(r) = cand.get("finishReason").and_then(Value::as_str) {
+                out.push(ChatEvent::Done {
+                    finish_reason: Some(r.to_lowercase()),
+                });
+            }
         }
-        if let Some(r) = cand.get("finishReason").and_then(Value::as_str) {
-            out.push(ChatEvent::Done {
-                finish_reason: Some(r.to_lowercase()),
-            });
+        if let Some(u) = v.get("usageMetadata") {
+            out.push(ChatEvent::Usage(Usage {
+                input_tokens: u.get("promptTokenCount").and_then(Value::as_u64).unwrap_or(0),
+                output_tokens: u.get("candidatesTokenCount").and_then(Value::as_u64).unwrap_or(0),
+                cached_input_tokens: u
+                    .get("cachedContentTokenCount")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0),
+            }));
         }
+        Ok(out)
     }
-    if let Some(u) = v.get("usageMetadata") {
-        out.push(ChatEvent::Usage(Usage {
-            input_tokens: u.get("promptTokenCount").and_then(Value::as_u64).unwrap_or(0),
-            output_tokens: u.get("candidatesTokenCount").and_then(Value::as_u64).unwrap_or(0),
-            cached_input_tokens: u
-                .get("cachedContentTokenCount")
-                .and_then(Value::as_u64)
-                .unwrap_or(0),
-        }));
-    }
-    Ok(out)
 }
 
 impl ChatProvider for Gemini {
@@ -124,26 +218,17 @@ impl ChatProvider for Gemini {
 
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
-            let model = req
-                .model
-                .strip_prefix("models/")
-                .unwrap_or(&req.model)
-                .to_string();
-            if !valid_model_id(&model) {
-                return Err(ProviderError::new(
-                    ErrorKind::ModelNotFound,
-                    "invalid model identifier",
-                ));
-            }
-            let url = self.url(&format!("models/{model}:streamGenerateContent?alt=sse"))?;
-            let client = bragnan_net::client_for(&url, self.endpoint.policy, REQUEST_TIMEOUT).await?;
-            stream_sse(
-                client,
+            let model = model_path(&req.model)?;
+            let url = self
+                .endpoint
+                .join(&format!("models/{model}:streamGenerateContent?alt=sse"))?;
+            http::stream_sse(
+                &self.endpoint,
                 url,
                 self.headers()?,
                 body(&req),
-                Some(self.key.clone()),
-                parse_chunk,
+                self.key.clone(),
+                Box::new(ChunkDecoder::default()),
             )
             .await
         })
@@ -151,27 +236,7 @@ impl ChatProvider for Gemini {
 
     fn models(&self) -> BoxFuture<'_, Result<Vec<ModelInfo>, ProviderError>> {
         Box::pin(async move {
-            let url = self.url("models?pageSize=200")?;
-            let client =
-                bragnan_net::client_for(&url, self.endpoint.policy, std::time::Duration::from_secs(30))
-                    .await?;
-            let res = client
-                .get(url)
-                .headers(self.headers()?)
-                .send()
-                .await
-                .map_err(|e| network_error(&e))?;
-            let status = res.status();
-            let text = res.text().await.map_err(|e| network_error(&e))?;
-            if !status.is_success() {
-                return Err(ProviderError::from_status(
-                    status.as_u16(),
-                    &text,
-                    Some(self.key.as_str()),
-                ));
-            }
-            let v: Value = serde_json::from_str(&text)
-                .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected model list"))?;
+            let v = http::get_json(&self.endpoint, "models?pageSize=200", self.headers()?, &self.key).await?;
             Ok(v.get("models")
                 .and_then(Value::as_array)
                 .map(|a| {
@@ -179,7 +244,9 @@ impl ChatProvider for Gemini {
                         .filter(|m| {
                             m.get("supportedGenerationMethods")
                                 .and_then(Value::as_array)
-                                .is_some_and(|s| s.iter().any(|x| x == "generateContent"))
+                                .is_some_and(|s| {
+                                    s.iter().any(|x| x == "generateContent" || x == "embedContent")
+                                })
                         })
                         .filter_map(|m| {
                             Some(ModelInfo {
@@ -196,18 +263,107 @@ impl ChatProvider for Gemini {
                 .unwrap_or_default())
         })
     }
+
+    fn embed(&self, req: EmbedRequest) -> BoxFuture<'_, Result<Embeddings, ProviderError>> {
+        Box::pin(async move {
+            let model = model_path(&req.model)?;
+            let requests: Vec<Value> = req
+                .inputs
+                .iter()
+                .map(|t| json!({ "model": format!("models/{model}"), "content": { "parts": [{ "text": t }] } }))
+                .collect();
+            let v = http::post_json(
+                &self.endpoint,
+                &format!("models/{model}:batchEmbedContents"),
+                self.headers()?,
+                &json!({ "requests": requests }),
+                &self.key,
+                SHORT_TIMEOUT,
+            )
+            .await?;
+            parse_embeddings(&v)
+        })
+    }
+
+    fn transcribe(&self, req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
+        Box::pin(async move {
+            if req.audio.len() > MAX_INLINE_AUDIO_BYTES {
+                return Err(ProviderError::new(
+                    ErrorKind::BadRequest,
+                    "Gemini accepts inline audio up to 14 MB",
+                ));
+            }
+            let model = model_path(&req.model)?;
+            let mut prompt = String::from("Transcribe this audio verbatim. Answer with the transcript only.");
+            if let Some(lang) = req.language.as_deref().filter(|l| l.len() <= 16) {
+                prompt.push_str(&format!(" The spoken language is probably {lang}."));
+            }
+            let audio = base64::engine::general_purpose::STANDARD.encode(&req.audio);
+            let body = json!({
+                "contents": [{ "role": "user", "parts": [
+                    { "inlineData": { "mimeType": req.mime, "data": audio } },
+                    { "text": prompt }
+                ]}],
+                "generationConfig": { "temperature": 0 }
+            });
+            let v = http::post_json(
+                &self.endpoint,
+                &format!("models/{model}:generateContent"),
+                self.headers()?,
+                &body,
+                &self.key,
+                crate::REQUEST_TIMEOUT,
+            )
+            .await?;
+            let text: String = v
+                .pointer("/candidates/0/content/parts")
+                .and_then(Value::as_array)
+                .map(|parts| {
+                    parts
+                        .iter()
+                        .filter(|p| p.get("thought").and_then(Value::as_bool) != Some(true))
+                        .filter_map(|p| p.get("text").and_then(Value::as_str))
+                        .collect()
+                })
+                .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "no transcript in the answer"))?;
+            Ok(Transcript {
+                text: text.trim().to_string(),
+            })
+        })
+    }
+}
+
+fn parse_embeddings(v: &Value) -> Result<Embeddings, ProviderError> {
+    let vectors = v
+        .get("embeddings")
+        .and_then(Value::as_array)
+        .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "no embeddings in the answer"))?
+        .iter()
+        .map(|e| {
+            e.get("values")
+                .and_then(Value::as_array)
+                .and_then(|a| a.iter().map(|x| x.as_f64().map(|f| f as f32)).collect())
+        })
+        .collect::<Option<Vec<Vec<f32>>>>()
+        .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "malformed embedding"))?;
+    Ok(Embeddings {
+        vectors,
+        usage: Usage::default(),
+    })
 }
 
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+    use crate::{ChatMessage, ToolSpec};
 
     #[test]
     fn parses_chunks_and_skips_thoughts() {
+        let mut d = ChunkDecoder::default();
         let c = r#"{"candidates":[{"content":{"parts":[{"text":"plan","thought":true},{"text":"Hello"}]},"finishReason":"STOP"}],
                     "usageMetadata":{"promptTokenCount":9,"candidatesTokenCount":2}}"#;
-        let e = parse_chunk(None, c).unwrap();
+        let e = d.feed(None, c).unwrap();
         assert_eq!(e[0], ChatEvent::Delta("Hello".into()));
         assert_eq!(
             e[1],
@@ -222,6 +378,69 @@ mod tests {
                 output_tokens: 2,
                 cached_input_tokens: 0
             })
+        );
+    }
+
+    #[test]
+    fn function_calls_keep_signatures_and_get_ids() {
+        let mut d = ChunkDecoder::default();
+        let c = r#"{"candidates":[{"content":{"parts":[{"functionCall":{"name":"get_weather","args":{"city":"Rome"}},"thoughtSignature":"sig=="}]}}]}"#;
+        let e = d.feed(None, c).unwrap();
+        assert_eq!(
+            e,
+            vec![ChatEvent::ToolCall {
+                id: "gemini_call_0".into(),
+                name: "get_weather".into(),
+                arguments: json!({"city": "Rome"}),
+                signature: Some("sig==".into())
+            }]
+        );
+    }
+
+    #[test]
+    fn request_body_replays_calls_with_signatures_and_omits_local_ids() {
+        let req = ChatRequest {
+            model: "gemini-test".into(),
+            system: None,
+            messages: vec![
+                ChatMessage {
+                    role: Role::Assistant,
+                    parts: vec![Part::ToolCall {
+                        id: "gemini_call_0".into(),
+                        name: "get_weather".into(),
+                        arguments: json!({"city": "Rome"}),
+                        signature: Some("sig==".into()),
+                    }],
+                },
+                ChatMessage {
+                    role: Role::User,
+                    parts: vec![Part::ToolResult {
+                        call_id: "gemini_call_0".into(),
+                        name: "get_weather".into(),
+                        content: "sunny".into(),
+                        is_error: false,
+                    }],
+                },
+            ],
+            max_tokens: 10,
+            temperature: None,
+            tools: vec![ToolSpec {
+                name: "get_weather".into(),
+                description: "Weather".into(),
+                parameters: json!({"type": "object", "additionalProperties": false}),
+            }],
+        };
+        let b = body(&req);
+        let call = &b["contents"][0]["parts"][0];
+        assert_eq!(call["thoughtSignature"], "sig==");
+        assert!(call["functionCall"].get("id").is_none());
+        assert_eq!(
+            b["contents"][1]["parts"][0]["functionResponse"]["response"]["result"],
+            "sunny"
+        );
+        assert_eq!(
+            b["tools"][0]["functionDeclarations"][0]["parametersJsonSchema"]["additionalProperties"],
+            false
         );
     }
 
