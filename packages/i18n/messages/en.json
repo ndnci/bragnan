@@ -452,7 +452,11 @@
       "read_only": "This cannot be changed.",
       "before_start": "Must be after the start.",
       "never": "This schedule never runs.",
-      "quota": "Your storage is full. Empty the trash or delete files to make room."
+      "quota": "Your storage is full. Empty the trash or delete files to make room.",
+      "invalid_totp": "This is not a valid one-time code key.",
+      "string_required": "Enter text.",
+      "managed": "Managed elsewhere.",
+      "forbidden": "You can’t use this workspace."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1536,6 +1540,115 @@
       "fit": "Fit the map",
       "minimap": "Overview",
       "nodeHelp": "Press Enter to see this step's details."
+    }
+  },
+  "vault": {
+    "search": "Search the vault",
+    "filter": "Show",
+    "items": "Vault items",
+    "loading": "Loading",
+    "new": "New",
+    "back": "All items",
+    "pick": "Pick an item, or add one.",
+    "gone": "This item is no longer available.",
+    "noMatch": "No item matches.",
+    "emptyList": "Your vault is empty. Add a login, an API key, a note or a one-time code.",
+    "notice": "Items are encrypted at rest. Bragnan decrypts them on the server to show them to you or let your agent use them with your permission: it is not zero-knowledge.",
+    "filters": {
+      "all": "All",
+      "login": "Logins",
+      "api_key": "Keys",
+      "note": "Notes",
+      "totp": "Codes"
+    },
+    "kinds": {
+      "login": "Login",
+      "api_key": "API key",
+      "note": "Secure note",
+      "totp": "One-time code",
+      "managed": "Managed by a connection"
+    },
+    "badges": {
+      "expired": "Expired",
+      "rotate": "Rotate",
+      "shared": "Shared",
+      "sharedWithMe": "Shared with you"
+    },
+    "fields": {
+      "name": "Name",
+      "url": "Website",
+      "username": "Username",
+      "password": "Password",
+      "totp": "One-time code key",
+      "notes": "Notes",
+      "key": "Key",
+      "text": "Note",
+      "secret": "Key (Base32 or otpauth:// link)",
+      "code": "Code",
+      "tags": "Tags",
+      "expires": "Expires on",
+      "rotate": "Rotate by"
+    },
+    "editor": {
+      "new": "New item",
+      "edit": "Edit item",
+      "kind": "Kind",
+      "workspace": "Workspace",
+      "workspaceHelp": "Items can be shared with members of their workspace.",
+      "keep": "Leave empty to keep the current value.",
+      "totpHelp": "Optional: the setup key or otpauth:// link from the site.",
+      "generate": "Generate a strong password",
+      "dropCode": "Remove the one-time code",
+      "save": "Save"
+    },
+    "show": "Show",
+    "hide": "Hide",
+    "hidesSoon": "Hidden again in 30 seconds.",
+    "copy": "Copy",
+    "copyField": "Copy {field}",
+    "copied": "Copied. Paste it where you need it.",
+    "copyFailed": "Your browser did not allow copying. Show the value and copy it by hand.",
+    "empty": "Nothing to copy.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}”? It cannot be recovered.",
+    "expired": "This item has expired: it can no longer be used. Edit it to set new values and a new date.",
+    "rotate": "Time to change it: rotation is due by {date}.",
+    "managedHelp": "This secret belongs to a model provider or a connection. Manage it there; it is never shown here.",
+    "contents": "Contents",
+    "sharedBy": "shared by {name}",
+    "lastUsed": "used {when}",
+    "showCode": "Show code",
+    "codeLeft": "{seconds} seconds left",
+    "sharing": {
+      "title": "Sharing",
+      "intro": "People you share with can see and copy it, never change or re-share it. You can revoke access at any time.",
+      "with": "Share with",
+      "share": "Share",
+      "revoke": "Revoke",
+      "nobody": "Nobody else is in this item’s workspace. Put it in a shared workspace to share it.",
+      "everyone": "Shared with everyone in its workspace."
+    },
+    "history": {
+      "title": "History",
+      "intro": "Every time it was shown, copied, used or changed, by anyone.",
+      "mine": "Your own accesses to this item.",
+      "empty": "No access yet.",
+      "actions": {
+        "create": "Created",
+        "reveal": "Decrypted",
+        "update": "Details changed",
+        "update_fields": "Contents changed",
+        "share": "Shared",
+        "unshare": "Access revoked",
+        "delete": "Deleted"
+      },
+      "reasons": {
+        "reveal": "shown",
+        "copy": "copied",
+        "totp": "one-time code",
+        "edit": "edited"
+      }
     }
   }
 }

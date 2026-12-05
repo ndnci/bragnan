@@ -10,9 +10,11 @@
 //! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
 
 pub mod crypto;
+pub mod items;
 pub mod keyring;
 pub mod rewrap;
 pub mod store;
+pub mod totp;
 
 pub use crypto::{Envelope, Sealed};
 pub use keyring::Keyring;

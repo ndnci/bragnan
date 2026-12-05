@@ -735,6 +735,7 @@ dependencies = [
 name = "bragnan-vault"
 version = "0.1.0"
 dependencies = [
+ "aws-lc-rs",
  "base64 0.22.1",
  "bragnan-core",
  "bragnan-db",
@@ -748,6 +749,7 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+ "url",
  "uuid",
  "zeroize",
 ]

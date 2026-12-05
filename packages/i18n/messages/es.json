@@ -452,7 +452,11 @@
       "read_only": "Esto no se puede cambiar.",
       "before_start": "Debe ser posterior al inicio.",
       "never": "Este horario nunca se ejecuta.",
-      "quota": "Tu almacenamiento está lleno. Vacía la papelera o elimina archivos para liberar espacio."
+      "quota": "Tu almacenamiento está lleno. Vacía la papelera o elimina archivos para liberar espacio.",
+      "invalid_totp": "No es una clave de código de un solo uso válida.",
+      "string_required": "Escribe un texto.",
+      "managed": "Se gestiona en otro lugar.",
+      "forbidden": "No puedes usar este espacio."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1536,6 +1540,115 @@
       "fit": "Ajustar el mapa",
       "minimap": "Vista general",
       "nodeHelp": "Pulsa Intro para ver los detalles de este paso."
+    }
+  },
+  "vault": {
+    "search": "Buscar en la bóveda",
+    "filter": "Mostrar",
+    "items": "Elementos de la bóveda",
+    "loading": "Cargando",
+    "new": "Nuevo",
+    "back": "Todos los elementos",
+    "pick": "Elige un elemento o añade uno.",
+    "gone": "Este elemento ya no está disponible.",
+    "noMatch": "Ningún elemento coincide.",
+    "emptyList": "Tu bóveda está vacía. Añade un inicio de sesión, una clave de API, una nota o un código de un solo uso.",
+    "notice": "Los elementos se cifran en reposo. Bragnan los descifra en el servidor para mostrártelos o para que tu agente los use con tu permiso: no es zero-knowledge.",
+    "filters": {
+      "all": "Todos",
+      "login": "Accesos",
+      "api_key": "Claves",
+      "note": "Notas",
+      "totp": "Códigos"
+    },
+    "kinds": {
+      "login": "Inicio de sesión",
+      "api_key": "Clave de API",
+      "note": "Nota segura",
+      "totp": "Código de un solo uso",
+      "managed": "Gestionado por una conexión"
+    },
+    "badges": {
+      "expired": "Caducado",
+      "rotate": "Cambiar",
+      "shared": "Compartido",
+      "sharedWithMe": "Compartido contigo"
+    },
+    "fields": {
+      "name": "Nombre",
+      "url": "Sitio web",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "totp": "Clave del código de un solo uso",
+      "notes": "Notas",
+      "key": "Clave",
+      "text": "Nota",
+      "secret": "Clave (Base32 o enlace otpauth://)",
+      "code": "Código",
+      "tags": "Etiquetas",
+      "expires": "Caduca el",
+      "rotate": "Cambiar antes del"
+    },
+    "editor": {
+      "new": "Nuevo elemento",
+      "edit": "Editar elemento",
+      "kind": "Tipo",
+      "workspace": "Espacio",
+      "workspaceHelp": "Los elementos se pueden compartir con los miembros de su espacio.",
+      "keep": "Déjalo vacío para conservar el valor actual.",
+      "totpHelp": "Opcional: la clave de configuración o el enlace otpauth:// del sitio.",
+      "generate": "Generar una contraseña segura",
+      "dropCode": "Quitar el código de un solo uso",
+      "save": "Guardar"
+    },
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "hidesSoon": "Se oculta de nuevo en 30 segundos.",
+    "copy": "Copiar",
+    "copyField": "Copiar {field}",
+    "copied": "Copiado. Pégalo donde lo necesites.",
+    "copyFailed": "Tu navegador no permitió copiar. Muestra el valor y cópialo a mano.",
+    "empty": "Nada que copiar.",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirmDelete": "¿Eliminar «{name}»? No se podrá recuperar.",
+    "expired": "Este elemento ha caducado y ya no se puede usar. Edítalo para poner valores y una fecha nuevos.",
+    "rotate": "Hora de cambiarlo: hay que hacerlo antes del {date}.",
+    "managedHelp": "Este secreto pertenece a un proveedor de modelos o a una conexión. Gestiónalo allí; nunca se muestra aquí.",
+    "contents": "Contenido",
+    "sharedBy": "compartido por {name}",
+    "lastUsed": "usado {when}",
+    "showCode": "Mostrar código",
+    "codeLeft": "Quedan {seconds} segundos",
+    "sharing": {
+      "title": "Compartir",
+      "intro": "Las personas con quienes compartes pueden verlo y copiarlo, nunca cambiarlo ni volver a compartirlo. Puedes retirar el acceso cuando quieras.",
+      "with": "Compartir con",
+      "share": "Compartir",
+      "revoke": "Retirar",
+      "nobody": "No hay nadie más en el espacio de este elemento. Ponlo en un espacio compartido para compartirlo.",
+      "everyone": "Compartido con todo su espacio."
+    },
+    "history": {
+      "title": "Historial",
+      "intro": "Cada vez que se mostró, copió, usó o cambió, por quien sea.",
+      "mine": "Tus propios accesos a este elemento.",
+      "empty": "Aún sin accesos.",
+      "actions": {
+        "create": "Creado",
+        "reveal": "Descifrado",
+        "update": "Detalles cambiados",
+        "update_fields": "Contenido cambiado",
+        "share": "Compartido",
+        "unshare": "Acceso retirado",
+        "delete": "Eliminado"
+      },
+      "reasons": {
+        "reveal": "mostrado",
+        "copy": "copiado",
+        "totp": "código de un solo uso",
+        "edit": "editado"
+      }
     }
   }
 }

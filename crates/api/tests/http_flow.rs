@@ -1417,3 +1417,118 @@ async fn files_upload_download_share_and_storage_admin() {
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
 }
+
+#[tokio::test]
+async fn vault_items_reveal_codes_and_history() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &'static str, uri: String, body: Value| {
+        let app = app.clone();
+        let (cookie, csrf) = (cookie.clone(), csrf.clone());
+        async move {
+            let req = json_req(method, &uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf);
+            let req = if body.is_null() {
+                req.body(Body::empty())
+            } else {
+                req.body(Body::from(body.to_string()))
+            };
+            call(&app, req.unwrap()).await
+        }
+    };
+    // "12345678901234567890" in Base32 (RFC 6238 test key).
+    let key = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+    let (s, _, item) = send(
+        "POST",
+        "/api/v1/vault/items".into(),
+        json!({
+            "kind": "login", "name": "Example", "url": "https://ada:pw@example.test/login?x=1",
+            "tags": ["Work"], "fields": { "username": "ada", "password": "hunter2-hunter2", "totp": key }
+        }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{item}");
+    assert_eq!(item["url"], "https://example.test/login");
+    assert_eq!(item["has_totp"], true);
+    assert_eq!(item["tags"], json!(["work"]));
+    // Nothing secret in the item.
+    assert!(!item.to_string().contains("hunter2"));
+    let id = item["id"].as_str().unwrap().to_owned();
+
+    // Invalid fields and managed kinds are refused.
+    for bad in [
+        json!({ "kind": "login", "name": "x", "fields": { "notes": "only" } }),
+        json!({ "kind": "api_key", "name": "x", "fields": { "key": "k", "pin": "1" } }),
+        json!({ "kind": "provider_key", "name": "x", "fields": { "api_key": "k" } }),
+    ] {
+        let (s, _, _) = send("POST", "/api/v1/vault/items".into(), bad).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+
+    let (s, _, list) = send("GET", "/api/v1/vault/items?q=exam&tag=work".into(), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(list.as_array().unwrap().len(), 1);
+    let (_, _, none) = send("GET", "/api/v1/vault/items?kind=note".into(), Value::Null).await;
+    assert_eq!(none, json!([]));
+
+    let (s, _, revealed) = send(
+        "POST",
+        format!("/api/v1/vault/items/{id}/reveal"),
+        json!({ "purpose": "copy" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(revealed["fields"]["password"], "hunter2-hunter2");
+
+    let (s, _, code) = send("POST", format!("/api/v1/vault/items/{id}/code"), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    let now = time::OffsetDateTime::now_utc().unix_timestamp() as u64;
+    let expected = bragnan_vault::totp::Totp::parse(key).unwrap().code_at(now).0;
+    let previous = bragnan_vault::totp::Totp::parse(key).unwrap().code_at(now - 30).0;
+    let got = code["code"].as_str().unwrap();
+    assert!(got == expected || got == previous, "{got}");
+    assert_eq!(code["period"], 30);
+
+    // Changing one field keeps the others; an empty value removes one.
+    let (s, _, updated) = send(
+        "PATCH",
+        format!("/api/v1/vault/items/{id}"),
+        json!({ "name": "Example account", "fields": { "password": "correct-horse-9", "totp": "" } }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{updated}");
+    assert_eq!(updated["has_totp"], false);
+    assert_eq!(updated["url"], "https://example.test/login");
+    let (_, _, revealed) = send(
+        "POST",
+        format!("/api/v1/vault/items/{id}/reveal"),
+        json!({ "purpose": "reveal" }),
+    )
+    .await;
+    assert_eq!(
+        revealed["fields"],
+        json!({ "username": "ada", "password": "correct-horse-9" })
+    );
+
+    let (s, _, detail) = send("GET", format!("/api/v1/vault/items/{id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    let reasons: Vec<&str> = detail["history"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|h| h["reason"].as_str())
+        .collect();
+    assert_eq!(
+        reasons,
+        vec!["user.reveal", "user.edit", "user.totp", "user.copy"]
+    );
+    assert!(!detail.to_string().contains("correct-horse"));
+    // The personal workspace has nobody to share with.
+    assert_eq!(detail["candidates"], json!([]));
+
+    let (s, _, _) = send("DELETE", format!("/api/v1/vault/items/{id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = send("GET", format!("/api/v1/vault/items/{id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

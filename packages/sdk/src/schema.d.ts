@@ -2272,6 +2272,104 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listVaultItems"];
+        put?: never;
+        post: operations["createVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getVaultItem"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteVaultItem"];
+        options?: never;
+        head?: never;
+        patch: operations["updateVaultItem"];
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The current one-time code of an item with a TOTP key; the key itself stays in the vault. */
+        post: operations["vaultItemCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decrypts an item's fields for its owner or someone it was shared with. Audited. */
+        post: operations["revealVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["shareVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/shares/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["unshareVaultItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces": {
         parameters: {
             query?: never;
@@ -2843,6 +2941,29 @@ export interface components {
             new_topic?: boolean;
             /** @description What the user asked, as typed in the composer. */
             text: string;
+        };
+        CreateVaultItem: {
+            /** Format: date-time */
+            expires_at?: string | null;
+            /**
+             * @description Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
+             *     `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
+             */
+            fields: {
+                [key: string]: string;
+            };
+            /** @description `login`, `api_key`, `note` or `totp`. */
+            kind: string;
+            name: string;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            tags?: string[];
+            url?: string | null;
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace. Items can be shared with members of their workspace.
+             */
+            workspace_id?: string | null;
         };
         CreateWorkspaceRequest: {
             /** @description `family` or `team`. */
@@ -4440,6 +4561,22 @@ export interface components {
             is_default?: boolean | null;
             label?: string | null;
         };
+        UpdateVaultItem: {
+            /** Format: date-time */
+            expires_at?: string | null;
+            /**
+             * @description Fields to change: a value replaces the stored one, an empty string removes it, absent
+             *     keys stay as they are.
+             */
+            fields?: {
+                [key: string]: string;
+            } | null;
+            name?: string | null;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            tags?: string[] | null;
+            url?: string | null;
+        };
         UsageDayDto: {
             /** Format: int64 */
             cached_tokens: number;
@@ -4481,6 +4618,98 @@ export interface components {
             onboarding_done: boolean;
             theme: string;
             timezone: string;
+        };
+        VaultAccess: {
+            /** @description `vault.create`, `vault.reveal`, `vault.update`, `vault.update_fields`, `vault.share`, `vault.unshare`. */
+            action: string;
+            actor_name?: string | null;
+            /** @description `user`, `agent` or `system`. */
+            actor_type: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description For reveals: `user.reveal`, `user.copy`, `user.totp`, or what used it (`provider.call`, …). */
+            reason?: string | null;
+        };
+        VaultCode: {
+            code: string;
+            /** Format: int64 */
+            period: number;
+            /**
+             * Format: int64
+             * @description Seconds the code stays valid.
+             */
+            remaining: number;
+        };
+        VaultFields: {
+            fields: {
+                [key: string]: string;
+            };
+        };
+        VaultItem: {
+            /** Format: date-time */
+            created_at: string;
+            expired: boolean;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /** @description Has a one-time code key. */
+            has_totp: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`. */
+            kind: string;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description Managed by Models or Connections: listed only, never revealed or edited here. */
+            managed: boolean;
+            name: string;
+            owner_name?: string | null;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            /** @description `rotate_after` is past or within 14 days. */
+            rotation_due: boolean;
+            /** @description Owned by someone else and shared with the caller (read and reveal only). */
+            shared_with_me: boolean;
+            /**
+             * Format: int64
+             * @description How many people the caller shared it with.
+             */
+            shares: number;
+            tags: string[];
+            /** Format: date-time */
+            updated_at: string;
+            /** @description Site address, without credentials or query. */
+            url?: string | null;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        VaultItemDetail: {
+            /** @description Members of its workspace it could be shared with (owner only). */
+            candidates: components["schemas"]["VaultMember"][];
+            /** @description Latest accesses, newest first: all of them for the owner, the caller's own otherwise. */
+            history: components["schemas"]["VaultAccess"][];
+            item: components["schemas"]["VaultItem"];
+            /** @description People it is shared with (owner only). */
+            shares: components["schemas"]["VaultShare"][];
+        };
+        VaultMember: {
+            display_name: string;
+            /** Format: uuid */
+            user_id: string;
+        };
+        VaultRevealRequest: {
+            /** @description `reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history. */
+            purpose: string;
+        };
+        VaultShare: {
+            /** Format: date-time */
+            created_at: string;
+            display_name: string;
+            /** Format: uuid */
+            user_id: string;
+        };
+        VaultShareRequest: {
+            /** Format: uuid */
+            user_id: string;
         };
         WebhookAccepted: {
             accepted: boolean;
@@ -10067,6 +10296,320 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageDayDto"][];
+                };
+            };
+        };
+    };
+    listVaultItems: {
+        parameters: {
+            query?: {
+                /** @description `login`, `api_key`, `note`, `totp`, `provider_key` or `connector_token`. */
+                kind?: string | null;
+                /** @description Words of the name or the site address. */
+                q?: string | null;
+                tag?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"][];
+                };
+            };
+        };
+    };
+    createVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVaultItem"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateVaultItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    vaultItemCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultCode"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revealVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultRevealRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultFields"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultShareRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unshareVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

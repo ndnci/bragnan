@@ -246,6 +246,90 @@ export function useActivityGraph(id: string | null) {
   });
 }
 
+// ── Vault (W-009) ─────────────────────────────────────────────────────────────
+
+export type VaultItem = Schemas["VaultItem"];
+export type VaultKind = "login" | "api_key" | "note" | "totp";
+
+export const vaultKeys = {
+  all: ["vault"] as const,
+  list: (q: object) => ["vault", "list", q] as const,
+  item: (id: string) => ["vault", "item", id] as const,
+};
+
+export function useVaultItems(q: { kind?: string; q?: string; tag?: string }) {
+  return useQuery({
+    queryKey: vaultKeys.list(q),
+    queryFn: () => unwrap(api.GET("/api/v1/vault/items", { params: { query: q } })),
+  });
+}
+
+export function useVaultItem(id: string | null) {
+  return useQuery({
+    queryKey: vaultKeys.item(id ?? ""),
+    enabled: id !== null,
+    queryFn: () => unwrap(api.GET("/api/v1/vault/items/{id}", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+function useVaultMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    // Not awaited: the caller's own success handler runs at once.
+    onSuccess: () => void qc.invalidateQueries({ queryKey: vaultKeys.all }),
+  });
+}
+
+export function useCreateVaultItem() {
+  return useVaultMutation((body: Schemas["CreateVaultItem"]) =>
+    unwrap(api.POST("/api/v1/vault/items", { body })),
+  );
+}
+
+export function useUpdateVaultItem() {
+  return useVaultMutation(({ id, body }: { id: string; body: Schemas["UpdateVaultItem"] }) =>
+    unwrap(api.PATCH("/api/v1/vault/items/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteVaultItem() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/vault/items/{id}", { params: { path: { id } } })),
+    onSuccess: (_, id) => {
+      // The item is gone: drop it rather than refetch a 404.
+      qc.removeQueries({ queryKey: vaultKeys.item(id) });
+      void qc.invalidateQueries({ queryKey: ["vault", "list"] });
+    },
+  });
+}
+
+export function useShareVaultItem() {
+  return useVaultMutation(({ id, user_id }: { id: string; user_id: string }) =>
+    unwrap(api.POST("/api/v1/vault/items/{id}/shares", { params: { path: { id } }, body: { user_id } })),
+  );
+}
+
+export function useUnshareVaultItem() {
+  return useVaultMutation(({ id, user_id }: { id: string; user_id: string }) =>
+    unwrap(api.DELETE("/api/v1/vault/items/{id}/shares/{user_id}", { params: { path: { id, user_id } } })),
+  );
+}
+
+/** Decrypts an item (audited). Refreshes the item so its history shows the access. */
+export function useRevealVaultItem() {
+  return useVaultMutation(({ id, purpose }: { id: string; purpose: "reveal" | "copy" }) =>
+    unwrap(api.POST("/api/v1/vault/items/{id}/reveal", { params: { path: { id } }, body: { purpose } })),
+  );
+}
+
+export function useVaultCode() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.POST("/api/v1/vault/items/{id}/code", { params: { path: { id } } })),
+  );
+}
+
 // ── Tools, permissions and approvals ─────────────────────────────────────────
 
 export const toolKeys = { list: ["tools"] as const };

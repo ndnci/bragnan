@@ -452,7 +452,11 @@
       "read_only": "Questo non si può modificare.",
       "before_start": "Deve essere dopo l'inizio.",
       "never": "Questo orario non si avvia mai.",
-      "quota": "Il tuo spazio è pieno. Svuota il cestino o elimina dei file per liberare spazio."
+      "quota": "Il tuo spazio è pieno. Svuota il cestino o elimina dei file per liberare spazio.",
+      "invalid_totp": "Non è una chiave di codice monouso valida.",
+      "string_required": "Inserisci del testo.",
+      "managed": "Gestito altrove.",
+      "forbidden": "Non puoi usare questo spazio."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1536,6 +1540,115 @@
       "fit": "Adatta la mappa",
       "minimap": "Panoramica",
       "nodeHelp": "Premi Invio per vedere i dettagli di questo passo."
+    }
+  },
+  "vault": {
+    "search": "Cerca nella cassaforte",
+    "filter": "Mostra",
+    "items": "Elementi della cassaforte",
+    "loading": "Caricamento",
+    "new": "Nuovo",
+    "back": "Tutti gli elementi",
+    "pick": "Scegli un elemento o aggiungine uno.",
+    "gone": "Questo elemento non è più disponibile.",
+    "noMatch": "Nessun elemento corrisponde.",
+    "emptyList": "La tua cassaforte è vuota. Aggiungi un accesso, una chiave API, una nota o un codice monouso.",
+    "notice": "Gli elementi sono cifrati a riposo. Bragnan li decifra sul server per mostrarteli o per farli usare al tuo agente con il tuo permesso: non è zero-knowledge.",
+    "filters": {
+      "all": "Tutti",
+      "login": "Accessi",
+      "api_key": "Chiavi",
+      "note": "Note",
+      "totp": "Codici"
+    },
+    "kinds": {
+      "login": "Accesso",
+      "api_key": "Chiave API",
+      "note": "Nota sicura",
+      "totp": "Codice monouso",
+      "managed": "Gestito da una connessione"
+    },
+    "badges": {
+      "expired": "Scaduto",
+      "rotate": "Da cambiare",
+      "shared": "Condiviso",
+      "sharedWithMe": "Condiviso con te"
+    },
+    "fields": {
+      "name": "Nome",
+      "url": "Sito web",
+      "username": "Nome utente",
+      "password": "Password",
+      "totp": "Chiave del codice monouso",
+      "notes": "Note",
+      "key": "Chiave",
+      "text": "Nota",
+      "secret": "Chiave (Base32 o link otpauth://)",
+      "code": "Codice",
+      "tags": "Etichette",
+      "expires": "Scade il",
+      "rotate": "Da cambiare entro il"
+    },
+    "editor": {
+      "new": "Nuovo elemento",
+      "edit": "Modifica elemento",
+      "kind": "Tipo",
+      "workspace": "Spazio",
+      "workspaceHelp": "Gli elementi si possono condividere con i membri del loro spazio.",
+      "keep": "Lascia vuoto per mantenere il valore attuale.",
+      "totpHelp": "Facoltativo: la chiave di configurazione o il link otpauth:// del sito.",
+      "generate": "Genera una password robusta",
+      "dropCode": "Rimuovi il codice monouso",
+      "save": "Salva"
+    },
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "hidesSoon": "Di nuovo nascosto tra 30 secondi.",
+    "copy": "Copia",
+    "copyField": "Copia {field}",
+    "copied": "Copiato. Incollalo dove ti serve.",
+    "copyFailed": "Il browser non ha consentito la copia. Mostra il valore e copialo a mano.",
+    "empty": "Niente da copiare.",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "confirmDelete": "Eliminare «{name}»? Non potrà essere recuperato.",
+    "expired": "Questo elemento è scaduto e non è più utilizzabile. Modificalo per inserire nuovi valori e una nuova data.",
+    "rotate": "È ora di cambiarlo: va fatto entro il {date}.",
+    "managedHelp": "Questo segreto appartiene a un fornitore di modelli o a una connessione. Gestiscilo lì; qui non viene mai mostrato.",
+    "contents": "Contenuto",
+    "sharedBy": "condiviso da {name}",
+    "lastUsed": "usato {when}",
+    "showCode": "Mostra codice",
+    "codeLeft": "Ancora {seconds} secondi",
+    "sharing": {
+      "title": "Condivisione",
+      "intro": "Le persone con cui condividi possono vederlo e copiarlo, mai modificarlo o ricondividerlo. Puoi revocare l’accesso in qualsiasi momento.",
+      "with": "Condividi con",
+      "share": "Condividi",
+      "revoke": "Revoca",
+      "nobody": "Nessun altro è nello spazio di questo elemento. Mettilo in uno spazio condiviso per condividerlo.",
+      "everyone": "Condiviso con tutto il suo spazio."
+    },
+    "history": {
+      "title": "Cronologia",
+      "intro": "Ogni volta che è stato mostrato, copiato, usato o modificato, da chiunque.",
+      "mine": "I tuoi accessi a questo elemento.",
+      "empty": "Ancora nessun accesso.",
+      "actions": {
+        "create": "Creato",
+        "reveal": "Decifrato",
+        "update": "Dettagli modificati",
+        "update_fields": "Contenuto modificato",
+        "share": "Condiviso",
+        "unshare": "Accesso revocato",
+        "delete": "Eliminato"
+      },
+      "reasons": {
+        "reveal": "mostrato",
+        "copy": "copiato",
+        "totp": "codice monouso",
+        "edit": "modificato"
+      }
     }
   }
 }

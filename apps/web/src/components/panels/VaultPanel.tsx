@@ -1,0 +1,166 @@
+"use client";
+
+import { Badge, Button, Loader, SegmentedControl, TextInput } from "@mantine/core";
+import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
+import { IconArrowLeft, IconPlus, IconSearch } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
+import { Empty } from "./ui";
+import { ItemDetail } from "./vault/ItemDetail";
+import { ItemEditor } from "./vault/ItemEditor";
+import { hostOf, KindIcon, vaultKinds } from "./vault/kinds";
+
+type Mode = { view: "none" } | { view: "item"; id: string } | { view: "new" } | { view: "edit"; id: string };
+
+/** Vault (W-009): logins, API keys, secure notes and one-time codes, encrypted at rest. */
+export default function VaultPanel() {
+  const t = useTranslations("vault");
+  const narrow = useMediaQuery("(max-width: 720px)");
+  const [kind, setKind] = useState("all");
+  const [q, setQ] = useState("");
+  const [debounced] = useDebouncedValue(q.trim(), 250);
+  const [mode, setMode] = useState<Mode>({ view: "none" });
+  const items = useVaultItems({ kind: kind === "all" ? undefined : kind, q: debounced || undefined });
+  const list = items.data ?? [];
+  const selected = mode.view === "item" || mode.view === "edit" ? mode.id : null;
+
+  const showList = !narrow || mode.view === "none";
+  const showDetail = !narrow || mode.view !== "none";
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex min-h-[520px] gap-5">
+        {showList && (
+          <div className={`flex min-w-0 flex-col gap-3 ${narrow ? "flex-1" : "w-[300px] shrink-0"}`}>
+            <div className="flex items-end gap-2">
+              <TextInput
+                className="min-w-0 flex-1"
+                size="xs"
+                label={t("search")}
+                leftSection={<IconSearch size={14} aria-hidden="true" />}
+                value={q}
+                onChange={(e) => setQ(e.currentTarget.value)}
+              />
+              <Button
+                size="xs"
+                leftSection={<IconPlus size={14} aria-hidden="true" />}
+                onClick={() => setMode({ view: "new" })}
+              >
+                {t("new")}
+              </Button>
+            </div>
+            <SegmentedControl
+              size="xs"
+              fullWidth
+              value={kind}
+              onChange={setKind}
+              aria-label={t("filter")}
+              data={["all", ...vaultKinds].map((k) => ({ value: k, label: t(`filters.${k}`) }))}
+            />
+            {items.isLoading ? (
+              <Loader size="sm" aria-label={t("loading")} />
+            ) : list.length === 0 ? (
+              <Empty>{debounced || kind !== "all" ? t("noMatch") : t("emptyList")}</Empty>
+            ) : (
+              <ul
+                className="m-0 flex max-h-[560px] list-none flex-col gap-2 overflow-y-auto p-0"
+                aria-label={t("items")}
+              >
+                {list.map((item) => (
+                  <li key={item.id}>
+                    <Row
+                      item={item}
+                      active={item.id === selected}
+                      onOpen={() => setMode({ view: "item", id: item.id })}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+        {showDetail && (
+          <div className={`flex min-w-0 flex-1 flex-col gap-4 ${narrow ? "" : "border-l border-line pl-5"}`}>
+            {narrow && (
+              <Button
+                size="xs"
+                variant="subtle"
+                className="self-start"
+                leftSection={<IconArrowLeft size={14} aria-hidden="true" />}
+                onClick={() => setMode({ view: "none" })}
+              >
+                {t("back")}
+              </Button>
+            )}
+            {mode.view === "none" && <Empty>{t("pick")}</Empty>}
+            {mode.view === "item" && (
+              <ItemDetail
+                key={mode.id}
+                id={mode.id}
+                onEdit={() => setMode({ view: "edit", id: mode.id })}
+                onDeleted={() => setMode({ view: "none" })}
+              />
+            )}
+            {mode.view === "new" && (
+              <ItemEditor
+                onDone={(id) => setMode({ view: "item", id })}
+                onCancel={() => setMode({ view: "none" })}
+              />
+            )}
+            {mode.view === "edit" && (
+              <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
+            )}
+          </div>
+        )}
+      </div>
+      <p className="m-0 text-xs text-muted">{t("notice")}</p>
+    </div>
+  );
+}
+
+function EditLoader({ id, onDone }: { id: string; onDone: (id: string) => void }) {
+  const detail = useVaultItem(id);
+  if (!detail.data) return <Loader size="sm" />;
+  return <ItemEditor key={id} item={detail.data.item} onDone={onDone} onCancel={() => onDone(id)} />;
+}
+
+function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpen: () => void }) {
+  const t = useTranslations("vault");
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-current={active ? "true" : undefined}
+      className="flex w-full items-center gap-3 rounded-xl border border-line bg-bg px-3 py-2 text-left hover:bg-surface aria-[current=true]:border-accent aria-[current=true]:bg-surface"
+    >
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line text-accent">
+        <KindIcon kind={item.managed ? "managed" : item.kind} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="truncate text-sm text-ink">{item.name}</span>
+        <span className="truncate text-xs text-muted">
+          {hostOf(item.url) ?? t(`kinds.${item.managed ? "managed" : item.kind}`)}
+        </span>
+      </span>
+      <span className="flex shrink-0 flex-col items-end gap-1">
+        {item.expired ? (
+          <Badge size="xs" color="red" variant="light">
+            {t("badges.expired")}
+          </Badge>
+        ) : (
+          item.rotation_due && (
+            <Badge size="xs" color="yellow" variant="light">
+              {t("badges.rotate")}
+            </Badge>
+          )
+        )}
+        {(item.shared_with_me || item.shares > 0) && (
+          <Badge size="xs" variant="light">
+            {item.shared_with_me ? t("badges.sharedWithMe") : t("badges.shared")}
+          </Badge>
+        )}
+      </span>
+    </button>
+  );
+}

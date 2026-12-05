@@ -770,9 +770,15 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   const runs = dialog.getByRole("list", { name: "Runs" });
   await expect(runs.getByRole("button")).toHaveCount(1);
   await expect(runs).toContainText("Call yourself Vega");
-  await dialog.locator("label").filter({ hasText: /^Failed$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Failed$/ })
+    .click();
   await expect(dialog.getByText("No run matches.")).toBeVisible();
-  await dialog.locator("label").filter({ hasText: /^Done$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Done$/ })
+    .click();
   await runs.getByRole("button").first().click();
   await expect(dialog.getByRole("heading", { name: /Call yourself Vega/ })).toBeVisible();
 
@@ -785,7 +791,10 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/activity-map.png" });
 
-  await dialog.locator("label").filter({ hasText: /^Timeline$/ }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Timeline$/ })
+    .click();
   const timeline = dialog.getByRole("list", { name: "Steps, in order" });
   await expect(timeline).toContainText("rename_agent");
   await page.screenshot({ path: "e2e/.results/activity-timeline.png" });
@@ -793,6 +802,69 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("vault: a login with a generated password, reveal, copy, one-time code, edit, history and delete", async () => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openMenuItem("Vault");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Your vault is empty.", { exact: false })).toBeVisible();
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  const form = dialog.getByRole("form", { name: "New item" });
+  await form.getByRole("textbox", { name: "Name", exact: true }).fill("Example");
+  await form.getByRole("textbox", { name: "Website" }).fill("example.test/login?next=1");
+  await form.getByRole("textbox", { name: "Username" }).fill("ada");
+  await form.getByRole("button", { name: "Generate a strong password" }).click();
+  await expect(form.getByLabel("Password", { exact: true })).toHaveValue(/^.{20}$/);
+  // RFC 6238 test key.
+  await form.getByRole("textbox", { name: "One-time code key" }).fill("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
+  await form.getByRole("button", { name: "Save" }).click();
+
+  await expect(dialog.getByRole("heading", { name: "Example" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /example\.test\/login/ })).toHaveAttribute(
+    "href",
+    "https://example.test/login",
+  );
+  await expect(dialog.getByTestId("vault-field-password")).toHaveText("••••••••");
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(dialog.getByTestId("vault-field-username")).toHaveText("ada");
+  await expect(dialog.getByTestId("vault-field-password")).toHaveText(/^.{20}$/);
+  const password = await dialog.getByTestId("vault-field-password").textContent();
+  await dialog.getByRole("button", { name: "Copy Password" }).click();
+  await expect(page.getByText("Copied.", { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(password);
+  await dialog.getByRole("button", { name: "Show code" }).click();
+  await expect(dialog.getByTestId("vault-code")).toHaveText(/^\d{6}$/);
+  const history = dialog.getByRole("region", { name: "History" });
+  await expect(history).toContainText("Decrypted · copied");
+  await expect(history).toContainText("Decrypted · one-time code");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/vault.png" });
+
+  await dialog.getByRole("button", { name: "Edit" }).click();
+  const edit = dialog.getByRole("form", { name: "Edit item" });
+  await edit.getByRole("textbox", { name: "Name", exact: true }).fill("Example account");
+  await edit.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("heading", { name: "Example account" })).toBeVisible();
+
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Codes$/ })
+    .click();
+  await expect(dialog.getByText("No item matches.")).toBeVisible();
+  await dialog.locator("label").filter({ hasText: /^All$/ }).click();
+  await dialog.getByRole("textbox", { name: "Search the vault" }).fill("exam");
+  await expect(dialog.getByRole("list", { name: "Vault items" }).getByRole("button")).toHaveCount(1);
+
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  page.once("dialog", (d) => void d.accept());
+  await dialog.getByRole("button", { name: "Delete" }).click();
+  await expect(dialog.getByText("Pick an item, or add one.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

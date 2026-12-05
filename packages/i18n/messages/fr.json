@@ -452,7 +452,11 @@
       "read_only": "Ceci ne peut pas être modifié.",
       "before_start": "Doit être après le début.",
       "never": "Cet horaire ne s'exécute jamais.",
-      "quota": "Votre stockage est plein. Videz la corbeille ou supprimez des fichiers pour libérer de la place."
+      "quota": "Votre stockage est plein. Videz la corbeille ou supprimez des fichiers pour libérer de la place.",
+      "invalid_totp": "Ce n’est pas une clé de code à usage unique valide.",
+      "string_required": "Saisissez du texte.",
+      "managed": "Géré ailleurs.",
+      "forbidden": "Vous ne pouvez pas utiliser cet espace."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1536,6 +1540,115 @@
       "fit": "Ajuster la carte",
       "minimap": "Vue d’ensemble",
       "nodeHelp": "Appuyez sur Entrée pour voir les détails de cette étape."
+    }
+  },
+  "vault": {
+    "search": "Rechercher dans le coffre",
+    "filter": "Afficher",
+    "items": "Éléments du coffre",
+    "loading": "Chargement",
+    "new": "Nouveau",
+    "back": "Tous les éléments",
+    "pick": "Choisissez un élément, ou ajoutez-en un.",
+    "gone": "Cet élément n’est plus disponible.",
+    "noMatch": "Aucun élément ne correspond.",
+    "emptyList": "Votre coffre est vide. Ajoutez un identifiant, une clé d’API, une note ou un code à usage unique.",
+    "notice": "Les éléments sont chiffrés au repos. Bragnan les déchiffre sur le serveur pour vous les montrer ou laisser votre agent s’en servir avec votre accord : ce n’est pas du zero-knowledge.",
+    "filters": {
+      "all": "Tous",
+      "login": "Identifiants",
+      "api_key": "Clés",
+      "note": "Notes",
+      "totp": "Codes"
+    },
+    "kinds": {
+      "login": "Identifiant",
+      "api_key": "Clé d’API",
+      "note": "Note sécurisée",
+      "totp": "Code à usage unique",
+      "managed": "Géré par une connexion"
+    },
+    "badges": {
+      "expired": "Expiré",
+      "rotate": "À changer",
+      "shared": "Partagé",
+      "sharedWithMe": "Partagé avec vous"
+    },
+    "fields": {
+      "name": "Nom",
+      "url": "Site web",
+      "username": "Nom d’utilisateur",
+      "password": "Mot de passe",
+      "totp": "Clé de code à usage unique",
+      "notes": "Notes",
+      "key": "Clé",
+      "text": "Note",
+      "secret": "Clé (Base32 ou lien otpauth://)",
+      "code": "Code",
+      "tags": "Étiquettes",
+      "expires": "Expire le",
+      "rotate": "À changer avant le"
+    },
+    "editor": {
+      "new": "Nouvel élément",
+      "edit": "Modifier l’élément",
+      "kind": "Type",
+      "workspace": "Espace",
+      "workspaceHelp": "Un élément peut être partagé avec les membres de son espace.",
+      "keep": "Laissez vide pour garder la valeur actuelle.",
+      "totpHelp": "Facultatif : la clé de configuration ou le lien otpauth:// fourni par le site.",
+      "generate": "Générer un mot de passe robuste",
+      "dropCode": "Retirer le code à usage unique",
+      "save": "Enregistrer"
+    },
+    "show": "Afficher",
+    "hide": "Masquer",
+    "hidesSoon": "Masqué à nouveau dans 30 secondes.",
+    "copy": "Copier",
+    "copyField": "Copier : {field}",
+    "copied": "Copié. Collez-le où vous en avez besoin.",
+    "copyFailed": "Votre navigateur n’a pas autorisé la copie. Affichez la valeur et copiez-la à la main.",
+    "empty": "Rien à copier.",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer « {name} » ? Il ne pourra pas être récupéré.",
+    "expired": "Cet élément a expiré : il n’est plus utilisable. Modifiez-le pour saisir de nouvelles valeurs et une nouvelle date.",
+    "rotate": "Il est temps de le changer : à faire avant le {date}.",
+    "managedHelp": "Ce secret appartient à un fournisseur de modèles ou à une connexion. Gérez-le là-bas ; il n’est jamais affiché ici.",
+    "contents": "Contenu",
+    "sharedBy": "partagé par {name}",
+    "lastUsed": "utilisé {when}",
+    "showCode": "Afficher le code",
+    "codeLeft": "{seconds} secondes restantes",
+    "sharing": {
+      "title": "Partage",
+      "intro": "Les personnes avec qui vous partagez peuvent le voir et le copier, jamais le modifier ni le repartager. Vous pouvez retirer l’accès à tout moment.",
+      "with": "Partager avec",
+      "share": "Partager",
+      "revoke": "Retirer",
+      "nobody": "Personne d’autre n’est dans l’espace de cet élément. Placez-le dans un espace partagé pour le partager.",
+      "everyone": "Partagé avec tout son espace."
+    },
+    "history": {
+      "title": "Historique",
+      "intro": "Chaque fois qu’il a été affiché, copié, utilisé ou modifié, par qui que ce soit.",
+      "mine": "Vos propres accès à cet élément.",
+      "empty": "Aucun accès pour l’instant.",
+      "actions": {
+        "create": "Créé",
+        "reveal": "Déchiffré",
+        "update": "Détails modifiés",
+        "update_fields": "Contenu modifié",
+        "share": "Partagé",
+        "unshare": "Accès retiré",
+        "delete": "Supprimé"
+      },
+      "reasons": {
+        "reveal": "affiché",
+        "copy": "copié",
+        "totp": "code à usage unique",
+        "edit": "modifié"
+      }
     }
   }
 }

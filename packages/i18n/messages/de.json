@@ -452,7 +452,11 @@
       "read_only": "Das kann nicht geändert werden.",
       "before_start": "Muss nach dem Beginn liegen.",
       "never": "Dieser Zeitplan läuft nie.",
-      "quota": "Dein Speicher ist voll. Leere den Papierkorb oder lösche Dateien, um Platz zu schaffen."
+      "quota": "Dein Speicher ist voll. Leere den Papierkorb oder lösche Dateien, um Platz zu schaffen.",
+      "invalid_totp": "Das ist kein gültiger Einmalcode-Schlüssel.",
+      "string_required": "Gib Text ein.",
+      "managed": "Wird woanders verwaltet.",
+      "forbidden": "Du kannst diesen Arbeitsbereich nicht nutzen."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -1536,6 +1540,115 @@
       "fit": "Karte einpassen",
       "minimap": "Übersicht",
       "nodeHelp": "Drücke Enter, um die Details dieses Schritts zu sehen."
+    }
+  },
+  "vault": {
+    "search": "Tresor durchsuchen",
+    "filter": "Anzeigen",
+    "items": "Tresoreinträge",
+    "loading": "Wird geladen",
+    "new": "Neu",
+    "back": "Alle Einträge",
+    "pick": "Wähle einen Eintrag oder füge einen hinzu.",
+    "gone": "Dieser Eintrag ist nicht mehr verfügbar.",
+    "noMatch": "Kein Eintrag passt.",
+    "emptyList": "Dein Tresor ist leer. Füge ein Login, einen API-Schlüssel, eine Notiz oder einen Einmalcode hinzu.",
+    "notice": "Einträge sind im Ruhezustand verschlüsselt. Bragnan entschlüsselt sie auf dem Server, um sie dir zu zeigen oder deinen Agenten sie mit deiner Erlaubnis nutzen zu lassen: Es ist kein Zero-Knowledge.",
+    "filters": {
+      "all": "Alle",
+      "login": "Logins",
+      "api_key": "Schlüssel",
+      "note": "Notizen",
+      "totp": "Codes"
+    },
+    "kinds": {
+      "login": "Login",
+      "api_key": "API-Schlüssel",
+      "note": "Sichere Notiz",
+      "totp": "Einmalcode",
+      "managed": "Von einer Verbindung verwaltet"
+    },
+    "badges": {
+      "expired": "Abgelaufen",
+      "rotate": "Erneuern",
+      "shared": "Geteilt",
+      "sharedWithMe": "Mit dir geteilt"
+    },
+    "fields": {
+      "name": "Name",
+      "url": "Website",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "totp": "Einmalcode-Schlüssel",
+      "notes": "Notizen",
+      "key": "Schlüssel",
+      "text": "Notiz",
+      "secret": "Schlüssel (Base32 oder otpauth://-Link)",
+      "code": "Code",
+      "tags": "Schlagwörter",
+      "expires": "Läuft ab am",
+      "rotate": "Erneuern bis"
+    },
+    "editor": {
+      "new": "Neuer Eintrag",
+      "edit": "Eintrag bearbeiten",
+      "kind": "Art",
+      "workspace": "Arbeitsbereich",
+      "workspaceHelp": "Einträge können mit Mitgliedern ihres Arbeitsbereichs geteilt werden.",
+      "keep": "Leer lassen, um den aktuellen Wert zu behalten.",
+      "totpHelp": "Optional: der Einrichtungsschlüssel oder otpauth://-Link der Website.",
+      "generate": "Starkes Passwort erzeugen",
+      "dropCode": "Einmalcode entfernen",
+      "save": "Speichern"
+    },
+    "show": "Anzeigen",
+    "hide": "Verbergen",
+    "hidesSoon": "In 30 Sekunden wieder verborgen.",
+    "copy": "Kopieren",
+    "copyField": "{field} kopieren",
+    "copied": "Kopiert. Füge es ein, wo du es brauchst.",
+    "copyFailed": "Dein Browser hat das Kopieren nicht erlaubt. Zeige den Wert an und kopiere ihn von Hand.",
+    "empty": "Nichts zu kopieren.",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "confirmDelete": "„{name}“ löschen? Es kann nicht wiederhergestellt werden.",
+    "expired": "Dieser Eintrag ist abgelaufen und nicht mehr nutzbar. Bearbeite ihn, um neue Werte und ein neues Datum einzugeben.",
+    "rotate": "Zeit zum Ändern: Erneuerung fällig bis {date}.",
+    "managedHelp": "Dieses Geheimnis gehört zu einem Modellanbieter oder einer Verbindung. Verwalte es dort; es wird hier nie angezeigt.",
+    "contents": "Inhalt",
+    "sharedBy": "geteilt von {name}",
+    "lastUsed": "genutzt {when}",
+    "showCode": "Code anzeigen",
+    "codeLeft": "Noch {seconds} Sekunden",
+    "sharing": {
+      "title": "Teilen",
+      "intro": "Personen, mit denen du teilst, können ihn sehen und kopieren, aber nie ändern oder weiterteilen. Du kannst den Zugriff jederzeit entziehen.",
+      "with": "Teilen mit",
+      "share": "Teilen",
+      "revoke": "Entziehen",
+      "nobody": "Niemand sonst ist im Arbeitsbereich dieses Eintrags. Lege ihn in einen gemeinsamen Arbeitsbereich, um ihn zu teilen.",
+      "everyone": "Mit allen im Arbeitsbereich geteilt."
+    },
+    "history": {
+      "title": "Verlauf",
+      "intro": "Jedes Anzeigen, Kopieren, Nutzen oder Ändern, durch wen auch immer.",
+      "mine": "Deine eigenen Zugriffe auf diesen Eintrag.",
+      "empty": "Noch keine Zugriffe.",
+      "actions": {
+        "create": "Erstellt",
+        "reveal": "Entschlüsselt",
+        "update": "Details geändert",
+        "update_fields": "Inhalt geändert",
+        "share": "Geteilt",
+        "unshare": "Zugriff entzogen",
+        "delete": "Gelöscht"
+      },
+      "reasons": {
+        "reveal": "angezeigt",
+        "copy": "kopiert",
+        "totp": "Einmalcode",
+        "edit": "bearbeitet"
+      }
     }
   }
 }

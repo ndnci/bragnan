@@ -14,6 +14,7 @@ const TasksPanel = dynamic(() => import("./TasksPanel"));
 const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
 const FilesPanel = dynamic(() => import("./FilesPanel"));
 const ActivityPanel = dynamic(() => import("./ActivityPanel"));
+const VaultPanel = dynamic(() => import("./VaultPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
@@ -22,6 +23,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   automations: AutomationsPanel,
   files: FilesPanel,
   activity: ActivityPanel,
+  vault: VaultPanel,
 };
 
 export function PanelHost() {

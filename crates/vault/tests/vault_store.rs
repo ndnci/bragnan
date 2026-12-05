@@ -204,6 +204,24 @@ async fn isolation_and_read_only_sharing() {
     assert!(store::delete(&mut tx, bob.scope, team).await.is_err());
     tx.rollback().await.unwrap();
 
+    // Bob copies it; Alice sees it in the item's history, Bob sees only his own accesses.
+    let mut tx = db.scoped(bob.scope).await.unwrap();
+    store::reveal(&mut tx, &env, bob.scope, team, "user.copy")
+        .await
+        .unwrap();
+    let as_bob = bragnan_vault::items::get(&mut tx, team).await.unwrap();
+    assert!(as_bob.shared_with_me);
+    let mine = bragnan_vault::items::history(&mut tx, team).await.unwrap();
+    assert!(mine.iter().all(|h| h.reason.as_deref() == Some("user.copy")));
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(alice.scope).await.unwrap();
+    let history = bragnan_vault::items::history(&mut tx, team).await.unwrap();
+    assert!(history.iter().any(|h| h.action == "vault.reveal"
+        && h.reason.as_deref() == Some("user.copy")
+        && h.actor_name.is_some()));
+    assert!(history.iter().any(|h| h.action == "vault.create"));
+    tx.commit().await.unwrap();
+
     // Revoking the share removes access.
     let mut tx = db.scoped(alice.scope).await.unwrap();
     store::unshare(&mut tx, alice.scope, team, bob.scope.user_id)

@@ -46,6 +46,23 @@ pub fn router(state: AppState) -> Router {
         .route("/workspaces", post(routes::workspaces::create))
         .route("/runs", post(routes::runs::create).get(routes::runs::list))
         .route("/activity/runs", get(routes::activity::list))
+        .route(
+            "/vault/items",
+            get(routes::vault::list).post(routes::vault::create),
+        )
+        .route(
+            "/vault/items/{id}",
+            get(routes::vault::get)
+                .patch(routes::vault::update)
+                .delete(routes::vault::delete),
+        )
+        .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
+        .route("/vault/items/{id}/code", post(routes::vault::code))
+        .route("/vault/items/{id}/shares", post(routes::vault::share))
+        .route(
+            "/vault/items/{id}/shares/{user_id}",
+            delete(routes::vault::unshare),
+        )
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))

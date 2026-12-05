@@ -1,0 +1,385 @@
+"use client";
+
+import { ActionIcon, Badge, Button, Loader, RingProgress, Select, Tooltip } from "@mantine/core";
+import { IconCopy, IconExternalLink, IconEye, IconEyeOff, IconPencil, IconTrash } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import {
+  useDeleteVaultItem,
+  useRevealVaultItem,
+  useShareVaultItem,
+  useUnshareVaultItem,
+  useVaultCode,
+  useVaultItem,
+  type VaultKind,
+} from "@/lib/api";
+import { Card, Empty, useNotify } from "../ui";
+import { kindFields } from "./kinds";
+
+/** Copies text, telling the person whether it worked (the browser may refuse). */
+function useCopy() {
+  const t = useTranslations("vault");
+  const notify = useNotify();
+  return async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      notify.saved(t("copied"));
+    } catch {
+      notify.warn(t("copyFailed"));
+    }
+  };
+}
+
+/** How long revealed values stay on screen. */
+const SHOW_FOR_MS = 30_000;
+
+export function ItemDetail({
+  id,
+  onEdit,
+  onDeleted,
+}: {
+  id: string;
+  onEdit: () => void;
+  onDeleted: () => void;
+}) {
+  const t = useTranslations("vault");
+  const format = useFormatter();
+  const notify = useNotify();
+  const toClipboard = useCopy();
+  const detail = useVaultItem(id);
+  const reveal = useRevealVaultItem();
+  const remove = useDeleteVaultItem();
+  const [shown, setShown] = useState<Record<string, unknown> | null>(null);
+
+  // Revealed values disappear on their own.
+  useEffect(() => {
+    if (!shown) return;
+    const timer = setTimeout(() => setShown(null), SHOW_FOR_MS);
+    return () => clearTimeout(timer);
+  }, [shown]);
+
+  if (detail.isLoading) return <Loader size="sm" aria-label={t("loading")} />;
+  if (!detail.data) return <Empty>{t("gone")}</Empty>;
+  const { item, shares, candidates, history } = detail.data;
+  const owner = !item.shared_with_me;
+  const fields = item.managed ? [] : (kindFields[item.kind as VaultKind] ?? []);
+
+  const copy = (key: string) =>
+    reveal.mutate(
+      { id, purpose: "copy" },
+      {
+        onSuccess: async (r) => {
+          const value = r.fields[key];
+          if (typeof value !== "string") return notify.warn(t("empty"));
+          await toClipboard(value);
+        },
+        onError: notify.error,
+      },
+    );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="m-0 break-words text-[15px] font-semibold">{item.name}</h3>
+          <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>
+            {item.shared_with_me && <span>· {t("sharedBy", { name: item.owner_name ?? "?" })}</span>}
+            {item.last_used_at && (
+              <span>· {t("lastUsed", { when: format.relativeTime(new Date(item.last_used_at)) })}</span>
+            )}
+          </p>
+          {item.url && (
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex items-center gap-1 text-xs text-accent"
+            >
+              {item.url}
+              <IconExternalLink size={12} aria-hidden="true" />
+            </a>
+          )}
+          {item.tags.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {item.tags.map((tag) => (
+                <Badge key={tag} size="xs" variant="light">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
+        {owner && !item.managed && (
+          <div className="flex gap-2">
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconPencil size={14} aria-hidden="true" />}
+              onClick={onEdit}
+            >
+              {t("edit")}
+            </Button>
+            <Button
+              size="xs"
+              variant="light"
+              color="red"
+              leftSection={<IconTrash size={14} aria-hidden="true" />}
+              loading={remove.isPending}
+              onClick={() => {
+                if (window.confirm(t("confirmDelete", { name: item.name })))
+                  remove.mutate(id, { onSuccess: onDeleted, onError: notify.error });
+              }}
+            >
+              {t("delete")}
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {item.expired && (
+        <p className="m-0 rounded-xl border border-line px-3 py-2 text-xs" style={{ color: "var(--danger)" }}>
+          {t("expired")}
+        </p>
+      )}
+      {!item.expired && item.rotation_due && item.rotate_after && (
+        <p className="m-0 rounded-xl border border-line px-3 py-2 text-xs" style={{ color: "var(--warn)" }}>
+          {t("rotate", { date: format.dateTime(new Date(item.rotate_after), { dateStyle: "medium" }) })}
+        </p>
+      )}
+
+      {item.managed ? (
+        <Empty>{t("managedHelp")}</Empty>
+      ) : (
+        <Card
+          id="vault-fields"
+          title={t("contents")}
+          actions={
+            !item.expired && (
+              <Button
+                size="xs"
+                variant="default"
+                leftSection={
+                  shown ? (
+                    <IconEyeOff size={14} aria-hidden="true" />
+                  ) : (
+                    <IconEye size={14} aria-hidden="true" />
+                  )
+                }
+                loading={reveal.isPending && !shown}
+                onClick={() =>
+                  shown
+                    ? setShown(null)
+                    : reveal.mutate(
+                        { id, purpose: "reveal" },
+                        { onSuccess: (r) => setShown(r.fields), onError: notify.error },
+                      )
+                }
+              >
+                {shown ? t("hide") : t("show")}
+              </Button>
+            )
+          }
+        >
+          <dl className="m-0 flex flex-col gap-3">
+            {fields.map((f) => {
+              const value = shown?.[f.key];
+              return (
+                <div key={f.key} className="grid grid-cols-[110px_1fr] items-start gap-3">
+                  <dt className="pt-1 text-xs text-muted">{t(`fields.${f.key}`)}</dt>
+                  <dd className="m-0 flex min-w-0 items-start justify-between gap-3">
+                    <span
+                      className={`min-w-0 break-words pt-1 text-sm ${f.multiline ? "whitespace-pre-wrap" : "font-mono"}`}
+                      data-testid={`vault-field-${f.key}`}
+                    >
+                      {shown ? (typeof value === "string" ? value : "—") : "••••••••"}
+                    </span>
+                    {!f.multiline && !item.expired && (
+                      <Tooltip label={t("copy")}>
+                        <ActionIcon
+                          variant="subtle"
+                          size="sm"
+                          aria-label={t("copyField", { field: t(`fields.${f.key}`) })}
+                          onClick={() => copy(f.key)}
+                        >
+                          <IconCopy size={14} aria-hidden="true" />
+                        </ActionIcon>
+                      </Tooltip>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+            {item.has_totp && !item.expired && <OneTimeCode id={id} />}
+          </dl>
+          {shown && <p className="m-0 text-xs text-muted">{t("hidesSoon")}</p>}
+        </Card>
+      )}
+
+      {owner && !item.managed && <Shares id={id} shares={shares} candidates={candidates} />}
+
+      <Card
+        id="vault-history"
+        title={t("history.title")}
+        intro={owner ? t("history.intro") : t("history.mine")}
+      >
+        {history.length === 0 ? (
+          <Empty>{t("history.empty")}</Empty>
+        ) : (
+          <ol className="m-0 flex list-none flex-col gap-2 p-0 text-xs">
+            {history.map((h, i) => (
+              <li key={i} className="flex flex-wrap justify-between gap-2">
+                <span>
+                  {t(`history.actions.${h.action.replace("vault.", "")}`)}
+                  {h.reason?.startsWith("user.")
+                    ? ` · ${t(`history.reasons.${h.reason.slice(5)}`)}`
+                    : h.reason
+                      ? ` · ${h.reason}`
+                      : ""}
+                  {h.actor_name ? ` · ${h.actor_name}` : ""}
+                </span>
+                <time className="text-muted" dateTime={h.created_at}>
+                  {format.dateTime(new Date(h.created_at), { dateStyle: "medium", timeStyle: "short" })}
+                </time>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+function OneTimeCode({ id }: { id: string }) {
+  const t = useTranslations("vault");
+  const notify = useNotify();
+  const code = useVaultCode();
+  const toClipboard = useCopy();
+  const [state, setState] = useState<{ code: string; until: number; period: number } | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!state) return;
+    const timer = setInterval(() => {
+      const n = Date.now();
+      setNow(n);
+      if (n >= state.until) setState(null);
+    }, 500);
+    return () => clearInterval(timer);
+  }, [state]);
+
+  const left = state ? Math.max(0, Math.ceil((state.until - now) / 1000)) : 0;
+  return (
+    <div className="grid grid-cols-[110px_1fr] items-center gap-3">
+      <dt className="text-xs text-muted">{t("fields.code")}</dt>
+      <dd className="m-0 flex items-center gap-3">
+        {state ? (
+          <>
+            <span className="font-mono text-lg tracking-[0.2em]" data-testid="vault-code">
+              {state.code}
+            </span>
+            <RingProgress
+              size={28}
+              thickness={3}
+              sections={[{ value: (left / state.period) * 100, color: "var(--accent)" }]}
+              aria-label={t("codeLeft", { seconds: left })}
+            />
+          </>
+        ) : (
+          <Button
+            size="xs"
+            variant="default"
+            loading={code.isPending}
+            onClick={() =>
+              code.mutate(id, {
+                onSuccess: (c) => {
+                  setNow(Date.now());
+                  setState({ code: c.code, until: Date.now() + c.remaining * 1000, period: c.period });
+                },
+                onError: notify.error,
+              })
+            }
+          >
+            {t("showCode")}
+          </Button>
+        )}
+        {state && (
+          <Tooltip label={t("copy")}>
+            <ActionIcon
+              variant="subtle"
+              size="sm"
+              className="ml-auto"
+              aria-label={t("copyField", { field: t("fields.code") })}
+              onClick={() => void toClipboard(state.code)}
+            >
+              <IconCopy size={14} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        )}
+      </dd>
+    </div>
+  );
+}
+
+function Shares({
+  id,
+  shares,
+  candidates,
+}: {
+  id: string;
+  shares: { user_id: string; display_name: string }[];
+  candidates: { user_id: string; display_name: string }[];
+}) {
+  const t = useTranslations("vault");
+  const notify = useNotify();
+  const share = useShareVaultItem();
+  const unshare = useUnshareVaultItem();
+  const [who, setWho] = useState<string | null>(null);
+
+  return (
+    <Card id="vault-shares" title={t("sharing.title")} intro={t("sharing.intro")}>
+      {shares.length > 0 && (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {shares.map((s) => (
+            <li key={s.user_id} className="flex items-center justify-between gap-2 text-sm">
+              {s.display_name}
+              <Button
+                size="xs"
+                variant="subtle"
+                color="red"
+                onClick={() => unshare.mutate({ id, user_id: s.user_id }, { onError: notify.error })}
+              >
+                {t("sharing.revoke")}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {candidates.length === 0 ? (
+        <Empty>{shares.length > 0 ? t("sharing.everyone") : t("sharing.nobody")}</Empty>
+      ) : (
+        <div className="flex flex-wrap items-end gap-2">
+          <Select
+            size="xs"
+            className="min-w-[200px] flex-1"
+            label={t("sharing.with")}
+            data={candidates.map((c) => ({ value: c.user_id, label: c.display_name }))}
+            value={who}
+            onChange={setWho}
+          />
+          <Button
+            size="xs"
+            disabled={!who}
+            loading={share.isPending}
+            onClick={() =>
+              who &&
+              share.mutate({ id, user_id: who }, { onSuccess: () => setWho(null), onError: notify.error })
+            }
+          >
+            {t("sharing.share")}
+          </Button>
+        </div>
+      )}
+    </Card>
+  );
+}

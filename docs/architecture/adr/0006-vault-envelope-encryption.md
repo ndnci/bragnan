@@ -21,3 +21,24 @@ Status: Accepted · Date: 2026-12-04
 - AAD = tenant id ‖ record id ‖ purpose ‖ key version ‖ part (`data`/`dek`). Because the version is bound,
   rotation re-encrypts the data (plaintext only in zeroized buffers), not just the DEK.
 - Clear-text `metadata` is refused if the redaction rules detect a credential-like key.
+
+## Items people manage (V-002, W-009)
+- Kinds and their encrypted fields are fixed: `login` (`username`, `password`, `totp`, `notes`),
+  `api_key` (`key`, `notes`), `note` (`text`), `totp` (`secret`, `notes`). Unknown fields and
+  non-string values are refused; empty values are dropped. Provider keys and connector tokens are
+  listed for transparency but only managed (and never revealed) by their own screens.
+- Clear metadata is limited to the site address (http(s) only, stripped of credentials, query and
+  fragment) and a `two_factor` flag. Names and tags stay in clear for search.
+- `POST /vault/items/{id}/reveal` decrypts for the owner or someone it was shared with, with a
+  purpose (`reveal` or `copy`) recorded in the audit log. Expired items are not decrypted; editing
+  one replaces its fields entirely.
+- One-time codes (RFC 6238; SHA-1/256/512, 6–8 digits, 10–120 s) are computed on the server by
+  `POST /vault/items/{id}/code`: the key never reaches the browser. Each code request is audited.
+- Edits merge field changes into the decrypted item (an empty string removes a field), so the
+  interface never needs to show a value to change another one.
+- Sharing is read-only and limited to members of the item's workspace. The owner reads every audit
+  entry about their items (policy `audit_read_owned_secret`), so they see who revealed or copied a
+  shared item; others see only their own accesses.
+- The interface masks values, hides revealed ones after 30 s, generates passwords with the
+  platform CSPRNG (no look-alike characters, every class present, no modulo bias) and states
+  plainly that the server can decrypt items: Bragnan is not zero-knowledge.
