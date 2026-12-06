@@ -1,4 +1,5 @@
-//! Small in-memory fixed-window rate limiter for sensitive endpoints (login, bootstrap).
+//! Small in-memory fixed-window rate limiter: sensitive endpoints (login, bootstrap) and the
+//! general per-address API limit.
 //! Single-process by design; multi-replica deployments put a proxy limiter in front (documented).
 
 use std::{

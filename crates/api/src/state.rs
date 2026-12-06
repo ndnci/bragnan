@@ -16,6 +16,8 @@ pub struct AppState {
     pub db: Db,
     pub queue: Queue,
     pub auth_limiter: Arc<RateLimiter>,
+    /// Every API request, per client address (`BRAGNAN_API_RATE_LIMIT`); `None` when off.
+    pub api_limiter: Option<Arc<RateLimiter>>,
     /// Live run notifications (one LISTEN connection per process).
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
@@ -56,6 +58,8 @@ impl AppState {
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            api_limiter: (cfg.api_rate_limit > 0)
+                .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
             cfg: Arc::new(cfg),
         }
     }

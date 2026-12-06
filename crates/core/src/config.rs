@@ -78,6 +78,8 @@ pub struct Config {
     pub metrics_enabled: bool,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
+    /// Requests per minute that one client address may make to the API; 0 turns the limit off.
+    pub api_rate_limit: u32,
     /// Lifetime of web sessions.
     pub session_ttl: time::Duration,
     /// How long a paired device (mobile, extension, CLI) may stay unused before it must sign in
@@ -203,6 +205,7 @@ impl Config {
         };
         let metrics_enabled = parse_or(&get, "BRAGNAN_METRICS_ENABLED", false)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
+        let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
         let bootstrap_minutes: i64 = parse_or(&get, "BRAGNAN_BOOTSTRAP_TTL_MINUTES", 60)?;
@@ -256,6 +259,7 @@ impl Config {
             log_format,
             metrics_enabled,
             trust_proxy_headers,
+            api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),

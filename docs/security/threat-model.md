@@ -1,6 +1,6 @@
 # Threat model
 
-Version 1 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 2 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -123,6 +123,17 @@ bypasses row-level security. These paths are named and audited.
 - Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`. **Planned (X-006, F-011):**
   automated scans in CI (`cargo-deny`, `npm audit`, an SBOM, image scans, secret scans).
 
+### Cross-site scripting
+
+- Every page carries a Content-Security-Policy with a fresh nonce per request: only scripts that
+  carry it run (`apps/web/src/proxy.ts`). Objects, other origins and framing are refused. API
+  responses have `default-src 'none'`.
+- React escapes all text it renders. File contents are never rendered by the app; they are served
+  by the API under their own sandboxed policy.
+
+**Residual:** styles allow `'unsafe-inline'`, because the UI library sets CSS variables through
+style attributes. A style injection could change how a page looks, but it cannot run code.
+
 ### Stolen session or device
 
 - Session and refresh tokens are stored hashed. Web cookies are `HttpOnly`, `Secure` in
@@ -141,7 +152,11 @@ allows without approval.
   stop runs (ADR-0010).
 - Stop rules bound every run. Request sizes are limited. Sign-in endpoints are rate limited.
 
-**Residual:** there is no general per-user API rate limit yet (X-005).
+- Every API request counts against a per-address limit (`BRAGNAN_API_RATE_LIMIT`, 1200 a minute by
+  default), on top of the stricter sign-in limits.
+
+**Residual:** limits are per process and per address. Behind a reverse proxy the real address is
+only known with `BRAGNAN_TRUST_PROXY_HEADERS=true`; without it, all clients share one limit.
 
 ### Replay
 
@@ -161,8 +176,6 @@ allows without approval.
 
 | Gap | Plan item |
 |---|---|
-| The web app sends security headers but no Content-Security-Policy yet | X-005 |
-| No general API rate limit beyond sign-in and a few public endpoints | X-005 |
 | No automated dependency, image or secret scanning yet | X-006, F-011 |
 | No adversarial test suite yet (prompt injection, escalation, quotas, leaks) | X-004 |
 | No independent security audit | — |

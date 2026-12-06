@@ -15,6 +15,10 @@ let page: Page;
 test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext({ permissions: ["notifications"] })).newPage();
   page.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
+  // Anything the Content-Security-Policy blocks is a bug: either an injection or a missing source.
+  page.on("console", (m) => {
+    if (m.type() === "error" && /Content Security Policy/i.test(m.text())) pageErrors.push(m.text());
+  });
 });
 
 // Any uncaught client error fails the story, even when the UI happens to recover.
@@ -35,6 +39,20 @@ test("first run: setup link creates the administrator", async () => {
   await page.getByRole("textbox", { name: "Name your agent", exact: true }).fill("Nova");
   await page.getByRole("button", { name: "Create my instance" }).click();
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
+});
+
+test("pages carry a nonce-based Content-Security-Policy", async () => {
+  const res = await page.request.get("/login");
+  const csp = res.headers()["content-security-policy"] ?? "";
+  expect(csp).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+' 'strict-dynamic'/);
+  expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).toContain("object-src 'none'");
+  expect(csp).not.toContain("unsafe-eval");
+  const nonce = /'nonce-([^']+)'/.exec(csp)?.[1];
+  expect(await res.text()).toContain(`nonce="${nonce}"`);
+  // A fresh nonce for every page.
+  const again = (await page.request.get("/login")).headers()["content-security-policy"];
+  expect(again).not.toBe(csp);
 });
 
 test("presence screen: sphere, status, composer, guide", async () => {

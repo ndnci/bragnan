@@ -11,9 +11,9 @@ use std::time::Duration;
 
 use axum::{
     Router,
-    extract::Request,
+    extract::{Request, State},
     middleware::{self, Next},
-    response::Response,
+    response::{IntoResponse, Response},
     routing::{delete, get, post},
 };
 use http::{HeaderName, HeaderValue, header};
@@ -447,7 +447,10 @@ pub fn router(state: AppState) -> Router {
         .route("/readyz", get(routes::health::readiness))
         .route("/.well-known/bragnan", get(routes::pairing::discovery))
         .route("/api/openapi.json", get(openapi::serve))
-        .nest("/api/v1", api)
+        .nest(
+            "/api/v1",
+            api.layer(middleware::from_fn_with_state(state.clone(), api_rate_limit)),
+        )
         .layer(middleware::from_fn(move |req, next| security_headers(req, next, hsts)))
         .layer(
             ServiceBuilder::new()
@@ -466,6 +469,28 @@ pub fn router(state: AppState) -> Router {
                 .layer(PropagateRequestIdLayer::new(REQUEST_ID)),
         )
         .with_state(state)
+}
+
+/// Refuses a client address that makes more than `BRAGNAN_API_RATE_LIMIT` requests a minute.
+async fn api_rate_limit(
+    State(state): State<AppState>,
+    auth::ClientMeta(meta): auth::ClientMeta,
+    req: Request,
+    next: Next,
+) -> Response {
+    if let Some(limiter) = &state.api_limiter
+        && !limiter.check(meta.ip.as_deref().unwrap_or("unknown"))
+    {
+        let mut res = error::ApiError::from(bragnan_core::Error::new(
+            bragnan_core::ErrorKind::RateLimited,
+            "Too many requests. Try again in a minute.",
+        ))
+        .into_response();
+        res.headers_mut()
+            .insert(header::RETRY_AFTER, HeaderValue::from_static("60"));
+        return res;
+    }
+    next.run(req).await
 }
 
 /// Conservative security headers for a JSON API (the web app sets its own CSP).

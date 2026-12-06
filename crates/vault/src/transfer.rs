@@ -998,6 +998,23 @@ mod tests {
     }
 
     #[test]
+    fn zip_bombs_are_refused() {
+        // 60 MiB of zeros deflate to a few dozen KiB: small enough to upload, too large to inflate.
+        let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        let opts = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Deflated)
+            .large_file(true);
+        w.start_file("export.data", opts).unwrap();
+        let block = vec![0u8; 1024 * 1024];
+        for _ in 0..60 {
+            w.write_all(&block).unwrap();
+        }
+        let bomb = w.finish().unwrap().into_inner();
+        assert!(bomb.len() < MAX_FILE);
+        assert_eq!(parse(&bomb, None).err().unwrap().fields[0].code, "too_large");
+    }
+
+    #[test]
     fn archives_from_1password_and_proton() {
         let data = json!({ "accounts": [{ "vaults": [{ "attrs": { "name": "Private" }, "items": [
             { "categoryUuid": "001", "overview": { "title": "Git", "url": "https://git.example.test" },

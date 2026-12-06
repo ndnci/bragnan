@@ -1,0 +1,51 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * Content-Security-Policy for every page, with a fresh nonce per request: only scripts that carry
+ * it (Next.js's own, and the colour-scheme script) run, so injected markup cannot run code.
+ * Styles allow inline: Mantine sets CSS variables through style attributes, which nonces cannot
+ * cover. The API sets its own, stricter policy on its responses.
+ */
+export function proxy(request: NextRequest) {
+  const nonce = btoa(crypto.randomUUID());
+  const dev = process.env.NODE_ENV === "development";
+  const csp = [
+    "default-src 'self'",
+    // React needs eval in development only, to rebuild server error stacks.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' blob: data:",
+    "media-src 'self' blob:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    // File previews come from the API on the same origin.
+    "frame-src 'self'",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("content-security-policy", csp);
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("content-security-policy", csp);
+  return response;
+}
+
+export const config = {
+  matcher: [
+    {
+      // Pages only: not the API, static assets, the service worker or probes.
+      source:
+        "/((?!api|_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|healthz|readyz|\\.well-known).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+  ],
+};
