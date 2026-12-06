@@ -581,6 +581,30 @@ export function useRemovePasskey() {
   });
 }
 
+// ── API tokens (C-004) ───────────────────────────────────────────────────────
+
+export const apiTokenKeys = { list: ["api-tokens"] as const };
+
+export function useApiTokens() {
+  return useQuery({ queryKey: apiTokenKeys.list, queryFn: () => unwrap(api.GET("/api/v1/me/tokens")) });
+}
+
+export function useCreateApiToken() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["CreateApiTokenRequest"]) => unwrap(api.POST("/api/v1/me/tokens", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: apiTokenKeys.list }),
+  });
+}
+
+export function useRevokeApiToken() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/tokens/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: apiTokenKeys.list }),
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };

@@ -40,6 +40,16 @@ impl Handler for Purge {
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?
                 .rows_affected();
+            // API tokens, like sessions: kept a while after they stop working, for review.
+            let api_tokens = sqlx::query(
+                "DELETE FROM api_tokens WHERE (revoked_at IS NOT NULL OR expires_at < now())
+                   AND coalesce(revoked_at, expires_at) < now() - make_interval(days => $1)",
+            )
+            .bind(SESSION_RETENTION_DAYS)
+            .execute(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?
+            .rows_affected();
             let jobs = sqlx::query(
                 "DELETE FROM jobs WHERE status IN ('succeeded', 'cancelled')
                    AND finished_at < now() - make_interval(days => $1)",
@@ -77,6 +87,7 @@ impl Handler for Purge {
             tracing::info!(
                 sessions,
                 tokens,
+                api_tokens,
                 jobs,
                 holds,
                 ephemeral,

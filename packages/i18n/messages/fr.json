@@ -1905,5 +1905,33 @@
     "added": "Clé d’accès ajoutée.",
     "cancelled": "La clé d’accès n’a pas été créée : la fenêtre du navigateur a été fermée ou a expiré.",
     "unsupported": "Ce navigateur ne prend pas en charge les clés d’accès."
+  },
+  "apiTokens": {
+    "title": "Jetons d’API",
+    "intro": "Permettez à un script ou à un autre programme d’utiliser Bragnan en votre nom. Un jeton n’accède jamais à la sécurité de votre compte, à votre coffre ni à l’administration.",
+    "list": "Vos jetons d’API",
+    "none": "Aucun jeton d’API.",
+    "accessRead": "Lecture seule",
+    "accessFull": "Lecture et modification",
+    "accessReadHelp": "Il peut consulter, jamais modifier.",
+    "accessFullHelp": "Il peut créer et modifier, comme vous dans l’application.",
+    "expires": "expire le {date}",
+    "lastUsed": "utilisé le {date}",
+    "revoke": "Révoquer",
+    "revokeNamed": "Révoquer le jeton d’API {name}",
+    "revoked": "Jeton révoqué.",
+    "create": "Créer un jeton d’API",
+    "createShort": "Créer le jeton",
+    "name": "Nom",
+    "nameHelp": "Ce qui l’utilisera, par exemple « Script de sauvegarde ».",
+    "access": "Accès",
+    "lifetime": "Expire après",
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "password": "Votre mot de passe Bragnan",
+    "createdTitle": "Jeton « {name} » créé",
+    "createdHelp": "Copiez-le maintenant : il n’est affiché qu’une fois. Envoyez-le comme « Authorization: Bearer <jeton> ».",
+    "copy": "Copier",
+    "copied": "Copié",
+    "done": "Terminé"
   }
 }

@@ -1905,5 +1905,33 @@
     "added": "Passkey hinzugefügt.",
     "cancelled": "Der Passkey wurde nicht erstellt. Das Browserfenster wurde geschlossen oder ist abgelaufen.",
     "unsupported": "Dieser Browser unterstützt keine Passkeys."
+  },
+  "apiTokens": {
+    "title": "API-Token",
+    "intro": "Lass ein Skript oder ein anderes Programm Bragnan in deinem Namen nutzen. Ein Token erreicht nie deine Kontosicherheit, deinen Tresor oder die Verwaltung.",
+    "list": "Deine API-Token",
+    "none": "Keine API-Token.",
+    "accessRead": "Nur lesen",
+    "accessFull": "Lesen und ändern",
+    "accessReadHelp": "Es kann nachsehen, aber nichts ändern.",
+    "accessFullHelp": "Es kann erstellen und ändern, wie du in der App.",
+    "expires": "läuft ab am {date}",
+    "lastUsed": "zuletzt verwendet am {date}",
+    "revoke": "Widerrufen",
+    "revokeNamed": "API-Token {name} widerrufen",
+    "revoked": "Token widerrufen.",
+    "create": "API-Token erstellen",
+    "createShort": "Token erstellen",
+    "name": "Name",
+    "nameHelp": "Was es verwendet, z. B. „Backup-Skript“.",
+    "access": "Zugriff",
+    "lifetime": "Läuft ab nach",
+    "days": "{count, plural, one {# Tag} other {# Tagen}}",
+    "password": "Dein Bragnan-Passwort",
+    "createdTitle": "Token „{name}“ erstellt",
+    "createdHelp": "Kopiere es jetzt: Es wird nur einmal angezeigt. Sende es als „Authorization: Bearer <Token>“.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "done": "Fertig"
   }
 }

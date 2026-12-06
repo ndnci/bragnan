@@ -1,5 +1,6 @@
 //! Request authentication: session cookie (web, with CSRF double-submit) or bearer token
-//! (mobile, extension, CLI). Unsafe methods authenticated by cookie must carry `x-csrf-token`.
+//! (mobile, extension, CLI, or an API token `bgk_…`). Unsafe methods authenticated by cookie must
+//! carry `x-csrf-token`.
 
 use std::net::SocketAddr;
 
@@ -9,7 +10,7 @@ use axum::{
 };
 use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
 use bragnan_core::{Error, ErrorKind, token};
-use bragnan_identity::{AuthContext, IssuedSession, SessionMeta};
+use bragnan_identity::{AuthContext, IssuedSession, SessionMeta, api_tokens};
 use http::{Method, header};
 
 use crate::{error::ApiError, state::AppState};
@@ -17,6 +18,36 @@ use crate::{error::ApiError, state::AppState};
 pub const SESSION_COOKIE: &str = "bragnan_session";
 pub const CSRF_COOKIE: &str = "bragnan_csrf";
 pub const CSRF_HEADER: &str = "x-csrf-token";
+
+/// Where API tokens are refused: account security, sign-in, the vault and administration. These
+/// need the person themselves (web app or a paired device), so a leaked token cannot lock them
+/// out, read their secrets or take over the instance.
+const TOKEN_FORBIDDEN: &[&str] = &[
+    "/auth/",
+    "/me/two-factor",
+    "/me/passkeys",
+    "/me/identities",
+    "/me/pairings",
+    "/me/tokens",
+    "/me/invitations",
+    "/vault",
+    "/admin",
+    "/setup",
+];
+
+fn token_allowed(path: &str, method: &Method, access: api_tokens::Access) -> Result<(), ApiError> {
+    let path = path.strip_prefix("/api/v1").unwrap_or(path);
+    let forbidden = TOKEN_FORBIDDEN
+        .iter()
+        .any(|p| path == p.trim_end_matches('/') || path.starts_with(p));
+    if forbidden {
+        return Err(Error::new(ErrorKind::Forbidden, "API tokens cannot be used here.").into());
+    }
+    if access == api_tokens::Access::Read && !matches!(*method, Method::GET | Method::HEAD) {
+        return Err(Error::new(ErrorKind::Forbidden, "This API token can only read.").into());
+    }
+    Ok(())
+}
 
 /// Extractor for authenticated requests.
 pub struct Authed(pub AuthContext);
@@ -31,7 +62,15 @@ impl FromRequestParts<AppState> for Authed {
             .and_then(|v| v.to_str().ok())
             .and_then(|v| v.strip_prefix("Bearer "))
         {
-            return match bragnan_identity::session::authenticate(&state.db, bearer.trim()).await? {
+            let bearer = bearer.trim();
+            if bearer.starts_with(api_tokens::PREFIX) {
+                let Some((ctx, access)) = api_tokens::authenticate(&state.db, bearer).await? else {
+                    return Err(Error::unauthenticated().into());
+                };
+                token_allowed(parts.uri.path(), &parts.method, access)?;
+                return Ok(Authed(ctx));
+            }
+            return match bragnan_identity::session::authenticate(&state.db, bearer).await? {
                 Some(ctx) => Ok(Authed(ctx)),
                 None => Err(Error::unauthenticated().into()),
             };

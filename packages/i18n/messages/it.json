@@ -1905,5 +1905,33 @@
     "added": "Passkey aggiunta.",
     "cancelled": "La passkey non è stata creata: la finestra del browser è stata chiusa o è scaduta.",
     "unsupported": "Questo browser non supporta le passkey."
+  },
+  "apiTokens": {
+    "title": "Token API",
+    "intro": "Consenti a uno script o a un altro programma di usare Bragnan a tuo nome. Un token non raggiunge mai la sicurezza dell’account, la cassaforte o l’amministrazione.",
+    "list": "I tuoi token API",
+    "none": "Nessun token API.",
+    "accessRead": "Sola lettura",
+    "accessFull": "Lettura e modifica",
+    "accessReadHelp": "Può consultare, mai modificare.",
+    "accessFullHelp": "Può creare e modificare, come te nell’app.",
+    "expires": "scade il {date}",
+    "lastUsed": "usato il {date}",
+    "revoke": "Revoca",
+    "revokeNamed": "Revoca il token API {name}",
+    "revoked": "Token revocato.",
+    "create": "Crea un token API",
+    "createShort": "Crea token",
+    "name": "Nome",
+    "nameHelp": "Cosa lo userà, ad esempio “Script di backup”.",
+    "access": "Accesso",
+    "lifetime": "Scade dopo",
+    "days": "{count, plural, one {# giorno} other {# giorni}}",
+    "password": "La tua password di Bragnan",
+    "createdTitle": "Token “{name}” creato",
+    "createdHelp": "Copialo ora: viene mostrato una sola volta. Invialo come “Authorization: Bearer <token>”.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "done": "Fatto"
   }
 }

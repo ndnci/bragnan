@@ -1072,6 +1072,43 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("API tokens: a read-only token for a script, used from outside, then revoked", async () => {
+  await openAccount("Your account");
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Create an API token" }).click();
+  const form = dialog.getByRole("form", { name: "Create an API token" });
+  await form.getByRole("textbox", { name: "Name" }).fill("Dashboard script");
+  await form.getByRole("textbox", { name: "Your Bragnan password" }).fill(password);
+  await form.getByRole("button", { name: "Create token" }).click();
+  const token = (await dialog.getByTestId("api-token").textContent()) ?? "";
+  expect(token).toMatch(/^bgk_/);
+  await expect(dialog.getByRole("list", { name: "Your API tokens" })).toContainText("Dashboard script");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/api-tokens.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // A program without cookies: it reads, it cannot change anything or open the vault.
+  const outside = await page.context().browser()!.newContext({ baseURL: page.url() });
+  const auth = { authorization: `Bearer ${token}` };
+  const me = await outside.request.get("/api/v1/me", { headers: auth });
+  expect(me.status()).toBe(200);
+  expect(((await me.json()) as { user: { email: string } }).user.email).toBe(email);
+  expect(
+    (await outside.request.post("/api/v1/tasks", { headers: auth, data: { title: "x" } })).status(),
+  ).toBe(403);
+  expect((await outside.request.get("/api/v1/vault/items", { headers: auth })).status()).toBe(403);
+
+  await dialog.getByRole("button", { name: "Revoke API token Dashboard script" }).click();
+  await expect(dialog.getByText("No API tokens.")).toBeVisible();
+  expect((await outside.request.get("/api/v1/me", { headers: auth })).status()).toBe(401);
+  await outside.close();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("single sign-on: link an account at the provider, then sign in with it", async () => {
   await openAccount("Your account");
   await page.getByRole("tab", { name: "Security" }).click();

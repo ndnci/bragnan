@@ -21,6 +21,7 @@ import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { SecuritySettings } from "./SecuritySettings";
+import { ApiTokens } from "./ApiTokens";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
@@ -328,6 +329,7 @@ function Sessions() {
       >
         {t("settings.logout")}
       </Button>
+      <ApiTokens />
     </div>
   );
 }

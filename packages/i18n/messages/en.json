@@ -1905,5 +1905,33 @@
     "added": "Passkey added.",
     "cancelled": "The passkey was not created. Your browser’s dialog was closed or timed out.",
     "unsupported": "This browser cannot use passkeys."
+  },
+  "apiTokens": {
+    "title": "API tokens",
+    "intro": "Let a script or another program use Bragnan as you. A token never reaches your account security, your vault or administration.",
+    "list": "Your API tokens",
+    "none": "No API tokens.",
+    "accessRead": "Read only",
+    "accessFull": "Read and change",
+    "accessReadHelp": "It can look things up, never change them.",
+    "accessFullHelp": "It can create and change things, like you in the app.",
+    "expires": "expires {date}",
+    "lastUsed": "last used {date}",
+    "revoke": "Revoke",
+    "revokeNamed": "Revoke API token {name}",
+    "revoked": "Token revoked.",
+    "create": "Create an API token",
+    "createShort": "Create token",
+    "name": "Name",
+    "nameHelp": "What will use it, like “Backup script”.",
+    "access": "Access",
+    "lifetime": "Expires after",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "password": "Your Bragnan password",
+    "createdTitle": "Token “{name}” created",
+    "createdHelp": "Copy it now: it is shown only once. Send it as “Authorization: Bearer <token>”.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "done": "Done"
   }
 }

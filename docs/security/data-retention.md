@@ -13,6 +13,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Data | Kept for | Notes |
 |---|---|---|
 | Sessions, once revoked or expired | 30 days after revocation or expiry | Kept so you can review recent sign-ins. |
+| API tokens, once revoked or expired | 30 days after revocation or expiry | Only a hash of the token is stored. |
 | Bootstrap tokens | Until used, or 1 day after expiry | Single use. |
 | Finished background jobs (`succeeded`, `cancelled`) | 14 days | Failed and dead jobs stay until an administrator retries or removes them, so errors stay visible. |
 | Budget holds left by interrupted runs | Until they expire | A hold never blocks spending for longer than its expiry. |

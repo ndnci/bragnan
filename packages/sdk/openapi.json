@@ -4241,6 +4241,113 @@
         }
       }
     },
+    "/api/v1/me/tokens": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "listApiTokens",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApiToken"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "createApiToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateApiTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedApiToken"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/tokens/{id}": {
+      "delete": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "revokeApiToken",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/two-factor": {
       "get": {
         "tags": [
@@ -10228,6 +10335,55 @@
           }
         }
       },
+      "ApiToken": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "hint",
+          "access",
+          "expires_at",
+          "created_at"
+        ],
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/ApiTokenAccess"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hint": {
+            "type": "string",
+            "description": "The first characters after `bgk_`, to recognise the token."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiTokenAccess": {
+        "type": "string",
+        "enum": [
+          "read",
+          "full"
+        ]
+      },
       "ApprovalDto": {
         "type": "object",
         "required": [
@@ -11347,6 +11503,33 @@
           }
         }
       },
+      "CreateApiTokenRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "access",
+          "expires_in_days",
+          "password"
+        ],
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/ApiTokenAccess"
+          },
+          "expires_in_days": {
+            "type": "integer",
+            "format": "int64",
+            "description": "1 to 366 days."
+          },
+          "name": {
+            "type": "string",
+            "description": "What uses it (\"Backup script\", \"Home Assistant\"…)."
+          },
+          "password": {
+            "type": "string",
+            "description": "The account password: a token acts on your behalf."
+          }
+        }
+      },
       "CreateContextRequest": {
         "type": "object",
         "required": [
@@ -11633,6 +11816,25 @@
             "type": "string"
           }
         }
+      },
+      "CreatedApiToken": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ApiToken"
+          },
+          {
+            "type": "object",
+            "required": [
+              "token"
+            ],
+            "properties": {
+              "token": {
+                "type": "string",
+                "description": "Shown this once; send it as `Authorization: Bearer <token>`."
+              }
+            }
+          }
+        ]
       },
       "CreatedFileLink": {
         "type": "object",

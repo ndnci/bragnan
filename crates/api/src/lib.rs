@@ -53,6 +53,11 @@ pub fn router(state: AppState) -> Router {
             post(routes::passkeys::registration_options),
         )
         .route("/me/passkeys/{id}", delete(routes::passkeys::remove))
+        .route(
+            "/me/tokens",
+            get(routes::api_tokens::list).post(routes::api_tokens::create),
+        )
+        .route("/me/tokens/{id}", delete(routes::api_tokens::revoke))
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))

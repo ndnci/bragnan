@@ -2,6 +2,7 @@
 //! and workspaces. Authentication lookups are explicit system paths (they run before an identity
 //! exists); everything else runs inside RLS-scoped transactions.
 
+pub mod api_tokens;
 pub mod auth;
 pub mod bootstrap;
 pub mod invitations;

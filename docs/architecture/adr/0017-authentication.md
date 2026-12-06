@@ -116,6 +116,20 @@ same flow and are recorded when they land.
 - Passkeys are listed and removed from Your account → Security; every step is audited
   (`auth.passkey.*`). Public keys are not secrets; nothing else is stored.
 
+### API tokens
+- Personal bearer tokens (`bgk_…`, 32 random bytes) for scripts and other programs, created from
+  Your account → Devices after typing the password again. Shown once; only the SHA-256 and the
+  first six characters (to recognise it) are stored. At most 50 working tokens per person.
+- **Access**: `read` (GET and HEAD only) or `full`. Every token expires, after 1 to 366 days, and
+  can be revoked; revoked and expired tokens are deleted 30 days later.
+- **Never**: instance administrator rights, sign-in and sessions (`/auth/…`), two-step sign-in,
+  passkeys, linked accounts, pairing, invitations, token management, the vault, setup and
+  administration. Those need the person themselves, so a leaked token cannot lock them out, read
+  their secrets or take over the instance.
+- Tokens are not cookies, so they need no CSRF token. Creation and revocation are audited
+  (`auth.api_token.*`), and the list shows when each token was last used.
+- Inbound webhooks for automations are signed with replay protection (ADR-0014).
+
 ### Invitations and shared workspaces
 - **Who invites**: owners and admins of a shared (family or team) workspace invite into it with
   the `admin`, `member` or `viewer` role; only instance administrators invite someone with no

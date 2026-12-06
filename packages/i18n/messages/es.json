@@ -1905,5 +1905,33 @@
     "added": "Llave de acceso añadida.",
     "cancelled": "No se creó la llave de acceso: la ventana del navegador se cerró o caducó.",
     "unsupported": "Este navegador no admite llaves de acceso."
+  },
+  "apiTokens": {
+    "title": "Tokens de API",
+    "intro": "Permite que un script u otro programa use Bragnan en tu nombre. Un token nunca accede a la seguridad de tu cuenta, a tu bóveda ni a la administración.",
+    "list": "Tus tokens de API",
+    "none": "No hay tokens de API.",
+    "accessRead": "Solo lectura",
+    "accessFull": "Lectura y cambios",
+    "accessReadHelp": "Puede consultar, nunca cambiar.",
+    "accessFullHelp": "Puede crear y cambiar cosas, como tú en la aplicación.",
+    "expires": "caduca el {date}",
+    "lastUsed": "usado el {date}",
+    "revoke": "Revocar",
+    "revokeNamed": "Revocar el token de API {name}",
+    "revoked": "Token revocado.",
+    "create": "Crear un token de API",
+    "createShort": "Crear token",
+    "name": "Nombre",
+    "nameHelp": "Qué lo usará, como «Script de copia».",
+    "access": "Acceso",
+    "lifetime": "Caduca tras",
+    "days": "{count, plural, one {# día} other {# días}}",
+    "password": "Tu contraseña de Bragnan",
+    "createdTitle": "Token «{name}» creado",
+    "createdHelp": "Cópialo ahora: solo se muestra una vez. Envíalo como «Authorization: Bearer <token>».",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "done": "Hecho"
   }
 }
