@@ -92,10 +92,12 @@ async fn tools_view(
     let halted = policy::agent_halted(&mut tx, ctx.scope()).await?;
     let instance_halted = policy::instance_halted(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
+    let apps = bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope()).await?;
     let tools = state
         .tools
         .defs()
         .filter(|d| !d.internal)
+        .chain(apps.iter())
         .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name)))
         .collect();
     Ok(ToolsDto {
@@ -111,12 +113,21 @@ pub async fn list_tools(State(state): State<AppState>, Authed(ctx): Authed) -> A
     Ok(Json(tools_view(&state, &ctx).await?))
 }
 
-fn find_tool<'a>(state: &'a AppState, name: &str) -> Result<&'a ToolDef, Error> {
-    state
-        .tools
-        .get(name)
-        .map(|t| t.def())
-        .filter(|d| !d.internal)
+/// A built-in tool, or one of the user's app tools.
+async fn find_tool(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    name: &str,
+) -> Result<ToolDef, Error> {
+    if let Some(t) = state.tools.get(name) {
+        return Some(t.def().clone())
+            .filter(|d| !d.internal)
+            .ok_or_else(Error::not_found);
+    }
+    bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope())
+        .await?
+        .into_iter()
+        .find(|d| d.name == name)
         .ok_or_else(Error::not_found)
 }
 
@@ -135,7 +146,7 @@ pub async fn set_policy(
     Path(name): Path<String>,
     Json(req): Json<SetToolPolicyRequest>,
 ) -> ApiResult<Json<ToolsDto>> {
-    let def = find_tool(&state, &name)?;
+    let def = &find_tool(&state, &ctx, &name).await?;
     let rule = Rule::parse(&req.decision).ok_or_else(|| Error::field("decision", "invalid"))?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     policy::set(&mut tx, ctx.scope(), def, rule, Origin::User, None).await?;
@@ -151,7 +162,7 @@ pub async fn reset_policy(
     Authed(ctx): Authed,
     Path(name): Path<String>,
 ) -> ApiResult<Json<ToolsDto>> {
-    let def = find_tool(&state, &name)?;
+    let def = &find_tool(&state, &ctx, &name).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     policy::reset(&mut tx, def.name).await?;
     tx.commit().await.map_err(db_err)?;

@@ -449,6 +449,27 @@ export interface paths {
         patch: operations["updateApp"];
         trace?: never;
     };
+    "/api/v1/apps/{app_id}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Calls a tool of one of the user's apps from that app's own interface. The user's tool policies
+         *     apply: a tool that would ask for approval answers `confirm` until called again with
+         *     `confirmed`.
+         */
+        post: operations["callAppTool"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/{app_id}/data": {
         parameters: {
             query?: never;
@@ -3472,6 +3493,22 @@ export interface components {
             reason: string;
             signer?: string | null;
         };
+        AppCall: {
+            args?: unknown;
+            /** @description The user confirmed this call in Bragnan (needed when the answer asked for confirmation). */
+            confirmed?: boolean;
+            /** @description The tool's short name, as in the manifest (not `app_…`). */
+            tool: string;
+        };
+        AppCallResult: {
+            /** @description What the tool returned (text, or JSON as text), when done. */
+            content?: string | null;
+            /** @description `done`, or `confirm` when the user must confirm before the tool runs. */
+            status: string;
+            summary?: string | null;
+            /** @description What to show in the confirmation, when asked. */
+            title?: string | null;
+        };
         AppFlagsBody: {
             enabled?: boolean | null;
             pinned?: boolean | null;
@@ -3540,6 +3577,8 @@ export interface components {
             /** @description Paths inside the package, served by `getAppFile`. */
             screenshots: string[];
             signed: boolean;
+            /** @description The publisher's public key (base64), when signed. */
+            signer?: string | null;
             /** Format: int64 */
             size: number;
             /** @description `upload` or `registry`. */
@@ -3547,6 +3586,8 @@ export interface components {
             tools: components["schemas"]["AppTool"][];
             /** @description Signed by a publisher key this instance trusts. */
             trusted: boolean;
+            /** @description The interface page inside the package, served by `getAppFile` in a sandboxed frame. */
+            ui_entry?: string | null;
             version: string;
         };
         ApprovalDto: {
@@ -7211,6 +7252,63 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    callAppTool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppCall"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppCallResult"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

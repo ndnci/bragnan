@@ -1246,6 +1246,82 @@
         }
       }
     },
+    "/api/v1/apps/{app_id}/call": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Calls a tool of one of the user's apps from that app's own interface. The user's tool policies\napply: a tool that would ask for approval answers `confirm` until called again with\n`confirmed`.",
+        "operationId": "callAppTool",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppCall"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppCallResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/{app_id}/data": {
       "get": {
         "tags": [
@@ -11333,6 +11409,55 @@
           }
         }
       },
+      "AppCall": {
+        "type": "object",
+        "required": [
+          "tool"
+        ],
+        "properties": {
+          "args": {},
+          "confirmed": {
+            "type": "boolean",
+            "description": "The user confirmed this call in Bragnan (needed when the answer asked for confirmation)."
+          },
+          "tool": {
+            "type": "string",
+            "description": "The tool's short name, as in the manifest (not `app_…`)."
+          }
+        }
+      },
+      "AppCallResult": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the tool returned (text, or JSON as text), when done."
+          },
+          "status": {
+            "type": "string",
+            "description": "`done`, or `confirm` when the user must confirm before the tool runs."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to show in the confirmation, when asked."
+          }
+        }
+      },
       "AppFlagsBody": {
         "type": "object",
         "properties": {
@@ -11577,6 +11702,13 @@
           "signed": {
             "type": "boolean"
           },
+          "signer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The publisher's public key (base64), when signed."
+          },
           "size": {
             "type": "integer",
             "format": "int64"
@@ -11594,6 +11726,13 @@
           "trusted": {
             "type": "boolean",
             "description": "Signed by a publisher key this instance trusts."
+          },
+          "ui_entry": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The interface page inside the package, served by `getAppFile` in a sandboxed frame."
           },
           "version": {
             "type": "string"

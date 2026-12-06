@@ -2165,5 +2165,126 @@
     "stepCheck": "Apri Salute e verifica che sia tutto OK.",
     "rollbackSafe": "Tornare indietro è sicuro: reimposta BRAGNAN_VERSION={version} e riavvia.",
     "rollbackRestore": "Questa versione modifica il database in modo definitivo: per tornare alla {version}, ripristina il backup fatto prima (make restore), poi riavvia la {version}."
+  },
+  "apps": {
+    "installed": {
+      "title": "Le tue app",
+      "intro": "Le app che hai installato per te. I loro strumenti sono disponibili per il tuo agente con i tuoi soliti permessi.",
+      "empty": "Nessuna app installata per ora. Scegline una dal catalogo qui sotto.",
+      "settings": "Impostazioni",
+      "enabled": "Attiva",
+      "enabledHint": "Se disattivata, strumenti e interfaccia non sono disponibili; i dati vengono conservati.",
+      "pinned": "Resta su questa versione",
+      "pinnedHint": "Le versioni più recenti non vengono proposte finché è attivo.",
+      "export": "Esporta i suoi dati ({size} KB)",
+      "rollback": "Torna a {version}",
+      "uninstall": "Disinstalla",
+      "uninstallTitle": "Disinstallare {name}?",
+      "uninstallBody": "Strumenti e interfaccia spariscono per te. Puoi reinstallarla più tardi.",
+      "eraseData": "Elimina anche i suoi dati",
+      "eraseDataHint": "Altrimenti vengono conservati e tornano se reinstalli l’app."
+    },
+    "catalogue": {
+      "title": "Disponibili su questa istanza",
+      "intro": "App aggiunte dal tuo amministratore. Ognuna gira in una sandbox e fa solo ciò che accetti.",
+      "empty": "Per ora non c’è altro da installare. Chiedi al tuo amministratore di aggiungere app.",
+      "emptyAdmin": "Non c’è altro da installare. Aggiungi un pacchetto qui sotto."
+    },
+    "badges": {
+      "blocked": "Bloccata",
+      "off": "Disattivata",
+      "update": "Aggiornamento",
+      "verified": "Editore verificato",
+      "unknownPublisher": "Editore sconosciuto",
+      "unsigned": "Non firmata"
+    },
+    "details": {
+      "back": "Tutte le app",
+      "backToApp": "Torna a {name}",
+      "open": "Apri",
+      "install": "Installa",
+      "author": "Di",
+      "version": "Versione",
+      "license": "Licenza",
+      "homepage": "Sito web",
+      "blockedTitle": "Bloccata dal tuo amministratore",
+      "screenshot": "Schermata di {name}",
+      "canTitle": "Cosa può fare",
+      "canIntro": "Tutto il resto è chiuso: non accede ai tuoi file, alla memoria, alla cassaforte, ad altre app né ad altri siti.",
+      "tools": "Strumenti aggiunti"
+    },
+    "effects": {
+      "read": "legge",
+      "write": "modifica i suoi dati",
+      "external": "agisce all’esterno"
+    },
+    "update": {
+      "title": "È disponibile la versione {version}",
+      "morePermissions": "Chiede più della versione che usi: controlla prima di aggiornare.",
+      "samePermissions": "Non chiede nulla in più della versione che usi.",
+      "apply": "Controlla e aggiorna"
+    },
+    "review": {
+      "intro": "Questa app potrà:",
+      "listLabel": "Permessi",
+      "nothing": "Nient’altro che i suoi strumenti: niente rete, niente archiviazione, niente segreti.",
+      "always": "Le tue regole sugli strumenti in Impostazioni → Permessi restano valide, e puoi disinstallarla quando vuoi.",
+      "install": "Installa",
+      "update": "Aggiorna",
+      "rollback": "Torna indietro",
+      "installTitle": "Installa {name}",
+      "updateTitle": "Aggiorna {name} alla {version}",
+      "rollbackTitle": "Torna a {name} {version}"
+    },
+    "permissions": {
+      "network": "Connettersi a {host}",
+      "storage": "Conservare i propri dati, fino a {mb} MB",
+      "secret": "Usare un segreto che le fornisci: {name} (non ne vede mai il valore)",
+      "notifications": "Inviarti notifiche",
+      "toolWrite": "Modificare i suoi dati con «{tool}»",
+      "toolExternal": "Agire fuori da Bragnan con «{tool}» (ti chiede prima)"
+    },
+    "secrets": {
+      "isSet": "Salvato. Inserisci un nuovo valore per sostituirlo.",
+      "notSet": "Non ancora impostato.",
+      "clear": "Rimuovi",
+      "saved": "{label} salvato."
+    },
+    "frame": {
+      "confirmTitle": "Consentire questa azione?",
+      "confirmBody": "{app} vuole eseguire «{tool}».",
+      "allow": "Consenti",
+      "deny": "Non consentire",
+      "declined": "Non hai consentito questa azione.",
+      "busy": "Troppe azioni insieme. Riprova.",
+      "failed": "Questa azione non ha funzionato."
+    },
+    "admin": {
+      "title": "Gestisci il catalogo",
+      "intro": "Aggiungi pacchetti .bragnan firmati. Sono accettati solo gli editori di cui questa istanza si fida.",
+      "introUnsigned": "Aggiungi pacchetti .bragnan. I pacchetti non firmati sono consentiti su questa istanza (impostazione di sviluppo).",
+      "upload": "Aggiungi un pacchetto",
+      "added": "{name} aggiunto al catalogo.",
+      "blocks": "Blocchi",
+      "noBlocks": "Nulla è bloccato.",
+      "blockedApp": "{name}, tutte le versioni",
+      "blockedVersion": "{version}",
+      "blockedPublisher": "Tutte le app dell’editore {key}…",
+      "unblock": "Rimuovi blocco",
+      "versions": "Versioni (amministratori)",
+      "versionsIntro": "Chi usa ogni versione, e arresti di emergenza.",
+      "versionLine": "{installs, plural, =0 {Non installata} one {# persona} other {# persone}} · {size} KB · aggiunta il {date}",
+      "blockedBadge": "Bloccata",
+      "blockVersion": "Blocca la versione {version}",
+      "remove": "Rimuovi la versione {version}",
+      "inUse": "In uso: bloccala oppure aspetta che nessuno la usi",
+      "blockApp": "Blocca {name} per tutti",
+      "blockAppShort": "Blocca",
+      "blockPublisher": "Blocca questo editore",
+      "blockBody": "Si ferma subito per tutti, comprese le esecuzioni in corso. Le persone vedono il motivo.",
+      "reason": "Motivo",
+      "reasonHint": "Mostrato a chi l’ha installata.",
+      "block": "Blocca"
+    }
   }
 }

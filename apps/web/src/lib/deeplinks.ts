@@ -4,14 +4,21 @@ import { useEffect } from "react";
 import { openSubject } from "./store";
 
 const UUID = /^[0-9a-f-]{36}$/i;
+/** An app id: a reverse domain such as `org.example.weather`. */
+const APP_ID = /^[a-z0-9-]+(\.[a-z0-9-]+){1,7}$/;
 
-/** Reads `?task=<id>`, `?automation=<id>` or `?file=<id>` (links in emails and push notifications) into a subject. */
+/**
+ * Reads `?task=<id>`, `?automation=<id>`, `?file=<id>` or `?app=<app id>` (links in emails and push
+ * notifications) into a subject.
+ */
 export function subjectFromUrl(url: string): { kind: string; id: string } | null {
   const params = new URL(url, "http://local").searchParams;
   for (const kind of ["task", "automation", "file"]) {
     const id = params.get(kind);
     if (id && UUID.test(id)) return { kind, id };
   }
+  const app = params.get("app");
+  if (app && app.length <= 200 && APP_ID.test(app)) return { kind: "app", id: app };
   return null;
 }
 

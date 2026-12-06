@@ -2165,5 +2165,126 @@
     "stepCheck": "Öffnen Sie Zustand und prüfen Sie, dass alles OK ist.",
     "rollbackSafe": "Zurückgehen ist sicher: Setzen Sie wieder BRAGNAN_VERSION={version} und starten Sie neu.",
     "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: Um zu {version} zurückzukehren, stellen Sie die vorher erstellte Sicherung wieder her (make restore) und starten dann {version}."
+  },
+  "apps": {
+    "installed": {
+      "title": "Deine Apps",
+      "intro": "Apps, die du für dich installiert hast. Ihre Werkzeuge stehen deinem Agenten mit deinen üblichen Berechtigungen zur Verfügung.",
+      "empty": "Noch keine App installiert. Wähle eine aus dem Katalog unten.",
+      "settings": "Einstellungen",
+      "enabled": "Aktiviert",
+      "enabledHint": "Ausgeschaltet sind Werkzeuge und Oberfläche nicht verfügbar; die Daten bleiben erhalten.",
+      "pinned": "Bei dieser Version bleiben",
+      "pinnedHint": "Neuere Versionen werden erst angeboten, wenn du das ausschaltest.",
+      "export": "Daten exportieren ({size} KB)",
+      "rollback": "Zurück zu {version}",
+      "uninstall": "Deinstallieren",
+      "uninstallTitle": "{name} deinstallieren?",
+      "uninstallBody": "Werkzeuge und Oberfläche verschwinden für dich. Du kannst sie später wieder installieren.",
+      "eraseData": "Auch ihre Daten löschen",
+      "eraseDataHint": "Sonst bleiben sie erhalten und kommen bei einer Neuinstallation zurück."
+    },
+    "catalogue": {
+      "title": "Auf dieser Instanz verfügbar",
+      "intro": "Von deiner Administration hinzugefügte Apps. Jede läuft in einer Sandbox und tut nur, was du erlaubst.",
+      "empty": "Im Moment gibt es nichts weiter zu installieren. Bitte deine Administration, Apps hinzuzufügen.",
+      "emptyAdmin": "Nichts weiter zu installieren. Füge unten ein Paket hinzu."
+    },
+    "badges": {
+      "blocked": "Gesperrt",
+      "off": "Aus",
+      "update": "Update",
+      "verified": "Verifizierter Herausgeber",
+      "unknownPublisher": "Unbekannter Herausgeber",
+      "unsigned": "Nicht signiert"
+    },
+    "details": {
+      "back": "Alle Apps",
+      "backToApp": "Zurück zu {name}",
+      "open": "Öffnen",
+      "install": "Installieren",
+      "author": "Von",
+      "version": "Version",
+      "license": "Lizenz",
+      "homepage": "Website",
+      "blockedTitle": "Von deiner Administration gesperrt",
+      "screenshot": "Bildschirmfoto von {name}",
+      "canTitle": "Was sie darf",
+      "canIntro": "Alles andere ist gesperrt: kein Zugriff auf deine Dateien, dein Gedächtnis, den Tresor, andere Apps oder andere Websites.",
+      "tools": "Hinzugefügte Werkzeuge"
+    },
+    "effects": {
+      "read": "liest",
+      "write": "ändert ihre Daten",
+      "external": "handelt nach außen"
+    },
+    "update": {
+      "title": "Version {version} ist verfügbar",
+      "morePermissions": "Sie verlangt mehr als deine aktuelle Version: vor dem Update prüfen.",
+      "samePermissions": "Sie verlangt nicht mehr als deine aktuelle Version.",
+      "apply": "Prüfen und aktualisieren"
+    },
+    "review": {
+      "intro": "Diese App darf dann:",
+      "listLabel": "Berechtigungen",
+      "nothing": "Nichts außer ihren eigenen Werkzeugen: kein Netzwerk, kein Speicher, keine Geheimnisse.",
+      "always": "Deine Werkzeugregeln unter Einstellungen → Berechtigungen gelten weiterhin, und du kannst sie jederzeit deinstallieren.",
+      "install": "Installieren",
+      "update": "Aktualisieren",
+      "rollback": "Zurückgehen",
+      "installTitle": "{name} installieren",
+      "updateTitle": "{name} auf {version} aktualisieren",
+      "rollbackTitle": "Zurück zu {name} {version}"
+    },
+    "permissions": {
+      "network": "Verbindung zu {host}",
+      "storage": "Eigene Daten speichern, bis {mb} MB",
+      "secret": "Ein Geheimnis nutzen, das du ihr gibst: {name} (den Wert sieht sie nie)",
+      "notifications": "Dir Benachrichtigungen senden",
+      "toolWrite": "Ihre Daten mit „{tool}“ ändern",
+      "toolExternal": "Mit „{tool}“ außerhalb von Bragnan handeln (fragt dich vorher)"
+    },
+    "secrets": {
+      "isSet": "Gespeichert. Gib einen neuen Wert ein, um ihn zu ersetzen.",
+      "notSet": "Noch nicht gesetzt.",
+      "clear": "Entfernen",
+      "saved": "{label} gespeichert."
+    },
+    "frame": {
+      "confirmTitle": "Diese Aktion erlauben?",
+      "confirmBody": "{app} möchte „{tool}“ ausführen.",
+      "allow": "Erlauben",
+      "deny": "Nicht erlauben",
+      "declined": "Du hast diese Aktion nicht erlaubt.",
+      "busy": "Zu viele Aktionen gleichzeitig. Versuche es erneut.",
+      "failed": "Diese Aktion hat nicht funktioniert."
+    },
+    "admin": {
+      "title": "Katalog verwalten",
+      "intro": "Füge signierte .bragnan-Pakete hinzu. Nur Herausgeber, denen diese Instanz vertraut, werden angenommen.",
+      "introUnsigned": "Füge .bragnan-Pakete hinzu. Nicht signierte Pakete sind auf dieser Instanz erlaubt (Entwicklungseinstellung).",
+      "upload": "Paket hinzufügen",
+      "added": "{name} zum Katalog hinzugefügt.",
+      "blocks": "Sperren",
+      "noBlocks": "Nichts ist gesperrt.",
+      "blockedApp": "{name}, alle Versionen",
+      "blockedVersion": "{version}",
+      "blockedPublisher": "Alle Apps des Herausgebers {key}…",
+      "unblock": "Aufheben",
+      "versions": "Versionen (Administration)",
+      "versionsIntro": "Wer welche Version nutzt, und Notstopps.",
+      "versionLine": "{installs, plural, =0 {Nicht installiert} one {# Person} other {# Personen}} · {size} KB · hinzugefügt am {date}",
+      "blockedBadge": "Gesperrt",
+      "blockVersion": "Version {version} sperren",
+      "remove": "Version {version} entfernen",
+      "inUse": "In Gebrauch: sperre sie stattdessen oder warte, bis niemand sie nutzt",
+      "blockApp": "{name} für alle sperren",
+      "blockAppShort": "Sperren",
+      "blockPublisher": "Diesen Herausgeber sperren",
+      "blockBody": "Sie stoppt sofort für alle, auch laufende Ausführungen. Die Personen sehen den Grund.",
+      "reason": "Grund",
+      "reasonHint": "Wird den Personen angezeigt, die sie installiert haben.",
+      "block": "Sperren"
+    }
   }
 }

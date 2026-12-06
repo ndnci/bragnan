@@ -45,6 +45,8 @@ pub struct VersionDto {
     pub checksum: String,
     pub version: String,
     pub signed: bool,
+    /// The publisher's public key (base64), when signed.
+    pub signer: Option<String>,
     /// Signed by a publisher key this instance trusts.
     pub trusted: bool,
     /// `upload` or `registry`.
@@ -58,6 +60,8 @@ pub struct VersionDto {
     pub permissions: Vec<String>,
     pub tools: Vec<ToolDto>,
     pub has_ui: bool,
+    /// The interface page inside the package, served by `getAppFile` in a sandboxed frame.
+    pub ui_entry: Option<String>,
     /// Paths inside the package, served by `getAppFile`.
     pub screenshots: Vec<String>,
     pub blocked: Option<String>,
@@ -169,6 +173,7 @@ fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> Versio
         checksum: p.checksum.clone(),
         version: p.version.clone(),
         signed: p.signer.is_some(),
+        signer: p.signer.clone(),
         trusted: p.trusted,
         source: p.source.clone(),
         size: p.size,
@@ -185,6 +190,7 @@ fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> Versio
             })
             .collect(),
         has_ui: m.ui.is_some(),
+        ui_entry: m.ui.as_ref().map(|u| u.entry.clone()),
         screenshots: m.screenshots.clone(),
         blocked: p.blocked.clone(),
         installs: usage.map(|u| u.get(&p.checksum).copied().unwrap_or(0)),
@@ -466,6 +472,98 @@ pub async fn uninstall(
 }
 
 #[derive(Deserialize, ToSchema)]
+#[schema(as = AppCall)]
+pub struct CallBody {
+    /// The tool's short name, as in the manifest (not `app_…`).
+    pub tool: String,
+    #[serde(default)]
+    pub args: serde_json::Value,
+    /// The user confirmed this call in Bragnan (needed when the answer asked for confirmation).
+    #[serde(default)]
+    pub confirmed: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppCallResult)]
+pub struct CallResultDto {
+    /// `done`, or `confirm` when the user must confirm before the tool runs.
+    pub status: String,
+    /// What the tool returned (text, or JSON as text), when done.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub summary: Option<String>,
+    /// What to show in the confirmation, when asked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+const MAX_CALL_ARGS: usize = 64 * 1024;
+
+/// Calls a tool of one of the user's apps from that app's own interface. The user's tool policies
+/// apply: a tool that would ask for approval answers `confirm` until called again with
+/// `confirmed`.
+#[utoipa::path(post, operation_id = "callAppTool", path = "/api/v1/apps/{app_id}/call", tag = "apps",
+    params(("app_id" = String, Path)), request_body = CallBody,
+    responses((status = 200, body = CallResultDto), (status = 403, body = Problem),
+        (status = 404, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn call(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(app_id): Path<String>,
+    Json(body): Json<CallBody>,
+) -> ApiResult<Json<CallResultDto>> {
+    let scope = ctx.scope();
+    if !state
+        .app_call_limiter
+        .check(&format!("{}:{app_id}", scope.user_id))
+    {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many calls from this app. Wait a minute.",
+        )
+        .into());
+    }
+    let args = if body.args.is_null() {
+        serde_json::json!({})
+    } else {
+        body.args
+    };
+    if serde_json::to_vec(&args).map(|v| v.len()).unwrap_or(usize::MAX) > MAX_CALL_ARGS {
+        return Err(Error::new(ErrorKind::PayloadTooLarge, "The arguments are too large.").into());
+    }
+    let host = std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
+        runtime: state.app_runtime()?,
+        data_dir: state.cfg.apps.data_dir.clone(),
+    });
+    let out = bragnan_agent::tools::apps::call_direct(
+        &state.db,
+        &state.envelope,
+        &host,
+        scope,
+        &app_id,
+        &body.tool,
+        args,
+        body.confirmed,
+    )
+    .await?;
+    Ok(Json(match out {
+        bragnan_agent::tools::apps::DirectCall::Done(o) => CallResultDto {
+            status: "done".into(),
+            content: Some(o.content),
+            summary: Some(o.summary),
+            title: None,
+        },
+        bragnan_agent::tools::apps::DirectCall::NeedsConfirmation { title } => CallResultDto {
+            status: "confirm".into(),
+            content: None,
+            summary: None,
+            title: Some(title),
+        },
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
 pub struct AppSecretBody {
     pub value: String,
 }
@@ -574,7 +672,7 @@ pub const UI_CSP: &str = "default-src 'none'; script-src 'self' 'unsafe-inline';
     responses((status = 200, description = "The file"), (status = 404, body = Problem)))]
 pub async fn file(
     State(state): State<AppState>,
-    Authed(_ctx): Authed,
+    authed: Result<Authed, crate::error::ApiError>,
     Path((checksum, path)): Path<(String, String)>,
 ) -> ApiResult<impl IntoResponse> {
     if !bragnan_apps::manifest::valid_path(&path) || path == "manifest.json" {
@@ -594,6 +692,15 @@ pub async fn file(
             .is_some_and(|d| path.starts_with(d.as_str()) && !path.ends_with(".sql"));
     if !exposed {
         return Err(Error::not_found().into());
+    }
+    // An interface runs with an opaque origin, so the browser sends no session cookie with what
+    // it loads (scripts, styles, images). Those static files of the package are served to anyone
+    // who knows the package checksum; everything else, the entry page included, needs a session.
+    let interface_asset = ui_dir.as_ref().is_some_and(|d| path.starts_with(d.as_str()))
+        && m.ui.as_ref().is_some_and(|u| u.entry != path)
+        && !path.ends_with(".html");
+    if !interface_asset {
+        authed?;
     }
     let bytes = pkg.file(&path).ok_or_else(Error::not_found)?.to_vec();
     let mut h = HeaderMap::new();
@@ -617,6 +724,12 @@ pub async fn file(
         h.insert(
             header::CONTENT_SECURITY_POLICY,
             HeaderValue::from_static("default-src 'none'; style-src 'unsafe-inline'; sandbox"),
+        );
+    }
+    if interface_asset {
+        h.insert(
+            header::HeaderName::from_static("cross-origin-resource-policy"),
+            HeaderValue::from_static("cross-origin"),
         );
     }
     Ok((h, bytes))

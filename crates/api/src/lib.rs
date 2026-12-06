@@ -72,6 +72,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/apps/{app_id}/version", post(routes::apps::switch_version))
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
+        .route("/apps/{app_id}/call", post(routes::apps::call))
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),
@@ -570,10 +571,11 @@ async fn security_headers(req: Request, next: Next, hsts: bool) -> Response {
             HeaderValue::from_static("default-src 'none'; frame-ancestors 'none'"),
         );
     }
-    h.insert(
-        HeaderName::from_static("cross-origin-resource-policy"),
-        HeaderValue::from_static("same-origin"),
-    );
+    // App interface files set `cross-origin`: they are loaded by a sandboxed (opaque) origin.
+    let corp = HeaderName::from_static("cross-origin-resource-policy");
+    if !h.contains_key(&corp) {
+        h.insert(corp, HeaderValue::from_static("same-origin"));
+    }
     if is_api {
         // `no-transform` keeps compressing proxies from buffering event streams.
         h.insert(

@@ -2165,5 +2165,126 @@
     "stepCheck": "Ouvrez Santé et vérifiez que tout est OK.",
     "rollbackSafe": "Revenir en arrière est sans risque : remettez BRAGNAN_VERSION={version} et redémarrez.",
     "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}."
+  },
+  "apps": {
+    "installed": {
+      "title": "Vos apps",
+      "intro": "Les apps que vous avez installées pour vous. Leurs outils sont disponibles pour votre agent, avec vos permissions habituelles.",
+      "empty": "Aucune app installée pour l’instant. Choisissez-en une dans le catalogue ci-dessous.",
+      "settings": "Réglages",
+      "enabled": "Activée",
+      "enabledHint": "Désactivée, ses outils et son interface ne sont plus disponibles ; ses données sont conservées.",
+      "pinned": "Rester sur cette version",
+      "pinnedHint": "Les nouvelles versions ne sont pas proposées tant que c’est activé.",
+      "export": "Exporter ses données ({size} Ko)",
+      "rollback": "Revenir à {version}",
+      "uninstall": "Désinstaller",
+      "uninstallTitle": "Désinstaller {name} ?",
+      "uninstallBody": "Ses outils et son interface disparaissent pour vous. Vous pourrez la réinstaller plus tard.",
+      "eraseData": "Supprimer aussi ses données",
+      "eraseDataHint": "Sinon elles sont conservées et reviennent si vous réinstallez l’app."
+    },
+    "catalogue": {
+      "title": "Disponibles sur cette instance",
+      "intro": "Les apps ajoutées par votre administrateur. Chacune tourne dans un bac à sable et ne fait que ce que vous acceptez.",
+      "empty": "Rien d’autre à installer pour l’instant. Demandez à votre administrateur d’ajouter des apps.",
+      "emptyAdmin": "Rien d’autre à installer. Ajoutez un paquet ci-dessous."
+    },
+    "badges": {
+      "blocked": "Bloquée",
+      "off": "Désactivée",
+      "update": "Mise à jour",
+      "verified": "Éditeur vérifié",
+      "unknownPublisher": "Éditeur inconnu",
+      "unsigned": "Non signée"
+    },
+    "details": {
+      "back": "Toutes les apps",
+      "backToApp": "Retour à {name}",
+      "open": "Ouvrir",
+      "install": "Installer",
+      "author": "Par",
+      "version": "Version",
+      "license": "Licence",
+      "homepage": "Site web",
+      "blockedTitle": "Bloquée par votre administrateur",
+      "screenshot": "Capture d’écran de {name}",
+      "canTitle": "Ce qu’elle peut faire",
+      "canIntro": "Tout le reste est fermé : elle n’accède ni à vos fichiers, ni à votre mémoire, ni au coffre, ni aux autres apps, ni à aucun autre site.",
+      "tools": "Outils ajoutés"
+    },
+    "effects": {
+      "read": "lecture",
+      "write": "modifie ses données",
+      "external": "agit à l’extérieur"
+    },
+    "update": {
+      "title": "La version {version} est disponible",
+      "morePermissions": "Elle demande plus que la version actuelle : vérifiez avant de mettre à jour.",
+      "samePermissions": "Elle ne demande rien de plus que la version actuelle.",
+      "apply": "Vérifier et mettre à jour"
+    },
+    "review": {
+      "intro": "Cette app pourra :",
+      "listLabel": "Permissions",
+      "nothing": "Rien d’autre que ses propres outils : pas de réseau, pas de stockage, pas de secrets.",
+      "always": "Vos règles d’outils (Réglages → Permissions) s’appliquent toujours, et vous pouvez la désinstaller à tout moment.",
+      "install": "Installer",
+      "update": "Mettre à jour",
+      "rollback": "Revenir en arrière",
+      "installTitle": "Installer {name}",
+      "updateTitle": "Mettre à jour {name} vers {version}",
+      "rollbackTitle": "Revenir à {name} {version}"
+    },
+    "permissions": {
+      "network": "Se connecter à {host}",
+      "storage": "Garder ses propres données, jusqu’à {mb} Mo",
+      "secret": "Utiliser un secret que vous lui donnez : {name} (elle n’en voit jamais la valeur)",
+      "notifications": "Vous envoyer des notifications",
+      "toolWrite": "Modifier ses données avec « {tool} »",
+      "toolExternal": "Agir hors de Bragnan avec « {tool} » (vous demande d’abord)"
+    },
+    "secrets": {
+      "isSet": "Enregistré. Saisissez une nouvelle valeur pour le remplacer.",
+      "notSet": "Pas encore renseigné.",
+      "clear": "Retirer",
+      "saved": "{label} enregistré."
+    },
+    "frame": {
+      "confirmTitle": "Autoriser cette action ?",
+      "confirmBody": "{app} veut exécuter « {tool} ».",
+      "allow": "Autoriser",
+      "deny": "Ne pas autoriser",
+      "declined": "Vous n’avez pas autorisé cette action.",
+      "busy": "Trop d’actions en même temps. Réessayez.",
+      "failed": "Cette action n’a pas fonctionné."
+    },
+    "admin": {
+      "title": "Gérer le catalogue",
+      "intro": "Ajoutez des paquets .bragnan signés. Seuls les éditeurs auxquels cette instance fait confiance sont acceptés.",
+      "introUnsigned": "Ajoutez des paquets .bragnan. Les paquets non signés sont autorisés sur cette instance (réglage de développement).",
+      "upload": "Ajouter un paquet",
+      "added": "{name} ajouté au catalogue.",
+      "blocks": "Blocages",
+      "noBlocks": "Rien n’est bloqué.",
+      "blockedApp": "{name}, toutes versions",
+      "blockedVersion": "{version}",
+      "blockedPublisher": "Toutes les apps de l’éditeur {key}…",
+      "unblock": "Lever",
+      "versions": "Versions (administrateurs)",
+      "versionsIntro": "Qui utilise chaque version, et arrêts d’urgence.",
+      "versionLine": "{installs, plural, =0 {Pas installée} one {# personne} other {# personnes}} · {size} Ko · ajoutée le {date}",
+      "blockedBadge": "Bloquée",
+      "blockVersion": "Bloquer la version {version}",
+      "remove": "Retirer la version {version}",
+      "inUse": "Utilisée : bloquez-la, ou attendez que plus personne ne l’utilise",
+      "blockApp": "Bloquer {name} pour tout le monde",
+      "blockAppShort": "Bloquer",
+      "blockPublisher": "Bloquer cet éditeur",
+      "blockBody": "Elle s’arrête aussitôt pour tout le monde, y compris les exécutions en cours. Les personnes voient la raison.",
+      "reason": "Raison",
+      "reasonHint": "Affichée aux personnes qui l’ont installée.",
+      "block": "Bloquer"
+    }
   }
 }

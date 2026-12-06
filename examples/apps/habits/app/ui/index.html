@@ -30,7 +30,7 @@
         background: var(--bg);
         color: var(--fg);
       }
-      form {
+      .add {
         display: flex;
         gap: 8px;
         margin-bottom: 16px;
@@ -93,10 +93,10 @@
     </style>
   </head>
   <body>
-    <form id="add">
-      <input id="habit" maxlength="60" autocomplete="off" required />
-      <button type="submit" id="add-label"></button>
-    </form>
+    <div class="add">
+      <input id="habit" maxlength="60" autocomplete="off" />
+      <button type="button" id="add-label"></button>
+    </div>
     <p class="error" id="error" hidden></p>
     <ul id="list"></ul>
     <script src="bragnan-app.js"></script>
@@ -178,12 +178,16 @@
         }
       }
 
-      $("add").addEventListener("submit", (e) => {
-        e.preventDefault();
+      // Forms do not submit in the sandbox: add on click or Enter.
+      function add() {
         const habit = $("habit").value.trim();
         if (!habit) return;
         $("habit").value = "";
         log(habit);
+      }
+      $("add-label").addEventListener("click", add);
+      $("habit").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") add();
       });
 
       bragnan.ready().then((ctx) => {

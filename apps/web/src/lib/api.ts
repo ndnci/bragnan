@@ -6,15 +6,12 @@ import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { useUi } from "./store";
 import { useRouter } from "next/navigation";
+import { inboxKeys, keys, providerKeys } from "./queryKeys";
+
+export { inboxKeys, keys, providerKeys };
 
 /** Same-origin client: the web app is served behind the same origin as the API. */
 export const api = createBragnanClient();
-
-export const keys = {
-  me: ["me"] as const,
-  setup: ["setup-status"] as const,
-  sessions: ["sessions"] as const,
-};
 
 export function useSetupStatus() {
   return useQuery({
@@ -98,11 +95,6 @@ export function useLogout() {
 }
 
 // ── Model providers ──────────────────────────────────────────────────────────
-
-export const providerKeys = {
-  list: ["providers"] as const,
-  catalog: ["providers", "catalog"] as const,
-};
 
 export function useProviderCatalog() {
   return useQuery({
@@ -1336,12 +1328,6 @@ export function useDeleteTaskLabel() {
 
 // ── Notifications (T-003) ────────────────────────────────────────────────────
 
-export const inboxKeys = {
-  all: ["inbox"] as const,
-  list: ["inbox", "list"] as const,
-  count: ["inbox", "count"] as const,
-};
-
 export function useInboxCount() {
   return useQuery({
     queryKey: inboxKeys.count,
@@ -1979,4 +1965,146 @@ export function useCheckUpdates() {
         setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
     },
   });
+}
+
+// ---- Apps (PL-001..PL-005, W-013)
+
+export type AppsList = Schemas["AppsDto"];
+export type App = Schemas["App"];
+export type AppVersion = Schemas["AppVersion"];
+export type AppInstall = Schemas["AppInstall"];
+export type AppBlock = Schemas["AppBlock"];
+export type AppCallResult = Schemas["AppCallResult"];
+
+const appsKey = ["apps"] as const;
+
+export function useApps() {
+  return useQuery({ queryKey: appsKey, queryFn: () => unwrap(api.GET("/api/v1/apps")) });
+}
+
+function useAppsMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: appsKey });
+      // App tools appear in Settings → Permissions.
+      void qc.invalidateQueries({ queryKey: ["tools"] });
+    },
+  });
+}
+
+export function useInstallApp() {
+  return useAppsMutation((b: { checksum: string; accepted_permissions: string[] }) =>
+    unwrap(api.POST("/api/v1/apps/install", { body: b })),
+  );
+}
+
+export function useSwitchAppVersion() {
+  return useAppsMutation((b: { app_id: string; checksum: string; accepted_permissions: string[] }) =>
+    unwrap(
+      api.POST("/api/v1/apps/{app_id}/version", {
+        params: { path: { app_id: b.app_id } },
+        body: { checksum: b.checksum, accepted_permissions: b.accepted_permissions },
+      }),
+    ),
+  );
+}
+
+export function useRollbackApp() {
+  return useAppsMutation((b: { app_id: string; accepted_permissions: string[] }) =>
+    unwrap(
+      api.POST("/api/v1/apps/{app_id}/rollback", {
+        params: { path: { app_id: b.app_id } },
+        body: { accepted_permissions: b.accepted_permissions },
+      }),
+    ),
+  );
+}
+
+export function useUpdateAppFlags() {
+  return useAppsMutation((b: { app_id: string; enabled?: boolean; pinned?: boolean }) =>
+    unwrap(
+      api.PATCH("/api/v1/apps/{app_id}", {
+        params: { path: { app_id: b.app_id } },
+        body: { enabled: b.enabled, pinned: b.pinned },
+      }),
+    ),
+  );
+}
+
+export function useUninstallApp() {
+  return useAppsMutation((b: { app_id: string; erase_data: boolean }) =>
+    unwrap(
+      api.DELETE("/api/v1/apps/{app_id}", {
+        params: { path: { app_id: b.app_id }, query: { erase_data: b.erase_data } },
+      }),
+    ),
+  );
+}
+
+export function useSetAppSecret() {
+  return useAppsMutation((b: { app_id: string; name: string; value: string }) =>
+    unwrap(
+      api.PUT("/api/v1/apps/{app_id}/secrets/{name}", {
+        params: { path: { app_id: b.app_id, name: b.name } },
+        body: { value: b.value },
+      }),
+    ),
+  );
+}
+
+export function useClearAppSecret() {
+  return useAppsMutation((b: { app_id: string; name: string }) =>
+    unwrap(
+      api.DELETE("/api/v1/apps/{app_id}/secrets/{name}", {
+        params: { path: { app_id: b.app_id, name: b.name } },
+      }),
+    ),
+  );
+}
+
+/** Calls a tool of an app for its own interface (the host bridge). */
+export function callAppTool(appId: string, tool: string, args: unknown, confirmed: boolean) {
+  return unwrap(
+    api.POST("/api/v1/apps/{app_id}/call", {
+      params: { path: { app_id: appId } },
+      body: { tool, args, confirmed },
+    }),
+  );
+}
+
+export function useAddAppPackage() {
+  return useAppsMutation((file: File) =>
+    unwrap(
+      api.POST("/api/v1/admin/apps/packages", {
+        body: file as unknown as number[],
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": "application/octet-stream" },
+      }),
+    ),
+  );
+}
+
+export function useRemoveAppPackage() {
+  return useAppsMutation((checksum: string) =>
+    unwrap(api.DELETE("/api/v1/admin/apps/packages/{checksum}", { params: { path: { checksum } } })),
+  );
+}
+
+export function useBlockApp() {
+  return useAppsMutation((b: { app_id?: string; checksum?: string; signer?: string; reason: string }) =>
+    unwrap(api.POST("/api/v1/admin/apps/blocks", { body: b })),
+  );
+}
+
+export function useUnblockApp() {
+  return useAppsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/admin/apps/blocks/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** URL of a file the app's manifest exposes (icon, screenshots, interface). */
+export function appFileUrl(checksum: string, path: string) {
+  return `/api/v1/apps/files/${checksum}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }

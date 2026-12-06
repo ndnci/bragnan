@@ -18,6 +18,8 @@ pub struct AppState {
     pub auth_limiter: Arc<RateLimiter>,
     /// Every API request, per client address (`BRAGNAN_API_RATE_LIMIT`); `None` when off.
     pub api_limiter: Option<Arc<RateLimiter>>,
+    /// Tool calls from app interfaces, per user and app.
+    pub app_call_limiter: Arc<RateLimiter>,
     /// Live run notifications (one LISTEN connection per process).
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
@@ -79,6 +81,7 @@ impl AppState {
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
+            app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
             metrics: Arc::default(),
             apps: Arc::default(),
             cfg: Arc::new(cfg),

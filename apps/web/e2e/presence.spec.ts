@@ -1385,6 +1385,60 @@ test("updates: off until a signed release list is set up, with how to turn them 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("apps: add a package, review its permissions, install it and use its interface", async () => {
+  const pkg = process.env.APP_PACKAGE;
+  test.skip(!pkg, "example apps were not built (no wasm32 toolchain)");
+  await openMenuItem("Apps");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("No app installed yet.", { exact: false })).toBeVisible();
+  const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Add a package" }).click();
+  await (await chooser).setFiles(pkg!);
+  const catalogue = dialog.getByRole("list", { name: "Available on this instance" });
+  await catalogue.getByRole("button", { name: /Habits/ }).click();
+
+  await expect(dialog.getByText("Keep its own data, up to 5 MB")).toBeVisible();
+  await dialog.getByRole("button", { name: "Install", exact: true }).click();
+  const review = page.getByRole("dialog", { name: "Install Habits" });
+  await expect(review.getByRole("list", { name: "Permissions" })).toContainText(
+    "Change its data with “Check off a habit”",
+  );
+  await review.getByRole("button", { name: "Install", exact: true }).click();
+  await expect(review).toHaveCount(0);
+
+  // The interface runs sandboxed and reaches its tools only through the bridge.
+  await dialog.getByRole("button", { name: "Open" }).click();
+  const app = page.frameLocator('iframe[title="Habits"]');
+  await expect(app.getByText("No habits yet.", { exact: false })).toBeVisible();
+  await app.getByRole("textbox").fill("Read 20 minutes");
+  await app.getByRole("button", { name: "Add" }).click();
+  await expect(app.getByText("Streak 1 · 1 in total")).toBeVisible();
+  await expect(app.getByRole("button", { name: "Done today" })).toBeDisabled();
+
+  // A tool the person's rules ask about waits for their confirmation in Bragnan.
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const ask = await page.request.put("/api/v1/tools/app_habits_log_habit/policy", {
+    headers: { "x-csrf-token": csrf },
+    data: { decision: "ask" },
+  });
+  expect(ask.ok()).toBe(true);
+  await app.getByRole("textbox").fill("Stretch");
+  await app.getByRole("button", { name: "Add" }).click();
+  const confirm = page.getByRole("dialog", { name: "Allow this action?" });
+  await expect(confirm).toContainText("Habits wants to run “Habits: Check off a habit”.");
+  await confirm.getByRole("button", { name: "Allow", exact: true }).click();
+  await expect(app.getByText("Stretch")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/apps.png" });
+  await page.request.delete("/api/v1/tools/app_habits_log_habit/policy", {
+    headers: { "x-csrf-token": csrf },
+  });
+
+  await dialog.getByRole("button", { name: "Back to Habits" }).click();
+  await expect(dialog.getByRole("switch", { name: "Enabled" })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

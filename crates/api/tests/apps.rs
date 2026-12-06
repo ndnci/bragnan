@@ -125,6 +125,7 @@ fn app_dir(version: &str, hosts: &[&str]) -> PathBuf {
     std::fs::write(dir.join("app.wasm"), wat::parse_str(MODULE).unwrap()).unwrap();
     std::fs::write(dir.join("icon.svg"), "<svg xmlns='http://www.w3.org/2000/svg'/>").unwrap();
     std::fs::write(dir.join("ui/index.html"), "<p>Weather</p>").unwrap();
+    std::fs::write(dir.join("ui/app.js"), "bragnan.ready();").unwrap();
     std::fs::write(dir.join("README.md"), "private notes").unwrap();
     std::fs::write(
         dir.join("migrations/0001_places.sql"),
@@ -591,6 +592,27 @@ async fn package_files_are_served_only_when_the_manifest_exposes_them() {
     );
     assert!(!csp.contains("allow-same-origin"));
 
+    // The interface's own files load without a session (its origin is opaque, so the browser
+    // sends no cookie); the entry page, the icon and the rest still need one.
+    let anonymous = |p: &str| {
+        Request::get(format!("/api/v1/apps/files/{c1}/{p}"))
+            .body(Body::empty())
+            .unwrap()
+    };
+    let (s, h, body) = call(&i.app, anonymous("ui/app.js")).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(body, "bragnan.ready();");
+    assert_eq!(h["cross-origin-resource-policy"], "cross-origin");
+    for private in ["ui/index.html", "icon.svg", "screenshots/forecast.png"] {
+        assert_eq!(
+            call(&i.app, anonymous(private)).await.0,
+            StatusCode::UNAUTHORIZED,
+            "{private}"
+        );
+    }
+    let (_, h, _) = call(&i.app, file("icon.svg")).await;
+    assert_eq!(h["cross-origin-resource-policy"], "same-origin");
+
     for hidden in [
         "manifest.json",
         "README.md",
@@ -604,4 +626,131 @@ async fn package_files_are_served_only_when_the_manifest_exposes_them() {
             "{hidden}"
         );
     }
+}
+
+#[tokio::test]
+async fn interfaces_call_their_own_tools_under_the_users_rules() {
+    let (key, public_key) = bragnan_apps::package::generate_key().unwrap();
+    let i = instance(&public_key).await;
+    let (v1, c1) = package("1.0.0", &["api.example.org"], Some(&key));
+    assert_eq!(call(&i.app, upload(&i.ada, v1)).await.0, StatusCode::CREATED);
+    let all = list(&i, &i.bob).await["apps"][0]["latest"]["permissions"].clone();
+    let install = json!({"checksum": c1, "accepted_permissions": all});
+    let (s, _, _) = call(&i.app, req("POST", "/api/v1/apps/install", &i.bob, install)).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+
+    let forecast =
+        |confirmed: bool| json!({"tool": "forecast", "args": {"place": "Lyon"}, "confirmed": confirmed});
+    let uri = "/api/v1/apps/org.example.weather/call";
+    let (s, _, body) = call(&i.app, req("POST", uri, &i.bob, forecast(false))).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(
+        (v["status"].as_str(), v["content"].as_str()),
+        (Some("done"), Some("sunny"))
+    );
+
+    // Only installed apps, only declared tools, only valid arguments.
+    let (s, _, _) = call(&i.app, req("POST", uri, &i.ada, forecast(false))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "Ada did not install it");
+    let other = json!({"tool": "delete_everything", "args": {}});
+    assert_eq!(
+        call(&i.app, req("POST", uri, &i.bob, other)).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let bad = json!({"tool": "forecast", "args": {"place": 3}});
+    assert_eq!(
+        call(&i.app, req("POST", uri, &i.bob, bad)).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+
+    // App tools appear in Settings → Permissions, and their rules apply to the interface too.
+    let (_, _, tools) = call(&i.app, get("/api/v1/tools", &i.bob)).await;
+    assert!(tools.contains("app_weather_forecast"), "{tools}");
+    let policy = "/api/v1/tools/app_weather_forecast/policy";
+    let (s, _, body) = call(&i.app, req("PUT", policy, &i.bob, json!({"decision": "ask"}))).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let (_, _, body) = call(&i.app, req("POST", uri, &i.bob, forecast(false))).await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["status"], "confirm");
+    assert_eq!(v["title"], "Weather: Forecast");
+    assert!(v.get("content").is_none(), "nothing ran before the confirmation");
+    let (_, _, body) = call(&i.app, req("POST", uri, &i.bob, forecast(true))).await;
+    assert_eq!(serde_json::from_str::<Value>(&body).unwrap()["status"], "done");
+    call(&i.app, req("PUT", policy, &i.bob, json!({"decision": "deny"}))).await;
+    let (s, _, _) = call(&i.app, req("POST", uri, &i.bob, forecast(true))).await;
+    assert_eq!(
+        s,
+        StatusCode::FORBIDDEN,
+        "a denied tool stays denied, confirmed or not"
+    );
+
+    // Calls are audited without their arguments.
+    let audited: Vec<(String, Value)> = sqlx::query_as(
+        "SELECT outcome, metadata FROM audit_log WHERE action = 'app.tool_called' ORDER BY created_at",
+    )
+    .fetch_all(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(audited.len(), 2);
+    assert_eq!(audited[0].1["summary"], "forecast");
+    assert!(!audited[0].1.to_string().contains("Lyon"));
+
+    // A disabled app has no callable tools.
+    let (s, _, _) = call(&i.app, req("DELETE", policy, &i.bob, Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    let flags = json!({"enabled": false});
+    let (s, _, body) = call(
+        &i.app,
+        req("PATCH", "/api/v1/apps/org.example.weather", &i.bob, flags),
+    )
+    .await;
+    assert!(s.is_success(), "{body}");
+    let (s, _, _) = call(&i.app, req("POST", uri, &i.bob, forecast(true))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+/// The real example app, when it was built (`make apps-examples`): its tools work end to end.
+#[tokio::test]
+async fn the_habits_example_runs_through_the_api() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/apps/dist/habits.bragnan");
+    let Ok(bytes) = std::fs::read(&path) else {
+        eprintln!("skipped: {} not built", path.display());
+        return;
+    };
+    // Re-sign the example with a key this instance trusts.
+    let pkg = bragnan_apps::package::read(&bytes).unwrap();
+    let dir = std::env::temp_dir().join(format!("bragnan-habits-{}", uuid::Uuid::now_v7()));
+    for (name, data) in &pkg.files {
+        if name.starts_with("META/") {
+            continue;
+        }
+        let p = dir.join(name);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, data).unwrap();
+    }
+    let (key, public_key) = bragnan_apps::package::generate_key().unwrap();
+    let (signed, checksum) = {
+        let (b, p) = bragnan_apps::package::build(&dir, Some(&key)).unwrap();
+        (b, p.checksum)
+    };
+    std::fs::remove_dir_all(&dir).unwrap();
+    let i = instance(&public_key).await;
+    assert_eq!(call(&i.app, upload(&i.ada, signed)).await.0, StatusCode::CREATED);
+    let all = list(&i, &i.bob).await["apps"][0]["latest"]["permissions"].clone();
+    let install = json!({"checksum": checksum, "accepted_permissions": all});
+    let (s, _, body) = call(&i.app, req("POST", "/api/v1/apps/install", &i.bob, install)).await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
+
+    let uri = "/api/v1/apps/org.bragnan.examples.habits/call";
+    let log = json!({"tool": "log_habit", "args": {"habit": "Read"}});
+    let (s, _, body) = call(&i.app, req("POST", uri, &i.bob, log)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert!(body.contains("Read done on"), "{body}");
+    let summary = json!({"tool": "habit_summary", "args": {}});
+    let (s, _, body) = call(&i.app, req("POST", uri, &i.bob, summary)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    let content: Value = serde_json::from_str(v["content"].as_str().unwrap()).unwrap();
+    assert_eq!(content["habits"][0]["streak"], 1, "{content}");
 }

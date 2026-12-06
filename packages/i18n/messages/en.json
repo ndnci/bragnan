@@ -2165,5 +2165,126 @@
     "stepCheck": "Open Health and check that everything is OK.",
     "rollbackSafe": "Going back is safe: set BRAGNAN_VERSION={version} again and restart.",
     "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again."
+  },
+  "apps": {
+    "installed": {
+      "title": "Your apps",
+      "intro": "Apps you installed for yourself. Their tools are available to your agent under your usual permissions.",
+      "empty": "No app installed yet. Pick one from the catalogue below.",
+      "settings": "Settings",
+      "enabled": "Enabled",
+      "enabledHint": "When off, its tools and interface are unavailable; its data is kept.",
+      "pinned": "Stay on this version",
+      "pinnedHint": "Newer versions are not offered until you turn this off.",
+      "export": "Export its data ({size} KB)",
+      "rollback": "Go back to {version}",
+      "uninstall": "Uninstall",
+      "uninstallTitle": "Uninstall {name}?",
+      "uninstallBody": "Its tools and interface go away for you. You can install it again later.",
+      "eraseData": "Also delete its data",
+      "eraseDataHint": "Otherwise it is kept and comes back if you install the app again."
+    },
+    "catalogue": {
+      "title": "Available on this instance",
+      "intro": "Apps your administrator added. Each one runs in a sandbox and only does what you accept.",
+      "empty": "Nothing else to install for now. Ask your administrator to add apps.",
+      "emptyAdmin": "Nothing else to install. Add a package below."
+    },
+    "badges": {
+      "blocked": "Blocked",
+      "off": "Off",
+      "update": "Update",
+      "verified": "Verified publisher",
+      "unknownPublisher": "Unknown publisher",
+      "unsigned": "Unsigned"
+    },
+    "details": {
+      "back": "All apps",
+      "backToApp": "Back to {name}",
+      "open": "Open",
+      "install": "Install",
+      "author": "By",
+      "version": "Version",
+      "license": "License",
+      "homepage": "Website",
+      "blockedTitle": "Blocked by your administrator",
+      "screenshot": "Screenshot of {name}",
+      "canTitle": "What it can do",
+      "canIntro": "Everything else is off: it cannot reach your files, memory, vault, other apps or any other website.",
+      "tools": "Tools it adds"
+    },
+    "effects": {
+      "read": "reads",
+      "write": "changes its data",
+      "external": "acts outside"
+    },
+    "update": {
+      "title": "Version {version} is available",
+      "morePermissions": "It asks for more than the version you use: review before updating.",
+      "samePermissions": "It asks for nothing more than the version you use.",
+      "apply": "Review and update"
+    },
+    "review": {
+      "intro": "This app will be able to:",
+      "listLabel": "Permissions",
+      "nothing": "Nothing beyond its own tools: no network, no storage, no secrets.",
+      "always": "Your tool rules in Settings → Permissions still apply, and you can uninstall it at any time.",
+      "install": "Install",
+      "update": "Update",
+      "rollback": "Go back",
+      "installTitle": "Install {name}",
+      "updateTitle": "Update {name} to {version}",
+      "rollbackTitle": "Go back to {name} {version}"
+    },
+    "permissions": {
+      "network": "Connect to {host}",
+      "storage": "Keep its own data, up to {mb} MB",
+      "secret": "Use a secret you give it: {name} (it never sees the value)",
+      "notifications": "Send you notifications",
+      "toolWrite": "Change its data with “{tool}”",
+      "toolExternal": "Act outside Bragnan with “{tool}” (asks you first)"
+    },
+    "secrets": {
+      "isSet": "Saved. Type a new value to replace it.",
+      "notSet": "Not set yet.",
+      "clear": "Remove",
+      "saved": "{label} saved."
+    },
+    "frame": {
+      "confirmTitle": "Allow this action?",
+      "confirmBody": "{app} wants to run “{tool}”.",
+      "allow": "Allow",
+      "deny": "Don't allow",
+      "declined": "You did not allow this action.",
+      "busy": "Too many actions at once. Try again.",
+      "failed": "This action did not work."
+    },
+    "admin": {
+      "title": "Manage the catalogue",
+      "intro": "Add signed .bragnan packages. Only publishers this instance trusts are accepted.",
+      "introUnsigned": "Add .bragnan packages. Unsigned packages are allowed on this instance (development setting).",
+      "upload": "Add a package",
+      "added": "{name} added to the catalogue.",
+      "blocks": "Blocks",
+      "noBlocks": "Nothing is blocked.",
+      "blockedApp": "{name}, every version",
+      "blockedVersion": "{version}",
+      "blockedPublisher": "Every app from publisher {key}…",
+      "unblock": "Lift",
+      "versions": "Versions (administrators)",
+      "versionsIntro": "Who uses each version, and emergency stops.",
+      "versionLine": "{installs, plural, =0 {Not installed} one {# person} other {# people}} · {size} KB · added {date}",
+      "blockedBadge": "Blocked",
+      "blockVersion": "Block version {version}",
+      "remove": "Remove version {version}",
+      "inUse": "In use: block it instead, or wait until nobody uses it",
+      "blockApp": "Block {name} for everyone",
+      "blockAppShort": "Block",
+      "blockPublisher": "Block this publisher",
+      "blockBody": "It stops at once for everyone, including runs in progress. People see the reason.",
+      "reason": "Reason",
+      "reasonHint": "Shown to the people who installed it.",
+      "block": "Block"
+    }
   }
 }

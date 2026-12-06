@@ -6,7 +6,8 @@ app's page, under a strict sandbox:
 - an opaque origin: no cookies, no storage shared with Bragnan, no access to its pages;
 - no network at all (`connect-src 'none'`): fetch data through the app's own tools;
 - scripts, styles, images and fonts only from the package (inline is allowed);
-- no forms posting anywhere, no top-level navigation, no pop-ups.
+- no form submission (the browser does not even fire `submit`: handle clicks and the Enter key
+  yourself), no top-level navigation, no pop-ups.
 
 Files under the entry page's folder are served from the package (except `.sql`).
 

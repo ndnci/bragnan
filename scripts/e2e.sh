@@ -42,6 +42,12 @@ export BRAGNAN_OIDC_ISSUER="http://127.0.0.1:$IDP_PORT" BRAGNAN_OIDC_CLIENT_ID=b
   BRAGNAN_OIDC_CLIENT_SECRET=e2e-secret BRAGNAN_OIDC_NAME="Test ID"
 # Uploaded files of this run stay with its logs, away from the development data.
 export BRAGNAN_STORAGE_DIR="$LOG_DIR/objects"
+# The example apps are unsigned: allowed on this test instance only.
+export BRAGNAN_APPS_ALLOW_UNSIGNED=true
+APP_PACKAGE=""
+if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
+  scripts/build-example-apps.sh >"$LOG_DIR/apps.log" 2>&1 && APP_PACKAGE=/work/examples/apps/dist/habits.bragnan
+fi
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
 HOST_CARGO="$(host_cargo)"
@@ -71,7 +77,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e CI=1 \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
   node node_modules/@playwright/test/cli.js test "$@"

@@ -19,6 +19,7 @@ const AccountPanel = dynamic(() => import("./AccountPanel"));
 const AdminPanel = dynamic(() => import("./AdminPanel"));
 const HealthPanel = dynamic(() => import("./HealthPanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
+const AppsPanel = dynamic(() => import("./AppsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
@@ -32,6 +33,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   admin: AdminPanel,
   health: HealthPanel,
   stats: StatsPanel,
+  apps: AppsPanel,
 };
 
 // Panels opened from the account menu rather than the orbital menu.

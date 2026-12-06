@@ -220,3 +220,139 @@ pub async fn registry_for(db: &Db, scope: Scope, base: &Registry, host: &Arc<App
     }
     registry
 }
+
+/// What a direct call from an app's interface came to.
+#[derive(Debug, Clone, PartialEq)]
+pub enum DirectCall {
+    Done(ToolOutput),
+    /// The user's policy asks before this tool runs: show `title` and call again, confirmed.
+    NeedsConfirmation {
+        title: String,
+    },
+}
+
+/// Runs one of `app_id`'s tools for its own interface, as the signed-in user. The same rules as
+/// agent calls apply (kill switches, the user's tool policies, blocks); a tool that would ask for
+/// approval runs only once the user confirmed it in Bragnan. Every call is audited.
+#[allow(clippy::too_many_arguments)]
+pub async fn call_direct(
+    db: &Db,
+    envelope: &Envelope,
+    host: &Arc<AppHost>,
+    scope: Scope,
+    app_id: &str,
+    tool: &str,
+    args: Value,
+    confirmed: bool,
+) -> Result<DirectCall, bragnan_core::Error> {
+    use bragnan_core::error::{Error, ErrorKind};
+    let not_found = || {
+        Error::new(
+            ErrorKind::NotFound,
+            "This app has no such tool, or is not enabled.",
+        )
+    };
+    let p = catalog::runnable(db, scope)
+        .await?
+        .into_iter()
+        .find(|p| p.app_id == app_id)
+        .ok_or_else(not_found)?;
+    let app = match host.runtime.cached(&p.checksum) {
+        Some(app) => app,
+        None => host
+            .runtime
+            .load(&catalog::package_bytes(db, &p.checksum).await?)
+            .map_err(|e| Error::new(ErrorKind::Unavailable, e.to_string()))?,
+    };
+    let t = app
+        .manifest
+        .tools
+        .iter()
+        .find(|t| t.name == tool)
+        .ok_or_else(not_found)?;
+    let def = def_for(&app.manifest, t);
+    super::validate(&def, &args).map_err(|m| Error::new(ErrorKind::Validation, m))?;
+    let mut tx = db.scoped(scope).await?;
+    let decision = crate::policy::decide(&mut tx, scope, &def).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    match decision {
+        crate::policy::Decision::Deny(reason) => return Err(Error::new(ErrorKind::Forbidden, reason)),
+        crate::policy::Decision::Ask if !confirmed => {
+            return Ok(DirectCall::NeedsConfirmation {
+                title: def.title.to_string(),
+            });
+        }
+        _ => {}
+    }
+    let data = match &app.manifest.permissions.storage {
+        Some(s) => Some(
+            AppDb::new(
+                &host.data_dir,
+                &scope.tenant_id.to_string(),
+                &scope.user_id.to_string(),
+                &app.manifest.id,
+                s.max_mb,
+            )
+            .map_err(|e| Error::new(ErrorKind::Unavailable, e))?,
+        ),
+        None => None,
+    };
+    let services = Arc::new(RunServices {
+        db: db.clone(),
+        envelope: envelope.clone(),
+        scope,
+        app_id: app_id.to_string(),
+        dedup: bragnan_core::ids::new_id().to_string(),
+        sent: Mutex::new(0),
+    });
+    let outcome = host.runtime.call(&app, services, data, tool, args).await;
+    for line in &outcome.logs {
+        tracing::debug!(app = %app_id, tool = %tool, "{line}");
+    }
+    let (result, outcome_label, summary) = match outcome.result {
+        Ok(r) => {
+            let s = r.summary.clone();
+            (
+                Ok(DirectCall::Done(ToolOutput {
+                    content: r.content,
+                    summary: r.summary,
+                })),
+                "success",
+                s,
+            )
+        }
+        Err(CallError::Invalid(m)) => (Err(Error::new(ErrorKind::Validation, m.clone())), "failure", m),
+        Err(e) => (
+            Err(Error::new(ErrorKind::Validation, e.to_string())),
+            "failure",
+            e.to_string(),
+        ),
+    };
+    // Arguments are not recorded: they may hold personal data. The summary is the public line.
+    let mut tx = db.scoped(scope).await?;
+    bragnan_db::audit(
+        &mut tx,
+        bragnan_db::AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "user",
+            actor_id: Some(scope.user_id),
+            target_type: Some("app"),
+            target_id: Some(app_id.to_string()),
+            metadata: json!({"tool": tool, "version": p.version, "confirmed": confirmed, "summary": summary}),
+            ..bragnan_db::AuditEntry::new("app.tool_called", outcome_label)
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    result
+}
+
+/// Definitions of the tools of the user's enabled, unblocked apps (from their manifests, without
+/// loading the modules), so people can set rules for them in Settings → Permissions.
+pub async fn tool_defs(db: &Db, scope: Scope) -> Result<Vec<ToolDef>, bragnan_core::Error> {
+    Ok(catalog::runnable(db, scope)
+        .await?
+        .iter()
+        .flat_map(|p| p.manifest.tools.iter().map(|t| def_for(&p.manifest, t)))
+        .collect())
+}

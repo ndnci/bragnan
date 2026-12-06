@@ -28,6 +28,7 @@ use crate::{error, routes};
         routes::apps::install,
         routes::apps::switch_version,
         routes::apps::rollback,
+        routes::apps::call,
         routes::apps::update_flags,
         routes::apps::uninstall,
         routes::apps::set_secret,

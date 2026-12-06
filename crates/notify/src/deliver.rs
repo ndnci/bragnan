@@ -347,6 +347,17 @@ enum Result_ {
     Failed(&'static str),
 }
 
+fn valid_app_id(id: &str) -> bool {
+    let labels: Vec<&str> = id.split('.').collect();
+    (2..=8).contains(&labels.len())
+        && labels.iter().all(|l| {
+            !l.is_empty()
+                && l.len() <= 63
+                && l.chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        })
+}
+
 /// Where a notification leads in the web app.
 pub fn link(public_url: &str, subject: &Value) -> String {
     match (subject["kind"].as_str(), subject["id"].as_str()) {
@@ -355,6 +366,8 @@ pub fn link(public_url: &str, subject: &Value) -> String {
             format!("{public_url}/?automation={id}")
         }
         (Some("file"), Some(id)) if Uuid::parse_str(id).is_ok() => format!("{public_url}/?file={id}"),
+        // App ids are reverse domains: lowercase letters, digits, hyphens and dots only.
+        (Some("app"), Some(id)) if valid_app_id(id) => format!("{public_url}/?app={id}"),
         _ => format!("{public_url}/"),
     }
 }
@@ -860,6 +873,20 @@ mod tests {
                 &json!({"kind": "file", "id": id.to_string()})
             ),
             format!("https://b.example/?file={id}")
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "app", "id": "org.example.weather"})
+            ),
+            "https://b.example/?app=org.example.weather"
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "app", "id": "x&next=//evil"})
+            ),
+            "https://b.example/"
         );
         assert_eq!(link("https://b.example", &json!({})), "https://b.example/");
     }
