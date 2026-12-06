@@ -6,8 +6,8 @@ Status: Accepted · Date: 2026-12-17
 Bragnan holds a person's memory, files and vault, so an account is worth protecting more than a
 typical web app. Passwords alone are often reused or phished. Authentication must not reveal
 whether an account exists, must resist guessing, and must work for the web app and for paired
-clients (mobile, extension, CLI) alike. OIDC (B-009), passkeys (B-010) and rotating device tokens
-(B-011) build on the same flow and are recorded when they land.
+clients (mobile, extension, CLI) alike. OIDC (B-009) and passkeys (B-010)
+build on the same flow and are recorded when they land.
 
 ## Decision
 
@@ -20,6 +20,18 @@ clients (mobile, extension, CLI) alike. OIDC (B-009), passkeys (B-010) and rotat
   one by one from Settings → Devices.
 - Sensitive changes ask for the password again (`password::verify_user`), rate limited per person:
   turning two-step sign-in on or off, new recovery codes, vault export.
+
+### Device tokens (mobile, extension, CLI)
+- A non-web sign-in returns a **short access token** (15 minutes) and a **single-use refresh
+  token** (`bgr_…`, hashed). `POST /auth/refresh` swaps the refresh token for a new pair and renews
+  the device session for `BRAGNAN_DEVICE_TTL_DAYS` (90 by default): a device unused for that long
+  signs in again.
+- **Reuse detection**: a refresh token that was already used means a copy exists, so the whole
+  device session is revoked at once (both holders lose access) and audited as
+  `auth.session.revoked` with reason `refresh_token_reused`. Clients must store the latest refresh
+  token before using the new access token, in the platform's secure storage.
+- Revoking a device from Settings → Devices ends its access and refresh tokens together. Web
+  sessions keep cookies and have no refresh token.
 
 ### Two-step sign-in (TOTP)
 - **Setup**: after the password, the server creates a 160-bit seed, seals it with the vault

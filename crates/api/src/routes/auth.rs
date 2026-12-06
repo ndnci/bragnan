@@ -45,6 +45,17 @@ pub struct LoginResponse {
     /// With `second_factor_required`: send it back to `/auth/login/second-factor` within 5 minutes.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub challenge: Option<String>,
+    /// Non-web clients: single-use token for `/auth/refresh` once the access token (`token`, valid
+    /// until `expires_at`, 15 minutes) ends. Keep it in the platform's secure storage.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub refresh_token: Option<String>,
+}
+
+fn ttls(state: &AppState) -> session::SessionTtls {
+    session::SessionTtls {
+        web: state.cfg.session_ttl,
+        device: state.cfg.device_ttl,
+    }
 }
 
 fn parse_kind(client: Option<&str>) -> Result<SessionKind, Error> {
@@ -81,6 +92,7 @@ fn signed_in(
             token: (!web).then(|| s.token.expose().clone()),
             expires_at: expires,
             challenge: None,
+            refresh_token: s.refresh_token.as_ref().map(|r| r.expose().clone()),
         }),
     )
 }
@@ -106,7 +118,7 @@ pub async fn login(
         &req.email,
         req.password,
         kind,
-        state.cfg.session_ttl,
+        ttls(&state).for_kind(kind),
         &meta,
     )
     .await?;
@@ -118,6 +130,7 @@ pub async fn login(
                 token: None,
                 expires_at: None,
                 challenge: Some(challenge.expose().clone()),
+                refresh_token: None,
             }),
         )),
         LoginOutcome::Success(s) => Ok(signed_in(&state, jar, kind, &s)),
@@ -166,11 +179,41 @@ pub async fn second_factor(
         &state.envelope,
         &req.challenge,
         &factor,
-        state.cfg.session_ttl,
+        ttls(&state),
         &meta,
     )
     .await?;
     Ok(signed_in(&state, jar, kind, &s))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct RefreshRequest {
+    pub refresh_token: String,
+}
+
+/// Paired devices: swap the refresh token for a new access token and a new refresh token. A refresh
+/// token works once; using one twice signs the device out.
+#[utoipa::path(post, path = "/api/v1/auth/refresh", tag = "auth", request_body = RefreshRequest,
+    responses((status = 200, body = LoginResponse), (status = 401, body = Problem), (status = 429, body = Problem)))]
+pub async fn refresh(
+    State(state): State<AppState>,
+    ClientMeta(meta): ClientMeta,
+    Json(req): Json<RefreshRequest>,
+) -> ApiResult<Json<LoginResponse>> {
+    if !state.auth_limiter.check(&limit_key(&meta, "refresh")) {
+        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
+    }
+    let s = session::refresh(&state.db, &req.refresh_token, state.cfg.device_ttl, &meta).await?;
+    Ok(Json(LoginResponse {
+        status: "authenticated".into(),
+        token: Some(s.token.expose().clone()),
+        expires_at: s
+            .expires_at
+            .format(&time::format_description::well_known::Rfc3339)
+            .ok(),
+        challenge: None,
+        refresh_token: s.refresh_token.as_ref().map(|r| r.expose().clone()),
+    }))
 }
 
 #[utoipa::path(post, path = "/api/v1/auth/logout", tag = "auth", responses((status = 204)))]

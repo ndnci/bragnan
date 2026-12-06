@@ -435,7 +435,7 @@ pub async fn complete_login(
     env: &Envelope,
     challenge: &str,
     factor: &Factor,
-    ttl: Duration,
+    ttls: session::SessionTtls,
     meta: &SessionMeta,
 ) -> Result<(IssuedSession, SessionKind), Error> {
     if !challenge.starts_with(CHALLENGE_PREFIX) || challenge.len() > 100 {
@@ -493,7 +493,7 @@ pub async fn complete_login(
         "cli" => SessionKind::Cli,
         _ => SessionKind::Web,
     };
-    let issued = session::issue_in(&mut tx, tenant, user, kind, ttl, meta).await?;
+    let issued = session::issue_in(&mut tx, tenant, user, kind, ttls.for_kind(kind), meta).await?;
     audit(
         &mut tx,
         AuditEntry {

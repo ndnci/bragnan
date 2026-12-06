@@ -878,6 +878,54 @@
         }
       }
     },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Paired devices: swap the refresh token for a new access token and a new refresh token. A refresh\ntoken works once; using one twice signs the device out.",
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/sessions": {
       "get": {
         "tags": [
@@ -12323,6 +12371,13 @@
             ],
             "format": "date-time"
           },
+          "refresh_token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Non-web clients: single-use token for `/auth/refresh` once the access token (`token`, valid\nuntil `expires_at`, 15 minutes) ends. Keep it in the platform's secure storage."
+          },
           "status": {
             "type": "string",
             "description": "`authenticated` or `second_factor_required`."
@@ -13788,6 +13843,17 @@
               "type": "string"
             },
             "description": "Shown once. Each works once in place of a code."
+          }
+        }
+      },
+      "RefreshRequest": {
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "properties": {
+          "refresh_token": {
+            "type": "string"
           }
         }
       },

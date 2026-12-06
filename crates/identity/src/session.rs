@@ -7,6 +7,34 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 pub const SESSION_PREFIX: &str = "bgs_";
+pub const REFRESH_PREFIX: &str = "bgr_";
+/// Lifetime of a device access token; the refresh token gets a new one.
+pub const ACCESS_TTL: time::Duration = time::Duration::minutes(15);
+
+/// Session lifetimes: web cookies, and paired devices (renewed by each refresh, so it is how long a
+/// device may stay unused before it has to sign in again).
+#[derive(Debug, Clone, Copy)]
+pub struct SessionTtls {
+    pub web: time::Duration,
+    pub device: time::Duration,
+}
+
+impl SessionTtls {
+    pub fn for_kind(&self, kind: SessionKind) -> time::Duration {
+        if kind == SessionKind::Web {
+            self.web
+        } else {
+            self.device
+        }
+    }
+}
+
+impl From<time::Duration> for SessionTtls {
+    /// The same lifetime for both (tests, bootstrap).
+    fn from(d: time::Duration) -> Self {
+        Self { web: d, device: d }
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -39,8 +67,12 @@ pub struct SessionMeta {
 #[derive(Debug)]
 pub struct IssuedSession {
     pub id: Uuid,
+    /// Web: the session token (cookie). Devices: a short-lived access token.
     pub token: Secret<String>,
+    /// When `token` stops working.
     pub expires_at: OffsetDateTime,
+    /// Devices only: single-use token to get the next access token.
+    pub refresh_token: Option<Secret<String>>,
 }
 
 /// Authenticated identity attached to a request.
@@ -61,7 +93,8 @@ impl AuthContext {
     }
 }
 
-/// Inserts a session inside an existing transaction (system or scoped as the same user).
+/// Inserts a session inside an existing transaction (system or scoped as the same user). Device
+/// sessions get a short access token and a refresh token; `ttl` is the session's lifetime.
 pub async fn issue_in(
     tx: &mut Tx,
     tenant_id: Uuid,
@@ -72,10 +105,14 @@ pub async fn issue_in(
 ) -> Result<IssuedSession, Error> {
     let t = token::issue(SESSION_PREFIX);
     let id = bragnan_core::ids::new_id();
-    let expires_at = OffsetDateTime::now_utc() + ttl;
+    let now = OffsetDateTime::now_utc();
+    let expires_at = now + ttl;
+    let device = kind != SessionKind::Web;
+    let access_expires_at = device.then(|| (now + ACCESS_TTL).min(expires_at));
     sqlx::query(
-        "INSERT INTO sessions (id, tenant_id, user_id, token_hash, kind, device_name, user_agent, ip, expires_at)
-         VALUES ($1, $2, $3, $4, $5::session_kind, $6, $7, $8::inet, $9)",
+        "INSERT INTO sessions (id, tenant_id, user_id, token_hash, kind, device_name, user_agent, ip, expires_at,
+                               access_expires_at)
+         VALUES ($1, $2, $3, $4, $5::session_kind, $6, $7, $8::inet, $9, $10)",
     )
     .bind(id)
     .bind(tenant_id)
@@ -86,13 +123,137 @@ pub async fn issue_in(
     .bind(meta.user_agent.as_deref().map(|s| truncate(s, 400)))
     .bind(meta.ip.as_deref())
     .bind(expires_at)
+    .bind(access_expires_at)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    let refresh_token = if device {
+        Some(new_refresh_token(tx, id).await?)
+    } else {
+        None
+    };
     Ok(IssuedSession {
         id,
         token: t.plaintext,
-        expires_at,
+        expires_at: access_expires_at.unwrap_or(expires_at),
+        refresh_token,
+    })
+}
+
+async fn new_refresh_token(tx: &mut Tx, session_id: Uuid) -> Result<Secret<String>, Error> {
+    let r = token::issue(REFRESH_PREFIX);
+    sqlx::query("INSERT INTO session_refresh_tokens (id, session_id, token_hash) VALUES ($1, $2, $3)")
+        .bind(bragnan_core::ids::new_id())
+        .bind(session_id)
+        .bind(&r.hash)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(r.plaintext)
+}
+
+fn refresh_refused() -> Error {
+    Error::new(
+        bragnan_core::ErrorKind::Unauthenticated,
+        "This device has to sign in again.",
+    )
+}
+
+/// Swaps a refresh token for a new access token and a new refresh token (system path). A refresh
+/// token works once: presenting one that was already used means it was copied, so the whole device
+/// session is revoked. Each refresh renews the session for `device_ttl`.
+pub async fn refresh(
+    db: &Db,
+    refresh_plain: &str,
+    device_ttl: time::Duration,
+    meta: &SessionMeta,
+) -> Result<IssuedSession, Error> {
+    if !refresh_plain.starts_with(REFRESH_PREFIX) || refresh_plain.len() > 200 {
+        return Err(refresh_refused());
+    }
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    let row: Option<(Uuid, Option<OffsetDateTime>, Uuid, Uuid, Uuid, bool)> = sqlx::query_as(
+        "SELECT r.id, r.used_at, s.id, s.tenant_id, s.user_id,
+                s.revoked_at IS NULL AND s.expires_at > now() AND u.disabled_at IS NULL
+         FROM session_refresh_tokens r
+         JOIN sessions s ON s.id = r.session_id
+         JOIN users u ON u.id = s.user_id
+         WHERE r.token_hash = $1
+         FOR UPDATE OF r, s",
+    )
+    .bind(token::hash_token(refresh_plain))
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let Some((refresh_id, used_at, session_id, tenant_id, user_id, live)) = row else {
+        return Err(refresh_refused());
+    };
+    if used_at.is_some() {
+        if live {
+            sqlx::query("UPDATE sessions SET revoked_at = now() WHERE id = $1")
+                .bind(session_id)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            bragnan_db::audit(
+                &mut tx,
+                bragnan_db::AuditEntry {
+                    tenant_id: Some(tenant_id),
+                    actor_type: "user",
+                    actor_id: Some(user_id),
+                    target_type: Some("session"),
+                    target_id: Some(session_id.to_string()),
+                    ip: meta.ip.clone(),
+                    request_id: meta.request_id.clone(),
+                    metadata: serde_json::json!({ "reason": "refresh_token_reused" }),
+                    ..bragnan_db::AuditEntry::new("auth.session.revoked", "denied")
+                },
+            )
+            .await?;
+            tx.commit().await.map_err(db_err)?;
+        }
+        return Err(refresh_refused());
+    }
+    if !live {
+        return Err(refresh_refused());
+    }
+    let now = OffsetDateTime::now_utc();
+    let expires_at = now + device_ttl;
+    let access_expires_at = (now + ACCESS_TTL).min(expires_at);
+    let t = token::issue(SESSION_PREFIX);
+    sqlx::query("UPDATE session_refresh_tokens SET used_at = now() WHERE id = $1")
+        .bind(refresh_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    // Used tokens are kept only to recognise a replay; older ones are not needed.
+    sqlx::query(
+        "DELETE FROM session_refresh_tokens WHERE session_id = $1 AND used_at < now() - interval '30 days'",
+    )
+    .bind(session_id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE sessions SET token_hash = $2, access_expires_at = $3, expires_at = $4, last_seen_at = now(),
+                             ip = COALESCE($5::inet, ip)
+         WHERE id = $1",
+    )
+    .bind(session_id)
+    .bind(&t.hash)
+    .bind(access_expires_at)
+    .bind(expires_at)
+    .bind(meta.ip.as_deref())
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let refresh_token = new_refresh_token(&mut tx, session_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(IssuedSession {
+        id: session_id,
+        token: t.plaintext,
+        expires_at: access_expires_at,
+        refresh_token: Some(refresh_token),
     })
 }
 
@@ -108,6 +269,7 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
                                                    THEN now() ELSE s.last_seen_at END
          FROM users u
          WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now()
+           AND (s.access_expires_at IS NULL OR s.access_expires_at > now())
            AND u.id = s.user_id AND u.disabled_at IS NULL
          RETURNING s.id, s.tenant_id, s.user_id, u.is_instance_admin",
     )

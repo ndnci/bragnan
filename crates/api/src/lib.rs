@@ -40,6 +40,7 @@ pub fn router(state: AppState) -> Router {
         .route("/setup/bootstrap", post(routes::setup::bootstrap))
         .route("/auth/login", post(routes::auth::login))
         .route("/auth/login/second-factor", post(routes::auth::second_factor))
+        .route("/auth/refresh", post(routes::auth::refresh))
         .route("/auth/logout", post(routes::auth::logout))
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))

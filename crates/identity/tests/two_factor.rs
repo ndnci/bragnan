@@ -102,7 +102,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
         &env,
         &c,
         &Factor::Code(first.clone()),
-        ttl,
+        ttl.into(),
         &SessionMeta::default(),
     )
     .await;
@@ -112,7 +112,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
         &env,
         &c,
         &Factor::Code(totp.code_at(now() + 30).0),
-        ttl,
+        ttl.into(),
         &SessionMeta::default(),
     )
     .await
@@ -126,7 +126,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
             &env,
             &c,
             &Factor::Recovery(codes[0].expose().clone()),
-            ttl,
+            ttl.into(),
             &SessionMeta::default()
         )
         .await
@@ -142,7 +142,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
                 &env,
                 &c,
                 &Factor::Code("000000".into()),
-                ttl,
+                ttl.into(),
                 &SessionMeta::default()
             )
             .await
@@ -154,7 +154,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
         &env,
         &c,
         &Factor::Recovery(codes[0].expose().clone()),
-        ttl,
+        ttl.into(),
         &SessionMeta::default(),
     )
     .await;
@@ -168,7 +168,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
         &env,
         &c,
         &Factor::Recovery(typed.clone()),
-        ttl,
+        ttl.into(),
         &SessionMeta::default(),
     )
     .await
@@ -180,7 +180,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
             &env,
             &c,
             &Factor::Recovery(typed),
-            ttl,
+            ttl.into(),
             &SessionMeta::default()
         )
         .await
@@ -211,7 +211,7 @@ async fn totp_enrolment_login_lockout_and_recovery() {
         &rotated_only,
         &c,
         &Factor::Code(totp.code_at(now()).0),
-        ttl,
+        ttl.into(),
         &SessionMeta::default(),
     )
     .await

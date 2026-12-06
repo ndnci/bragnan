@@ -297,6 +297,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Paired devices: swap the refresh token for a new access token and a new refresh token. A refresh
+         *     token works once; using one twice signs the device out.
+         */
+        post: operations["refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/sessions": {
         parameters: {
             query?: never;
@@ -3685,6 +3705,11 @@ export interface components {
             challenge?: string | null;
             /** Format: date-time */
             expires_at?: string | null;
+            /**
+             * @description Non-web clients: single-use token for `/auth/refresh` once the access token (`token`, valid
+             *     until `expires_at`, 15 minutes) ends. Keep it in the platform's secure storage.
+             */
+            refresh_token?: string | null;
             /** @description `authenticated` or `second_factor_required`. */
             status: string;
             /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
@@ -4148,6 +4173,9 @@ export interface components {
         RecoveryCodes: {
             /** @description Shown once. Each works once in place of a code. */
             codes: string[];
+        };
+        RefreshRequest: {
+            refresh_token: string;
         };
         RelateRequest: {
             /** Format: uuid */
@@ -5647,6 +5675,45 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    refresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
             };
         };
     };

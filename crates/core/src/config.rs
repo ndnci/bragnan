@@ -80,6 +80,9 @@ pub struct Config {
     pub trust_proxy_headers: bool,
     /// Lifetime of web sessions.
     pub session_ttl: time::Duration,
+    /// How long a paired device (mobile, extension, CLI) may stay unused before it must sign in
+    /// again; each token refresh renews it.
+    pub device_ttl: time::Duration,
     /// Lifetime of one-time bootstrap tokens.
     pub bootstrap_ttl: time::Duration,
     /// Outgoing mail for notifications; email delivery is off when unset.
@@ -183,6 +186,7 @@ impl Config {
         let metrics_enabled = parse_or(&get, "BRAGNAN_METRICS_ENABLED", false)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
+        let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
         let bootstrap_minutes: i64 = parse_or(&get, "BRAGNAN_BOOTSTRAP_TTL_MINUTES", 60)?;
 
         let smtp = smtp_from(&get)?;
@@ -233,6 +237,7 @@ impl Config {
             metrics_enabled,
             trust_proxy_headers,
             session_ttl: time::Duration::hours(session_hours),
+            device_ttl: time::Duration::days(device_days),
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),
             smtp,
             push_contact,

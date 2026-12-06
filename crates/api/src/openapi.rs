@@ -19,6 +19,7 @@ use crate::{error, routes};
         routes::setup::bootstrap,
         routes::auth::login,
         routes::auth::second_factor,
+        routes::auth::refresh,
         routes::auth::logout,
         routes::two_factor::get_status,
         routes::two_factor::setup,

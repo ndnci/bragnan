@@ -180,7 +180,30 @@ async fn full_web_and_mobile_flow() {
     )
     .await;
     assert_eq!(s, StatusCode::OK);
+    let first_bearer = b["token"].as_str().expect("token").to_owned();
+    let refresh = b["refresh_token"].as_str().expect("refresh token").to_owned();
+    // The short access token is swapped with the single-use refresh token.
+    let body = json!({ "refresh_token": refresh });
+    let (s, _, b) = call(
+        &app,
+        json_req("POST", "/api/v1/auth/refresh", body.clone())
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
     let bearer = b["token"].as_str().expect("token").to_owned();
+    assert_ne!(bearer, first_bearer);
+    assert!(b["refresh_token"].as_str().unwrap().starts_with("bgr_"));
+    let (s, _, _) = call(
+        &app,
+        Request::get("/api/v1/auth/sessions")
+            .header(header::AUTHORIZATION, format!("Bearer {first_bearer}"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
     let (s, _, b) = call(
         &app,
         Request::get("/api/v1/auth/sessions")
