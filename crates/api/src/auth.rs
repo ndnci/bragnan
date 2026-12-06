@@ -64,6 +64,23 @@ impl FromRequestParts<AppState> for Authed {
 /// Client metadata used for sessions and audit entries.
 pub struct ClientMeta(pub SessionMeta);
 
+/// The client address in an `X-Forwarded-For` chain. Each proxy appends the address it received
+/// the request from, so entries on the left may be forged by the client: the rightmost public
+/// address is the one the first proxy saw. Addresses on private networks are the proxies
+/// themselves; when every entry is private (a LAN deployment), the leftmost one is used.
+pub fn forwarded_client(header: &str) -> Option<String> {
+    let ips: Vec<std::net::IpAddr> = header.split(',').filter_map(|s| s.trim().parse().ok()).collect();
+    let internal = |ip: &std::net::IpAddr| match ip {
+        std::net::IpAddr::V4(v4) => v4.is_private() || v4.is_loopback() || v4.is_link_local(),
+        std::net::IpAddr::V6(v6) => v6.is_loopback() || v6.is_unique_local() || v6.is_unicast_link_local(),
+    };
+    ips.iter()
+        .rev()
+        .find(|ip| !internal(ip))
+        .or_else(|| ips.first())
+        .map(ToString::to_string)
+}
+
 impl FromRequestParts<AppState> for ClientMeta {
     type Rejection = ApiError;
 
@@ -80,9 +97,7 @@ impl FromRequestParts<AppState> for ClientMeta {
                     .headers
                     .get("x-forwarded-for")
                     .and_then(|v| v.to_str().ok())
-                    .and_then(|v| v.split(',').next())
-                    .map(|s| s.trim().to_owned())
-                    .filter(|s| s.parse::<std::net::IpAddr>().is_ok())
+                    .and_then(forwarded_client)
             })
             .flatten();
         let header_str = |name: header::HeaderName| {
@@ -138,4 +153,33 @@ pub fn clear_cookies(jar: CookieJar) -> CookieJar {
 /// Rate-limit key: client ip + action.
 pub fn limit_key(meta: &SessionMeta, action: &str) -> String {
     format!("{}|{action}", meta.ip.as_deref().unwrap_or("unknown"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::forwarded_client;
+
+    #[test]
+    fn forwarded_client_ignores_forged_entries() {
+        // A client sent its own header; the proxy appended the real address.
+        assert_eq!(
+            forwarded_client("1.2.3.4, 203.0.113.9").as_deref(),
+            Some("203.0.113.9")
+        );
+        // Two proxies on the private network: the public address before them.
+        assert_eq!(
+            forwarded_client("6.6.6.6, 203.0.113.9, 172.18.0.3").as_deref(),
+            Some("203.0.113.9")
+        );
+        assert_eq!(
+            forwarded_client("2001:db8::1, fd00::2").as_deref(),
+            Some("2001:db8::1")
+        );
+        // Everyone on the LAN.
+        assert_eq!(
+            forwarded_client("192.168.1.5, 172.18.0.3").as_deref(),
+            Some("192.168.1.5")
+        );
+        assert_eq!(forwarded_client("garbage, , nope"), None);
+    }
 }
