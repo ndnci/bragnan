@@ -1293,6 +1293,46 @@ test("search: Ctrl K finds settings sections and files; settings list their sect
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("stats: totals, day by day with a table view, breakdowns, everyone and a CSV export", async () => {
+  await openMenuItem("Statistics");
+  const dialog = page.getByRole("dialog");
+  // Earlier tests ran the agent: there are model calls and runs to show.
+  await expect(dialog.getByText("Cost", { exact: true }).first()).toBeVisible();
+  await expect(dialog.getByRole("img", { name: /per day/ })).toBeVisible();
+  await dialog.getByRole("button", { name: "Table" }).click();
+  await expect(dialog.getByRole("columnheader", { name: "Day" })).toBeVisible();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Runs$/ })
+    .click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^7 days$/ })
+    .click();
+  await dialog.getByRole("switch", { name: "Everyone on this instance" }).click({ force: true });
+  await expect(dialog.getByRole("switch", { name: "Everyone on this instance" })).toBeChecked();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Person$/ })
+    .click();
+  await expect(dialog.getByRole("columnheader", { name: "Person" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/stats.png" });
+
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  const download = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Export" }).click();
+  await page.getByRole("menuitem", { name: "Usage as CSV" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^bragnan-usage-.*\.csv$/);
+  const csv = await readFile(await file.path(), "utf8");
+  expect(csv.split("\n")[0]).toContain("day,workspace,person,agent,provider,model,calls");
+  await dialog.getByRole("button", { name: "Close", exact: true }).first().click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("health: checks with their status, a guided action and a redacted diagnostics download", async () => {
   await openMenuItem("Health");
   const dialog = page.getByRole("dialog");

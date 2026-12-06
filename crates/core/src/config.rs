@@ -84,6 +84,9 @@ pub struct Config {
     pub metrics_enabled: bool,
     /// Where metrics are served (`BRAGNAN_METRICS_ADDR`), never on the public listener.
     pub metrics_addr: SocketAddr,
+    /// Days model usage is kept call by call before being rolled up into daily totals
+    /// (`BRAGNAN_USAGE_DETAIL_DAYS`, at least 62 so monthly budgets always see detailed calls).
+    pub usage_detail_days: u32,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
@@ -227,6 +230,13 @@ impl Config {
             "BRAGNAN_METRICS_ADDR",
             SocketAddr::from(([127, 0, 0, 1], 9464)),
         )?;
+        let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
+        if usage_detail_days < 62 {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_USAGE_DETAIL_DAYS",
+                reason: "must be at least 62 (monthly budgets read detailed usage)".into(),
+            });
+        }
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
@@ -284,6 +294,7 @@ impl Config {
             log_keep_days,
             metrics_enabled,
             metrics_addr,
+            usage_detail_days,
             trust_proxy_headers,
             api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),

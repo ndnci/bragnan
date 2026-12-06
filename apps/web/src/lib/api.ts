@@ -1935,3 +1935,23 @@ export function useDiagnostics() {
     mutationFn: () => unwrap(api.GET("/api/v1/admin/diagnostics", { parseAs: "text" })),
   });
 }
+
+// ---- Statistics (H-004, W-012)
+
+export type Stats = Schemas["StatsDto"];
+
+export function useStats(days: number, everyone: boolean) {
+  return useQuery({
+    queryKey: ["stats", days, everyone],
+    queryFn: () => unwrap(api.GET("/api/v1/stats", { params: { query: { days, everyone } } })),
+    placeholderData: (prev) => prev,
+  });
+}
+
+/** The usage export as text, ready to save. */
+export function useExportStats() {
+  return useMutation({
+    mutationFn: (q: { days: number; everyone: boolean; format: "csv" | "json" }) =>
+      unwrap(api.GET("/api/v1/stats/export", { params: { query: q }, parseAs: "text" })),
+  });
+}

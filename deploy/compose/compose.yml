@@ -24,6 +24,7 @@ x-server-env: &server-env
   # a Prometheus on that network scrapes http://api:9464/metrics.
   BRAGNAN_METRICS_ENABLED: ${BRAGNAN_METRICS_ENABLED:-false}
   BRAGNAN_METRICS_ADDR: 0.0.0.0:9464
+  BRAGNAN_USAGE_DETAIL_DAYS: ${BRAGNAN_USAGE_DETAIL_DAYS:-90}
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"

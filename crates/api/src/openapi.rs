@@ -22,6 +22,8 @@ use crate::{error, routes};
         routes::auth::refresh,
         routes::health_center::report,
         routes::health_center::diagnostics,
+        routes::stats::get_stats,
+        routes::stats::export_stats,
         routes::api_tokens::create,
         routes::api_tokens::list,
         routes::api_tokens::revoke,
@@ -249,7 +251,8 @@ use crate::{error, routes};
     ),
     components(schemas(error::Problem, error::ProblemField, bragnan_agent::activity::Filter)),
     tags(
-        (name = "health", description = "Liveness and readiness probes"),
+        (name = "health", description = "Liveness and readiness probes, the health center and diagnostics"),
+        (name = "stats", description = "Usage, cost, runs and storage statistics, and their exports"),
         (name = "setup", description = "First-run bootstrap"),
         (name = "pairing", description = "Instance identity and device pairing"),
         (name = "vault", description = "Encrypted logins, API keys, notes and one-time codes"),

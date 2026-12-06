@@ -68,7 +68,9 @@ async fn serve() -> anyhow::Result<()> {
             ],
         ),
     )
-    .register(maintenance::Purge)
+    .register(maintenance::Purge {
+        usage_detail_days: cfg.usage_detail_days,
+    })
     .register(bragnan_worker::task_jobs::Reminders)
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)

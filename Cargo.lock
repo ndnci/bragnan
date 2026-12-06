@@ -447,6 +447,7 @@ dependencies = [
  "bragnan-tasks",
  "bragnan-vault",
  "ciborium",
+ "csv",
  "dotenvy",
  "futures-core",
  "http",

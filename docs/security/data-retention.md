@@ -44,7 +44,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Files, with their versions, tags, favorites and share links | **Files → Move to trash**, then **Delete for good** or **Empty the trash**. Deleting a file for good leaves an audit entry with its id, never its name. |
 | Storage backends and their credentials | **Administration → File storage → Remove** (administrators; only when not in use and empty). |
 | Automations, with their run history | **Automations → Delete** removes an automation, its runs and its webhook secret. Runs keep a reason code, the cost and links to the task or agent run they produced; webhook bodies live only in the run's input. |
-| Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
+| Usage records (tokens and costs) | Kept call by call for `BRAGNAN_USAGE_DETAIL_DAYS` (90 days by default, at least 62), then rolled up into one line per day, person, agent and model; the detailed calls are deleted. Daily totals are kept for budgets and statistics. Both are deleted with the user. |
 | Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the Vault panel lists and deletes secrets. |
 
 Forgetting is done in a single transaction. It removes every version of a memory, its vectors and

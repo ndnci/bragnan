@@ -60,6 +60,8 @@ pub fn router(state: AppState) -> Router {
             get(routes::api_tokens::list).post(routes::api_tokens::create),
         )
         .route("/me/tokens/{id}", delete(routes::api_tokens::revoke))
+        .route("/stats", get(routes::stats::get_stats))
+        .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
         .route("/auth/oidc", get(routes::oidc::status))

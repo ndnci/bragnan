@@ -1,6 +1,6 @@
 //! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
 //! their retention period, budget holds left behind by interrupted runs and messages written in
-//! private mode after a day, and old notifications. Idempotent by construction (pure deletes by age).
+//! private mode after a day, and old notifications. Rolls up old model usage into daily totals. Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -16,7 +16,10 @@ pub const NOTIFICATION_RETENTION_DAYS: i32 = 365;
 /// Messages written in private mode.
 pub const EPHEMERAL_RETENTION_DAYS: i32 = 1;
 
-pub struct Purge;
+pub struct Purge {
+    /// Days model usage stays call by call before it is rolled up (`BRAGNAN_USAGE_DETAIL_DAYS`).
+    pub usage_detail_days: u32,
+}
 
 impl Handler for Purge {
     fn kind(&self) -> &'static str {
@@ -24,6 +27,7 @@ impl Handler for Purge {
     }
 
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let usage_detail_days = self.usage_detail_days;
         Box::pin(async move {
             let pool = ctx.db().system();
             let sessions = sqlx::query(
@@ -88,7 +92,12 @@ impl Handler for Purge {
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?
             .rows_affected();
+            // Statistics: old calls become daily totals; budgets and statistics read both.
+            let usage_rolled_up = bragnan_agent::stats::rollup(ctx.db(), usage_detail_days)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             tracing::info!(
+                usage_rolled_up,
                 sessions,
                 tokens,
                 api_tokens,

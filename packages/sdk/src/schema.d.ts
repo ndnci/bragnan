@@ -2533,6 +2533,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stats/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/task-labels": {
         parameters: {
             query?: never;
@@ -3371,6 +3403,20 @@ export interface components {
             timezone?: string;
             /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
             token: string;
+        };
+        BreakdownDto: {
+            /** Format: int64 */
+            calls: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** @description Model name, or the id of the provider, agent, person or workspace; `null` when unknown. */
+            key?: string | null;
+            /** @description Display name; `null` when it is unknown or was deleted. */
+            label?: string | null;
+            /** Format: int64 */
+            tokens: number;
+            /** Format: int64 */
+            unpriced_calls: number;
         };
         BudgetDto: {
             /** Format: uuid */
@@ -5003,6 +5049,27 @@ export interface components {
             /** @description `run.status`, `step.created`, `step.updated`, `message.created` or `usage`. */
             type: string;
         };
+        RunStatsDto: {
+            /** Format: int64 */
+            automation: number;
+            /** Format: int64 */
+            cancelled: number;
+            /** Format: int64 */
+            failed: number;
+            /** Format: int64 */
+            open: number;
+            /**
+             * Format: double
+             * @description Median duration of finished runs, in milliseconds.
+             */
+            p50_ms?: number | null;
+            /** Format: double */
+            p95_ms?: number | null;
+            /** Format: int64 */
+            succeeded: number;
+            /** Format: int64 */
+            total: number;
+        };
         SearchRequest: {
             /** Format: uuid */
             context_id?: string | null;
@@ -5121,6 +5188,47 @@ export interface components {
             /** @description Messages moved to the new context. */
             message_ids: string[];
             title: string;
+        };
+        StatsDayDto: {
+            /** Format: int64 */
+            calls: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date */
+            day: string;
+            /** Format: int64 */
+            failed_runs: number;
+            /** Format: int64 */
+            runs: number;
+            /** Format: int64 */
+            tokens: number;
+        };
+        StatsDto: {
+            by_agent: components["schemas"]["BreakdownDto"][];
+            by_model: components["schemas"]["BreakdownDto"][];
+            by_provider: components["schemas"]["BreakdownDto"][];
+            by_user: components["schemas"]["BreakdownDto"][];
+            by_workspace: components["schemas"]["BreakdownDto"][];
+            currency: string;
+            /** @description One entry per day of the period, oldest first, zero-filled. */
+            days: components["schemas"]["StatsDayDto"][];
+            /**
+             * Format: date
+             * @description First day kept call by call; earlier days come from daily totals. `null`: nothing rolled up.
+             */
+            detail_from?: string | null;
+            everyone: boolean;
+            /** Format: date */
+            from: string;
+            runs: components["schemas"]["RunStatsDto"];
+            /**
+             * Format: int64
+             * @description Bytes of files (trash excluded).
+             */
+            storage_bytes: number;
+            /** Format: date */
+            to: string;
+            totals: components["schemas"]["UsageTotalsDto"];
         };
         /** @enum {string} */
         Status: "todo" | "in_progress" | "done" | "cancelled";
@@ -5503,6 +5611,40 @@ export interface components {
             /**
              * Format: int64
              * @description Calls without a known price (cost unknown, not zero).
+             */
+            unpriced_calls: number;
+        };
+        UsageTotalsDto: {
+            /** Format: int64 */
+            cached_tokens: number;
+            /** Format: int64 */
+            calls: number;
+            /**
+             * Format: int64
+             * @description Known costs, in millionths of the instance currency.
+             */
+            cost_micros: number;
+            /**
+             * Format: int64
+             * @description Calls whose tokens Bragnan estimated because the provider reported none.
+             */
+            estimated_calls: number;
+            /** Format: int64 */
+            estimated_cost_micros: number;
+            /** Format: int64 */
+            reasoning_tokens: number;
+            /**
+             * Format: int64
+             * @description What cached input tokens saved: cached tokens × (input price − cached input price).
+             */
+            savings_micros: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /**
+             * Format: int64
+             * @description Calls without a known price in the instance currency: their cost is unknown, not zero.
              */
             unpriced_calls: number;
         };
@@ -11506,6 +11648,87 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getStats: {
+        parameters: {
+            query?: {
+                /** @description Days to cover, today included (1 to 731; 30 by default). */
+                days?: number;
+                /** @description Everyone on the instance instead of only you (instance administrators only). */
+                everyone?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportStats: {
+        parameters: {
+            query?: {
+                days?: number;
+                everyone?: boolean;
+                /** @description `csv` (default) or `json`. */
+                format?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Usage per day, person, agent and model (CSV or JSON download) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
