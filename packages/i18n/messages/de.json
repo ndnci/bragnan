@@ -1933,5 +1933,125 @@
     "copy": "Kopieren",
     "copied": "Kopiert",
     "done": "Fertig"
+  },
+  "health": {
+    "allGood": "Alles Geprüfte funktioniert.",
+    "attention": "{count, plural, one {# Punkt braucht Ihre Aufmerksamkeit.} other {# Punkte brauchen Ihre Aufmerksamkeit.}}",
+    "introAdmin": "Prüfungen dieser Instanz und Ihres Kontos.",
+    "introUser": "Prüfungen Ihres Kontos. Ihre Administration sieht die Prüfungen der Instanz.",
+    "checkedAt": "Geprüft um {time} · Version {version}.",
+    "refresh": "Erneut prüfen",
+    "diagnostics": "Diagnose herunterladen",
+    "diagnosticsSaved": "Diagnose heruntergeladen.",
+    "diagnosticsHelp": "Die Diagnose enthält Versionen, Prüfergebnisse und welche Einstellungen gesetzt sind. Geheimnisse, Adressen, Namen und persönliche Daten fehlen darin, sodass Sie sie einem Fehlerbericht beifügen können. Lesen Sie die Datei, bevor Sie sie teilen.",
+    "listLabel": "Prüfungen",
+    "status": {
+      "critical": "Kritisch",
+      "warning": "Beachten",
+      "unknown": "Unbekannt",
+      "off": "Nicht eingerichtet",
+      "ok": "OK"
+    },
+    "category": {
+      "required": "erforderlich",
+      "recommended": "empfohlen",
+      "optional": "optional"
+    },
+    "checks": {
+      "own_sign_in": {
+        "title": "Ihre Anmeldung",
+        "ok": "Die Anmeldung bei Ihrem Konto braucht mehr als Ihr Passwort.",
+        "warning": "Nur Ihr Passwort schützt Ihr Konto. Fügen Sie die Zwei-Schritt-Anmeldung oder einen Passkey hinzu.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "action": "Anmeldesicherheit öffnen"
+      },
+      "database": {
+        "title": "Datenbank",
+        "ok": "Die Datenbank antwortet und ihre {migrations} Migrationen sind angewendet.",
+        "pending": "{pending, plural, one {# Datenbankmigration wartet} other {# Datenbankmigrationen warten}}. Führen Sie „bragnan db migrate“ aus und starten Sie Bragnan neu.",
+        "down": "Die Datenbank antwortet nicht oder ihre Migrationen sind nicht lesbar.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "worker": {
+        "title": "Hintergrund-Worker",
+        "ok": "{workers, plural, one {# Worker läuft} other {# Worker laufen}}.",
+        "silent": "Seit {silent_minutes} Minuten hat sich kein Worker gemeldet. Erinnerungen, Importe und Automatisierungen stehen still. Prüfen Sie, ob der Worker-Dienst läuft.",
+        "never": "Noch nie hat sich ein Worker gemeldet. Starten Sie den Worker-Dienst: Er führt Erinnerungen, Importe und Automatisierungen aus.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "queue": {
+        "title": "Hintergrundaufträge",
+        "ok": "Hintergrundaufträge laufen pünktlich.",
+        "warning": "{dead} endgültig fehlgeschlagen, {late} warten seit mehr als fünf Minuten. Wenn Aufträge weiter warten, prüfen Sie den Worker.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "disk": {
+        "title": "Speicherplatz",
+        "ok": "{free_bytes} frei von {total_bytes} ({free_percent} %).",
+        "warning": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Schaffen Sie bald Platz oder vergrößern Sie die Festplatte.",
+        "critical": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Uploads und die Datenbank schlagen fehl, wenn die Festplatte voll ist. Schaffen Sie jetzt Platz.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "memory": {
+        "title": "Arbeitsspeicher",
+        "ok": "{free_bytes} frei von {total_bytes} ({free_percent} %).",
+        "warning": "Nur {free_bytes} frei von {total_bytes} ({free_percent} %). Importe und lokale Modelle können langsamer werden oder anhalten.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "https": {
+        "title": "HTTPS",
+        "ok": "Die öffentliche Adresse verwendet HTTPS.",
+        "local": "Diese Instanz ist nur auf diesem Rechner erreichbar, HTTPS ist daher nicht nötig.",
+        "warning": "Die öffentliche Adresse verwendet kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreiben Sie Bragnan hinter einem Reverse Proxy mit Zertifikat.",
+        "critical": "Die öffentliche Adresse verwendet im Produktivbetrieb kein HTTPS: Passwörter und Sitzungen gehen ungeschützt über das Netz. Betreiben Sie Bragnan hinter einem Reverse Proxy mit Zertifikat.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "vault_keys": {
+        "title": "Tresorschlüssel",
+        "ok": "Alle Geheimnisse verwenden Version {key_version} des Hauptschlüssels.",
+        "warning": "{outdated, plural, one {# Geheimnis verwendet} other {# Geheimnisse verwenden}} noch einen älteren Hauptschlüssel. Führen Sie „bragnan vault rotate“ aus, um sie neu zu verschlüsseln.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "admins_sign_in": {
+        "title": "Anmeldung der Administration",
+        "ok": "Alle Administratoren verwenden die Zwei-Schritt-Anmeldung oder einen Passkey.",
+        "warning": "{without, plural, one {# Administrator meldet sich} other {# Administratoren melden sich}} nur mit Passwort an. Bitten Sie sie, die Zwei-Schritt-Anmeldung oder einen Passkey hinzuzufügen.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+      },
+      "models": {
+        "title": "Sprachmodelle",
+        "ok": "{providers, plural, one {# Modellanbieter ist} other {# Modellanbieter sind}} eingerichtet.",
+        "warning": "Kein Modellanbieter ist eingerichtet, daher kann der Assistent nicht antworten.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "action": "Modelle einrichten"
+      },
+      "budgets": {
+        "title": "Ausgabengrenzen",
+        "ok": "{budgets, plural, one {# Budget begrenzt} other {# Budgets begrenzen}} die Modellkosten.",
+        "warning": "Kein Budget begrenzt die Modellkosten. Kostenpflichtige Anbieter können mehr kosten als erwartet.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "action": "Budget festlegen"
+      },
+      "backups": {
+        "title": "Sicherungen",
+        "unknown": "Sicherungen entstehen außerhalb von Bragnan, deshalb kann es sie nicht sehen. Stellen Sie sicher, dass „make backup“ oder die Sicherungen Ihres Hosts regelmäßig laufen, und testen Sie eine Wiederherstellung."
+      },
+      "email": {
+        "title": "E-Mail",
+        "ok": "Der E-Mail-Versand ist eingerichtet.",
+        "off": "Der E-Mail-Versand ist nicht eingerichtet. Bragnan funktioniert auch ohne; setzen Sie die Einstellungen BRAGNAN_SMTP_*, um E-Mails zu senden."
+      },
+      "malware_scan": {
+        "title": "Malware-Prüfung",
+        "ok": "Der Malware-Scanner antwortet.",
+        "warning": "Der Malware-Scanner antwortet nicht unter seiner Adresse. Neue Dateien werden bis dahin als nicht geprüft markiert.",
+        "off": "Kein Malware-Scanner ist eingerichtet; neue Dateien werden als nicht geprüft markiert. Setzen Sie BRAGNAN_CLAMAV_ADDR, um ClamAV zu verwenden."
+      },
+      "single_sign_on": {
+        "title": "Single Sign-on",
+        "ok": "Die Anmeldung mit {name} ist eingerichtet.",
+        "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet."
+      }
+    }
   }
 }

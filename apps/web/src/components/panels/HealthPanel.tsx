@@ -1,0 +1,171 @@
+"use client";
+
+import { Alert, Button, Loader } from "@mantine/core";
+import {
+  IconAlertTriangle,
+  IconCircleCheck,
+  IconCircleDashed,
+  IconCircleOff,
+  IconDownload,
+  IconHelpCircle,
+  IconRefresh,
+  type Icon,
+} from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useDiagnostics, useHealth, useMe, type HealthCheck } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
+import { useUi } from "@/lib/store";
+import { useNotify } from "./ui";
+
+type Status = HealthCheck["status"];
+
+const statusIcon: Record<Status, { icon: Icon; color: string }> = {
+  critical: { icon: IconAlertTriangle, color: "text-danger" },
+  warning: { icon: IconAlertTriangle, color: "text-warn" },
+  unknown: { icon: IconHelpCircle, color: "text-muted" },
+  off: { icon: IconCircleOff, color: "text-muted" },
+  ok: { icon: IconCircleCheck, color: "text-ok" },
+};
+
+/** Settings section that fixes a check, when the fix is in the app. */
+const actions: Partial<Record<string, { section: string; when: Status[] }>> = {
+  own_sign_in: { section: "security", when: ["warning"] },
+  models: { section: "models", when: ["warning"] },
+  budgets: { section: "budgets", when: ["warning"] },
+};
+
+/** Which explanation to show: the status, or a finer case the facts reveal. */
+function variant(c: HealthCheck): string {
+  const f = c.facts as Record<string, unknown>;
+  if (c.status === "unknown" && c.id !== "backups") return "unknown";
+  if (c.id === "database" && c.status === "critical") return "pending" in f ? "pending" : "down";
+  if (c.id === "worker" && c.status === "critical") return f.never ? "never" : "silent";
+  if (c.id === "https" && c.status === "ok" && f.local && !f.https) return "local";
+  return c.status;
+}
+
+/** Health center (H-001, W-014): what works, what needs attention and how to fix it. */
+export default function HealthPanel() {
+  const t = useTranslations("health");
+  const tc = useTranslations();
+  const format = useFormatter();
+  const health = useHealth();
+  const admin = Boolean(useMe().data?.user.is_instance_admin);
+  const diagnostics = useDiagnostics();
+  const openSettings = useUi((s) => s.openSettings);
+  const notify = useNotify();
+
+  const bytes = (n: unknown) => {
+    const v = Number(n);
+    const gib = v / 2 ** 30;
+    return gib >= 1
+      ? format.number(gib, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 })
+      : format.number(v / 2 ** 20, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 });
+  };
+
+  const values = (c: HealthCheck) => {
+    const f = { ...(c.facts as Record<string, string | number | boolean>) };
+    for (const k of ["free_bytes", "total_bytes"] as const) if (k in f) f[k] = bytes(f[k]);
+    return f as Record<string, string | number>;
+  };
+
+  const download = () =>
+    diagnostics.mutate(undefined, {
+      onSuccess: (text) => {
+        const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bragnan-diagnostics.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        notify.saved(t("diagnosticsSaved"));
+      },
+      onError: notify.error,
+    });
+
+  if (health.isPending) return <Loader size="sm" aria-label={tc("common.loading")} />;
+  if (health.isError) return <Alert color="red">{errorMessage(health.error, tc)}</Alert>;
+
+  const report = health.data;
+  const attention = report.checks.filter((c) => c.status === "critical" || c.status === "warning").length;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="m-0 text-[15px] font-semibold" role="status">
+            {attention === 0 ? t("allGood") : t("attention", { count: attention })}
+          </p>
+          <p className="m-0 mt-1 text-xs text-muted">
+            {t(report.instance ? "introAdmin" : "introUser")}{" "}
+            {t("checkedAt", {
+              time: format.dateTime(new Date(report.checked_at), { timeStyle: "short" }),
+              version: report.version,
+            })}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="xs"
+            variant="default"
+            leftSection={<IconRefresh size={14} />}
+            loading={health.isFetching}
+            onClick={() => void health.refetch()}
+          >
+            {t("refresh")}
+          </Button>
+          {admin && (
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconDownload size={14} />}
+              loading={diagnostics.isPending}
+              onClick={download}
+            >
+              {t("diagnostics")}
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("listLabel")}>
+        {report.checks.map((c) => {
+          const { icon: StatusIcon, color } = statusIcon[c.status];
+          const action = actions[c.id];
+          return (
+            <li
+              key={c.id}
+              data-testid={`health-${c.id}`}
+              data-status={c.status}
+              className="flex items-start gap-3 rounded-xl border border-line bg-surface p-3"
+            >
+              <StatusIcon size={20} stroke={1.6} className={`mt-0.5 shrink-0 ${color}`} aria-hidden="true" />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <b className="text-sm">{t(`checks.${c.id}.title`)}</b>
+                  <span className="text-xs text-muted">
+                    {t(`status.${c.status}`)} · {t(`category.${c.category}`)}
+                  </span>
+                </div>
+                <p className="m-0 text-sm text-muted">{t(`checks.${c.id}.${variant(c)}`, values(c))}</p>
+                {action?.when.includes(c.status) && (
+                  <div>
+                    <Button size="compact-xs" variant="default" onClick={() => openSettings(action.section)}>
+                      {t(`checks.${c.id}.action`)}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {admin && (
+        <p className="m-0 flex items-start gap-2 text-xs text-muted">
+          <IconCircleDashed size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {t("diagnosticsHelp")}
+        </p>
+      )}
+    </div>
+  );
+}

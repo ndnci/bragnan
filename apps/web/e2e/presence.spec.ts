@@ -1293,6 +1293,36 @@ test("search: Ctrl K finds settings sections and files; settings list their sect
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("health: checks with their status, a guided action and a redacted diagnostics download", async () => {
+  await openMenuItem("Health");
+  const dialog = page.getByRole("dialog");
+  const list = dialog.getByRole("list", { name: "Checks" });
+  await expect(list).toBeVisible();
+  // The database is up and the worker reports; backups are never claimed to be fine.
+  await expect(dialog.getByTestId("health-database")).toHaveAttribute("data-status", "ok");
+  await expect(dialog.getByTestId("health-worker")).toHaveAttribute("data-status", "ok", { timeout: 30_000 });
+  await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "unknown");
+  await expect(dialog.getByTestId("health-backups")).toContainText("make backup");
+  await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/health.png" });
+
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  const download = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Download diagnostics" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("bragnan-diagnostics.json");
+  const doc = JSON.parse(await readFile(await file.path(), "utf8"));
+  expect(doc.checks.length).toBeGreaterThan(5);
+  const text = JSON.stringify(doc);
+  expect(text).not.toContain("postgres://");
+  expect(text).not.toContain(email);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

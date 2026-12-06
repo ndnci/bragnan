@@ -1933,5 +1933,125 @@
     "copy": "Copy",
     "copied": "Copied",
     "done": "Done"
+  },
+  "health": {
+    "allGood": "Everything checked is working.",
+    "attention": "{count, plural, one {# thing needs your attention.} other {# things need your attention.}}",
+    "introAdmin": "Checks for this instance and for your account.",
+    "introUser": "Checks for your account. Your administrator sees the instance checks.",
+    "checkedAt": "Checked at {time} · version {version}.",
+    "refresh": "Check again",
+    "diagnostics": "Download diagnostics",
+    "diagnosticsSaved": "Diagnostics downloaded.",
+    "diagnosticsHelp": "Diagnostics hold versions, check results and which settings are set. They leave out secrets, addresses, names and personal data, so you can attach them to a bug report. Read the file before you share it.",
+    "listLabel": "Checks",
+    "status": {
+      "critical": "Critical",
+      "warning": "Needs attention",
+      "unknown": "Unknown",
+      "off": "Not set up",
+      "ok": "OK"
+    },
+    "category": {
+      "required": "required",
+      "recommended": "recommended",
+      "optional": "optional"
+    },
+    "checks": {
+      "own_sign_in": {
+        "title": "Your sign-in",
+        "ok": "Signing in to your account takes more than your password.",
+        "warning": "Only your password protects your account. Add two-step sign-in or a passkey.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Open sign-in security"
+      },
+      "database": {
+        "title": "Database",
+        "ok": "The database answers and its {migrations} migrations are applied.",
+        "pending": "{pending, plural, one {# database migration is} other {# database migrations are}} waiting. Run “bragnan db migrate”, then restart Bragnan.",
+        "down": "The database does not answer or its migrations cannot be read.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "worker": {
+        "title": "Background worker",
+        "ok": "{workers, plural, one {# worker is} other {# workers are}} running.",
+        "silent": "No worker has reported for {silent_minutes} minutes. Reminders, imports and automations are stopped. Check that the worker service is running.",
+        "never": "No worker has ever reported. Start the worker service: it runs reminders, imports and automations.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "queue": {
+        "title": "Background jobs",
+        "ok": "Background jobs run on time.",
+        "warning": "{dead} failed for good, {late} waiting for more than five minutes. If jobs keep waiting, check the worker.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "disk": {
+        "title": "Disk space",
+        "ok": "{free_bytes} free of {total_bytes} ({free_percent}%).",
+        "warning": "Only {free_bytes} free of {total_bytes} ({free_percent}%). Free some space or grow the disk soon.",
+        "critical": "Only {free_bytes} free of {total_bytes} ({free_percent}%). Uploads and the database will fail when the disk is full. Free some space now.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "memory": {
+        "title": "Memory",
+        "ok": "{free_bytes} free of {total_bytes} ({free_percent}%).",
+        "warning": "Only {free_bytes} free of {total_bytes} ({free_percent}%). Imports and local models may slow down or stop.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "https": {
+        "title": "HTTPS",
+        "ok": "The public address uses HTTPS.",
+        "local": "This instance is reached on this machine only, so HTTPS is not needed.",
+        "warning": "The public address does not use HTTPS: passwords and sessions cross the network unprotected. Put Bragnan behind a reverse proxy with a certificate.",
+        "critical": "The public address does not use HTTPS in production: passwords and sessions cross the network unprotected. Put Bragnan behind a reverse proxy with a certificate.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "vault_keys": {
+        "title": "Vault keys",
+        "ok": "Every secret uses master key version {key_version}.",
+        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Run “bragnan vault rotate” to re-encrypt them.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "admins_sign_in": {
+        "title": "Administrator sign-in",
+        "ok": "Every administrator uses two-step sign-in or a passkey.",
+        "warning": "{without, plural, one {# administrator signs} other {# administrators sign}} in with a password only. Ask them to add two-step sign-in or a passkey.",
+        "unknown": "Bragnan could not check this. It is not counted as OK."
+      },
+      "models": {
+        "title": "Language models",
+        "ok": "{providers, plural, one {# model provider is} other {# model providers are}} set up.",
+        "warning": "No model provider is set up, so the assistant cannot answer.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Set up models"
+      },
+      "budgets": {
+        "title": "Spending limits",
+        "ok": "{budgets, plural, one {# budget limits} other {# budgets limit}} model spending.",
+        "warning": "No budget limits model spending. Paid providers can cost more than you expect.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "action": "Set a budget"
+      },
+      "backups": {
+        "title": "Backups",
+        "unknown": "Backups are made outside Bragnan, so it cannot see them. Make sure “make backup” or your host's backups run regularly, and test a restore."
+      },
+      "email": {
+        "title": "Email",
+        "ok": "Email sending is set up.",
+        "off": "Email sending is not set up. Bragnan works without it; set the BRAGNAN_SMTP_* settings to send emails."
+      },
+      "malware_scan": {
+        "title": "Malware scan",
+        "ok": "The malware scanner answers.",
+        "warning": "The malware scanner does not answer at its address. New files are marked as not scanned until it does.",
+        "off": "No malware scanner is set up; new files are marked as not scanned. Set BRAGNAN_CLAMAV_ADDR to use ClamAV."
+      },
+      "single_sign_on": {
+        "title": "Single sign-on",
+        "ok": "Sign-in with {name} is set up.",
+        "off": "Sign-in with an identity provider is not set up."
+      }
+    }
   }
 }

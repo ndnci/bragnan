@@ -1916,3 +1916,22 @@ export function useDecideFileSorting() {
     unwrap(api.POST("/api/v1/files/sorting/{id}", { params: { path: { id } }, body: { decision } })),
   );
 }
+
+// ---- Health center (H-001)
+
+export type HealthCheck = Schemas["HealthCheck"];
+
+export function useHealth() {
+  return useQuery({
+    queryKey: ["health"],
+    queryFn: () => unwrap(api.GET("/api/v1/health")),
+    refetchInterval: 60_000,
+  });
+}
+
+/** The redacted diagnostics document (administrators only), as text ready to save. */
+export function useDiagnostics() {
+  return useMutation({
+    mutationFn: () => unwrap(api.GET("/api/v1/admin/diagnostics", { parseAs: "text" })),
+  });
+}

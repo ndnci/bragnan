@@ -121,6 +121,9 @@ impl Worker {
             while tasks.try_join_next().is_some() {}
 
             if last_reap.elapsed() >= cfg.reap_interval {
+                if let Err(e) = queue.worker_alive(&cfg.worker_id, &cfg.queues).await {
+                    warn!(error = %e, "heartbeat failed");
+                }
                 match queue.reap_expired().await {
                     Ok(0) => {}
                     Ok(n) => warn!(recovered = n, "re-queued jobs with expired leases"),

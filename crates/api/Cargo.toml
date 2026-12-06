@@ -15,6 +15,8 @@ name = "bragnan-api"
 path = "src/main.rs"
 
 [dependencies]
+url.workspace = true
+sysinfo.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-queue.workspace = true
@@ -51,5 +53,4 @@ anyhow.workspace = true
 [dev-dependencies]
 http-body-util = "0.1"
 aws-lc-rs.workspace = true
-url.workspace = true
 ciborium.workspace = true

@@ -232,6 +232,36 @@
         }
       }
     },
+    "/api/v1/admin/diagnostics": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "What an administrator can attach to a bug report: versions, checks and which settings are set.\nSecrets, addresses, names and personal data are left out; a setting only says whether it is set.",
+        "operationId": "diagnostics",
+        "responses": {
+          "200": {
+            "description": "Redacted diagnostics (JSON download)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/embeddings": {
       "get": {
         "tags": [
@@ -3409,6 +3439,25 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Folder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "healthReport",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReport"
                 }
               }
             }
@@ -13394,6 +13443,77 @@
             "description": "True stops the agent at once (and every active request); false turns it back on."
           }
         }
+      },
+      "HealthCategory": {
+        "type": "string",
+        "enum": [
+          "required",
+          "recommended",
+          "optional"
+        ]
+      },
+      "HealthCheck": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "status",
+          "facts"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/HealthCategory"
+          },
+          "facts": {
+            "type": "object",
+            "description": "Values for the explanation (counts, sizes, dates). Never secrets."
+          },
+          "id": {
+            "type": "string",
+            "description": "Stable id; also the translation key of its title, explanation and action."
+          },
+          "status": {
+            "$ref": "#/components/schemas/HealthStatus"
+          }
+        }
+      },
+      "HealthReport": {
+        "type": "object",
+        "required": [
+          "version",
+          "checked_at",
+          "instance",
+          "checks"
+        ],
+        "properties": {
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthCheck"
+            }
+          },
+          "instance": {
+            "type": "boolean",
+            "description": "Whether instance checks are included (administrators only)."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "HealthStatus": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "warning",
+          "unknown",
+          "off",
+          "ok"
+        ]
       },
       "Hit": {
         "type": "object",

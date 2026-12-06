@@ -1,0 +1,387 @@
+//! Health center (H-001): checks with a category, a status and the facts behind it. The web app
+//! turns ids and facts into sentences and guided actions; nothing here is free text.
+//!
+//! Statuses: `ok`, `warning`, `critical`, `unknown` (Bragnan cannot tell, which is never shown as
+//! OK) and `off` (an optional feature that is not set up). Administrators see the instance
+//! checks; everyone sees the checks about their own account.
+
+use std::path::Path;
+use std::time::Duration;
+
+use bragnan_db::{Scope, sqlx};
+use serde::Serialize;
+use serde_json::{Value, json};
+use utoipa::ToSchema;
+
+use crate::state::AppState;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = HealthCategory)]
+pub enum Category {
+    Required,
+    Recommended,
+    Optional,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = HealthStatus)]
+pub enum Status {
+    Critical,
+    Warning,
+    Unknown,
+    Off,
+    Ok,
+}
+
+#[derive(Debug, Clone, Serialize, ToSchema)]
+#[schema(as = HealthCheck)]
+pub struct Check {
+    /// Stable id; also the translation key of its title, explanation and action.
+    pub id: &'static str,
+    pub category: Category,
+    pub status: Status,
+    /// Values for the explanation (counts, sizes, dates). Never secrets.
+    #[schema(value_type = Object)]
+    pub facts: Value,
+}
+
+fn check(id: &'static str, category: Category, status: Status, facts: Value) -> Check {
+    Check {
+        id,
+        category,
+        status,
+        facts,
+    }
+}
+
+/// A worker that has not reported for this long is considered stopped.
+const WORKER_SILENCE: Duration = Duration::from_secs(120);
+
+/// Runs every check the caller may see, sorted worst first.
+pub async fn run(state: &AppState, scope: Scope, admin: bool) -> Vec<Check> {
+    let mut out = vec![own_sign_in(state, scope).await];
+    if admin {
+        out.push(database(state).await);
+        out.push(worker(state).await);
+        out.push(queue(state).await);
+        out.push(disk(&state.cfg.storage_dir));
+        out.push(memory());
+        out.push(https(state));
+        out.push(vault_keys(state).await);
+        out.push(admins_sign_in(state).await);
+        out.push(models(state).await);
+        out.push(budgets(state).await);
+        out.push(backups());
+        out.push(email(state));
+        out.push(malware_scan(state).await);
+        out.push(single_sign_on(state));
+    }
+    out.sort_by_key(|c| (c.status, c.category as u8));
+    out
+}
+
+async fn scalar_i64(state: &AppState, sql: &'static str) -> Option<i64> {
+    sqlx::query_scalar::<_, i64>(sql)
+        .fetch_one(state.db.system())
+        .await
+        .ok()
+}
+
+async fn database(state: &AppState) -> Check {
+    match state.db.migration_status().await {
+        Ok((applied, pending)) if pending.is_empty() => check(
+            "database",
+            Category::Required,
+            Status::Ok,
+            json!({ "migrations": applied.len() }),
+        ),
+        Ok((_, pending)) => check(
+            "database",
+            Category::Required,
+            Status::Critical,
+            json!({ "pending": pending.len() }),
+        ),
+        Err(_) => check("database", Category::Required, Status::Critical, json!({})),
+    }
+}
+
+async fn worker(state: &AppState) -> Check {
+    let row: Option<(i64, Option<f64>)> = sqlx::query_as(
+        "SELECT count(*) FILTER (WHERE last_seen_at > now() - make_interval(secs => $1)),
+                extract(epoch FROM now() - max(last_seen_at))::float8
+         FROM worker_heartbeats",
+    )
+    .bind(WORKER_SILENCE.as_secs_f64())
+    .fetch_optional(state.db.system())
+    .await
+    .ok()
+    .flatten();
+    match row {
+        Some((alive, _)) if alive > 0 => check(
+            "worker",
+            Category::Required,
+            Status::Ok,
+            json!({ "workers": alive }),
+        ),
+        Some((_, Some(silent))) => check(
+            "worker",
+            Category::Required,
+            Status::Critical,
+            json!({ "silent_minutes": (silent / 60.0).round() as i64 }),
+        ),
+        Some((_, None)) => check(
+            "worker",
+            Category::Required,
+            Status::Critical,
+            json!({ "never": true }),
+        ),
+        None => check("worker", Category::Required, Status::Unknown, json!({})),
+    }
+}
+
+async fn queue(state: &AppState) -> Check {
+    let dead = scalar_i64(state, "SELECT count(*) FROM jobs WHERE status = 'dead'").await;
+    let late = scalar_i64(
+        state,
+        "SELECT count(*) FROM jobs WHERE status = 'queued' AND run_at < now() - interval '5 minutes'",
+    )
+    .await;
+    match (dead, late) {
+        (Some(dead), Some(late)) => check(
+            "queue",
+            Category::Required,
+            if dead > 0 || late > 0 {
+                Status::Warning
+            } else {
+                Status::Ok
+            },
+            json!({ "dead": dead, "late": late }),
+        ),
+        _ => check("queue", Category::Required, Status::Unknown, json!({})),
+    }
+}
+
+/// Free space on the file system holding the storage directory.
+fn disk(dir: &Path) -> Check {
+    let dir = std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
+    let Ok(disks) = sysinfo::Disks::new_with_refreshed_list() else {
+        return check("disk", Category::Required, Status::Unknown, json!({}));
+    };
+    let best = disks
+        .iter()
+        .filter(|d| dir.starts_with(d.mount_point()))
+        .max_by_key(|d| d.mount_point().as_os_str().len());
+    let Some(d) = best else {
+        return check("disk", Category::Required, Status::Unknown, json!({}));
+    };
+    let (free, total) = (d.available_space(), d.total_space().max(1));
+    let percent = free.saturating_mul(100) / total;
+    // Both a share and an absolute floor: 3% of a large disk is still plenty, 20% of a tiny one is not.
+    let status = if percent < 2 || free < 2 << 30 {
+        Status::Critical
+    } else if percent < 10 || free < 10 << 30 {
+        Status::Warning
+    } else {
+        Status::Ok
+    };
+    check(
+        "disk",
+        Category::Required,
+        status,
+        json!({ "free_bytes": free, "total_bytes": total, "free_percent": percent }),
+    )
+}
+
+/// Memory left, within the container's limit when there is one.
+fn memory() -> Check {
+    let Ok(mut sys) = sysinfo::System::new() else {
+        return check("memory", Category::Recommended, Status::Unknown, json!({}));
+    };
+    sys.refresh_memory();
+    let (free, total) = match sys.cgroup_limits() {
+        Some(l) if l.total_memory > 0 => (l.free_memory, l.total_memory),
+        _ => (sys.available_memory(), sys.total_memory()),
+    };
+    if total == 0 {
+        return check("memory", Category::Recommended, Status::Unknown, json!({}));
+    }
+    let percent = free.saturating_mul(100) / total;
+    check(
+        "memory",
+        Category::Recommended,
+        if percent < 10 { Status::Warning } else { Status::Ok },
+        json!({ "free_bytes": free, "total_bytes": total, "free_percent": percent }),
+    )
+}
+
+fn https(state: &AppState) -> Check {
+    let url = &state.cfg.public_url;
+    let local = url::Url::parse(url)
+        .ok()
+        .and_then(|u| {
+            u.host_str()
+                .map(|h| matches!(h, "localhost" | "127.0.0.1" | "[::1]"))
+        })
+        .unwrap_or(false);
+    let production = state.cfg.mode == bragnan_core::config::Mode::Production;
+    let status = if url.starts_with("https://") || local {
+        Status::Ok
+    } else if production {
+        Status::Critical
+    } else {
+        Status::Warning
+    };
+    check(
+        "https",
+        Category::Required,
+        status,
+        json!({ "https": url.starts_with("https://"), "local": local }),
+    )
+}
+
+async fn vault_keys(state: &AppState) -> Check {
+    let current = i64::from(state.envelope.keyring().current_version());
+    match bragnan_vault::rewrap::status(&state.db).await {
+        Ok(counts) => {
+            let outdated: i64 = counts
+                .iter()
+                .filter(|(v, _)| i64::from(*v) < current)
+                .map(|(_, n)| n)
+                .sum();
+            check(
+                "vault_keys",
+                Category::Required,
+                if outdated > 0 { Status::Warning } else { Status::Ok },
+                json!({ "key_version": current, "outdated": outdated }),
+            )
+        }
+        Err(_) => check("vault_keys", Category::Required, Status::Unknown, json!({})),
+    }
+}
+
+async fn admins_sign_in(state: &AppState) -> Check {
+    let n = scalar_i64(
+        state,
+        "SELECT count(*) FROM users u WHERE u.is_instance_admin AND u.disabled_at IS NULL
+           AND NOT EXISTS (SELECT 1 FROM user_totp t WHERE t.id = u.id AND t.confirmed_at IS NOT NULL)
+           AND NOT EXISTS (SELECT 1 FROM user_passkeys p WHERE p.user_id = u.id)",
+    )
+    .await;
+    match n {
+        Some(n) => check(
+            "admins_sign_in",
+            Category::Recommended,
+            if n > 0 { Status::Warning } else { Status::Ok },
+            json!({ "without": n }),
+        ),
+        None => check(
+            "admins_sign_in",
+            Category::Recommended,
+            Status::Unknown,
+            json!({}),
+        ),
+    }
+}
+
+async fn own_sign_in(state: &AppState, scope: Scope) -> Check {
+    let row: Option<(bool, bool)> = sqlx::query_as(
+        "SELECT EXISTS (SELECT 1 FROM user_totp WHERE id = $1 AND confirmed_at IS NOT NULL),
+                EXISTS (SELECT 1 FROM user_passkeys WHERE user_id = $1)",
+    )
+    .bind(scope.user_id)
+    .fetch_optional(state.db.system())
+    .await
+    .ok()
+    .flatten();
+    match row {
+        Some((totp, passkey)) => check(
+            "own_sign_in",
+            Category::Recommended,
+            if totp || passkey {
+                Status::Ok
+            } else {
+                Status::Warning
+            },
+            json!({ "two_step": totp, "passkey": passkey }),
+        ),
+        None => check("own_sign_in", Category::Recommended, Status::Unknown, json!({})),
+    }
+}
+
+async fn models(state: &AppState) -> Check {
+    match scalar_i64(state, "SELECT count(*) FROM model_providers").await {
+        Some(0) => check(
+            "models",
+            Category::Required,
+            Status::Warning,
+            json!({ "providers": 0 }),
+        ),
+        Some(n) => check(
+            "models",
+            Category::Required,
+            Status::Ok,
+            json!({ "providers": n }),
+        ),
+        None => check("models", Category::Required, Status::Unknown, json!({})),
+    }
+}
+
+async fn budgets(state: &AppState) -> Check {
+    match scalar_i64(state, "SELECT count(*) FROM budgets").await {
+        Some(0) => check(
+            "budgets",
+            Category::Recommended,
+            Status::Warning,
+            json!({ "budgets": 0 }),
+        ),
+        Some(n) => check(
+            "budgets",
+            Category::Recommended,
+            Status::Ok,
+            json!({ "budgets": n }),
+        ),
+        None => check("budgets", Category::Recommended, Status::Unknown, json!({})),
+    }
+}
+
+/// Backups are made outside the server (`make backup`, the installer's timer, the host's own
+/// tools); Bragnan cannot see them, so it says so instead of guessing.
+fn backups() -> Check {
+    check("backups", Category::Recommended, Status::Unknown, json!({}))
+}
+
+fn email(state: &AppState) -> Check {
+    match &state.cfg.smtp {
+        Some(_) => check("email", Category::Optional, Status::Ok, json!({})),
+        None => check("email", Category::Optional, Status::Off, json!({})),
+    }
+}
+
+async fn malware_scan(state: &AppState) -> Check {
+    let Some(addr) = state.cfg.files.clamav_addr.clone() else {
+        return check("malware_scan", Category::Optional, Status::Off, json!({}));
+    };
+    let reachable = tokio::time::timeout(Duration::from_secs(2), tokio::net::TcpStream::connect(addr))
+        .await
+        .is_ok_and(|r| r.is_ok());
+    check(
+        "malware_scan",
+        Category::Optional,
+        if reachable { Status::Ok } else { Status::Warning },
+        json!({ "reachable": reachable }),
+    )
+}
+
+fn single_sign_on(state: &AppState) -> Check {
+    match &state.cfg.oidc {
+        Some(o) => check(
+            "single_sign_on",
+            Category::Optional,
+            Status::Ok,
+            json!({ "name": o.name }),
+        ),
+        None => check("single_sign_on", Category::Optional, Status::Off, json!({})),
+    }
+}

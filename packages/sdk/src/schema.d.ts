@@ -89,6 +89,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/diagnostics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What an administrator can attach to a bug report: versions, checks and which settings are set.
+         *     Secrets, addresses, names and personal data are left out; a setting only says whether it is set.
+         */
+        get: operations["diagnostics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/embeddings": {
         parameters: {
             query?: never;
@@ -1082,6 +1102,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["restoreFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["healthReport"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4091,6 +4127,26 @@ export interface components {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
         };
+        /** @enum {string} */
+        HealthCategory: "required" | "recommended" | "optional";
+        HealthCheck: {
+            category: components["schemas"]["HealthCategory"];
+            /** @description Values for the explanation (counts, sizes, dates). Never secrets. */
+            facts: Record<string, never>;
+            /** @description Stable id; also the translation key of its title, explanation and action. */
+            id: string;
+            status: components["schemas"]["HealthStatus"];
+        };
+        HealthReport: {
+            /** Format: date-time */
+            checked_at: string;
+            checks: components["schemas"]["HealthCheck"][];
+            /** @description Whether instance checks are included (administrators only). */
+            instance: boolean;
+            version: string;
+        };
+        /** @enum {string} */
+        HealthStatus: "critical" | "warning" | "unknown" | "off" | "ok";
         Hit: {
             citation: components["schemas"]["Citation"];
             content: string;
@@ -5778,6 +5834,34 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    diagnostics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Redacted diagnostics (JSON download) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8085,6 +8169,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Folder"];
+                };
+            };
+        };
+    };
+    healthReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthReport"];
                 };
             };
         };

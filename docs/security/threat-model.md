@@ -1,6 +1,6 @@
 # Threat model
 
-Version 4 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 5 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -150,6 +150,10 @@ style attributes. A style injection could change how a page looks, but it cannot
   passkey or linking a sign-in provider asks for the password again.
 - Users see every signed-in device and can sign it out. Each device pairing uses a one-time code,
   and the device verifies the instance's signed identity.
+
+- The health center shows instance details (disk, memory, workers, settings) to administrators
+  only. The diagnostics export is administrator-only and redacted: settings say only whether they
+  are set, and it carries no secrets, addresses, names or personal data.
 
 **Residual:** while a session is valid, whoever holds it can act as the user, up to what the policy
 allows without approval.

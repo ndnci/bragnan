@@ -50,6 +50,10 @@ impl Handler for Purge {
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?
             .rows_affected();
+            sqlx::query("DELETE FROM worker_heartbeats WHERE last_seen_at < now() - interval '1 day'")
+                .execute(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
             let jobs = sqlx::query(
                 "DELETE FROM jobs WHERE status IN ('succeeded', 'cancelled')
                    AND finished_at < now() - make_interval(days => $1)",

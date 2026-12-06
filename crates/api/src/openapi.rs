@@ -20,6 +20,8 @@ use crate::{error, routes};
         routes::auth::login,
         routes::auth::second_factor,
         routes::auth::refresh,
+        routes::health_center::report,
+        routes::health_center::diagnostics,
         routes::api_tokens::create,
         routes::api_tokens::list,
         routes::api_tokens::revoke,

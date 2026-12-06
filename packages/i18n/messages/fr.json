@@ -1933,5 +1933,125 @@
     "copy": "Copier",
     "copied": "Copié",
     "done": "Terminé"
+  },
+  "health": {
+    "allGood": "Tout ce qui est vérifié fonctionne.",
+    "attention": "{count, plural, one {# point demande votre attention.} other {# points demandent votre attention.}}",
+    "introAdmin": "Vérifications de cette instance et de votre compte.",
+    "introUser": "Vérifications de votre compte. Votre administrateur voit celles de l'instance.",
+    "checkedAt": "Vérifié à {time} · version {version}.",
+    "refresh": "Vérifier à nouveau",
+    "diagnostics": "Télécharger le diagnostic",
+    "diagnosticsSaved": "Diagnostic téléchargé.",
+    "diagnosticsHelp": "Le diagnostic contient les versions, les résultats des vérifications et les réglages définis. Il exclut les secrets, adresses, noms et données personnelles : vous pouvez le joindre à un signalement de bug. Relisez le fichier avant de le partager.",
+    "listLabel": "Vérifications",
+    "status": {
+      "critical": "Critique",
+      "warning": "À surveiller",
+      "unknown": "Inconnu",
+      "off": "Non configuré",
+      "ok": "OK"
+    },
+    "category": {
+      "required": "requis",
+      "recommended": "recommandé",
+      "optional": "facultatif"
+    },
+    "checks": {
+      "own_sign_in": {
+        "title": "Votre connexion",
+        "ok": "Se connecter à votre compte demande plus que votre mot de passe.",
+        "warning": "Seul votre mot de passe protège votre compte. Ajoutez la connexion en deux étapes ou une clé d'accès.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
+        "action": "Ouvrir la sécurité de connexion"
+      },
+      "database": {
+        "title": "Base de données",
+        "ok": "La base de données répond et ses {migrations} migrations sont appliquées.",
+        "pending": "{pending, plural, one {# migration attend} other {# migrations attendent}}. Lancez « bragnan db migrate », puis redémarrez Bragnan.",
+        "down": "La base de données ne répond pas ou ses migrations sont illisibles.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "worker": {
+        "title": "Tâches de fond",
+        "ok": "{workers, plural, one {# worker tourne} other {# workers tournent}}.",
+        "silent": "Aucun worker ne s'est signalé depuis {silent_minutes} minutes. Rappels, imports et automatisations sont à l'arrêt. Vérifiez que le service worker tourne.",
+        "never": "Aucun worker ne s'est jamais signalé. Démarrez le service worker : il exécute rappels, imports et automatisations.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "queue": {
+        "title": "File d'attente",
+        "ok": "Les tâches de fond s'exécutent à l'heure.",
+        "warning": "{dead} en échec définitif, {late} en attente depuis plus de cinq minutes. Si l'attente dure, vérifiez le worker.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "disk": {
+        "title": "Espace disque",
+        "ok": "{free_bytes} libres sur {total_bytes} ({free_percent} %).",
+        "warning": "Seulement {free_bytes} libres sur {total_bytes} ({free_percent} %). Libérez de l'espace ou agrandissez le disque bientôt.",
+        "critical": "Seulement {free_bytes} libres sur {total_bytes} ({free_percent} %). Les envois et la base de données échoueront quand le disque sera plein. Libérez de l'espace maintenant.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "memory": {
+        "title": "Mémoire vive",
+        "ok": "{free_bytes} libres sur {total_bytes} ({free_percent} %).",
+        "warning": "Seulement {free_bytes} libres sur {total_bytes} ({free_percent} %). Les imports et les modèles locaux peuvent ralentir ou s'arrêter.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "https": {
+        "title": "HTTPS",
+        "ok": "L'adresse publique utilise HTTPS.",
+        "local": "Cette instance n'est accessible que depuis cette machine : HTTPS n'est pas nécessaire.",
+        "warning": "L'adresse publique n'utilise pas HTTPS : mots de passe et sessions circulent sans protection. Placez Bragnan derrière un proxy inverse avec un certificat.",
+        "critical": "L'adresse publique n'utilise pas HTTPS en production : mots de passe et sessions circulent sans protection. Placez Bragnan derrière un proxy inverse avec un certificat.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "vault_keys": {
+        "title": "Clés du coffre",
+        "ok": "Tous les secrets utilisent la version {key_version} de la clé maîtresse.",
+        "warning": "{outdated, plural, one {# secret utilise} other {# secrets utilisent}} encore une ancienne clé maîtresse. Lancez « bragnan vault rotate » pour les rechiffrer.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "admins_sign_in": {
+        "title": "Connexion des administrateurs",
+        "ok": "Chaque administrateur utilise la connexion en deux étapes ou une clé d'accès.",
+        "warning": "{without, plural, one {# administrateur se connecte} other {# administrateurs se connectent}} avec un mot de passe seul. Demandez-leur d'ajouter la connexion en deux étapes ou une clé d'accès.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+      },
+      "models": {
+        "title": "Modèles de langage",
+        "ok": "{providers, plural, one {# fournisseur de modèles est configuré} other {# fournisseurs de modèles sont configurés}}.",
+        "warning": "Aucun fournisseur de modèles n'est configuré : l'assistant ne peut pas répondre.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
+        "action": "Configurer les modèles"
+      },
+      "budgets": {
+        "title": "Limites de dépenses",
+        "ok": "{budgets, plural, one {# budget limite} other {# budgets limitent}} les dépenses de modèles.",
+        "warning": "Aucun budget ne limite les dépenses de modèles. Les fournisseurs payants peuvent coûter plus que prévu.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
+        "action": "Définir un budget"
+      },
+      "backups": {
+        "title": "Sauvegardes",
+        "unknown": "Les sauvegardes se font hors de Bragnan, qui ne peut donc pas les voir. Assurez-vous que « make backup » ou les sauvegardes de votre hébergeur tournent régulièrement, et testez une restauration."
+      },
+      "email": {
+        "title": "E-mail",
+        "ok": "L'envoi d'e-mails est configuré.",
+        "off": "L'envoi d'e-mails n'est pas configuré. Bragnan fonctionne sans ; renseignez les réglages BRAGNAN_SMTP_* pour envoyer des e-mails."
+      },
+      "malware_scan": {
+        "title": "Analyse antivirus",
+        "ok": "L'antivirus répond.",
+        "warning": "L'antivirus ne répond pas à son adresse. Les nouveaux fichiers sont marqués comme non analysés en attendant.",
+        "off": "Aucun antivirus n'est configuré ; les nouveaux fichiers sont marqués comme non analysés. Renseignez BRAGNAN_CLAMAV_ADDR pour utiliser ClamAV."
+      },
+      "single_sign_on": {
+        "title": "Authentification unique",
+        "ok": "La connexion avec {name} est configurée.",
+        "off": "La connexion avec un fournisseur d'identité n'est pas configurée."
+      }
+    }
   }
 }
