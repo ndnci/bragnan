@@ -22,6 +22,8 @@ use crate::{error, routes};
         routes::auth::refresh,
         routes::health_center::report,
         routes::health_center::diagnostics,
+        routes::updates::status,
+        routes::updates::check_now,
         routes::stats::get_stats,
         routes::stats::export_stats,
         routes::api_tokens::create,

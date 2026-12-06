@@ -1,0 +1,121 @@
+//! Update checks (H-003) against a local manifest server: verified releases are recorded,
+//! administrators are told once per version, and a bad signature changes nothing but the error.
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::{Arc, Mutex};
+
+use aws_lc_rs::{
+    rand::SystemRandom,
+    signature::{Ed25519KeyPair, KeyPair},
+};
+use axum::{Router, extract::State, routing::get};
+use base64::Engine as _;
+use bragnan_core::config::UpdateConfig;
+use bragnan_db::{Db, sqlx, testing::fresh_db};
+use bragnan_worker::updates;
+use serde_json::Value;
+use uuid::Uuid;
+
+#[derive(Clone, Default)]
+struct Files {
+    manifest: Arc<Mutex<(String, String)>>,
+}
+
+async fn serve(files: Files) -> String {
+    let app = Router::new()
+        .route(
+            "/releases.json",
+            get(|State(f): State<Files>| async move { f.manifest.lock().unwrap().0.clone() }),
+        )
+        .route(
+            "/releases.json.sig",
+            get(|State(f): State<Files>| async move { f.manifest.lock().unwrap().1.clone() }),
+        )
+        .with_state(files);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    format!("http://{addr}/releases.json")
+}
+
+async fn admin(db: &Db, locale: &str) -> Uuid {
+    let (tenant, id) = (Uuid::now_v7(), Uuid::now_v7());
+    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't')")
+        .bind(tenant)
+        .execute(db.system())
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, is_instance_admin)
+         VALUES ($1, $2, $3, 'A', $4, 'UTC', true)",
+    )
+    .bind(id)
+    .bind(tenant)
+    .bind(format!("{id}@example.test"))
+    .bind(locale)
+    .execute(db.system())
+    .await
+    .unwrap();
+    id
+}
+
+#[tokio::test]
+async fn verified_releases_are_recorded_and_announced_once() {
+    let db = fresh_db().await;
+    let ada = admin(&db, "fr").await;
+    let key = Ed25519KeyPair::from_pkcs8(
+        Ed25519KeyPair::generate_pkcs8(&SystemRandom::new())
+            .unwrap()
+            .as_ref(),
+    )
+    .unwrap();
+    let sign =
+        |body: &str| base64::engine::general_purpose::STANDARD.encode(key.sign(body.as_bytes()).as_ref());
+    let files = Files::default();
+    let manifest =
+        r#"{"schema":1,"releases":[{"version":"99.0.0","date":"2030-01-01","notes":{"en":"Big one."}}]}"#;
+    *files.manifest.lock().unwrap() = (manifest.into(), sign(manifest));
+    let cfg = UpdateConfig {
+        manifest_url: serve(files.clone()).await,
+        public_key: key.public_key().as_ref().try_into().unwrap(),
+        channel: "stable".into(),
+    };
+
+    let latest = updates::check(&db, &cfg, false).await.unwrap();
+    assert_eq!(latest.as_deref(), Some("99.0.0"));
+    let (error, releases): (Option<String>, Value) =
+        sqlx::query_as("SELECT error, releases FROM update_status")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert!(error.is_none());
+    assert_eq!(releases[0]["notes"]["en"], "Big one.");
+    // Checking again does not notify twice.
+    updates::check(&db, &cfg, false).await.unwrap();
+    let titles: Vec<String> = sqlx::query_scalar("SELECT title FROM notifications WHERE user_id = $1")
+        .bind(ada)
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(titles, ["Bragnan 99.0.0 est disponible"]);
+
+    // A tampered manifest is refused: the error is recorded, the last good releases stay.
+    *files.manifest.lock().unwrap() = (manifest.replace("99.0.0", "100.0.0"), sign(manifest));
+    assert_eq!(updates::check(&db, &cfg, false).await.unwrap(), None);
+    let (error, releases): (Option<String>, Value) =
+        sqlx::query_as("SELECT error, releases FROM update_status")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(error.as_deref(), Some("bad_signature"));
+    assert_eq!(releases[0]["version"], "99.0.0");
+
+    // Production refuses plain HTTP and local addresses.
+    assert_eq!(updates::check(&db, &cfg, true).await.unwrap(), None);
+    let error: Option<String> = sqlx::query_scalar("SELECT error FROM update_status")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(error.as_deref(), Some("unreachable"));
+}

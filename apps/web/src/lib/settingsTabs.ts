@@ -7,6 +7,7 @@ import {
   IconDatabase,
   IconDevices,
   IconLock,
+  IconRefresh,
   IconServer2,
   IconShieldLock,
   IconSparkles,
@@ -67,6 +68,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
   { id: "instance", panel: "admin", icon: IconServer2, search: ["settings.permissions.instanceTitle"] },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
+  { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },
 ];
 
 /** The panel a section opens in (unknown sections open Settings). */

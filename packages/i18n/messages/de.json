@@ -169,7 +169,8 @@
       "security": "Sicherheit",
       "people": "Personen",
       "instance": "Instanz",
-      "locations": "Dateispeicher"
+      "locations": "Dateispeicher",
+      "updates": "Updates"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -2066,6 +2067,14 @@
         "title": "Single Sign-on",
         "ok": "Die Anmeldung mit {name} ist eingerichtet.",
         "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet."
+      },
+      "updates": {
+        "title": "Updates",
+        "ok": "Bragnan {current} ist die neueste Version.",
+        "warning": "Bragnan {latest} ist verfügbar (diese Instanz läuft mit {current}).",
+        "unknown": "Die letzte Update-Prüfung ist fehlgeschlagen.",
+        "off": "Die Update-Prüfung ist nicht eingerichtet. Bragnan funktioniert auch ohne.",
+        "action": "Updates öffnen"
       }
     }
   },
@@ -2127,5 +2136,34 @@
     "savings": "Durch Caching gespart",
     "savingsMethod": "Ersparnis = zwischengespeicherte Eingabe-Tokens × (Eingabepreis − Preis für zwischengespeicherte Eingabe), zum für jeden Aufruf geltenden Preis. Aufrufe ohne Cache-Preis zählen als keine Ersparnis.",
     "rolledUp": "Vor dem {date} stammen die Zahlen aus Tagessummen: Ältere Aufrufe werden als eine Zeile pro Tag aufbewahrt."
+  },
+  "updates": {
+    "title": "Updates",
+    "current": "Diese Instanz läuft mit Bragnan {version}.",
+    "checkNow": "Jetzt prüfen",
+    "off": "Die Update-Prüfung ist aus.",
+    "offHow": "Um über neue Versionen informiert zu werden, setzen Sie BRAGNAN_UPDATE_MANIFEST_URL und BRAGNAN_UPDATE_PUBLIC_KEY (den Signaturschlüssel der Versionen). Bragnan liest dann alle sechs Stunden die signierte Versionsliste. Es installiert nie selbst etwas.",
+    "available": "Bragnan {version} ist verfügbar.",
+    "upToDate": "Sie sind auf dem neuesten Stand.",
+    "never": "Noch nicht geprüft.",
+    "channel": "Kanal: {channel}",
+    "checkedAt": "zuletzt geprüft {time}",
+    "errors": {
+      "unreachable": "Die letzte Prüfung konnte die Versionsliste nicht erreichen. Die Versionen unten stammen aus der letzten erfolgreichen Prüfung.",
+      "bad_signature": "Die Versionsliste wurde abgelehnt: Ihre Signatur passt nicht zum Schlüssel. Nichts daraus wird angezeigt.",
+      "invalid_manifest": "Die Versionsliste ist nicht lesbar. Nichts daraus wird angezeigt."
+    },
+    "whatsNew": "Neu in {version}",
+    "fullNotes": "Vollständige Hinweise",
+    "noNotes": "Keine Hinweise zu dieser Version.",
+    "breaking": "Diese Version enthält Änderungen, die Sie vor dem Update prüfen sollten. Lesen Sie zuerst die vollständigen Hinweise.",
+    "howTitle": "So aktualisieren Sie",
+    "howIntro": "Bragnan aktualisiert sich nie selbst. Mit der Docker-Compose-Installation:",
+    "stepBackup": "Erstellen Sie eine Sicherung und behalten Sie sie, bis die neue Version gut läuft:",
+    "stepVersion": "Setzen Sie in Ihrer .env die neue Version ({version}):",
+    "stepPull": "Images laden und neu starten:",
+    "stepCheck": "Öffnen Sie Zustand und prüfen Sie, dass alles OK ist.",
+    "rollbackSafe": "Zurückgehen ist sicher: Setzen Sie wieder BRAGNAN_VERSION={version} und starten Sie neu.",
+    "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: Um zu {version} zurückzukehren, stellen Sie die vorher erstellte Sicherung wieder her (make restore) und starten dann {version}."
   }
 }

@@ -241,6 +241,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUpdates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/updates/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkUpdates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/agent/halt": {
         parameters: {
             query?: never;
@@ -4927,6 +4959,27 @@ export interface components {
             /** Format: uuid */
             to_id: string;
         };
+        Release: {
+            breaking: boolean;
+            channel: string;
+            /** Format: date */
+            date: string;
+            /** @description Image digests (`sha256:…`) by image (`server`, `web`). */
+            images: {
+                [key: string]: string;
+            };
+            /** @description Release notes by language (`en`, `fr`, …), plain text. */
+            notes: {
+                [key: string]: string;
+            };
+            /**
+             * @description `safe`: the previous version can run on the updated database. `restore`: going back means
+             *     restoring the backup made before updating.
+             */
+            rollback: string;
+            url?: string | null;
+            version: string;
+        };
         Remembered: {
             item: components["schemas"]["MemoryItem"];
             /** @enum {string} */
@@ -5583,6 +5636,18 @@ export interface components {
             rotate_after?: string | null;
             tags?: string[] | null;
             url?: string | null;
+        };
+        UpdatesDto: {
+            channel?: string | null;
+            /** Format: date-time */
+            checked_at?: string | null;
+            current_version: string;
+            /** @description Whether update checks are set up (`BRAGNAN_UPDATE_MANIFEST_URL`). */
+            enabled: boolean;
+            /** @description Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`. */
+            error?: string | null;
+            /** @description Releases newer than this one, newest first, from the last verified manifest. */
+            releases: components["schemas"]["Release"][];
         };
         UsageDayDto: {
             /** Format: int64 */
@@ -6343,6 +6408,67 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getUpdates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpdatesDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkUpdates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A check is queued; read the result with getUpdates */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

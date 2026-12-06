@@ -169,7 +169,8 @@
       "security": "Sécurité",
       "people": "Personnes",
       "instance": "Instance",
-      "locations": "Stockage des fichiers"
+      "locations": "Stockage des fichiers",
+      "updates": "Mises à jour"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -2066,6 +2067,14 @@
         "title": "Authentification unique",
         "ok": "La connexion avec {name} est configurée.",
         "off": "La connexion avec un fournisseur d'identité n'est pas configurée."
+      },
+      "updates": {
+        "title": "Mises à jour",
+        "ok": "Bragnan {current} est la version la plus récente.",
+        "warning": "Bragnan {latest} est disponible (cette instance utilise la {current}).",
+        "unknown": "La dernière vérification des mises à jour a échoué.",
+        "off": "La vérification des mises à jour n'est pas configurée. Bragnan fonctionne sans.",
+        "action": "Ouvrir Mises à jour"
       }
     }
   },
@@ -2127,5 +2136,34 @@
     "savings": "Économisé grâce au cache",
     "savingsMethod": "Économie = tokens d'entrée en cache × (prix d'entrée − prix d'entrée en cache), au prix en vigueur pour chaque appel. Un appel sans prix en cache ne compte aucune économie.",
     "rolledUp": "Avant le {date}, les chiffres viennent des totaux quotidiens : les appels plus anciens sont conservés sur une ligne par jour."
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "current": "Cette instance utilise Bragnan {version}.",
+    "checkNow": "Vérifier maintenant",
+    "off": "La vérification des mises à jour est désactivée.",
+    "offHow": "Pour être prévenu des nouvelles versions, renseignez BRAGNAN_UPDATE_MANIFEST_URL et BRAGNAN_UPDATE_PUBLIC_KEY (la clé de signature des versions). Bragnan lit alors la liste signée des versions toutes les six heures. Il n'installe jamais rien de lui-même.",
+    "available": "Bragnan {version} est disponible.",
+    "upToDate": "Vous êtes à jour.",
+    "never": "Pas encore vérifié.",
+    "channel": "Canal : {channel}",
+    "checkedAt": "dernière vérification {time}",
+    "errors": {
+      "unreachable": "La dernière vérification n'a pas pu joindre la liste des versions. Les versions ci-dessous viennent de la dernière vérification réussie.",
+      "bad_signature": "La liste des versions a été refusée : sa signature ne correspond pas à la clé. Rien n'en est affiché.",
+      "invalid_manifest": "La liste des versions est illisible. Rien n'en est affiché."
+    },
+    "whatsNew": "Nouveautés de la {version}",
+    "fullNotes": "Notes complètes",
+    "noNotes": "Pas de notes pour cette version.",
+    "breaking": "Cette version contient des changements à examiner avant de mettre à jour. Lisez d'abord les notes complètes.",
+    "howTitle": "Comment mettre à jour",
+    "howIntro": "Bragnan ne se met jamais à jour tout seul. Avec le déploiement Docker Compose :",
+    "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n'a pas fait ses preuves :",
+    "stepVersion": "Dans votre .env, indiquez la nouvelle version ({version}) :",
+    "stepPull": "Téléchargez les images et redémarrez :",
+    "stepCheck": "Ouvrez Santé et vérifiez que tout est OK.",
+    "rollbackSafe": "Revenir en arrière est sans risque : remettez BRAGNAN_VERSION={version} et redémarrez.",
+    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}."
   }
 }

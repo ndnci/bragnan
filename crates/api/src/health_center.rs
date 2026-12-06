@@ -77,6 +77,7 @@ pub async fn run(state: &AppState, scope: Scope, admin: bool) -> Vec<Check> {
         out.push(email(state));
         out.push(malware_scan(state).await);
         out.push(single_sign_on(state));
+        out.push(updates(state).await);
     }
     out.sort_by_key(|c| (c.status, c.category as u8));
     out
@@ -383,5 +384,39 @@ fn single_sign_on(state: &AppState) -> Check {
             json!({ "name": o.name }),
         ),
         None => check("single_sign_on", Category::Optional, Status::Off, json!({})),
+    }
+}
+
+/// Whether a newer release is offered (H-003); off until update checks are set up.
+async fn updates(state: &AppState) -> Check {
+    if state.cfg.updates.is_none() {
+        return check("updates", Category::Optional, Status::Off, json!({}));
+    }
+    let row: Option<(Option<String>, Option<String>, bool)> =
+        sqlx::query_as("SELECT error, releases->0->>'version', checked_at IS NOT NULL FROM update_status")
+            .fetch_optional(state.db.system())
+            .await
+            .ok()
+            .flatten();
+    match row {
+        Some((None, Some(latest), _)) => check(
+            "updates",
+            Category::Optional,
+            Status::Warning,
+            json!({ "latest": latest, "current": env!("CARGO_PKG_VERSION") }),
+        ),
+        Some((None, None, true)) => check(
+            "updates",
+            Category::Optional,
+            Status::Ok,
+            json!({ "current": env!("CARGO_PKG_VERSION") }),
+        ),
+        Some((Some(error), _, _)) => check(
+            "updates",
+            Category::Optional,
+            Status::Unknown,
+            json!({ "error": error }),
+        ),
+        _ => check("updates", Category::Optional, Status::Unknown, json!({})),
     }
 }

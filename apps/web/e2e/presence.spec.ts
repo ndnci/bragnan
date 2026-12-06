@@ -1374,6 +1374,17 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("updates: off until a signed release list is set up, with how to turn them on", async () => {
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Updates" }).click();
+  await expect(dialog.getByText("Update checks are off.")).toBeVisible();
+  await expect(dialog.getByText(/BRAGNAN_UPDATE_PUBLIC_KEY/)).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Check now" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -1410,6 +1421,7 @@ test("settings: rename agent, switch theme and language", async () => {
     "Instance",
     "Memory search",
     "File storage",
+    "Updates",
   ]);
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in

@@ -87,6 +87,9 @@ pub struct Config {
     /// Days model usage is kept call by call before being rolled up into daily totals
     /// (`BRAGNAN_USAGE_DETAIL_DAYS`, at least 62 so monthly budgets always see detailed calls).
     pub usage_detail_days: u32,
+    /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
+    /// checks are off. Nothing is ever installed automatically.
+    pub updates: Option<UpdateConfig>,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
@@ -237,6 +240,7 @@ impl Config {
                 reason: "must be at least 62 (monthly budgets read detailed usage)".into(),
             });
         }
+        let updates = updates_from(&get)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
@@ -295,6 +299,7 @@ impl Config {
             metrics_enabled,
             metrics_addr,
             usage_detail_days,
+            updates,
             trust_proxy_headers,
             api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),
@@ -311,6 +316,60 @@ impl Config {
     pub fn secure_cookies(&self) -> bool {
         self.public_url.starts_with("https://")
     }
+}
+
+/// Update checks (H-003).
+#[derive(Debug, Clone)]
+pub struct UpdateConfig {
+    /// The release manifest (JSON). Its Ed25519 signature is read from the same URL plus `.sig`.
+    pub manifest_url: String,
+    /// The release signing key (`BRAGNAN_UPDATE_PUBLIC_KEY`, 32 bytes in base64).
+    pub public_key: [u8; 32],
+    /// `stable` (default) or `beta` (also offers pre-releases).
+    pub channel: String,
+}
+
+fn updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<UpdateConfig>, ConfigError> {
+    use base64::Engine as _;
+    let Some(url) = get("BRAGNAN_UPDATE_MANIFEST_URL").filter(|v| !v.trim().is_empty()) else {
+        return Ok(None);
+    };
+    let url = url.trim().to_owned();
+    if !(url.starts_with("https://") || url.starts_with("http://")) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_UPDATE_MANIFEST_URL",
+            reason: "must be an http(s) URL".into(),
+        });
+    }
+    let key = get("BRAGNAN_UPDATE_PUBLIC_KEY")
+        .filter(|v| !v.trim().is_empty())
+        .ok_or(ConfigError::Invalid {
+            key: "BRAGNAN_UPDATE_PUBLIC_KEY",
+            reason: "required with BRAGNAN_UPDATE_MANIFEST_URL: updates are only trusted when signed".into(),
+        })?;
+    let public_key: [u8; 32] = base64::engine::general_purpose::STANDARD
+        .decode(key.trim())
+        .ok()
+        .and_then(|k| k.try_into().ok())
+        .ok_or(ConfigError::Invalid {
+            key: "BRAGNAN_UPDATE_PUBLIC_KEY",
+            reason: "expected a 32-byte Ed25519 public key in base64".into(),
+        })?;
+    let channel = get("BRAGNAN_UPDATE_CHANNEL")
+        .map(|c| c.trim().to_owned())
+        .filter(|c| !c.is_empty())
+        .unwrap_or_else(|| "stable".into());
+    if !matches!(channel.as_str(), "stable" | "beta") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_UPDATE_CHANNEL",
+            reason: format!("'{channel}' (expected stable or beta)"),
+        });
+    }
+    Ok(Some(UpdateConfig {
+        manifest_url: url,
+        public_key,
+        channel,
+    }))
 }
 
 fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>, ConfigError> {

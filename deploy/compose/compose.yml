@@ -25,6 +25,10 @@ x-server-env: &server-env
   BRAGNAN_METRICS_ENABLED: ${BRAGNAN_METRICS_ENABLED:-false}
   BRAGNAN_METRICS_ADDR: 0.0.0.0:9464
   BRAGNAN_USAGE_DETAIL_DAYS: ${BRAGNAN_USAGE_DETAIL_DAYS:-90}
+  # Update checks: off unless both are set (signed release list; nothing is installed).
+  BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}
+  BRAGNAN_UPDATE_PUBLIC_KEY: ${BRAGNAN_UPDATE_PUBLIC_KEY:-}
+  BRAGNAN_UPDATE_CHANNEL: ${BRAGNAN_UPDATE_CHANNEL:-stable}
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"

@@ -72,6 +72,7 @@ async fn serve() -> anyhow::Result<()> {
         usage_detail_days: cfg.usage_detail_days,
     })
     .register(bragnan_worker::task_jobs::Reminders)
+    .register(bragnan_worker::updates::Check::from_config(&cfg))
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)
     .register(bragnan_worker::automation_jobs::Tick)

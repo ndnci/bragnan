@@ -7,11 +7,31 @@ use bragnan_identity::bootstrap::{self, BootstrapInput, BootstrapState};
 use clap::{Parser, Subcommand};
 use utoipa::OpenApi;
 
+mod release;
+
 #[derive(Parser)]
 #[command(name = "bragnan", version, about = "Administer a Bragnan instance")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
+}
+
+#[derive(Subcommand)]
+enum ReleaseAction {
+    /// Create a release signing key (written with mode 600) and print its public key
+    Keygen {
+        /// Where to write the private key; an existing file is never overwritten
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
+    /// Check a release manifest and write its signature next to it (`<manifest>.sig`)
+    Sign {
+        /// The release manifest (JSON)
+        manifest: std::path::PathBuf,
+        /// The private key file from `bragnan release keygen`
+        #[arg(long)]
+        key: std::path::PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -46,6 +66,11 @@ enum Command {
     Eval {
         #[command(subcommand)]
         action: EvalAction,
+    },
+    /// Release signing for maintainers: key pair and manifest signature (never needed on an instance)
+    Release {
+        #[command(subcommand)]
+        action: ReleaseAction,
     },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
@@ -449,6 +474,27 @@ async fn main() -> anyhow::Result<()> {
     match cli.command {
         Command::Embeddings { action } => embeddings(action).await?,
         Command::Eval { action } => eval(action).await?,
+        Command::Release { action } => match action {
+            ReleaseAction::Keygen { out } => {
+                let public = release::keygen(&out)?;
+                println!(
+                    "Private key written to {} (keep it secret, offline if you can).",
+                    out.display()
+                );
+                println!("Public key, for BRAGNAN_UPDATE_PUBLIC_KEY:\n{public}");
+            }
+            ReleaseAction::Sign { manifest, key } => {
+                let body = std::fs::read(&manifest)
+                    .with_context(|| format!("cannot read {}", manifest.display()))?;
+                let key = std::fs::read_to_string(&key)
+                    .with_context(|| format!("cannot read {}", key.display()))?;
+                let sig = release::sign(&body, &key)?;
+                let mut out = manifest.clone().into_os_string();
+                out.push(".sig");
+                std::fs::write(&out, format!("{sig}\n"))?;
+                println!("Signature written to {}", std::path::Path::new(&out).display());
+            }
+        },
         Command::Openapi => {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);
         }

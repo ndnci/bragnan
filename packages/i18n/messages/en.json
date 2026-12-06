@@ -169,7 +169,8 @@
       "security": "Security",
       "people": "People",
       "instance": "Instance",
-      "locations": "File storage"
+      "locations": "File storage",
+      "updates": "Updates"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -2066,6 +2067,14 @@
         "title": "Single sign-on",
         "ok": "Sign-in with {name} is set up.",
         "off": "Sign-in with an identity provider is not set up."
+      },
+      "updates": {
+        "title": "Updates",
+        "ok": "Bragnan {current} is the newest version.",
+        "warning": "Bragnan {latest} is available (this instance runs {current}).",
+        "unknown": "The last update check failed.",
+        "off": "Update checks are not set up. Bragnan works without them.",
+        "action": "Open Updates"
       }
     }
   },
@@ -2127,5 +2136,34 @@
     "savings": "Saved by caching",
     "savingsMethod": "Savings = cached input tokens × (input price − cached input price), using the price in force for each call. Calls without a cached price count as no saving.",
     "rolledUp": "Before {date}, figures come from daily totals: older calls are kept as one line per day."
+  },
+  "updates": {
+    "title": "Updates",
+    "current": "This instance runs Bragnan {version}.",
+    "checkNow": "Check now",
+    "off": "Update checks are off.",
+    "offHow": "To be told about new versions, set BRAGNAN_UPDATE_MANIFEST_URL and BRAGNAN_UPDATE_PUBLIC_KEY (the release signing key). Bragnan then reads the signed release list every six hours. It never installs anything by itself.",
+    "available": "Bragnan {version} is available.",
+    "upToDate": "You are up to date.",
+    "never": "Not checked yet.",
+    "channel": "Channel: {channel}",
+    "checkedAt": "last checked {time}",
+    "errors": {
+      "unreachable": "The last check could not reach the release list. The versions below come from the last successful check.",
+      "bad_signature": "The release list was refused: its signature does not match the release key. Nothing from it is shown.",
+      "invalid_manifest": "The release list could not be read. Nothing from it is shown."
+    },
+    "whatsNew": "What's new in {version}",
+    "fullNotes": "Full notes",
+    "noNotes": "No notes for this version.",
+    "breaking": "This version has changes that need your attention before you update. Read the full notes first.",
+    "howTitle": "How to update",
+    "howIntro": "Bragnan never updates itself. With the Docker Compose deployment:",
+    "stepBackup": "Make a backup, and keep it until the new version runs well:",
+    "stepVersion": "In your .env, set the new version ({version}):",
+    "stepPull": "Pull the images and restart:",
+    "stepCheck": "Open Health and check that everything is OK.",
+    "rollbackSafe": "Going back is safe: set BRAGNAN_VERSION={version} again and restart.",
+    "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again."
   }
 }

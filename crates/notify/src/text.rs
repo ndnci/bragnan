@@ -16,6 +16,9 @@ pub struct Texts {
     pub birthday_age: &'static str,
     pub test_title: &'static str,
     pub test_body: &'static str,
+    /// `{version}`
+    pub update_title: &'static str,
+    pub update_body: &'static str,
 }
 
 static EN: Texts = Texts {
@@ -28,6 +31,8 @@ static EN: Texts = Texts {
     birthday_age: "{name} turns {age}.",
     test_title: "Test notification",
     test_body: "Notifications reach you here.",
+    update_title: "Bragnan {version} is available",
+    update_body: "Read what is new in Administration, Updates. Nothing is installed until you update.",
 };
 
 static FR: Texts = Texts {
@@ -40,6 +45,8 @@ static FR: Texts = Texts {
     birthday_age: "{name} fête ses {age} ans.",
     test_title: "Notification de test",
     test_body: "Les notifications vous parviennent ici.",
+    update_title: "Bragnan {version} est disponible",
+    update_body: "Découvrez les nouveautés dans Administration, Mises à jour. Rien n'est installé tant que vous ne mettez pas à jour.",
 };
 
 static DE: Texts = Texts {
@@ -52,6 +59,8 @@ static DE: Texts = Texts {
     birthday_age: "{name} wird {age}.",
     test_title: "Testbenachrichtigung",
     test_body: "Benachrichtigungen erreichen Sie hier.",
+    update_title: "Bragnan {version} ist verfügbar",
+    update_body: "Lesen Sie die Neuerungen unter Administration, Updates. Nichts wird installiert, bevor Sie aktualisieren.",
 };
 
 static ES: Texts = Texts {
@@ -64,6 +73,8 @@ static ES: Texts = Texts {
     birthday_age: "{name} cumple {age} años.",
     test_title: "Notificación de prueba",
     test_body: "Las notificaciones te llegan aquí.",
+    update_title: "Bragnan {version} está disponible",
+    update_body: "Consulta las novedades en Administración, Actualizaciones. No se instala nada hasta que actualices.",
 };
 
 static IT: Texts = Texts {
@@ -76,6 +87,8 @@ static IT: Texts = Texts {
     birthday_age: "{name} compie {age} anni.",
     test_title: "Notifica di prova",
     test_body: "Le notifiche ti arrivano qui.",
+    update_title: "Bragnan {version} è disponibile",
+    update_body: "Leggi le novità in Amministrazione, Aggiornamenti. Nulla viene installato finché non aggiorni.",
 };
 
 pub fn texts(locale: &str) -> &'static Texts {
@@ -119,6 +132,7 @@ mod tests {
             assert_eq!(holes(t.birthday_today), holes(EN.birthday_today));
             assert_eq!(holes(t.birthday_soon), holes(EN.birthday_soon));
             assert_eq!(holes(t.birthday_age), holes(EN.birthday_age));
+            assert_eq!(holes(t.update_title), holes(EN.update_title));
         }
         assert_eq!(
             fill(EN.birthday_age, &[("name", "Ada"), ("age", "36")]),

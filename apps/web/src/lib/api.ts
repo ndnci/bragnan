@@ -1957,3 +1957,26 @@ export function useExportStats() {
       unwrap(api.GET("/api/v1/stats/export", { params: { query: q }, parseAs: "text" })),
   });
 }
+
+// ---- Updates (H-003)
+
+export type Release = Schemas["Release"];
+
+export function useUpdates() {
+  return useQuery({
+    queryKey: ["updates"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/updates")),
+  });
+}
+
+export function useCheckUpdates() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/updates/check")),
+    // The worker checks within a few seconds: read the result again shortly after.
+    onSuccess: () => {
+      for (const ms of [3000, 8000, 20000])
+        setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
+    },
+  });
+}

@@ -32,6 +32,7 @@ const actions: Partial<Record<string, { section: string; when: Status[] }>> = {
   own_sign_in: { section: "security", when: ["warning"] },
   models: { section: "models", when: ["warning"] },
   budgets: { section: "budgets", when: ["warning"] },
+  updates: { section: "updates", when: ["warning", "unknown"] },
 };
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */

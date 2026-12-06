@@ -6,6 +6,7 @@ pub mod maintenance;
 pub mod memory_jobs;
 pub mod notify_jobs;
 pub mod task_jobs;
+pub mod updates;
 
 use std::time::Duration;
 
@@ -94,6 +95,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(3);
         if let Err(e) = queue.enqueue(purge).await {
             tracing::warn!(error = %e, "could not schedule the file purge");
+        }
+        // Release manifest, every six hours (a no-op unless update checks are set up).
+        let updates = NewJob::new(MAINTENANCE_QUEUE, updates::CHECK_KIND, serde_json::json!({}))
+            .idempotency_key(format!("updates.check:{}", now.unix_timestamp() / 21_600))
+            .max_attempts(2);
+        if let Err(e) = queue.enqueue(updates).await {
+            tracing::warn!(error = %e, "could not schedule the update check");
         }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))

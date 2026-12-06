@@ -678,6 +678,65 @@
         }
       }
     },
+    "/api/v1/admin/updates": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getUpdates",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatesDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/updates/check": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "checkUpdates",
+        "responses": {
+          "202": {
+            "description": "A check is queued; read the result with getUpdates"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/agent/halt": {
       "put": {
         "tags": [
@@ -16026,6 +16085,63 @@
           }
         }
       },
+      "Release": {
+        "type": "object",
+        "required": [
+          "version",
+          "channel",
+          "date",
+          "notes",
+          "images",
+          "rollback",
+          "breaking"
+        ],
+        "properties": {
+          "breaking": {
+            "type": "boolean"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "images": {
+            "type": "object",
+            "description": "Image digests (`sha256:…`) by image (`server`, `web`).",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "object",
+            "description": "Release notes by language (`en`, `fr`, …), plain text.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "rollback": {
+            "type": "string",
+            "description": "`safe`: the previous version can run on the updated database. `restore`: going back means\nrestoring the backup made before updating."
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "Remembered": {
         "oneOf": [
           {
@@ -18150,6 +18266,50 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "UpdatesDto": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "current_version",
+          "releases"
+        ],
+        "properties": {
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "current_version": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether update checks are set up (`BRAGNAN_UPDATE_MANIFEST_URL`)."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`."
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Release"
+            },
+            "description": "Releases newer than this one, newest first, from the last verified manifest."
           }
         }
       },

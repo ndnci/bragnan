@@ -26,6 +26,7 @@ import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
+import { UpdatesSettings } from "./UpdatesSettings";
 
 const sections: Record<string, React.ComponentType> = {
   general: General,
@@ -41,6 +42,7 @@ const sections: Record<string, React.ComponentType> = {
   instance: InstanceSettings,
   memory: EmbeddingsSettings,
   locations: StorageLocations,
+  updates: UpdatesSettings,
 };
 
 export default function SettingsPanel() {
