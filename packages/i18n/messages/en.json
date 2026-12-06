@@ -78,7 +78,15 @@
       },
       "settings": {
         "label": "Settings",
-        "description": "Make Bragnan yours"
+        "description": "How your assistant works for you"
+      },
+      "account": {
+        "label": "Your account",
+        "description": "Profile, sign-in, devices and the people you share with"
+      },
+      "admin": {
+        "label": "Administration",
+        "description": "Settings for everyone on this instance"
       }
     }
   },
@@ -141,23 +149,25 @@
     "wrongRecovery": "This recovery code is not right or was already used.",
     "expired": "This sign-in has expired. Enter your email and password again.",
     "continueWith": "Continue with {name}",
-    "oidcNoAccount": "No account here is linked to that sign-in. Sign in with your password, then link it in Settings, Security. New people need an invitation.",
+    "oidcNoAccount": "No account here is linked to that sign-in. Sign in with your password, then link it in Your account, Security. New people need an invitation.",
     "oidcFailed": "Signing in with the provider did not work. Try again.",
     "or": "or"
   },
   "settings": {
     "tabs": {
-      "general": "General",
+      "general": "Profile",
       "agent": "Agent",
       "sessions": "Devices",
       "models": "Models",
       "permissions": "Permissions",
       "budgets": "Usage & budgets",
-      "memory": "Memory",
+      "memory": "Memory search",
       "storage": "Storage",
       "notifications": "Notifications",
       "security": "Security",
-      "people": "People"
+      "people": "People",
+      "instance": "Instance",
+      "locations": "File storage"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -401,7 +411,11 @@
       "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
       "save": "Save"
     },
-    "sections": "Settings sections"
+    "sectionsOf": {
+      "account": "Account sections",
+      "settings": "Settings sections",
+      "admin": "Administration sections"
+    }
   },
   "guide": {
     "steps": {
@@ -1473,7 +1487,6 @@
     "title": "Search",
     "close": "Close the search",
     "placeholder": "Search places, settings, files, tasks, people…",
-    "inSettings": "Settings",
     "empty": "Nothing found.",
     "searching": "Searching…",
     "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
@@ -1484,6 +1497,11 @@
       "files": "Files",
       "tasks": "Tasks",
       "people": "People"
+    },
+    "in": {
+      "account": "Your account",
+      "settings": "Settings",
+      "admin": "Administration"
     }
   },
   "activity": {
@@ -1815,7 +1833,7 @@
       "viewer": "Viewer"
     },
     "invite": "Invite someone",
-    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from their settings.",
+    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from Your account, People.",
     "email": "Their email",
     "place": "Into",
     "role": "Role",
@@ -1837,7 +1855,7 @@
     "invalid": "This invitation link no longer works. Ask for a new one.",
     "toSpace": "{name} invites you to join {place} as {role}.",
     "toInstance": "{name} invites you to this Bragnan instance.",
-    "signIn": "{email} already has an account here. Sign in, then accept the invitation in Settings, People.",
+    "signIn": "{email} already has an account here. Sign in, then accept the invitation in Your account, People.",
     "otherAccount": "This invitation is for {email}. Sign out and sign in with that account to accept it.",
     "create": "Create my account"
   },
@@ -1857,5 +1875,11 @@
     "linked": "Account linked. You can now sign in with it.",
     "taken": "That account is already linked to someone else here.",
     "failed": "Linking did not work. Try again."
+  },
+  "account": {
+    "menu": "Account menu for {name}"
+  },
+  "admin": {
+    "onlyAdmins": "Only administrators can change these."
   }
 }

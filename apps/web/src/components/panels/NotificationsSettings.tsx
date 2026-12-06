@@ -27,7 +27,7 @@ const fromTime = (s: string): number | null => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 
-/** Settings → Notifications (T-003): this browser, devices, channels per kind, quiet hours, digest. */
+/** Your account → Notifications (T-003): this browser, devices, channels per kind, quiet hours, digest. */
 export function NotificationsSettings() {
   const view = useNotificationSettings();
   if (!view.data) return <Loader color="accent" size="sm" />;

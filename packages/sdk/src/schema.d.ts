@@ -4424,7 +4424,7 @@ export interface components {
             password: string;
         };
         OidcLinkStart: {
-            /** @description Send the browser here; it comes back to Settings → Security. */
+            /** @description Send the browser here; it comes back to Your account → Security. */
             url: string;
         };
         OidcStatus: {

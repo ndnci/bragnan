@@ -2,9 +2,9 @@
 
 import { Badge, Loader, SegmentedControl, Switch } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAlertOctagon, IconServer2 } from "@tabler/icons-react";
+import { IconAlertOctagon } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMe, useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
+import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 
 type Choice = "default" | "allow" | "ask" | "deny";
@@ -17,11 +17,9 @@ export function PermissionsSettings() {
   const t = useTranslations("settings.permissions");
   const tc = useTranslations();
   const format = useFormatter();
-  const { data: me } = useMe();
   const tools = useTools();
   const setPolicy = useSetToolPolicy();
   const haltAgent = useSetHalted("agent");
-  const haltInstance = useSetHalted("instance");
 
   if (!tools.data) return <Loader size="sm" />;
   const onError = (e: unknown) =>
@@ -44,19 +42,6 @@ export function PermissionsSettings() {
         onChange={(v) => haltAgent.mutate(v, { onError })}
         notice={tools.data.instance_halted ? t("instanceHaltedNotice") : null}
       />
-      {me?.user.is_instance_admin && (
-        <KillSwitch
-          icon={<IconServer2 size={22} aria-hidden="true" />}
-          title={t("instanceTitle")}
-          help={t("instanceHelp")}
-          on={tools.data.instance_halted}
-          busy={haltInstance.isPending}
-          onLabel={t("instancePaused")}
-          offLabel={t("active")}
-          onChange={(v) => haltInstance.mutate(v, { onError })}
-          notice={null}
-        />
-      )}
 
       <section className="rounded-2xl border border-line bg-bg p-4">
         <h3 className="m-0 text-[15px] font-semibold">{t("toolsTitle")}</h3>
@@ -120,7 +105,7 @@ export function PermissionsSettings() {
   );
 }
 
-function KillSwitch(props: {
+export function KillSwitch(props: {
   icon: React.ReactNode;
   title: string;
   help: string;

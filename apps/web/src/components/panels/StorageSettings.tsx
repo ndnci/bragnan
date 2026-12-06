@@ -8,7 +8,6 @@ import {
   useActivateStorageBackend,
   useCreateStorageBackend,
   useDeleteStorageBackend,
-  useMe,
   useStorageBackends,
   useStorageUsage,
   useTestStorageBackend,
@@ -20,15 +19,17 @@ import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
 import { Card, useNotify } from "./ui";
 
-/** Settings → Storage: your usage, and for administrators where files are stored (S-001). */
+/** Settings → Storage: how much of your space you use (S-001). */
 export function StorageSettings() {
-  const me = useMe();
-  const admin = !!me.data?.user.is_instance_admin;
+  return <UsageCard />;
+}
+
+/** Administration → File storage: where everyone's files are kept, and moving them (S-001). */
+export function StorageLocations() {
   return (
     <div className="flex flex-col gap-4">
-      <UsageCard />
-      {admin && <Backends />}
-      {admin && <Migration />}
+      <Backends />
+      <Migration />
     </div>
   );
 }

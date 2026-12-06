@@ -90,7 +90,7 @@ function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
   const errs = fieldErrors(link.error, tc);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    // The provider's page, then back to Settings → Security.
+    // The provider's page, then back to Your account → Security.
     link.mutate(password, { onSuccess: (r) => window.location.assign(r.url) });
   };
   return (

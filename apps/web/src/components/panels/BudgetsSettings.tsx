@@ -33,6 +33,49 @@ import { Card, Empty, useNotify } from "./ui";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
 
+/** Administration: the currency every price and limit on this instance is in (P-005). */
+export function CurrencySettings() {
+  const t = useTranslations("settings.budgets");
+  const budgets = useBudgets();
+  const setCurrency = useSetCurrency();
+  const notify = useNotify();
+  const [currency, setCurrencyInput] = useState<string | null>(null);
+  if (!budgets.data) return <Loader color="accent" size="sm" />;
+  const cur = budgets.data.currency;
+  return (
+    <Card id="currency-title" title={t("currency")} intro={t("currencyHelp")}>
+      <div className="flex flex-wrap items-end gap-2">
+        <TextInput
+          className="w-28"
+          size="xs"
+          aria-label={t("currency")}
+          maxLength={3}
+          value={currency ?? cur}
+          onChange={(e) => setCurrencyInput(e.currentTarget.value.toUpperCase())}
+        />
+        <Button
+          size="compact-sm"
+          variant="default"
+          disabled={!currency || currency === cur || currency.length !== 3}
+          loading={setCurrency.isPending}
+          onClick={() =>
+            currency &&
+            setCurrency.mutate(currency, {
+              onError: notify.error,
+              onSuccess: () => {
+                setCurrencyInput(null);
+                notify.saved();
+              },
+            })
+          }
+        >
+          {t("saveCurrency")}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
 /** Usage, spending limits and model prices (P-003, P-005, P-006). */
 export function BudgetsSettings() {
   return (
@@ -51,9 +94,7 @@ function Budgets() {
   const me = useMe();
   const del = useDeleteBudget();
   const update = useUpdateBudget();
-  const setCurrency = useSetCurrency();
   const notify = useNotify();
-  const [currency, setCurrencyInput] = useState<string | null>(null);
 
   if (!budgets.data || !me.data) return <Loader color="accent" size="sm" />;
   const cur = budgets.data.currency;
@@ -61,38 +102,6 @@ function Budgets() {
 
   return (
     <Card id="budgets-title" title={t("title")} intro={t("intro")}>
-      {admin && (
-        <div className="flex flex-wrap items-end gap-2">
-          <TextInput
-            className="w-28"
-            size="xs"
-            label={t("currency")}
-            maxLength={3}
-            value={currency ?? cur}
-            onChange={(e) => setCurrencyInput(e.currentTarget.value.toUpperCase())}
-          />
-          <Button
-            size="compact-sm"
-            variant="default"
-            mb={2}
-            disabled={!currency || currency === cur || currency.length !== 3}
-            loading={setCurrency.isPending}
-            onClick={() =>
-              currency &&
-              setCurrency.mutate(currency, {
-                onError: notify.error,
-                onSuccess: () => {
-                  setCurrencyInput(null);
-                  notify.saved();
-                },
-              })
-            }
-          >
-            {t("saveCurrency")}
-          </Button>
-          <p className="m-0 mb-1 basis-full text-[11px] text-muted">{t("currencyHelp")}</p>
-        </div>
-      )}
       {budgets.data.budgets.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (

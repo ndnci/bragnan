@@ -78,7 +78,15 @@
       },
       "settings": {
         "label": "Paramètres",
-        "description": "Faites de Bragnan le vôtre"
+        "description": "Comment votre assistant fonctionne pour vous"
+      },
+      "account": {
+        "label": "Votre compte",
+        "description": "Profil, connexion, appareils et personnes avec qui vous partagez"
+      },
+      "admin": {
+        "label": "Administration",
+        "description": "Les réglages de tout le monde sur cette instance"
       }
     }
   },
@@ -141,23 +149,25 @@
     "wrongRecovery": "Ce code de secours n'est pas bon ou a déjà servi.",
     "expired": "Cette connexion a expiré. Saisissez à nouveau votre e-mail et votre mot de passe.",
     "continueWith": "Continuer avec {name}",
-    "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Connectez-vous avec votre mot de passe, puis liez-la dans Réglages, Sécurité. Les nouvelles personnes ont besoin d’une invitation.",
+    "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Connectez-vous avec votre mot de passe, puis liez-la dans Votre compte, Sécurité. Les nouvelles personnes ont besoin d’une invitation.",
     "oidcFailed": "La connexion avec le fournisseur n’a pas fonctionné. Réessayez.",
     "or": "ou"
   },
   "settings": {
     "tabs": {
-      "general": "Général",
+      "general": "Profil",
       "agent": "Agent",
       "sessions": "Appareils",
       "models": "Modèles",
       "permissions": "Permissions",
       "budgets": "Usage et budgets",
-      "memory": "Mémoire",
+      "memory": "Recherche dans la mémoire",
       "storage": "Stockage",
       "notifications": "Notifications",
       "security": "Sécurité",
-      "people": "Personnes"
+      "people": "Personnes",
+      "instance": "Instance",
+      "locations": "Stockage des fichiers"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -401,7 +411,11 @@
       "allowRemoteHelp": "Nécessaire pour un fournisseur hors de votre réseau. Vos souvenirs et documents quitteraient ce serveur.",
       "save": "Enregistrer"
     },
-    "sections": "Sections des paramètres"
+    "sectionsOf": {
+      "account": "Sections du compte",
+      "settings": "Sections des paramètres",
+      "admin": "Sections de l’administration"
+    }
   },
   "guide": {
     "steps": {
@@ -1473,7 +1487,6 @@
     "title": "Recherche",
     "close": "Fermer la recherche",
     "placeholder": "Rechercher des espaces, réglages, fichiers, tâches, personnes…",
-    "inSettings": "Paramètres",
     "empty": "Aucun résultat.",
     "searching": "Recherche…",
     "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
@@ -1484,6 +1497,11 @@
       "files": "Fichiers",
       "tasks": "Tâches",
       "people": "Personnes"
+    },
+    "in": {
+      "account": "Votre compte",
+      "settings": "Paramètres",
+      "admin": "Administration"
     }
   },
   "activity": {
@@ -1815,7 +1833,7 @@
       "viewer": "Lecteur"
     },
     "invite": "Inviter quelqu’un",
-    "inviteIntro": "Créez un lien et envoyez-le vous-même à la personne. Il fonctionne une fois, pendant 7 jours. Une personne qui a déjà un compte ici l’accepte depuis ses réglages.",
+    "inviteIntro": "Créez un lien et envoyez-le vous-même à la personne. Il fonctionne une fois, pendant 7 jours. Une personne qui a déjà un compte ici l’accepte depuis Votre compte, Personnes.",
     "email": "Son e-mail",
     "place": "Dans",
     "role": "Rôle",
@@ -1837,7 +1855,7 @@
     "invalid": "Ce lien d’invitation ne fonctionne plus. Demandez-en un nouveau.",
     "toSpace": "{name} vous invite à rejoindre {place} en tant que {role}.",
     "toInstance": "{name} vous invite sur cette instance Bragnan.",
-    "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Réglages, Personnes.",
+    "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Votre compte, Personnes.",
     "otherAccount": "Cette invitation est pour {email}. Déconnectez-vous et connectez-vous avec ce compte pour l’accepter.",
     "create": "Créer mon compte"
   },
@@ -1857,5 +1875,11 @@
     "linked": "Compte lié. Vous pouvez maintenant vous connecter avec.",
     "taken": "Ce compte est déjà lié à quelqu’un d’autre ici.",
     "failed": "La liaison n’a pas fonctionné. Réessayez."
+  },
+  "account": {
+    "menu": "Menu du compte de {name}"
+  },
+  "admin": {
+    "onlyAdmins": "Seuls les administrateurs peuvent modifier ceci."
   }
 }

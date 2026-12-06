@@ -78,7 +78,15 @@
       },
       "settings": {
         "label": "Einstellungen",
-        "description": "Mach Bragnan zu deinem"
+        "description": "Wie dein Assistent für dich arbeitet"
+      },
+      "account": {
+        "label": "Dein Konto",
+        "description": "Profil, Anmeldung, Geräte und die Personen, mit denen du teilst"
+      },
+      "admin": {
+        "label": "Verwaltung",
+        "description": "Einstellungen für alle auf dieser Instanz"
       }
     }
   },
@@ -141,23 +149,25 @@
     "wrongRecovery": "Dieser Wiederherstellungscode stimmt nicht oder wurde schon benutzt.",
     "expired": "Diese Anmeldung ist abgelaufen. Gib deine E-Mail und dein Passwort erneut ein.",
     "continueWith": "Weiter mit {name}",
-    "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Melde dich mit deinem Passwort an und verknüpfe sie unter Einstellungen, Sicherheit. Neue Personen brauchen eine Einladung.",
+    "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Melde dich mit deinem Passwort an und verknüpfe sie unter Dein Konto, Sicherheit. Neue Personen brauchen eine Einladung.",
     "oidcFailed": "Die Anmeldung beim Anbieter hat nicht funktioniert. Versuche es erneut.",
     "or": "oder"
   },
   "settings": {
     "tabs": {
-      "general": "Allgemein",
+      "general": "Profil",
       "agent": "Agent",
       "sessions": "Geräte",
       "models": "Modelle",
       "permissions": "Berechtigungen",
       "budgets": "Nutzung & Budgets",
-      "memory": "Gedächtnis",
+      "memory": "Gedächtnissuche",
       "storage": "Speicher",
       "notifications": "Benachrichtigungen",
       "security": "Sicherheit",
-      "people": "Personen"
+      "people": "Personen",
+      "instance": "Instanz",
+      "locations": "Dateispeicher"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -401,7 +411,11 @@
       "allowRemoteHelp": "Nötig für Anbieter außerhalb deines Netzwerks. Deine Erinnerungen und Dokumente würden diesen Server verlassen.",
       "save": "Speichern"
     },
-    "sections": "Bereiche der Einstellungen"
+    "sectionsOf": {
+      "account": "Bereiche des Kontos",
+      "settings": "Bereiche der Einstellungen",
+      "admin": "Bereiche der Verwaltung"
+    }
   },
   "guide": {
     "steps": {
@@ -1473,7 +1487,6 @@
     "title": "Suche",
     "close": "Suche schließen",
     "placeholder": "Bereiche, Einstellungen, Dateien, Aufgaben, Personen suchen…",
-    "inSettings": "Einstellungen",
     "empty": "Nichts gefunden.",
     "searching": "Suche läuft…",
     "results": "{count, plural, =0 {Keine Treffer} one {# Treffer} other {# Treffer}}",
@@ -1484,6 +1497,11 @@
       "files": "Dateien",
       "tasks": "Aufgaben",
       "people": "Personen"
+    },
+    "in": {
+      "account": "Dein Konto",
+      "settings": "Einstellungen",
+      "admin": "Verwaltung"
     }
   },
   "activity": {
@@ -1815,7 +1833,7 @@
       "viewer": "Betrachter"
     },
     "invite": "Jemanden einladen",
-    "inviteIntro": "Erstelle einen Link und schicke ihn der Person selbst. Er funktioniert einmal, 7 Tage lang. Wer hier schon ein Konto hat, nimmt ihn in den Einstellungen an.",
+    "inviteIntro": "Erstelle einen Link und schicke ihn der Person selbst. Er funktioniert einmal, 7 Tage lang. Wer hier schon ein Konto hat, nimmt ihn unter Dein Konto, Personen an.",
     "email": "Deren E-Mail",
     "place": "In",
     "role": "Rolle",
@@ -1837,7 +1855,7 @@
     "invalid": "Dieser Einladungslink funktioniert nicht mehr. Bitte um einen neuen.",
     "toSpace": "{name} lädt dich ein, {place} als {role} beizutreten.",
     "toInstance": "{name} lädt dich auf diese Bragnan-Instanz ein.",
-    "signIn": "{email} hat hier bereits ein Konto. Melde dich an und nimm die Einladung unter Einstellungen, Personen an.",
+    "signIn": "{email} hat hier bereits ein Konto. Melde dich an und nimm die Einladung unter Dein Konto, Personen an.",
     "otherAccount": "Diese Einladung ist für {email}. Melde dich ab und mit diesem Konto an, um sie anzunehmen.",
     "create": "Mein Konto erstellen"
   },
@@ -1857,5 +1875,11 @@
     "linked": "Konto verknüpft. Du kannst dich jetzt damit anmelden.",
     "taken": "Dieses Konto ist hier bereits mit jemand anderem verknüpft.",
     "failed": "Das Verknüpfen hat nicht funktioniert. Versuche es erneut."
+  },
+  "account": {
+    "menu": "Kontomenü von {name}"
+  },
+  "admin": {
+    "onlyAdmins": "Nur Administratoren können das ändern."
   }
 }

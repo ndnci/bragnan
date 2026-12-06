@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "@mantine/core";
-import { IconTools } from "@tabler/icons-react";
+import { IconServerCog, IconTools, IconUserCircle } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { menuItems } from "@/lib/menu";
@@ -15,6 +15,8 @@ const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
 const FilesPanel = dynamic(() => import("./FilesPanel"));
 const ActivityPanel = dynamic(() => import("./ActivityPanel"));
 const VaultPanel = dynamic(() => import("./VaultPanel"));
+const AccountPanel = dynamic(() => import("./AccountPanel"));
+const AdminPanel = dynamic(() => import("./AdminPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   settings: SettingsPanel,
@@ -24,6 +26,14 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   files: FilesPanel,
   activity: ActivityPanel,
   vault: VaultPanel,
+  account: AccountPanel,
+  admin: AdminPanel,
+};
+
+// Panels opened from the account menu rather than the orbital menu.
+const extraIcons: Partial<Record<PanelId, typeof IconUserCircle>> = {
+  account: IconUserCircle,
+  admin: IconServerCog,
 };
 
 export function PanelHost() {
@@ -33,7 +43,7 @@ export function PanelHost() {
   const close = useUi((s) => s.closePanel);
   const item = menuItems.find((m) => m.id === panel);
   const Body = panel ? implemented[panel] : undefined;
-  const Icon = item?.icon;
+  const Icon = item?.icon ?? (panel ? extraIcons[panel] : undefined);
 
   return (
     <Modal

@@ -6,7 +6,7 @@ words. You can choose where they are computed:
 | Mode | Where the text goes | Setup |
 |---|---|---|
 | `local` (recommended) | Nowhere: an ONNX model runs inside the worker | Install the model once (below) |
-| `remote` | To the embedding endpoint of a provider you connected | **Settings → Memory**, and turn on *allow remote* when the provider is not on your network |
+| `remote` | To the embedding endpoint of a provider you connected | **Administration → Memory search**, and turn on *allow remote* when the provider is not on your network |
 | `off` | Nowhere | Search uses words only (PostgreSQL full-text search) |
 
 Bragnan never downloads a model by itself. You choose the files, check them and install them.
@@ -52,7 +52,7 @@ the old vectors are deleted, and the topic router's calibration is reset.
 | `bragnan embeddings off` | Search with words only. Existing vectors stay until another model takes over. |
 | `bragnan embeddings install --from <dir> --name <name> --version <v>` | Install another model, or a new version of one. Change `--version` whenever the files change, so old vectors are rebuilt. |
 
-Administrators can make the same choices in **Settings → Memory**.
+Administrators can make the same choices in **Administration → Memory search**.
 
 ## Privacy
 

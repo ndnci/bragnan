@@ -343,7 +343,7 @@ pub async fn cancel(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<bool, Error> 
 fn code_refused() -> Error {
     Error::new(
         ErrorKind::Unauthenticated,
-        "This pairing code is not valid any more. Create a new one in Settings → Devices.",
+        "This pairing code is not valid any more. Create a new one in Your account → Devices.",
     )
 }
 

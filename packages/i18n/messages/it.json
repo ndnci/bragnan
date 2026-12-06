@@ -78,7 +78,15 @@
       },
       "settings": {
         "label": "Impostazioni",
-        "description": "Rendi Bragnan tuo"
+        "description": "Come funziona il tuo assistente per te"
+      },
+      "account": {
+        "label": "Il tuo account",
+        "description": "Profilo, accesso, dispositivi e le persone con cui condividi"
+      },
+      "admin": {
+        "label": "Amministrazione",
+        "description": "Impostazioni per tutti su questa istanza"
       }
     }
   },
@@ -141,23 +149,25 @@
     "wrongRecovery": "Questo codice di recupero non è corretto o è già stato usato.",
     "expired": "Questo accesso è scaduto. Inserisci di nuovo email e password.",
     "continueWith": "Continua con {name}",
-    "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Accedi con la password, poi collegalo in Impostazioni, Sicurezza. Le nuove persone hanno bisogno di un invito.",
+    "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Accedi con la password, poi collegalo in Il tuo account, Sicurezza. Le nuove persone hanno bisogno di un invito.",
     "oidcFailed": "L’accesso con il fornitore non ha funzionato. Riprova.",
     "or": "oppure"
   },
   "settings": {
     "tabs": {
-      "general": "Generale",
+      "general": "Profilo",
       "agent": "Agente",
       "sessions": "Dispositivi",
       "models": "Modelli",
       "permissions": "Permessi",
       "budgets": "Uso e budget",
-      "memory": "Memoria",
+      "memory": "Ricerca nella memoria",
       "storage": "Archiviazione",
       "notifications": "Notifiche",
       "security": "Sicurezza",
-      "people": "Persone"
+      "people": "Persone",
+      "instance": "Istanza",
+      "locations": "Archiviazione dei file"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -401,7 +411,11 @@
       "allowRemoteHelp": "Necessario per fornitori fuori dalla tua rete. I tuoi ricordi e documenti lascerebbero questo server.",
       "save": "Salva"
     },
-    "sections": "Sezioni delle impostazioni"
+    "sectionsOf": {
+      "account": "Sezioni dell’account",
+      "settings": "Sezioni delle impostazioni",
+      "admin": "Sezioni dell’amministrazione"
+    }
   },
   "guide": {
     "steps": {
@@ -1473,7 +1487,6 @@
     "title": "Ricerca",
     "close": "Chiudi la ricerca",
     "placeholder": "Cerca sezioni, impostazioni, file, attività, persone…",
-    "inSettings": "Impostazioni",
     "empty": "Nessun risultato.",
     "searching": "Ricerca…",
     "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
@@ -1484,6 +1497,11 @@
       "files": "File",
       "tasks": "Attività",
       "people": "Persone"
+    },
+    "in": {
+      "account": "Il tuo account",
+      "settings": "Impostazioni",
+      "admin": "Amministrazione"
     }
   },
   "activity": {
@@ -1815,7 +1833,7 @@
       "viewer": "Lettore"
     },
     "invite": "Invita qualcuno",
-    "inviteIntro": "Crea un link e invialo tu stesso alla persona. Funziona una volta, per 7 giorni. Chi ha già un account qui lo accetta dalle impostazioni.",
+    "inviteIntro": "Crea un link e invialo tu stesso alla persona. Funziona una volta, per 7 giorni. Chi ha già un account qui lo accetta da Il tuo account, Persone.",
     "email": "La sua email",
     "place": "In",
     "role": "Ruolo",
@@ -1837,7 +1855,7 @@
     "invalid": "Questo link di invito non funziona più. Chiedine uno nuovo.",
     "toSpace": "{name} ti invita a unirti a {place} come {role}.",
     "toInstance": "{name} ti invita su questa istanza di Bragnan.",
-    "signIn": "{email} ha già un account qui. Accedi, poi accetta l’invito in Impostazioni, Persone.",
+    "signIn": "{email} ha già un account qui. Accedi, poi accetta l’invito in Il tuo account, Persone.",
     "otherAccount": "Questo invito è per {email}. Esci e accedi con quell’account per accettarlo.",
     "create": "Crea il mio account"
   },
@@ -1857,5 +1875,11 @@
     "linked": "Account collegato. Ora puoi accedere con esso.",
     "taken": "Questo account è già collegato a un’altra persona qui.",
     "failed": "Il collegamento non ha funzionato. Riprova."
+  },
+  "account": {
+    "menu": "Menu dell’account di {name}"
+  },
+  "admin": {
+    "onlyAdmins": "Solo gli amministratori possono modificarlo."
   }
 }

@@ -108,7 +108,7 @@ pub struct OidcConfig {
     /// Scopes requested (`BRAGNAN_OIDC_SCOPES`, default `openid email profile`).
     pub scopes: String,
     /// Link a first sign-in to the account with the same email when the provider says the address
-    /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from Settings → Security).
+    /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from Your account → Security).
     pub link_by_email: bool,
 }
 

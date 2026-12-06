@@ -212,6 +212,12 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
+/** Opens Your account or Administration from the account menu (the avatar). */
+async function openAccount(item: "Your account" | "Administration") {
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await page.getByRole("menuitem", { name: item }).click();
+}
+
 async function openMenuItem(name: string) {
   const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
   if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click();
@@ -409,7 +415,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 });
 
 test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
   // Headless browsers may not offer Web Push at all: any explained state is fine here.
@@ -610,6 +616,9 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await page.getByRole("tab", { name: "Storage" }).click();
   const settings = page.getByRole("dialog");
   await expect(settings.getByRole("region", { name: "Your storage" })).toContainText("used");
+  await settings.getByRole("button", { name: "Close" }).first().click();
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "File storage" }).click();
   const backends = settings.getByRole("list", { name: "Where files are stored" });
   await expect(backends).toContainText("This server's disk");
   await expect(backends).toContainText("In use");
@@ -730,8 +739,8 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   const bucket = await fakeBucket();
   page.on("dialog", (d) => void d.accept());
   try {
-    await page.getByRole("button", { name: "Settings" }).first().click();
-    await page.getByRole("tab", { name: "Storage" }).click();
+    await openAccount("Administration");
+    await page.getByRole("tab", { name: "File storage" }).click();
     const settings = page.getByRole("dialog");
 
     // A bucket: added, tested at once.
@@ -950,7 +959,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
 });
 
 test("security: two-step sign-in with an authenticator code, then off with a recovery code", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Turn on two-step sign-in" }).click();
@@ -993,7 +1002,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible();
 
   // Turning it off asks for the password and a recovery code.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("tab", { name: "Security" }).click();
   await dialog.getByRole("button", { name: "Turn off" }).click();
   await dialog.getByLabel("Your account password").fill(password);
@@ -1006,7 +1015,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
 });
 
 test("devices: pair a command-line client with a one-time code", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pair a device" }).click();
@@ -1046,7 +1055,7 @@ test("devices: pair a command-line client with a one-time code", async () => {
 });
 
 test("single sign-on: link an account at the provider, then sign in with it", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Link your Test ID account" }).click();
@@ -1060,7 +1069,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("button", { name: "Sign in" }).click();
 
-  // Back in Bragnan, on Settings → Security, with the account listed.
+  // Back in Bragnan, on Your account → Security, with the account listed.
   await expect(page.getByText("Account linked. You can now sign in with it.")).toBeVisible();
   await expect(page).not.toHaveURL(/#/);
   await expect(page.getByRole("tab", { name: "Security" })).toHaveAttribute("aria-selected", "true");
@@ -1096,7 +1105,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("tab", { name: "People" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "New shared space" }).click();
@@ -1156,7 +1165,8 @@ test("search: Ctrl K finds settings sections and files; settings list their sect
   await page.screenshot({ path: "e2e/.results/search.png", fullPage: true });
   await page.keyboard.press("Enter");
   await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true");
-  const sections = page.getByRole("tablist", { name: "Settings sections" });
+  // Notifications are about you: they live in Your account.
+  const sections = page.getByRole("tablist", { name: "Account sections" });
   await expect(sections).toHaveAttribute("aria-orientation", "vertical");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
@@ -1183,8 +1193,39 @@ test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("textbox", { name: "Agent name", exact: true }).fill("Orion");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
+  // Settings hold how the assistant works; what is about you is in Your account.
+  const sections = page.getByRole("tablist", { name: "Settings sections" });
+  await expect(sections.getByRole("tab")).toHaveText([
+    "Agent",
+    "Models",
+    "Usage & budgets",
+    "Permissions",
+    "Storage",
+  ]);
+  await page.keyboard.press("Escape");
+  await openAccount("Your account");
+  await expect(page.getByRole("tablist", { name: "Account sections" }).getByRole("tab")).toHaveText([
+    "Profile",
+    "Security",
+    "Devices",
+    "Notifications",
+    "People",
+  ]);
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400); // let the panel finish fading in
+  await page.screenshot({ path: "e2e/.results/account-profile.png" });
   await page.getByRole("tab", { name: "Devices" }).click();
   await expect(page.getByText("This device", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
+    "Instance",
+    "Memory search",
+    "File storage",
+  ]);
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400); // let the panel finish fading in
+  await page.screenshot({ path: "e2e/.results/administration.png" });
   await page.keyboard.press("Escape");
 
   // The header button names the theme it switches to.
@@ -1200,7 +1241,7 @@ test("settings: rename agent, switch theme and language", async () => {
   await page.waitForTimeout(600);
   await page.screenshot({ path: "e2e/.results/presence-light.png" });
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("Your account");
   await page.getByRole("combobox", { name: "Language" }).click();
   await page.getByRole("option", { name: "Français" }).click();
   await page.getByRole("button", { name: "Fermer" }).click();
@@ -1217,9 +1258,9 @@ test("accessibility: no serious axe violations on the presence screen", async ()
 });
 
 test("logout then login again", async () => {
-  await page.getByRole("button", { name: "Paramètres" }).first().click();
-  await page.getByRole("tab", { name: "Appareils" }).click();
-  await page.getByRole("button", { name: "Se déconnecter de cet appareil" }).click();
+  // Signing out is in the account menu too.
+  await page.getByRole("button", { name: /^Menu du compte de / }).click();
+  await page.getByRole("menuitem", { name: "Se déconnecter de cet appareil" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.getByRole("textbox", { name: "E-mail", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Mot de passe", exact: true }).fill("wrong password here");

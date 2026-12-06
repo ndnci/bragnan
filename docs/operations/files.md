@@ -18,7 +18,7 @@ Uploads have a one-hour timeout; other requests keep the 60-second one.
 
 ## S3-compatible storage
 
-In **Settings → Storage**, an administrator adds a bucket:
+In **Administration → File storage** (account menu), an administrator adds a bucket:
 
 - **Endpoint URL**: for example `https://s3.eu-west-3.amazonaws.com`,
   `https://<account>.r2.cloudflarestorage.com` or `https://s3.us-west-004.backblazeb2.com`.
@@ -38,7 +38,7 @@ migration refers to it.
 
 ## Moving files to another store
 
-**Settings → Storage → Move files to another storage**:
+**Administration → File storage → Move files to another storage**:
 
 1. Pick the store to move **from** and the store to move **to**, then **Check**. Bragnan shows how
    many file versions and bytes will be copied. A bucket must have passed its test.

@@ -11,7 +11,7 @@ import { useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
-import { settingsTabs } from "@/lib/settingsTabs";
+import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { BudgetsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
@@ -22,33 +22,56 @@ import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { SingleSignOn } from "./SingleSignOn";
-import { StorageSettings } from "./StorageSettings";
+import { InstanceSettings } from "./InstanceSettings";
+import { StorageLocations, StorageSettings } from "./StorageSettings";
+
+const sections: Record<string, React.ComponentType> = {
+  general: General,
+  security: Security,
+  sessions: Sessions,
+  notifications: NotificationsSettings,
+  people: PeopleSettings,
+  agent: Agent,
+  models: ModelsSettings,
+  budgets: BudgetsSettings,
+  permissions: PermissionsSettings,
+  storage: StorageSettings,
+  instance: InstanceSettings,
+  memory: EmbeddingsSettings,
+  locations: StorageLocations,
+};
 
 export default function SettingsPanel() {
+  return <SectionsPanel panel="settings" />;
+}
+
+/** Sections on the left (across the top on small screens), one panel at a time. */
+export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
   const t = useTranslations("settings");
-  // A notification or the search may open a given tab (e.g. the test notification opens Notifications).
+  // A notification or the search may open a given section (e.g. the test notification opens Notifications).
   const settingsTab = useUi((s) => s.settingsTab);
-  // Sections on the left; across the top on small screens.
   const narrow = useMediaQuery("(max-width: 640px)") ?? false;
+  const tabs = settingsTabs.filter((tab) => tab.panel === panel);
+  const initial = tabs.some((tab) => tab.id === settingsTab) ? settingsTab! : tabs[0]!.id;
   return (
     <Tabs
-      key={settingsTab ?? "default"}
-      defaultValue={settingsTab ?? "general"}
+      key={initial}
+      defaultValue={initial}
       variant="pills"
       radius="md"
-      // A section loads (and refreshes) when it is shown, not every section when Settings opens.
+      // A section loads (and refreshes) when it is shown, not every section when the panel opens.
       keepMounted={false}
       orientation={narrow ? "horizontal" : "vertical"}
       classNames={{ panel: narrow ? "pt-4" : "min-w-0 pl-5" }}
       styles={narrow ? undefined : { tabLabel: { textAlign: "start" }, list: { width: 200, gap: 4 } }}
     >
       <Tabs.List
-        aria-label={t("sections")}
+        aria-label={t(`sectionsOf.${panel}`)}
         className={
           narrow ? "flex-nowrap overflow-x-auto pb-1" : "shrink-0 self-start border-r border-line pr-4"
         }
       >
-        {settingsTabs.map(({ id, icon: Icon }) => (
+        {tabs.map(({ id, icon: Icon }) => (
           <Tabs.Tab
             key={id}
             value={id}
@@ -59,43 +82,24 @@ export default function SettingsPanel() {
           </Tabs.Tab>
         ))}
       </Tabs.List>
-      <Tabs.Panel value="general">
-        <General />
-      </Tabs.Panel>
-      <Tabs.Panel value="agent">
-        <Agent />
-      </Tabs.Panel>
-      <Tabs.Panel value="models">
-        <ModelsSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="budgets">
-        <BudgetsSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="memory">
-        <EmbeddingsSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="people">
-        <PeopleSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="storage">
-        <StorageSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="notifications">
-        <NotificationsSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="permissions">
-        <PermissionsSettings />
-      </Tabs.Panel>
-      <Tabs.Panel value="security">
-        <div className="flex flex-col gap-4">
-          <SecuritySettings />
-          <SingleSignOn />
-        </div>
-      </Tabs.Panel>
-      <Tabs.Panel value="sessions">
-        <Sessions />
-      </Tabs.Panel>
+      {tabs.map(({ id }) => {
+        const Section = sections[id]!;
+        return (
+          <Tabs.Panel key={id} value={id}>
+            <Section />
+          </Tabs.Panel>
+        );
+      })}
     </Tabs>
+  );
+}
+
+function Security() {
+  return (
+    <div className="flex flex-col gap-4">
+      <SecuritySettings />
+      <SingleSignOn />
+    </div>
   );
 }
 

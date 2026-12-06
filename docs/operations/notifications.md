@@ -1,7 +1,7 @@
 # Notifications: email and Web Push
 
 The inbox always works. Email and Web Push are optional delivery channels; people choose in
-Settings → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
+Your account → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
 ## Email (SMTP)
 
@@ -43,7 +43,7 @@ No setup is needed.
 
 ## Checking delivery
 
-- **From the app.** Settings → Notifications → *Send a test* creates an urgent notification for
+- **From the app.** Your account → Notifications → *Send a test* creates an urgent notification for
   yourself. It is delivered through every channel that is on, within a minute.
 - **From the database.** Delivery outcomes are in `notification_deliveries` (`status`, `reason`):
 

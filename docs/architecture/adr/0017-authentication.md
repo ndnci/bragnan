@@ -17,7 +17,7 @@ same flow and are recorded when they land.
 - Login is rate limited per IP and per email. Sessions are opaque random tokens; only their SHA-256
   is stored. The web gets HttpOnly cookies (session `SameSite=Lax`, CSRF token `Strict`); other
   clients get a bearer token in the body. Sessions expire (14 days by default) and can be revoked
-  one by one from Settings → Devices.
+  one by one from Your account → Devices.
 - Sensitive changes ask for the password again (`password::verify_user`), rate limited per person:
   turning two-step sign-in on or off, new recovery codes, vault export.
 
@@ -30,7 +30,7 @@ same flow and are recorded when they land.
   device session is revoked at once (both holders lose access) and audited as
   `auth.session.revoked` with reason `refresh_token_reused`. Clients must store the latest refresh
   token before using the new access token, in the platform's secure storage.
-- Revoking a device from Settings → Devices ends its access and refresh tokens together. Web
+- Revoking a device from Your account → Devices ends its access and refresh tokens together. Web
   sessions keep cookies and have no refresh token.
 
 ### Pairing and instance identity
@@ -41,7 +41,7 @@ same flow and are recorded when they land.
   the exact JSON string (`protocol: "bragnan/1"`, `instance_id`, `url`, `api`, `public_key`,
   `fingerprint`, `issued_at`) and an Ed25519 signature over its bytes, so no canonical JSON form
   is needed.
-- A signed-in person creates a **pairing** in Settings → Devices: a one-time code (`bgp_…`,
+- A signed-in person creates a **pairing** in Your account → Devices: a one-time code (`bgp_…`,
   10 minutes, hashed, at most five pending) shown as a QR code
   `bragnan://pair?url=…&code=…&fp=…`. The device fetches the discovery document, checks it against
   `fp` (`verifyDiscovery` in `@bragnan/sdk`, `pairing::verify_discovery` in Rust) and only then
@@ -88,7 +88,7 @@ same flow and are recorded when they land.
   expiry with one minute of leeway, and nonce. Unknown key ids refresh the key set at most once a
   minute.
 - **Who it is**: the provider's (issuer, subject) pair, stored in `user_identities`. The email is
-  only a label. A signed-in person links their account from Settings → Security after typing
+  only a label. A signed-in person links their account from Your account → Security after typing
   their password again; the provider is asked for a fresh sign-in (`prompt=login`). An identity
   belongs to one person. Linking a first sign-in by email is off unless the operator sets
   `BRAGNAN_OIDC_LINK_BY_EMAIL=true`, and even then only for addresses the provider marks verified.
@@ -106,7 +106,7 @@ same flow and are recorded when they land.
   address bar. The person who invites sends the link themselves; the server does not email it.
 - **Accepting**: a new person creates their own account and personal space from the link (the
   same password rules as setup) and is signed in. An address that already has an account never
-  gets a second one and is never added without accepting: they accept from Settings → People
+  gets a second one and is never added without accepting: they accept from Your account → People
   (or the link while signed in as that address). The preview is public but rate limited and only
   says who invites, where, and whether an account exists.
 - **Probing**: whether an address has an account is answered by a `SECURITY DEFINER` function

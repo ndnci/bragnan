@@ -17,7 +17,7 @@ import { Card, Empty, useNotify } from "./ui";
 
 const OPEN = new Set(["copying", "ready", "switched", "failed"]);
 
-/** Settings → Storage → Move files (S-004): copy, verify, switch, then delete the old copies. */
+/** Administration → File storage → Move files (S-004): copy, verify, switch, then delete the old copies. */
 export function StorageMigration({ backends }: { backends: StorageBackend[] }) {
   const t = useTranslations("storage.migration");
   const migrations = useStorageMigrations();

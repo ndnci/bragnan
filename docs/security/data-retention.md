@@ -41,10 +41,10 @@ deletes rows older than a fixed age. The retention periods are constants in
 | People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |
 | Tasks, with their subtasks, links, reminders and history | **Tasks → a task → Delete** (subtasks go with it), or the agent's `delete_task` tool (it needs your approval). Deleting a list keeps its tasks: they go back to the inbox. A deletion leaves an entry in the audit log with the task's id and how many tasks were removed, never their titles. |
 | Files, with their versions, tags, favorites and share links | **Files → Move to trash**, then **Delete for good** or **Empty the trash**. Deleting a file for good leaves an audit entry with its id, never its name. |
-| Storage backends and their credentials | **Settings → Storage → Remove** (administrators; only when not in use and empty). |
+| Storage backends and their credentials | **Administration → File storage → Remove** (administrators; only when not in use and empty). |
 | Automations, with their run history | **Automations → Delete** removes an automation, its runs and its webhook secret. Runs keep a reason code, the cost and links to the task or agent run they produced; webhook bodies live only in the run's input. |
 | Usage records (tokens and costs) | Kept for budgets and reports. Deleted with the user. |
-| Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the full Vault screen is planned (V-*). |
+| Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the Vault panel lists and deletes secrets. |
 
 Forgetting is done in a single transaction. It removes every version of a memory, its vectors and
 everything derived from it, and marks the summaries that covered it as stale. A **tombstone**

@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { panelOfSection } from "./settingsTabs";
 
 /** Perceptible states of the presence sphere (spec §5). */
 export type PresenceState =
@@ -26,7 +27,10 @@ export type PanelId =
   | "stats"
   | "apps"
   | "health"
-  | "settings";
+  | "settings"
+  // Opened from the account menu, not the orbital menu.
+  | "account"
+  | "admin";
 
 interface UiState {
   presence: PresenceState;
@@ -39,7 +43,7 @@ interface UiState {
   focusTask: string | null;
   /** The person to show in the Memory panel (from a birthday notification). */
   focusPerson: string | null;
-  /** The Settings tab to show when the panel opens. */
+  /** The section to show when Your account, Settings or Administration opens. */
   settingsTab: string | null;
   /** The automation open in the Automations panel (set from a notification too). */
   focusAutomation: string | null;
@@ -91,8 +95,11 @@ export const useUi = create<UiState>((set) => ({
   setFocusTask: (focusTask) => set({ focusTask }),
   openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
   setFocusPerson: (focusPerson) => set({ focusPerson }),
-  openSettings: (settingsTab) =>
-    set({ panel: "settings", lastPanel: "settings", menuOpen: false, settingsTab }),
+  // Opens a section wherever it lives (Your account, Settings or Administration).
+  openSettings: (settingsTab) => {
+    const panel = panelOfSection(settingsTab);
+    set({ panel, lastPanel: panel, menuOpen: false, settingsTab });
+  },
   openAutomation: (focusAutomation) =>
     set({ panel: "automations", lastPanel: "automations", menuOpen: false, focusAutomation }),
   setFocusAutomation: (focusAutomation) => set({ focusAutomation }),

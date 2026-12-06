@@ -3,16 +3,23 @@
 import { ActionIcon, CloseButton, Kbd, UnstyledButton } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { createSpotlight, Spotlight } from "@mantine/spotlight";
-import { IconChecklist, IconFile, IconSearch, IconUser } from "@tabler/icons-react";
+import {
+  IconChecklist,
+  IconFile,
+  IconSearch,
+  IconServerCog,
+  IconUser,
+  IconUserCircle,
+} from "@tabler/icons-react";
 import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { api } from "@/lib/api";
+import { api, useMe } from "@/lib/api";
 import { menuItems } from "@/lib/menu";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { settingsTabs } from "@/lib/settingsTabs";
-import { useUi } from "@/lib/store";
+import { useUi, type PanelId } from "@/lib/store";
 
 const [store, spotlight] = createSpotlight();
 
@@ -40,6 +47,12 @@ export function Search() {
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 200);
   const live = q.length >= MIN_LIVE;
+  const admin = Boolean(useMe().data?.user.is_instance_admin);
+  // Panels opened from the account menu are places too (Administration for administrators only).
+  const accountPlaces: { id: PanelId; icon: typeof IconUser }[] = [
+    { id: "account", icon: IconUserCircle },
+    ...(admin ? [{ id: "admin" as PanelId, icon: IconServerCog }] : []),
+  ];
 
   const files = useQuery({
     queryKey: ["search", "files", q],
@@ -61,7 +74,7 @@ export function Search() {
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    menuItems
+    [...menuItems, ...accountPlaces]
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),
@@ -74,10 +87,11 @@ export function Search() {
   );
   const settings: Result[] = rank(
     settingsTabs
-      .map(({ id, icon: Icon, search }) => ({
+      .filter((tab) => tab.panel !== "admin" || admin)
+      .map(({ id, panel, icon: Icon, search }) => ({
         key: `settings-${id}`,
         label: ts(id),
-        description: t("inSettings"),
+        description: t(`in.${panel}`),
         icon: <Icon size={20} stroke={1.6} aria-hidden="true" />,
         strong: strong(ts(id)),
         run: () => ui.openSettings(id),
