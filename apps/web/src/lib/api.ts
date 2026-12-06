@@ -371,6 +371,40 @@ export function useExportVault() {
   });
 }
 
+// ── Device pairing (B-013) ───────────────────────────────────────────────────
+
+export type NewDevicePairing = Schemas["NewDevicePairing"];
+
+export function useCreatePairing() {
+  return useMutation({
+    mutationFn: (body: Schemas["CreatePairing"]) => unwrap(api.POST("/api/v1/me/pairings", { body })),
+  });
+}
+
+/** Polls a pairing until a device has used it (or it expires). */
+export function usePairing(id: string | null) {
+  const qc = useQueryClient();
+  return useQuery({
+    queryKey: ["pairing", id],
+    enabled: id !== null,
+    queryFn: async () => {
+      const p = await unwrap(api.GET("/api/v1/me/pairings/{id}", { params: { path: { id: id ?? "" } } }));
+      if (p.consumed_at) void qc.invalidateQueries({ queryKey: keys.sessions });
+      return p;
+    },
+    refetchInterval: (q) =>
+      q.state.data?.consumed_at || (q.state.data && new Date(q.state.data.expires_at) < new Date())
+        ? false
+        : 3000,
+  });
+}
+
+export function useCancelPairing() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/pairings/{id}", { params: { path: { id } } })),
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };

@@ -41,6 +41,15 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/login", post(routes::auth::login))
         .route("/auth/login/second-factor", post(routes::auth::second_factor))
         .route("/auth/refresh", post(routes::auth::refresh))
+        .route("/auth/pair", post(routes::pairing::redeem))
+        .route(
+            "/me/pairings",
+            get(routes::pairing::list).post(routes::pairing::create),
+        )
+        .route(
+            "/me/pairings/{id}",
+            get(routes::pairing::get).delete(routes::pairing::cancel),
+        )
         .route("/auth/logout", post(routes::auth::logout))
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
@@ -405,6 +414,7 @@ pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/healthz", get(routes::health::liveness))
         .route("/readyz", get(routes::health::readiness))
+        .route("/.well-known/bragnan", get(routes::pairing::discovery))
         .route("/api/openapi.json", get(openapi::serve))
         .nest("/api/v1", api)
         .layer(middleware::from_fn(move |req, next| security_headers(req, next, hsts)))

@@ -14,6 +14,7 @@ import { setLocaleCookie } from "@/lib/locale";
 import { settingsTabs } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { BudgetsSettings } from "./BudgetsSettings";
+import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
@@ -272,9 +273,10 @@ function Sessions() {
       </div>
     );
   return (
-    <div>
-      <p className="mb-3 text-sm text-muted">{t("settings.sessionsIntro")}</p>
-      <ul className="divide-y divide-line">
+    <div className="flex flex-col gap-4">
+      <p className="m-0 text-sm text-muted">{t("settings.sessionsIntro")}</p>
+      <DevicePairing />
+      <ul className="m-0 list-none divide-y divide-line p-0" aria-label={t("pairing.devices")}>
         {data?.map((s) => (
           <li key={s.id} className="flex items-center gap-3 py-3">
             <IconDevices size={20} className="text-accent" aria-hidden="true" />
@@ -302,7 +304,7 @@ function Sessions() {
         ))}
       </ul>
       <Button
-        mt="md"
+        className="self-start"
         variant="light"
         color="red"
         leftSection={<IconLogout size={16} />}

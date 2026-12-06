@@ -1744,5 +1744,36 @@
     "copied": "Copied.",
     "copyFailed": "Could not copy. Select the codes and copy them by hand.",
     "fileHeader": "Bragnan recovery codes. Each code works once."
+  },
+  "pairing": {
+    "open": "Pair a device",
+    "title": "Pair a device",
+    "kind": "Device",
+    "kinds": {
+      "mobile": "Phone",
+      "extension": "Browser extension",
+      "cli": "Command line"
+    },
+    "label": "Name (optional)",
+    "labelHelp": "Shown in your devices until the device names itself.",
+    "create": "Create a pairing code",
+    "steps": {
+      "mobile": "In the Bragnan app, choose “Add a server” and scan this QR code.",
+      "extension": "In the Bragnan extension, open Settings, choose “Pair” and paste the code.",
+      "cli": "From your script or tool, send the code to POST /api/v1/auth/pair (see the API reference). It gets its own tokens."
+    },
+    "qrAlt": "QR code to pair a device with this Bragnan",
+    "server": "Server",
+    "code": "One-time code",
+    "copyCode": "Copy the code",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy. Select the code and copy it by hand.",
+    "fingerprint": "Server fingerprint (the device checks it)",
+    "waiting": "Waiting for the device… The code works once and ends in {minutes}:{seconds}.",
+    "expired": "This code has expired. Create a new one.",
+    "paired": "The device is paired. It appears in the list below.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "devices": "Signed-in devices"
   }
 }

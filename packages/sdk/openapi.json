@@ -10,6 +10,26 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/.well-known/bragnan": {
+      "get": {
+        "tags": [
+          "pairing"
+        ],
+        "summary": "Public: who this instance is. Devices verify the signature against the fingerprint they pinned\nwhen pairing before they follow a new URL.",
+        "operationId": "discovery",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDiscovery"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/activity/runs": {
       "get": {
         "tags": [
@@ -875,6 +895,54 @@
         "operationId": "logout",
         "responses": {
           "204": {}
+        }
+      }
+    },
+    "/api/v1/auth/pair": {
+      "post": {
+        "tags": [
+          "pairing"
+        ],
+        "summary": "Device side: trade a one-time pairing code for this device's own session.",
+        "operationId": "redeem",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemPairing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairedDevice"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3319,6 +3387,141 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/pairings": {
+      "get": {
+        "tags": [
+          "pairing"
+        ],
+        "operationId": "list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DevicePairing"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "pairing"
+        ],
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePairing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewDevicePairing"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/pairings/{id}": {
+      "get": {
+        "tags": [
+          "pairing"
+        ],
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DevicePairing"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pairing"
+        ],
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10299,6 +10502,25 @@
           }
         }
       },
+      "CreatePairing": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`mobile`, `extension` or `cli`."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shown in the device list until the device names itself."
+          }
+        }
+      },
       "CreateProviderRequest": {
         "type": "object",
         "required": [
@@ -10543,6 +10765,41 @@
             "type": "string",
             "format": "uuid",
             "description": "The task this one waits for."
+          }
+        }
+      },
+      "DevicePairing": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "expires_at"
+        ],
+        "properties": {
+          "consumed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`mobile`, `extension` or `cli`."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -12122,6 +12379,23 @@
           }
         }
       },
+      "InstanceDiscovery": {
+        "type": "object",
+        "required": [
+          "document",
+          "signature"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "description": "The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,\n`public_key` (Ed25519, Base64url), `fingerprint` and `issued_at`."
+          },
+          "signature": {
+            "type": "string",
+            "description": "Ed25519 signature of `document`'s UTF-8 bytes, Base64url."
+          }
+        }
+      },
       "Label": {
         "type": "object",
         "required": [
@@ -12917,6 +13191,37 @@
           }
         }
       },
+      "NewDevicePairing": {
+        "type": "object",
+        "required": [
+          "pairing",
+          "code",
+          "link",
+          "fingerprint",
+          "url"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "One-time code (10 minutes), for typing by hand."
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "The instance fingerprint the device must see before it trusts the server."
+          },
+          "link": {
+            "type": "string",
+            "description": "`bragnan://pair?url=…&code=…&fp=…`, for the QR code."
+          },
+          "pairing": {
+            "$ref": "#/components/schemas/DevicePairing"
+          },
+          "url": {
+            "type": "string",
+            "description": "This instance's public URL."
+          }
+        }
+      },
       "NewFileLink": {
         "type": "object",
         "required": [
@@ -13257,6 +13562,43 @@
           },
           "settings": {
             "$ref": "#/components/schemas/NotificationSettings"
+          }
+        }
+      },
+      "PairedDevice": {
+        "type": "object",
+        "required": [
+          "kind",
+          "token",
+          "expires_at",
+          "refresh_token",
+          "fingerprint",
+          "instance_id"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "Pin this: later discovery documents must be signed by the same key."
+          },
+          "instance_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`mobile`, `extension` or `cli`."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Single-use refresh token for `/auth/refresh`; keep it in secure storage."
+          },
+          "token": {
+            "type": "string",
+            "description": "Access token (15 minutes)."
           }
         }
       },
@@ -13843,6 +14185,24 @@
               "type": "string"
             },
             "description": "Shown once. Each works once in place of a code."
+          }
+        }
+      },
+      "RedeemPairing": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "device_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the device calls itself (e.g. \"Ada's phone\")."
           }
         }
       },
@@ -16474,6 +16834,10 @@
     {
       "name": "setup",
       "description": "First-run bootstrap"
+    },
+    {
+      "name": "pairing",
+      "description": "Instance identity and device pairing"
     },
     {
       "name": "vault",

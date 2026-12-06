@@ -25,6 +25,7 @@ const config: NextConfig = {
       { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
       { source: "/healthz", destination: `${apiUrl}/healthz` },
       { source: "/readyz", destination: `${apiUrl}/readyz` },
+      { source: "/.well-known/bragnan", destination: `${apiUrl}/.well-known/bragnan` },
     ];
   },
   async headers() {

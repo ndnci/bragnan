@@ -6,8 +6,8 @@ Status: Accepted · Date: 2026-12-17
 Bragnan holds a person's memory, files and vault, so an account is worth protecting more than a
 typical web app. Passwords alone are often reused or phished. Authentication must not reveal
 whether an account exists, must resist guessing, and must work for the web app and for paired
-clients (mobile, extension, CLI) alike. OIDC (B-009) and passkeys (B-010)
-build on the same flow and are recorded when they land.
+clients (mobile, extension, CLI) alike. OIDC (B-009) and passkeys (B-010) build on the
+same flow and are recorded when they land.
 
 ## Decision
 
@@ -32,6 +32,26 @@ build on the same flow and are recorded when they land.
   token before using the new access token, in the platform's secure storage.
 - Revoking a device from Settings → Devices ends its access and refresh tokens together. Web
   sessions keep cookies and have no refresh token.
+
+### Pairing and instance identity
+- Each instance has an **Ed25519 identity key**, created on first use and sealed in
+  `instance_keys` (covered by key rotation). Its fingerprint is `SHA256:` + Base64url of the
+  SHA-256 of the public key.
+- `GET /.well-known/bragnan` (public, cached 5 minutes) returns a **signed discovery document**:
+  the exact JSON string (`protocol: "bragnan/1"`, `instance_id`, `url`, `api`, `public_key`,
+  `fingerprint`, `issued_at`) and an Ed25519 signature over its bytes, so no canonical JSON form
+  is needed.
+- A signed-in person creates a **pairing** in Settings → Devices: a one-time code (`bgp_…`,
+  10 minutes, hashed, at most five pending) shown as a QR code
+  `bragnan://pair?url=…&code=…&fp=…`. The device fetches the discovery document, checks it against
+  `fp` (`verifyDiscovery` in `@bragnan/sdk`, `pairing::verify_discovery` in Rust) and only then
+  sends the code to `POST /auth/pair`, which returns device tokens (above) and the fingerprint to
+  pin. The web page sees the pairing used and the device appears in the list.
+- **Moving an instance**: a device that pinned a fingerprint follows a new URL only if the document
+  there is signed by the same key; it is never redirected silently to an unverified server.
+  Several instances are simply several pinned (URL, fingerprint, tokens) entries on the device.
+- The optional official account that helps find a person's instances is a separate service
+  (ADR-0008); pairing works directly with no third party.
 
 ### Two-step sign-in (TOTP)
 - **Setup**: after the password, the server creates a 160-bit seed, seals it with the vault

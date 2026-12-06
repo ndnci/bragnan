@@ -1744,5 +1744,36 @@
     "copied": "Copiado.",
     "copyFailed": "No se pudo copiar. Selecciona los códigos y cópialos a mano.",
     "fileHeader": "Códigos de recuperación de Bragnan. Cada código funciona una vez."
+  },
+  "pairing": {
+    "open": "Vincular un dispositivo",
+    "title": "Vincular un dispositivo",
+    "kind": "Dispositivo",
+    "kinds": {
+      "mobile": "Teléfono",
+      "extension": "Extensión del navegador",
+      "cli": "Línea de comandos"
+    },
+    "label": "Nombre (opcional)",
+    "labelHelp": "Se muestra en tus dispositivos hasta que el dispositivo se ponga nombre.",
+    "create": "Crear un código de vinculación",
+    "steps": {
+      "mobile": "En la aplicación Bragnan, elige «Añadir un servidor» y escanea este código QR.",
+      "extension": "En la extensión Bragnan, abre los ajustes, elige «Vincular» y pega el código.",
+      "cli": "Desde tu script o herramienta, envía el código a POST /api/v1/auth/pair (consulta la referencia de la API). Recibe sus propios tokens."
+    },
+    "qrAlt": "Código QR para vincular un dispositivo con este Bragnan",
+    "server": "Servidor",
+    "code": "Código de un solo uso",
+    "copyCode": "Copiar el código",
+    "copied": "Copiado.",
+    "copyFailed": "No se pudo copiar. Selecciona el código y cópialo a mano.",
+    "fingerprint": "Huella del servidor (el dispositivo la comprueba)",
+    "waiting": "Esperando al dispositivo… El código funciona una vez y caduca en {minutes}:{seconds}.",
+    "expired": "Este código ha caducado. Crea uno nuevo.",
+    "paired": "El dispositivo está vinculado. Aparece en la lista de abajo.",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "devices": "Dispositivos conectados"
   }
 }

@@ -5,6 +5,7 @@
 pub mod auth;
 pub mod bootstrap;
 pub mod mfa;
+pub mod pairing;
 pub mod password;
 pub mod profile;
 pub mod session;

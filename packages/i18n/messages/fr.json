@@ -1744,5 +1744,36 @@
     "copied": "Copié.",
     "copyFailed": "Copie impossible. Sélectionnez les codes et copiez-les à la main.",
     "fileHeader": "Codes de secours Bragnan. Chaque code ne fonctionne qu'une fois."
+  },
+  "pairing": {
+    "open": "Appairer un appareil",
+    "title": "Appairer un appareil",
+    "kind": "Appareil",
+    "kinds": {
+      "mobile": "Téléphone",
+      "extension": "Extension de navigateur",
+      "cli": "Ligne de commande"
+    },
+    "label": "Nom (facultatif)",
+    "labelHelp": "Affiché dans vos appareils tant que l'appareil ne s'est pas nommé.",
+    "create": "Créer un code d'appairage",
+    "steps": {
+      "mobile": "Dans l'application Bragnan, choisissez « Ajouter un serveur » et scannez ce QR code.",
+      "extension": "Dans l'extension Bragnan, ouvrez les réglages, choisissez « Appairer » et collez le code.",
+      "cli": "Depuis votre script ou outil, envoyez le code à POST /api/v1/auth/pair (voir la référence de l'API). Il reçoit ses propres jetons."
+    },
+    "qrAlt": "QR code pour appairer un appareil avec ce Bragnan",
+    "server": "Serveur",
+    "code": "Code à usage unique",
+    "copyCode": "Copier le code",
+    "copied": "Copié.",
+    "copyFailed": "Copie impossible. Sélectionnez le code et copiez-le à la main.",
+    "fingerprint": "Empreinte du serveur (l'appareil la vérifie)",
+    "waiting": "En attente de l'appareil… Le code fonctionne une fois et expire dans {minutes}:{seconds}.",
+    "expired": "Ce code a expiré. Créez-en un nouveau.",
+    "paired": "L'appareil est appairé. Il apparaît dans la liste ci-dessous.",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "devices": "Appareils connectés"
   }
 }

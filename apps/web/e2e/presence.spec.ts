@@ -1005,6 +1005,46 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("devices: pair a command-line client with a one-time code", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Pair a device" }).click();
+  const form = dialog.getByRole("form", { name: "Pair a device" });
+  await form
+    .locator("label")
+    .filter({ hasText: /^Command line$/ })
+    .click();
+  await form.getByRole("textbox", { name: "Name (optional)" }).fill("Backup script");
+  await form.getByRole("button", { name: "Create a pairing code" }).click();
+  await expect(dialog.getByRole("img", { name: "QR code to pair a device with this Bragnan" })).toBeVisible();
+  const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
+  expect(code).toMatch(/^bgp_/);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/pairing.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // The device checks the server, then trades the code for its own tokens.
+  const discovery = await page.request.get("/.well-known/bragnan");
+  expect(discovery.ok()).toBe(true);
+  const paired = await page.request.post("/api/v1/auth/pair", { data: { code } });
+  expect(paired.ok()).toBe(true);
+  const body = (await paired.json()) as { refresh_token: string; fingerprint: string };
+  expect(body.refresh_token).toMatch(/^bgr_/);
+  expect(JSON.parse(((await discovery.json()) as { document: string }).document).fingerprint).toBe(
+    body.fingerprint,
+  );
+
+  await expect(dialog.getByText("The device is paired.", { exact: false })).toBeVisible({ timeout: 10_000 });
+  await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Backup script");
+  // A code works once.
+  expect((await page.request.post("/api/v1/auth/pair", { data: { code } })).status()).toBe(401);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections and files; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");

@@ -1770,3 +1770,149 @@ async fn two_factor_setup_login_and_disable() {
     .await;
     assert_eq!(body["status"], "authenticated");
 }
+
+#[tokio::test]
+async fn pairing_with_signed_discovery_and_one_time_codes() {
+    use bragnan_identity::pairing::verify_discovery;
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let authed = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap()
+    };
+    let public = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap()
+    };
+
+    let (s, _, bad) = call(
+        &app,
+        authed("POST", "/api/v1/me/pairings", json!({ "kind": "web" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{bad}");
+    let (s, _, created) = call(
+        &app,
+        authed(
+            "POST",
+            "/api/v1/me/pairings",
+            json!({ "kind": "mobile", "label": "Ada's phone" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    let code = created["code"].as_str().unwrap().to_owned();
+    let fingerprint = created["fingerprint"].as_str().unwrap().to_owned();
+    let link = created["link"].as_str().unwrap();
+    assert!(link.starts_with("bragnan://pair?url=http%3A%2F%2Flocalhost%3A3000&code=bgp_"));
+    assert!(link.contains("&fp=SHA256%3A"));
+
+    // The device checks who it is talking to before sending the code.
+    let (s, h, disc) = call(&app, public("GET", "/.well-known/bragnan", Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(h[header::CACHE_CONTROL].to_str().unwrap().contains("max-age"));
+    let (document, signature) = (
+        disc["document"].as_str().unwrap(),
+        disc["signature"].as_str().unwrap(),
+    );
+    let doc = verify_discovery(document, signature, &fingerprint).unwrap();
+    assert_eq!(doc.api, "http://localhost:3000/api/v1");
+    assert!(verify_discovery(document, signature, "SHA256:someone-else").is_err());
+    let forged = document.replace("localhost:3000", "evil.example.test");
+    assert!(verify_discovery(&forged, signature, &fingerprint).is_err());
+
+    let (s, _, paired) = call(
+        &app,
+        public(
+            "POST",
+            "/api/v1/auth/pair",
+            json!({ "code": code, "device_name": "Pixel" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{paired}");
+    assert_eq!(paired["kind"], "mobile");
+    assert_eq!(paired["fingerprint"], fingerprint.as_str());
+    assert!(paired["refresh_token"].as_str().unwrap().starts_with("bgr_"));
+    let bearer = paired["token"].as_str().unwrap();
+    let (s, _, sessions) = call(
+        &app,
+        Request::get("/api/v1/auth/sessions")
+            .header(header::AUTHORIZATION, format!("Bearer {bearer}"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(
+        sessions
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d["device_name"] == "Pixel" && d["kind"] == "mobile")
+    );
+
+    // A code works once; the web sees it was used.
+    let (s, _, _) = call(&app, public("POST", "/api/v1/auth/pair", json!({ "code": code }))).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let id = created["pairing"]["id"].as_str().unwrap();
+    let (_, _, p) = call(
+        &app,
+        authed("GET", &format!("/api/v1/me/pairings/{id}"), Value::Null),
+    )
+    .await;
+    assert!(p["consumed_at"].is_string());
+
+    // A cancelled or expired code does nothing.
+    let (_, _, other) = call(
+        &app,
+        authed("POST", "/api/v1/me/pairings", json!({ "kind": "cli" })),
+    )
+    .await;
+    let other_id = other["pairing"]["id"].as_str().unwrap();
+    let (s, _, _) = call(
+        &app,
+        authed("DELETE", &format!("/api/v1/me/pairings/{other_id}"), Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(
+        &app,
+        public("POST", "/api/v1/auth/pair", json!({ "code": other["code"] })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (_, _, late) = call(
+        &app,
+        authed("POST", "/api/v1/me/pairings", json!({ "kind": "extension" })),
+    )
+    .await;
+    bragnan_db::sqlx::query("UPDATE device_pairings SET expires_at = now() - interval '1 second'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let (s, _, _) = call(
+        &app,
+        public("POST", "/api/v1/auth/pair", json!({ "code": late["code"] })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (_, _, list) = call(&app, authed("GET", "/api/v1/me/pairings", Value::Null)).await;
+    assert_eq!(
+        list.as_array().unwrap().len(),
+        1,
+        "only the used one is still listed: {list}"
+    );
+}
