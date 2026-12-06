@@ -337,6 +337,17 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await dialog.getByRole("tab", { name: "Graph" }).click();
   await expect(dialog.getByRole("button", { name: "Explore Anna Example" })).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Explore lisbon-trip.md" })).toBeVisible();
+  // Sigma.js draws the graph with WebGL; the list beside it is the accessible way in.
+  await expect(dialog.getByTestId("memory-graph-canvas").locator("canvas").first()).toBeVisible();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: "e2e/.results/memory-graph-global.png" });
+  await dialog.getByRole("button", { name: "Explore Anna Example" }).click();
+  await expect(dialog.getByText("Connections", { exact: true })).toBeVisible();
+  await expect(dialog.getByRole("radiogroup", { name: "Depth" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Zoom in" }).click();
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.screenshot({ path: "e2e/.results/memory-graph.png" });
 
   // Private mode: nothing new is remembered.

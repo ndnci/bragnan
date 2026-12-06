@@ -740,7 +740,22 @@
       "explore": "Esplora {name}",
       "selected": "{name} · {kind}. Sono mostrati i collegamenti diretti.",
       "hint": "Scegli un nodo per vedere cosa vi è collegato.",
-      "hidden": "{count, plural, one {# altro non mostrato.} other {# altri non mostrati.}}"
+      "hidden": "{count, plural, one {# altro non mostrato.} other {# altri non mostrati.}}",
+      "depth": "Profondità",
+      "steps": "{count, plural, one {# livello} other {# livelli}}",
+      "side": "Dettagli",
+      "weight": "{count, plural, one {# menzione} other {# menzioni}}",
+      "connections": "Collegamenti",
+      "noConnections": "Nessun collegamento in questa vista.",
+      "inView": "{count, plural, one {# elemento in questa vista} other {# elementi in questa vista}}",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "fit": "Mostra tutta la vista",
+      "relations": {
+        "mentioned_with": "citati insieme",
+        "in_context": "in questo argomento",
+        "mentions": "citato in"
+      }
     },
     "kinds": {
       "person": "Persone",

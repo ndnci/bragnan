@@ -862,7 +862,8 @@ export const memoryKeys = {
   contextMessages: (id: string) => ["memory", "context-messages", id] as const,
   sources: ["memory", "sources"] as const,
   chunks: (id: string) => ["memory", "chunks", id] as const,
-  graph: (center: string | null, kinds: string) => ["memory", "graph", center, kinds] as const,
+  graph: (center: string | null, kinds: string, depth = 2) =>
+    ["memory", "graph", center, kinds, depth] as const,
   people: (q: string) => ["memory", "people", q] as const,
   duplicates: ["memory", "people-duplicates"] as const,
   birthdays: ["memory", "birthdays"] as const,
@@ -1059,14 +1060,15 @@ export function useSourceChunks(id: string | null) {
   });
 }
 
-export function useGraph(center: string | null, kinds: string[]) {
+export function useGraph(center: string | null, kinds: string[], depth = 2) {
   const k = kinds.join(",");
   return useQuery({
-    queryKey: memoryKeys.graph(center, k),
+    queryKey: memoryKeys.graph(center, k, depth),
+    placeholderData: (prev) => prev,
     queryFn: () =>
       unwrap(
         api.GET("/api/v1/memory/graph", {
-          params: { query: { center: center ?? undefined, kinds: k || undefined, limit: 120 } },
+          params: { query: { center: center ?? undefined, kinds: k || undefined, depth, limit: 150 } },
         }),
       ),
   });

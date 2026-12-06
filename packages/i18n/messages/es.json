@@ -740,7 +740,22 @@
       "explore": "Explorar {name}",
       "selected": "{name} · {kind}. Se muestran sus conexiones directas.",
       "hint": "Elige un nodo para ver qué se relaciona con él.",
-      "hidden": "{count, plural, one {# más sin mostrar.} other {# más sin mostrar.}}"
+      "hidden": "{count, plural, one {# más sin mostrar.} other {# más sin mostrar.}}",
+      "depth": "Profundidad",
+      "steps": "{count, plural, one {# nivel} other {# niveles}}",
+      "side": "Detalles",
+      "weight": "{count, plural, one {# mención} other {# menciones}}",
+      "connections": "Conexiones",
+      "noConnections": "Ninguna conexión en esta vista.",
+      "inView": "{count, plural, one {# elemento en esta vista} other {# elementos en esta vista}}",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "fit": "Ver toda la vista",
+      "relations": {
+        "mentioned_with": "mencionados juntos",
+        "in_context": "en este tema",
+        "mentions": "mencionado en"
+      }
     },
     "kinds": {
       "person": "Personas",

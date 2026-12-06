@@ -740,7 +740,22 @@
       "explore": "Explore {name}",
       "selected": "{name} · {kind}. Its direct connections are shown.",
       "hint": "Select a node to see what connects to it.",
-      "hidden": "{count, plural, one {# more not shown.} other {# more not shown.}}"
+      "hidden": "{count, plural, one {# more not shown.} other {# more not shown.}}",
+      "depth": "Depth",
+      "steps": "{count, plural, one {# step} other {# steps}}",
+      "side": "Details",
+      "weight": "{count, plural, one {# mention} other {# mentions}}",
+      "connections": "Connections",
+      "noConnections": "No connection in this view.",
+      "inView": "{count, plural, one {# item in this view} other {# items in this view}}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit the whole view",
+      "relations": {
+        "mentioned_with": "mentioned together",
+        "in_context": "in this topic",
+        "mentions": "mentioned in"
+      }
     },
     "kinds": {
       "person": "People",

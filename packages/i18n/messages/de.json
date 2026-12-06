@@ -740,7 +740,22 @@
       "explore": "{name} erkunden",
       "selected": "{name} · {kind}. Die direkten Verbindungen werden angezeigt.",
       "hint": "Wähle einen Knoten, um zu sehen, was damit verbunden ist.",
-      "hidden": "{count, plural, one {# weiterer nicht angezeigt.} other {# weitere nicht angezeigt.}}"
+      "hidden": "{count, plural, one {# weiterer nicht angezeigt.} other {# weitere nicht angezeigt.}}",
+      "depth": "Tiefe",
+      "steps": "{count, plural, one {# Stufe} other {# Stufen}}",
+      "side": "Details",
+      "weight": "{count, plural, one {# Erwähnung} other {# Erwähnungen}}",
+      "connections": "Verbindungen",
+      "noConnections": "Keine Verbindung in dieser Ansicht.",
+      "inView": "{count, plural, one {# Element in dieser Ansicht} other {# Elemente in dieser Ansicht}}",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "Ganze Ansicht zeigen",
+      "relations": {
+        "mentioned_with": "zusammen erwähnt",
+        "in_context": "in diesem Thema",
+        "mentions": "erwähnt in"
+      }
     },
     "kinds": {
       "person": "Personen",

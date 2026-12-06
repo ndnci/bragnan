@@ -1,12 +1,16 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Button, Chip, Loader } from "@mantine/core";
+import { Button, Chip, Loader, SegmentedControl } from "@mantine/core";
 import { IconArrowBackUp } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { useGraph } from "@/lib/api";
+import dynamic from "next/dynamic";
 import { Card, Empty } from "../ui";
+
+// Sigma.js touches WebGL and window: loaded in the browser only, when the graph is shown.
+const SigmaGraph = dynamic(() => import("./SigmaGraph"), { ssr: false });
 
 type Node = Schemas["Node"];
 type Edge = Schemas["Edge"];
@@ -105,16 +109,46 @@ export function layout(nodes: Node[], edges: Edge[], center: string | null) {
   return { byId, links };
 }
 
-/** The knowledge graph: people, projects, topics, documents and how they connect (M-005). */
+/** WebGL2 is needed by Sigma.js; without it the SVG drawing is used. */
+function hasWebGL2() {
+  try {
+    return typeof document !== "undefined" && Boolean(document.createElement("canvas").getContext("webgl2"));
+  } catch {
+    return false;
+  }
+}
+
+const RELATIONS = new Set(["mentioned_with", "in_context", "mentions"]);
+
+/** The knowledge graph: people, projects, topics, documents and how they connect (M-005, W-008). */
 export function GraphView() {
   const t = useTranslations("memory");
   const [center, setCenter] = useState<string | null>(null);
+  const [depth, setDepth] = useState("1");
   const [kinds, setKinds] = useState<string[]>([]);
-  const graph = useGraph(center, kinds);
-  const [selected, setSelected] = useState<Node | null>(null);
+  const graph = useGraph(center, kinds, center ? Number(depth) : 2);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [webgl] = useState(hasWebGL2);
   const data = graph.data;
   const drawn = useMemo(() => (data ? layout(data.nodes, data.edges, center) : null), [data, center]);
   const hidden = data ? Object.values(data.hidden as Record<string, number>).reduce((a, b) => a + b, 0) : 0;
+  const byId = useMemo(() => new Map((data?.nodes ?? []).map((n) => [n.id, n])), [data]);
+  const node = selected ? byId.get(selected) : undefined;
+
+  const explore = (id: string) => {
+    setSelected(id);
+    setCenter(id);
+  };
+  const relation = (kind: string) =>
+    RELATIONS.has(kind) ? t(`graph.relations.${kind}`) : kind.replaceAll("_", " ");
+  const connections = node
+    ? (data?.edges ?? [])
+        .filter((e) => e.from === node.id || e.to === node.id)
+        .map((e) => ({ edge: e, other: byId.get(e.from === node.id ? e.to : e.from) }))
+        .filter((c): c is { edge: Edge; other: Node } => Boolean(c.other))
+        .sort((a, b) => b.edge.weight - a.edge.weight)
+    : [];
+  const list = [...(data?.nodes ?? [])].sort((a, b) => b.weight - a.weight).slice(0, 40);
 
   return (
     <Card
@@ -123,17 +157,26 @@ export function GraphView() {
       intro={t("graph.intro")}
       actions={
         center && (
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconArrowBackUp size={14} />}
-            onClick={() => {
-              setCenter(null);
-              setSelected(null);
-            }}
-          >
-            {t("graph.whole")}
-          </Button>
+          <>
+            <SegmentedControl
+              size="xs"
+              value={depth}
+              onChange={setDepth}
+              aria-label={t("graph.depth")}
+              data={["1", "2", "3"].map((d) => ({ value: d, label: t("graph.steps", { count: Number(d) }) }))}
+            />
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconArrowBackUp size={14} />}
+              onClick={() => {
+                setCenter(null);
+                setSelected(null);
+              }}
+            >
+              {t("graph.whole")}
+            </Button>
+          </>
         )
       }
     >
@@ -158,66 +201,144 @@ export function GraphView() {
       ) : data.nodes.length === 0 ? (
         <Empty>{t("graph.empty")}</Empty>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-line bg-surface">
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            className="block h-auto w-full"
-            role="group"
-            aria-label={t("graph.title")}
-          >
-            {drawn.links.map(([a, b]) => (
-              <line
-                key={`${a.id}-${b.id}`}
-                x1={a.x}
-                y1={a.y}
-                x2={b.x}
-                y2={b.y}
-                stroke="var(--color-muted, #888)"
-                strokeOpacity={0.35}
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_240px]">
+          <div className="overflow-hidden rounded-xl border border-line bg-surface">
+            {webgl ? (
+              <SigmaGraph
+                nodes={data.nodes}
+                edges={data.edges}
+                positions={drawn.byId}
+                colors={COLORS}
+                selected={selected}
+                onSelect={explore}
               />
-            ))}
-            {data.nodes.map((node) => {
-              const p = drawn.byId.get(node.id);
-              if (!p) return null;
-              const r = Math.min(4 + Math.sqrt(node.weight) * 2, 14);
-              const color = COLORS[node.kind] ?? COLORS.thing;
-              const active = selected?.id === node.id || center === node.id;
-              return (
-                <g
-                  key={node.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={t("graph.explore", { name: node.label })}
-                  className="cursor-pointer outline-none"
-                  onClick={() => {
-                    setSelected(node);
-                    setCenter(node.id);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelected(node);
-                      setCenter(node.id);
-                    }
-                  }}
-                >
-                  <circle cx={p.x} cy={p.y} r={r * 1.9} fill={color} opacity={active ? 0.3 : 0.12} />
-                  <circle cx={p.x} cy={p.y} r={r} fill={color} />
-                  <text x={p.x} y={p.y + r + 12} textAnchor="middle" fontSize={11} fill="currentColor">
-                    {node.label.length > 22 ? `${node.label.slice(0, 21)}…` : node.label}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+            ) : (
+              <SvgGraph
+                nodes={data.nodes}
+                drawn={drawn}
+                selected={selected}
+                center={center}
+                onSelect={explore}
+              />
+            )}
+          </div>
+          <aside
+            className="flex max-h-[380px] min-w-0 flex-col gap-2 overflow-auto"
+            aria-label={t("graph.side")}
+          >
+            {node ? (
+              <>
+                <div>
+                  <b className="block truncate text-sm">{node.label}</b>
+                  <span className="text-xs text-muted">
+                    {t(`kinds.${node.kind}`)} · {t("graph.weight", { count: node.weight })}
+                  </span>
+                </div>
+                <span className="text-xs font-medium text-muted">{t("graph.connections")}</span>
+                {connections.length === 0 ? (
+                  <Empty>{t("graph.noConnections")}</Empty>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                    {connections.map(({ edge, other }) => (
+                      <li key={`${edge.from}-${edge.to}-${edge.kind}`}>
+                        <NodeButton
+                          node={other}
+                          note={relation(edge.kind)}
+                          onClick={() => explore(other.id)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ) : (
+              <>
+                <span className="text-xs font-medium text-muted">
+                  {t("graph.inView", { count: data.nodes.length })}
+                </span>
+                <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                  {list.map((n) => (
+                    <li key={n.id}>
+                      <NodeButton node={n} note={t(`kinds.${n.kind}`)} onClick={() => explore(n.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
         </div>
       )}
       <p className="m-0 text-xs text-muted" aria-live="polite">
-        {selected
-          ? t("graph.selected", { name: selected.label, kind: t(`kinds.${selected.kind}`) })
-          : t("graph.hint")}
+        {node ? t("graph.selected", { name: node.label, kind: t(`kinds.${node.kind}`) }) : t("graph.hint")}
         {hidden > 0 && ` ${t("graph.hidden", { count: hidden })}`}
       </p>
     </Card>
+  );
+}
+
+function NodeButton({ node, note, onClick }: { node: Node; note: string; onClick: () => void }) {
+  const t = useTranslations("memory");
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={t("graph.explore", { name: node.label })}
+      className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1 text-left text-sm hover:bg-surface focus-visible:bg-surface"
+    >
+      <span
+        className="inline-block h-2 w-2 shrink-0 rounded-full"
+        style={{ background: COLORS[node.kind] ?? COLORS.thing }}
+        aria-hidden="true"
+      />
+      <span className="min-w-0 flex-1 truncate">{node.label}</span>
+      <span className="shrink-0 text-xs text-muted">{note}</span>
+    </button>
+  );
+}
+
+/** Drawing without WebGL: the same layout as SVG. Exploring goes through the list beside it. */
+function SvgGraph({
+  nodes,
+  drawn,
+  selected,
+  center,
+  onSelect,
+}: {
+  nodes: Node[];
+  drawn: ReturnType<typeof layout>;
+  selected: string | null;
+  center: string | null;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" aria-hidden="true">
+      {drawn.links.map(([a, b]) => (
+        <line
+          key={`${a.id}-${b.id}`}
+          x1={a.x}
+          y1={a.y}
+          x2={b.x}
+          y2={b.y}
+          stroke="var(--color-muted, #888)"
+          strokeOpacity={0.35}
+        />
+      ))}
+      {nodes.map((node) => {
+        const p = drawn.byId.get(node.id);
+        if (!p) return null;
+        const r = Math.min(4 + Math.sqrt(node.weight) * 2, 14);
+        const color = COLORS[node.kind] ?? COLORS.thing;
+        const active = selected === node.id || center === node.id;
+        return (
+          <g key={node.id} className="cursor-pointer" onClick={() => onSelect(node.id)}>
+            <circle cx={p.x} cy={p.y} r={r * 1.9} fill={color} opacity={active ? 0.3 : 0.12} />
+            <circle cx={p.x} cy={p.y} r={r} fill={color} />
+            <text x={p.x} y={p.y + r + 12} textAnchor="middle" fontSize={11} fill="currentColor">
+              {node.label.length > 22 ? `${node.label.slice(0, 21)}…` : node.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
