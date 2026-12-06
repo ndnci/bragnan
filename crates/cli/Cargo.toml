@@ -19,6 +19,8 @@ path = "src/main.rs"
 local-embeddings = ["bragnan-memory/local-embeddings", "bragnan-evals/local-embeddings"]
 
 [dependencies]
+bragnan-apps.workspace = true
+uuid.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-identity.workspace = true

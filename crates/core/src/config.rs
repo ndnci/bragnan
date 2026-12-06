@@ -110,6 +110,21 @@ pub struct Config {
     pub files: FilesConfig,
     /// Sign-in with an OpenID Connect provider; off when `BRAGNAN_OIDC_ISSUER` is unset.
     pub oidc: Option<OidcConfig>,
+    /// Apps: where their data lives and which publishers are trusted.
+    pub apps: AppsConfig,
+}
+
+/// Apps (§14, ADR-0018).
+#[derive(Debug, Clone)]
+pub struct AppsConfig {
+    /// Each user's app databases (`BRAGNAN_APPS_DIR`, default `<storage dir>/apps`).
+    pub data_dir: PathBuf,
+    /// Publisher keys whose signed packages are marked trusted (`BRAGNAN_APP_PUBLISHER_KEYS`,
+    /// comma-separated base64 Ed25519 public keys).
+    pub publisher_keys: Vec<String>,
+    /// Let administrators add packages that are unsigned or signed by an unknown key
+    /// (`BRAGNAN_APPS_ALLOW_UNSIGNED`, default off; for developing apps).
+    pub allow_unsigned: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -204,7 +219,7 @@ impl Config {
         let master_key_file = get("BRAGNAN_MASTER_KEY_FILE")
             .unwrap_or_else(|| "./data/secrets/master.key".into())
             .into();
-        let storage_dir = get("BRAGNAN_STORAGE_DIR")
+        let storage_dir: PathBuf = get("BRAGNAN_STORAGE_DIR")
             .unwrap_or_else(|| "./data/objects".into())
             .into();
         let log_format = match get("BRAGNAN_LOG_FORMAT").as_deref() {
@@ -284,6 +299,7 @@ impl Config {
         };
 
         let oidc = oidc_from(&get, mode)?;
+        let apps = apps_from(&get, &storage_dir)?;
 
         Ok(Config {
             mode,
@@ -309,6 +325,7 @@ impl Config {
             push_contact,
             files,
             oidc,
+            apps,
         })
     }
 
@@ -370,6 +387,41 @@ fn updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<UpdateCo
         public_key,
         channel,
     }))
+}
+
+fn apps_from(
+    get: &impl Fn(&str) -> Option<String>,
+    storage_dir: &std::path::Path,
+) -> Result<AppsConfig, ConfigError> {
+    use base64::Engine as _;
+    let data_dir = get("BRAGNAN_APPS_DIR")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| storage_dir.join("apps"));
+    let mut publisher_keys = Vec::new();
+    for k in get("BRAGNAN_APP_PUBLISHER_KEYS")
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|k| !k.is_empty())
+    {
+        let ok = base64::engine::general_purpose::STANDARD
+            .decode(k)
+            .is_ok_and(|b| b.len() == 32);
+        if !ok {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_APP_PUBLISHER_KEYS",
+                reason: "expected 32-byte Ed25519 public keys in base64, separated by commas".into(),
+            });
+        }
+        publisher_keys.push(k.to_owned());
+    }
+    Ok(AppsConfig {
+        data_dir,
+        publisher_keys,
+        allow_unsigned: parse_or(get, "BRAGNAN_APPS_ALLOW_UNSIGNED", false)?,
+    })
 }
 
 fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>, ConfigError> {

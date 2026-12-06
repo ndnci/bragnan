@@ -10,6 +10,7 @@
 //! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
 //! is never retried automatically.
 
+pub mod apps;
 pub mod automations;
 pub mod builtin;
 pub mod credentials;

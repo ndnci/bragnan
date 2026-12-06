@@ -185,6 +185,194 @@
         }
       }
     },
+    "/api/v1/admin/apps/blocks": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "blockApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppBlock"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/apps/blocks/{id}": {
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "unblockApp",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/apps/packages": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "addAppPackage",
+        "requestBody": {
+          "description": "A .bragnan package",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppVersion"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/apps/packages/{checksum}": {
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "removeAppPackage",
+        "parameters": [
+          {
+            "name": "checksum",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/currency": {
       "put": {
         "tags": [
@@ -862,6 +1050,417 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "listApps",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/files/{checksum}/{path}": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppFile",
+        "parameters": [
+          {
+            "name": "checksum",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "description": "Path inside the package",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/install": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "installApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}": {
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "uninstallApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "erase_data",
+            "in": "query",
+            "description": "Also delete the app's data (default: keep it for a later reinstall).",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "updateApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppFlagsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/data": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "exportAppData",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The app's SQLite database",
+            "content": {
+              "application/vnd.sqlite3": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/rollback": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "rollbackApp",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RollbackBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/secrets/{name}": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "setAppSecret",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppSecretBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "clearAppSecret",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/version": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "switchAppVersion",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -10614,6 +11213,393 @@
           "full"
         ]
       },
+      "App": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "name",
+          "description",
+          "author",
+          "license",
+          "latest",
+          "versions"
+        ],
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "author_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "homepage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path of the icon inside the latest version, served by `getAppFile`."
+          },
+          "installed": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppInstall"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest": {
+            "$ref": "#/components/schemas/AppVersion",
+            "description": "The newest version that may run (or the newest one when all are blocked)."
+          },
+          "license": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppVersion"
+            },
+            "description": "Newest first."
+          }
+        }
+      },
+      "AppBlock": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "created_at"
+        ],
+        "properties": {
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checksum": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "signer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AppFlagsBody": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pinned": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "AppInstall": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "version",
+          "enabled",
+          "pinned",
+          "permissions",
+          "secrets",
+          "installed_at"
+        ],
+        "properties": {
+          "blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Set when this version may not run."
+          },
+          "checksum": {
+            "type": "string"
+          },
+          "data_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Size of the app's own data on disk.",
+            "minimum": 0
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "installed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "rollback": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppUpdate",
+                "description": "The version used before the last update, to go back to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppSecret"
+            }
+          },
+          "update": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppUpdate",
+                "description": "A newer version from the catalogue (not offered while pinned)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "AppSecret": {
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "set"
+        ],
+        "properties": {
+          "label": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "set": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AppSecretBody": {
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "AppTool": {
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "effect",
+          "risk"
+        ],
+        "properties": {
+          "effect": {
+            "type": "string",
+            "description": "`read`, `write` or `external`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string",
+            "description": "`low`, `sensitive` or `critical` (what the host applies)."
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AppUpdate": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "version",
+          "new_permissions"
+        ],
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "new_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Permissions to accept before switching."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "AppVersion": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "version",
+          "signed",
+          "trusted",
+          "source",
+          "size",
+          "added_at",
+          "permissions",
+          "tools",
+          "has_ui",
+          "screenshots"
+        ],
+        "properties": {
+          "added_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "blocked": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checksum": {
+            "type": "string"
+          },
+          "has_ui": {
+            "type": "boolean"
+          },
+          "installs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "People using this version (administrators only)."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the app may do (`network:<host>`, `storage:<MB>`, `secret:<name>`, `notifications`,\n`tool:<name>:<write|external>`)."
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths inside the package, served by `getAppFile`."
+          },
+          "signed": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "source": {
+            "type": "string",
+            "description": "`upload` or `registry`."
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppTool"
+            }
+          },
+          "trusted": {
+            "type": "boolean",
+            "description": "Signed by a publisher key this instance trusts."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "ApprovalDto": {
         "type": "object",
         "required": [
@@ -10684,6 +11670,38 @@
           },
           "tool": {
             "type": "string"
+          }
+        }
+      },
+      "AppsDto": {
+        "type": "object",
+        "required": [
+          "apps",
+          "admin",
+          "allow_unsigned",
+          "blocks"
+        ],
+        "properties": {
+          "admin": {
+            "type": "boolean",
+            "description": "The caller manages the catalogue."
+          },
+          "allow_unsigned": {
+            "type": "boolean",
+            "description": "Administrators may add unsigned packages (`BRAGNAN_APPS_ALLOW_UNSIGNED`)."
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/App"
+            }
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppBlock"
+            },
+            "description": "Blocked apps, versions and publishers (administrators only)."
           }
         }
       },
@@ -11170,6 +12188,36 @@
               "null"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "BlockBody": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exactly one of `app_id`, `checksum` (one version) or `signer` (a publisher key)."
+          },
+          "checksum": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "signer": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -13875,6 +14923,25 @@
           }
         }
       },
+      "InstallBody": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "accepted_permissions"
+        ],
+        "properties": {
+          "accepted_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The permission list the person saw and accepted."
+          },
+          "checksum": {
+            "type": "string"
+          }
+        }
+      },
       "InstanceDiscovery": {
         "type": "object",
         "required": [
@@ -16306,6 +17373,17 @@
           "keep_new": {
             "type": "boolean",
             "description": "Keep this (newer) statement and drop the one it contradicts; `false` drops this one."
+          }
+        }
+      },
+      "RollbackBody": {
+        "type": "object",
+        "properties": {
+          "accepted_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -19084,6 +20162,10 @@
     {
       "name": "files",
       "description": "Folders, files and versions, the trash, share links and storage backends"
+    },
+    {
+      "name": "apps",
+      "description": "The app catalogue, installed apps, their secrets and data, and blocks"
     }
   ]
 }

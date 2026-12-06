@@ -7,6 +7,7 @@ use bragnan_identity::bootstrap::{self, BootstrapInput, BootstrapState};
 use clap::{Parser, Subcommand};
 use utoipa::OpenApi;
 
+mod apps;
 mod release;
 
 #[derive(Parser)]
@@ -71,6 +72,11 @@ enum Command {
     Release {
         #[command(subcommand)]
         action: ReleaseAction,
+    },
+    /// Apps: build, sign and check packages; manage the instance catalogue
+    App {
+        #[command(subcommand)]
+        action: apps::AppAction,
     },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
@@ -495,6 +501,7 @@ async fn main() -> anyhow::Result<()> {
                 println!("Signature written to {}", std::path::Path::new(&out).display());
             }
         },
+        Command::App { action } => apps::run(action, connect).await?,
         Command::Openapi => {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);
         }

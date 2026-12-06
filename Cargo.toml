@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
+# The app SDK and the example apps build for WebAssembly on their own (see examples/apps).
+exclude = ["sdk", "examples"]
 
 [workspace.package]
 version = "0.1.0"
@@ -35,6 +37,7 @@ bragnan-evals = { path = "crates/evals" }
 bragnan-notify = { path = "crates/notify" }
 bragnan-automations = { path = "crates/automations" }
 bragnan-tasks = { path = "crates/tasks" }
+bragnan-apps = { path = "crates/apps" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
@@ -86,6 +89,14 @@ zip = { version = "9.9", default-features = false, features = ["deflate"] }
 # Agent tools: JSON Schema validation without remote $ref resolution; IANA time zones bundled.
 jsonschema = { version = "0.64", default-features = false }
 jiff = { version = "1.1", features = ["tzdb-bundle-always"] }
+
+# Apps: WebAssembly sandbox (no component model needed by the app ABI; WASI preview 1 for std
+# programs) and each app's own SQLite database (bundled SQLite, nothing from the host system).
+wasmtime = { version = "51", default-features = false, features = ["cranelift", "runtime", "async", "std", "wat", "parallel-compilation", "anyhow"] }
+wasmtime-wasi = { version = "51", default-features = false, features = ["p1"] }
+# Tests write app modules in the WebAssembly text format.
+wat = "1"
+rusqlite = { version = "0.43", features = ["bundled", "limits", "hooks", "backup"] }
 
 # OpenAPI / CLI / misc
 utoipa = { version = "6", features = ["axum_extras", "uuid", "time"] }

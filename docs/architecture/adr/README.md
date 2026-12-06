@@ -22,3 +22,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0015](0015-files-and-storage.md) | Files, versions, trash, quotas, malware scans, share links and storage backends (local, S3) | Accepted |
 | [0016](0016-activity.md) | Activity: run list, React Flow map with helpers, accessible timeline, live updates | Accepted |
 | [0017](0017-authentication.md) | Authentication: Argon2id, sessions, re-authentication and two-step sign-in (TOTP, recovery codes) | Accepted |
+| [0018](0018-apps.md) | Apps: signed packages, a WebAssembly sandbox with a capability broker, per-user installs and blocks | Accepted |

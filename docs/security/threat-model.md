@@ -1,6 +1,6 @@
 # Threat model
 
-Version 6 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 7 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -91,6 +91,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   core.
 - Document parsers run in a separate process with time and size limits. HTTP bodies are size
   limited. File names are cleaned against path traversal (`crates/files/src/names.rs`).
+- Apps run as WebAssembly in Wasmtime with an empty WASI and only the broker's capabilities
+  (see Plugin supply chain); no native app code is ever loaded into the core.
 - **Planned (X-003):** code and shell tools will only run in an isolated sandbox: non-root,
   read-only file system, dropped capabilities, seccomp, resource limits, gVisor when available.
   Until then, no tool runs code.
@@ -126,13 +128,37 @@ bypasses row-level security. These paths are named and audited.
 
 ### Plugin supply chain
 
-- **Planned (PL-001 to PL-006):** signed manifests with checksums, a WebAssembly runtime with
-  explicit capabilities and fuel and memory limits, a permission diff before each update, an
-  emergency disable, and plugin UIs in sandboxed iframes. Until then, Bragnan runs no third-party
-  code.
+Apps (ADR-0018) are third-party code. Signing tells who published a package and that it was not
+changed; it does not say the app is safe.
+
+- **Packages**: every file is listed with its SHA-256 in an index signed with Ed25519. Reading a
+  package checks sizes before inflating (50 MB package, 100 MB unpacked, 20 MB per file), every
+  digest, links, path traversal and file types (no native executables). Only packages signed by a
+  key in `BRAGNAN_APP_PUBLISHER_KEYS` can be added, unless the administrator turns on
+  `BRAGNAN_APPS_ALLOW_UNSIGNED`; only administrators add packages.
+- **Sandbox**: apps are WebAssembly modules run by Wasmtime, never native code in the core. A
+  module may import only the broker (`bragnan.host`) and an empty WASI (no files, environment,
+  arguments or sockets). Each call gets a fresh instance, a memory ceiling, a fuel budget and a
+  wall-clock deadline (epoch interruption).
+- **Capabilities**: the broker does only what the manifest declared and the user accepted:
+  HTTPS to listed hosts through the egress guard (public addresses only, no redirects), the app's
+  own SQLite file (no ATTACH, defensive mode, quota, time limit), notifications, and secrets the
+  user gave the app. Secrets are put into request headers by the host, never shown to the app, and
+  removed from replies. No app reaches PostgreSQL, the vault, memory or another app.
+- **Agent**: app tools go through the same policy and approvals as built-in tools; anything that
+  acts outside is at least sensitive. Tool names cannot touch permissions.
+- **Lifecycle**: a version is installed by checksum and stays until the user updates; an update or
+  rollback that adds permissions is confirmed again; administrators can block an app, a version or
+  a publisher for everyone at once. Every change is audited.
+- **Interface**: app files are served with `nosniff` and a sandbox CSP; an app's HTML gets an
+  opaque origin with no network access (`connect-src 'none'`).
 - Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`, and CI actions by commit. CI
   checks Rust advisories, licenses and sources (`cargo-deny`), npm advisories, leaked secrets
   (gitleaks) and the images (Trivy), and produces an SBOM (Syft), on every change and weekly.
+
+**Residual:** an installed app can send what its tools receive, and the secrets' effects, to the
+hosts it declared; review the permissions before accepting them. A WebAssembly or Wasmtime flaw
+would be a sandbox escape: keep Bragnan updated.
 
 ### Cross-site scripting
 

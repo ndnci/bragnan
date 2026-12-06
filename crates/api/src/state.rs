@@ -34,9 +34,26 @@ pub struct AppState {
     pub oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
     /// HTTP counters for Prometheus (filled only when metrics are on).
     pub metrics: Arc<crate::metrics::HttpMetrics>,
+    /// The app sandbox, started on first use (checking packages administrators add).
+    pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
 }
 
 impl AppState {
+    pub fn app_runtime(&self) -> Result<Arc<bragnan_apps::runtime::Runtime>, bragnan_core::Error> {
+        let mut slot = self.apps.lock().map_err(|_| {
+            bragnan_core::Error::new(bragnan_core::ErrorKind::Internal, "app sandbox unavailable")
+        })?;
+        if let Some(rt) = slot.as_ref() {
+            return Ok(rt.clone());
+        }
+        let rt = Arc::new(
+            bragnan_apps::runtime::Runtime::new()
+                .map_err(|e| bragnan_core::Error::new(bragnan_core::ErrorKind::Internal, e.to_string()))?,
+        );
+        *slot = Some(rt.clone());
+        Ok(rt)
+    }
+
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
         Self {
             queue: Queue::new(db.clone()),
@@ -63,6 +80,7 @@ impl AppState {
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
             metrics: Arc::default(),
+            apps: Arc::default(),
             cfg: Arc::new(cfg),
         }
     }

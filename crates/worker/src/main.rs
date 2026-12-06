@@ -103,6 +103,12 @@ async fn serve() -> anyhow::Result<()> {
         tools: bragnan_agent::tools::Registry::builtin(),
         embedders,
         files: Some(stores.clone()),
+        apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
+            runtime: std::sync::Arc::new(
+                bragnan_apps::runtime::Runtime::new().context("cannot start the app sandbox")?,
+            ),
+            data_dir: cfg.apps.data_dir.clone(),
+        })),
     })
     .register(bragnan_agent::approvals::ExpireApprovals);
 

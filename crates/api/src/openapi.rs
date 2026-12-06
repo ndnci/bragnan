@@ -24,6 +24,20 @@ use crate::{error, routes};
         routes::health_center::diagnostics,
         routes::updates::status,
         routes::updates::check_now,
+        routes::apps::list,
+        routes::apps::install,
+        routes::apps::switch_version,
+        routes::apps::rollback,
+        routes::apps::update_flags,
+        routes::apps::uninstall,
+        routes::apps::set_secret,
+        routes::apps::clear_secret,
+        routes::apps::export_data,
+        routes::apps::file,
+        routes::apps::add_package,
+        routes::apps::remove_package,
+        routes::apps::block,
+        routes::apps::unblock,
         routes::stats::get_stats,
         routes::stats::export_stats,
         routes::api_tokens::create,
@@ -271,6 +285,7 @@ use crate::{error, routes};
         (name = "notifications", description = "The notification inbox, delivery settings and Web Push devices"),
         (name = "automations", description = "Scheduled, event and webhook automations, their runs and history"),
         (name = "files", description = "Folders, files and versions, the trash, share links and storage backends"),
+        (name = "apps", description = "The app catalogue, installed apps, their secrets and data, and blocks"),
     )
 )]
 pub struct ApiDoc;

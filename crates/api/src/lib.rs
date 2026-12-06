@@ -64,6 +64,29 @@ pub fn router(state: AppState) -> Router {
         .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
+        .route("/apps", get(routes::apps::list))
+        .route("/apps/install", post(routes::apps::install))
+        .route(
+            "/apps/{app_id}",
+            axum::routing::patch(routes::apps::update_flags).delete(routes::apps::uninstall),
+        )
+        .route("/apps/{app_id}/version", post(routes::apps::switch_version))
+        .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
+        .route(
+            "/apps/{app_id}/secrets/{name}",
+            axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),
+        )
+        .route("/apps/{app_id}/data", get(routes::apps::export_data))
+        .route("/apps/files/{checksum}/{*path}", get(routes::apps::file))
+        .route(
+            "/admin/apps/packages/{checksum}",
+            axum::routing::delete(routes::apps::remove_package),
+        )
+        .route("/admin/apps/blocks", post(routes::apps::block))
+        .route(
+            "/admin/apps/blocks/{id}",
+            axum::routing::delete(routes::apps::unblock),
+        )
         .route("/admin/updates", get(routes::updates::status))
         .route("/admin/updates/check", post(routes::updates::check_now))
         .route("/auth/oidc", get(routes::oidc::status))
@@ -453,6 +476,21 @@ pub fn router(state: AppState) -> Router {
             Duration::from_secs(3600),
         ));
     let api = api.merge(uploads);
+
+    // App packages (up to 50 MB).
+    let packages = Router::new()
+        .route("/admin/apps/packages", post(routes::apps::add_package))
+        .layer(axum::extract::DefaultBodyLimit::max(
+            bragnan_apps::package::MAX_PACKAGE_BYTES + 1024,
+        ))
+        .layer(RequestBodyLimitLayer::new(
+            bragnan_apps::package::MAX_PACKAGE_BYTES + 1024,
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(300),
+        ));
+    let api = api.merge(packages);
 
     let hsts = state.cfg.secure_cookies();
     let metrics = state.cfg.metrics_enabled;

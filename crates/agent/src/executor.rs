@@ -78,6 +78,8 @@ pub struct RunExecutor {
     pub embedders: Embedders,
     /// Reads attached files (images and small text files go to the model inline).
     pub files: Option<std::sync::Arc<bragnan_files::Stores>>,
+    /// Runs the tools of the user's installed apps; `None`: built-in tools only.
+    pub apps: Option<std::sync::Arc<crate::tools::apps::AppHost>>,
 }
 
 impl Handler for RunExecutor {
@@ -91,12 +93,17 @@ impl Handler for RunExecutor {
         let tools = self.tools.clone();
         let embedders = self.embedders.clone();
         let files = self.files.clone();
+        let apps = self.apps.clone();
         Box::pin(async move {
             let payload: RunJob = serde_json::from_value(job.payload.clone())
                 .map_err(|e| JobError::Permanent(format!("invalid run job payload: {e}")))?;
             let scope = Scope {
                 tenant_id: payload.tenant_id,
                 user_id: payload.user_id,
+            };
+            let tools = match &apps {
+                Some(host) => crate::tools::apps::registry_for(ctx.db(), scope, &tools, host).await,
+                None => tools,
             };
             let last_attempt = job.attempts >= job.max_attempts;
             match execute_with_files(
