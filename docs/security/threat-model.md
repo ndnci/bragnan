@@ -1,6 +1,6 @@
 # Threat model
 
-Version 2 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 3 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -120,8 +120,9 @@ bypasses row-level security. These paths are named and audited.
   explicit capabilities and fuel and memory limits, a permission diff before each update, an
   emergency disable, and plugin UIs in sandboxed iframes. Until then, Bragnan runs no third-party
   code.
-- Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`. **Planned (X-006, F-011):**
-  automated scans in CI (`cargo-deny`, `npm audit`, an SBOM, image scans, secret scans).
+- Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`, and CI actions by commit. CI
+  checks Rust advisories, licenses and sources (`cargo-deny`), npm advisories, leaked secrets
+  (gitleaks) and the images (Trivy), and produces an SBOM (Syft), on every change and weekly.
 
 ### Cross-site scripting
 
@@ -156,7 +157,10 @@ allows without approval.
   default), on top of the stricter sign-in limits.
 
 **Residual:** limits are per process and per address. Behind a reverse proxy the real address is
-only known with `BRAGNAN_TRUST_PROXY_HEADERS=true`; without it, all clients share one limit.
+only known with `BRAGNAN_TRUST_PROXY_HEADERS=true` (the Compose deployment sets it); without it,
+all clients share one limit. The client address is the rightmost public entry of
+`X-Forwarded-For`, so entries a client adds itself are ignored; on a LAN where every address is
+private, a local client can still choose its own.
 
 ### Replay
 
@@ -176,7 +180,6 @@ only known with `BRAGNAN_TRUST_PROXY_HEADERS=true`; without it, all clients shar
 
 | Gap | Plan item |
 |---|---|
-| No automated dependency, image or secret scanning yet | X-006, F-011 |
 | No adversarial test suite yet (prompt injection, escalation, quotas, leaks) | X-004 |
 | No independent security audit | — |
 

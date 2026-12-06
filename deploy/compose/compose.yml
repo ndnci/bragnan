@@ -1,0 +1,149 @@
+# Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
+# Optional: Caddy in front with automatic HTTPS (`--profile tls`, needs BRAGNAN_DOMAIN).
+#
+# Layout of the deployment directory (the installer creates it):
+#   compose.yml, Caddyfile, initdb/      copies of deploy/compose
+#   .env                                 values below; mode 600, never committed
+#   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
+#   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret)
+#
+# Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
+# own reverse proxy in front, or use the tls profile. The database and the API stay on the
+# internal network. Data lives in named volumes, which `docker compose down` keeps.
+
+name: ${COMPOSE_PROJECT_NAME:-bragnan}
+
+x-server-env: &server-env
+  BRAGNAN_MODE: production
+  BRAGNAN_PUBLIC_URL: ${BRAGNAN_PUBLIC_URL:?set BRAGNAN_PUBLIC_URL in .env}
+  DATABASE_URL: postgres://bragnan_owner:${BRAGNAN_DB_OWNER_PASSWORD:?set in .env}@postgres:5432/bragnan
+  BRAGNAN_MASTER_KEY_FILE: /run/secrets/bragnan/master.key
+  BRAGNAN_STORAGE_DIR: /var/lib/bragnan
+  BRAGNAN_LOG_FORMAT: json
+  RUST_LOG: ${RUST_LOG:-info}
+  # The web app (and Caddy, when used) forward the client address.
+  BRAGNAN_TRUST_PROXY_HEADERS: "true"
+  BRAGNAN_API_RATE_LIMIT: ${BRAGNAN_API_RATE_LIMIT:-1200}
+  BRAGNAN_SESSION_TTL_HOURS: ${BRAGNAN_SESSION_TTL_HOURS:-336}
+  BRAGNAN_DEVICE_TTL_DAYS: ${BRAGNAN_DEVICE_TTL_DAYS:-90}
+  BRAGNAN_MAX_UPLOAD_MB: ${BRAGNAN_MAX_UPLOAD_MB:-512}
+  BRAGNAN_STORAGE_QUOTA_MB: ${BRAGNAN_STORAGE_QUOTA_MB:-10240}
+  BRAGNAN_TRASH_DAYS: ${BRAGNAN_TRASH_DAYS:-30}
+  BRAGNAN_CLAMAV_ADDR: ${BRAGNAN_CLAMAV_ADDR:-}
+  BRAGNAN_PUSH_CONTACT: ${BRAGNAN_PUSH_CONTACT:-}
+  BRAGNAN_SMTP_HOST: ${BRAGNAN_SMTP_HOST:-}
+  BRAGNAN_SMTP_PORT: ${BRAGNAN_SMTP_PORT:-}
+  BRAGNAN_SMTP_SECURITY: ${BRAGNAN_SMTP_SECURITY:-starttls}
+  BRAGNAN_SMTP_USERNAME: ${BRAGNAN_SMTP_USERNAME:-}
+  BRAGNAN_SMTP_PASSWORD_FILE: ${BRAGNAN_SMTP_PASSWORD_FILE:-}
+  BRAGNAN_SMTP_FROM: ${BRAGNAN_SMTP_FROM:-}
+  BRAGNAN_OIDC_ISSUER: ${BRAGNAN_OIDC_ISSUER:-}
+  BRAGNAN_OIDC_CLIENT_ID: ${BRAGNAN_OIDC_CLIENT_ID:-}
+  BRAGNAN_OIDC_CLIENT_SECRET_FILE: ${BRAGNAN_OIDC_CLIENT_SECRET_FILE:-}
+  BRAGNAN_OIDC_NAME: ${BRAGNAN_OIDC_NAME:-single sign-on}
+  BRAGNAN_OIDC_SCOPES: ${BRAGNAN_OIDC_SCOPES:-openid email profile}
+  BRAGNAN_OIDC_LINK_BY_EMAIL: ${BRAGNAN_OIDC_LINK_BY_EMAIL:-false}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp"]
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    restart: unless-stopped
+    shm_size: 256m
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
+      POSTGRES_DB: postgres
+      BRAGNAN_DB_OWNER_PASSWORD: ${BRAGNAN_DB_OWNER_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bragnan"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [internal]
+
+  api:
+    image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
+    restart: unless-stopped
+    <<: *hardening
+    environment:
+      <<: *server-env
+      BRAGNAN_BIND_ADDR: 0.0.0.0:8080
+    volumes:
+      - objects:/var/lib/bragnan
+      - ./secrets:/run/secrets/bragnan:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [internal, egress]
+    mem_limit: ${BRAGNAN_API_MEMORY:-1g}
+    pids_limit: 512
+
+  worker:
+    image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
+    command: ["bragnan-worker"]
+    restart: unless-stopped
+    <<: *hardening
+    environment: *server-env
+    volumes:
+      - objects:/var/lib/bragnan
+      - ./secrets:/run/secrets/bragnan:ro
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      disable: true
+    networks: [internal, egress]
+    mem_limit: ${BRAGNAN_WORKER_MEMORY:-2g}
+    pids_limit: 512
+
+  web:
+    image: ${BRAGNAN_WEB_IMAGE:-ghcr.io/OWNER/bragnan-web}:${BRAGNAN_VERSION:-latest}
+    restart: unless-stopped
+    <<: *hardening
+    tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "${BRAGNAN_HTTP_BIND:-127.0.0.1}:${BRAGNAN_HTTP_PORT:-3000}:3000"
+    networks: [internal, edge]
+    mem_limit: ${BRAGNAN_WEB_MEMORY:-512m}
+
+  caddy:
+    profiles: [tls]
+    image: caddy:2.10
+    restart: unless-stopped
+    environment:
+      BRAGNAN_DOMAIN: ${BRAGNAN_DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    networks: [edge]
+
+networks:
+  # Database and API: no route to the outside world.
+  internal:
+    internal: true
+  # The API and the worker reach model providers, sign-in providers, mail servers and webhooks
+  # (through the egress guard).
+  egress: {}
+  # Published services.
+  edge: {}
+
+volumes:
+  pgdata:
+  objects:
+  caddy_data:
+  caddy_config:

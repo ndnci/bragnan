@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1
+# Bragnan server image: the API (default command), the worker and the `bragnan` CLI.
+#   docker build -f deploy/docker/server.Dockerfile -t bragnan-server .
+# Local embeddings (ONNX Runtime loaded at run time): --build-arg FEATURES=local-embeddings
+
+ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUNTIME_IMAGE=debian:trixie-slim
+
+FROM ${RUST_IMAGE} AS build
+ARG FEATURES=""
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,target=/src/target,sharing=locked \
+    set -eu; \
+    worker_features=""; cli_features=""; \
+    if [ -n "$FEATURES" ]; then worker_features="--features bragnan-worker/$FEATURES"; cli_features="--features bragnan-cli/$FEATURES"; fi; \
+    cargo build --release --locked -p bragnan-api; \
+    cargo build --release --locked -p bragnan-worker $worker_features; \
+    cargo build --release --locked -p bragnan-cli $cli_features; \
+    mkdir -p /out; \
+    cp target/release/bragnan-api target/release/bragnan-worker target/release/bragnan /out/
+
+FROM ${RUNTIME_IMAGE}
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates tini \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan --create-home bragnan
+COPY --from=build /out/ /usr/local/bin/
+ENV BRAGNAN_STORAGE_DIR=/var/lib/bragnan \
+    BRAGNAN_BIND_ADDR=0.0.0.0:8080 \
+    BRAGNAN_LOG_FORMAT=json
+WORKDIR /var/lib/bragnan
+USER 10001:10001
+EXPOSE 8080
+HEALTHCHECK --interval=15s --timeout=3s --start-period=30s --retries=5 \
+    CMD ["bragnan", "status", "--url", "http://127.0.0.1:8080"]
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["bragnan-api"]

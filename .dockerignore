@@ -1,0 +1,16 @@
+# Keep build contexts small and free of secrets and local data.
+.git
+.agent
+.env
+.env.*
+!.env.example
+data
+backups
+target
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+apps/web/e2e/.results
+*.log

@@ -1,0 +1,7 @@
+# Automatic HTTPS for Bragnan (`docker compose --profile tls up -d`). Set BRAGNAN_DOMAIN and
+# point its DNS at this machine; BRAGNAN_PUBLIC_URL must be https://<that domain>.
+{$BRAGNAN_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy web:3000
+}

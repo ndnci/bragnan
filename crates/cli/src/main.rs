@@ -453,8 +453,11 @@ async fn main() -> anyhow::Result<()> {
             println!("{}", bragnan_api::openapi::ApiDoc::openapi().to_pretty_json()?);
         }
         Command::Status { url } => {
-            let cfg = Config::from_env()?;
-            let base = url.unwrap_or_else(|| format!("http://{}", cfg.bind_addr));
+            // With a URL, no configuration is needed (container health checks).
+            let base = match url {
+                Some(url) => url,
+                None => format!("http://{}", Config::from_env()?.bind_addr),
+            };
             let ok = probe(&format!("{base}/readyz")).await;
             println!("{}", if ok { "ready" } else { "not ready" });
             if !ok {
