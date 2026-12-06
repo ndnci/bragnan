@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Loader, RingProgress, Select, Tooltip } from "@mantine/core";
+import { ActionIcon, Badge, Button, RingProgress, Select, Tooltip } from "@mantine/core";
 import { IconCopy, IconExternalLink, IconEye, IconEyeOff, IconPencil, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -13,7 +13,7 @@ import {
   useVaultItem,
   type VaultKind,
 } from "@/lib/api";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
 
 /** Copies text, telling the person whether it worked (the browser may refuse). */
@@ -58,7 +58,7 @@ export function ItemDetail({
     return () => clearTimeout(timer);
   }, [shown]);
 
-  if (detail.isLoading) return <Loader size="sm" aria-label={t("loading")} />;
+  if (detail.isLoading) return <PanelSkeleton />;
   if (!detail.data) return <Empty>{t("gone")}</Empty>;
   const { item, shares, candidates, history } = detail.data;
   const owner = !item.shared_with_me;

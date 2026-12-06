@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Loader, Switch, Tooltip } from "@mantine/core";
+import { ActionIcon, Badge, Button, Switch, Tooltip } from "@mantine/core";
 import { IconPlayerPlay, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,7 +15,7 @@ import { useUi } from "@/lib/store";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
 import { describeTrigger } from "./automations/describe";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** Automations (T-002): routines on a schedule, once, on an event or a signed webhook. */
 export default function AutomationsPanel() {
@@ -26,7 +26,7 @@ export default function AutomationsPanel() {
   const [creating, setCreating] = useState(false);
   const current = list.data?.find((a) => a.id === selected) ?? null;
 
-  if (!list.data) return <Loader color="accent" size="sm" />;
+  if (!list.data) return <PanelSkeleton />;
 
   if (creating || current) {
     return (

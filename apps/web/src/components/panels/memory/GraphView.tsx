@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Button, Chip, Loader, SegmentedControl } from "@mantine/core";
+import { Button, Chip, SegmentedControl, Skeleton } from "@mantine/core";
 import { IconArrowBackUp } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -197,7 +197,7 @@ export function GraphView() {
         </div>
       </Chip.Group>
       {!data || !drawn ? (
-        <Loader color="accent" size="sm" />
+        <Skeleton height={360} radius="lg" />
       ) : data.nodes.length === 0 ? (
         <Empty>{t("graph.empty")}</Empty>
       ) : (

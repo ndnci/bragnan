@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Loader } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconCircleCheck,
@@ -15,7 +15,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useDiagnostics, useHealth, useMe, type HealthCheck } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { useNotify } from "./ui";
+import { PanelSkeleton, useNotify } from "./ui";
 
 type Status = HealthCheck["status"];
 
@@ -84,7 +84,7 @@ export default function HealthPanel() {
       onError: notify.error,
     });
 
-  if (health.isPending) return <Loader size="sm" aria-label={tc("common.loading")} />;
+  if (health.isPending) return <PanelSkeleton />;
   if (health.isError) return <Alert color="red">{errorMessage(health.error, tc)}</Alert>;
 
   const report = health.data;

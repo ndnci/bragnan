@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Loader, Select, Switch, Table, TextInput } from "@mantine/core";
+import { Alert, Button, Select, Switch, Table, TextInput } from "@mantine/core";
 import { IconBell, IconBellOff, IconDeviceDesktop, IconSend, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -15,7 +15,7 @@ import {
   type NotificationSettings,
 } from "@/lib/api";
 import { currentSubscription, pushSupport, subscribe, unsubscribe, type PushSupport } from "@/lib/push";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** The kinds people can tune per channel, in the order shown. */
 const KINDS = ["task.assigned", "task.reminder", "person.birthday", "person.birthday_soon"] as const;
@@ -30,7 +30,7 @@ const fromTime = (s: string): number | null => {
 /** Your account → Notifications (T-003): this browser, devices, channels per kind, quiet hours, digest. */
 export function NotificationsSettings() {
   const view = useNotificationSettings();
-  if (!view.data) return <Loader color="accent" size="sm" />;
+  if (!view.data) return <PanelSkeleton />;
   return (
     <div className="flex flex-col gap-4">
       <ThisBrowser publicKey={view.data.push_public_key} />

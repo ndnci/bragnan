@@ -1,8 +1,9 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Indicator, Loader, Popover, Tooltip } from "@mantine/core";
+import { ActionIcon, Badge, Button, Indicator, Popover, Tooltip } from "@mantine/core";
 import { IconBell, IconChecks, IconShieldQuestion, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { ListSkeleton } from "./panels/ui";
 import { useState } from "react";
 import {
   useDecideApproval,
@@ -67,7 +68,7 @@ export function Inbox() {
         <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto p-3">
           {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={open} />}
           {!inbox.data ? (
-            <Loader color="accent" size="sm" />
+            <ListSkeleton />
           ) : inbox.data.items.length === 0 ? (
             <p className="m-0 px-1 py-2 text-xs text-muted">{t("empty")}</p>
           ) : (

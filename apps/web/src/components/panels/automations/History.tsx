@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, Table } from "@mantine/core";
+import { Badge, Button, Table } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   useAutomationRunAction,
@@ -10,7 +10,7 @@ import {
   type AutomationRun,
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 const COLORS: Record<AutomationRun["status"], string> = {
   queued: "gray",
@@ -45,7 +45,7 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
       }
     >
       {!runs.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : runs.data.length === 0 ? (
         <Empty>{t("empty")}</Empty>
       ) : (

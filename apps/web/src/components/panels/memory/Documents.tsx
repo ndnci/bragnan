@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, FileButton, Loader, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Badge, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
 import { IconDownload, IconFileText, IconListDetails, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -13,7 +13,7 @@ import {
   useSources,
   useUploadSource,
 } from "@/lib/api";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Source = Schemas["Source"];
 const ACCEPT =
@@ -65,7 +65,7 @@ export function Documents() {
         }
       >
         {!sources.data ? (
-          <Loader color="accent" size="sm" />
+          <ListSkeleton />
         ) : sources.data.length === 0 ? (
           <Empty>{t("documents.none")}</Empty>
         ) : (
@@ -160,7 +160,7 @@ function SourceRow({ source: s }: { source: Source }) {
       {open && (
         <div className="flex max-h-72 flex-col gap-2 overflow-y-auto border-t border-line pt-3">
           {!chunks.data ? (
-            <Loader color="accent" size="sm" />
+            <ListSkeleton />
           ) : (
             chunks.data.map((c) => (
               <div key={c.id} className="rounded-lg bg-bg px-3 py-2 text-xs">

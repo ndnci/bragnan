@@ -1,13 +1,13 @@
 "use client";
 
-import { Button, Loader, PasswordInput, TextInput } from "@mantine/core";
+import { Button, PasswordInput, TextInput } from "@mantine/core";
 import { passkeysSupported } from "@bragnan/sdk";
 import { IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useAddPasskey, usePasskeys, useRemovePasskey } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useNotify } from "./ui";
+import { useNotify, ListSkeleton } from "./ui";
 
 const noopSubscribe = () => () => {};
 
@@ -33,7 +33,7 @@ export function Passkeys() {
       </h3>
       <p className="m-0 text-sm text-muted">{t("intro")}</p>
       {list.isLoading ? (
-        <Loader size="sm" />
+        <ListSkeleton />
       ) : list.data?.length ? (
         <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("list")}>
           {list.data.map((p) => (

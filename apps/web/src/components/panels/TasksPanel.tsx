@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
 import { IconLayoutKanban, IconList, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -11,7 +11,7 @@ import { ListsManager } from "./tasks/ListsManager";
 import { Proposals } from "./tasks/Proposals";
 import { TaskEditor } from "./tasks/TaskEditor";
 import { TaskRows } from "./tasks/TaskRows";
-import { useNotify } from "./ui";
+import { useNotify, ListSkeleton } from "./ui";
 
 /** Tasks (T-001): inbox, lists and projects, list and board views, proposals from the agent. */
 export default function TasksPanel() {
@@ -104,7 +104,7 @@ export default function TasksPanel() {
       <QuickAdd listId={currentList} />
 
       {!tasks.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : view === "board" ? (
         <Board tasks={tasks.data} onOpen={setSelected} />
       ) : (

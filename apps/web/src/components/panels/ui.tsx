@@ -1,5 +1,6 @@
 "use client";
 
+import { Skeleton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -65,4 +66,35 @@ export function useNotify() {
         closeButtonProps: { "aria-label": tc("common.close") },
       }),
   };
+}
+
+/** Rows of a list while it loads: the same height and spacing as the rows that replace them. */
+export function ListSkeleton({ rows = 3 }: { rows?: number }) {
+  const tc = useTranslations();
+  return (
+    <div className="flex flex-col gap-2" role="status" aria-busy="true" aria-label={tc("common.loading")}>
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+          <Skeleton height={28} circle />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton height={10} width={`${60 - i * 8}%`} radius="xl" />
+            <Skeleton height={8} width={`${35 + i * 6}%`} radius="xl" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A panel (or a card of one) while its data loads: shaped like a `Card`. */
+export function PanelSkeleton({ rows = 3 }: { rows?: number }) {
+  return (
+    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-hidden="false">
+      <div className="flex flex-col gap-2">
+        <Skeleton height={14} width="30%" radius="xl" />
+        <Skeleton height={10} width="55%" radius="xl" />
+      </div>
+      <ListSkeleton rows={rows} />
+    </section>
+  );
 }

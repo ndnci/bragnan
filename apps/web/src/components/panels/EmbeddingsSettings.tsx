@@ -1,11 +1,11 @@
 "use client";
 
-import { Badge, Button, Loader, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import { Badge, Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useEmbeddingSettings, useMe, useProviders, useSetEmbeddingSettings } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { Card, useNotify } from "./ui";
+import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Draft = { mode: string; provider_id: string | null; model: string; allow_remote: boolean };
 
@@ -21,14 +21,14 @@ export function EmbeddingsSettings() {
   const errs = fieldErrors(save.error, useTranslations());
   const [draft, setDraft] = useState<Draft | null>(null);
 
-  if (!me.data) return <Loader color="accent" size="sm" />;
+  if (!me.data) return <PanelSkeleton />;
   if (!admin)
     return (
       <Card id="embeddings-title" title={t("title")} intro={t("adminOnly")}>
         <span />
       </Card>
     );
-  if (!settings.data) return <Loader color="accent" size="sm" />;
+  if (!settings.data) return <PanelSkeleton />;
   const s = settings.data;
   const d: Draft = draft ?? {
     mode: s.mode,

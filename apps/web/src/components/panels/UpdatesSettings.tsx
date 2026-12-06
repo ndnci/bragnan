@@ -1,11 +1,11 @@
 "use client";
 
-import { Alert, Button, Loader } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import { IconAlertTriangle, IconExternalLink, IconRefresh } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCheckUpdates, useUpdates, type Release } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { Card } from "./ui";
+import { Card, PanelSkeleton } from "./ui";
 
 /** Administration → Updates (H-003): what is new, and how to update safely. Nothing installs from here. */
 export function UpdatesSettings() {
@@ -15,7 +15,7 @@ export function UpdatesSettings() {
   const status = useUpdates();
   const checkNow = useCheckUpdates();
 
-  if (status.isPending) return <Loader size="sm" aria-label={tc("common.loading")} />;
+  if (status.isPending) return <PanelSkeleton />;
   if (status.isError) return <Alert color="red">{errorMessage(status.error, tc)}</Alert>;
   const s = status.data;
   const latest = s.releases[0];

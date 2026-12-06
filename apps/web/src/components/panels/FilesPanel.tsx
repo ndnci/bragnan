@@ -6,7 +6,6 @@ import {
   Breadcrumbs,
   Button,
   FileButton,
-  Loader,
   Progress,
   SegmentedControl,
   TextInput,
@@ -32,7 +31,7 @@ import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
 import { formatBytes } from "./files/format";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, useNotify, ListSkeleton } from "./ui";
 
 type View = "all" | "favorites" | "trash" | "sorting";
 
@@ -165,7 +164,7 @@ export default function FilesPanel() {
             enabled={inFolder}
           >
             {!listing ? (
-              <Loader color="accent" size="sm" />
+              <ListSkeleton />
             ) : empty ? (
               <Empty>
                 {t(

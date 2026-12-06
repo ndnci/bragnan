@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Checkbox, Loader, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { Badge, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconPlugConnected, IconTrash } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { ProfileSettings } from "./ProfileSettings";
+import { PanelSkeleton } from "./ui";
 
 type Provider = Schemas["ProviderDto"];
 type CatalogEntry = Schemas["CatalogEntryDto"];
@@ -34,7 +35,7 @@ export function ModelsSettings() {
   const providers = useProviders();
   const catalog = useProviderCatalog();
 
-  if (providers.isLoading || catalog.isLoading) return <Loader color="accent" size="sm" />;
+  if (providers.isLoading || catalog.isLoading) return <PanelSkeleton />;
   const kinds = catalog.data ?? [];
 
   return (

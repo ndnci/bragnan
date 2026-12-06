@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Badge, Button, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconDevices, IconLogout } from "@tabler/icons-react";
@@ -27,6 +27,7 @@ import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
+import { PanelSkeleton } from "./ui";
 
 const sections: Record<string, React.ComponentType> = {
   general: General,
@@ -114,7 +115,7 @@ function General() {
   const update = useUpdateMe();
   const router = useRouter();
   const { setColorScheme } = useMantineColorScheme();
-  if (!me) return <Loader size="sm" />;
+  if (!me) return <PanelSkeleton />;
   const errs = fieldErrors(update.error, t);
 
   const save = (body: Parameters<typeof update.mutate>[0], after?: () => void) =>
@@ -215,7 +216,7 @@ function ProfileForm(props: {
 
 function Agent() {
   const { data: me } = useMe();
-  if (!me) return <Loader size="sm" />;
+  if (!me) return <PanelSkeleton />;
   return <AgentForm key={me.agent?.name ?? ""} initialName={me.agent?.name ?? ""} />;
 }
 
@@ -280,7 +281,7 @@ function Sessions() {
   const { data, isLoading, error, refetch } = useSessions();
   const revoke = useRevokeSession();
   const logout = useLogout();
-  if (isLoading) return <Loader size="sm" />;
+  if (isLoading) return <PanelSkeleton />;
   if (error)
     return (
       <div className="flex items-center gap-3 text-sm">

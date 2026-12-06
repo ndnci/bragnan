@@ -1,11 +1,12 @@
 "use client";
 
-import { Badge, Loader, SegmentedControl, Switch } from "@mantine/core";
+import { Badge, SegmentedControl, Switch } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertOctagon } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { PanelSkeleton } from "./ui";
 
 type Choice = "default" | "allow" | "ask" | "deny";
 
@@ -21,7 +22,7 @@ export function PermissionsSettings() {
   const setPolicy = useSetToolPolicy();
   const haltAgent = useSetHalted("agent");
 
-  if (!tools.data) return <Loader size="sm" />;
+  if (!tools.data) return <PanelSkeleton />;
   const onError = (e: unknown) =>
     notifications.show({
       message: errorMessage(e, tc),

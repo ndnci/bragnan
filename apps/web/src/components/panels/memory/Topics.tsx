@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, Checkbox, Loader, Select, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Badge, Button, Checkbox, Select, Switch, TextInput } from "@mantine/core";
 import {
   IconArchive,
   IconArrowBackUp,
@@ -21,7 +21,7 @@ import {
   useSplitContext,
   useUpdateContext,
 } from "@/lib/api";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Context = Schemas["Context"];
 
@@ -52,7 +52,7 @@ export function Topics() {
         }
       >
         {!contexts.data ? (
-          <Loader color="accent" size="sm" />
+          <ListSkeleton />
         ) : contexts.data.length === 0 ? (
           <Empty>{t("topics.none")}</Empty>
         ) : (
@@ -216,7 +216,7 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-3">
       {!messages.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : messages.data.length === 0 ? (
         <Empty>{t("topics.noMessages")}</Empty>
       ) : (

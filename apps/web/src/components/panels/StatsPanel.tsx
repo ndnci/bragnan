@@ -1,13 +1,13 @@
 "use client";
 
-import { Alert, Button, Loader, Menu, SegmentedControl, Switch } from "@mantine/core";
+import { Alert, Button, Menu, SegmentedControl, Switch } from "@mantine/core";
 import { IconChevronDown, IconDownload, IconTable } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useExportStats, useMe, useStats, type Stats } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, useNotify, PanelSkeleton } from "./ui";
 
 const PERIODS = ["7", "30", "90", "365"] as const;
 type Metric = "cost" | "tokens" | "runs";
@@ -82,7 +82,7 @@ export default function StatsPanel() {
       </div>
 
       {stats.isPending ? (
-        <Loader size="sm" aria-label={tc("common.loading")} />
+        <PanelSkeleton rows={4} />
       ) : stats.isError ? (
         <Alert color="red">{errorMessage(stats.error, tc)}</Alert>
       ) : (

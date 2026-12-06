@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, Loader, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Badge, Button, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
 import { IconCake, IconPencil } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -16,7 +16,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Person = Schemas["Person"];
 
@@ -63,7 +63,7 @@ export function People() {
           onChange={(e) => setQ(e.currentTarget.value)}
         />
         {!people.data ? (
-          <Loader color="accent" size="sm" />
+          <ListSkeleton />
         ) : people.data.length === 0 ? (
           <Empty>{t("people.none")}</Empty>
         ) : (

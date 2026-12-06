@@ -38,7 +38,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
 
@@ -66,7 +66,7 @@ export function TaskEditor({
       </Card>
     );
   }
-  if (!task.data) return <Loader color="accent" size="sm" />;
+  if (!task.data) return <PanelSkeleton />;
   // Remount when another task opens so the form starts from its values.
   return (
     <Editor key={task.data.id + task.data.updated_at} detail={task.data} onClose={onClose} onOpen={onOpen} />

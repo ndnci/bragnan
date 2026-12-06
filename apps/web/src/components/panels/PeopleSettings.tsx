@@ -18,7 +18,7 @@ import {
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useNotify } from "./ui";
+import { PanelSkeleton, useNotify } from "./ui";
 
 const ROLES = ["admin", "member", "viewer"] as const;
 const card = "flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4";
@@ -29,7 +29,7 @@ const manages = (w: Workspace) => w.role === "owner" || w.role === "admin";
 /** People (B-012): shared workspaces, their members and roles, and invitations. */
 export function PeopleSettings() {
   const { data: me } = useMe();
-  if (!me) return <Loader size="sm" />;
+  if (!me) return <PanelSkeleton />;
   const shared = me.workspaces.filter((w) => w.kind !== "personal");
   return (
     <div className="flex flex-col gap-4">

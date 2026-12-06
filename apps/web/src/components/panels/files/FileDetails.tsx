@@ -6,7 +6,6 @@ import {
   Button,
   CopyButton,
   FileButton,
-  Loader,
   NumberInput,
   Select,
   TagsInput,
@@ -44,7 +43,7 @@ import {
   type FileEntry,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { folderPaths, formatBytes, previewKind } from "./format";
 import { FileBadges, FileIcon } from "./Rows";
 
@@ -68,7 +67,7 @@ export function FileDetails({
       </div>
     );
   }
-  if (!file.data) return <Loader color="accent" size="sm" />;
+  if (!file.data) return <PanelSkeleton />;
   const f = file.data;
   return (
     <div className="flex flex-col gap-4">
@@ -328,7 +327,7 @@ function Versions({ file: f }: { file: FileEntry }) {
       }
     >
       {!versions.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("versions.title")}>
           {versions.data.map((v) => {

@@ -6,7 +6,7 @@ import { IconArrowLeft, IconArrowsTransferDown, IconPlus, IconSearch } from "@ta
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
-import { Empty } from "./ui";
+import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
 import { ItemEditor } from "./vault/ItemEditor";
 import { Transfer } from "./vault/Transfer";
@@ -76,7 +76,7 @@ export default function VaultPanel() {
               data={["all", ...vaultKinds].map((k) => ({ value: k, label: t(`filters.${k}`) }))}
             />
             {items.isLoading ? (
-              <Loader size="sm" aria-label={t("loading")} />
+              <ListSkeleton />
             ) : list.length === 0 ? (
               <Empty>{debounced || kind !== "all" ? t("noMatch") : t("emptyList")}</Empty>
             ) : (
@@ -139,7 +139,7 @@ export default function VaultPanel() {
 
 function EditLoader({ id, onDone }: { id: string; onDone: (id: string) => void }) {
   const detail = useVaultItem(id);
-  if (!detail.data) return <Loader size="sm" />;
+  if (!detail.data) return <PanelSkeleton />;
   return <ItemEditor key={id} item={detail.data.item} onDone={onDone} onCancel={() => onDone(id)} />;
 }
 

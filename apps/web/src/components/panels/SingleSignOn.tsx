@@ -1,12 +1,12 @@
 "use client";
 
-import { Button, Loader, PasswordInput } from "@mantine/core";
+import { Button, PasswordInput } from "@mantine/core";
 import { IconLink } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useLinkIdentity, useLinkedIdentities, useOidcStatus, useUnlinkIdentity } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useNotify } from "./ui";
+import { useNotify, ListSkeleton } from "./ui";
 
 /** Accounts at the instance's sign-in provider linked to this person (B-009). */
 export function SingleSignOn() {
@@ -33,7 +33,7 @@ export function SingleSignOn() {
       </h3>
       <p className="m-0 text-sm text-muted">{t("intro", { name })}</p>
       {identities.isLoading ? (
-        <Loader size="sm" />
+        <ListSkeleton />
       ) : identities.data?.length ? (
         <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("linkedList")}>
           {identities.data.map((i) => (

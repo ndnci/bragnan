@@ -18,7 +18,10 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
 RUN BRAGNAN_API_URL="$BRAGNAN_API_URL" pnpm --filter @bragnan/web build
 
 FROM ${NODE_IMAGE}
-ENV NODE_ENV=production \
+# Read at run time too: the first render loads the signed-in person from the API.
+ARG BRAGNAN_API_URL=http://api:8080
+ENV BRAGNAN_API_URL=$BRAGNAN_API_URL \
+    NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
+import { Badge, Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
-import { Card, useNotify } from "./ui";
+import { Card, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
 
 /** Settings → Storage: how much of your space you use (S-001). */
 export function StorageSettings() {
@@ -37,7 +37,7 @@ export function StorageLocations() {
 function UsageCard() {
   const t = useTranslations("files");
   const usage = useStorageUsage();
-  if (!usage.data) return <Loader color="accent" size="sm" />;
+  if (!usage.data) return <PanelSkeleton />;
   const { used, quota, in_trash } = usage.data;
   return (
     <Card id="storage-usage" title={t("usage.title")} intro={t("usage.intro")}>
@@ -91,7 +91,7 @@ function Backends() {
     >
       {adding && <NewBackend onDone={() => setAdding(false)} />}
       {!list.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("title")}>
           {list.data.map((b) => (

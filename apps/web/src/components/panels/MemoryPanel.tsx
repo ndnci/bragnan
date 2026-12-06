@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Loader, Switch, Tabs } from "@mantine/core";
+import { Badge, Switch, Tabs } from "@mantine/core";
 import { IconBrain, IconFileText, IconHierarchy3, IconMessages, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
@@ -10,7 +10,7 @@ import { GraphView } from "./memory/GraphView";
 import { Memories } from "./memory/Memories";
 import { People } from "./memory/People";
 import { Topics } from "./memory/Topics";
-import { useNotify } from "./ui";
+import { PanelSkeleton, useNotify } from "./ui";
 
 /** Memory: what the agent knows, where it comes from, and the user's control over it (M-001…M-008). */
 export default function MemoryPanel() {
@@ -69,7 +69,7 @@ function StatusBar() {
   const status = useMemoryStatus();
   const setPrivate = useSetPrivateMode();
   const notify = useNotify();
-  if (!status.data) return <Loader color="accent" size="sm" />;
+  if (!status.data) return <PanelSkeleton />;
   const s = status.data;
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-bg px-4 py-3">

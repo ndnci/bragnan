@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  ActionIcon,
-  Badge,
-  Button,
-  Loader,
-  NumberInput,
-  Progress,
-  Select,
-  Switch,
-  TextInput,
-} from "@mantine/core";
+import { ActionIcon, Badge, Button, NumberInput, Progress, Select, Switch, TextInput } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -29,7 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
 
@@ -40,7 +30,7 @@ export function CurrencySettings() {
   const setCurrency = useSetCurrency();
   const notify = useNotify();
   const [currency, setCurrencyInput] = useState<string | null>(null);
-  if (!budgets.data) return <Loader color="accent" size="sm" />;
+  if (!budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
   return (
     <Card id="currency-title" title={t("currency")} intro={t("currencyHelp")}>
@@ -96,7 +86,7 @@ function Budgets() {
   const update = useUpdateBudget();
   const notify = useNotify();
 
-  if (!budgets.data || !me.data) return <Loader color="accent" size="sm" />;
+  if (!budgets.data || !me.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
   const admin = me.data.user.is_instance_admin;
 
@@ -340,7 +330,7 @@ function UsageTable() {
       { calls: 0, tokens: 0, cost: 0, unpriced: 0, estimated: 0 },
     );
   }, [usage.data]);
-  if (!usage.data || !budgets.data) return <Loader color="accent" size="sm" />;
+  if (!usage.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
 
   return (
@@ -431,7 +421,7 @@ function Prices() {
   const [note, setNote] = useState("");
   const errs = fieldErrors(add.error, tc);
 
-  if (!prices.data || !providers.data || !budgets.data) return <Loader color="accent" size="sm" />;
+  if (!prices.data || !providers.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
   const label = (id: string) => providers.data.find((p) => p.id === id)?.label ?? "—";
   const inMicros = input === "" ? null : toMicros(input);

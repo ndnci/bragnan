@@ -1,21 +1,12 @@
 "use client";
 
-import {
-  Alert,
-  Button,
-  CopyButton,
-  Loader,
-  PasswordInput,
-  SegmentedControl,
-  Select,
-  TextInput,
-} from "@mantine/core";
+import { Alert, Button, CopyButton, PasswordInput, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { IconCheck, IconCopy, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useApiTokens, useCreateApiToken, useRevokeApiToken } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useNotify } from "./ui";
+import { useNotify, ListSkeleton } from "./ui";
 
 const LIFETIMES = ["7", "30", "90", "180", "366"] as const;
 
@@ -70,7 +61,7 @@ export function ApiTokens() {
         </div>
       )}
       {list.isLoading ? (
-        <Loader size="sm" />
+        <ListSkeleton />
       ) : list.data?.length ? (
         <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("list")}>
           {list.data.map((k) => (

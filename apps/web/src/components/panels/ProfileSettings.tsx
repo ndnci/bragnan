@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Autocomplete, Button, Loader, Select } from "@mantine/core";
+import { ActionIcon, Autocomplete, Button, Select } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowDown, IconArrowUp, IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -13,6 +13,7 @@ import {
   useSetModelRoutes,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { PanelSkeleton } from "./ui";
 
 const PROFILES = ["economical", "balanced", "performance", "local_private"] as const;
 const MAX_MODELS = 5;
@@ -69,7 +70,7 @@ export function ProfileSettings() {
   const setRows = (f: (r: Row[]) => Row[]) => setDraft({ ...current, rows: f(rows) });
   const setLight = (l: Row | null) => setDraft({ ...current, light: l });
 
-  if (!profiles.data || !providers.data || !catalog.data) return <Loader color="accent" size="sm" />;
+  if (!profiles.data || !providers.data || !catalog.data) return <PanelSkeleton />;
 
   const isLocal = (id: string | null) => {
     const p = providers.data.find((x) => x.id === id);

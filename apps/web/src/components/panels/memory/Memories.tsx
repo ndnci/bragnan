@@ -6,7 +6,6 @@ import {
   Badge,
   Button,
   FileButton,
-  Loader,
   Modal,
   SegmentedControl,
   Select,
@@ -38,7 +37,7 @@ import {
   type MemoryFilter,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { Card, Empty, useNotify } from "../ui";
+import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Item = Schemas["MemoryItem"];
 const LAYERS = ["profile", "episodic", "semantic", "procedural"] as const;
@@ -117,7 +116,7 @@ export function Memories() {
           />
         </div>
         {!items.data ? (
-          <Loader color="accent" size="sm" />
+          <ListSkeleton />
         ) : items.data.length === 0 ? (
           <Empty>{view === "review" ? t("memories.nothingToReview") : t("memories.none")}</Empty>
         ) : (
@@ -312,7 +311,7 @@ function WhyModal({ id, onClose }: { id: string | null; onClose: () => void }) {
       closeButtonProps={{ "aria-label": tc("close") }}
     >
       {!p ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : (
         <div className="flex flex-col gap-4 text-sm">
           <p className="m-0">{p.item.content}</p>

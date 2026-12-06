@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, Progress, Select } from "@mantine/core";
+import { Badge, Button, Progress, Select } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -13,7 +13,7 @@ import {
   type StorageMigration,
 } from "@/lib/api";
 import { formatBytes } from "./files/format";
-import { Card, Empty, useNotify } from "./ui";
+import { Card, Empty, useNotify, ListSkeleton } from "./ui";
 
 const OPEN = new Set(["copying", "ready", "switched", "failed"]);
 
@@ -31,7 +31,7 @@ export function StorageMigration({ backends }: { backends: StorageBackend[] }) {
   return (
     <Card id="storage-migration" title={t("title")} intro={t("intro")}>
       {!migrations.data ? (
-        <Loader color="accent" size="sm" />
+        <ListSkeleton />
       ) : open ? (
         <Current migration={open} name={name} />
       ) : (

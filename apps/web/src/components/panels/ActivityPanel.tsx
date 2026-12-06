@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, SegmentedControl, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, TextInput } from "@mantine/core";
 import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowLeft,
@@ -31,7 +31,7 @@ import { statusColor } from "./activity/status";
 import { StepInspector } from "./activity/StepInspector";
 import { Timeline } from "./activity/Timeline";
 import { useLiveRun } from "./activity/useLiveRun";
-import { Empty, useNotify } from "./ui";
+import { Empty, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
 
 type FilterValue = ActivityFilter | "all";
 
@@ -72,7 +72,7 @@ export default function ActivityPanel() {
             }))}
           />
           {runs.isLoading ? (
-            <Loader size="sm" aria-label={t("loading")} />
+            <ListSkeleton />
           ) : list.length === 0 ? (
             <Empty>{debounced || filter !== "all" ? t("noMatch") : t("empty")}</Empty>
           ) : (
@@ -156,7 +156,7 @@ function RunDetail({ id }: { id: string }) {
   const run = graph.data?.run;
   useLiveRun(id, run ? isLive(run.status) : false);
 
-  if (graph.isLoading) return <Loader size="sm" aria-label={t("loading")} />;
+  if (graph.isLoading) return <PanelSkeleton />;
   if (!graph.data || !run) return <Empty>{t("gone")}</Empty>;
   const g = graph.data;
   const pickedSteps = g.steps.filter((s) => picked.includes(s.id));

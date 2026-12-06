@@ -1,6 +1,5 @@
 "use client";
 
-import { Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconServer2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -8,6 +7,7 @@ import { useSetHalted, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { CurrencySettings } from "./BudgetsSettings";
 import { KillSwitch } from "./PermissionsSettings";
+import { PanelSkeleton } from "./ui";
 
 /** Administration → Instance: what applies to everyone here. */
 export function InstanceSettings() {
@@ -15,7 +15,7 @@ export function InstanceSettings() {
   const tc = useTranslations();
   const tools = useTools();
   const haltInstance = useSetHalted("instance");
-  if (!tools.data) return <Loader size="sm" />;
+  if (!tools.data) return <PanelSkeleton />;
   return (
     <div className="flex flex-col gap-4">
       <KillSwitch

@@ -29,7 +29,8 @@ const config: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // The API sets its own headers (framing of file previews and app interfaces included).
+    return [{ source: "/((?!api/).*)", headers: securityHeaders }];
   },
 };
 
