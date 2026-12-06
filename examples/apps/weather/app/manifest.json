@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "org.bragnan.examples.weather",
+  "version": "1.0.0",
+  "api": "^1",
+  "name": { "en": "Weather", "fr": "Météo", "de": "Wetter", "es": "Tiempo", "it": "Meteo" },
+  "description": {
+    "en": "Daily forecasts for any place, up to a week ahead. Weather data by Open-Meteo.com (CC BY 4.0).",
+    "fr": "Prévisions jour par jour pour n'importe quel lieu, jusqu'à une semaine. Données météo d'Open-Meteo.com (CC BY 4.0)."
+  },
+  "author": { "name": "Bragnan examples" },
+  "license": "Apache-2.0",
+  "icon": "icon.svg",
+  "permissions": {
+    "network": ["geocoding-api.open-meteo.com", "api.open-meteo.com"]
+  },
+  "limits": { "memory_mb": 32, "timeout_ms": 15000, "fuel": 2000000000 },
+  "module": "app.wasm",
+  "tools": [
+    {
+      "name": "forecast",
+      "title": { "en": "Weather forecast", "fr": "Prévisions météo" },
+      "description": "Daily weather forecast for a place: conditions, minimum and maximum temperature (°C) and chance of rain, for 1 to 7 days starting today.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "description": "City, town or region, e.g. \"Lyon\" or \"Saint-Malo\""
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7,
+            "description": "Number of days (default 3)"
+          }
+        },
+        "required": ["place"],
+        "additionalProperties": false
+      },
+      "effect": "read"
+    }
+  ]
+}

@@ -40,3 +40,10 @@ test-results/
 .vscode/*
 !.vscode/extensions.json
 apps/web/e2e/.results/
+
+# Example apps: build outputs
+examples/apps/target/
+examples/apps/dist/
+examples/apps/*/app/app.wasm
+examples/apps/*/app/ui/bragnan-app.js
+sdk/rust/target/

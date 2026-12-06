@@ -23,3 +23,7 @@ fmt-check: ## Verify formatting without changing files
 lint: ## Clippy (deny warnings) + ESLint
 	@$(CARGO) clippy --workspace --all-targets --locked -- -D warnings
 	@if [ -f pnpm-lock.yaml ]; then pnpm -r lint; fi
+
+.PHONY: apps-examples
+apps-examples: ## Build and package the example apps (examples/apps/dist)
+	@scripts/build-example-apps.sh

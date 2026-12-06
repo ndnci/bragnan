@@ -1,0 +1,128 @@
+# Writing Bragnan apps
+
+An app adds tools the assistant can use, and optionally a small interface. It runs as a
+WebAssembly module in a sandbox: no files, no shell, no network except the hosts it declares, no
+access to the main database, the vault, memory or other apps. Each person installs apps for
+themselves and approves what each one may do.
+
+Design and security model: [ADR-0018](../architecture/adr/0018-apps.md).
+
+| Page                         | What it covers                                                |
+| ---------------------------- | ------------------------------------------------------------- |
+| This guide                   | Your first app, testing, packaging, signing, installing       |
+| [Manifest](manifest.md)      | Every field of `manifest.json` and the limits                 |
+| [Host ABI](abi.md)           | The WebAssembly interface, for languages other than Rust      |
+| [Interfaces](interfaces.md)  | Pages shown inside Bragnan and the `bragnan-app.js` bridge    |
+
+## Start from an example
+
+[`examples/apps`](../../examples/apps) holds two complete apps written with the Rust SDK
+([`sdk/rust`](../../sdk/rust)):
+
+- **weather**: one read-only tool calling a public HTTPS API (network permission).
+- **habits**: three tools on the app's own SQLite database, migrations and an interface.
+
+Copy one, change the `id` in `app/manifest.json` (a reverse domain you control, such as
+`org.example.recipes`) and rename the crate.
+
+```text
+my-app/
+├── Cargo.toml          # crate-type = ["cdylib", "rlib"], depends on bragnan-app
+├── src/lib.rs          # the tools
+└── app/                # what goes in the package
+    ├── manifest.json
+    ├── icon.svg
+    ├── migrations/     # optional, with storage
+    └── ui/index.html   # optional interface
+```
+
+## Write a tool
+
+A tool is a function taking its decoded arguments and returning an [`Output`] (what the model
+reads, plus a one-line summary people see in Activity) or an `Error`:
+
+```rust
+use bragnan_app::{Error, Output, export, http};
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Args {
+    word: String,
+}
+
+fn define(args: Args) -> Result<Output, Error> {
+    if args.word.trim().is_empty() {
+        return Err(Error::invalid("give a word")); // the model may retry with better arguments
+    }
+    let url = format!("https://api.example.org/define/{}", http::encode(&args.word));
+    let body: serde_json::Value = http::get(url).send()?.json()?;
+    Ok(Output::json(body, format!("Definition of {}", args.word)))
+}
+
+export! {
+    "define" => define,
+}
+```
+
+Declare the same tool in the manifest with a JSON Schema of its arguments and its effect
+(`read`, `write` or `external`). Agents see it as `app_<last part of the id>_<name>`; for
+`org.example.dictionary` that is `app_dictionary_define`.
+
+- **`http`** reaches only the hosts in `permissions.network`, over HTTPS, without following
+  redirects; private and local addresses are always refused.
+- **Secrets** (API keys) are declared in `permissions.secrets` and filled in by the person in
+  Bragnan. Your code never sees them: write `http::secret("token")` where the value goes in a
+  header and the host substitutes it, then redacts it from the response.
+- **`db`** is the app's own SQLite database (`permissions.storage`). Create tables in
+  `migrations`; each file runs once, in order, on install and update. Never edit a shipped
+  migration: add a new one.
+- **`notify`** sends a notification to the person running the app (`permissions.notifications`).
+- **`log`** writes developer logs, never shown to the model.
+
+## Test natively
+
+Outside WebAssembly, host calls go to a mock you set per test, so `cargo test` needs no Bragnan:
+
+```rust
+bragnan_app::testing::mock(|req| match req["op"].as_str() {
+    Some("http") => Ok(json!({"status": 200, "headers": [], "body": "{\"text\": \"…\"}"})),
+    _ => Err("not in this test".into()),
+});
+let out = call_tool("define", json!({"word": "sloop"}));
+assert_eq!(out["summary"], "Definition of sloop");
+```
+
+## Build and package
+
+```sh
+rustup target add wasm32-unknown-unknown       # once
+cargo build --release --target wasm32-unknown-unknown
+cp target/wasm32-unknown-unknown/release/my_app.wasm app/app.wasm
+bragnan app validate app                        # checks the manifest and files
+bragnan app package app --out my-app.bragnan    # unsigned
+```
+
+`make apps-examples` does this for the examples (`examples/apps/dist`).
+
+## Sign
+
+Instances only install signed packages unless their admin sets `BRAGNAN_APPS_ALLOW_UNSIGNED=true`
+(meant for development). Signing proves who published the package and that nobody changed it.
+
+```sh
+bragnan app keygen --out publisher.key          # keep this file private; prints the public key
+bragnan app package app --out my-app.bragnan --key publisher.key
+```
+
+Admins trust a publisher by adding its public key to `BRAGNAN_APP_PUBLISHER_KEYS`. Publishing
+to a registry also needs `bragnan app validate app --publish` to pass (a screenshot and a
+homepage or author link).
+
+## Install
+
+An admin adds the package (Settings → Apps, or `bragnan app add my-app.bragnan --admin <email>`).
+Then each person installs it for themselves, after reviewing what it may do. An update that asks
+for more (a new host, a secret, a write tool) waits until the person accepts it; they can roll
+back to the previous version, and admins can block an app, a version or a publisher at any time.
+
+[`Output`]: ../../sdk/rust/src/lib.rs

@@ -1,4 +1,6 @@
 [toolchain]
 channel = "1.100.1"
 components = ["rustfmt", "clippy"]
+# Apps (examples/apps, sdk/rust) compile to WebAssembly.
+targets = ["wasm32-unknown-unknown"]
 profile = "minimal"

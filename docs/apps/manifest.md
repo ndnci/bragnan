@@ -1,0 +1,100 @@
+# App manifest reference
+
+`manifest.json` sits at the root of the package. Unknown fields are refused, so a typo is an
+error rather than a silent no-op. Localized texts are objects keyed by language (`en`, `fr`,
+`de`, `es`, `it`…); `en` is required and used when the reader's language is missing.
+
+```json
+{
+  "schema": 1,
+  "id": "org.example.weather",
+  "version": "1.2.0",
+  "api": "^1",
+  "name": { "en": "Weather", "fr": "Météo" },
+  "description": { "en": "Forecasts for any place." },
+  "author": { "name": "Example", "url": "https://example.org" },
+  "license": "Apache-2.0",
+  "homepage": "https://example.org/weather",
+  "icon": "icon.svg",
+  "permissions": {
+    "network": ["api.example.org"],
+    "storage": { "max_mb": 10 },
+    "secrets": [{ "name": "token", "label": { "en": "API token" } }],
+    "notifications": true
+  },
+  "limits": { "memory_mb": 64, "timeout_ms": 10000, "fuel": 2000000000 },
+  "module": "app.wasm",
+  "tools": [],
+  "ui": { "entry": "ui/index.html" },
+  "migrations": ["migrations/0001_init.sql"],
+  "screenshots": ["screenshots/forecast.png"]
+}
+```
+
+## Fields
+
+| Field          | Required        | Meaning                                                                                  |
+| -------------- | --------------- | ---------------------------------------------------------------------------------------- |
+| `schema`       | yes             | Always `1`.                                                                              |
+| `id`           | yes             | Reverse domain, 2 to 8 labels of `a-z`, `0-9`, `-`. Never changes between versions.      |
+| `version`      | yes             | Semantic version. Each package of an app has a distinct version.                         |
+| `api`          | yes             | Host API versions the app supports, as a semver range. The current host API is `1.0.0`.  |
+| `name`         | yes             | Localized name.                                                                          |
+| `description`  | yes             | Localized description shown in the catalog.                                              |
+| `author`       | yes             | `name`, and an optional `url`.                                                           |
+| `license`      | yes             | SPDX identifier.                                                                         |
+| `homepage`     | to publish      | Project page (or `author.url`).                                                          |
+| `icon`         | no              | SVG or PNG in the package.                                                               |
+| `permissions`  | no              | What the app may reach (below). Everything is off by default.                            |
+| `limits`       | no              | Per-call resources (below).                                                              |
+| `module`       | with tools      | The WebAssembly module.                                                                  |
+| `tools`        | no              | Up to 32 tools (below).                                                                  |
+| `ui`           | no              | `entry`: an HTML page shown in a sandboxed frame. See [Interfaces](interfaces.md).        |
+| `migrations`   | no              | SQL files run once each, in order, against the app's database. Needs `storage`.         |
+| `screenshots`  | to publish      | Images of the app at work.                                                               |
+
+## Permissions
+
+| Permission      | Shape                                    | What it allows                                                     |
+| --------------- | ---------------------------------------- | ------------------------------------------------------------------ |
+| `network`       | up to 16 hosts, `api.example.org` or `*.example.org` | HTTPS requests to those hosts only.                    |
+| `storage`       | `{ "max_mb": n }`, at most 1024          | A private SQLite database, per person, capped at that size.        |
+| `secrets`       | up to 8 `{ name, label }`                | Values the person enters in Bragnan, substituted into headers.     |
+| `notifications` | `true`                                   | Up to 3 notifications per call, to the person running the app.     |
+
+People review these as a list (`network:api.example.org`, `storage:10`, `secret:token`,
+`notifications`, plus `tool:<name>:write` and `tool:<name>:external` for tools that change things).
+An update that adds any entry needs their approval again; lowering storage does not.
+
+## Tools
+
+| Field         | Meaning                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| `name`        | `a-z`, `0-9`, `_`, up to 32 characters. Agents see `app_<last id label>_<name>`.            |
+| `title`       | Localized label shown to people.                                                            |
+| `description` | For the model: what the tool does and when to use it. English.                             |
+| `parameters`  | JSON Schema of the arguments (an object schema). Arguments are validated before the call.  |
+| `effect`      | `read` (looks things up), `write` (changes the app's data), `external` (acts outside).     |
+| `risk`        | `low` (default), `sensitive` or `critical`. `external` tools are at least `sensitive`.     |
+
+The person's tool policies apply to app tools like any other: sensitive and critical tools ask
+for approval before running unless the person allowed them.
+
+## Limits
+
+| Limit        | Default         | Ceiling  |
+| ------------ | --------------- | -------- |
+| `memory_mb`  | 64              | 256      |
+| `timeout_ms` | 10 000          | 60 000   |
+| `fuel`       | 2 000 000 000   | —        |
+
+Per call, an app may also make at most 20 HTTP requests (2 MB per response body), send 3
+notifications and write 100 log lines; tool results are capped at 256 KB.
+
+## Package
+
+A package (`.bragnan`) is a zip of the app folder plus `META/index.json` (the SHA-256 and size of
+every file) and, when signed, `META/signature.json` (an Ed25519 signature of the index). Limits:
+50 MB compressed, 100 MB unpacked, 20 MB and 500 files at most. Allowed files: `json`, `wasm`,
+`html`, `js`, `mjs`, `css`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `sql`, `md`, `txt`, `woff2`,
+`LICENSE` and `NOTICE`. `bragnan app package` builds it; never assemble one by hand.

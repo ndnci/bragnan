@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Habits</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #1c1b19;
+        --muted: #6b6862;
+        --line: #e4e1db;
+        --done: #3f7d58;
+        --empty: #ecebe7;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      [data-theme="dark"] {
+        --bg: #1b1a18;
+        --fg: #ecebe7;
+        --muted: #a29f98;
+        --line: #34322e;
+        --done: #6fbf8b;
+        --empty: #2b2a27;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      input {
+        flex: 1;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--fg);
+        font: inherit;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--fg);
+        font: inherit;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      .name {
+        flex: 1;
+        min-width: 0;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .days {
+        display: flex;
+        gap: 4px;
+      }
+      .days span {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+        background: var(--empty);
+      }
+      .days span.on {
+        background: var(--done);
+      }
+      .empty,
+      .error {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <form id="add">
+      <input id="habit" maxlength="60" autocomplete="off" required />
+      <button type="submit" id="add-label"></button>
+    </form>
+    <p class="error" id="error" hidden></p>
+    <ul id="list"></ul>
+    <script src="bragnan-app.js"></script>
+    <script>
+      "use strict";
+      const TEXT = {
+        en: {
+          placeholder: "New habit, e.g. Read 20 minutes",
+          add: "Add",
+          done: "Done today",
+          check: "Check off",
+          empty: "No habits yet. Add one above, or ask Bragnan.",
+          streak: (n, t) => `Streak ${n} · ${t} in total`,
+        },
+        fr: {
+          placeholder: "Nouvelle habitude, ex. Lire 20 minutes",
+          add: "Ajouter",
+          done: "Fait aujourd'hui",
+          check: "Cocher",
+          empty: "Aucune habitude pour l'instant. Ajoutez-en une ci-dessus, ou demandez à Bragnan.",
+          streak: (n, t) => `Série ${n} · ${t} au total`,
+        },
+      };
+      let t = TEXT.en;
+      const $ = (id) => document.getElementById(id);
+
+      function showError(e) {
+        $("error").textContent = e.message;
+        $("error").hidden = false;
+        bragnan.resize();
+      }
+
+      async function refresh() {
+        const out = await bragnan.call("habit_summary", {});
+        const { habits } = JSON.parse(out.content);
+        const list = $("list");
+        list.replaceChildren();
+        if (habits.length === 0) {
+          const p = document.createElement("li");
+          p.className = "empty";
+          p.textContent = t.empty;
+          list.append(p);
+        }
+        for (const h of habits) {
+          const li = document.createElement("li");
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = h.habit;
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = t.streak(h.streak, h.total);
+          name.append(meta);
+          const days = document.createElement("div");
+          days.className = "days";
+          days.setAttribute("aria-hidden", "true");
+          for (const d of h.last_7_days) {
+            const s = document.createElement("span");
+            if (d) s.className = "on";
+            days.append(s);
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = h.done_today ? t.done : t.check;
+          btn.disabled = h.done_today;
+          btn.addEventListener("click", () => log(h.habit));
+          li.append(name, days, btn);
+          list.append(li);
+        }
+        bragnan.resize();
+      }
+
+      async function log(habit) {
+        $("error").hidden = true;
+        try {
+          await bragnan.call("log_habit", { habit });
+          await refresh();
+        } catch (e) {
+          showError(e);
+        }
+      }
+
+      $("add").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const habit = $("habit").value.trim();
+        if (!habit) return;
+        $("habit").value = "";
+        log(habit);
+      });
+
+      bragnan.ready().then((ctx) => {
+        t = TEXT[ctx.locale.split("-")[0]] || TEXT.en;
+        $("habit").placeholder = t.placeholder;
+        $("add-label").textContent = t.add;
+        refresh().catch(showError);
+      });
+    </script>
+  </body>
+</html>

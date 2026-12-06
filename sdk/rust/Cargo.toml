@@ -1,0 +1,16 @@
+[package]
+name = "bragnan-app"
+description = "Write Bragnan apps in Rust: tools, HTTP, storage and notifications through the host broker."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[lints.rust]
+# The WebAssembly ABI (exports, raw memory handover) needs a few unsafe blocks, all in `abi`.
+unsafe_op_in_unsafe_fn = "deny"
