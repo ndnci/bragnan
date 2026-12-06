@@ -989,7 +989,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page).toHaveURL(/\/login$/);
   await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   const step = page.getByRole("form", { name: "Two-step sign-in" });
   await expect(step).toBeVisible();
   await page.screenshot({ path: "e2e/.results/two-factor-login.png" });
@@ -1067,7 +1067,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await expect(page.getByRole("heading", { name: "Test identity provider" })).toBeVisible();
   await page.getByRole("textbox", { name: "Subject" }).fill("ada-at-test-id");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
 
   // Back in Bragnan, on Your account → Security, with the account listed.
   await expect(page.getByText("Account linked. You can now sign in with it.")).toBeVisible();
@@ -1088,7 +1088,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await page.getByRole("link", { name: "Continue with Test ID" }).click();
   await page.getByRole("textbox", { name: "Subject" }).fill("ada-at-test-id");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 
   // Someone the instance does not know is told how to get in.
@@ -1098,10 +1098,62 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await stranger.getByRole("link", { name: "Continue with Test ID" }).click();
   await stranger.getByRole("textbox", { name: "Subject" }).fill("stranger");
   await stranger.getByRole("textbox", { name: "Email" }).fill("stranger@example.test");
-  await stranger.getByRole("button", { name: "Sign in" }).click();
+  await stranger.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(stranger.getByText(/No account here is linked to that sign-in/)).toBeVisible();
   await expect(stranger).toHaveURL(/\/login$/);
   await other.close();
+});
+
+test("passkeys: add one with the device, sign in with it alone, then remove it", async () => {
+  // Chrome's virtual authenticator stands in for a fingerprint reader that always says yes.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("WebAuthn.enable");
+  const { authenticatorId } = await cdp.send("WebAuthn.addVirtualAuthenticator", {
+    options: {
+      protocol: "ctap2",
+      transport: "internal",
+      hasResidentKey: true,
+      hasUserVerification: true,
+      isUserVerified: true,
+      automaticPresenceSimulation: true,
+    },
+  });
+
+  await openAccount("Your account");
+  await page.getByRole("tab", { name: "Security" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("No passkeys yet.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Add a passkey" }).click();
+  const form = dialog.getByRole("form", { name: "Add a passkey" });
+  await form.getByRole("textbox", { name: "Name" }).fill("Laptop");
+  await form.getByRole("textbox", { name: "Your Bragnan password" }).fill(password);
+  await form.getByRole("button", { name: "Create passkey" }).click();
+  await expect(page.getByText("Passkey added.")).toBeVisible();
+  const list = dialog.getByRole("list", { name: "Your passkeys" });
+  await expect(list).toContainText("Laptop");
+  await expect(list).toContainText("on one device");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/passkeys.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // Sign out, then back in with no email and no password.
+  await page.getByRole("tab", { name: "Devices" }).click();
+  await page.getByRole("button", { name: "Sign out of this device" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.getByRole("button", { name: "Sign in with a passkey" }).click();
+  await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
+
+  // Removed, it no longer opens the door.
+  await openAccount("Your account");
+  await page.getByRole("tab", { name: "Security" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Remove passkey Laptop" }).click();
+  await expect(page.getByRole("dialog").getByText("No passkeys yet.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await cdp.send("WebAuthn.removeVirtualAuthenticator", { authenticatorId });
+  await cdp.detach();
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
@@ -1264,12 +1316,12 @@ test("logout then login again", async () => {
   await expect(page).toHaveURL(/\/login$/);
   await page.getByRole("textbox", { name: "E-mail", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Mot de passe", exact: true }).fill("wrong password here");
-  await page.getByRole("button", { name: "Se connecter" }).click();
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   // Next's route announcer is also role=alert: target the form error by its text.
   await expect(
     page.getByRole("alert").filter({ hasText: "E-mail ou mot de passe incorrect." }),
   ).toBeVisible();
   await page.getByRole("textbox", { name: "Mot de passe", exact: true }).fill(password);
-  await page.getByRole("button", { name: "Se connecter" }).click();
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByRole("heading", { name: /À quoi pensez-vous, Ada/ })).toBeVisible();
 });

@@ -8,6 +8,7 @@ pub mod invitations;
 pub mod mfa;
 pub mod oidc;
 pub mod pairing;
+pub mod passkeys;
 pub mod password;
 pub mod profile;
 pub mod session;

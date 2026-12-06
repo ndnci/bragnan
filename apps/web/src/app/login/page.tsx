@@ -1,7 +1,8 @@
 "use client";
 
 import { Alert, Button, Divider, PasswordInput, TextInput } from "@mantine/core";
-import { ApiError, unwrap } from "@bragnan/sdk";
+import { ApiError, getPasskey, passkeysSupported, unwrap } from "@bragnan/sdk";
+import { IconKey } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -38,6 +39,7 @@ export default function LoginPage() {
   const qc = useQueryClient();
   const status = useSetupStatus();
   const oidc = useOidcStatus();
+  const passkeys = useSyncExternalStore(noopSubscribe, passkeysSupported, () => false);
   const fragment = useSyncExternalStore(noopSubscribe, readFragment, () => EMPTY);
   // What came back from the provider counts until the person does something else.
   const [fragmentUsed, setFragmentUsed] = useState(false);
@@ -95,6 +97,26 @@ export default function LoginPage() {
       } else {
         setMessage(errorMessage(err, t));
       }
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const withPasskey = async () => {
+    forgetFragment();
+    setPending(true);
+    setMessage(null);
+    try {
+      const options = await unwrap(api.POST("/api/v1/auth/passkey/options", { body: { client: "web" } }));
+      const credential = await getPasskey(options as Record<string, unknown>);
+      await unwrap(api.POST("/api/v1/auth/passkey", { body: { credential } }));
+      await signedIn();
+    } catch (err) {
+      // Closing the browser's dialog is not an error worth showing.
+      if (err instanceof DOMException && err.name === "NotAllowedError") return;
+      setMessage(
+        err instanceof ApiError && err.status === 401 ? t("login.passkeyRefused") : errorMessage(err, t),
+      );
     } finally {
       setPending(false);
     }
@@ -211,13 +233,28 @@ export default function LoginPage() {
           {t("login.submit")}
         </Button>
       </form>
-      {oidc.data?.enabled && (
+      {(passkeys || oidc.data?.enabled) && (
         <>
           <Divider my="md" label={t("login.or")} labelPosition="center" />
-          {/* A full navigation: the provider's page, then back through the API. */}
-          <Button component="a" href="/api/v1/auth/oidc/start" variant="default" fullWidth>
-            {t("login.continueWith", { name: oidc.data.name ?? "" })}
-          </Button>
+          <div className="flex flex-col gap-2">
+            {passkeys && (
+              <Button
+                variant="default"
+                fullWidth
+                loading={pending}
+                leftSection={<IconKey size={16} aria-hidden="true" />}
+                onClick={() => void withPasskey()}
+              >
+                {t("login.withPasskey")}
+              </Button>
+            )}
+            {oidc.data?.enabled && (
+              // A full navigation: the provider's page, then back through the API.
+              <Button component="a" href="/api/v1/auth/oidc/start" variant="default" fullWidth>
+                {t("login.continueWith", { name: oidc.data.name ?? "" })}
+              </Button>
+            )}
+          </div>
         </>
       )}
     </AuthShell>

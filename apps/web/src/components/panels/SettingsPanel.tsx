@@ -21,6 +21,7 @@ import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { SecuritySettings } from "./SecuritySettings";
+import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
@@ -98,6 +99,7 @@ function Security() {
   return (
     <div className="flex flex-col gap-4">
       <SecuritySettings />
+      <Passkeys />
       <SingleSignOn />
     </div>
   );

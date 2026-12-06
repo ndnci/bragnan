@@ -11,6 +11,7 @@ pub mod memory;
 pub mod notifications;
 pub mod oidc;
 pub mod pairing;
+pub mod passkeys;
 pub mod providers;
 pub mod runs;
 pub mod setup;

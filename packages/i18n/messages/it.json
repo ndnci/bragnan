@@ -151,7 +151,9 @@
     "continueWith": "Continua con {name}",
     "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Accedi con la password, poi collegalo in Il tuo account, Sicurezza. Le nuove persone hanno bisogno di un invito.",
     "oidcFailed": "L’accesso con il fornitore non ha funzionato. Riprova.",
-    "or": "oppure"
+    "or": "oppure",
+    "withPasskey": "Accedi con una passkey",
+    "passkeyRefused": "Questa passkey non è registrata qui oppure è stata rimossa."
   },
   "settings": {
     "tabs": {
@@ -1881,5 +1883,27 @@
   },
   "admin": {
     "onlyAdmins": "Solo gli amministratori possono modificarlo."
+  },
+  "passkeys": {
+    "title": "Passkey",
+    "intro": "Accedi con impronta, volto o PIN del dispositivo invece della password. Una passkey funziona solo su questo sito e non può essere rubata con il phishing.",
+    "list": "Le tue passkey",
+    "none": "Nessuna passkey per ora.",
+    "synced": "sincronizzata tra i dispositivi",
+    "thisDevice": "su un solo dispositivo",
+    "addedOn": "aggiunta il {date}",
+    "lastUsed": "usata il {date}",
+    "remove": "Rimuovi",
+    "removeNamed": "Rimuovi la passkey {name}",
+    "removed": "Passkey rimossa.",
+    "add": "Aggiungi una passkey",
+    "name": "Nome",
+    "nameHelp": "Per distinguere le passkey, ad esempio “Telefono” o “Portatile”.",
+    "password": "La tua password di Bragnan",
+    "passwordHelp": "Poi il browser ti chiederà di confermare con il dispositivo.",
+    "create": "Crea passkey",
+    "added": "Passkey aggiunta.",
+    "cancelled": "La passkey non è stata creata: la finestra del browser è stata chiusa o è scaduta.",
+    "unsupported": "Questo browser non supporta le passkey."
   }
 }

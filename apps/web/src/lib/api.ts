@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, createBragnanClient, unwrap, type Schemas } from "@bragnan/sdk";
+import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
@@ -549,6 +549,35 @@ export function useUnlinkIdentity() {
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/me/identities/{id}", { params: { path: { id } } })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: oidcKeys.identities }),
+  });
+}
+
+// ── Passkeys (B-010) ─────────────────────────────────────────────────────────
+
+export const passkeyKeys = { list: ["passkeys"] as const };
+
+export function usePasskeys() {
+  return useQuery({ queryKey: passkeyKeys.list, queryFn: () => unwrap(api.GET("/api/v1/me/passkeys")) });
+}
+
+/** Asks for the password, lets the browser create the passkey, then saves it. */
+export function useAddPasskey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ password, name }: { password: string; name: string }) => {
+      const options = await unwrap(api.POST("/api/v1/me/passkeys/options", { body: { password } }));
+      const credential = await createPasskey(options as Record<string, unknown>);
+      return unwrap(api.POST("/api/v1/me/passkeys", { body: { name: name.trim() || null, credential } }));
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: passkeyKeys.list }),
+  });
+}
+
+export function useRemovePasskey() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/passkeys/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: passkeyKeys.list }),
   });
 }
 

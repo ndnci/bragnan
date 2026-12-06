@@ -52,3 +52,4 @@ anyhow.workspace = true
 http-body-util = "0.1"
 aws-lc-rs.workspace = true
 url.workspace = true
+ciborium.workspace = true

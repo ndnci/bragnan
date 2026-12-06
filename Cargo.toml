@@ -68,6 +68,7 @@ argon2 = "0.6"
 sha2 = "0.11"
 getrandom = "0.3"
 base64 = "0.22"
+ciborium = "0.2"
 aws-lc-rs = "1.19"
 lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "hostname", "tokio1-rustls", "aws-lc-rs", "rustls-platform-verifier"] }
 subtle = "2.6"

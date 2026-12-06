@@ -97,6 +97,25 @@ same flow and are recorded when they land.
 - **The outcome** travels back in the URL fragment of a redirect (`/login#challenge=…`,
   `/login#oidc=no_account`), never in a query string, and the page removes it from the address bar.
 
+### Passkeys (WebAuthn)
+- **No extra library**: `webauthn-rs` needs OpenSSL, so the ceremonies are checked in
+  `bragnan-identity` with `aws-lc-rs` (already used for signing) and `ciborium` for CBOR. The
+  relying party is the host of `BRAGNAN_PUBLIC_URL` and the only accepted origin is that URL.
+- **Adding one** asks for the account password again, then the browser creates a discoverable
+  credential with user verification required and no attestation (`"none"`: Bragnan does not
+  vet authenticator makers). Keys are ES256, Ed25519 or RS256 (2048 bits and up); at most 20 per
+  person; existing ones are excluded so the same device is not added twice.
+- **Signing in** needs no email: the browser offers the passkeys it holds for the site. The
+  server checks the challenge (stored hashed, single use, 5 minutes), the type, origin and
+  `crossOrigin` of the client data, the relying party hash, user presence and verification flags,
+  the signature over the authenticator data and the client data hash, and the user handle. A
+  signature counter that does not move forward is refused (the key may have been copied);
+  synced passkeys that always report 0 keep working. Disabled accounts are refused.
+- **Second factor**: a passkey with user verification is already two factors (the device, and the
+  fingerprint, face or PIN that unlocks it), so the authenticator-app code is not asked after it.
+- Passkeys are listed and removed from Your account → Security; every step is audited
+  (`auth.passkey.*`). Public keys are not secrets; nothing else is stored.
+
 ### Invitations and shared workspaces
 - **Who invites**: owners and admins of a shared (family or team) workspace invite into it with
   the `admin`, `member` or `viewer` role; only instance administrators invite someone with no
@@ -123,5 +142,5 @@ same flow and are recorded when they land.
   audited as `auth.mfa.reset`.
 - The TOTP seed is decryptable by the server (it must check codes); this is the same trust model
   as the vault and is not described as zero-knowledge.
-- Every sign-in path (password, OIDC, passkeys) ends in the same session issuance, so the second
-  factor and the audit trail stay in one place.
+- Every sign-in path (password, OIDC, passkeys) ends in the same session issuance and audit trail.
+  The authenticator-app code is asked after a password or a provider, not after a passkey.

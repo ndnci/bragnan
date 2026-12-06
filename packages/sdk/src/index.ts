@@ -83,3 +83,4 @@ export async function unwrap<T>(
 }
 
 export * from "./pairing";
+export * from "./passkeys";

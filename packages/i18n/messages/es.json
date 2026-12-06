@@ -151,7 +151,9 @@
     "continueWith": "Continuar con {name}",
     "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Inicia sesión con tu contraseña y vincúlalo en Tu cuenta, Seguridad. Las personas nuevas necesitan una invitación.",
     "oidcFailed": "El inicio de sesión con el proveedor no funcionó. Inténtalo de nuevo.",
-    "or": "o"
+    "or": "o",
+    "withPasskey": "Iniciar sesión con una llave de acceso",
+    "passkeyRefused": "Esa llave de acceso no está registrada aquí o se eliminó."
   },
   "settings": {
     "tabs": {
@@ -1881,5 +1883,27 @@
   },
   "admin": {
     "onlyAdmins": "Solo los administradores pueden cambiar esto."
+  },
+  "passkeys": {
+    "title": "Llaves de acceso",
+    "intro": "Inicia sesión con tu huella, tu cara o el PIN del dispositivo en lugar de la contraseña. Una llave de acceso solo funciona en este sitio y no se puede suplantar.",
+    "list": "Tus llaves de acceso",
+    "none": "Aún no hay llaves de acceso.",
+    "synced": "sincronizada entre dispositivos",
+    "thisDevice": "en un dispositivo",
+    "addedOn": "añadida el {date}",
+    "lastUsed": "usada el {date}",
+    "remove": "Eliminar",
+    "removeNamed": "Eliminar la llave de acceso {name}",
+    "removed": "Llave de acceso eliminada.",
+    "add": "Añadir una llave de acceso",
+    "name": "Nombre",
+    "nameHelp": "Para distinguir tus llaves, como «Teléfono» o «Portátil».",
+    "password": "Tu contraseña de Bragnan",
+    "passwordHelp": "Después tu navegador te pedirá confirmar con tu dispositivo.",
+    "create": "Crear llave de acceso",
+    "added": "Llave de acceso añadida.",
+    "cancelled": "No se creó la llave de acceso: la ventana del navegador se cerró o caducó.",
+    "unsupported": "Este navegador no admite llaves de acceso."
   }
 }

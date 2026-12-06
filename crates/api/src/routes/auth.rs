@@ -51,14 +51,14 @@ pub struct LoginResponse {
     pub refresh_token: Option<String>,
 }
 
-fn ttls(state: &AppState) -> session::SessionTtls {
+pub(crate) fn ttls(state: &AppState) -> session::SessionTtls {
     session::SessionTtls {
         web: state.cfg.session_ttl,
         device: state.cfg.device_ttl,
     }
 }
 
-fn parse_kind(client: Option<&str>) -> Result<SessionKind, Error> {
+pub(crate) fn parse_kind(client: Option<&str>) -> Result<SessionKind, Error> {
     Ok(match client.unwrap_or("web") {
         "web" => SessionKind::Web,
         "mobile" => SessionKind::Mobile,
@@ -69,7 +69,7 @@ fn parse_kind(client: Option<&str>) -> Result<SessionKind, Error> {
 }
 
 /// Cookies for the web, a bearer token in the body for other clients.
-fn signed_in(
+pub(crate) fn signed_in(
     state: &AppState,
     jar: CookieJar,
     kind: SessionKind,

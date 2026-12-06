@@ -151,7 +151,9 @@
     "continueWith": "Continue with {name}",
     "oidcNoAccount": "No account here is linked to that sign-in. Sign in with your password, then link it in Your account, Security. New people need an invitation.",
     "oidcFailed": "Signing in with the provider did not work. Try again.",
-    "or": "or"
+    "or": "or",
+    "withPasskey": "Sign in with a passkey",
+    "passkeyRefused": "That passkey is not registered here, or it was removed."
   },
   "settings": {
     "tabs": {
@@ -1881,5 +1883,27 @@
   },
   "admin": {
     "onlyAdmins": "Only administrators can change these."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "intro": "Sign in with your fingerprint, face or device PIN instead of your password. A passkey only works on this site and cannot be phished.",
+    "list": "Your passkeys",
+    "none": "No passkeys yet.",
+    "synced": "synced across devices",
+    "thisDevice": "on one device",
+    "addedOn": "added {date}",
+    "lastUsed": "last used {date}",
+    "remove": "Remove",
+    "removeNamed": "Remove passkey {name}",
+    "removed": "Passkey removed.",
+    "add": "Add a passkey",
+    "name": "Name",
+    "nameHelp": "To tell your passkeys apart, like “Phone” or “Laptop”.",
+    "password": "Your Bragnan password",
+    "passwordHelp": "Then your browser asks you to confirm with your device.",
+    "create": "Create passkey",
+    "added": "Passkey added.",
+    "cancelled": "The passkey was not created. Your browser’s dialog was closed or timed out.",
+    "unsupported": "This browser cannot use passkeys."
   }
 }

@@ -151,7 +151,9 @@
     "continueWith": "Weiter mit {name}",
     "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Melde dich mit deinem Passwort an und verknüpfe sie unter Dein Konto, Sicherheit. Neue Personen brauchen eine Einladung.",
     "oidcFailed": "Die Anmeldung beim Anbieter hat nicht funktioniert. Versuche es erneut.",
-    "or": "oder"
+    "or": "oder",
+    "withPasskey": "Mit einem Passkey anmelden",
+    "passkeyRefused": "Dieser Passkey ist hier nicht registriert oder wurde entfernt."
   },
   "settings": {
     "tabs": {
@@ -1881,5 +1883,27 @@
   },
   "admin": {
     "onlyAdmins": "Nur Administratoren können das ändern."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "intro": "Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN statt mit dem Passwort an. Ein Passkey funktioniert nur auf dieser Seite und kann nicht gephisht werden.",
+    "list": "Deine Passkeys",
+    "none": "Noch keine Passkeys.",
+    "synced": "geräteübergreifend synchronisiert",
+    "thisDevice": "auf einem Gerät",
+    "addedOn": "hinzugefügt am {date}",
+    "lastUsed": "zuletzt verwendet am {date}",
+    "remove": "Entfernen",
+    "removeNamed": "Passkey {name} entfernen",
+    "removed": "Passkey entfernt.",
+    "add": "Passkey hinzufügen",
+    "name": "Name",
+    "nameHelp": "Um deine Passkeys zu unterscheiden, z. B. „Handy“ oder „Laptop“.",
+    "password": "Dein Bragnan-Passwort",
+    "passwordHelp": "Danach bittet dich dein Browser, mit deinem Gerät zu bestätigen.",
+    "create": "Passkey erstellen",
+    "added": "Passkey hinzugefügt.",
+    "cancelled": "Der Passkey wurde nicht erstellt. Das Browserfenster wurde geschlossen oder ist abgelaufen.",
+    "unsupported": "Dieser Browser unterstützt keine Passkeys."
   }
 }

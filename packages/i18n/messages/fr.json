@@ -151,7 +151,9 @@
     "continueWith": "Continuer avec {name}",
     "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Connectez-vous avec votre mot de passe, puis liez-la dans Votre compte, Sécurité. Les nouvelles personnes ont besoin d’une invitation.",
     "oidcFailed": "La connexion avec le fournisseur n’a pas fonctionné. Réessayez.",
-    "or": "ou"
+    "or": "ou",
+    "withPasskey": "Se connecter avec une clé d’accès",
+    "passkeyRefused": "Cette clé d’accès n’est pas enregistrée ici, ou elle a été supprimée."
   },
   "settings": {
     "tabs": {
@@ -1881,5 +1883,27 @@
   },
   "admin": {
     "onlyAdmins": "Seuls les administrateurs peuvent modifier ceci."
+  },
+  "passkeys": {
+    "title": "Clés d’accès",
+    "intro": "Connectez-vous avec votre empreinte, votre visage ou le code de votre appareil au lieu du mot de passe. Une clé d’accès ne fonctionne que sur ce site et ne peut pas être hameçonnée.",
+    "list": "Vos clés d’accès",
+    "none": "Aucune clé d’accès pour l’instant.",
+    "synced": "synchronisée entre vos appareils",
+    "thisDevice": "sur un seul appareil",
+    "addedOn": "ajoutée le {date}",
+    "lastUsed": "utilisée le {date}",
+    "remove": "Supprimer",
+    "removeNamed": "Supprimer la clé d’accès {name}",
+    "removed": "Clé d’accès supprimée.",
+    "add": "Ajouter une clé d’accès",
+    "name": "Nom",
+    "nameHelp": "Pour distinguer vos clés, par exemple « Téléphone » ou « Ordinateur ».",
+    "password": "Votre mot de passe Bragnan",
+    "passwordHelp": "Votre navigateur vous demandera ensuite de confirmer avec votre appareil.",
+    "create": "Créer la clé d’accès",
+    "added": "Clé d’accès ajoutée.",
+    "cancelled": "La clé d’accès n’a pas été créée : la fenêtre du navigateur a été fermée ou a expiré.",
+    "unsupported": "Ce navigateur ne prend pas en charge les clés d’accès."
   }
 }
