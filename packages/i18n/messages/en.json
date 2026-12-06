@@ -128,7 +128,18 @@
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
-    "secondFactor": "A second factor is required for this account."
+    "secondFactorTitle": "Two-step sign-in",
+    "codeHelp": "Enter the 6-digit code from your authenticator app.",
+    "recoveryHelp": "Enter one of the recovery codes you saved.",
+    "codeLabel": "Code",
+    "recoveryLabel": "Recovery code",
+    "verify": "Verify",
+    "useRecovery": "Use a recovery code",
+    "useCode": "Use a code from the app",
+    "back": "Back",
+    "wrongCode": "This code is not right. Check the time on your phone and try again.",
+    "wrongRecovery": "This recovery code is not right or was already used.",
+    "expired": "This sign-in has expired. Enter your email and password again."
   },
   "settings": {
     "tabs": {
@@ -140,7 +151,8 @@
       "budgets": "Usage & budgets",
       "memory": "Memory",
       "storage": "Storage",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "security": "Security"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -1698,5 +1710,39 @@
       },
       "clearFile": "Remove the file"
     }
+  },
+  "security": {
+    "title": "Two-step sign-in",
+    "on": "On",
+    "off": "Off",
+    "intro": "After your password, Bragnan also asks for a code from an authenticator app on your phone (such as Aegis, 2FAS, Google Authenticator or 1Password).",
+    "since": "On since {date}.",
+    "codesLeft": "{count, plural, one {# recovery code left.} other {# recovery codes left.}}",
+    "newCodes": "New recovery codes",
+    "turnOff": "Turn off",
+    "turnOn": "Turn on two-step sign-in",
+    "password": "Your account password",
+    "passwordHelp": "To make sure it is you.",
+    "next": "Continue",
+    "scanTitle": "Add Bragnan to your authenticator",
+    "step1": "Scan the QR code with your authenticator app, or type the key by hand.",
+    "step2": "Enter the 6-digit code it shows to finish.",
+    "qrAlt": "QR code to add Bragnan to an authenticator app",
+    "manual": "Key, to type by hand",
+    "code": "6-digit code",
+    "confirm": "Turn on",
+    "recoveryCode": "Recovery code",
+    "useRecovery": "Use a recovery code",
+    "useCode": "Use a code from the app",
+    "offWarning": "Without two-step sign-in, anyone with your password can sign in.",
+    "turnedOff": "Two-step sign-in is off.",
+    "codesTitle": "Recovery codes",
+    "codesWarning": "Save these recovery codes somewhere safe, such as your password manager. Each one signs you in once if you lose your phone. They will not be shown again.",
+    "copy": "Copy",
+    "download": "Download",
+    "saved": "I saved them",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy. Select the codes and copy them by hand.",
+    "fileHeader": "Bragnan recovery codes. Each code works once."
   }
 }

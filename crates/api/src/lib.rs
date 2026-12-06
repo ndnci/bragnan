@@ -39,10 +39,19 @@ pub fn router(state: AppState) -> Router {
         .route("/setup/status", get(routes::setup::status))
         .route("/setup/bootstrap", post(routes::setup::bootstrap))
         .route("/auth/login", post(routes::auth::login))
+        .route("/auth/login/second-factor", post(routes::auth::second_factor))
         .route("/auth/logout", post(routes::auth::logout))
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
+        .route("/me/two-factor", get(routes::two_factor::get_status))
+        .route("/me/two-factor/setup", post(routes::two_factor::setup))
+        .route("/me/two-factor/confirm", post(routes::two_factor::confirm))
+        .route(
+            "/me/two-factor/recovery-codes",
+            post(routes::two_factor::regenerate),
+        )
+        .route("/me/two-factor/disable", post(routes::two_factor::disable))
         .route("/workspaces", post(routes::workspaces::create))
         .route("/runs", post(routes::runs::create).get(routes::runs::list))
         .route("/activity/runs", get(routes::activity::list))

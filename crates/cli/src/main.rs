@@ -69,6 +69,12 @@ enum DbAction {
 enum AdminAction {
     /// Invalidate previous setup links and issue a new one-time setup link
     BootstrapToken,
+    /// Turn two-step sign-in off for an account that lost its authenticator and recovery codes
+    ResetTwoFactor {
+        /// Email of the account
+        #[arg(long)]
+        email: String,
+    },
 }
 
 #[derive(Subcommand)]
@@ -489,6 +495,21 @@ async fn main() -> anyhow::Result<()> {
                 ),
                 BootstrapState::Initialized => bail!("instance already set up; bootstrap is closed"),
                 BootstrapState::Pending { .. } => unreachable!("rotate always issues"),
+            }
+        }
+        Command::Admin {
+            action: AdminAction::ResetTwoFactor { email },
+        } => {
+            let (_, db) = connect().await?;
+            if bragnan_identity::mfa::admin_reset(&db, &email)
+                .await
+                .map_err(|e| anyhow::anyhow!(e.message))?
+            {
+                println!(
+                    "Two-step sign-in is now off for {email}. They can sign in with their password and set it up again."
+                );
+            } else {
+                println!("Two-step sign-in was not on for {email}; nothing changed.");
             }
         }
         Command::Vault { action } => {

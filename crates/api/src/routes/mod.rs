@@ -12,5 +12,6 @@ pub mod providers;
 pub mod runs;
 pub mod setup;
 pub mod tasks;
+pub mod two_factor;
 pub mod vault;
 pub mod workspaces;

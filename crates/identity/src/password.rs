@@ -61,6 +61,22 @@ pub async fn verify(password: String, stored: Option<String>) -> bool {
     matched && known
 }
 
+/// Re-checks the signed-in person's password before a sensitive change (system path read of the
+/// hash only). Takes the same time whether or not the account has a password.
+pub async fn verify_user(
+    db: &bragnan_db::Db,
+    user_id: uuid::Uuid,
+    password: String,
+) -> Result<bool, bragnan_core::Error> {
+    let stored: Option<String> = sqlx::query_scalar("SELECT password_hash FROM users WHERE id = $1")
+        .bind(user_id)
+        .fetch_optional(db.system())
+        .await
+        .map_err(bragnan_db::db_err)?
+        .flatten();
+    Ok(verify(password, stored).await)
+}
+
 fn dummy_hash() -> &'static str {
     static DUMMY: OnceLock<String> = OnceLock::new();
     DUMMY.get_or_init(|| {

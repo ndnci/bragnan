@@ -13,6 +13,9 @@ workspace = true
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-vault.workspace = true
+url.workspace = true
+zeroize.workspace = true
 sqlx.workspace = true
 argon2.workspace = true
 serde.workspace = true
@@ -21,3 +24,6 @@ uuid.workspace = true
 time.workspace = true
 tracing.workspace = true
 tokio.workspace = true
+
+[dev-dependencies]
+base64.workspace = true

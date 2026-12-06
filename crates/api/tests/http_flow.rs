@@ -1631,3 +1631,119 @@ async fn vault_import_preview_dedup_and_export() {
             .all(|i| i["duplicate_of"].is_string())
     );
 }
+
+#[tokio::test]
+async fn two_factor_setup_login_and_disable() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let authed = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let now = || time::OffsetDateTime::now_utc().unix_timestamp() as u64;
+
+    // Setting up asks for the password again.
+    let (s, _, body) = call(
+        &app,
+        authed(
+            "POST",
+            "/api/v1/me/two-factor/setup",
+            json!({ "password": "nope" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(body["fields"][0]["field"], "password");
+    let (s, _, setup) = call(
+        &app,
+        authed(
+            "POST",
+            "/api/v1/me/two-factor/setup",
+            json!({ "password": "correct horse battery staple" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{setup}");
+    assert!(
+        setup["uri"]
+            .as_str()
+            .unwrap()
+            .starts_with("otpauth://totp/Bragnan:")
+    );
+    let totp = bragnan_vault::totp::Totp::parse(setup["secret"].as_str().unwrap()).unwrap();
+    let first = totp.code_at(now()).0;
+    let (s, _, codes) = call(
+        &app,
+        authed("POST", "/api/v1/me/two-factor/confirm", json!({ "code": first })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{codes}");
+    assert_eq!(codes["codes"].as_array().unwrap().len(), 10);
+    let (_, _, status) = call(&app, authed("GET", "/api/v1/me/two-factor", Value::Null)).await;
+    assert_eq!(status["enabled"], true);
+    assert_eq!(status["recovery_codes_left"], 10);
+    let (_, _, me) = call(&app, authed("GET", "/api/v1/me", Value::Null)).await;
+    assert_eq!(me["user"]["mfa_enabled"], true, "{me}");
+
+    // The password alone gives a challenge, not a session.
+    let login = json!({ "email": "ada@example.test", "password": "correct horse battery staple" });
+    let (s, h, body) = call(
+        &app,
+        json_req("POST", "/api/v1/auth/login", login.clone())
+            .body(Body::from(login.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(body["status"], "second_factor_required");
+    assert!(h.get(header::SET_COOKIE).is_none());
+    let challenge = body["challenge"].as_str().unwrap().to_owned();
+    let second = |code: Value| {
+        let b = json!({ "challenge": challenge, "code": code });
+        json_req("POST", "/api/v1/auth/login/second-factor", b.clone())
+            .body(Body::from(b.to_string()))
+            .unwrap()
+    };
+    let (s, _, body) = call(&app, second(json!(first))).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "replayed code: {body}");
+    let (s, h, body) = call(&app, second(json!(totp.code_at(now() + 30).0))).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert_eq!(body["status"], "authenticated");
+    assert!(h.get(header::SET_COOKIE).is_some());
+    let (s, _, _) = call(&app, second(json!("123456"))).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED, "a used challenge is gone");
+
+    // Turning it off needs the password and a factor.
+    let recovery = codes["codes"][0].as_str().unwrap();
+    let (s, _, _) = call(
+        &app,
+        authed(
+            "POST",
+            "/api/v1/me/two-factor/disable",
+            json!({ "password": "correct horse battery staple" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, body) = call(
+        &app,
+        authed(
+            "POST",
+            "/api/v1/me/two-factor/disable",
+            json!({ "password": "correct horse battery staple", "recovery_code": recovery }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
+    let (_, _, body) = call(
+        &app,
+        json_req("POST", "/api/v1/auth/login", login.clone())
+            .body(Body::from(login.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(body["status"], "authenticated");
+}

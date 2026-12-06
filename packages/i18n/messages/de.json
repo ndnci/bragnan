@@ -128,7 +128,18 @@
     "email": "E-Mail",
     "password": "Passwort",
     "submit": "Anmelden",
-    "secondFactor": "Für dieses Konto ist ein zweiter Faktor erforderlich."
+    "secondFactorTitle": "Anmeldung in zwei Schritten",
+    "codeHelp": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+    "recoveryHelp": "Gib einen der Wiederherstellungscodes ein, die du gespeichert hast.",
+    "codeLabel": "Code",
+    "recoveryLabel": "Wiederherstellungscode",
+    "verify": "Bestätigen",
+    "useRecovery": "Wiederherstellungscode verwenden",
+    "useCode": "Code aus der App verwenden",
+    "back": "Zurück",
+    "wrongCode": "Dieser Code stimmt nicht. Prüfe die Uhrzeit deines Telefons und versuche es erneut.",
+    "wrongRecovery": "Dieser Wiederherstellungscode stimmt nicht oder wurde schon benutzt.",
+    "expired": "Diese Anmeldung ist abgelaufen. Gib deine E-Mail und dein Passwort erneut ein."
   },
   "settings": {
     "tabs": {
@@ -140,7 +151,8 @@
       "budgets": "Nutzung & Budgets",
       "memory": "Gedächtnis",
       "storage": "Speicher",
-      "notifications": "Benachrichtigungen"
+      "notifications": "Benachrichtigungen",
+      "security": "Sicherheit"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -1698,5 +1710,39 @@
       },
       "clearFile": "Datei entfernen"
     }
+  },
+  "security": {
+    "title": "Anmeldung in zwei Schritten",
+    "on": "An",
+    "off": "Aus",
+    "intro": "Nach deinem Passwort fragt Bragnan zusätzlich nach einem Code aus einer Authenticator-App auf deinem Telefon (etwa Aegis, 2FAS, Google Authenticator oder 1Password).",
+    "since": "An seit {date}.",
+    "codesLeft": "{count, plural, one {# Wiederherstellungscode übrig.} other {# Wiederherstellungscodes übrig.}}",
+    "newCodes": "Neue Wiederherstellungscodes",
+    "turnOff": "Ausschalten",
+    "turnOn": "Anmeldung in zwei Schritten einschalten",
+    "password": "Dein Kontopasswort",
+    "passwordHelp": "Damit wir sicher sind, dass du es bist.",
+    "next": "Weiter",
+    "scanTitle": "Bragnan zur Authenticator-App hinzufügen",
+    "step1": "Scanne den QR-Code mit deiner Authenticator-App oder gib den Schlüssel von Hand ein.",
+    "step2": "Gib zum Abschluss den angezeigten 6-stelligen Code ein.",
+    "qrAlt": "QR-Code, um Bragnan zu einer Authenticator-App hinzuzufügen",
+    "manual": "Schlüssel zur Eingabe von Hand",
+    "code": "6-stelliger Code",
+    "confirm": "Einschalten",
+    "recoveryCode": "Wiederherstellungscode",
+    "useRecovery": "Wiederherstellungscode verwenden",
+    "useCode": "Code aus der App verwenden",
+    "offWarning": "Ohne Anmeldung in zwei Schritten kann sich jeder mit deinem Passwort anmelden.",
+    "turnedOff": "Die Anmeldung in zwei Schritten ist aus.",
+    "codesTitle": "Wiederherstellungscodes",
+    "codesWarning": "Bewahre diese Wiederherstellungscodes sicher auf, etwa in deinem Passwortmanager. Jeder meldet dich einmal an, falls du dein Telefon verlierst. Sie werden nicht noch einmal angezeigt.",
+    "copy": "Kopieren",
+    "download": "Herunterladen",
+    "saved": "Ich habe sie gespeichert",
+    "copied": "Kopiert.",
+    "copyFailed": "Kopieren nicht möglich. Markiere die Codes und kopiere sie von Hand.",
+    "fileHeader": "Bragnan-Wiederherstellungscodes. Jeder Code funktioniert einmal."
   }
 }

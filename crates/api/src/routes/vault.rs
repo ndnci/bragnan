@@ -740,13 +740,7 @@ pub async fn export(
     if !state.auth_limiter.check(&format!("vault-export|{}", ctx.user_id)) {
         return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
     }
-    let stored: Option<String> = sqlx::query_scalar("SELECT password_hash FROM users WHERE id = $1")
-        .bind(ctx.user_id)
-        .fetch_optional(state.db.system())
-        .await
-        .map_err(db_err)?
-        .flatten();
-    if !bragnan_identity::password::verify(req.password, stored).await {
+    if !bragnan_identity::password::verify_user(&state.db, ctx.user_id, req.password).await? {
         return Err(Error::field("password", "incorrect").into());
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;

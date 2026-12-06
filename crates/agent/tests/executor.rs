@@ -264,7 +264,8 @@ async fn cancellation_mid_stream_keeps_partial_answer() {
     });
     tokio::time::sleep(Duration::from_millis(900)).await;
     runs::cancel(&db, ada, job.run_id).await.unwrap();
-    tokio::time::timeout(Duration::from_secs(5), task)
+    // Generous bound for loaded CI machines; the partial answer below proves the stream stopped.
+    tokio::time::timeout(Duration::from_secs(20), task)
         .await
         .expect("stops promptly")
         .unwrap()

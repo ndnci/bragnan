@@ -3,6 +3,8 @@
 import { ApiError, createBragnanClient, unwrap, type Schemas } from "@bragnan/sdk";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unsubscribe as unsubscribePush } from "./push";
+import { notifications } from "@mantine/notifications";
+import { useUi } from "./store";
 
 /** Same-origin client: the web app is served behind the same origin as the API. */
 export const api = createBragnanClient();
@@ -74,7 +76,20 @@ export function useLogout() {
         );
       return unwrap(api.POST("/api/v1/auth/logout"));
     },
-    onSettled: () => qc.clear(),
+    onSettled: () => {
+      qc.clear();
+      notifications.clean();
+      // The next person to sign in starts from a closed screen, not the previous one's panel.
+      useUi.setState({
+        panel: null,
+        menuOpen: false,
+        settingsTab: null,
+        focusTask: null,
+        focusPerson: null,
+        focusAutomation: null,
+        focusFile: null,
+      });
+    },
   });
 }
 
@@ -354,6 +369,54 @@ export function useExportVault() {
     mutationFn: (body: Schemas["VaultExportRequest"]) =>
       unwrap(api.POST("/api/v1/vault/export", { body, parseAs: "text" })) as Promise<string>,
   });
+}
+
+// ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
+
+export const twoFactorKeys = { status: ["two-factor"] as const };
+
+export function useTwoFactor() {
+  return useQuery({
+    queryKey: twoFactorKeys.status,
+    queryFn: () => unwrap(api.GET("/api/v1/me/two-factor")),
+  });
+}
+
+function useTwoFactorMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: twoFactorKeys.status });
+      void qc.invalidateQueries({ queryKey: keys.me });
+    },
+  });
+}
+
+export function useTwoFactorSetup() {
+  return useMutation({
+    mutationFn: (password: string) => unwrap(api.POST("/api/v1/me/two-factor/setup", { body: { password } })),
+  });
+}
+
+export function useTwoFactorConfirm() {
+  return useTwoFactorMutation((code: string) =>
+    unwrap(api.POST("/api/v1/me/two-factor/confirm", { body: { code } })),
+  );
+}
+
+export type TwoFactorProof = Schemas["TwoFactorProofRequest"];
+
+export function useRecoveryCodes() {
+  return useTwoFactorMutation((body: TwoFactorProof) =>
+    unwrap(api.POST("/api/v1/me/two-factor/recovery-codes", { body })),
+  );
+}
+
+export function useDisableTwoFactor() {
+  return useTwoFactorMutation((body: TwoFactorProof) =>
+    unwrap(api.POST("/api/v1/me/two-factor/disable", { body })),
+  );
 }
 
 // ── Tools, permissions and approvals ─────────────────────────────────────────

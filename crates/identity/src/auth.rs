@@ -15,6 +15,8 @@ pub enum LoginOutcome {
     /// Password correct but a second factor is required (TOTP/passkey); no session issued yet.
     SecondFactorRequired {
         user_id: Uuid,
+        /// Single-use token to send back with the code (see [`crate::mfa::complete_login`]).
+        challenge: bragnan_core::redact::Secret<String>,
     },
 }
 
@@ -33,8 +35,9 @@ pub async fn login(
     let email = email.trim().to_lowercase();
     // System path: identity is unknown until the password is verified.
     let row: Option<(Uuid, Uuid, Option<String>, bool, bool)> = sqlx::query_as(
-        "SELECT id, tenant_id, password_hash, disabled_at IS NOT NULL, totp_enabled_at IS NOT NULL
-         FROM users WHERE email = $1",
+        "SELECT u.id, u.tenant_id, u.password_hash, u.disabled_at IS NOT NULL,
+                EXISTS (SELECT 1 FROM user_totp t WHERE t.id = u.id AND t.confirmed_at IS NOT NULL)
+         FROM users u WHERE u.email = $1",
     )
     .bind(&email)
     .fetch_optional(db.system())
@@ -75,8 +78,21 @@ pub async fn login(
         return Err(invalid_credentials());
     }
     if totp {
+        let challenge = crate::mfa::start_challenge(&mut tx, tenant_id, user_id, kind, meta).await?;
+        audit(
+            &mut tx,
+            AuditEntry {
+                tenant_id: Some(tenant_id),
+                actor_type: "user",
+                actor_id: Some(user_id),
+                ip: meta.ip.clone(),
+                request_id: meta.request_id.clone(),
+                ..AuditEntry::new("auth.second_factor_requested", "success")
+            },
+        )
+        .await?;
         tx.commit().await.map_err(db_err)?;
-        return Ok(LoginOutcome::SecondFactorRequired { user_id });
+        return Ok(LoginOutcome::SecondFactorRequired { user_id, challenge });
     }
     let issued = session::issue_in(&mut tx, tenant_id, user_id, kind, ttl, meta).await?;
     audit(

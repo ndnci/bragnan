@@ -19,6 +19,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("instance_keys", "instance.key"),
     ("automation_webhook_keys", "automation.webhook"),
     ("storage_backends", "storage.credentials"),
+    ("user_totp", "user.totp"),
 ];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.

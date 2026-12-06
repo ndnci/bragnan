@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -215,6 +216,20 @@ async function openMenuItem(name: string) {
   const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
   if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click();
   await page.getByRole("menuitem", { name }).click();
+}
+
+/** RFC 6238 code (SHA-1, 6 digits, 30 s) for a Base32 key, `offset` steps from now. */
+function totp(base32: string, offset = 0): string {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  for (const c of base32.replace(/[\s=]/g, "").toUpperCase())
+    bits += alphabet.indexOf(c).toString(2).padStart(5, "0");
+  const key = Buffer.from(bits.match(/.{8}/g)!.map((b) => parseInt(b, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000) + offset));
+  const mac = createHmac("sha1", key).update(counter).digest();
+  const o = mac.readUInt8(mac.length - 1) & 0x0f;
+  return String((mac.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0");
 }
 
 async function send(text: string) {
@@ -930,6 +945,62 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   expect(doc.encrypted).toBe(false);
   expect(doc.items.map((i) => i.name).sort()).toEqual(["Bank", "Mail"]);
   await expect(pw).toHaveValue("");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("security: two-step sign-in with an authenticator code, then off with a recovery code", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Security" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Turn on two-step sign-in" }).click();
+  await dialog.getByLabel("Your account password").fill(password);
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "QR code to add Bragnan to an authenticator app" }),
+  ).toBeVisible();
+  const secret = (await dialog.getByTestId("totp-secret").textContent()) ?? "";
+  const first = totp(secret);
+  await dialog.getByRole("textbox", { name: "6-digit code" }).fill(first);
+  await dialog.getByRole("button", { name: "Turn on", exact: true }).click();
+  const codes = dialog.getByRole("list", { name: "Recovery codes" }).getByRole("listitem");
+  await expect(codes).toHaveCount(10);
+  const recovery = (await codes.first().textContent()) ?? "";
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/two-factor-codes.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await dialog.getByRole("button", { name: "I saved them" }).click();
+  await expect(dialog.getByText("10 recovery codes left.")).toBeVisible();
+
+  // Sign out, then the password alone is not enough.
+  await page.getByRole("tab", { name: "Devices" }).click();
+  await page.getByRole("button", { name: "Sign out of this device" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  const step = page.getByRole("form", { name: "Two-step sign-in" });
+  await expect(step).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/two-factor-login.png" });
+  // The code used to turn it on cannot be used again.
+  await step.getByRole("textbox", { name: "Code" }).fill(first);
+  await step.getByRole("button", { name: "Verify" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "This code is not right." })).toBeVisible();
+  await step.getByRole("textbox", { name: "Code" }).fill(totp(secret, 1));
+  await step.getByRole("button", { name: "Verify" }).click();
+  await expect(page.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible();
+
+  // Turning it off asks for the password and a recovery code.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Security" }).click();
+  await dialog.getByRole("button", { name: "Turn off" }).click();
+  await dialog.getByLabel("Your account password").fill(password);
+  await dialog.getByRole("button", { name: "Use a recovery code" }).click();
+  await dialog.getByRole("textbox", { name: "Recovery code" }).fill(recovery);
+  await dialog.getByRole("form", { name: "Turn off" }).getByRole("button", { name: "Turn off" }).click();
+  await expect(dialog.getByText("Off", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

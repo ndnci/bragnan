@@ -585,15 +585,19 @@ name = "bragnan-identity"
 version = "0.1.0"
 dependencies = [
  "argon2",
+ "base64 0.22.1",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-vault",
  "serde",
  "serde_json",
  "sqlx",
  "time",
  "tokio",
  "tracing",
+ "url",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]

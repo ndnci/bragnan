@@ -128,7 +128,18 @@
     "email": "Correo electrónico",
     "password": "Contraseña",
     "submit": "Iniciar sesión",
-    "secondFactor": "Esta cuenta requiere un segundo factor."
+    "secondFactorTitle": "Inicio de sesión en dos pasos",
+    "codeHelp": "Introduce el código de 6 dígitos de tu aplicación de autenticación.",
+    "recoveryHelp": "Introduce uno de los códigos de recuperación que guardaste.",
+    "codeLabel": "Código",
+    "recoveryLabel": "Código de recuperación",
+    "verify": "Verificar",
+    "useRecovery": "Usar un código de recuperación",
+    "useCode": "Usar un código de la aplicación",
+    "back": "Volver",
+    "wrongCode": "Este código no es correcto. Comprueba la hora de tu teléfono e inténtalo de nuevo.",
+    "wrongRecovery": "Este código de recuperación no es correcto o ya se usó.",
+    "expired": "Este inicio de sesión ha caducado. Introduce de nuevo tu correo y tu contraseña."
   },
   "settings": {
     "tabs": {
@@ -140,7 +151,8 @@
       "budgets": "Uso y presupuestos",
       "memory": "Memoria",
       "storage": "Almacenamiento",
-      "notifications": "Notificaciones"
+      "notifications": "Notificaciones",
+      "security": "Seguridad"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -1698,5 +1710,39 @@
       },
       "clearFile": "Quitar el archivo"
     }
+  },
+  "security": {
+    "title": "Inicio de sesión en dos pasos",
+    "on": "Activado",
+    "off": "Desactivado",
+    "intro": "Después de tu contraseña, Bragnan también pide un código de una aplicación de autenticación en tu teléfono (como Aegis, 2FAS, Google Authenticator o 1Password).",
+    "since": "Activado desde el {date}.",
+    "codesLeft": "{count, plural, one {Queda # código de recuperación.} other {Quedan # códigos de recuperación.}}",
+    "newCodes": "Nuevos códigos de recuperación",
+    "turnOff": "Desactivar",
+    "turnOn": "Activar el inicio de sesión en dos pasos",
+    "password": "La contraseña de tu cuenta",
+    "passwordHelp": "Para comprobar que eres tú.",
+    "next": "Continuar",
+    "scanTitle": "Añadir Bragnan a tu aplicación de autenticación",
+    "step1": "Escanea el código QR con tu aplicación de autenticación o escribe la clave a mano.",
+    "step2": "Introduce el código de 6 dígitos que muestra para terminar.",
+    "qrAlt": "Código QR para añadir Bragnan a una aplicación de autenticación",
+    "manual": "Clave, para escribir a mano",
+    "code": "Código de 6 dígitos",
+    "confirm": "Activar",
+    "recoveryCode": "Código de recuperación",
+    "useRecovery": "Usar un código de recuperación",
+    "useCode": "Usar un código de la aplicación",
+    "offWarning": "Sin el inicio de sesión en dos pasos, cualquiera con tu contraseña puede entrar.",
+    "turnedOff": "El inicio de sesión en dos pasos está desactivado.",
+    "codesTitle": "Códigos de recuperación",
+    "codesWarning": "Guarda estos códigos de recuperación en un lugar seguro, como tu gestor de contraseñas. Cada uno te permite entrar una vez si pierdes el teléfono. No se volverán a mostrar.",
+    "copy": "Copiar",
+    "download": "Descargar",
+    "saved": "Ya los guardé",
+    "copied": "Copiado.",
+    "copyFailed": "No se pudo copiar. Selecciona los códigos y cópialos a mano.",
+    "fileHeader": "Códigos de recuperación de Bragnan. Cada código funciona una vez."
   }
 }

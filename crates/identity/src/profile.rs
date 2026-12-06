@@ -45,7 +45,8 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     let mut tx = db.scoped(scope).await?;
     let user = sqlx::query_as::<_, UserProfile>(
         "SELECT id, email::text AS email, display_name, locale, theme, timezone, is_instance_admin,
-                totp_enabled_at IS NOT NULL AS mfa_enabled, onboarding_done_at IS NOT NULL AS onboarding_done
+                EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
+                onboarding_done_at IS NOT NULL AS onboarding_done
          FROM users WHERE id = app_user()",
     )
     .fetch_one(&mut *tx)

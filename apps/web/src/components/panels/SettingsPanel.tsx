@@ -18,6 +18,7 @@ import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
+import { SecuritySettings } from "./SecuritySettings";
 import { StorageSettings } from "./StorageSettings";
 
 export default function SettingsPanel() {
@@ -76,6 +77,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="permissions">
         <PermissionsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="security">
+        <SecuritySettings />
       </Tabs.Panel>
       <Tabs.Panel value="sessions">
         <Sessions />

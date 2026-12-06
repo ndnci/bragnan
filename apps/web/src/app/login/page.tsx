@@ -19,10 +19,48 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  // Set once the password is right and a second factor is needed.
+  const [challenge, setChallenge] = useState<string | null>(null);
+  const [useRecovery, setUseRecovery] = useState(false);
+  const [code, setCode] = useState("");
 
   useEffect(() => {
     if (status.data && !status.data.initialized) router.replace("/setup");
   }, [status.data, router]);
+
+  const signedIn = async () => {
+    await qc.invalidateQueries({ queryKey: keys.me });
+    router.replace("/");
+  };
+
+  const back = () => {
+    setChallenge(null);
+    setUseRecovery(false);
+    setCode("");
+  };
+
+  const verify = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!challenge) return;
+    setPending(true);
+    setMessage(null);
+    try {
+      const body = useRecovery ? { challenge, recovery_code: code } : { challenge, code };
+      await unwrap(api.POST("/api/v1/auth/login/second-factor", { body }));
+      await signedIn();
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        back();
+        setMessage(t("login.expired"));
+      } else if (err instanceof ApiError && err.status === 422) {
+        setMessage(t(useRecovery ? "login.wrongRecovery" : "login.wrongCode"));
+      } else {
+        setMessage(errorMessage(err, t));
+      }
+    } finally {
+      setPending(false);
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -30,12 +68,13 @@ export default function LoginPage() {
     setMessage(null);
     try {
       const res = await unwrap(api.POST("/api/v1/auth/login", { body: { email, password, client: "web" } }));
-      if (res.status === "second_factor_required") {
-        setMessage(t("login.secondFactor"));
+      if (res.status === "second_factor_required" && res.challenge) {
+        setPassword("");
+        setCode("");
+        setChallenge(res.challenge);
         return;
       }
-      await qc.invalidateQueries({ queryKey: keys.me });
-      router.replace("/");
+      await signedIn();
     } catch (err) {
       setMessage(
         err instanceof ApiError && err.status === 401 ? t("errors.invalidCredentials") : errorMessage(err, t),
@@ -44,6 +83,67 @@ export default function LoginPage() {
       setPending(false);
     }
   };
+
+  if (challenge) {
+    return (
+      <AuthShell
+        title={t("login.secondFactorTitle")}
+        subtitle={t(useRecovery ? "login.recoveryHelp" : "login.codeHelp")}
+      >
+        <form onSubmit={verify} className="flex flex-col gap-3" aria-label={t("login.secondFactorTitle")}>
+          {message && (
+            <Alert color="red" variant="light" role="alert">
+              {message}
+            </Alert>
+          )}
+          {useRecovery ? (
+            <TextInput
+              key="recovery"
+              label={t("login.recoveryLabel")}
+              value={code}
+              onChange={(e) => setCode(e.currentTarget.value)}
+              required
+              autoFocus
+              autoComplete="off"
+              spellCheck={false}
+            />
+          ) : (
+            <TextInput
+              key="code"
+              label={t("login.codeLabel")}
+              value={code}
+              onChange={(e) => setCode(e.currentTarget.value.replace(/\D/g, "").slice(0, 6))}
+              required
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+            />
+          )}
+          <Button type="submit" loading={pending} mt="xs">
+            {t("login.verify")}
+          </Button>
+          <div className="-mx-2 flex flex-wrap justify-between gap-2">
+            <Button
+              variant="subtle"
+              size="xs"
+              px={8}
+              onClick={() => {
+                setUseRecovery((v) => !v);
+                setCode("");
+                setMessage(null);
+              }}
+            >
+              {t(useRecovery ? "login.useCode" : "login.useRecovery")}
+            </Button>
+            <Button variant="subtle" size="xs" px={8} color="gray" onClick={back}>
+              {t("login.back")}
+            </Button>
+          </div>
+        </form>
+      </AuthShell>
+    );
+  }
 
   return (
     <AuthShell title={t("login.title")} subtitle={t("login.subtitle")}>

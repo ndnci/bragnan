@@ -5,6 +5,7 @@ import {
   IconCpu,
   IconDatabase,
   IconDevices,
+  IconLock,
   IconShieldLock,
   IconSparkles,
   IconUser,
@@ -32,6 +33,7 @@ export const settingsTabs: { id: string; icon: Icon; search: readonly string[] }
   { id: "storage", icon: IconDatabase, search: ["storage"] },
   { id: "notifications", icon: IconBell, search: ["notificationSettings"] },
   { id: "permissions", icon: IconShieldLock, search: ["settings.permissions"] },
+  { id: "security", icon: IconLock, search: ["security"] },
   {
     id: "sessions",
     icon: IconDevices,

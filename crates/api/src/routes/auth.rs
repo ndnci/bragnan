@@ -7,7 +7,12 @@ use axum::{
 };
 use axum_extra::extract::cookie::CookieJar;
 use bragnan_core::{Error, ErrorKind};
-use bragnan_identity::{SessionKind, auth::LoginOutcome, session};
+use bragnan_identity::{
+    IssuedSession, SessionKind,
+    auth::LoginOutcome,
+    mfa::{self, Factor},
+    session,
+};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -37,6 +42,47 @@ pub struct LoginResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[schema(value_type = Option<String>, format = DateTime)]
     pub expires_at: Option<String>,
+    /// With `second_factor_required`: send it back to `/auth/login/second-factor` within 5 minutes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub challenge: Option<String>,
+}
+
+fn parse_kind(client: Option<&str>) -> Result<SessionKind, Error> {
+    Ok(match client.unwrap_or("web") {
+        "web" => SessionKind::Web,
+        "mobile" => SessionKind::Mobile,
+        "extension" => SessionKind::Extension,
+        "cli" => SessionKind::Cli,
+        _ => return Err(Error::field("client", "unsupported")),
+    })
+}
+
+/// Cookies for the web, a bearer token in the body for other clients.
+fn signed_in(
+    state: &AppState,
+    jar: CookieJar,
+    kind: SessionKind,
+    s: &IssuedSession,
+) -> (CookieJar, Json<LoginResponse>) {
+    let expires = s
+        .expires_at
+        .format(&time::format_description::well_known::Rfc3339)
+        .ok();
+    let web = kind == SessionKind::Web;
+    let jar = if web {
+        session_cookies(jar, s, state.cfg.secure_cookies())
+    } else {
+        jar
+    };
+    (
+        jar,
+        Json(LoginResponse {
+            status: "authenticated".into(),
+            token: (!web).then(|| s.token.expose().clone()),
+            expires_at: expires,
+            challenge: None,
+        }),
+    )
 }
 
 #[utoipa::path(post, path = "/api/v1/auth/login", tag = "auth", request_body = LoginRequest,
@@ -54,13 +100,7 @@ pub async fn login(
     {
         return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
     }
-    let kind = match req.client.as_deref().unwrap_or("web") {
-        "web" => SessionKind::Web,
-        "mobile" => SessionKind::Mobile,
-        "extension" => SessionKind::Extension,
-        "cli" => SessionKind::Cli,
-        _ => return Err(Error::field("client", "unsupported").into()),
-    };
+    let kind = parse_kind(req.client.as_deref())?;
     let outcome = bragnan_identity::auth::login(
         &state.db,
         &req.email,
@@ -71,41 +111,66 @@ pub async fn login(
     )
     .await?;
     match outcome {
-        LoginOutcome::SecondFactorRequired { .. } => Ok((
+        LoginOutcome::SecondFactorRequired { challenge, .. } => Ok((
             jar,
             Json(LoginResponse {
                 status: "second_factor_required".into(),
                 token: None,
                 expires_at: None,
+                challenge: Some(challenge.expose().clone()),
             }),
         )),
-        LoginOutcome::Success(s) => {
-            let expires = s
-                .expires_at
-                .format(&time::format_description::well_known::Rfc3339)
-                .ok();
-            if kind == SessionKind::Web {
-                let jar = session_cookies(jar, &s, state.cfg.secure_cookies());
-                Ok((
-                    jar,
-                    Json(LoginResponse {
-                        status: "authenticated".into(),
-                        token: None,
-                        expires_at: expires,
-                    }),
-                ))
-            } else {
-                Ok((
-                    jar,
-                    Json(LoginResponse {
-                        status: "authenticated".into(),
-                        token: Some(s.token.expose().clone()),
-                        expires_at: expires,
-                    }),
-                ))
-            }
-        }
+        LoginOutcome::Success(s) => Ok(signed_in(&state, jar, kind, &s)),
     }
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SecondFactorRequest {
+    /// From the login answer.
+    pub challenge: String,
+    /// The 6-digit code from the authenticator app.
+    #[serde(default)]
+    pub code: Option<String>,
+    /// Or one of the recovery codes (each works once).
+    #[serde(default)]
+    pub recovery_code: Option<String>,
+}
+
+/// The factor given in a request: a code or a recovery code, exactly one.
+pub fn factor_of(code: Option<String>, recovery: Option<String>) -> Result<Factor, Error> {
+    match (
+        code.filter(|c| !c.trim().is_empty()),
+        recovery.filter(|c| !c.trim().is_empty()),
+    ) {
+        (Some(c), None) => Ok(Factor::Code(c)),
+        (None, Some(r)) => Ok(Factor::Recovery(r)),
+        _ => Err(Error::field("code", "required")),
+    }
+}
+
+#[utoipa::path(post, path = "/api/v1/auth/login/second-factor", tag = "auth", request_body = SecondFactorRequest,
+    responses((status = 200, body = LoginResponse), (status = 401, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn second_factor(
+    State(state): State<AppState>,
+    ClientMeta(meta): ClientMeta,
+    jar: CookieJar,
+    Json(req): Json<SecondFactorRequest>,
+) -> ApiResult<(CookieJar, Json<LoginResponse>)> {
+    if !state.auth_limiter.check(&limit_key(&meta, "second-factor")) {
+        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
+    }
+    let factor = factor_of(req.code, req.recovery_code)?;
+    let (s, kind) = mfa::complete_login(
+        &state.db,
+        &state.envelope,
+        &req.challenge,
+        &factor,
+        state.cfg.session_ttl,
+        &meta,
+    )
+    .await?;
+    Ok(signed_in(&state, jar, kind, &s))
 }
 
 #[utoipa::path(post, path = "/api/v1/auth/logout", tag = "auth", responses((status = 204)))]
