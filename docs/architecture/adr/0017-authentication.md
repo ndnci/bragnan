@@ -72,6 +72,31 @@ same flow and are recorded when they land.
 - **Turning off** needs the password and a current code or recovery code, and deletes the seed and
   recovery codes.
 
+### Sign-in with an OpenID Connect provider
+- **Off by default**: on when `BRAGNAN_OIDC_ISSUER` and a client id are set. One provider per
+  instance, named on the button ("Continue with {name}"). The issuer must be `https://`
+  (`http://localhost` only outside production). Calls to the provider go through the egress
+  guard (no redirects, cloud metadata addresses blocked, private networks allowed because the
+  operator chose the provider).
+- **Flow**: authorization code with PKCE (S256), `state` and `nonce`. Each attempt is stored
+  hashed, single use, 10 minutes, and tied to the browser that started it by an HttpOnly cookie
+  (`bragnan_oidc`, path-scoped, SameSite=Lax) whose hash is kept with it, so an attacker's code
+  cannot be finished in someone else's browser (login CSRF). Confidential clients authenticate
+  with `client_secret_basic`.
+- **ID tokens** are verified locally against the provider's published keys (RS256, ES256, EdDSA;
+  `none` and HMAC refused): signature, issuer, audience (and `azp` with several audiences),
+  expiry with one minute of leeway, and nonce. Unknown key ids refresh the key set at most once a
+  minute.
+- **Who it is**: the provider's (issuer, subject) pair, stored in `user_identities`. The email is
+  only a label. A signed-in person links their account from Settings → Security after typing
+  their password again; the provider is asked for a fresh sign-in (`prompt=login`). An identity
+  belongs to one person. Linking a first sign-in by email is off unless the operator sets
+  `BRAGNAN_OIDC_LINK_BY_EMAIL=true`, and even then only for addresses the provider marks verified.
+- **No accounts are created** by the provider: new people still need an invitation. Two-step
+  sign-in still applies after the provider; disabled accounts are refused.
+- **The outcome** travels back in the URL fragment of a redirect (`/login#challenge=…`,
+  `/login#oidc=no_account`), never in a query string, and the page removes it from the address bar.
+
 ### Invitations and shared workspaces
 - **Who invites**: owners and admins of a shared (family or team) workspace invite into it with
   the `admin`, `member` or `viewer` role; only instance administrators invite someone with no

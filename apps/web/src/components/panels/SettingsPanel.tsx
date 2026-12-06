@@ -21,6 +21,7 @@ import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { SecuritySettings } from "./SecuritySettings";
+import { SingleSignOn } from "./SingleSignOn";
 import { StorageSettings } from "./StorageSettings";
 
 export default function SettingsPanel() {
@@ -86,7 +87,10 @@ export default function SettingsPanel() {
         <PermissionsSettings />
       </Tabs.Panel>
       <Tabs.Panel value="security">
-        <SecuritySettings />
+        <div className="flex flex-col gap-4">
+          <SecuritySettings />
+          <SingleSignOn />
+        </div>
       </Tabs.Panel>
       <Tabs.Panel value="sessions">
         <Sessions />
@@ -267,7 +271,6 @@ function Sessions() {
   const { data, isLoading, error, refetch } = useSessions();
   const revoke = useRevokeSession();
   const logout = useLogout();
-  const router = useRouter();
   if (isLoading) return <Loader size="sm" />;
   if (error)
     return (
@@ -315,7 +318,7 @@ function Sessions() {
         color="red"
         leftSection={<IconLogout size={16} />}
         loading={logout.isPending}
-        onClick={() => logout.mutate(undefined, { onSettled: () => router.replace("/login") })}
+        onClick={() => logout.mutate()}
       >
         {t("settings.logout")}
       </Button>

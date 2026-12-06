@@ -121,6 +121,21 @@ export function Presence() {
     if (!seen && !user.onboarding_done) setGuideStep(0);
   }, [me.data, locale, router, setColorScheme, setGuideStep]);
 
+  // Back from linking an account at the sign-in provider (the outcome is in the URL fragment).
+  useEffect(() => {
+    if (!me.data) return;
+    const outcome = new URLSearchParams(window.location.hash.slice(1)).get("oidc");
+    if (!outcome) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    useUi.getState().openSettings("security");
+    const linked = outcome === "linked";
+    notifications.show({
+      message: t(linked ? "sso.linked" : outcome === "taken" ? "sso.taken" : "sso.failed"),
+      color: linked ? "accent" : "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+  }, [me.data, t]);
+
   // Offline indicator.
   useEffect(() => {
     const sync = () => setPresence(navigator.onLine ? "idle" : "offline");

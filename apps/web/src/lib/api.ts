@@ -5,6 +5,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { useUi } from "./store";
+import { useRouter } from "next/navigation";
 
 /** Same-origin client: the web app is served behind the same origin as the API. */
 export const api = createBragnanClient();
@@ -66,6 +67,7 @@ export function useRevokeSession() {
 
 export function useLogout() {
   const qc = useQueryClient();
+  const router = useRouter();
   return useMutation({
     mutationFn: async () => {
       // This browser must not keep receiving the signed-out person's notifications.
@@ -89,6 +91,8 @@ export function useLogout() {
         focusAutomation: null,
         focusFile: null,
       });
+      // Here rather than in the caller: closing the panel unmounts the button that started it.
+      router.replace("/login");
     },
   });
 }
@@ -509,6 +513,42 @@ export function useAcceptMyInvitation() {
       void qc.invalidateQueries({ queryKey: peopleKeys.mine });
       void qc.invalidateQueries({ queryKey: keys.me });
     },
+  });
+}
+
+// ── Sign-in with an OpenID Connect provider (B-009) ──────────────────────────
+
+export const oidcKeys = { status: ["oidc-status"] as const, identities: ["identities"] as const };
+
+export function useOidcStatus() {
+  return useQuery({
+    queryKey: oidcKeys.status,
+    queryFn: () => unwrap(api.GET("/api/v1/auth/oidc")),
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useLinkedIdentities(enabled: boolean) {
+  return useQuery({
+    queryKey: oidcKeys.identities,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/me/identities")),
+  });
+}
+
+/** Starts linking: returns the provider URL to send the browser to. */
+export function useLinkIdentity() {
+  return useMutation({
+    mutationFn: (password: string) => unwrap(api.POST("/api/v1/me/identities/oidc", { body: { password } })),
+  });
+}
+
+export function useUnlinkIdentity() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/me/identities/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: oidcKeys.identities }),
   });
 }
 

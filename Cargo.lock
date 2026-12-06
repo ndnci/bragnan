@@ -429,6 +429,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-stream",
+ "aws-lc-rs",
  "axum",
  "axum-extra",
  "base64 0.22.1",
@@ -457,6 +458,7 @@ dependencies = [
  "tower",
  "tower-http 0.7.1",
  "tracing",
+ "url",
  "utoipa",
  "uuid",
  "zeroize",
@@ -589,6 +591,7 @@ dependencies = [
  "base64 0.22.1",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
  "bragnan-vault",
  "serde",
  "serde_json",

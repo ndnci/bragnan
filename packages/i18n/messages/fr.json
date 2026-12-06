@@ -139,7 +139,11 @@
     "back": "Retour",
     "wrongCode": "Ce code n'est pas bon. Vérifiez l'heure de votre téléphone et réessayez.",
     "wrongRecovery": "Ce code de secours n'est pas bon ou a déjà servi.",
-    "expired": "Cette connexion a expiré. Saisissez à nouveau votre e-mail et votre mot de passe."
+    "expired": "Cette connexion a expiré. Saisissez à nouveau votre e-mail et votre mot de passe.",
+    "continueWith": "Continuer avec {name}",
+    "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Connectez-vous avec votre mot de passe, puis liez-la dans Réglages, Sécurité. Les nouvelles personnes ont besoin d’une invitation.",
+    "oidcFailed": "La connexion avec le fournisseur n’a pas fonctionné. Réessayez.",
+    "or": "ou"
   },
   "settings": {
     "tabs": {
@@ -1836,5 +1840,22 @@
     "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Réglages, Personnes.",
     "otherAccount": "Cette invitation est pour {email}. Déconnectez-vous et connectez-vous avec ce compte pour l’accepter.",
     "create": "Créer mon compte"
+  },
+  "sso": {
+    "title": "Connexion avec {name}",
+    "intro": "Liez votre compte {name} pour vous connecter sans mot de passe. Votre mot de passe et la connexion en deux étapes continuent de fonctionner.",
+    "linkedList": "Comptes liés",
+    "noEmail": "Compte lié",
+    "linkedOn": "lié le {date}",
+    "lastUsed": "dernière utilisation le {date}",
+    "unlinked": "Compte délié.",
+    "unlink": "Délier",
+    "link": "Lier votre compte {name}",
+    "password": "Votre mot de passe Bragnan",
+    "passwordHelp": "Connectez-vous ensuite sur {name} pour confirmer que c’est bien vous.",
+    "proceed": "Continuer vers {name}",
+    "linked": "Compte lié. Vous pouvez maintenant vous connecter avec.",
+    "taken": "Ce compte est déjà lié à quelqu’un d’autre ici.",
+    "failed": "La liaison n’a pas fonctionné. Réessayez."
   }
 }

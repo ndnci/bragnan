@@ -9,6 +9,7 @@ pub mod invitations;
 pub mod me;
 pub mod memory;
 pub mod notifications;
+pub mod oidc;
 pub mod pairing;
 pub mod providers;
 pub mod runs;

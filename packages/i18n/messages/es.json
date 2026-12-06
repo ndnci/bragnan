@@ -139,7 +139,11 @@
     "back": "Volver",
     "wrongCode": "Este código no es correcto. Comprueba la hora de tu teléfono e inténtalo de nuevo.",
     "wrongRecovery": "Este código de recuperación no es correcto o ya se usó.",
-    "expired": "Este inicio de sesión ha caducado. Introduce de nuevo tu correo y tu contraseña."
+    "expired": "Este inicio de sesión ha caducado. Introduce de nuevo tu correo y tu contraseña.",
+    "continueWith": "Continuar con {name}",
+    "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Inicia sesión con tu contraseña y vincúlalo en Ajustes, Seguridad. Las personas nuevas necesitan una invitación.",
+    "oidcFailed": "El inicio de sesión con el proveedor no funcionó. Inténtalo de nuevo.",
+    "or": "o"
   },
   "settings": {
     "tabs": {
@@ -1836,5 +1840,22 @@
     "signIn": "{email} ya tiene una cuenta aquí. Inicia sesión y acepta la invitación en Ajustes, Personas.",
     "otherAccount": "Esta invitación es para {email}. Cierra sesión e inicia sesión con esa cuenta para aceptarla.",
     "create": "Crear mi cuenta"
+  },
+  "sso": {
+    "title": "Iniciar sesión con {name}",
+    "intro": "Vincula tu cuenta de {name} para iniciar sesión sin contraseña. Tu contraseña y el inicio de sesión en dos pasos siguen funcionando.",
+    "linkedList": "Cuentas vinculadas",
+    "noEmail": "Cuenta vinculada",
+    "linkedOn": "vinculada el {date}",
+    "lastUsed": "último uso el {date}",
+    "unlinked": "Cuenta desvinculada.",
+    "unlink": "Desvincular",
+    "link": "Vincular tu cuenta de {name}",
+    "password": "Tu contraseña de Bragnan",
+    "passwordHelp": "Después inicia sesión en {name} para confirmar que eres tú.",
+    "proceed": "Continuar a {name}",
+    "linked": "Cuenta vinculada. Ya puedes iniciar sesión con ella.",
+    "taken": "Esa cuenta ya está vinculada a otra persona aquí.",
+    "failed": "La vinculación no funcionó. Inténtalo de nuevo."
   }
 }

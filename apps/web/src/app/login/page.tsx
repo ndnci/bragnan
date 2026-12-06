@@ -1,26 +1,62 @@
 "use client";
 
-import { Alert, Button, PasswordInput, TextInput } from "@mantine/core";
+import { Alert, Button, Divider, PasswordInput, TextInput } from "@mantine/core";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell } from "@/components/AuthShell";
-import { api, keys, useSetupStatus } from "@/lib/api";
+import { api, keys, useOidcStatus, useSetupStatus } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+
+type Fragment = { challenge?: string; oidc?: "no_account" | "failed" };
+const EMPTY: Fragment = {};
+let captured: Fragment | undefined;
+/**
+ * Coming back from the sign-in provider, the outcome is in the URL fragment (never sent to a
+ * server): a second-factor challenge or why it did not work. Read once, then removed from the
+ * address bar.
+ */
+function readFragment(): Fragment {
+  if (window.location.hash.length > 1) {
+    const p = new URLSearchParams(window.location.hash.slice(1));
+    const oidc = p.get("oidc");
+    captured = {
+      challenge: p.get("challenge")?.startsWith("bgc_") ? (p.get("challenge") ?? undefined) : undefined,
+      oidc: oidc ? (oidc === "no_account" ? "no_account" : "failed") : undefined,
+    };
+    history.replaceState(null, "", window.location.pathname);
+  }
+  return captured ?? EMPTY;
+}
+const noopSubscribe = () => () => {};
 
 export default function LoginPage() {
   const t = useTranslations();
   const router = useRouter();
   const qc = useQueryClient();
   const status = useSetupStatus();
+  const oidc = useOidcStatus();
+  const fragment = useSyncExternalStore(noopSubscribe, readFragment, () => EMPTY);
+  // What came back from the provider counts until the person does something else.
+  const [fragmentUsed, setFragmentUsed] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   // Set once the password is right and a second factor is needed.
-  const [challenge, setChallenge] = useState<string | null>(null);
+  const [ownChallenge, setChallenge] = useState<string | null>(null);
+  const challenge = ownChallenge ?? (fragmentUsed ? null : (fragment.challenge ?? null));
+  const fragmentMessage =
+    fragmentUsed || !fragment.oidc
+      ? null
+      : t(fragment.oidc === "no_account" ? "login.oidcNoAccount" : "login.oidcFailed");
+  const shownMessage = message ?? fragmentMessage;
+  const forgetFragment = () => {
+    setFragmentUsed(true);
+    captured = undefined;
+  };
   const [useRecovery, setUseRecovery] = useState(false);
   const [code, setCode] = useState("");
 
@@ -29,11 +65,13 @@ export default function LoginPage() {
   }, [status.data, router]);
 
   const signedIn = async () => {
+    captured = undefined;
     await qc.invalidateQueries({ queryKey: keys.me });
     router.replace("/");
   };
 
   const back = () => {
+    forgetFragment();
     setChallenge(null);
     setUseRecovery(false);
     setCode("");
@@ -64,6 +102,7 @@ export default function LoginPage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    forgetFragment();
     setPending(true);
     setMessage(null);
     try {
@@ -91,9 +130,9 @@ export default function LoginPage() {
         subtitle={t(useRecovery ? "login.recoveryHelp" : "login.codeHelp")}
       >
         <form onSubmit={verify} className="flex flex-col gap-3" aria-label={t("login.secondFactorTitle")}>
-          {message && (
+          {shownMessage && (
             <Alert color="red" variant="light" role="alert">
-              {message}
+              {shownMessage}
             </Alert>
           )}
           {useRecovery ? (
@@ -148,9 +187,9 @@ export default function LoginPage() {
   return (
     <AuthShell title={t("login.title")} subtitle={t("login.subtitle")}>
       <form onSubmit={submit} className="flex flex-col gap-3">
-        {message && (
+        {shownMessage && (
           <Alert color="red" variant="light" role="alert">
-            {message}
+            {shownMessage}
           </Alert>
         )}
         <TextInput
@@ -172,6 +211,15 @@ export default function LoginPage() {
           {t("login.submit")}
         </Button>
       </form>
+      {oidc.data?.enabled && (
+        <>
+          <Divider my="md" label={t("login.or")} labelPosition="center" />
+          {/* A full navigation: the provider's page, then back through the API. */}
+          <Button component="a" href="/api/v1/auth/oidc/start" variant="default" fullWidth>
+            {t("login.continueWith", { name: oidc.data.name ?? "" })}
+          </Button>
+        </>
+      )}
     </AuthShell>
   );
 }

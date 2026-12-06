@@ -1045,6 +1045,56 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("single sign-on: link an account at the provider, then sign in with it", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Security" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Link your Test ID account" }).click();
+  const form = dialog.getByRole("form", { name: "Link your Test ID account" });
+  await form.getByRole("textbox", { name: "Your Bragnan password" }).fill(password);
+  await form.getByRole("button", { name: "Continue to Test ID" }).click();
+
+  // The provider's own page (a test provider: it asks who to be).
+  await expect(page.getByRole("heading", { name: "Test identity provider" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Subject" }).fill("ada-at-test-id");
+  await page.getByRole("textbox", { name: "Email" }).fill(email);
+  await page.getByRole("button", { name: "Sign in" }).click();
+
+  // Back in Bragnan, on Settings → Security, with the account listed.
+  await expect(page.getByText("Account linked. You can now sign in with it.")).toBeVisible();
+  await expect(page).not.toHaveURL(/#/);
+  await expect(page.getByRole("tab", { name: "Security" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("dialog").getByRole("list", { name: "Linked accounts" })).toContainText(email);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/sso-linked.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // Sign out, then back in through the provider alone.
+  await page.getByRole("tab", { name: "Devices" }).click();
+  await page.getByRole("button", { name: "Sign out of this device" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.screenshot({ path: "e2e/.results/login-sso.png" });
+  await page.getByRole("link", { name: "Continue with Test ID" }).click();
+  await page.getByRole("textbox", { name: "Subject" }).fill("ada-at-test-id");
+  await page.getByRole("textbox", { name: "Email" }).fill(email);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
+
+  // Someone the instance does not know is told how to get in.
+  const other = await page.context().browser()!.newContext();
+  const stranger = await other.newPage();
+  await stranger.goto("/login");
+  await stranger.getByRole("link", { name: "Continue with Test ID" }).click();
+  await stranger.getByRole("textbox", { name: "Subject" }).fill("stranger");
+  await stranger.getByRole("textbox", { name: "Email" }).fill("stranger@example.test");
+  await stranger.getByRole("button", { name: "Sign in" }).click();
+  await expect(stranger.getByText(/No account here is linked to that sign-in/)).toBeVisible();
+  await expect(stranger).toHaveURL(/\/login$/);
+  await other.close();
+});
+
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "People" }).click();

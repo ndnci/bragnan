@@ -139,7 +139,11 @@
     "back": "Back",
     "wrongCode": "This code is not right. Check the time on your phone and try again.",
     "wrongRecovery": "This recovery code is not right or was already used.",
-    "expired": "This sign-in has expired. Enter your email and password again."
+    "expired": "This sign-in has expired. Enter your email and password again.",
+    "continueWith": "Continue with {name}",
+    "oidcNoAccount": "No account here is linked to that sign-in. Sign in with your password, then link it in Settings, Security. New people need an invitation.",
+    "oidcFailed": "Signing in with the provider did not work. Try again.",
+    "or": "or"
   },
   "settings": {
     "tabs": {
@@ -1836,5 +1840,22 @@
     "signIn": "{email} already has an account here. Sign in, then accept the invitation in Settings, People.",
     "otherAccount": "This invitation is for {email}. Sign out and sign in with that account to accept it.",
     "create": "Create my account"
+  },
+  "sso": {
+    "title": "Sign in with {name}",
+    "intro": "Link your {name} account to sign in without your password. Your password and two-step sign-in keep working.",
+    "linkedList": "Linked accounts",
+    "noEmail": "Linked account",
+    "linkedOn": "linked {date}",
+    "lastUsed": "last used {date}",
+    "unlinked": "Unlinked.",
+    "unlink": "Unlink",
+    "link": "Link your {name} account",
+    "password": "Your Bragnan password",
+    "passwordHelp": "Then sign in at {name} to confirm it is you.",
+    "proceed": "Continue to {name}",
+    "linked": "Account linked. You can now sign in with it.",
+    "taken": "That account is already linked to someone else here.",
+    "failed": "Linking did not work. Try again."
   }
 }

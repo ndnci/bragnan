@@ -28,6 +28,8 @@ pub struct AppState {
     pub files: Arc<bragnan_files::Stores>,
     /// Signs short-lived file URLs (key loaded from the database on first use).
     pub url_signer: Arc<tokio::sync::OnceCell<bragnan_files::links::UrlSigner>>,
+    /// Sign-in with an OpenID Connect provider, when configured.
+    pub oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
 }
 
 impl AppState {
@@ -43,6 +45,13 @@ impl AppState {
             ),
             files: bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone()),
             url_signer: Arc::new(tokio::sync::OnceCell::new()),
+            oidc: cfg.oidc.clone().map(|o| {
+                Arc::new(bragnan_identity::oidc::Provider::new(
+                    o,
+                    &cfg.public_url,
+                    cfg.mode == bragnan_core::config::Mode::Production,
+                ))
+            }),
             envelope,
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.

@@ -139,7 +139,11 @@
     "back": "Indietro",
     "wrongCode": "Questo codice non è corretto. Controlla l'ora del telefono e riprova.",
     "wrongRecovery": "Questo codice di recupero non è corretto o è già stato usato.",
-    "expired": "Questo accesso è scaduto. Inserisci di nuovo email e password."
+    "expired": "Questo accesso è scaduto. Inserisci di nuovo email e password.",
+    "continueWith": "Continua con {name}",
+    "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Accedi con la password, poi collegalo in Impostazioni, Sicurezza. Le nuove persone hanno bisogno di un invito.",
+    "oidcFailed": "L’accesso con il fornitore non ha funzionato. Riprova.",
+    "or": "oppure"
   },
   "settings": {
     "tabs": {
@@ -1836,5 +1840,22 @@
     "signIn": "{email} ha già un account qui. Accedi, poi accetta l’invito in Impostazioni, Persone.",
     "otherAccount": "Questo invito è per {email}. Esci e accedi con quell’account per accettarlo.",
     "create": "Crea il mio account"
+  },
+  "sso": {
+    "title": "Accedi con {name}",
+    "intro": "Collega il tuo account {name} per accedere senza password. La password e l’accesso in due passaggi continuano a funzionare.",
+    "linkedList": "Account collegati",
+    "noEmail": "Account collegato",
+    "linkedOn": "collegato il {date}",
+    "lastUsed": "ultimo uso il {date}",
+    "unlinked": "Account scollegato.",
+    "unlink": "Scollega",
+    "link": "Collega il tuo account {name}",
+    "password": "La tua password di Bragnan",
+    "passwordHelp": "Poi accedi su {name} per confermare che sei tu.",
+    "proceed": "Continua su {name}",
+    "linked": "Account collegato. Ora puoi accedere con esso.",
+    "taken": "Questo account è già collegato a un’altra persona qui.",
+    "failed": "Il collegamento non ha funzionato. Riprova."
   }
 }

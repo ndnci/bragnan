@@ -92,6 +92,24 @@ pub struct Config {
     pub push_contact: String,
     /// Files: upload limits, quotas, trash and malware scanning.
     pub files: FilesConfig,
+    /// Sign-in with an OpenID Connect provider; off when `BRAGNAN_OIDC_ISSUER` is unset.
+    pub oidc: Option<OidcConfig>,
+}
+
+#[derive(Debug, Clone)]
+pub struct OidcConfig {
+    /// Issuer URL exactly as the provider announces it (`BRAGNAN_OIDC_ISSUER`).
+    pub issuer: String,
+    pub client_id: String,
+    /// Confidential clients only (`BRAGNAN_OIDC_CLIENT_SECRET` or `_FILE`); PKCE is always used.
+    pub client_secret: Option<Secret<String>>,
+    /// Shown on the sign-in button: "Continue with {name}" (`BRAGNAN_OIDC_NAME`).
+    pub name: String,
+    /// Scopes requested (`BRAGNAN_OIDC_SCOPES`, default `openid email profile`).
+    pub scopes: String,
+    /// Link a first sign-in to the account with the same email when the provider says the address
+    /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from Settings → Security).
+    pub link_by_email: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -225,6 +243,8 @@ impl Config {
                 .filter(|v| !v.is_empty()),
         };
 
+        let oidc = oidc_from(&get, mode)?;
+
         Ok(Config {
             mode,
             public_url,
@@ -242,6 +262,7 @@ impl Config {
             smtp,
             push_contact,
             files,
+            oidc,
         })
     }
 
@@ -301,6 +322,68 @@ fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>
     }))
 }
 
+fn secret_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    file_key: &'static str,
+) -> Result<Option<String>, ConfigError> {
+    // Prefer a file (container secret) over the environment.
+    match get(file_key).filter(|v| !v.trim().is_empty()) {
+        Some(path) => std::fs::read_to_string(path.trim())
+            .map(|p| Some(p.trim_end_matches(['\r', '\n']).to_owned()))
+            .map_err(|e| ConfigError::Invalid {
+                key: file_key,
+                reason: e.kind().to_string(),
+            }),
+        None => Ok(get(key).filter(|v| !v.is_empty())),
+    }
+}
+
+fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<OidcConfig>, ConfigError> {
+    let Some(issuer) = get("BRAGNAN_OIDC_ISSUER").filter(|v| !v.trim().is_empty()) else {
+        return Ok(None);
+    };
+    let issuer = issuer.trim().to_owned();
+    let https = issuer.starts_with("https://");
+    let local = issuer.starts_with("http://") && is_loopback_url(&issuer);
+    if !(https || (local && mode != Mode::Production)) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_OIDC_ISSUER",
+            reason: "must be an https:// URL".into(),
+        });
+    }
+    let client_id = get("BRAGNAN_OIDC_CLIENT_ID")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+        .ok_or(ConfigError::Missing("BRAGNAN_OIDC_CLIENT_ID"))?;
+    let client_secret = secret_from(
+        get,
+        "BRAGNAN_OIDC_CLIENT_SECRET",
+        "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
+    )?;
+    let scopes = get("BRAGNAN_OIDC_SCOPES")
+        .map(|v| v.split_whitespace().collect::<Vec<_>>().join(" "))
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| "openid email profile".into());
+    if !scopes.split(' ').any(|s| s == "openid") {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_OIDC_SCOPES",
+            reason: "must include openid".into(),
+        });
+    }
+    Ok(Some(OidcConfig {
+        issuer,
+        client_id,
+        client_secret: client_secret.map(Secret::new),
+        name: get("BRAGNAN_OIDC_NAME")
+            .map(|v| v.trim().to_owned())
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| "single sign-on".into()),
+        scopes,
+        link_by_email: parse_or(get, "BRAGNAN_OIDC_LINK_BY_EMAIL", false)?,
+    }))
+}
+
 fn is_loopback_url(url: &str) -> bool {
     let rest = url.trim_start_matches("http://");
     let host = rest.split(['/', ':']).next().unwrap_or_default();
@@ -336,6 +419,59 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn oidc_is_optional_and_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+            ("DATABASE_URL", "postgres://x"),
+        ];
+        let with = |extra: &[(&str, &str)]| cfg(&[&base[..], extra].concat());
+        assert!(with(&[]).expect("valid").oidc.is_none());
+        assert!(matches!(
+            with(&[("BRAGNAN_OIDC_ISSUER", "https://id.example")]),
+            Err(ConfigError::Missing("BRAGNAN_OIDC_CLIENT_ID"))
+        ));
+        let o = with(&[
+            ("BRAGNAN_OIDC_ISSUER", "https://id.example"),
+            ("BRAGNAN_OIDC_CLIENT_ID", "b"),
+        ])
+        .expect("valid")
+        .oidc
+        .expect("oidc on");
+        assert_eq!(
+            (o.name.as_str(), o.scopes.as_str()),
+            ("single sign-on", "openid email profile")
+        );
+        assert!(!o.link_by_email && o.client_secret.is_none());
+        // Plain http only for a local provider, and never in production.
+        for issuer in ["http://id.example", "ftp://id.example"] {
+            assert!(with(&[("BRAGNAN_OIDC_ISSUER", issuer), ("BRAGNAN_OIDC_CLIENT_ID", "b")]).is_err());
+        }
+        assert!(
+            with(&[
+                ("BRAGNAN_OIDC_ISSUER", "http://localhost:8080"),
+                ("BRAGNAN_OIDC_CLIENT_ID", "b")
+            ])
+            .is_err()
+        );
+        assert!(
+            with(&[
+                ("BRAGNAN_MODE", "development"),
+                ("BRAGNAN_OIDC_ISSUER", "http://localhost:8080"),
+                ("BRAGNAN_OIDC_CLIENT_ID", "b")
+            ])
+            .is_ok()
+        );
+        assert!(
+            with(&[
+                ("BRAGNAN_OIDC_ISSUER", "https://id.example"),
+                ("BRAGNAN_OIDC_CLIENT_ID", "b"),
+                ("BRAGNAN_OIDC_SCOPES", "email profile")
+            ])
+            .is_err()
+        );
     }
 
     #[test]

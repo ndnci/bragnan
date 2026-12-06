@@ -10,14 +10,17 @@ PW_VERSION="$(node -p "require('./apps/web/package.json').devDependencies['@play
 DB="bragnan_e2e_$(date +%s)"
 API_PORT=18080
 WEB_PORT=13000
+IDP_PORT=18090
 LOG_DIR="$(mktemp -d)"
 web_pid=""
+idp_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
   # The web server runs in its own process group (setsid): stop the whole group, not just pnpm.
   [ -n "$web_pid" ] && kill -- "-$web_pid" 2>/dev/null || true
   [ -n "$worker_pid" ] && kill "$worker_pid" 2>/dev/null || true
+  [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -25,13 +28,18 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
 compose_dev exec -T postgres createdb -U postgres -O bragnan_owner "$DB"
 export DATABASE_URL="${DATABASE_URL%/*}/$DB"
 export BRAGNAN_MODE=test BRAGNAN_PUBLIC_URL="http://localhost:$WEB_PORT" BRAGNAN_BIND_ADDR="127.0.0.1:$API_PORT"
+# A test-only sign-in provider (apps/web/e2e/fake-oidc.mjs) for the single sign-on story.
+PORT=$IDP_PORT CLIENT_ID=bragnan-e2e CLIENT_SECRET=e2e-secret node apps/web/e2e/fake-oidc.mjs >"$LOG_DIR/idp.log" 2>&1 &
+idp_pid=$!
+export BRAGNAN_OIDC_ISSUER="http://127.0.0.1:$IDP_PORT" BRAGNAN_OIDC_CLIENT_ID=bragnan-e2e \
+  BRAGNAN_OIDC_CLIENT_SECRET=e2e-secret BRAGNAN_OIDC_NAME="Test ID"
 # Uploaded files of this run stay with its logs, away from the development data.
 export BRAGNAN_STORAGE_DIR="$LOG_DIR/objects"
 

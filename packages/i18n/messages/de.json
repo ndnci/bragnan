@@ -139,7 +139,11 @@
     "back": "Zurück",
     "wrongCode": "Dieser Code stimmt nicht. Prüfe die Uhrzeit deines Telefons und versuche es erneut.",
     "wrongRecovery": "Dieser Wiederherstellungscode stimmt nicht oder wurde schon benutzt.",
-    "expired": "Diese Anmeldung ist abgelaufen. Gib deine E-Mail und dein Passwort erneut ein."
+    "expired": "Diese Anmeldung ist abgelaufen. Gib deine E-Mail und dein Passwort erneut ein.",
+    "continueWith": "Weiter mit {name}",
+    "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Melde dich mit deinem Passwort an und verknüpfe sie unter Einstellungen, Sicherheit. Neue Personen brauchen eine Einladung.",
+    "oidcFailed": "Die Anmeldung beim Anbieter hat nicht funktioniert. Versuche es erneut.",
+    "or": "oder"
   },
   "settings": {
     "tabs": {
@@ -1836,5 +1840,22 @@
     "signIn": "{email} hat hier bereits ein Konto. Melde dich an und nimm die Einladung unter Einstellungen, Personen an.",
     "otherAccount": "Diese Einladung ist für {email}. Melde dich ab und mit diesem Konto an, um sie anzunehmen.",
     "create": "Mein Konto erstellen"
+  },
+  "sso": {
+    "title": "Anmelden mit {name}",
+    "intro": "Verknüpfe dein {name}-Konto, um dich ohne Passwort anzumelden. Passwort und Zwei-Schritt-Anmeldung funktionieren weiter.",
+    "linkedList": "Verknüpfte Konten",
+    "noEmail": "Verknüpftes Konto",
+    "linkedOn": "verknüpft am {date}",
+    "lastUsed": "zuletzt genutzt am {date}",
+    "unlinked": "Verknüpfung entfernt.",
+    "unlink": "Trennen",
+    "link": "Dein {name}-Konto verknüpfen",
+    "password": "Dein Bragnan-Passwort",
+    "passwordHelp": "Melde dich danach bei {name} an, um zu bestätigen, dass du es bist.",
+    "proceed": "Weiter zu {name}",
+    "linked": "Konto verknüpft. Du kannst dich jetzt damit anmelden.",
+    "taken": "Dieses Konto ist hier bereits mit jemand anderem verknüpft.",
+    "failed": "Das Verknüpfen hat nicht funktioniert. Versuche es erneut."
   }
 }

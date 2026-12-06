@@ -42,6 +42,12 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/login/second-factor", post(routes::auth::second_factor))
         .route("/auth/refresh", post(routes::auth::refresh))
         .route("/auth/pair", post(routes::pairing::redeem))
+        .route("/auth/oidc", get(routes::oidc::status))
+        .route("/auth/oidc/start", get(routes::oidc::start))
+        .route("/auth/oidc/callback", get(routes::oidc::callback))
+        .route("/me/identities", get(routes::oidc::list))
+        .route("/me/identities/oidc", post(routes::oidc::link))
+        .route("/me/identities/{id}", delete(routes::oidc::unlink))
         .route(
             "/me/pairings",
             get(routes::pairing::list).post(routes::pairing::create),

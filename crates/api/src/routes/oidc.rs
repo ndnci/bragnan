@@ -1,0 +1,209 @@
+//! Sign-in with an OpenID Connect provider (B-009): start, callback, and linked accounts.
+
+use axum::{
+    Json,
+    extract::{Path, Query, State},
+    http::{StatusCode, header},
+    response::{IntoResponse, Redirect, Response},
+};
+use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
+use bragnan_core::{Error, ErrorKind};
+use bragnan_identity::{SessionKind, oidc, password};
+use serde::{Deserialize, Serialize};
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+
+use crate::{
+    auth::{Authed, ClientMeta, SESSION_COOKIE, limit_key, session_cookies},
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+/// Ties an attempt to the browser that started it.
+const BINDING_COOKIE: &str = "bragnan_oidc";
+const BINDING_PATH: &str = "/api/v1/auth/oidc";
+
+fn provider(state: &AppState) -> Result<&oidc::Provider, Error> {
+    state.oidc.as_deref().ok_or_else(Error::not_found)
+}
+
+fn binding_cookie(state: &AppState, value: String) -> Cookie<'static> {
+    Cookie::build((BINDING_COOKIE, value))
+        .http_only(true)
+        .secure(state.cfg.secure_cookies())
+        // Lax: the provider sends the browser back with a top-level GET.
+        .same_site(SameSite::Lax)
+        .path(BINDING_PATH)
+        .max_age(time::Duration::minutes(10))
+        .build()
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = OidcStatus)]
+pub struct StatusDto {
+    pub enabled: bool,
+    /// Shown on the button: "Continue with {name}".
+    pub name: Option<String>,
+}
+
+#[utoipa::path(get, operation_id = "oidcStatus", path = "/api/v1/auth/oidc", tag = "auth",
+    responses((status = 200, body = StatusDto)))]
+pub async fn status(State(state): State<AppState>) -> Json<StatusDto> {
+    Json(StatusDto {
+        enabled: state.oidc.is_some(),
+        name: state.oidc.as_ref().map(|p| p.name().to_owned()),
+    })
+}
+
+/// Sends the browser to the provider to sign in.
+#[utoipa::path(get, operation_id = "oidcStart", path = "/api/v1/auth/oidc/start", tag = "auth",
+    responses((status = 303, description = "To the provider"), (status = 404, body = Problem),
+              (status = 429, body = Problem)))]
+pub async fn start(
+    State(state): State<AppState>,
+    ClientMeta(meta): ClientMeta,
+    jar: CookieJar,
+) -> ApiResult<(CookieJar, Redirect)> {
+    let p = provider(&state)?;
+    if !state.auth_limiter.check(&limit_key(&meta, "oidc")) {
+        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
+    }
+    let started = oidc::begin(&state.db, p, SessionKind::Web, None).await?;
+    let jar = jar.add(binding_cookie(&state, started.binding.expose().clone()));
+    Ok((jar, Redirect::to(&started.url)))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = OidcLinkRequest)]
+pub struct LinkRequest {
+    /// The account password: linking adds a way to sign in.
+    pub password: String,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = OidcLinkStart)]
+pub struct LinkStartDto {
+    /// Send the browser here; it comes back to Settings → Security.
+    pub url: String,
+}
+
+#[utoipa::path(post, operation_id = "oidcLink", path = "/api/v1/me/identities/oidc", tag = "auth",
+    request_body = LinkRequest,
+    responses((status = 200, body = LinkStartDto), (status = 404, body = Problem), (status = 422, body = Problem),
+              (status = 429, body = Problem)))]
+pub async fn link(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    jar: CookieJar,
+    Json(req): Json<LinkRequest>,
+) -> ApiResult<(CookieJar, Json<LinkStartDto>)> {
+    let p = provider(&state)?;
+    if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
+        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
+    }
+    if !password::verify_user(&state.db, ctx.user_id, req.password).await? {
+        return Err(Error::field("password", "incorrect").into());
+    }
+    let started = oidc::begin(&state.db, p, SessionKind::Web, Some(ctx.scope())).await?;
+    let jar = jar.add(binding_cookie(&state, started.binding.expose().clone()));
+    Ok((jar, Json(LinkStartDto { url: started.url })))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct CallbackQuery {
+    pub state: Option<String>,
+    pub code: Option<String>,
+    /// Set by the provider when the person cancelled or it refused.
+    pub error: Option<String>,
+}
+
+/// Where the provider sends the browser back. Always answers with a redirect into the web app;
+/// the outcome travels in the URL fragment, which never reaches a server.
+#[utoipa::path(get, operation_id = "oidcCallback", path = "/api/v1/auth/oidc/callback", tag = "auth",
+    params(CallbackQuery), responses((status = 303, description = "Back into the web app")))]
+pub async fn callback(
+    State(state): State<AppState>,
+    ClientMeta(meta): ClientMeta,
+    jar: CookieJar,
+    Query(q): Query<CallbackQuery>,
+) -> Response {
+    let base = state.cfg.public_url.clone();
+    let signed_in_before = jar.get(SESSION_COOKIE).is_some();
+    let binding = jar.get(BINDING_COOKIE).map(|c| c.value().to_owned());
+    let jar = jar.remove(Cookie::build(BINDING_COOKIE).path(BINDING_PATH).build());
+    let fail = |jar: CookieJar, what: &str| {
+        let page = if signed_in_before { "/" } else { "/login" };
+        (jar, Redirect::to(&format!("{base}{page}#oidc={what}"))).into_response()
+    };
+    let (Some(p), Some(st), Some(code), None) = (state.oidc.as_deref(), q.state, q.code, q.error) else {
+        return fail(jar, "failed");
+    };
+    let ttls = bragnan_identity::session::SessionTtls {
+        web: state.cfg.session_ttl,
+        device: state.cfg.device_ttl,
+    };
+    match oidc::complete(&state.db, p, &st, binding.as_deref(), &code, ttls, &meta).await {
+        Ok(oidc::Completed::SignedIn { session, .. }) => {
+            let jar = session_cookies(jar, &session, state.cfg.secure_cookies());
+            (jar, Redirect::to(&format!("{base}/"))).into_response()
+        }
+        Ok(oidc::Completed::SecondFactor { challenge, .. }) => (
+            jar,
+            Redirect::to(&format!("{base}/login#challenge={}", challenge.expose())),
+        )
+            .into_response(),
+        Ok(oidc::Completed::Linked) => (jar, Redirect::to(&format!("{base}/#oidc=linked"))).into_response(),
+        Ok(oidc::Completed::NoAccount) => {
+            (jar, Redirect::to(&format!("{base}/login#oidc=no_account"))).into_response()
+        }
+        Err(e) if e.kind == ErrorKind::Conflict => fail(jar, "taken"),
+        Err(_) => fail(jar, "failed"),
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = LinkedIdentity)]
+pub struct IdentityDto {
+    pub id: Uuid,
+    pub email: Option<String>,
+    #[schema(value_type = String, format = DateTime)]
+    pub created_at: String,
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub last_used_at: Option<String>,
+}
+
+fn rfc3339(t: time::OffsetDateTime) -> String {
+    t.format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_default()
+}
+
+#[utoipa::path(get, operation_id = "listIdentities", path = "/api/v1/me/identities", tag = "auth",
+    responses((status = 200, body = Vec<IdentityDto>)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<IdentityDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let rows = oidc::list(&mut tx, ctx.scope()).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(
+        rows.into_iter()
+            .map(|r| IdentityDto {
+                id: r.id,
+                email: r.email,
+                created_at: rfc3339(r.created_at),
+                last_used_at: r.last_used_at.map(rfc3339),
+            })
+            .collect(),
+    ))
+}
+
+#[utoipa::path(delete, operation_id = "unlinkIdentity", path = "/api/v1/me/identities/{id}", tag = "auth",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn unlink(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    oidc::unlink(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok((StatusCode::NO_CONTENT, [(header::CACHE_CONTROL, "no-store")]))
+}
