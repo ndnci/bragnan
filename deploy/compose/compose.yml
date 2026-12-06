@@ -20,6 +20,10 @@ x-server-env: &server-env
   BRAGNAN_MASTER_KEY_FILE: /run/secrets/bragnan/master.key
   BRAGNAN_STORAGE_DIR: /var/lib/bragnan
   BRAGNAN_LOG_FORMAT: json
+  # Prometheus metrics, off by default. Served on the internal network only (never published);
+  # a Prometheus on that network scrapes http://api:9464/metrics.
+  BRAGNAN_METRICS_ENABLED: ${BRAGNAN_METRICS_ENABLED:-false}
+  BRAGNAN_METRICS_ADDR: 0.0.0.0:9464
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"
@@ -44,6 +48,13 @@ x-server-env: &server-env
   BRAGNAN_OIDC_SCOPES: ${BRAGNAN_OIDC_SCOPES:-openid email profile}
   BRAGNAN_OIDC_LINK_BY_EMAIL: ${BRAGNAN_OIDC_LINK_BY_EMAIL:-false}
 
+# Container logs rotate: at most 5 files of 10 MB per service.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
 x-hardening: &hardening
   read_only: true
   cap_drop: [ALL]
@@ -54,6 +65,7 @@ services:
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
     restart: unless-stopped
+    logging: *logging
     shm_size: 256m
     environment:
       POSTGRES_USER: postgres
@@ -73,6 +85,7 @@ services:
   api:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     restart: unless-stopped
+    logging: *logging
     <<: *hardening
     environment:
       <<: *server-env
@@ -90,6 +103,7 @@ services:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     command: ["bragnan-worker"]
     restart: unless-stopped
+    logging: *logging
     <<: *hardening
     environment: *server-env
     volumes:
@@ -106,6 +120,7 @@ services:
   web:
     image: ${BRAGNAN_WEB_IMAGE:-ghcr.io/OWNER/bragnan-web}:${BRAGNAN_VERSION:-latest}
     restart: unless-stopped
+    logging: *logging
     <<: *hardening
     tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
     depends_on:
@@ -119,6 +134,7 @@ services:
     profiles: [tls]
     image: caddy:2.10
     restart: unless-stopped
+    logging: *logging
     environment:
       BRAGNAN_DOMAIN: ${BRAGNAN_DOMAIN:-}
     ports:

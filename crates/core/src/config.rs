@@ -75,7 +75,15 @@ pub struct Config {
     pub master_key_file: PathBuf,
     pub storage_dir: PathBuf,
     pub log_format: LogFormat,
+    /// Also write logs to daily files in this directory (`BRAGNAN_LOG_DIR`); unset: standard
+    /// output only.
+    pub log_dir: Option<PathBuf>,
+    /// Daily log files kept in `log_dir` (`BRAGNAN_LOG_KEEP_DAYS`); older ones are deleted.
+    pub log_keep_days: usize,
+    /// Serve Prometheus metrics (`BRAGNAN_METRICS_ENABLED`), on their own listener.
     pub metrics_enabled: bool,
+    /// Where metrics are served (`BRAGNAN_METRICS_ADDR`), never on the public listener.
+    pub metrics_addr: SocketAddr,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
@@ -203,7 +211,22 @@ impl Config {
                 });
             }
         };
+        let log_dir = get("BRAGNAN_LOG_DIR")
+            .filter(|v| !v.trim().is_empty())
+            .map(PathBuf::from);
+        let log_keep_days: usize = parse_or(&get, "BRAGNAN_LOG_KEEP_DAYS", 14)?;
+        if log_keep_days == 0 {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_LOG_KEEP_DAYS",
+                reason: "must be at least 1".into(),
+            });
+        }
         let metrics_enabled = parse_or(&get, "BRAGNAN_METRICS_ENABLED", false)?;
+        let metrics_addr: SocketAddr = parse_or(
+            &get,
+            "BRAGNAN_METRICS_ADDR",
+            SocketAddr::from(([127, 0, 0, 1], 9464)),
+        )?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
@@ -257,7 +280,10 @@ impl Config {
             master_key_file,
             storage_dir,
             log_format,
+            log_dir,
+            log_keep_days,
             metrics_enabled,
+            metrics_addr,
             trust_proxy_headers,
             api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),

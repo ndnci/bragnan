@@ -32,6 +32,8 @@ pub struct AppState {
     pub url_signer: Arc<tokio::sync::OnceCell<bragnan_files::links::UrlSigner>>,
     /// Sign-in with an OpenID Connect provider, when configured.
     pub oidc: Option<Arc<bragnan_identity::oidc::Provider>>,
+    /// HTTP counters for Prometheus (filled only when metrics are on).
+    pub metrics: Arc<crate::metrics::HttpMetrics>,
 }
 
 impl AppState {
@@ -60,6 +62,7 @@ impl AppState {
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
+            metrics: Arc::default(),
             cfg: Arc::new(cfg),
         }
     }

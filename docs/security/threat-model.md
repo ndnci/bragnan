@@ -1,6 +1,6 @@
 # Threat model
 
-Version 5 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 6 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -107,6 +107,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   URLs or embeddings.
 - The agent's external calls are visible in Activity, and every vault use appears in the item's
   history.
+
+- Prometheus metrics are off by default and, when on, served on a separate listener (loopback
+  by default) with fixed labels only: no paths, users, workspaces or addresses.
 
 **Residual:** an approved external tool call can carry data the user did not mean to share.
 

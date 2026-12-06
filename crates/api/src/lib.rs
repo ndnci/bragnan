@@ -3,6 +3,7 @@
 pub mod auth;
 pub mod error;
 pub mod health_center;
+pub mod metrics;
 pub mod openapi;
 pub mod ratelimit;
 pub mod routes;
@@ -450,7 +451,8 @@ pub fn router(state: AppState) -> Router {
     let api = api.merge(uploads);
 
     let hsts = state.cfg.secure_cookies();
-    Router::new()
+    let metrics = state.cfg.metrics_enabled;
+    let app = Router::new()
         .route("/healthz", get(routes::health::liveness))
         .route("/readyz", get(routes::health::readiness))
         .route("/.well-known/bragnan", get(routes::pairing::discovery))
@@ -475,8 +477,13 @@ pub fn router(state: AppState) -> Router {
                     }),
                 )
                 .layer(PropagateRequestIdLayer::new(REQUEST_ID)),
-        )
-        .with_state(state)
+        );
+    let app = if metrics {
+        app.layer(middleware::from_fn_with_state(state.clone(), metrics::track))
+    } else {
+        app
+    };
+    app.with_state(state)
 }
 
 /// Refuses a client address that makes more than `BRAGNAN_API_RATE_LIMIT` requests a minute.

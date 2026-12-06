@@ -14,7 +14,7 @@ async fn main() -> anyhow::Result<()> {
     // A local .env is a development convenience; production passes real environment variables.
     let _ = dotenvy::dotenv();
     let cfg = Config::from_env().context("invalid configuration")?;
-    bragnan_core::telemetry::init(cfg.log_format);
+    let _log_guard = bragnan_core::telemetry::init_for(&cfg, "bragnan-api");
     tracing::info!(mode = %cfg.mode, bind = %cfg.bind_addr, version = env!("CARGO_PKG_VERSION"), "starting bragnan-api");
 
     let db = Db::connect(cfg.database_url.expose(), cfg.db_max_connections)
@@ -31,7 +31,24 @@ async fn main() -> anyhow::Result<()> {
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
-    let app = router(AppState::new(cfg, db, envelope));
+    let state = AppState::new(cfg, db, envelope);
+    if state.cfg.metrics_enabled {
+        let addr = state.cfg.metrics_addr;
+        let metrics = tokio::net::TcpListener::bind(addr)
+            .await
+            .with_context(|| format!("cannot bind the metrics address {addr}"))?;
+        if !addr.ip().is_loopback() {
+            tracing::warn!(%addr, "metrics are served beyond this machine; keep that address on a private network");
+        }
+        tracing::info!(%addr, "serving Prometheus metrics at /metrics");
+        let app = bragnan_api::metrics::router(state.clone());
+        tokio::spawn(async move {
+            if let Err(e) = axum::serve(metrics, app).await {
+                tracing::error!(error = %e, "metrics listener stopped");
+            }
+        });
+    }
+    let app = router(state);
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await

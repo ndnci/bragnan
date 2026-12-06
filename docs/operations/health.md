@@ -50,3 +50,33 @@ and for each setting only whether it is set. It contains no secrets, addresses, 
 personal data. Read it before attaching it to a bug report.
 
 `/healthz` and `/readyz` stay the probes for load balancers and container health checks.
+
+## Metrics
+
+Set `BRAGNAN_METRICS_ENABLED=true` to serve Prometheus metrics at `GET /metrics` on
+`BRAGNAN_METRICS_ADDR` (`127.0.0.1:9464` by default). This is a separate listener: the public
+address never serves metrics. In the Compose deployment the API listens on `0.0.0.0:9464` inside
+the internal network, which is not published; run Prometheus on that network and scrape
+`http://api:9464/metrics`.
+
+| Metric | Type | Meaning |
+|---|---|---|
+| `bragnan_build_info{version}` | gauge | always 1, carries the version |
+| `bragnan_http_requests_total{method,status}` | counter | requests answered; `status` is `2xx`, `4xx`… |
+| `bragnan_http_request_duration_seconds` | histogram | time to answer |
+| `bragnan_process_uptime_seconds` | gauge | seconds since the API started |
+| `bragnan_db_pool_connections`, `bragnan_db_pool_idle_connections` | gauge | database connections of the API |
+| `bragnan_jobs{status}` | gauge | background jobs per status (whole instance) |
+| `bragnan_workers_alive` | gauge | workers that reported in the last two minutes |
+
+Labels only take fixed values: no paths, users, workspaces or addresses.
+
+## Logs
+
+Logs go to standard output, as JSON with `BRAGNAN_LOG_FORMAT=json`. Each line carries the request
+id; passwords, tokens, cookies and secrets are never logged. The Compose deployment rotates
+container logs (5 files of 10 MB per service).
+
+Without Docker, set `BRAGNAN_LOG_DIR` to also write `bragnan-api.YYYY-MM-DD.log` and
+`bragnan-worker.YYYY-MM-DD.log`, a new file each day; Bragnan keeps the last
+`BRAGNAN_LOG_KEEP_DAYS` (14) and deletes older ones.

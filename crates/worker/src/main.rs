@@ -25,7 +25,7 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
 async fn serve() -> anyhow::Result<()> {
     let _ = dotenvy::dotenv();
     let cfg = Config::from_env().context("invalid configuration")?;
-    bragnan_core::telemetry::init(cfg.log_format);
+    let _log_guard = bragnan_core::telemetry::init_for(&cfg, "bragnan-worker");
     let db = Db::connect(cfg.database_url.expose(), cfg.db_max_connections)
         .await
         .context("database connection failed")?;
