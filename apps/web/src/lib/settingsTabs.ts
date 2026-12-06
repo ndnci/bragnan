@@ -9,6 +9,7 @@ import {
   IconShieldLock,
   IconSparkles,
   IconUser,
+  IconUsers,
   type Icon,
 } from "@tabler/icons-react";
 
@@ -30,6 +31,7 @@ export const settingsTabs: { id: string; icon: Icon; search: readonly string[] }
   { id: "models", icon: IconCpu, search: ["settings.models", "settings.profiles"] },
   { id: "budgets", icon: IconCoins, search: ["settings.budgets", "settings.usage", "settings.prices"] },
   { id: "memory", icon: IconBrain, search: ["settings.embeddings"] },
+  { id: "people", icon: IconUsers, search: ["people"] },
   { id: "storage", icon: IconDatabase, search: ["storage"] },
   { id: "notifications", icon: IconBell, search: ["notificationSettings"] },
   { id: "permissions", icon: IconShieldLock, search: ["settings.permissions"] },

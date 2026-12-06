@@ -405,6 +405,113 @@ export function useCancelPairing() {
   });
 }
 
+// ── People: shared workspaces and invitations (B-012) ─────────────────────────
+
+export const peopleKeys = {
+  sent: ["invitations", "sent"] as const,
+  mine: ["invitations", "mine"] as const,
+  members: (workspace: string) => ["workspace-members", workspace] as const,
+};
+
+export type Invitation = Schemas["Invitation"];
+export type NewInvitation = Schemas["NewInvitation"];
+export type WorkspaceMember = Schemas["WorkspaceMember"];
+
+export function useCreateWorkspace() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["CreateWorkspaceRequest"]) => unwrap(api.POST("/api/v1/workspaces", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: keys.me }),
+  });
+}
+
+export function useWorkspaceMembers(workspace: string) {
+  return useQuery({
+    queryKey: peopleKeys.members(workspace),
+    // People join from their own browsers: keep the list current while it is open.
+    refetchInterval: 15_000,
+    staleTime: 0,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/workspaces/{id}/members", { params: { path: { id: workspace } } })),
+  });
+}
+
+export function useSetMemberRole(workspace: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ user, role }: { user: string; role: string }) =>
+      unwrap(
+        api.PATCH("/api/v1/workspaces/{id}/members/{user_id}", {
+          params: { path: { id: workspace, user_id: user } },
+          body: { role },
+        }),
+      ),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.members(workspace) }),
+  });
+}
+
+/** Removes someone from a shared workspace, or leaves it when `user` is yourself. */
+export function useRemoveMember(workspace: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (user: string) =>
+      unwrap(
+        api.DELETE("/api/v1/workspaces/{id}/members/{user_id}", {
+          params: { path: { id: workspace, user_id: user } },
+        }),
+      ),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: peopleKeys.members(workspace) });
+      void qc.invalidateQueries({ queryKey: keys.me });
+    },
+  });
+}
+
+export function useSentInvitations() {
+  return useQuery({
+    queryKey: peopleKeys.sent,
+    refetchInterval: 15_000,
+    staleTime: 0,
+    queryFn: () => unwrap(api.GET("/api/v1/invitations")),
+  });
+}
+
+export function useCreateInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["CreateInvitation"]) => unwrap(api.POST("/api/v1/invitations", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
+/** Revokes an invitation you sent, or declines one addressed to you. */
+export function useRevokeInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/invitations/{id}", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: peopleKeys.sent });
+      void qc.invalidateQueries({ queryKey: peopleKeys.mine });
+    },
+  });
+}
+
+export function useMyInvitations() {
+  return useQuery({ queryKey: peopleKeys.mine, queryFn: () => unwrap(api.GET("/api/v1/me/invitations")) });
+}
+
+export function useAcceptMyInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["AcceptMyInvitation"]) =>
+      unwrap(api.POST("/api/v1/me/invitations/accept", { body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: peopleKeys.mine });
+      void qc.invalidateQueries({ queryKey: keys.me });
+    },
+  });
+}
+
 // ── Two-step sign-in (B-008) ─────────────────────────────────────────────────
 
 export const twoFactorKeys = { status: ["two-factor"] as const };

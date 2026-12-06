@@ -4,11597 +4,12133 @@
  */
 
 export interface paths {
-  "/.well-known/bragnan": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Public: who this instance is. Devices verify the signature against the fingerprint they pinned
-     *     when pairing before they follow a new URL.
-     */
-    get: operations["discovery"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/activity/runs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listActivity"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/activity/runs/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A run with its steps and the helper runs it delegated to. */
-    get: operations["getActivityGraph"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/agents/halt": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setInstanceAgentsHalted"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/currency": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setInstanceCurrency"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/embeddings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getEmbeddingSettings"];
-    put: operations["setEmbeddingSettings"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listStorageBackends"];
-    put?: never;
-    post: operations["createStorageBackend"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/migrations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listStorageMigrations"];
-    put?: never;
-    /** Starts copying; new uploads go to the target from now on. */
-    post: operations["startStorageMigration"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/migrations/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Counts what a migration would copy, after checking both backends. */
-    post: operations["previewStorageMigration"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/migrations/{id}/action": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["actOnStorageMigration"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteStorageBackend"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/{id}/active": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** New uploads go to this backend; existing files stay where they are. */
-    put: operations["activateStorageBackend"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/storage/{id}/test": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Writes, reads back and deletes a test object. */
-    post: operations["testStorageBackend"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/agent/halt": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setAgentHalted"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/approvals": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listPendingApprovals"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/approvals/{id}/decide": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["decideApproval"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["login"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/login/second-factor": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["second_factor"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/logout": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["logout"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/pair": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Device side: trade a one-time pairing code for this device's own session. */
-    post: operations["redeem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/refresh": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Paired devices: swap the refresh token for a new access token and a new refresh token. A refresh
-     *     token works once; using one twice signs the device out.
-     */
-    post: operations["refresh"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/sessions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["list_sessions"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/sessions/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["revoke_session"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listAutomations"];
-    put?: never;
-    post: operations["createAutomation"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["previewAutomation"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/runs/{run_id}/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["cancelAutomationRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/runs/{run_id}/retry": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["retryAutomationRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getAutomation"];
-    put: operations["updateAutomation"];
-    post?: never;
-    delete: operations["deleteAutomation"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/{id}/paused": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setAutomationPaused"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/{id}/run": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["runAutomationNow"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/{id}/runs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listAutomationRuns"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/automations/{id}/webhook-secret": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["rotateAutomationWebhookSecret"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/budgets": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listBudgets"];
-    put?: never;
-    post: operations["createBudget"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/budgets/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteBudget"];
-    options?: never;
-    head?: never;
-    patch: operations["updateBudget"];
-    trace?: never;
-  };
-  "/api/v1/conversations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listConversations"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/conversations/{id}/messages": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listConversationMessages"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listFiles"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/links/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["revokeFileLink"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/rules": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listFileRules"];
-    put?: never;
-    post: operations["createFileRule"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/rules/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** What a rule (saved or not) would sort among the files at the top level now. Changes nothing. */
-    post: operations["previewFileRule"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/rules/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["updateFileRule"];
-    post?: never;
-    delete: operations["deleteFileRule"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/rules/{id}/run": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Runs a rule over the files already at the top level of its workspace. */
-    post: operations["runFileRule"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/signed/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["downloadSignedFile"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/sorting": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Suggestions waiting for a decision and the latest moves, newest first. */
-    get: operations["listFileSorting"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/sorting/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["decideFileSorting"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/trash/empty": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["emptyTrash"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/upload": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`). */
-    post: operations["uploadFile"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/usage": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getStorageUsage"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getFile"];
-    put?: never;
-    post?: never;
-    /** Moves a file to the trash. */
-    delete: operations["trashFile"];
-    options?: never;
-    head?: never;
-    patch: operations["updateFile"];
-    trace?: never;
-  };
-  "/api/v1/files/{id}/content": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["downloadFile"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/favorite": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setFileFavorite"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/forever": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Deletes a trashed file and all its versions for good. */
-    delete: operations["deleteFileForever"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/links": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listFileLinks"];
-    put?: never;
-    /** Creates a share link; its token is returned once. */
-    post: operations["createFileLink"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/restore": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["restoreFile"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/url": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** A short-lived URL that downloads a version without credentials (for a new tab or a player). */
-    post: operations["signFileUrl"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/versions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listFileVersions"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/versions/{version}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteFileVersion"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/files/{id}/versions/{version}/restore": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["restoreFileVersion"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/folders": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listFolders"];
-    put?: never;
-    post: operations["createFolder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/folders/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Moves a folder and its contents to the trash. */
-    delete: operations["trashFolder"];
-    options?: never;
-    head?: never;
-    patch: operations["updateFolder"];
-    trace?: never;
-  };
-  "/api/v1/folders/{id}/restore": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["restoreFolder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hooks/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
-     *     or badly signed call looks the same.
-     */
-    post: operations["receiveAutomationWebhook"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["get_me"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: operations["update_me"];
-    trace?: never;
-  };
-  "/api/v1/me/pairings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["list"];
-    put?: never;
-    post: operations["create"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/pairings/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["get"];
-    put?: never;
-    post?: never;
-    delete: operations["cancel"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/two-factor": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["get_status"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/two-factor/confirm": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["confirm"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/two-factor/disable": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["disable"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/two-factor/recovery-codes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["regenerate"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/two-factor/setup": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["setup"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/contexts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listContexts"];
-    put?: never;
-    post: operations["createContext"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/contexts/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["forgetContext"];
-    options?: never;
-    head?: never;
-    patch: operations["updateContext"];
-    trace?: never;
-  };
-  "/api/v1/memory/contexts/{id}/events": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listContextEvents"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/contexts/{id}/merge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["mergeContext"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/contexts/{id}/messages": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listContextMessages"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/contexts/{id}/split": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["splitContext"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/entities": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listEntities"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/entities/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteEntity"];
-    options?: never;
-    head?: never;
-    patch: operations["updateEntity"];
-    trace?: never;
-  };
-  "/api/v1/memory/export": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["exportMemory"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/forget-all": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["forgetEverything"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/graph": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getMemoryGraph"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/import": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["importMemory"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/items": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listMemoryItems"];
-    put?: never;
-    post: operations["createMemoryItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/items/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["forgetMemoryItem"];
-    options?: never;
-    head?: never;
-    patch: operations["updateMemoryItem"];
-    trace?: never;
-  };
-  "/api/v1/memory/items/{id}/confirm": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["confirmMemoryItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/items/{id}/provenance": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getMemoryProvenance"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/items/{id}/resolve": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["resolveMemoryConflict"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/items/{id}/versions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listMemoryVersions"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/private": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setPrivateMode"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/relations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["createRelation"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/relations/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteRelation"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/search": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["searchMemory"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listSources"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/note": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["addNote"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/upload": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
-    post: operations["uploadSource"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getSource"];
-    put?: never;
-    post?: never;
-    delete: operations["forgetSource"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/{id}/chunks": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listSourceChunks"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/{id}/original": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** The original file, as a download (never rendered by the browser). */
-    get: operations["downloadSource"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/sources/{id}/shared": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["shareSource"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/memory/status": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getMemoryStatus"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/models/prices": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listModelPrices"];
-    put?: never;
-    post: operations["addModelPrice"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/models/prices/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteModelPrice"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/models/profile": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setModelProfile"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/models/profiles": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getModelProfiles"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/models/profiles/{profile}/routes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setModelRoutes"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listNotifications"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/count": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["countNotifications"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/devices": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listPushDevices"];
-    put?: never;
-    post: operations["addPushDevice"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/devices/forget": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Removes this browser's subscription (when notifications are turned off here, or on sign-out). */
-    post: operations["forgetPushDevice"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/devices/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deletePushDevice"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/read": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["markNotificationsRead"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/settings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getNotificationSettings"];
-    put: operations["putNotificationSettings"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/test": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Sends a high-priority test notification to oneself, through every channel that is on. */
-    post: operations["sendTestNotification"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteNotification"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/people": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listPeople"];
-    put?: never;
-    post: operations["createPerson"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/people/birthdays": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["upcomingBirthdays"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/people/duplicates": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listPeopleDuplicates"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/people/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getPerson"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: operations["updatePerson"];
-    trace?: never;
-  };
-  "/api/v1/people/{id}/merge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["mergePerson"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/providers": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listProviders"];
-    put?: never;
-    post: operations["createProvider"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/providers/catalog": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listProviderCatalog"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/providers/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteProvider"];
-    options?: never;
-    head?: never;
-    patch: operations["updateProvider"];
-    trace?: never;
-  };
-  "/api/v1/providers/{id}/models": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Connection test: fetches the provider's model list (a free call) and stores it. */
-    post: operations["refreshProviderModels"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listRuns"];
-    put?: never;
-    post: operations["startRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getRun"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["cancelRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/events": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listRunEvents"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/events/stream": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
-     *     interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
-     */
-    get: operations["streamRunEvents"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/pause": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["pauseRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/resume": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["resumeRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{id}/steer": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["steerRun"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/setup/bootstrap": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["bootstrap"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/setup/status": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["status"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/share/{token}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Public: downloads the file behind a share link (always as an attachment). */
-    get: operations["downloadSharedFile"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/task-labels": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTaskLabels"];
-    put?: never;
-    post: operations["createTaskLabel"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/task-labels/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteTaskLabel"];
-    options?: never;
-    head?: never;
-    patch: operations["updateTaskLabel"];
-    trace?: never;
-  };
-  "/api/v1/task-lists": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTaskLists"];
-    put?: never;
-    post: operations["createTaskList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/task-lists/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["deleteTaskList"];
-    options?: never;
-    head?: never;
-    patch: operations["updateTaskList"];
-    trace?: never;
-  };
-  "/api/v1/tasks": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTasks"];
-    put?: never;
-    post: operations["createTask"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/assignables": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTaskAssignables"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getTask"];
-    put?: never;
-    post?: never;
-    delete: operations["deleteTask"];
-    options?: never;
-    head?: never;
-    patch: operations["updateTask"];
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/dependencies": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["addTaskDependency"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/dependencies/{depends_on}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["removeTaskDependency"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/events": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTaskEvents"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/links": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["addTaskLink"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/links/{link_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["removeTaskLink"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/reminders": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["addTaskReminder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tasks/{id}/reminders/{reminder_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["removeTaskReminder"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tools": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listTools"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/tools/{name}/policy": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations["setToolPolicy"];
-    post?: never;
-    delete: operations["resetToolPolicy"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/usage": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getUsage"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/export": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Downloads the caller's own items unencrypted. Asks for the account password; audited. */
-    post: operations["exportVault"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/import": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Imports the chosen entries of an export file, all or nothing. */
-    post: operations["importVault"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/import/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Reads an export file and lists what would be imported (no passwords), with duplicates. */
-    post: operations["previewVaultImport"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/items": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["listVaultItems"];
-    put?: never;
-    post: operations["createVaultItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/items/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["getVaultItem"];
-    put?: never;
-    post?: never;
-    delete: operations["deleteVaultItem"];
-    options?: never;
-    head?: never;
-    patch: operations["updateVaultItem"];
-    trace?: never;
-  };
-  "/api/v1/vault/items/{id}/code": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** The current one-time code of an item with a TOTP key; the key itself stays in the vault. */
-    post: operations["vaultItemCode"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/items/{id}/reveal": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Decrypts an item's fields for its owner or someone it was shared with. Audited. */
-    post: operations["revealVaultItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/items/{id}/shares": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["shareVaultItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/vault/items/{id}/shares/{user_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["unshareVaultItem"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/workspaces": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations["create"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/healthz": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["liveness"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/readyz": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations["readiness"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/.well-known/bragnan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public: who this instance is. Devices verify the signature against the fingerprint they pinned
+         *     when pairing before they follow a new URL.
+         */
+        get: operations["discovery"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/activity/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/activity/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A run with its steps and the helper runs it delegated to. */
+        get: operations["getActivityGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/agents/halt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setInstanceAgentsHalted"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/currency": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setInstanceCurrency"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/embeddings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEmbeddingSettings"];
+        put: operations["setEmbeddingSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listStorageBackends"];
+        put?: never;
+        post: operations["createStorageBackend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listStorageMigrations"];
+        put?: never;
+        /** Starts copying; new uploads go to the target from now on. */
+        post: operations["startStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/migrations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Counts what a migration would copy, after checking both backends. */
+        post: operations["previewStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/migrations/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["actOnStorageMigration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteStorageBackend"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/{id}/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** New uploads go to this backend; existing files stay where they are. */
+        put: operations["activateStorageBackend"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/storage/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Writes, reads back and deletes a test object. */
+        post: operations["testStorageBackend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/halt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAgentHalted"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPendingApprovals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/approvals/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decideApproval"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login/second-factor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["second_factor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Device side: trade a one-time pairing code for this device's own session. */
+        post: operations["redeem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Paired devices: swap the refresh token for a new access token and a new refresh token. A refresh
+         *     token works once; using one twice signs the device out.
+         */
+        post: operations["refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_sessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revoke_session"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomations"];
+        put?: never;
+        post: operations["createAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/runs/{run_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelAutomationRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/runs/{run_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["retryAutomationRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAutomation"];
+        put: operations["updateAutomation"];
+        post?: never;
+        delete: operations["deleteAutomation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/paused": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAutomationPaused"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["runAutomationNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/webhook-secret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rotateAutomationWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/budgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listBudgets"];
+        put?: never;
+        post: operations["createBudget"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/budgets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteBudget"];
+        options?: never;
+        head?: never;
+        patch: operations["updateBudget"];
+        trace?: never;
+    };
+    "/api/v1/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listConversations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listConversationMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/links/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revokeFileLink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFileRules"];
+        put?: never;
+        post: operations["createFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a rule (saved or not) would sort among the files at the top level now. Changes nothing. */
+        post: operations["previewFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateFileRule"];
+        post?: never;
+        delete: operations["deleteFileRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/rules/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Runs a rule over the files already at the top level of its workspace. */
+        post: operations["runFileRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/signed/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["downloadSignedFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/sorting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggestions waiting for a decision and the latest moves, newest first. */
+        get: operations["listFileSorting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/sorting/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decideFileSorting"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/trash/empty": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["emptyTrash"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`). */
+        post: operations["uploadFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getStorageUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFile"];
+        put?: never;
+        post?: never;
+        /** Moves a file to the trash. */
+        delete: operations["trashFile"];
+        options?: never;
+        head?: never;
+        patch: operations["updateFile"];
+        trace?: never;
+    };
+    "/api/v1/files/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["downloadFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setFileFavorite"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/forever": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a trashed file and all its versions for good. */
+        delete: operations["deleteFileForever"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFileLinks"];
+        put?: never;
+        /** Creates a share link; its token is returned once. */
+        post: operations["createFileLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A short-lived URL that downloads a version without credentials (for a new tab or a player). */
+        post: operations["signFileUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFileVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/versions/{version}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteFileVersion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/versions/{version}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreFileVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFolders"];
+        put?: never;
+        post: operations["createFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Moves a folder and its contents to the trash. */
+        delete: operations["trashFolder"];
+        options?: never;
+        head?: never;
+        patch: operations["updateFolder"];
+        trace?: never;
+    };
+    "/api/v1/folders/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hooks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
+         *     or badly signed call looks the same.
+         */
+        post: operations["receiveAutomationWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSentInvitations"];
+        put?: never;
+        post: operations["createInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: a new person accepts by creating their account; signs in on the web. */
+        post: operations["acceptInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: what an invitation link is for. */
+        post: operations["previewInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke an invitation you sent or administer, or decline one addressed to you. */
+        delete: operations["revokeInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["update_me"];
+        trace?: never;
+    };
+    "/api/v1/me/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMyInvitations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/invitations/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["acceptMyInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/pairings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPairings"];
+        put?: never;
+        post: operations["createPairing"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/pairings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPairing"];
+        put?: never;
+        post?: never;
+        delete: operations["cancelPairing"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/two-factor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/two-factor/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/two-factor/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["disable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/two-factor/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["regenerate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/two-factor/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["setup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContexts"];
+        put?: never;
+        post: operations["createContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetContext"];
+        options?: never;
+        head?: never;
+        patch: operations["updateContext"];
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContextEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mergeContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContextMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/contexts/{id}/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["splitContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/entities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listEntities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/entities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteEntity"];
+        options?: never;
+        head?: never;
+        patch: operations["updateEntity"];
+        trace?: never;
+    };
+    "/api/v1/memory/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportMemory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/forget-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["forgetEverything"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["importMemory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryItems"];
+        put?: never;
+        post: operations["createMemoryItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["forgetMemoryItem"];
+        options?: never;
+        head?: never;
+        patch: operations["updateMemoryItem"];
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["confirmMemoryItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/provenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryProvenance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resolveMemoryConflict"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/items/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/private": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setPrivateMode"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createRelation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/relations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteRelation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["searchMemory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a document as the raw request body (text, Markdown, HTML, email or PDF; at most 25 MB). */
+        post: operations["uploadSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSource"];
+        put?: never;
+        post?: never;
+        delete: operations["forgetSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/chunks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSourceChunks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/original": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The original file, as a download (never rendered by the browser). */
+        get: operations["downloadSource"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/sources/{id}/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["shareSource"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMemoryStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listModelPrices"];
+        put?: never;
+        post: operations["addModelPrice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/prices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteModelPrice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setModelProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getModelProfiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/profiles/{profile}/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setModelRoutes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["countNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPushDevices"];
+        put?: never;
+        post: operations["addPushDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/forget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Removes this browser's subscription (when notifications are turned off here, or on sign-out). */
+        post: operations["forgetPushDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/devices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePushDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markNotificationsRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getNotificationSettings"];
+        put: operations["putNotificationSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a high-priority test notification to oneself, through every channel that is on. */
+        post: operations["sendTestNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteNotification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPeople"];
+        put?: never;
+        post: operations["createPerson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/birthdays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["upcomingBirthdays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPeopleDuplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPerson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updatePerson"];
+        trace?: never;
+    };
+    "/api/v1/people/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mergePerson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProviders"];
+        put?: never;
+        post: operations["createProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProviderCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/providers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteProvider"];
+        options?: never;
+        head?: never;
+        patch: operations["updateProvider"];
+        trace?: never;
+    };
+    "/api/v1/providers/{id}/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Connection test: fetches the provider's model list (a free call) and stores it. */
+        post: operations["refreshProviderModels"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRuns"];
+        put?: never;
+        post: operations["startRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRunEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/events/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
+         *     interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
+         */
+        get: operations["streamRunEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["pauseRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resumeRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/steer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["steerRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/setup/bootstrap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["bootstrap"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/setup/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/share/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: downloads the file behind a share link (always as an attachment). */
+        get: operations["downloadSharedFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/task-labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTaskLabels"];
+        put?: never;
+        post: operations["createTaskLabel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/task-labels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteTaskLabel"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTaskLabel"];
+        trace?: never;
+    };
+    "/api/v1/task-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTaskLists"];
+        put?: never;
+        post: operations["createTaskList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/task-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteTaskList"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTaskList"];
+        trace?: never;
+    };
+    "/api/v1/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTasks"];
+        put?: never;
+        post: operations["createTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/assignables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTaskAssignables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTask"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteTask"];
+        options?: never;
+        head?: never;
+        patch: operations["updateTask"];
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/dependencies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addTaskDependency"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/dependencies/{depends_on}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeTaskDependency"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTaskEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addTaskLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/links/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeTaskLink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addTaskReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tasks/{id}/reminders/{reminder_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeTaskReminder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTools"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tools/{name}/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setToolPolicy"];
+        post?: never;
+        delete: operations["resetToolPolicy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Downloads the caller's own items unencrypted. Asks for the account password; audited. */
+        post: operations["exportVault"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Imports the chosen entries of an export file, all or nothing. */
+        post: operations["importVault"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads an export file and lists what would be imported (no passwords), with duplicates. */
+        post: operations["previewVaultImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listVaultItems"];
+        put?: never;
+        post: operations["createVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getVaultItem"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteVaultItem"];
+        options?: never;
+        head?: never;
+        patch: operations["updateVaultItem"];
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The current one-time code of an item with a TOTP key; the key itself stays in the vault. */
+        post: operations["vaultItemCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decrypts an item's fields for its owner or someone it was shared with. Audited. */
+        post: operations["revealVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["shareVaultItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/items/{id}/shares/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["unshareVaultItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createWorkspace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWorkspaceMembers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove someone, or leave (your own user id). */
+        delete: operations["removeMember"];
+        options?: never;
+        head?: never;
+        patch: operations["setMemberRole"];
+        trace?: never;
+    };
+    "/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["liveness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/readyz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["readiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    /**
-     * @description Which runs to list.
-     * @enum {string}
-     */
-    ActivityFilter: "active" | "attention" | "succeeded" | "failed";
-    ActivityGraph: {
-      helpers: components["schemas"]["ActivityHelper"][];
-      /** @description The agent's plan: `[{title, status}]`. */
-      plan?: Record<string, never> | null;
-      run: components["schemas"]["ActivityRun"];
-      /** @description Steps of the run and of its helpers, oldest first. */
-      steps: components["schemas"]["ActivityStep"][];
-    };
-    /** @description A helper run and the step of its parent that started it. */
-    ActivityHelper: {
-      /**
-       * Format: uuid
-       * @description The parent's `delegate` step running when the helper was created.
-       */
-      from_step_id?: string | null;
-      run: components["schemas"]["ActivityRun"];
-    };
-    /** @description A run as listed in Activity. */
-    ActivityRun: {
-      /** Format: uuid */
-      automation_id?: string | null;
-      cancel_requested: boolean;
-      /** Format: uuid */
-      conversation_id: string;
-      /**
-       * Format: int64
-       * @description Millionths of the instance currency unit, helpers included.
-       */
-      cost_micros: number;
-      /** Format: date-time */
-      created_at: string;
-      error_code?: string | null;
-      error_message?: string | null;
-      /** Format: date-time */
-      finished_at?: string | null;
-      /** Format: int64 */
-      helpers: number;
-      /** Format: uuid */
-      id: string;
-      model?: string | null;
-      /** Format: uuid */
-      parent_run_id?: string | null;
-      pause_requested: boolean;
-      /**
-       * Format: int64
-       * @description Approvals waiting for an answer.
-       */
-      pending_approvals: number;
-      /** Format: date-time */
-      started_at?: string | null;
-      /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
-      status: string;
-      /** Format: int64 */
-      steps: number;
-      stop_reason?: string | null;
-      /** @description The request (start of the message), or the automation's name. */
-      title: string;
-      /** Format: int64 */
-      tokens: number;
-      /** @description `user`, `automation` or `system` (helpers). */
-      trigger: string;
-    };
-    /** @description One step of a run, as public as the run log. */
-    ActivityStep: {
-      /** Format: int64 */
-      cost_micros: number;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      finished_at?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** @description `interpret`, `context`, `plan`, `model`, `tool`, `approval`, `delegate`, `verify` or `respond`. */
-      kind: string;
-      model?: string | null;
-      /** Format: uuid */
-      parent_step_id?: string | null;
-      /** Format: uuid */
-      run_id: string;
-      /** Format: date-time */
-      started_at?: string | null;
-      /** @description `pending`, `running`, `waiting_user`, `paused`, `succeeded`, `failed`, `cancelled` or `uncertain`. */
-      status: string;
-      /** @description What happened, redacted for display. */
-      summary?: string | null;
-      title: string;
-      /** Format: int64 */
-      tokens_in: number;
-      /** Format: int64 */
-      tokens_out: number;
-      tool?: string | null;
-    };
-    AddedSource: {
-      /** @description False when the same content was already added (nothing new to index). */
-      queued: boolean;
-      source: components["schemas"]["Source"];
-    };
-    AgentDto: {
-      /** @description The user's kill switch is on (Settings → Permissions). */
-      halted: boolean;
-      /** Format: uuid */
-      id: string;
-      name: string;
-    };
-    ApprovalDto: {
-      /** @description Arguments of the call (secrets redacted). */
-      arguments: unknown;
-      /** @description False for critical tools: the answer counts for this call only. */
-      can_remember: boolean;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      decided_at?: string | null;
-      /** Format: date-time */
-      expires_at: string;
-      /** Format: uuid */
-      id: string;
-      /** @description `once`, `day` or `always` once answered. */
-      remember?: string | null;
-      /** @description `low`, `sensitive` or `critical`. */
-      risk: string;
-      /** Format: uuid */
-      run_id: string;
-      /** @description `pending`, `approved`, `denied`, `expired` or `cancelled`. */
-      status: string;
-      /** @description Readable description of the call (secrets redacted). */
-      summary: string;
-      title: string;
-      tool: string;
-    };
-    /** @description Members of a workspace who can be assigned a task. */
-    Assignable: {
-      display_name: string;
-      /** Format: uuid */
-      user_id: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    Automation: {
-      action: components["schemas"]["AutomationAction"];
-      action_config: Record<string, never>;
-      catch_up: components["schemas"]["AutomationCatchUp"];
-      concurrency: components["schemas"]["AutomationConcurrency"];
-      /** Format: date-time */
-      created_at: string;
-      created_by_agent: boolean;
-      description?: string | null;
-      /** Format: date-time */
-      ends_at?: string | null;
-      event_filter: Record<string, never>;
-      event_kind?: string | null;
-      goal?: string | null;
-      /** @description The webhook secret is set (only for webhook triggers; never returned). */
-      has_webhook_secret: boolean;
-      /** Format: uuid */
-      id: string;
-      /** Format: date-time */
-      last_run_at?: string | null;
-      /** Format: int32 */
-      max_attempts: number;
-      /** Format: int64 */
-      monthly_budget_micros?: number | null;
-      name: string;
-      /** Format: date-time */
-      next_run_at?: string | null;
-      /** Format: date-time */
-      run_at?: string | null;
-      schedule?: string | null;
-      schedule_kind?: string | null;
-      /**
-       * Format: int64
-       * @description Spent by this automation's agent runs this month (UTC).
-       */
-      spent_micros: number;
-      /** Format: date-time */
-      starts_at: string;
-      status: components["schemas"]["AutomationStatus"];
-      timezone: string;
-      trigger: components["schemas"]["AutomationTrigger"];
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    /** @enum {string} */
-    AutomationAction: "agent_run" | "create_task" | "notify";
-    /** @enum {string} */
-    AutomationCatchUp: "skip" | "latest" | "all";
-    /** @enum {string} */
-    AutomationConcurrency: "skip" | "queue" | "parallel";
-    /** @description What the user (or the agent, after approval) defines. */
-    AutomationDefinition: {
-      action: components["schemas"]["AutomationAction"];
-      /**
-       * @description `agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,
-       *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
-       *     `notify`: `{title, body?, priority?}`.
-       */
-      action_config: Record<string, never>;
-      catch_up?: components["schemas"]["AutomationCatchUp"];
-      concurrency?: components["schemas"]["AutomationConcurrency"];
-      description?: string | null;
-      /** @description RFC 3339. No occurrence after it. */
-      ends_at?: string | null;
-      event_filter: Record<string, never>;
-      event_kind?: string | null;
-      goal?: string | null;
-      /** Format: int32 */
-      max_attempts?: number | null;
-      /** Format: int64 */
-      monthly_budget_micros?: number | null;
-      name: string;
-      /** @description RFC 3339 (once trigger). */
-      run_at?: string | null;
-      schedule?: string | null;
-      /** @description `cron` or `rrule` (schedule trigger). */
-      schedule_kind?: string | null;
-      /** @description RFC 3339. DTSTART of an RRULE, and no occurrence before it. */
-      starts_at?: string | null;
-      /** @description IANA zone; defaults to the owner's profile time zone. */
-      timezone?: string | null;
-      trigger: components["schemas"]["AutomationTrigger"];
-      /**
-       * Format: uuid
-       * @description Defaults to the owner's personal workspace.
-       */
-      workspace_id?: string | null;
-    };
-    /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
-    AutomationPreview: {
-      /** @description What the action would do with these settings (e.g. the task title for the first run). */
-      action: Record<string, never>;
-      /** @description RFC 3339 instants (UTC). */
-      next_runs: string[];
-      /** @description The same, as wall-clock times in the automation's time zone (`YYYY-MM-DDTHH:MM`). */
-      next_runs_local: string[];
-      timezone: string;
-    };
-    AutomationRun: {
-      /** Format: int32 */
-      attempt: number;
-      /** Format: uuid */
-      automation_id: string;
-      /** Format: int64 */
-      cost_micros: number;
-      /** Format: date-time */
-      created_at: string;
-      error_code?: string | null;
-      /** Format: date-time */
-      finished_at?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      notification_id?: string | null;
-      /** Format: uuid */
-      run_id?: string | null;
-      /** Format: date-time */
-      scheduled_for: string;
-      /** Format: date-time */
-      started_at?: string | null;
-      status: components["schemas"]["AutomationRunStatus"];
-      /** Format: uuid */
-      task_id?: string | null;
-      trigger: string;
-    };
-    /** @enum {string} */
-    AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
-    /** @enum {string} */
-    AutomationStatus: "active" | "paused";
-    /** @enum {string} */
-    AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
-    BirthdayDto: {
-      /** Format: int32 */
-      day: number;
-      /** Format: int32 */
-      month: number;
-      /** Format: int32 */
-      year?: number | null;
-    };
-    BootstrapRequest: {
-      /** @description The name the user gives to their personal agent. */
-      agent_name: string;
-      display_name: string;
-      email: string;
-      locale?: string;
-      password: string;
-      timezone?: string;
-      /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
-      token: string;
-    };
-    BudgetDto: {
-      /** Format: uuid */
-      agent_id?: string | null;
-      /** Format: int32 */
-      alert_percent: number;
-      /** @description Whether the caller may change or remove it. */
-      editable: boolean;
-      hard_stop: boolean;
-      /** Format: uuid */
-      id: string;
-      /**
-       * Format: int64
-       * @description Millionths of the instance currency.
-       */
-      limit_micros?: number | null;
-      /** Format: int64 */
-      limit_tokens?: number | null;
-      /** @description `day`, `week`, `month` (UTC) or `total`. */
-      period: string;
-      /** Format: date-time */
-      period_start: string;
-      /** @description `instance`, `workspace`, `user` or `agent`. */
-      scope: string;
-      /** @description Set by an administrator: only administrators can change it. */
-      set_by_admin: boolean;
-      /** Format: int64 */
-      spent_micros: number;
-      /** Format: int64 */
-      spent_tokens: number;
-      /** Format: uuid */
-      user_id?: string | null;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    BudgetPatchRequest: {
-      /** Format: int32 */
-      alert_percent?: number | null;
-      hard_stop?: boolean | null;
-      /**
-       * Format: int64
-       * @description `null` removes the money limit.
-       */
-      limit_micros?: number | null;
-      /**
-       * Format: int64
-       * @description `null` removes the token limit.
-       */
-      limit_tokens?: number | null;
-      period?: string | null;
-    };
-    BudgetsDto: {
-      budgets: components["schemas"]["BudgetDto"][];
-      currency: string;
-    };
-    /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
-    CapabilitiesDto: {
-      chat: boolean;
-      embeddings: boolean;
-      speech: boolean;
-      streaming: boolean;
-      tools: boolean;
-      transcription: boolean;
-      vision: boolean;
-    };
-    CatalogEntryDto: {
-      capabilities: components["schemas"]["CapabilitiesDto"];
-      /** @description Whether a custom base URL can be set. */
-      custom_base_url: boolean;
-      default_base_url?: string | null;
-      /** @description Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`). */
-      kind: string;
-      label: string;
-      /** @description Runs on your own infrastructure. */
-      local: boolean;
-      requires_key: boolean;
-    };
-    ChannelAvailability: {
-      /** @description The instance can send email (SMTP is configured). */
-      email: boolean;
-      /** @description Web Push can be used (always, given a browser that supports it). */
-      push: boolean;
-    };
-    ChunkRef: {
-      /** Format: int32 */
-      end_offset: number;
-      excerpt: string;
-      heading?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: int32 */
-      start_offset: number;
-    };
-    ChunkView: {
-      content: string;
-      /** Format: int32 */
-      end_offset: number;
-      heading?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: int32 */
-      ordinal: number;
-      /** Format: int32 */
-      start_offset: number;
-    };
-    Citation: {
-      /** Format: int32 */
-      end_offset?: number | null;
-      heading?: string | null;
-      /** Format: uuid */
-      message_id?: string | null;
-      /** Format: date-time */
-      observed_at: string;
-      /**
-       * Format: uuid
-       * @description `memory`: the item; `chunk`: the document.
-       */
-      source_id?: string | null;
-      source_title?: string | null;
-      /** Format: int32 */
-      start_offset?: number | null;
-    };
-    Context: {
-      /** Format: date-time */
-      archived_at?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      /** Format: date-time */
-      last_active_at: string;
-      /** Format: int64 */
-      memory_count: number;
-      /** Format: uuid */
-      merged_into?: string | null;
-      /** Format: int32 */
-      message_count: number;
-      pinned: boolean;
-      summary?: string | null;
-      summary_stale: boolean;
-      title: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    ContextEvent: {
-      actor: string;
-      /** Format: uuid */
-      context_id: string;
-      /** Format: date-time */
-      created_at: string;
-      details: Record<string, never>;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-    };
-    ContextMessage: {
-      content: string;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      role: string;
-    };
-    ConversationDto: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      title?: string | null;
-      /** Format: date-time */
-      updated_at: string;
-    };
-    CreateContextRequest: {
-      /** @description `topic`, `project`, `person`, `task` or `session` (default `topic`). */
-      kind?: string | null;
-      title: string;
-    };
-    CreateItemRequest: {
-      about?: components["schemas"]["EntityRefDto"][];
-      content: string;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** @description One current value per key (e.g. `user.city`): a new value replaces the old one. */
-      fact_key?: string | null;
-      /** Format: float */
-      importance?: number | null;
-      /** @description Default `semantic`. */
-      layer?: string | null;
-      /** @description `normal`, `personal` or `sensitive`. */
-      sensitivity?: string | null;
-      /** @description Share with the workspace (read only for the other members). */
-      shared?: boolean;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    CreatePairing: {
-      /** @description `mobile`, `extension` or `cli`. */
-      kind: string;
-      /** @description Shown in the device list until the device names itself. */
-      label?: string | null;
-    };
-    CreateProviderRequest: {
-      /** @description Allow private-network destinations such as a local Ollama (administrators only, shared providers). */
-      allow_private?: boolean;
-      /** @description Write-only. */
-      api_key?: string | null;
-      base_url?: string | null;
-      default_model?: string | null;
-      kind: string;
-      label?: string | null;
-      /** @description Share with every user of the instance (administrators only). */
-      shared?: boolean;
-    };
-    CreateRunRequest: {
-      /** @description Files to attach (upload them to Files first). At most 10. */
-      attachments?: string[];
-      /**
-       * Format: uuid
-       * @description Work in this context (topic); without it the agent files the message itself.
-       */
-      context_id?: string | null;
-      /**
-       * Format: uuid
-       * @description Continue this conversation (defaults to the most recent one).
-       */
-      conversation_id?: string | null;
-      /** @description Start a new conversation ("new topic"). */
-      new_topic?: boolean;
-      /** @description What the user asked, as typed in the composer. */
-      text: string;
-    };
-    CreateVaultItem: {
-      /** Format: date-time */
-      expires_at?: string | null;
-      /**
-       * @description Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
-       *     `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
-       */
-      fields: {
-        [key: string]: string;
-      };
-      /** @description `login`, `api_key`, `note` or `totp`. */
-      kind: string;
-      name: string;
-      /** Format: date-time */
-      rotate_after?: string | null;
-      tags?: string[];
-      url?: string | null;
-      /**
-       * Format: uuid
-       * @description Defaults to the personal workspace. Items can be shared with members of their workspace.
-       */
-      workspace_id?: string | null;
-    };
-    CreateWorkspaceRequest: {
-      /** @description `family` or `team`. */
-      kind: string;
-      name: string;
-    };
-    /** @description A created link and its token (shown once). */
-    CreatedFileLink: {
-      link: components["schemas"]["FileLink"];
-      token: string;
-    };
-    CreatedRun: {
-      message: components["schemas"]["MessageDto"];
-      run: components["schemas"]["RunDto"];
-    };
-    CreatedWorkspace: {
-      /** Format: uuid */
-      id: string;
-    };
-    CurrencyRequest: {
-      /** @description ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered. */
-      currency: string;
-    };
-    DecideApprovalRequest: {
-      approve: boolean;
-      /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
-      remember?: string | null;
-    };
-    DependencyRequest: {
-      /**
-       * Format: uuid
-       * @description The task this one waits for.
-       */
-      depends_on: string;
-    };
-    DevicePairing: {
-      /** Format: date-time */
-      consumed_at?: string | null;
-      /** Format: date-time */
-      expires_at: string;
-      /** Format: uuid */
-      id: string;
-      /** @description `mobile`, `extension` or `cli`. */
-      kind: string;
-      label?: string | null;
-    };
-    DuplicatePair: {
-      /** Format: uuid */
-      a: string;
-      a_name: string;
-      /** Format: uuid */
-      b: string;
-      b_name: string;
-      /** @description Why they look alike. */
-      reason: string;
-      /** Format: float */
-      similarity: number;
-    };
-    Edge: {
-      /** Format: uuid */
-      from: string;
-      /** @description A relation kind, `mentioned_with`, `in_context` or `mentions`. */
-      kind: string;
-      /**
-       * Format: uuid
-       * @description Present for typed relations (they can be deleted).
-       */
-      relation_id?: string | null;
-      /** Format: uuid */
-      to: string;
-      /** Format: int64 */
-      weight: number;
-    };
-    EmbedderStateDto: {
-      /** @description The model search uses now (switches once every text has a vector). */
-      active?: string | null;
-      /** @description The model runs on this machine or the local network. */
-      local: boolean;
-      /** @description The model's id when it is available. */
-      model?: string | null;
-      /** @description Why embeddings are unavailable. */
-      reason?: string | null;
-    };
-    EmbeddingSettingsDto: {
-      /** @description Allow private text to be sent to a remote embedding provider. */
-      allow_remote: boolean;
-      /**
-       * Format: int64
-       * @description Texts with a vector for the configured model, out of all texts.
-       */
-      covered: number;
-      /** @description Local models installed on the server. */
-      installed: string[];
-      /** @description `local`, `provider` or `off`. */
-      mode: string;
-      /** @description Local model directory name, or the provider's embedding model. */
-      model?: string | null;
-      /** Format: uuid */
-      provider_id?: string | null;
-      state: components["schemas"]["EmbedderStateDto"];
-      /** Format: int64 */
-      total: number;
-    };
-    EmbeddingSettingsRequest: {
-      allow_remote?: boolean;
-      /** @description `local`, `provider` or `off`. */
-      mode: string;
-      model?: string | null;
-      /** Format: uuid */
-      provider_id?: string | null;
-    };
-    EmptiedTrash: {
-      /** Format: int64 */
-      files: number;
-    };
-    Entity: {
-      aliases: string[];
-      author: string;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      description?: string | null;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      /**
-       * Format: int64
-       * @description Memories that mention it.
-       */
-      mentions: number;
-      name: string;
-      owned: boolean;
-      shared: boolean;
-      /** Format: date-time */
-      updated_at: string;
-    };
-    EntityRefDto: {
-      /** @description `person`, `project`, `topic`, `organization`, `place`, `document`, `event` or `thing`. */
-      kind?: string | null;
-      name: string;
-    };
-    Export: {
-      contexts: components["schemas"]["ExportContext"][];
-      entities: components["schemas"]["ExportEntity"][];
-      /** Format: date-time */
-      exported_at: string;
-      format: string;
-      items: components["schemas"]["ExportItem"][];
-      people: components["schemas"]["ExportPerson"][];
-      relations: components["schemas"]["ExportRelation"][];
-      sources: components["schemas"]["ExportSource"][];
-      /** Format: int32 */
-      version: number;
-    };
-    ExportContext: {
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      summary?: string | null;
-      title: string;
-    };
-    ExportEntity: {
-      aliases: string[];
-      description?: string | null;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      name: string;
-    };
-    ExportItem: {
-      /** @description Entities it mentions (ids in this export). */
-      about?: string[];
-      author: string;
-      /** Format: float */
-      confidence: number;
-      content: string;
-      /** Format: uuid */
-      context_id?: string | null;
-      fact_key?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: float */
-      importance: number;
-      layer: string;
-      /** Format: date-time */
-      observed_at: string;
-      sensitivity: string;
-      /** Format: uuid */
-      source_id?: string | null;
-      status: string;
-      /** Format: date-time */
-      superseded_at?: string | null;
-      /** Format: date-time */
-      valid_from?: string | null;
-      /** Format: date-time */
-      valid_to?: string | null;
-      /** Format: int32 */
-      version: number;
-    };
-    ExportPerson: {
-      /** Format: int32 */
-      birth_day?: number | null;
-      /** Format: int32 */
-      birth_month?: number | null;
-      /** Format: int32 */
-      birth_year?: number | null;
-      /** Format: uuid */
-      entity_id: string;
-      first_name?: string | null;
-      last_name?: string | null;
-      nickname?: string | null;
-      notes?: string | null;
-      relationship?: string | null;
-      remind_birthday: boolean;
-    };
-    ExportRelation: {
-      /** Format: uuid */
-      from_id: string;
-      kind: string;
-      status: string;
-      /** Format: uuid */
-      to_id: string;
-    };
-    ExportSource: {
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      mime: string;
-      origin?: string | null;
-      text?: string | null;
-      title: string;
-    };
-    FavoriteRequest: {
-      favorite: boolean;
-    };
-    FileEntry: {
-      can_edit: boolean;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      created_by?: string | null;
-      /** Format: int32 */
-      current_version: number;
-      /** Format: date-time */
-      deleted_at?: string | null;
-      favorite: boolean;
-      /** Format: uuid */
-      folder_id?: string | null;
-      /** Format: uuid */
-      id: string;
-      mime: string;
-      name: string;
-      provenance: Record<string, never>;
-      scan_detail?: string | null;
-      scan_status: components["schemas"]["FileScanStatus"];
-      sha256: string;
-      /** Format: int64 */
-      size: number;
-      tags: string[];
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: int64 */
-      versions: number;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    FileLink: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      created_by?: string | null;
-      /** Format: int32 */
-      downloads: number;
-      /** Format: date-time */
-      expires_at: string;
-      /** Format: uuid */
-      file_id: string;
-      /** Format: uuid */
-      id: string;
-      /** Format: int32 */
-      max_downloads?: number | null;
-      /** Format: date-time */
-      revoked_at?: string | null;
-    };
-    FileOrganizeAction: {
-      added_tags: string[];
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      decided_at?: string | null;
-      duplicate_name?: string | null;
-      /** Format: uuid */
-      duplicate_of?: string | null;
-      /** Format: uuid */
-      file_id: string;
-      /** @description The file's name now. */
-      file_name: string;
-      /** Format: uuid */
-      from_folder_id?: string | null;
-      /** Format: uuid */
-      id: string;
-      new_name?: string | null;
-      old_name: string;
-      /** Format: uuid */
-      rule_id?: string | null;
-      rule_name: string;
-      status: components["schemas"]["FileOrganizeStatus"];
-      /** Format: uuid */
-      to_folder_id: string;
-      to_folder_name: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    /** @enum {string} */
-    FileOrganizeStatus: "suggested" | "applied" | "dismissed" | "undone";
-    FilePatch: {
-      /**
-       * Format: uuid
-       * @description Move to this folder (`null`: the workspace root).
-       */
-      folder_id?: string | null;
-      name?: string | null;
-      tags?: string[] | null;
-    };
-    FileRule: {
-      add_tags: string[];
-      /** Format: date-time */
-      created_at: string;
-      enabled: boolean;
-      extensions: string[];
-      /** Format: uuid */
-      id: string;
-      mime_prefix?: string | null;
-      mode: components["schemas"]["FileRuleMode"];
-      name: string;
-      name_contains?: string | null;
-      /** Format: int32 */
-      position: number;
-      source?: string | null;
-      /** Format: uuid */
-      target_folder_id: string;
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    FileRuleInput: {
-      add_tags?: string[];
-      enabled?: boolean;
-      extensions?: string[];
-      /** @description For example `image/` or `application/pdf`. */
-      mime_prefix?: string | null;
-      mode?: components["schemas"]["FileRuleMode"];
-      name: string;
-      name_contains?: string | null;
-      /**
-       * Format: int32
-       * @description Lower runs first. New rules go last.
-       */
-      position?: number | null;
-      /** @description One of `upload`, `agent`, `automation`, `connector`, `import`. */
-      source?: string | null;
-      /** Format: uuid */
-      target_folder_id: string;
-      /**
-       * Format: uuid
-       * @description Defaults to the caller's personal workspace. Ignored when updating.
-       */
-      workspace_id?: string | null;
-    };
-    FileRuleMatch: {
-      /**
-       * Format: uuid
-       * @description A file in the target folder with the same content: this one would only be suggested.
-       */
-      duplicate_of?: string | null;
-      /** Format: uuid */
-      file_id: string;
-      name: string;
-    };
-    /** @enum {string} */
-    FileRuleMode: "suggest" | "move";
-    FileRulePreview: {
-      /** @description The first 50 of them. */
-      files: components["schemas"]["FileRuleMatch"][];
-      /** @description Top-level files the rule matches now. */
-      total: number;
-    };
-    FileRuleRun: {
-      /** Format: int32 */
-      moved: number;
-      /** Format: int32 */
-      suggested: number;
-    };
-    /** @enum {string} */
-    FileScanStatus: "pending" | "clean" | "infected" | "skipped" | "failed";
-    /** @enum {string} */
-    FileSortingDecision: "accept" | "dismiss" | "undo";
-    FileSortingDecisionRequest: {
-      decision: components["schemas"]["FileSortingDecision"];
-    };
-    FileVersion: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      created_by?: string | null;
-      /** Format: uuid */
-      id: string;
-      mime: string;
-      sha256: string;
-      /** Format: int64 */
-      size: number;
-      /** Format: int32 */
-      version: number;
-    };
-    Folder: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      deleted_at?: string | null;
-      /** Format: uuid */
-      id: string;
-      name: string;
-      /** Format: uuid */
-      parent_id?: string | null;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    FolderListing: {
-      files: components["schemas"]["FileEntry"][];
-      folder?: components["schemas"]["Folder"] | null;
-      folders: components["schemas"]["Folder"][];
-      /** @description From the root down to the folder's parent. */
-      path: components["schemas"]["Folder"][];
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    FolderPatch: {
-      name?: string | null;
-      /**
-       * Format: uuid
-       * @description Move under this folder (`null`: the workspace root).
-       */
-      parent_id?: string | null;
-    };
-    ForgetEverythingRequest: {
-      /** @description Must be exactly `forget everything`. */
-      confirm: string;
-    };
-    Forgotten: {
-      /** Format: int64 */
-      chunks: number;
-      /** Format: int64 */
-      entities: number;
-      /** Format: int64 */
-      items: number;
-      /** Format: int64 */
-      messages: number;
-      /** Format: int64 */
-      sources: number;
-    };
-    Graph: {
-      edges: components["schemas"]["Edge"][];
-      /** @description Nodes left out because of the limit, by kind. */
-      hidden: {
-        [key: string]: number;
-      };
-      nodes: components["schemas"]["Node"][];
-    };
-    HaltRequest: {
-      /** @description True stops the agent at once (and every active request); false turns it back on. */
-      halted: boolean;
-    };
-    Hit: {
-      citation: components["schemas"]["Citation"];
-      content: string;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: uuid */
-      id: string;
-      kind: components["schemas"]["HitKind"];
-      layer?: string | null;
-      /** Format: float */
-      score: number;
-      /** @description `confirmed`, `inferred`, `hypothesis` (memories) or `document`. */
-      status: string;
-    };
-    /** @enum {string} */
-    HitKind: "memory" | "chunk";
-    ImportReport: {
-      contexts: number;
-      duplicates: number;
-      entities: number;
-      items: number;
-      relations: number;
-      skipped: number;
-      sources: number;
-    };
-    Inbox: {
-      items: components["schemas"]["Notification"][];
-      /**
-       * Format: int64
-       * @description Approvals waiting for the user (shown with notifications).
-       */
-      pending_approvals: number;
-      /** Format: int64 */
-      unread: number;
-    };
-    InboxCount: {
-      /** Format: int64 */
-      pending_approvals: number;
-      /** Format: int64 */
-      unread: number;
-    };
-    InstanceDiscovery: {
-      /**
-       * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
-       *     `public_key` (Ed25519, Base64url), `fingerprint` and `issued_at`.
-       */
-      document: string;
-      /** @description Ed25519 signature of `document`'s UTF-8 bytes, Base64url. */
-      signature: string;
-    };
-    Label: {
-      color: string;
-      /** Format: uuid */
-      id: string;
-      name: string;
-      /** Format: int64 */
-      tasks: number;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    LabelFields: {
-      color?: string | null;
-      name?: string | null;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    Link: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      kind: components["schemas"]["LinkKind"];
-      /** Format: uuid */
-      target_id?: string | null;
-      title: string;
-      url?: string | null;
-    };
-    /** @enum {string} */
-    LinkKind: "run" | "memory" | "source" | "person" | "context" | "url";
-    LinkRequest: {
-      kind: components["schemas"]["LinkKind"];
-      /**
-       * Format: uuid
-       * @description For every kind but `url`.
-       */
-      target_id?: string | null;
-      /** @description Default: the target's title. */
-      title?: string | null;
-      /** @description For `url`: http(s) only. */
-      url?: string | null;
-    };
-    ListFields: {
-      archived?: boolean | null;
-      color?: string | null;
-      description?: string | null;
-      kind?: components["schemas"]["ListKind"] | null;
-      name?: string | null;
-      /** Format: double */
-      position?: number | null;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    /** @enum {string} */
-    ListKind: "list" | "project";
-    Liveness: {
-      status: string;
-    };
-    LoginRequest: {
-      /** @description `web` (cookie session) or `mobile`/`extension`/`cli` (bearer token returned in the body). */
-      client?: string | null;
-      email: string;
-      password: string;
-    };
-    LoginResponse: {
-      /** @description With `second_factor_required`: send it back to `/auth/login/second-factor` within 5 minutes. */
-      challenge?: string | null;
-      /** Format: date-time */
-      expires_at?: string | null;
-      /**
-       * @description Non-web clients: single-use token for `/auth/refresh` once the access token (`token`, valid
-       *     until `expires_at`, 15 minutes) ends. Keep it in the platform's secure storage.
-       */
-      refresh_token?: string | null;
-      /** @description `authenticated` or `second_factor_required`. */
-      status: string;
-      /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
-      token?: string | null;
-    };
-    MarkReadRequest: {
-      /** @description Omit to mark everything read. */
-      ids?: string[] | null;
-    };
-    MarkedRead: {
-      /** Format: int64 */
-      updated: number;
-    };
-    MeDto: {
-      agent?: components["schemas"]["AgentDto"] | null;
-      /** @description An administrator paused every agent on this instance. */
-      instance_halted: boolean;
-      user: components["schemas"]["UserDto"];
-      workspaces: components["schemas"]["WorkspaceDto"][];
-    };
-    MemoryItem: {
-      /** @description `user`, `agent`, `document` or `import`. */
-      author: string;
-      /** Format: uuid */
-      chunk_id?: string | null;
-      /** Format: float */
-      confidence: number;
-      /** Format: uuid */
-      conflicts_with?: string | null;
-      content: string;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      fact_key?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: float */
-      importance: number;
-      /** Format: date-time */
-      last_used_at?: string | null;
-      /** @description `profile`, `episodic`, `semantic` or `procedural`. */
-      layer: string;
-      /** Format: int32 */
-      mentions: number;
-      /** Format: uuid */
-      message_id?: string | null;
-      /** Format: date-time */
-      observed_at: string;
-      /** @description The caller owns it (otherwise it is shared with them, read-only). */
-      owned: boolean;
-      /** Format: uuid */
-      previous_id?: string | null;
-      /** Format: uuid */
-      run_id?: string | null;
-      /** @description `normal`, `personal` or `sensitive`. */
-      sensitivity: string;
-      shared: boolean;
-      /** Format: uuid */
-      source_id?: string | null;
-      /** @description `confirmed`, `inferred` or `hypothesis`. */
-      status: string;
-      /** Format: uuid */
-      subject_id?: string | null;
-      /** Format: date-time */
-      superseded_at?: string | null;
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: date-time */
-      valid_from?: string | null;
-      /** Format: date-time */
-      valid_to?: string | null;
-      /** Format: int32 */
-      version: number;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    MemoryStatus: {
-      /** Format: int64 */
-      contexts: number;
-      /** Format: int64 */
-      items: number;
-      /** Format: int64 */
-      people: number;
-      /** @description Nothing new is remembered; messages are deleted after a day. */
-      private_mode: boolean;
-      /** @description `hybrid` (words and meaning) or `lexical` (words only). */
-      search: string;
-      /** Format: int64 */
-      sources: number;
-      /**
-       * Format: int64
-       * @description Contradictions and hypotheses waiting for the user.
-       */
-      to_review: number;
-    };
-    MergeContextRequest: {
-      /**
-       * Format: uuid
-       * @description The context that receives this one's messages and memories.
-       */
-      into: string;
-    };
-    MergePersonRequest: {
-      /**
-       * Format: uuid
-       * @description The card merged into this one, then removed.
-       */
-      drop: string;
-    };
-    MessageDto: {
-      /** @description Attached files (ids in Files), in order. */
-      attachments: string[];
-      content: string;
-      /**
-       * Format: uuid
-       * @description The context (topic) it belongs to.
-       */
-      context_id?: string | null;
-      /** Format: uuid */
-      conversation_id: string;
-      /** Format: date-time */
-      created_at: string;
-      /** @description Written in private mode: deleted after a day, never remembered. */
-      ephemeral: boolean;
-      /** Format: uuid */
-      id: string;
-      /** @description `user`, `agent` or `system`. */
-      role: string;
-      /** Format: uuid */
-      run_id?: string | null;
-    };
-    MessageRef: {
-      /** Format: uuid */
-      conversation_id: string;
-      /** Format: date-time */
-      created_at: string;
-      excerpt: string;
-      /** Format: uuid */
-      id: string;
-      role: string;
-    };
-    /** @enum {string} */
-    MigrationAction: "switch" | "retry" | "cancel" | "rollback" | "delete_source";
-    MigrationActionRequest: {
-      action: components["schemas"]["MigrationAction"];
-    };
-    ModelDto: {
-      /** Format: int64 */
-      context_window?: number | null;
-      display_name?: string | null;
-      id: string;
-    };
-    ModelProfilesDto: {
-      /** @description The profile used now. */
-      effective: string;
-      /** @description The user's own choice (`economical`, `balanced`, `performance`, `local_private`); null follows the workspace. */
-      profile?: string | null;
-      /** @description The user's and their workspaces' ordered models per profile. */
-      routes: components["schemas"]["RouteDto"][];
-    };
-    NewBudgetRequest: {
-      /** Format: int32 */
-      alert_percent?: number | null;
-      hard_stop?: boolean | null;
-      /** Format: int64 */
-      limit_micros?: number | null;
-      /** Format: int64 */
-      limit_tokens?: number | null;
-      period: string;
-      scope: string;
-      /**
-       * Format: uuid
-       * @description Administrators only: put a limit on another user.
-       */
-      user_id?: string | null;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    NewDevicePairing: {
-      /** @description One-time code (10 minutes), for typing by hand. */
-      code: string;
-      /** @description The instance fingerprint the device must see before it trusts the server. */
-      fingerprint: string;
-      /** @description `bragnan://pair?url=…&code=…&fp=…`, for the QR code. */
-      link: string;
-      pairing: components["schemas"]["DevicePairing"];
-      /** @description This instance's public URL. */
-      url: string;
-    };
-    NewFileLink: {
-      /**
-       * Format: int64
-       * @description 1 to 2160 hours (90 days).
-       */
-      expires_in_hours: number;
-      /**
-       * Format: int32
-       * @description 1 to 10000; unlimited when absent.
-       */
-      max_downloads?: number | null;
-    };
-    NewFolder: {
-      name: string;
-      /** Format: uuid */
-      parent_id?: string | null;
-      /** Format: uuid */
-      workspace_id?: string | null;
-    };
-    NewPriceRequest: {
-      /**
-       * Format: int64
-       * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
-       */
-      cache_write_per_mtok?: number | null;
-      /** Format: int64 */
-      cached_input_per_mtok?: number | null;
-      /**
-       * Format: date-time
-       * @description Defaults to now. A later price replaces an earlier one from its date on.
-       */
-      effective_from?: string | null;
-      /** Format: int64 */
-      input_per_mtok: number;
-      model: string;
-      note?: string | null;
-      /** Format: int64 */
-      output_per_mtok: number;
-      /** Format: uuid */
-      provider_id: string;
-    };
-    NewS3Backend: {
-      access_key: string;
-      /** @description Allow a private-network endpoint (e.g. MinIO on the LAN). */
-      allow_private?: boolean;
-      bucket: string;
-      /** @description e.g. `https://s3.eu-west-3.amazonaws.com` or `https://<account>.r2.cloudflarestorage.com`. */
-      endpoint: string;
-      label: string;
-      path_style?: boolean;
-      prefix?: string;
-      region: string;
-      secret_key: string;
-    };
-    Node: {
-      /** Format: uuid */
-      id: string;
-      /** @description An entity kind, `context` or `document`. */
-      kind: string;
-      label: string;
-      /**
-       * Format: int64
-       * @description Importance for sizing: mentions, messages or chunks.
-       */
-      weight: number;
-    };
-    NoteRequest: {
-      /** Format: uuid */
-      context_id?: string | null;
-      shared?: boolean;
-      /** @description Markdown. */
-      text: string;
-      title?: string | null;
-    };
-    Notification: {
-      body?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      group_key?: string | null;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      priority: components["schemas"]["Priority"];
-      /** Format: date-time */
-      read_at?: string | null;
-      subject: Record<string, never>;
-      title: string;
-    };
-    /** @description Overrides for one kind; a missing value means "on". */
-    NotificationKindChannels: {
-      email?: boolean | null;
-      push?: boolean | null;
-    };
-    NotificationSettings: {
-      /** @description Normal notifications go to one email a day instead of one email each. */
-      digest_enabled: boolean;
-      /**
-       * Format: int32
-       * @description Local hour of the digest email.
-       */
-      digest_hour: number;
-      email_enabled: boolean;
-      kinds?: {
-        [key: string]: components["schemas"]["NotificationKindChannels"];
-      };
-      push_enabled: boolean;
-      /** @description High-priority notifications still arrive during quiet hours. */
-      quiet_allow_urgent: boolean;
-      /** Format: int32 */
-      quiet_end?: number | null;
-      /**
-       * Format: int32
-       * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
-       */
-      quiet_start?: number | null;
-    };
-    NotificationSettingsView: {
-      available: components["schemas"]["ChannelAvailability"];
-      /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
-      push_public_key: string;
-      settings: components["schemas"]["NotificationSettings"];
-    };
-    PairedDevice: {
-      /** Format: date-time */
-      expires_at: string;
-      /** @description Pin this: later discovery documents must be signed by the same key. */
-      fingerprint: string;
-      /** Format: uuid */
-      instance_id: string;
-      /** @description `mobile`, `extension` or `cli`. */
-      kind: string;
-      /** @description Single-use refresh token for `/auth/refresh`; keep it in secure storage. */
-      refresh_token: string;
-      /** @description Access token (15 minutes). */
-      token: string;
-    };
-    Person: components["schemas"]["PersonRow"] & {
-      /**
-       * Format: int32
-       * @description Computed for today; `None` without a birth year.
-       */
-      age?: number | null;
-      /**
-       * Format: date
-       * @description Next birthday (today included); `None` without day and month.
-       */
-      next_birthday?: string | null;
-    };
-    PersonRequest: {
-      birthday?: components["schemas"]["BirthdayDto"] | null;
-      first_name?: string | null;
-      last_name?: string | null;
-      /** @description Required when creating. */
-      name?: string | null;
-      nickname?: string | null;
-      notes?: string | null;
-      relationship?: string | null;
-      /** @description Remind the user before this person's birthday. */
-      remind_birthday?: boolean | null;
-    };
-    PersonRow: {
-      aliases: string[];
-      /** Format: int32 */
-      birth_day?: number | null;
-      /** Format: int32 */
-      birth_month?: number | null;
-      /** Format: int32 */
-      birth_year?: number | null;
-      /** Format: uuid */
-      entity_id: string;
-      field_status: Record<string, never>;
-      first_name?: string | null;
-      /** Format: date-time */
-      last_contact_at?: string | null;
-      last_name?: string | null;
-      /** Format: int64 */
-      mentions: number;
-      name: string;
-      nickname?: string | null;
-      notes?: string | null;
-      owned: boolean;
-      relationship?: string | null;
-      remind_birthday: boolean;
-      /** Format: date-time */
-      updated_at: string;
-    };
-    PriceDto: {
-      /**
-       * Format: int64
-       * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
-       */
-      cache_write_per_mtok?: number | null;
-      /** Format: int64 */
-      cached_input_per_mtok?: number | null;
-      currency: string;
-      /** Format: date-time */
-      effective_from: string;
-      /** Format: uuid */
-      id: string;
-      /**
-       * Format: int64
-       * @description Millionths of the currency unit per million tokens.
-       */
-      input_per_mtok: number;
-      model: string;
-      note?: string | null;
-      /** Format: int64 */
-      output_per_mtok: number;
-      /** Format: uuid */
-      provider_id: string;
-    };
-    /** @enum {string} */
-    Priority: "low" | "normal" | "high";
-    PrivateModeRequest: {
-      on: boolean;
-    };
-    Problem: {
-      /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
-      code: string;
-      fields?: components["schemas"]["ProblemField"][];
-      /** Format: int32 */
-      status: number;
-      title: string;
-      /** @description URI identifying the problem type. */
-      type: string;
-    };
-    ProblemField: {
-      code: string;
-      field: string;
-    };
-    /** @description "Why does the agent know this?" */
-    Provenance: {
-      chunk?: components["schemas"]["ChunkRef"] | null;
-      conflicts_with?: components["schemas"]["MemoryItem"] | null;
-      entities: components["schemas"]["Entity"][];
-      item: components["schemas"]["MemoryItem"];
-      message?: components["schemas"]["MessageRef"] | null;
-      source?: components["schemas"]["SourceRef"] | null;
-      versions: components["schemas"]["MemoryItem"][];
-    };
-    ProviderDto: {
-      allow_private: boolean;
-      base_url?: string | null;
-      default_model?: string | null;
-      /** @description Whether the caller may edit or delete it. */
-      editable: boolean;
-      enabled: boolean;
-      has_key: boolean;
-      /** Format: uuid */
-      id: string;
-      is_default: boolean;
-      /** @description Last characters of the API key, to recognize it. The key itself is never returned. */
-      key_hint?: string | null;
-      kind: string;
-      label: string;
-      /** @description Models from the last successful connection test. */
-      models: components["schemas"]["ModelDto"][];
-      /** Format: date-time */
-      models_fetched_at?: string | null;
-      /** @description Shared with every user of the instance (managed by administrators). */
-      shared: boolean;
-    };
-    /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
-    PushDevice: {
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      label?: string | null;
-      /** Format: date-time */
-      last_success_at?: string | null;
-      service: string;
-    };
-    PushForget: {
-      endpoint: string;
-    };
-    PushSubscribe: {
-      /** @description `PushSubscription.getKey("auth")`, base64url. */
-      auth: string;
-      /** @description `PushSubscription.endpoint` (HTTPS). */
-      endpoint: string;
-      /** @description A name for this browser, e.g. "Firefox on Linux". */
-      label?: string | null;
-      /** @description `PushSubscription.getKey("p256dh")`, base64url. */
-      p256dh: string;
-    };
-    PushSubscribed: {
-      /** Format: uuid */
-      id: string;
-    };
-    Readiness: {
-      database: string;
-      migrations: string;
-      status: string;
-    };
-    RecoveryCodes: {
-      /** @description Shown once. Each works once in place of a code. */
-      codes: string[];
-    };
-    RedeemPairing: {
-      code: string;
-      /** @description How the device calls itself (e.g. "Ada's phone"). */
-      device_name?: string | null;
-    };
-    RefreshRequest: {
-      refresh_token: string;
-    };
-    RelateRequest: {
-      /** Format: uuid */
-      from_id: string;
-      /** @description e.g. `works_at`, `sister_of`, `part_of`. */
-      kind: string;
-      /** Format: uuid */
-      to_id: string;
-    };
-    Relation: {
-      /** Format: float */
-      confidence: number;
-      /** Format: uuid */
-      from_id: string;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      /** Format: uuid */
-      memory_id?: string | null;
-      status: string;
-      /** Format: uuid */
-      to_id: string;
-    };
-    Remembered:
-      | {
-          item: components["schemas"]["MemoryItem"];
-          /** @enum {string} */
-          outcome: "created";
-        }
-      | {
-          item: components["schemas"]["MemoryItem"];
-          /** @enum {string} */
-          outcome: "duplicate";
-        }
-      | {
-          item: components["schemas"]["MemoryItem"];
-          /** @enum {string} */
-          outcome: "superseded";
-          /** Format: uuid */
-          previous_id: string;
-        }
-      | {
-          /** Format: uuid */
-          existing_id: string;
-          item: components["schemas"]["MemoryItem"];
-          /** @enum {string} */
-          outcome: "conflict";
-        }
-      | {
-          /** @enum {string} */
-          outcome: "forgotten";
-        }
-      | {
-          /** @enum {string} */
-          outcome: "private";
+    schemas: {
+        AcceptInvitation: {
+            agent_name: string;
+            display_name: string;
+            locale: string;
+            password: string;
+            timezone: string;
+            token: string;
         };
-    Reminder: {
-      /** Format: uuid */
-      id: string;
-      /** Format: date-time */
-      remind_at: string;
-      /** Format: date-time */
-      sent_at?: string | null;
-    };
-    ReminderRequest: {
-      /** @description RFC 3339. */
-      remind_at: string;
-    };
-    ResolveRequest: {
-      /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
-      keep_new: boolean;
-    };
-    RouteDto: {
-      /** @description The profile's light model for simple, read-only requests (position 0). */
-      light: boolean;
-      model: string;
-      /** Format: int32 */
-      position: number;
-      profile: string;
-      /** Format: uuid */
-      provider_id: string;
-      /**
-       * Format: uuid
-       * @description Set for a workspace's shared routes; absent for the user's own.
-       */
-      workspace_id?: string | null;
-    };
-    RouteModel: {
-      model: string;
-      /** Format: uuid */
-      provider_id: string;
-    };
-    RunDto: {
-      cancel_requested: boolean;
-      /**
-       * Format: uuid
-       * @description The context (topic) the run works in.
-       */
-      context_id?: string | null;
-      /** Format: uuid */
-      conversation_id: string;
-      /**
-       * Format: int64
-       * @description Cost in millionths of the instance currency unit.
-       */
-      cost_micros: number;
-      /** Format: date-time */
-      created_at: string;
-      error_code?: string | null;
-      error_message?: string | null;
-      /** Format: date-time */
-      finished_at?: string | null;
-      /** Format: uuid */
-      id: string;
-      /**
-       * Format: int64
-       * @description Sequence number of the latest event (resume cursor).
-       */
-      last_seq: number;
-      model?: string | null;
-      /**
-       * Format: uuid
-       * @description Helper runs (delegation) point to the run that started them.
-       */
-      parent_run_id?: string | null;
-      /** @description The user asked to pause; the run stops at its next checkpoint. */
-      pause_requested: boolean;
-      /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
-      plan?: unknown;
-      /** Format: date-time */
-      started_at?: string | null;
-      /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
-      status: string;
-      /** @description Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`). */
-      stop_reason?: string | null;
-      /** Format: int64 */
-      tokens_in: number;
-      /** Format: int64 */
-      tokens_out: number;
-    };
-    RunEventDto: {
-      /** Format: date-time */
-      created_at: string;
-      payload: unknown;
-      /** Format: int64 */
-      seq: number;
-      /** Format: uuid */
-      step_id?: string | null;
-      /** @description `run.status`, `step.created`, `step.updated`, `message.created` or `usage`. */
-      type: string;
-    };
-    SearchRequest: {
-      /** Format: uuid */
-      context_id?: string | null;
-      /** @description Search documents (default true). */
-      documents?: boolean | null;
-      /** @description 1–50, default 12. */
-      limit?: number | null;
-      /** @description Search memories (default true). */
-      memories?: boolean | null;
-      query: string;
-    };
-    SearchResult: {
-      hits: components["schemas"]["Hit"][];
-      /** @description `hybrid` (words and meaning) or `lexical` (words only). */
-      strategy: string;
-    };
-    SecondFactorRequest: {
-      /** @description From the login answer. */
-      challenge: string;
-      /** @description The 6-digit code from the authenticator app. */
-      code?: string | null;
-      /** @description Or one of the recovery codes (each works once). */
-      recovery_code?: string | null;
-    };
-    SessionDto: {
-      /** Format: date-time */
-      created_at: string;
-      /** @description `true` for the session making this request. */
-      current: boolean;
-      device_name?: string | null;
-      /** Format: date-time */
-      expires_at: string;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      /** Format: date-time */
-      last_seen_at: string;
-      user_agent?: string | null;
-    };
-    SetPaused: {
-      paused: boolean;
-    };
-    SetProfileRequest: {
-      /** @description Null follows the workspace's profile. */
-      profile?: string | null;
-    };
-    SetRoutesRequest: {
-      light?: components["schemas"]["RouteModel"] | null;
-      /** @description Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile. */
-      models: components["schemas"]["RouteModel"][];
-      /**
-       * Format: uuid
-       * @description Set the workspace's shared routes instead of your own (workspace owners and admins).
-       */
-      workspace_id?: string | null;
-    };
-    SetToolPolicyRequest: {
-      /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
-      decision: string;
-    };
-    SetupStatus: {
-      /** @description `false` until the first administrator has been created. */
-      initialized: boolean;
-    };
-    ShareRequest: {
-      shared: boolean;
-    };
-    SignedUrl: {
-      /** Format: date-time */
-      expires_at: string;
-      /** @description Relative to the instance; valid for five minutes. */
-      url: string;
-    };
-    SignedUrlRequest: {
-      download?: boolean;
-      /** Format: int32 */
-      version?: number | null;
-    };
-    Source: {
-      /** Format: int64 */
-      bytes: number;
-      /** Format: int64 */
-      chunks: number;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      error?: string | null;
-      /** Format: uuid */
-      id: string;
-      /** Format: date-time */
-      indexed_at?: string | null;
-      kind: string;
-      /** Format: int64 */
-      memories: number;
-      metadata: Record<string, never>;
-      mime: string;
-      origin?: string | null;
-      owned: boolean;
-      shared: boolean;
-      status: string;
-      title: string;
-      /** Format: int32 */
-      version: number;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    SourceRef: {
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      origin?: string | null;
-      title: string;
-    };
-    SplitContextRequest: {
-      /** @description Messages moved to the new context. */
-      message_ids: string[];
-      title: string;
-    };
-    /** @enum {string} */
-    Status: "todo" | "in_progress" | "done" | "cancelled";
-    SteerRequest: {
-      /** @description Extra instruction for the running agent, read at its next step. */
-      text: string;
-    };
-    /** @description A backend as administrators see it: never its credentials. */
-    StorageBackend: {
-      allow_private: boolean;
-      /** Format: int64 */
-      bytes: number;
-      config: Record<string, never>;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      id: string;
-      is_active: boolean;
-      /** @description Last characters of the access key. */
-      key_hint?: string | null;
-      kind: components["schemas"]["StorageBackendKind"];
-      label: string;
-      /** Format: date-time */
-      last_test_at?: string | null;
-      last_test_error?: string | null;
-      last_test_ok?: boolean | null;
-      /**
-       * Format: int64
-       * @description File versions stored there, and their total size.
-       */
-      objects: number;
-    };
-    /** @enum {string} */
-    StorageBackendKind: "local" | "s3";
-    StorageMigration: {
-      /** Format: int64 */
-      copied_bytes: number;
-      /** Format: int32 */
-      copied_objects: number;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      created_by?: string | null;
-      /** Format: int32 */
-      failed_objects: number;
-      /** Format: date-time */
-      finished_at?: string | null;
-      /** Format: uuid */
-      id: string;
-      last_error?: string | null;
-      /** Format: uuid */
-      source_id: string;
-      status: components["schemas"]["StorageMigrationStatus"];
-      /** Format: date-time */
-      switched_at?: string | null;
-      /** Format: uuid */
-      target_id: string;
-      /** Format: int64 */
-      total_bytes: number;
-      /** Format: int32 */
-      total_objects: number;
-      /** Format: date-time */
-      updated_at: string;
-    };
-    StorageMigrationPreview: {
-      /** Format: int64 */
-      bytes: number;
-      /**
-       * Format: int64
-       * @description Versions stored on the source.
-       */
-      objects: number;
-    };
-    StorageMigrationRequest: {
-      /** Format: uuid */
-      source_id: string;
-      /** Format: uuid */
-      target_id: string;
-    };
-    /** @enum {string} */
-    StorageMigrationStatus:
-      "copying" | "ready" | "switched" | "failed" | "cancelled" | "rolled_back" | "source_deleted";
-    StorageUsage: {
-      /**
-       * Format: int64
-       * @description Bytes in the caller's trash (freed when it is emptied).
-       */
-      in_trash: number;
-      /**
-       * Format: int64
-       * @description `None`: unlimited.
-       */
-      quota?: number | null;
-      /**
-       * Format: int64
-       * @description Bytes of every version the caller uploaded (trash included).
-       */
-      used: number;
-    };
-    TaskDetail: components["schemas"]["TaskRow"] & {
-      /** @description Tasks waiting for this one. */
-      blocking: components["schemas"]["TaskRef"][];
-      /** @description Tasks this one waits for. */
-      depends_on: components["schemas"]["TaskRef"][];
-      link_list: components["schemas"]["Link"][];
-      parent?: components["schemas"]["TaskRef"] | null;
-      /** @description The caller's reminders. */
-      reminders: components["schemas"]["Reminder"][];
-      subtasks: components["schemas"]["TaskRow"][];
-    };
-    TaskEvent: {
-      actor_name?: string | null;
-      /** Format: uuid */
-      actor_user_id?: string | null;
-      by_agent: boolean;
-      /** Format: date-time */
-      created_at: string;
-      data: Record<string, never>;
-      /** Format: uuid */
-      id: string;
-      kind: string;
-      /** Format: uuid */
-      run_id?: string | null;
-    };
-    TaskList: {
-      /** Format: date-time */
-      archived_at?: string | null;
-      can_edit: boolean;
-      color: string;
-      description?: string | null;
-      /** Format: int64 */
-      done_tasks: number;
-      /** Format: uuid */
-      id: string;
-      kind: components["schemas"]["ListKind"];
-      name: string;
-      /** Format: int64 */
-      open_tasks: number;
-      /** Format: double */
-      position: number;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    TaskRef: {
-      /** Format: uuid */
-      id: string;
-      status: components["schemas"]["Status"];
-      title: string;
-    };
-    TaskRequest: {
-      assignee_agent?: boolean | null;
-      /** Format: uuid */
-      assignee_user_id?: string | null;
-      /** @description `YYYY-MM-DD` (all day, in the user's time zone) or RFC 3339; `null` removes it. */
-      due?: string | null;
-      label_ids?: string[] | null;
-      /** Format: uuid */
-      list_id?: string | null;
-      /** @description `false` accepts a task the agent proposed. */
-      needs_review?: boolean | null;
-      notes?: string | null;
-      /** Format: uuid */
-      parent_id?: string | null;
-      /** Format: double */
-      position?: number | null;
-      /**
-       * Format: int32
-       * @description 0 none … 4 urgent.
-       */
-      priority?: number | null;
-      /** Format: int32 */
-      progress?: number | null;
-      status?: components["schemas"]["Status"] | null;
-      /** @description Required when creating. */
-      title?: string | null;
-      /**
-       * Format: uuid
-       * @description When creating: the workspace (default: the personal one, or the list's).
-       */
-      workspace_id?: string | null;
-    };
-    TaskRow: {
-      assignee_agent: boolean;
-      /** Format: uuid */
-      assignee_user_id?: string | null;
-      /** @description Waits for at least one unfinished task. */
-      blocked: boolean;
-      can_edit: boolean;
-      /** Format: date-time */
-      completed_at?: string | null;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: uuid */
-      created_by?: string | null;
-      created_by_agent: boolean;
-      /** Format: uuid */
-      created_run_id?: string | null;
-      /** Format: date-time */
-      due_at?: string | null;
-      due_has_time: boolean;
-      /** @description The caller has a pending reminder on it. */
-      has_reminder: boolean;
-      /** Format: uuid */
-      id: string;
-      label_ids: string[];
-      /** Format: int64 */
-      links: number;
-      /** Format: uuid */
-      list_id?: string | null;
-      needs_review: boolean;
-      notes?: string | null;
-      /** Format: uuid */
-      parent_id?: string | null;
-      /** Format: double */
-      position: number;
-      /**
-       * Format: int32
-       * @description 0 none, 1 low, 2 medium, 3 high, 4 urgent.
-       */
-      priority: number;
-      /** Format: int32 */
-      progress: number;
-      status: components["schemas"]["Status"];
-      /** Format: int64 */
-      subtasks_done: number;
-      /** Format: int64 */
-      subtasks_total: number;
-      title: string;
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    TestSent: {
-      /**
-       * Format: uuid
-       * @description `None` when a test was already sent this minute.
-       */
-      id?: string | null;
-    };
-    ToolDto: {
-      /** @description False for critical tools: they ask every time. */
-      can_allow: boolean;
-      description: string;
-      /** @description `read`, `write` or `external`. */
-      effect: string;
-      /** @description What happens on the next call: `allow`, `ask` or `deny`. */
-      effective: string;
-      name: string;
-      /** @description `low`, `sensitive` or `critical`. */
-      risk: string;
-      /** @description The user's rule, if any: `allow`, `ask` or `deny`. */
-      rule?: string | null;
-      /** Format: date-time */
-      rule_expires_at?: string | null;
-      /** @description `user` (set in Settings) or `approval` (remembered from an answer). */
-      rule_origin?: string | null;
-      title: string;
-    };
-    ToolsDto: {
-      /** @description The user's kill switch is on: the agent does nothing until it is turned off. */
-      halted: boolean;
-      /** @description An administrator paused every agent on this instance. */
-      instance_halted: boolean;
-      tools: components["schemas"]["ToolDto"][];
-    };
-    TwoFactorConfirmRequest: {
-      code: string;
-    };
-    TwoFactorProofRequest: {
-      code?: string | null;
-      password: string;
-      recovery_code?: string | null;
-    };
-    TwoFactorSetup: {
-      /** @description Base32 key, to type into the authenticator by hand. */
-      secret: string;
-      /** @description `otpauth://` URI, for the QR code. */
-      uri: string;
-    };
-    TwoFactorSetupRequest: {
-      password: string;
-    };
-    TwoFactorStatus: {
-      enabled: boolean;
-      /** Format: date-time */
-      enabled_at?: string | null;
-      /** Format: int64 */
-      recovery_codes_left: number;
-    };
-    UpdateContextRequest: {
-      archived?: boolean | null;
-      kind?: string | null;
-      /** @description Keep this conversation's messages in this context. */
-      pinned?: boolean | null;
-      summary?: string | null;
-      title?: string | null;
-    };
-    UpdateEntityRequest: {
-      aliases?: string[] | null;
-      description?: string | null;
-      name?: string | null;
-      shared?: boolean | null;
-    };
-    UpdateItemRequest: {
-      /** @description A new text creates a new version (the old one stays as history). */
-      content?: string | null;
-      /** Format: uuid */
-      context_id?: string | null;
-      /** Format: float */
-      importance?: number | null;
-      layer?: string | null;
-      sensitivity?: string | null;
-      shared?: boolean | null;
-      /** Format: date-time */
-      valid_from?: string | null;
-      /** Format: date-time */
-      valid_to?: string | null;
-    };
-    UpdateMeRequest: {
-      agent_name?: string | null;
-      display_name?: string | null;
-      locale?: string | null;
-      onboarding_done?: boolean | null;
-      theme?: string | null;
-      timezone?: string | null;
-    };
-    UpdateProviderRequest: {
-      /** @description Write-only; replaces the stored key. */
-      api_key?: string | null;
-      base_url?: string | null;
-      default_model?: string | null;
-      enabled?: boolean | null;
-      is_default?: boolean | null;
-      label?: string | null;
-    };
-    UpdateVaultItem: {
-      /** Format: date-time */
-      expires_at?: string | null;
-      /**
-       * @description Fields to change: a value replaces the stored one, an empty string removes it, absent
-       *     keys stay as they are.
-       */
-      fields?: {
-        [key: string]: string;
-      } | null;
-      name?: string | null;
-      /** Format: date-time */
-      rotate_after?: string | null;
-      tags?: string[] | null;
-      url?: string | null;
-    };
-    UsageDayDto: {
-      /** Format: int64 */
-      cached_tokens: number;
-      /** Format: int64 */
-      calls: number;
-      /**
-       * Format: int64
-       * @description Known costs only; see `unpriced_calls`.
-       */
-      cost_micros: number;
-      /** Format: date */
-      day: string;
-      /**
-       * Format: int64
-       * @description Calls whose tokens were estimated because the provider reported none.
-       */
-      estimated_calls: number;
-      model: string;
-      /** Format: int64 */
-      reasoning_tokens: number;
-      /** Format: int64 */
-      tokens_in: number;
-      /** Format: int64 */
-      tokens_out: number;
-      /**
-       * Format: int64
-       * @description Calls without a known price (cost unknown, not zero).
-       */
-      unpriced_calls: number;
-    };
-    UserDto: {
-      display_name: string;
-      email: string;
-      /** Format: uuid */
-      id: string;
-      is_instance_admin: boolean;
-      locale: string;
-      mfa_enabled: boolean;
-      onboarding_done: boolean;
-      theme: string;
-      timezone: string;
-    };
-    VaultAccess: {
-      /** @description `vault.create`, `vault.reveal`, `vault.update`, `vault.update_fields`, `vault.share`, `vault.unshare`. */
-      action: string;
-      actor_name?: string | null;
-      /** @description `user`, `agent` or `system`. */
-      actor_type: string;
-      /** Format: date-time */
-      created_at: string;
-      /** @description For reveals: `user.reveal`, `user.copy`, `user.totp`, or what used it (`provider.call`, …). */
-      reason?: string | null;
-    };
-    VaultCode: {
-      code: string;
-      /** Format: int64 */
-      period: number;
-      /**
-       * Format: int64
-       * @description Seconds the code stays valid.
-       */
-      remaining: number;
-    };
-    VaultExportRequest: {
-      /** @description `bitwarden_json` or `csv` (Bitwarden CSV columns). */
-      format: string;
-      /** @description The account password, to confirm. */
-      password: string;
-    };
-    VaultFields: {
-      fields: {
-        [key: string]: string;
-      };
-    };
-    VaultImportFile: {
-      /** @description The export file, Base64-encoded (10 MiB at most). */
-      data: string;
-      /**
-       * @description `bitwarden_json`, `bitwarden_csv`, `1password_1pux`, `1password_csv`, `protonpass_json`,
-       *     `protonpass_csv` or `lastpass_csv`; detected when absent.
-       */
-      format?: string | null;
-    };
-    VaultImportItem: {
-      /**
-       * Format: uuid
-       * @description Already in the vault.
-       */
-      duplicate_of?: string | null;
-      has_password: boolean;
-      has_totp: boolean;
-      index: number;
-      kind: string;
-      name: string;
-      /** @description Fixes made while reading: `totp_dropped`. */
-      notes: string[];
-      /** @description Earlier in the same file. */
-      repeated: boolean;
-      tags: string[];
-      url?: string | null;
-      username?: string | null;
-    };
-    VaultImportPreview: {
-      format: string;
-      items: components["schemas"]["VaultImportItem"][];
-      /** @description Entries left out (cards, identities, empty entries…). */
-      skipped: number;
-    };
-    VaultImportRequest: components["schemas"]["VaultImportFile"] & {
-      /** @description Indexes from the preview to import. */
-      indices: number[];
-      /**
-       * Format: uuid
-       * @description Defaults to the personal workspace.
-       */
-      workspace_id?: string | null;
-    };
-    VaultImportResult: {
-      created: number;
-    };
-    VaultItem: {
-      /** Format: date-time */
-      created_at: string;
-      expired: boolean;
-      /** Format: date-time */
-      expires_at?: string | null;
-      /** @description Has a one-time code key. */
-      has_totp: boolean;
-      /** Format: uuid */
-      id: string;
-      /** @description `login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`. */
-      kind: string;
-      /** Format: date-time */
-      last_used_at?: string | null;
-      /** @description Managed by Models or Connections: listed only, never revealed or edited here. */
-      managed: boolean;
-      name: string;
-      owner_name?: string | null;
-      /** Format: date-time */
-      rotate_after?: string | null;
-      /** @description `rotate_after` is past or within 14 days. */
-      rotation_due: boolean;
-      /** @description Owned by someone else and shared with the caller (read and reveal only). */
-      shared_with_me: boolean;
-      /**
-       * Format: int64
-       * @description How many people the caller shared it with.
-       */
-      shares: number;
-      tags: string[];
-      /** Format: date-time */
-      updated_at: string;
-      /** @description Site address, without credentials or query. */
-      url?: string | null;
-      /** Format: uuid */
-      workspace_id: string;
-    };
-    VaultItemDetail: {
-      /** @description Members of its workspace it could be shared with (owner only). */
-      candidates: components["schemas"]["VaultMember"][];
-      /** @description Latest accesses, newest first: all of them for the owner, the caller's own otherwise. */
-      history: components["schemas"]["VaultAccess"][];
-      item: components["schemas"]["VaultItem"];
-      /** @description People it is shared with (owner only). */
-      shares: components["schemas"]["VaultShare"][];
-    };
-    VaultMember: {
-      display_name: string;
-      /** Format: uuid */
-      user_id: string;
-    };
-    VaultRevealRequest: {
-      /** @description `reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history. */
-      purpose: string;
-    };
-    VaultShare: {
-      /** Format: date-time */
-      created_at: string;
-      display_name: string;
-      /** Format: uuid */
-      user_id: string;
-    };
-    VaultShareRequest: {
-      /** Format: uuid */
-      user_id: string;
-    };
-    WebhookAccepted: {
-      accepted: boolean;
-    };
-    WebhookSecret: {
-      /** @description Shown once: store it in the sending system. Rotating it invalidates the previous one. */
-      secret: string;
-      /** @description Where to POST, signed with the secret. */
-      url: string;
-    };
-    WorkspaceDto: {
-      /** Format: uuid */
-      id: string;
-      /** @description `personal`, `family` or `team`. */
-      kind: string;
-      name: string;
-      /** @description `owner`, `admin`, `member` or `viewer`. */
-      role: string;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+        AcceptMyInvitation: {
+            /**
+             * Format: uuid
+             * @description …or from the list of invitations addressed to you.
+             */
+            id?: string | null;
+            /** @description From the link… */
+            token?: string | null;
+        };
+        /**
+         * @description Which runs to list.
+         * @enum {string}
+         */
+        ActivityFilter: "active" | "attention" | "succeeded" | "failed";
+        ActivityGraph: {
+            helpers: components["schemas"]["ActivityHelper"][];
+            /** @description The agent's plan: `[{title, status}]`. */
+            plan?: Record<string, never> | null;
+            run: components["schemas"]["ActivityRun"];
+            /** @description Steps of the run and of its helpers, oldest first. */
+            steps: components["schemas"]["ActivityStep"][];
+        };
+        /** @description A helper run and the step of its parent that started it. */
+        ActivityHelper: {
+            /**
+             * Format: uuid
+             * @description The parent's `delegate` step running when the helper was created.
+             */
+            from_step_id?: string | null;
+            run: components["schemas"]["ActivityRun"];
+        };
+        /** @description A run as listed in Activity. */
+        ActivityRun: {
+            /** Format: uuid */
+            automation_id?: string | null;
+            cancel_requested: boolean;
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the instance currency unit, helpers included.
+             */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            error_code?: string | null;
+            error_message?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: int64 */
+            helpers: number;
+            /** Format: uuid */
+            id: string;
+            model?: string | null;
+            /** Format: uuid */
+            parent_run_id?: string | null;
+            pause_requested: boolean;
+            /**
+             * Format: int64
+             * @description Approvals waiting for an answer.
+             */
+            pending_approvals: number;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            steps: number;
+            stop_reason?: string | null;
+            /** @description The request (start of the message), or the automation's name. */
+            title: string;
+            /** Format: int64 */
+            tokens: number;
+            /** @description `user`, `automation` or `system` (helpers). */
+            trigger: string;
+        };
+        /** @description One step of a run, as public as the run log. */
+        ActivityStep: {
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `interpret`, `context`, `plan`, `model`, `tool`, `approval`, `delegate`, `verify` or `respond`. */
+            kind: string;
+            model?: string | null;
+            /** Format: uuid */
+            parent_step_id?: string | null;
+            /** Format: uuid */
+            run_id: string;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** @description `pending`, `running`, `waiting_user`, `paused`, `succeeded`, `failed`, `cancelled` or `uncertain`. */
+            status: string;
+            /** @description What happened, redacted for display. */
+            summary?: string | null;
+            title: string;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            tool?: string | null;
+        };
+        AddedSource: {
+            /** @description False when the same content was already added (nothing new to index). */
+            queued: boolean;
+            source: components["schemas"]["Source"];
+        };
+        AgentDto: {
+            /** @description The user's kill switch is on (Settings → Permissions). */
+            halted: boolean;
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        ApprovalDto: {
+            /** @description Arguments of the call (secrets redacted). */
+            arguments: unknown;
+            /** @description False for critical tools: the answer counts for this call only. */
+            can_remember: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description `once`, `day` or `always` once answered. */
+            remember?: string | null;
+            /** @description `low`, `sensitive` or `critical`. */
+            risk: string;
+            /** Format: uuid */
+            run_id: string;
+            /** @description `pending`, `approved`, `denied`, `expired` or `cancelled`. */
+            status: string;
+            /** @description Readable description of the call (secrets redacted). */
+            summary: string;
+            title: string;
+            tool: string;
+        };
+        /** @description Members of a workspace who can be assigned a task. */
+        Assignable: {
+            display_name: string;
+            /** Format: uuid */
+            user_id: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        Automation: {
+            action: components["schemas"]["AutomationAction"];
+            action_config: Record<string, never>;
+            catch_up: components["schemas"]["AutomationCatchUp"];
+            concurrency: components["schemas"]["AutomationConcurrency"];
+            /** Format: date-time */
+            created_at: string;
+            created_by_agent: boolean;
+            description?: string | null;
+            /** Format: date-time */
+            ends_at?: string | null;
+            event_filter: Record<string, never>;
+            event_kind?: string | null;
+            goal?: string | null;
+            /** @description The webhook secret is set (only for webhook triggers; never returned). */
+            has_webhook_secret: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_run_at?: string | null;
+            /** Format: int32 */
+            max_attempts: number;
+            /** Format: int64 */
+            monthly_budget_micros?: number | null;
+            name: string;
+            /** Format: date-time */
+            next_run_at?: string | null;
+            /** Format: date-time */
+            run_at?: string | null;
+            schedule?: string | null;
+            schedule_kind?: string | null;
+            /**
+             * Format: int64
+             * @description Spent by this automation's agent runs this month (UTC).
+             */
+            spent_micros: number;
+            /** Format: date-time */
+            starts_at: string;
+            status: components["schemas"]["AutomationStatus"];
+            timezone: string;
+            trigger: components["schemas"]["AutomationTrigger"];
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        /** @enum {string} */
+        AutomationAction: "agent_run" | "create_task" | "notify";
+        /** @enum {string} */
+        AutomationCatchUp: "skip" | "latest" | "all";
+        /** @enum {string} */
+        AutomationConcurrency: "skip" | "queue" | "parallel";
+        /** @description What the user (or the agent, after approval) defines. */
+        AutomationDefinition: {
+            action: components["schemas"]["AutomationAction"];
+            /**
+             * @description `agent_run`: `{prompt}`; `create_task`: `{title, notes?, list_id?, priority?,
+             *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
+             *     `notify`: `{title, body?, priority?}`.
+             */
+            action_config: Record<string, never>;
+            catch_up?: components["schemas"]["AutomationCatchUp"];
+            concurrency?: components["schemas"]["AutomationConcurrency"];
+            description?: string | null;
+            /** @description RFC 3339. No occurrence after it. */
+            ends_at?: string | null;
+            event_filter: Record<string, never>;
+            event_kind?: string | null;
+            goal?: string | null;
+            /** Format: int32 */
+            max_attempts?: number | null;
+            /** Format: int64 */
+            monthly_budget_micros?: number | null;
+            name: string;
+            /** @description RFC 3339 (once trigger). */
+            run_at?: string | null;
+            schedule?: string | null;
+            /** @description `cron` or `rrule` (schedule trigger). */
+            schedule_kind?: string | null;
+            /** @description RFC 3339. DTSTART of an RRULE, and no occurrence before it. */
+            starts_at?: string | null;
+            /** @description IANA zone; defaults to the owner's profile time zone. */
+            timezone?: string | null;
+            trigger: components["schemas"]["AutomationTrigger"];
+            /**
+             * Format: uuid
+             * @description Defaults to the owner's personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
+        AutomationPreview: {
+            /** @description What the action would do with these settings (e.g. the task title for the first run). */
+            action: Record<string, never>;
+            /** @description RFC 3339 instants (UTC). */
+            next_runs: string[];
+            /** @description The same, as wall-clock times in the automation's time zone (`YYYY-MM-DDTHH:MM`). */
+            next_runs_local: string[];
+            timezone: string;
+        };
+        AutomationRun: {
+            /** Format: int32 */
+            attempt: number;
+            /** Format: uuid */
+            automation_id: string;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            error_code?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            notification_id?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** Format: date-time */
+            scheduled_for: string;
+            /** Format: date-time */
+            started_at?: string | null;
+            status: components["schemas"]["AutomationRunStatus"];
+            /** Format: uuid */
+            task_id?: string | null;
+            trigger: string;
+        };
+        /** @enum {string} */
+        AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
+        /** @enum {string} */
+        AutomationStatus: "active" | "paused";
+        /** @enum {string} */
+        AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        BirthdayDto: {
+            /** Format: int32 */
+            day: number;
+            /** Format: int32 */
+            month: number;
+            /** Format: int32 */
+            year?: number | null;
+        };
+        BootstrapRequest: {
+            /** @description The name the user gives to their personal agent. */
+            agent_name: string;
+            display_name: string;
+            email: string;
+            locale?: string;
+            password: string;
+            timezone?: string;
+            /** @description One-time setup token printed by the server or issued by `bragnan admin bootstrap-token`. */
+            token: string;
+        };
+        BudgetDto: {
+            /** Format: uuid */
+            agent_id?: string | null;
+            /** Format: int32 */
+            alert_percent: number;
+            /** @description Whether the caller may change or remove it. */
+            editable: boolean;
+            hard_stop: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the instance currency.
+             */
+            limit_micros?: number | null;
+            /** Format: int64 */
+            limit_tokens?: number | null;
+            /** @description `day`, `week`, `month` (UTC) or `total`. */
+            period: string;
+            /** Format: date-time */
+            period_start: string;
+            /** @description `instance`, `workspace`, `user` or `agent`. */
+            scope: string;
+            /** @description Set by an administrator: only administrators can change it. */
+            set_by_admin: boolean;
+            /** Format: int64 */
+            spent_micros: number;
+            /** Format: int64 */
+            spent_tokens: number;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        BudgetPatchRequest: {
+            /** Format: int32 */
+            alert_percent?: number | null;
+            hard_stop?: boolean | null;
+            /**
+             * Format: int64
+             * @description `null` removes the money limit.
+             */
+            limit_micros?: number | null;
+            /**
+             * Format: int64
+             * @description `null` removes the token limit.
+             */
+            limit_tokens?: number | null;
+            period?: string | null;
+        };
+        BudgetsDto: {
+            budgets: components["schemas"]["BudgetDto"][];
+            currency: string;
+        };
+        /** @description What a provider kind offers. A given model may still lack a feature; its error is then shown. */
+        CapabilitiesDto: {
+            chat: boolean;
+            embeddings: boolean;
+            speech: boolean;
+            streaming: boolean;
+            tools: boolean;
+            transcription: boolean;
+            vision: boolean;
+        };
+        CatalogEntryDto: {
+            capabilities: components["schemas"]["CapabilitiesDto"];
+            /** @description Whether a custom base URL can be set. */
+            custom_base_url: boolean;
+            default_base_url?: string | null;
+            /** @description Provider kind identifier (e.g. `openai`, `anthropic`, `ollama`). */
+            kind: string;
+            label: string;
+            /** @description Runs on your own infrastructure. */
+            local: boolean;
+            requires_key: boolean;
+        };
+        ChannelAvailability: {
+            /** @description The instance can send email (SMTP is configured). */
+            email: boolean;
+            /** @description Web Push can be used (always, given a browser that supports it). */
+            push: boolean;
+        };
+        ChunkRef: {
+            /** Format: int32 */
+            end_offset: number;
+            excerpt: string;
+            heading?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            start_offset: number;
+        };
+        ChunkView: {
+            content: string;
+            /** Format: int32 */
+            end_offset: number;
+            heading?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            ordinal: number;
+            /** Format: int32 */
+            start_offset: number;
+        };
+        Citation: {
+            /** Format: int32 */
+            end_offset?: number | null;
+            heading?: string | null;
+            /** Format: uuid */
+            message_id?: string | null;
+            /** Format: date-time */
+            observed_at: string;
+            /**
+             * Format: uuid
+             * @description `memory`: the item; `chunk`: the document.
+             */
+            source_id?: string | null;
+            source_title?: string | null;
+            /** Format: int32 */
+            start_offset?: number | null;
+        };
+        Context: {
+            /** Format: date-time */
+            archived_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: date-time */
+            last_active_at: string;
+            /** Format: int64 */
+            memory_count: number;
+            /** Format: uuid */
+            merged_into?: string | null;
+            /** Format: int32 */
+            message_count: number;
+            pinned: boolean;
+            summary?: string | null;
+            summary_stale: boolean;
+            title: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        ContextEvent: {
+            actor: string;
+            /** Format: uuid */
+            context_id: string;
+            /** Format: date-time */
+            created_at: string;
+            details: Record<string, never>;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+        };
+        ContextMessage: {
+            content: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            role: string;
+        };
+        ConversationDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            title?: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CreateContextRequest: {
+            /** @description `topic`, `project`, `person`, `task` or `session` (default `topic`). */
+            kind?: string | null;
+            title: string;
+        };
+        CreateInvitation: {
+            email: string;
+            /** @description `admin`, `member` (default) or `viewer`. */
+            role?: string | null;
+            /**
+             * Format: uuid
+             * @description A shared workspace to join; without it, only instance administrators can invite.
+             */
+            workspace_id?: string | null;
+        };
+        CreateItemRequest: {
+            about?: components["schemas"]["EntityRefDto"][];
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** @description One current value per key (e.g. `user.city`): a new value replaces the old one. */
+            fact_key?: string | null;
+            /** Format: float */
+            importance?: number | null;
+            /** @description Default `semantic`. */
+            layer?: string | null;
+            /** @description `normal`, `personal` or `sensitive`. */
+            sensitivity?: string | null;
+            /** @description Share with the workspace (read only for the other members). */
+            shared?: boolean;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        CreatePairing: {
+            /** @description `mobile`, `extension` or `cli`. */
+            kind: string;
+            /** @description Shown in the device list until the device names itself. */
+            label?: string | null;
+        };
+        CreateProviderRequest: {
+            /** @description Allow private-network destinations such as a local Ollama (administrators only, shared providers). */
+            allow_private?: boolean;
+            /** @description Write-only. */
+            api_key?: string | null;
+            base_url?: string | null;
+            default_model?: string | null;
+            kind: string;
+            label?: string | null;
+            /** @description Share with every user of the instance (administrators only). */
+            shared?: boolean;
+        };
+        CreateRunRequest: {
+            /** @description Files to attach (upload them to Files first). At most 10. */
+            attachments?: string[];
+            /**
+             * Format: uuid
+             * @description Work in this context (topic); without it the agent files the message itself.
+             */
+            context_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Continue this conversation (defaults to the most recent one).
+             */
+            conversation_id?: string | null;
+            /** @description Start a new conversation ("new topic"). */
+            new_topic?: boolean;
+            /** @description What the user asked, as typed in the composer. */
+            text: string;
+        };
+        CreateVaultItem: {
+            /** Format: date-time */
+            expires_at?: string | null;
+            /**
+             * @description Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
+             *     `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
+             */
+            fields: {
+                [key: string]: string;
+            };
+            /** @description `login`, `api_key`, `note` or `totp`. */
+            kind: string;
+            name: string;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            tags?: string[];
+            url?: string | null;
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace. Items can be shared with members of their workspace.
+             */
+            workspace_id?: string | null;
+        };
+        CreateWorkspaceRequest: {
+            /** @description `family` or `team`. */
+            kind: string;
+            name: string;
+        };
+        /** @description A created link and its token (shown once). */
+        CreatedFileLink: {
+            link: components["schemas"]["FileLink"];
+            token: string;
+        };
+        CreatedRun: {
+            message: components["schemas"]["MessageDto"];
+            run: components["schemas"]["RunDto"];
+        };
+        CreatedWorkspace: {
+            /** Format: uuid */
+            id: string;
+        };
+        CurrencyRequest: {
+            /** @description ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered. */
+            currency: string;
+        };
+        DecideApprovalRequest: {
+            approve: boolean;
+            /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
+            remember?: string | null;
+        };
+        DependencyRequest: {
+            /**
+             * Format: uuid
+             * @description The task this one waits for.
+             */
+            depends_on: string;
+        };
+        DevicePairing: {
+            /** Format: date-time */
+            consumed_at?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description `mobile`, `extension` or `cli`. */
+            kind: string;
+            label?: string | null;
+        };
+        DuplicatePair: {
+            /** Format: uuid */
+            a: string;
+            a_name: string;
+            /** Format: uuid */
+            b: string;
+            b_name: string;
+            /** @description Why they look alike. */
+            reason: string;
+            /** Format: float */
+            similarity: number;
+        };
+        Edge: {
+            /** Format: uuid */
+            from: string;
+            /** @description A relation kind, `mentioned_with`, `in_context` or `mentions`. */
+            kind: string;
+            /**
+             * Format: uuid
+             * @description Present for typed relations (they can be deleted).
+             */
+            relation_id?: string | null;
+            /** Format: uuid */
+            to: string;
+            /** Format: int64 */
+            weight: number;
+        };
+        EmbedderStateDto: {
+            /** @description The model search uses now (switches once every text has a vector). */
+            active?: string | null;
+            /** @description The model runs on this machine or the local network. */
+            local: boolean;
+            /** @description The model's id when it is available. */
+            model?: string | null;
+            /** @description Why embeddings are unavailable. */
+            reason?: string | null;
+        };
+        EmbeddingSettingsDto: {
+            /** @description Allow private text to be sent to a remote embedding provider. */
+            allow_remote: boolean;
+            /**
+             * Format: int64
+             * @description Texts with a vector for the configured model, out of all texts.
+             */
+            covered: number;
+            /** @description Local models installed on the server. */
+            installed: string[];
+            /** @description `local`, `provider` or `off`. */
+            mode: string;
+            /** @description Local model directory name, or the provider's embedding model. */
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+            state: components["schemas"]["EmbedderStateDto"];
+            /** Format: int64 */
+            total: number;
+        };
+        EmbeddingSettingsRequest: {
+            allow_remote?: boolean;
+            /** @description `local`, `provider` or `off`. */
+            mode: string;
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+        };
+        EmptiedTrash: {
+            /** Format: int64 */
+            files: number;
+        };
+        Entity: {
+            aliases: string[];
+            author: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            description?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /**
+             * Format: int64
+             * @description Memories that mention it.
+             */
+            mentions: number;
+            name: string;
+            owned: boolean;
+            shared: boolean;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        EntityRefDto: {
+            /** @description `person`, `project`, `topic`, `organization`, `place`, `document`, `event` or `thing`. */
+            kind?: string | null;
+            name: string;
+        };
+        Export: {
+            contexts: components["schemas"]["ExportContext"][];
+            entities: components["schemas"]["ExportEntity"][];
+            /** Format: date-time */
+            exported_at: string;
+            format: string;
+            items: components["schemas"]["ExportItem"][];
+            people: components["schemas"]["ExportPerson"][];
+            relations: components["schemas"]["ExportRelation"][];
+            sources: components["schemas"]["ExportSource"][];
+            /** Format: int32 */
+            version: number;
+        };
+        ExportContext: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            summary?: string | null;
+            title: string;
+        };
+        ExportEntity: {
+            aliases: string[];
+            description?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            name: string;
+        };
+        ExportItem: {
+            /** @description Entities it mentions (ids in this export). */
+            about?: string[];
+            author: string;
+            /** Format: float */
+            confidence: number;
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            fact_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: float */
+            importance: number;
+            layer: string;
+            /** Format: date-time */
+            observed_at: string;
+            sensitivity: string;
+            /** Format: uuid */
+            source_id?: string | null;
+            status: string;
+            /** Format: date-time */
+            superseded_at?: string | null;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
+            /** Format: int32 */
+            version: number;
+        };
+        ExportPerson: {
+            /** Format: int32 */
+            birth_day?: number | null;
+            /** Format: int32 */
+            birth_month?: number | null;
+            /** Format: int32 */
+            birth_year?: number | null;
+            /** Format: uuid */
+            entity_id: string;
+            first_name?: string | null;
+            last_name?: string | null;
+            nickname?: string | null;
+            notes?: string | null;
+            relationship?: string | null;
+            remind_birthday: boolean;
+        };
+        ExportRelation: {
+            /** Format: uuid */
+            from_id: string;
+            kind: string;
+            status: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        ExportSource: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            mime: string;
+            origin?: string | null;
+            text?: string | null;
+            title: string;
+        };
+        FavoriteRequest: {
+            favorite: boolean;
+        };
+        FileEntry: {
+            can_edit: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            /** Format: int32 */
+            current_version: number;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            favorite: boolean;
+            /** Format: uuid */
+            folder_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            mime: string;
+            name: string;
+            provenance: Record<string, never>;
+            scan_detail?: string | null;
+            scan_status: components["schemas"]["FileScanStatus"];
+            sha256: string;
+            /** Format: int64 */
+            size: number;
+            tags: string[];
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: int64 */
+            versions: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        FileLink: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            /** Format: int32 */
+            downloads: number;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            file_id: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            max_downloads?: number | null;
+            /** Format: date-time */
+            revoked_at?: string | null;
+        };
+        FileOrganizeAction: {
+            added_tags: string[];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            duplicate_name?: string | null;
+            /** Format: uuid */
+            duplicate_of?: string | null;
+            /** Format: uuid */
+            file_id: string;
+            /** @description The file's name now. */
+            file_name: string;
+            /** Format: uuid */
+            from_folder_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            new_name?: string | null;
+            old_name: string;
+            /** Format: uuid */
+            rule_id?: string | null;
+            rule_name: string;
+            status: components["schemas"]["FileOrganizeStatus"];
+            /** Format: uuid */
+            to_folder_id: string;
+            to_folder_name: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        /** @enum {string} */
+        FileOrganizeStatus: "suggested" | "applied" | "dismissed" | "undone";
+        FilePatch: {
+            /**
+             * Format: uuid
+             * @description Move to this folder (`null`: the workspace root).
+             */
+            folder_id?: string | null;
+            name?: string | null;
+            tags?: string[] | null;
+        };
+        FileRule: {
+            add_tags: string[];
+            /** Format: date-time */
+            created_at: string;
+            enabled: boolean;
+            extensions: string[];
+            /** Format: uuid */
+            id: string;
+            mime_prefix?: string | null;
+            mode: components["schemas"]["FileRuleMode"];
+            name: string;
+            name_contains?: string | null;
+            /** Format: int32 */
+            position: number;
+            source?: string | null;
+            /** Format: uuid */
+            target_folder_id: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        FileRuleInput: {
+            add_tags?: string[];
+            enabled?: boolean;
+            extensions?: string[];
+            /** @description For example `image/` or `application/pdf`. */
+            mime_prefix?: string | null;
+            mode?: components["schemas"]["FileRuleMode"];
+            name: string;
+            name_contains?: string | null;
+            /**
+             * Format: int32
+             * @description Lower runs first. New rules go last.
+             */
+            position?: number | null;
+            /** @description One of `upload`, `agent`, `automation`, `connector`, `import`. */
+            source?: string | null;
+            /** Format: uuid */
+            target_folder_id: string;
+            /**
+             * Format: uuid
+             * @description Defaults to the caller's personal workspace. Ignored when updating.
+             */
+            workspace_id?: string | null;
+        };
+        FileRuleMatch: {
+            /**
+             * Format: uuid
+             * @description A file in the target folder with the same content: this one would only be suggested.
+             */
+            duplicate_of?: string | null;
+            /** Format: uuid */
+            file_id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        FileRuleMode: "suggest" | "move";
+        FileRulePreview: {
+            /** @description The first 50 of them. */
+            files: components["schemas"]["FileRuleMatch"][];
+            /** @description Top-level files the rule matches now. */
+            total: number;
+        };
+        FileRuleRun: {
+            /** Format: int32 */
+            moved: number;
+            /** Format: int32 */
+            suggested: number;
+        };
+        /** @enum {string} */
+        FileScanStatus: "pending" | "clean" | "infected" | "skipped" | "failed";
+        /** @enum {string} */
+        FileSortingDecision: "accept" | "dismiss" | "undo";
+        FileSortingDecisionRequest: {
+            decision: components["schemas"]["FileSortingDecision"];
+        };
+        FileVersion: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            /** Format: uuid */
+            id: string;
+            mime: string;
+            sha256: string;
+            /** Format: int64 */
+            size: number;
+            /** Format: int32 */
+            version: number;
+        };
+        Folder: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        FolderListing: {
+            files: components["schemas"]["FileEntry"][];
+            folder?: components["schemas"]["Folder"] | null;
+            folders: components["schemas"]["Folder"][];
+            /** @description From the root down to the folder's parent. */
+            path: components["schemas"]["Folder"][];
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        FolderPatch: {
+            name?: string | null;
+            /**
+             * Format: uuid
+             * @description Move under this folder (`null`: the workspace root).
+             */
+            parent_id?: string | null;
+        };
+        ForgetEverythingRequest: {
+            /** @description Must be exactly `forget everything`. */
+            confirm: string;
+        };
+        Forgotten: {
+            /** Format: int64 */
+            chunks: number;
+            /** Format: int64 */
+            entities: number;
+            /** Format: int64 */
+            items: number;
+            /** Format: int64 */
+            messages: number;
+            /** Format: int64 */
+            sources: number;
+        };
+        Graph: {
+            edges: components["schemas"]["Edge"][];
+            /** @description Nodes left out because of the limit, by kind. */
+            hidden: {
+                [key: string]: number;
+            };
+            nodes: components["schemas"]["Node"][];
+        };
+        HaltRequest: {
+            /** @description True stops the agent at once (and every active request); false turns it back on. */
+            halted: boolean;
+        };
+        Hit: {
+            citation: components["schemas"]["Citation"];
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["HitKind"];
+            layer?: string | null;
+            /** Format: float */
+            score: number;
+            /** @description `confirmed`, `inferred`, `hypothesis` (memories) or `document`. */
+            status: string;
+        };
+        /** @enum {string} */
+        HitKind: "memory" | "chunk";
+        ImportReport: {
+            contexts: number;
+            duplicates: number;
+            entities: number;
+            items: number;
+            relations: number;
+            skipped: number;
+            sources: number;
+        };
+        Inbox: {
+            items: components["schemas"]["Notification"][];
+            /**
+             * Format: int64
+             * @description Approvals waiting for the user (shown with notifications).
+             */
+            pending_approvals: number;
+            /** Format: int64 */
+            unread: number;
+        };
+        InboxCount: {
+            /** Format: int64 */
+            pending_approvals: number;
+            /** Format: int64 */
+            unread: number;
+        };
+        InstanceDiscovery: {
+            /**
+             * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
+             *     `public_key` (Ed25519, Base64url), `fingerprint` and `issued_at`.
+             */
+            document: string;
+            /** @description Ed25519 signature of `document`'s UTF-8 bytes, Base64url. */
+            signature: string;
+        };
+        Invitation: {
+            /** Format: date-time */
+            created_at: string;
+            email: string;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            invited_by_name?: string | null;
+            /** @description `admin`, `member` or `viewer` in the workspace. */
+            role: string;
+            /** Format: uuid */
+            workspace_id?: string | null;
+            workspace_name?: string | null;
+        };
+        InvitationPreview: {
+            /** @description Sign in to accept instead of creating an account. */
+            account_exists: boolean;
+            email: string;
+            /** Format: date-time */
+            expires_at: string;
+            invited_by_name: string;
+            role: string;
+            workspace_name?: string | null;
+        };
+        InvitationToken: {
+            token: string;
+        };
+        Label: {
+            color: string;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int64 */
+            tasks: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        LabelFields: {
+            color?: string | null;
+            name?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        Link: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["LinkKind"];
+            /** Format: uuid */
+            target_id?: string | null;
+            title: string;
+            url?: string | null;
+        };
+        /** @enum {string} */
+        LinkKind: "run" | "memory" | "source" | "person" | "context" | "url";
+        LinkRequest: {
+            kind: components["schemas"]["LinkKind"];
+            /**
+             * Format: uuid
+             * @description For every kind but `url`.
+             */
+            target_id?: string | null;
+            /** @description Default: the target's title. */
+            title?: string | null;
+            /** @description For `url`: http(s) only. */
+            url?: string | null;
+        };
+        ListFields: {
+            archived?: boolean | null;
+            color?: string | null;
+            description?: string | null;
+            kind?: components["schemas"]["ListKind"] | null;
+            name?: string | null;
+            /** Format: double */
+            position?: number | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        /** @enum {string} */
+        ListKind: "list" | "project";
+        Liveness: {
+            status: string;
+        };
+        LoginRequest: {
+            /** @description `web` (cookie session) or `mobile`/`extension`/`cli` (bearer token returned in the body). */
+            client?: string | null;
+            email: string;
+            password: string;
+        };
+        LoginResponse: {
+            /** @description With `second_factor_required`: send it back to `/auth/login/second-factor` within 5 minutes. */
+            challenge?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /**
+             * @description Non-web clients: single-use token for `/auth/refresh` once the access token (`token`, valid
+             *     until `expires_at`, 15 minutes) ends. Keep it in the platform's secure storage.
+             */
+            refresh_token?: string | null;
+            /** @description `authenticated` or `second_factor_required`. */
+            status: string;
+            /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
+            token?: string | null;
+        };
+        MarkReadRequest: {
+            /** @description Omit to mark everything read. */
+            ids?: string[] | null;
+        };
+        MarkedRead: {
+            /** Format: int64 */
+            updated: number;
+        };
+        MeDto: {
+            agent?: components["schemas"]["AgentDto"] | null;
+            /** @description An administrator paused every agent on this instance. */
+            instance_halted: boolean;
+            user: components["schemas"]["UserDto"];
+            workspaces: components["schemas"]["WorkspaceDto"][];
+        };
+        MemoryItem: {
+            /** @description `user`, `agent`, `document` or `import`. */
+            author: string;
+            /** Format: uuid */
+            chunk_id?: string | null;
+            /** Format: float */
+            confidence: number;
+            /** Format: uuid */
+            conflicts_with?: string | null;
+            content: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            fact_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: float */
+            importance: number;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description `profile`, `episodic`, `semantic` or `procedural`. */
+            layer: string;
+            /** Format: int32 */
+            mentions: number;
+            /** Format: uuid */
+            message_id?: string | null;
+            /** Format: date-time */
+            observed_at: string;
+            /** @description The caller owns it (otherwise it is shared with them, read-only). */
+            owned: boolean;
+            /** Format: uuid */
+            previous_id?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** @description `normal`, `personal` or `sensitive`. */
+            sensitivity: string;
+            shared: boolean;
+            /** Format: uuid */
+            source_id?: string | null;
+            /** @description `confirmed`, `inferred` or `hypothesis`. */
+            status: string;
+            /** Format: uuid */
+            subject_id?: string | null;
+            /** Format: date-time */
+            superseded_at?: string | null;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
+            /** Format: int32 */
+            version: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        MemoryStatus: {
+            /** Format: int64 */
+            contexts: number;
+            /** Format: int64 */
+            items: number;
+            /** Format: int64 */
+            people: number;
+            /** @description Nothing new is remembered; messages are deleted after a day. */
+            private_mode: boolean;
+            /** @description `hybrid` (words and meaning) or `lexical` (words only). */
+            search: string;
+            /** Format: int64 */
+            sources: number;
+            /**
+             * Format: int64
+             * @description Contradictions and hypotheses waiting for the user.
+             */
+            to_review: number;
+        };
+        MergeContextRequest: {
+            /**
+             * Format: uuid
+             * @description The context that receives this one's messages and memories.
+             */
+            into: string;
+        };
+        MergePersonRequest: {
+            /**
+             * Format: uuid
+             * @description The card merged into this one, then removed.
+             */
+            drop: string;
+        };
+        MessageDto: {
+            /** @description Attached files (ids in Files), in order. */
+            attachments: string[];
+            content: string;
+            /**
+             * Format: uuid
+             * @description The context (topic) it belongs to.
+             */
+            context_id?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Written in private mode: deleted after a day, never remembered. */
+            ephemeral: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `user`, `agent` or `system`. */
+            role: string;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        MessageRef: {
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            excerpt: string;
+            /** Format: uuid */
+            id: string;
+            role: string;
+        };
+        /** @enum {string} */
+        MigrationAction: "switch" | "retry" | "cancel" | "rollback" | "delete_source";
+        MigrationActionRequest: {
+            action: components["schemas"]["MigrationAction"];
+        };
+        ModelDto: {
+            /** Format: int64 */
+            context_window?: number | null;
+            display_name?: string | null;
+            id: string;
+        };
+        ModelProfilesDto: {
+            /** @description The profile used now. */
+            effective: string;
+            /** @description The user's own choice (`economical`, `balanced`, `performance`, `local_private`); null follows the workspace. */
+            profile?: string | null;
+            /** @description The user's and their workspaces' ordered models per profile. */
+            routes: components["schemas"]["RouteDto"][];
+        };
+        NewBudgetRequest: {
+            /** Format: int32 */
+            alert_percent?: number | null;
+            hard_stop?: boolean | null;
+            /** Format: int64 */
+            limit_micros?: number | null;
+            /** Format: int64 */
+            limit_tokens?: number | null;
+            period: string;
+            scope: string;
+            /**
+             * Format: uuid
+             * @description Administrators only: put a limit on another user.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        NewDevicePairing: {
+            /** @description One-time code (10 minutes), for typing by hand. */
+            code: string;
+            /** @description The instance fingerprint the device must see before it trusts the server. */
+            fingerprint: string;
+            /** @description `bragnan://pair?url=…&code=…&fp=…`, for the QR code. */
+            link: string;
+            pairing: components["schemas"]["DevicePairing"];
+            /** @description This instance's public URL. */
+            url: string;
+        };
+        NewFileLink: {
+            /**
+             * Format: int64
+             * @description 1 to 2160 hours (90 days).
+             */
+            expires_in_hours: number;
+            /**
+             * Format: int32
+             * @description 1 to 10000; unlimited when absent.
+             */
+            max_downloads?: number | null;
+        };
+        NewFolder: {
+            name: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        NewInvitation: {
+            invitation: components["schemas"]["Invitation"];
+            /** @description Send this link to the person. It works once, for 7 days. */
+            link: string;
+        };
+        NewPriceRequest: {
+            /**
+             * Format: int64
+             * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
+             */
+            cache_write_per_mtok?: number | null;
+            /** Format: int64 */
+            cached_input_per_mtok?: number | null;
+            /**
+             * Format: date-time
+             * @description Defaults to now. A later price replaces an earlier one from its date on.
+             */
+            effective_from?: string | null;
+            /** Format: int64 */
+            input_per_mtok: number;
+            model: string;
+            note?: string | null;
+            /** Format: int64 */
+            output_per_mtok: number;
+            /** Format: uuid */
+            provider_id: string;
+        };
+        NewS3Backend: {
+            access_key: string;
+            /** @description Allow a private-network endpoint (e.g. MinIO on the LAN). */
+            allow_private?: boolean;
+            bucket: string;
+            /** @description e.g. `https://s3.eu-west-3.amazonaws.com` or `https://<account>.r2.cloudflarestorage.com`. */
+            endpoint: string;
+            label: string;
+            path_style?: boolean;
+            prefix?: string;
+            region: string;
+            secret_key: string;
+        };
+        Node: {
+            /** Format: uuid */
+            id: string;
+            /** @description An entity kind, `context` or `document`. */
+            kind: string;
+            label: string;
+            /**
+             * Format: int64
+             * @description Importance for sizing: mentions, messages or chunks.
+             */
+            weight: number;
+        };
+        NoteRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            shared?: boolean;
+            /** @description Markdown. */
+            text: string;
+            title?: string | null;
+        };
+        Notification: {
+            body?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            group_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            priority: components["schemas"]["Priority"];
+            /** Format: date-time */
+            read_at?: string | null;
+            subject: Record<string, never>;
+            title: string;
+        };
+        /** @description Overrides for one kind; a missing value means "on". */
+        NotificationKindChannels: {
+            email?: boolean | null;
+            push?: boolean | null;
+        };
+        NotificationSettings: {
+            /** @description Normal notifications go to one email a day instead of one email each. */
+            digest_enabled: boolean;
+            /**
+             * Format: int32
+             * @description Local hour of the digest email.
+             */
+            digest_hour: number;
+            email_enabled: boolean;
+            kinds?: {
+                [key: string]: components["schemas"]["NotificationKindChannels"];
+            };
+            push_enabled: boolean;
+            /** @description High-priority notifications still arrive during quiet hours. */
+            quiet_allow_urgent: boolean;
+            /** Format: int32 */
+            quiet_end?: number | null;
+            /**
+             * Format: int32
+             * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
+             */
+            quiet_start?: number | null;
+        };
+        NotificationSettingsView: {
+            available: components["schemas"]["ChannelAvailability"];
+            /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
+            push_public_key: string;
+            settings: components["schemas"]["NotificationSettings"];
+        };
+        PairedDevice: {
+            /** Format: date-time */
+            expires_at: string;
+            /** @description Pin this: later discovery documents must be signed by the same key. */
+            fingerprint: string;
+            /** Format: uuid */
+            instance_id: string;
+            /** @description `mobile`, `extension` or `cli`. */
+            kind: string;
+            /** @description Single-use refresh token for `/auth/refresh`; keep it in secure storage. */
+            refresh_token: string;
+            /** @description Access token (15 minutes). */
+            token: string;
+        };
+        Person: components["schemas"]["PersonRow"] & {
+            /**
+             * Format: int32
+             * @description Computed for today; `None` without a birth year.
+             */
+            age?: number | null;
+            /**
+             * Format: date
+             * @description Next birthday (today included); `None` without day and month.
+             */
+            next_birthday?: string | null;
+        };
+        PersonRequest: {
+            birthday?: components["schemas"]["BirthdayDto"] | null;
+            first_name?: string | null;
+            last_name?: string | null;
+            /** @description Required when creating. */
+            name?: string | null;
+            nickname?: string | null;
+            notes?: string | null;
+            relationship?: string | null;
+            /** @description Remind the user before this person's birthday. */
+            remind_birthday?: boolean | null;
+        };
+        PersonRow: {
+            aliases: string[];
+            /** Format: int32 */
+            birth_day?: number | null;
+            /** Format: int32 */
+            birth_month?: number | null;
+            /** Format: int32 */
+            birth_year?: number | null;
+            /** Format: uuid */
+            entity_id: string;
+            field_status: Record<string, never>;
+            first_name?: string | null;
+            /** Format: date-time */
+            last_contact_at?: string | null;
+            last_name?: string | null;
+            /** Format: int64 */
+            mentions: number;
+            name: string;
+            nickname?: string | null;
+            notes?: string | null;
+            owned: boolean;
+            relationship?: string | null;
+            remind_birthday: boolean;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        PriceDto: {
+            /**
+             * Format: int64
+             * @description Writing to the provider's prompt cache, when billed apart (null: as normal input).
+             */
+            cache_write_per_mtok?: number | null;
+            /** Format: int64 */
+            cached_input_per_mtok?: number | null;
+            currency: string;
+            /** Format: date-time */
+            effective_from: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description Millionths of the currency unit per million tokens.
+             */
+            input_per_mtok: number;
+            model: string;
+            note?: string | null;
+            /** Format: int64 */
+            output_per_mtok: number;
+            /** Format: uuid */
+            provider_id: string;
+        };
+        /** @enum {string} */
+        Priority: "low" | "normal" | "high";
+        PrivateModeRequest: {
+            on: boolean;
+        };
+        Problem: {
+            /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
+            code: string;
+            fields?: components["schemas"]["ProblemField"][];
+            /** Format: int32 */
+            status: number;
+            title: string;
+            /** @description URI identifying the problem type. */
+            type: string;
+        };
+        ProblemField: {
+            code: string;
+            field: string;
+        };
+        /** @description "Why does the agent know this?" */
+        Provenance: {
+            chunk?: components["schemas"]["ChunkRef"] | null;
+            conflicts_with?: components["schemas"]["MemoryItem"] | null;
+            entities: components["schemas"]["Entity"][];
+            item: components["schemas"]["MemoryItem"];
+            message?: components["schemas"]["MessageRef"] | null;
+            source?: components["schemas"]["SourceRef"] | null;
+            versions: components["schemas"]["MemoryItem"][];
+        };
+        ProviderDto: {
+            allow_private: boolean;
+            base_url?: string | null;
+            default_model?: string | null;
+            /** @description Whether the caller may edit or delete it. */
+            editable: boolean;
+            enabled: boolean;
+            has_key: boolean;
+            /** Format: uuid */
+            id: string;
+            is_default: boolean;
+            /** @description Last characters of the API key, to recognize it. The key itself is never returned. */
+            key_hint?: string | null;
+            kind: string;
+            label: string;
+            /** @description Models from the last successful connection test. */
+            models: components["schemas"]["ModelDto"][];
+            /** Format: date-time */
+            models_fetched_at?: string | null;
+            /** @description Shared with every user of the instance (managed by administrators). */
+            shared: boolean;
+        };
+        /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
+        PushDevice: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            label?: string | null;
+            /** Format: date-time */
+            last_success_at?: string | null;
+            service: string;
+        };
+        PushForget: {
+            endpoint: string;
+        };
+        PushSubscribe: {
+            /** @description `PushSubscription.getKey("auth")`, base64url. */
+            auth: string;
+            /** @description `PushSubscription.endpoint` (HTTPS). */
+            endpoint: string;
+            /** @description A name for this browser, e.g. "Firefox on Linux". */
+            label?: string | null;
+            /** @description `PushSubscription.getKey("p256dh")`, base64url. */
+            p256dh: string;
+        };
+        PushSubscribed: {
+            /** Format: uuid */
+            id: string;
+        };
+        Readiness: {
+            database: string;
+            migrations: string;
+            status: string;
+        };
+        RecoveryCodes: {
+            /** @description Shown once. Each works once in place of a code. */
+            codes: string[];
+        };
+        RedeemPairing: {
+            code: string;
+            /** @description How the device calls itself (e.g. "Ada's phone"). */
+            device_name?: string | null;
+        };
+        RefreshRequest: {
+            refresh_token: string;
+        };
+        RelateRequest: {
+            /** Format: uuid */
+            from_id: string;
+            /** @description e.g. `works_at`, `sister_of`, `part_of`. */
+            kind: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        Relation: {
+            /** Format: float */
+            confidence: number;
+            /** Format: uuid */
+            from_id: string;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: uuid */
+            memory_id?: string | null;
+            status: string;
+            /** Format: uuid */
+            to_id: string;
+        };
+        Remembered: {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "created";
+        } | {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "duplicate";
+        } | {
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "superseded";
+            /** Format: uuid */
+            previous_id: string;
+        } | {
+            /** Format: uuid */
+            existing_id: string;
+            item: components["schemas"]["MemoryItem"];
+            /** @enum {string} */
+            outcome: "conflict";
+        } | {
+            /** @enum {string} */
+            outcome: "forgotten";
+        } | {
+            /** @enum {string} */
+            outcome: "private";
+        };
+        Reminder: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            remind_at: string;
+            /** Format: date-time */
+            sent_at?: string | null;
+        };
+        ReminderRequest: {
+            /** @description RFC 3339. */
+            remind_at: string;
+        };
+        ResolveRequest: {
+            /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
+            keep_new: boolean;
+        };
+        RouteDto: {
+            /** @description The profile's light model for simple, read-only requests (position 0). */
+            light: boolean;
+            model: string;
+            /** Format: int32 */
+            position: number;
+            profile: string;
+            /** Format: uuid */
+            provider_id: string;
+            /**
+             * Format: uuid
+             * @description Set for a workspace's shared routes; absent for the user's own.
+             */
+            workspace_id?: string | null;
+        };
+        RouteModel: {
+            model: string;
+            /** Format: uuid */
+            provider_id: string;
+        };
+        RunDto: {
+            cancel_requested: boolean;
+            /**
+             * Format: uuid
+             * @description The context (topic) the run works in.
+             */
+            context_id?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: int64
+             * @description Cost in millionths of the instance currency unit.
+             */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            error_code?: string | null;
+            error_message?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description Sequence number of the latest event (resume cursor).
+             */
+            last_seq: number;
+            model?: string | null;
+            /**
+             * Format: uuid
+             * @description Helper runs (delegation) point to the run that started them.
+             */
+            parent_run_id?: string | null;
+            /** @description The user asked to pause; the run stops at its next checkpoint. */
+            pause_requested: boolean;
+            /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
+            plan?: unknown;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
+            status: string;
+            /** @description Why the loop stopped early (`max_turns`, `max_tool_calls`, `repeated_call`, `failures`, `budget`). */
+            stop_reason?: string | null;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+        };
+        RunEventDto: {
+            /** Format: date-time */
+            created_at: string;
+            payload: unknown;
+            /** Format: int64 */
+            seq: number;
+            /** Format: uuid */
+            step_id?: string | null;
+            /** @description `run.status`, `step.created`, `step.updated`, `message.created` or `usage`. */
+            type: string;
+        };
+        SearchRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** @description Search documents (default true). */
+            documents?: boolean | null;
+            /** @description 1–50, default 12. */
+            limit?: number | null;
+            /** @description Search memories (default true). */
+            memories?: boolean | null;
+            query: string;
+        };
+        SearchResult: {
+            hits: components["schemas"]["Hit"][];
+            /** @description `hybrid` (words and meaning) or `lexical` (words only). */
+            strategy: string;
+        };
+        SecondFactorRequest: {
+            /** @description From the login answer. */
+            challenge: string;
+            /** @description The 6-digit code from the authenticator app. */
+            code?: string | null;
+            /** @description Or one of the recovery codes (each works once). */
+            recovery_code?: string | null;
+        };
+        SessionDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description `true` for the session making this request. */
+            current: boolean;
+            device_name?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: date-time */
+            last_seen_at: string;
+            user_agent?: string | null;
+        };
+        SetPaused: {
+            paused: boolean;
+        };
+        SetProfileRequest: {
+            /** @description Null follows the workspace's profile. */
+            profile?: string | null;
+        };
+        SetRoutesRequest: {
+            light?: components["schemas"]["RouteModel"] | null;
+            /** @description Ordered: the first is used, the next ones are fallbacks (at most 5). Empty clears the profile. */
+            models: components["schemas"]["RouteModel"][];
+            /**
+             * Format: uuid
+             * @description Set the workspace's shared routes instead of your own (workspace owners and admins).
+             */
+            workspace_id?: string | null;
+        };
+        SetToolPolicyRequest: {
+            /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
+            decision: string;
+        };
+        SetupStatus: {
+            /** @description `false` until the first administrator has been created. */
+            initialized: boolean;
+        };
+        ShareRequest: {
+            shared: boolean;
+        };
+        SignedUrl: {
+            /** Format: date-time */
+            expires_at: string;
+            /** @description Relative to the instance; valid for five minutes. */
+            url: string;
+        };
+        SignedUrlRequest: {
+            download?: boolean;
+            /** Format: int32 */
+            version?: number | null;
+        };
+        Source: {
+            /** Format: int64 */
+            bytes: number;
+            /** Format: int64 */
+            chunks: number;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            error?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            indexed_at?: string | null;
+            kind: string;
+            /** Format: int64 */
+            memories: number;
+            metadata: Record<string, never>;
+            mime: string;
+            origin?: string | null;
+            owned: boolean;
+            shared: boolean;
+            status: string;
+            title: string;
+            /** Format: int32 */
+            version: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        SourceRef: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            origin?: string | null;
+            title: string;
+        };
+        SplitContextRequest: {
+            /** @description Messages moved to the new context. */
+            message_ids: string[];
+            title: string;
+        };
+        /** @enum {string} */
+        Status: "todo" | "in_progress" | "done" | "cancelled";
+        SteerRequest: {
+            /** @description Extra instruction for the running agent, read at its next step. */
+            text: string;
+        };
+        /** @description A backend as administrators see it: never its credentials. */
+        StorageBackend: {
+            allow_private: boolean;
+            /** Format: int64 */
+            bytes: number;
+            config: Record<string, never>;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            is_active: boolean;
+            /** @description Last characters of the access key. */
+            key_hint?: string | null;
+            kind: components["schemas"]["StorageBackendKind"];
+            label: string;
+            /** Format: date-time */
+            last_test_at?: string | null;
+            last_test_error?: string | null;
+            last_test_ok?: boolean | null;
+            /**
+             * Format: int64
+             * @description File versions stored there, and their total size.
+             */
+            objects: number;
+        };
+        /** @enum {string} */
+        StorageBackendKind: "local" | "s3";
+        StorageMigration: {
+            /** Format: int64 */
+            copied_bytes: number;
+            /** Format: int32 */
+            copied_objects: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            /** Format: int32 */
+            failed_objects: number;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            last_error?: string | null;
+            /** Format: uuid */
+            source_id: string;
+            status: components["schemas"]["StorageMigrationStatus"];
+            /** Format: date-time */
+            switched_at?: string | null;
+            /** Format: uuid */
+            target_id: string;
+            /** Format: int64 */
+            total_bytes: number;
+            /** Format: int32 */
+            total_objects: number;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        StorageMigrationPreview: {
+            /** Format: int64 */
+            bytes: number;
+            /**
+             * Format: int64
+             * @description Versions stored on the source.
+             */
+            objects: number;
+        };
+        StorageMigrationRequest: {
+            /** Format: uuid */
+            source_id: string;
+            /** Format: uuid */
+            target_id: string;
+        };
+        /** @enum {string} */
+        StorageMigrationStatus: "copying" | "ready" | "switched" | "failed" | "cancelled" | "rolled_back" | "source_deleted";
+        StorageUsage: {
+            /**
+             * Format: int64
+             * @description Bytes in the caller's trash (freed when it is emptied).
+             */
+            in_trash: number;
+            /**
+             * Format: int64
+             * @description `None`: unlimited.
+             */
+            quota?: number | null;
+            /**
+             * Format: int64
+             * @description Bytes of every version the caller uploaded (trash included).
+             */
+            used: number;
+        };
+        TaskDetail: components["schemas"]["TaskRow"] & {
+            /** @description Tasks waiting for this one. */
+            blocking: components["schemas"]["TaskRef"][];
+            /** @description Tasks this one waits for. */
+            depends_on: components["schemas"]["TaskRef"][];
+            link_list: components["schemas"]["Link"][];
+            parent?: components["schemas"]["TaskRef"] | null;
+            /** @description The caller's reminders. */
+            reminders: components["schemas"]["Reminder"][];
+            subtasks: components["schemas"]["TaskRow"][];
+        };
+        TaskEvent: {
+            actor_name?: string | null;
+            /** Format: uuid */
+            actor_user_id?: string | null;
+            by_agent: boolean;
+            /** Format: date-time */
+            created_at: string;
+            data: Record<string, never>;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        TaskList: {
+            /** Format: date-time */
+            archived_at?: string | null;
+            can_edit: boolean;
+            color: string;
+            description?: string | null;
+            /** Format: int64 */
+            done_tasks: number;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ListKind"];
+            name: string;
+            /** Format: int64 */
+            open_tasks: number;
+            /** Format: double */
+            position: number;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        TaskRef: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["Status"];
+            title: string;
+        };
+        TaskRequest: {
+            assignee_agent?: boolean | null;
+            /** Format: uuid */
+            assignee_user_id?: string | null;
+            /** @description `YYYY-MM-DD` (all day, in the user's time zone) or RFC 3339; `null` removes it. */
+            due?: string | null;
+            label_ids?: string[] | null;
+            /** Format: uuid */
+            list_id?: string | null;
+            /** @description `false` accepts a task the agent proposed. */
+            needs_review?: boolean | null;
+            notes?: string | null;
+            /** Format: uuid */
+            parent_id?: string | null;
+            /** Format: double */
+            position?: number | null;
+            /**
+             * Format: int32
+             * @description 0 none … 4 urgent.
+             */
+            priority?: number | null;
+            /** Format: int32 */
+            progress?: number | null;
+            status?: components["schemas"]["Status"] | null;
+            /** @description Required when creating. */
+            title?: string | null;
+            /**
+             * Format: uuid
+             * @description When creating: the workspace (default: the personal one, or the list's).
+             */
+            workspace_id?: string | null;
+        };
+        TaskRow: {
+            assignee_agent: boolean;
+            /** Format: uuid */
+            assignee_user_id?: string | null;
+            /** @description Waits for at least one unfinished task. */
+            blocked: boolean;
+            can_edit: boolean;
+            /** Format: date-time */
+            completed_at?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            created_by?: string | null;
+            created_by_agent: boolean;
+            /** Format: uuid */
+            created_run_id?: string | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            due_has_time: boolean;
+            /** @description The caller has a pending reminder on it. */
+            has_reminder: boolean;
+            /** Format: uuid */
+            id: string;
+            label_ids: string[];
+            /** Format: int64 */
+            links: number;
+            /** Format: uuid */
+            list_id?: string | null;
+            needs_review: boolean;
+            notes?: string | null;
+            /** Format: uuid */
+            parent_id?: string | null;
+            /** Format: double */
+            position: number;
+            /**
+             * Format: int32
+             * @description 0 none, 1 low, 2 medium, 3 high, 4 urgent.
+             */
+            priority: number;
+            /** Format: int32 */
+            progress: number;
+            status: components["schemas"]["Status"];
+            /** Format: int64 */
+            subtasks_done: number;
+            /** Format: int64 */
+            subtasks_total: number;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        TestSent: {
+            /**
+             * Format: uuid
+             * @description `None` when a test was already sent this minute.
+             */
+            id?: string | null;
+        };
+        ToolDto: {
+            /** @description False for critical tools: they ask every time. */
+            can_allow: boolean;
+            description: string;
+            /** @description `read`, `write` or `external`. */
+            effect: string;
+            /** @description What happens on the next call: `allow`, `ask` or `deny`. */
+            effective: string;
+            name: string;
+            /** @description `low`, `sensitive` or `critical`. */
+            risk: string;
+            /** @description The user's rule, if any: `allow`, `ask` or `deny`. */
+            rule?: string | null;
+            /** Format: date-time */
+            rule_expires_at?: string | null;
+            /** @description `user` (set in Settings) or `approval` (remembered from an answer). */
+            rule_origin?: string | null;
+            title: string;
+        };
+        ToolsDto: {
+            /** @description The user's kill switch is on: the agent does nothing until it is turned off. */
+            halted: boolean;
+            /** @description An administrator paused every agent on this instance. */
+            instance_halted: boolean;
+            tools: components["schemas"]["ToolDto"][];
+        };
+        TwoFactorConfirmRequest: {
+            code: string;
+        };
+        TwoFactorProofRequest: {
+            code?: string | null;
+            password: string;
+            recovery_code?: string | null;
+        };
+        TwoFactorSetup: {
+            /** @description Base32 key, to type into the authenticator by hand. */
+            secret: string;
+            /** @description `otpauth://` URI, for the QR code. */
+            uri: string;
+        };
+        TwoFactorSetupRequest: {
+            password: string;
+        };
+        TwoFactorStatus: {
+            enabled: boolean;
+            /** Format: date-time */
+            enabled_at?: string | null;
+            /** Format: int64 */
+            recovery_codes_left: number;
+        };
+        UpdateContextRequest: {
+            archived?: boolean | null;
+            kind?: string | null;
+            /** @description Keep this conversation's messages in this context. */
+            pinned?: boolean | null;
+            summary?: string | null;
+            title?: string | null;
+        };
+        UpdateEntityRequest: {
+            aliases?: string[] | null;
+            description?: string | null;
+            name?: string | null;
+            shared?: boolean | null;
+        };
+        UpdateItemRequest: {
+            /** @description A new text creates a new version (the old one stays as history). */
+            content?: string | null;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: float */
+            importance?: number | null;
+            layer?: string | null;
+            sensitivity?: string | null;
+            shared?: boolean | null;
+            /** Format: date-time */
+            valid_from?: string | null;
+            /** Format: date-time */
+            valid_to?: string | null;
+        };
+        UpdateMeRequest: {
+            agent_name?: string | null;
+            display_name?: string | null;
+            locale?: string | null;
+            onboarding_done?: boolean | null;
+            theme?: string | null;
+            timezone?: string | null;
+        };
+        UpdateMember: {
+            /** @description `owner`, `admin`, `member` or `viewer`. */
+            role: string;
+        };
+        UpdateProviderRequest: {
+            /** @description Write-only; replaces the stored key. */
+            api_key?: string | null;
+            base_url?: string | null;
+            default_model?: string | null;
+            enabled?: boolean | null;
+            is_default?: boolean | null;
+            label?: string | null;
+        };
+        UpdateVaultItem: {
+            /** Format: date-time */
+            expires_at?: string | null;
+            /**
+             * @description Fields to change: a value replaces the stored one, an empty string removes it, absent
+             *     keys stay as they are.
+             */
+            fields?: {
+                [key: string]: string;
+            } | null;
+            name?: string | null;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            tags?: string[] | null;
+            url?: string | null;
+        };
+        UsageDayDto: {
+            /** Format: int64 */
+            cached_tokens: number;
+            /** Format: int64 */
+            calls: number;
+            /**
+             * Format: int64
+             * @description Known costs only; see `unpriced_calls`.
+             */
+            cost_micros: number;
+            /** Format: date */
+            day: string;
+            /**
+             * Format: int64
+             * @description Calls whose tokens were estimated because the provider reported none.
+             */
+            estimated_calls: number;
+            model: string;
+            /** Format: int64 */
+            reasoning_tokens: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /**
+             * Format: int64
+             * @description Calls without a known price (cost unknown, not zero).
+             */
+            unpriced_calls: number;
+        };
+        UserDto: {
+            display_name: string;
+            email: string;
+            /** Format: uuid */
+            id: string;
+            is_instance_admin: boolean;
+            locale: string;
+            mfa_enabled: boolean;
+            onboarding_done: boolean;
+            theme: string;
+            timezone: string;
+        };
+        VaultAccess: {
+            /** @description `vault.create`, `vault.reveal`, `vault.update`, `vault.update_fields`, `vault.share`, `vault.unshare`. */
+            action: string;
+            actor_name?: string | null;
+            /** @description `user`, `agent` or `system`. */
+            actor_type: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description For reveals: `user.reveal`, `user.copy`, `user.totp`, or what used it (`provider.call`, …). */
+            reason?: string | null;
+        };
+        VaultCode: {
+            code: string;
+            /** Format: int64 */
+            period: number;
+            /**
+             * Format: int64
+             * @description Seconds the code stays valid.
+             */
+            remaining: number;
+        };
+        VaultExportRequest: {
+            /** @description `bitwarden_json` or `csv` (Bitwarden CSV columns). */
+            format: string;
+            /** @description The account password, to confirm. */
+            password: string;
+        };
+        VaultFields: {
+            fields: {
+                [key: string]: string;
+            };
+        };
+        VaultImportFile: {
+            /** @description The export file, Base64-encoded (10 MiB at most). */
+            data: string;
+            /**
+             * @description `bitwarden_json`, `bitwarden_csv`, `1password_1pux`, `1password_csv`, `protonpass_json`,
+             *     `protonpass_csv` or `lastpass_csv`; detected when absent.
+             */
+            format?: string | null;
+        };
+        VaultImportItem: {
+            /**
+             * Format: uuid
+             * @description Already in the vault.
+             */
+            duplicate_of?: string | null;
+            has_password: boolean;
+            has_totp: boolean;
+            index: number;
+            kind: string;
+            name: string;
+            /** @description Fixes made while reading: `totp_dropped`. */
+            notes: string[];
+            /** @description Earlier in the same file. */
+            repeated: boolean;
+            tags: string[];
+            url?: string | null;
+            username?: string | null;
+        };
+        VaultImportPreview: {
+            format: string;
+            items: components["schemas"]["VaultImportItem"][];
+            /** @description Entries left out (cards, identities, empty entries…). */
+            skipped: number;
+        };
+        VaultImportRequest: components["schemas"]["VaultImportFile"] & {
+            /** @description Indexes from the preview to import. */
+            indices: number[];
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        VaultImportResult: {
+            created: number;
+        };
+        VaultItem: {
+            /** Format: date-time */
+            created_at: string;
+            expired: boolean;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /** @description Has a one-time code key. */
+            has_totp: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`. */
+            kind: string;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description Managed by Models or Connections: listed only, never revealed or edited here. */
+            managed: boolean;
+            name: string;
+            owner_name?: string | null;
+            /** Format: date-time */
+            rotate_after?: string | null;
+            /** @description `rotate_after` is past or within 14 days. */
+            rotation_due: boolean;
+            /** @description Owned by someone else and shared with the caller (read and reveal only). */
+            shared_with_me: boolean;
+            /**
+             * Format: int64
+             * @description How many people the caller shared it with.
+             */
+            shares: number;
+            tags: string[];
+            /** Format: date-time */
+            updated_at: string;
+            /** @description Site address, without credentials or query. */
+            url?: string | null;
+            /** Format: uuid */
+            workspace_id: string;
+        };
+        VaultItemDetail: {
+            /** @description Members of its workspace it could be shared with (owner only). */
+            candidates: components["schemas"]["VaultMember"][];
+            /** @description Latest accesses, newest first: all of them for the owner, the caller's own otherwise. */
+            history: components["schemas"]["VaultAccess"][];
+            item: components["schemas"]["VaultItem"];
+            /** @description People it is shared with (owner only). */
+            shares: components["schemas"]["VaultShare"][];
+        };
+        VaultMember: {
+            display_name: string;
+            /** Format: uuid */
+            user_id: string;
+        };
+        VaultRevealRequest: {
+            /** @description `reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history. */
+            purpose: string;
+        };
+        VaultShare: {
+            /** Format: date-time */
+            created_at: string;
+            display_name: string;
+            /** Format: uuid */
+            user_id: string;
+        };
+        VaultShareRequest: {
+            /** Format: uuid */
+            user_id: string;
+        };
+        WebhookAccepted: {
+            accepted: boolean;
+        };
+        WebhookSecret: {
+            /** @description Shown once: store it in the sending system. Rotating it invalidates the previous one. */
+            secret: string;
+            /** @description Where to POST, signed with the secret. */
+            url: string;
+        };
+        WorkspaceDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description `personal`, `family` or `team`. */
+            kind: string;
+            name: string;
+            /** @description `owner`, `admin`, `member` or `viewer`. */
+            role: string;
+        };
+        WorkspaceMember: {
+            display_name: string;
+            email: string;
+            /** Format: date-time */
+            joined_at: string;
+            role: string;
+            /** Format: uuid */
+            user_id: string;
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  discovery: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["InstanceDiscovery"];
-        };
-      };
-    };
-  };
-  listActivity: {
-    parameters: {
-      query?: {
-        filter?: components["schemas"]["ActivityFilter"] | null;
-        /** @description Words of the request or the automation's name. */
-        q?: string | null;
-        /** @description Runs started before this one (paging). */
-        before?: string | null;
-        /** @description 1–100, default 40. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ActivityRun"][];
-        };
-      };
-    };
-  };
-  getActivityGraph: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ActivityGraph"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setInstanceAgentsHalted: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["HaltRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ToolsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setInstanceCurrency: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CurrencyRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BudgetsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getEmbeddingSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["EmbeddingSettingsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setEmbeddingSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["EmbeddingSettingsRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["EmbeddingSettingsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listStorageBackends: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageBackend"][];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  createStorageBackend: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NewS3Backend"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageBackend"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listStorageMigrations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageMigration"][];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  startStorageMigration: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["StorageMigrationRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageMigration"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  previewStorageMigration: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["StorageMigrationRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageMigrationPreview"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  actOnStorageMigration: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MigrationActionRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageMigration"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteStorageBackend: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  activateStorageBackend: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageBackend"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  testStorageBackend: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageBackend"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setAgentHalted: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["HaltRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ToolsDto"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listPendingApprovals: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ApprovalDto"][];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  decideApproval: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DecideApprovalRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ApprovalDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  login: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["LoginRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LoginResponse"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  second_factor: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SecondFactorRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LoginResponse"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  logout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  redeem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RedeemPairing"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PairedDevice"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  refresh: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RefreshRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LoginResponse"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  list_sessions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SessionDto"][];
-        };
-      };
-    };
-  };
-  revoke_session: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listAutomations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Automation"][];
-        };
-      };
-    };
-  };
-  createAutomation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AutomationDefinition"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Automation"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  previewAutomation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AutomationDefinition"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AutomationPreview"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  cancelAutomationRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AutomationRun"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  retryAutomationRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      202: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AutomationRun"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getAutomation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Automation"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateAutomation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AutomationDefinition"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Automation"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteAutomation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setAutomationPaused: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SetPaused"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Automation"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  runAutomationNow: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      202: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AutomationRun"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listAutomationRuns: {
-    parameters: {
-      query?: {
-        /** @description At most 200 (default 50). */
-        limit?: number | null;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AutomationRun"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  rotateAutomationWebhookSecret: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["WebhookSecret"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listBudgets: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BudgetsDto"];
-        };
-      };
-    };
-  };
-  createBudget: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NewBudgetRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BudgetsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteBudget: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BudgetsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateBudget: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BudgetPatchRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BudgetsDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listConversations: {
-    parameters: {
-      query?: {
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConversationDto"][];
-        };
-      };
-    };
-  };
-  listConversationMessages: {
-    parameters: {
-      query?: {
-        limit?: number | null;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MessageDto"][];
-        };
-      };
-    };
-  };
-  listFiles: {
-    parameters: {
-      query?: {
-        /** @description Defaults to the personal workspace. */
-        workspace_id?: string | null;
-        /** @description A folder; the workspace root when absent. */
-        folder_id?: string | null;
-        /** @description Name search across the workspace (ignores the folder). */
-        q?: string | null;
-        tag?: string | null;
-        /** @description Only the caller's favorites, across the workspace. */
-        favorites?: boolean;
-        /** @description The trash instead of live files. */
-        trash?: boolean;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FolderListing"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  revokeFileLink: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listFileRules: {
-    parameters: {
-      query?: {
-        workspace_id?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileRule"][];
-        };
-      };
-    };
-  };
-  createFileRule: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FileRuleInput"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileRule"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  previewFileRule: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FileRuleInput"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileRulePreview"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateFileRule: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FileRuleInput"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileRule"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteFileRule: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  runFileRule: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileRuleRun"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  downloadSignedFile: {
-    parameters: {
-      query: {
-        v: number;
-        exp: number;
-        dl?: number;
-        sig: string;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": number[];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listFileSorting: {
-    parameters: {
-      query?: {
-        workspace_id?: string | null;
-        /** @description Only actions in this state. */
-        status?: components["schemas"]["FileOrganizeStatus"] | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileOrganizeAction"][];
-        };
-      };
-    };
-  };
-  decideFileSorting: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FileSortingDecisionRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileOrganizeAction"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  emptyTrash: {
-    parameters: {
-      query?: {
-        workspace_id?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["EmptiedTrash"];
-        };
-      };
-    };
-  };
-  uploadFile: {
-    parameters: {
-      query: {
-        /** @description The file name (the type is detected from the content). */
-        name: string;
-        workspace_id?: string | null;
-        folder_id?: string | null;
-        /** @description Upload a new version of this file. */
-        replace?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/octet-stream": number[];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-      413: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getStorageUsage: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StorageUsage"];
-        };
-      };
-    };
-  };
-  getFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  trashFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FilePatch"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  downloadFile: {
-    parameters: {
-      query?: {
-        /** @description A version number; the current one by default. */
-        version?: number | null;
-        /** @description Always as an attachment. */
-        download?: boolean;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": number[];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setFileFavorite: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FavoriteRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-    };
-  };
-  deleteFileForever: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listFileLinks: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileLink"][];
-        };
-      };
-    };
-  };
-  createFileLink: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NewFileLink"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CreatedFileLink"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  restoreFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-    };
-  };
-  signFileUrl: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SignedUrlRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SignedUrl"];
-        };
-      };
-    };
-  };
-  listFileVersions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileVersion"][];
-        };
-      };
-    };
-  };
-  deleteFileVersion: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        version: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  restoreFileVersion: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        version: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["FileEntry"];
-        };
-      };
-    };
-  };
-  listFolders: {
-    parameters: {
-      query?: {
-        workspace_id?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Folder"][];
-        };
-      };
-    };
-  };
-  createFolder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NewFolder"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Folder"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  trashFolder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  updateFolder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FolderPatch"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Folder"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  restoreFolder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Folder"];
-        };
-      };
-    };
-  };
-  receiveAutomationWebhook: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Unix seconds, within 5 minutes */
-        "X-Bragnan-Timestamp": string;
-        /** @description v1=<hex HMAC-SHA256 of "{timestamp}.{body}"> */
-        "X-Bragnan-Signature": string;
-      };
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    /** @description Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
-    requestBody: {
-      content: {
-        "text/plain": string;
-      };
-    };
-    responses: {
-      202: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["WebhookAccepted"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      413: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  get_me: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MeDto"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  update_me: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateMeRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MeDto"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  list: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DevicePairing"][];
-        };
-      };
-    };
-  };
-  create: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreatePairing"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["NewDevicePairing"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DevicePairing"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  cancel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  get_status: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TwoFactorStatus"];
-        };
-      };
-    };
-  };
-  confirm: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TwoFactorConfirmRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RecoveryCodes"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  disable: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TwoFactorProofRequest"];
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  regenerate: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TwoFactorProofRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RecoveryCodes"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setup: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TwoFactorSetupRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TwoFactorSetup"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listContexts: {
-    parameters: {
-      query?: {
-        archived?: boolean;
-        /** @description 1–500, default 100. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Context"][];
-        };
-      };
-    };
-  };
-  createContext: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateContextRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Context"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  forgetContext: {
-    parameters: {
-      query?: {
-        /** @description Also delete the conversation messages filed under it. */
-        with_messages?: boolean;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Forgotten"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateContext: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateContextRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Context"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listContextEvents: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ContextEvent"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  mergeContext: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MergeContextRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Context"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listContextMessages: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ContextMessage"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  splitContext: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SplitContextRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Context"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listEntities: {
-    parameters: {
-      query?: {
-        kind?: string | null;
-        q?: string | null;
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Entity"][];
-        };
-      };
-    };
-  };
-  deleteEntity: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateEntity: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateEntityRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Entity"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  exportMemory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Export"];
-        };
-      };
-    };
-  };
-  forgetEverything: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ForgetEverythingRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Forgotten"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getMemoryGraph: {
-    parameters: {
-      query?: {
-        /** @description Local view around this node. */
-        center?: string | null;
-        /** @description Steps from the center (1–3, default 2). */
-        depth?: number | null;
-        /** @description Comma-separated node kinds. */
-        kinds?: string | null;
-        /** @description 10–500 nodes, default 150. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Graph"];
-        };
-      };
-    };
-  };
-  importMemory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Export"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ImportReport"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listMemoryItems: {
-    parameters: {
-      query?: {
-        /** @description `profile`, `episodic`, `semantic` or `procedural`. */
-        layer?: string | null;
-        /** @description `confirmed`, `inferred` or `hypothesis`. */
-        status?: string | null;
-        context_id?: string | null;
-        /** @description Items about this entity. */
-        subject_id?: string | null;
-        /** @description Only contradictions and hypotheses waiting for a decision. */
-        review?: boolean;
-        /** @description Items updated before this instant (RFC 3339), for the next page. */
-        before?: string | null;
-        /** @description 1–200, default 50. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryItem"][];
-        };
-      };
-    };
-  };
-  createMemoryItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateItemRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Remembered"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  forgetMemoryItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Forgotten"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateMemoryItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateItemRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryItem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  confirmMemoryItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryItem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getMemoryProvenance: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Provenance"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  resolveMemoryConflict: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ResolveRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryItem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listMemoryVersions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryItem"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setPrivateMode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PrivateModeRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryStatus"];
-        };
-      };
-    };
-  };
-  createRelation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RelateRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Relation"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteRelation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  searchMemory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SearchRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SearchResult"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listSources: {
-    parameters: {
-      query?: {
-        context_id?: string | null;
-        /** @description 1–500, default 100. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Source"][];
-        };
-      };
-    };
-  };
-  addNote: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NoteRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AddedSource"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  uploadSource: {
-    parameters: {
-      query: {
-        /** @description The file's name (its extension helps recognise the format). */
-        file_name: string;
-        title?: string | null;
-        context_id?: string | null;
-        /** @description Share with the workspace (read only for the other members). */
-        shared?: boolean;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/octet-stream": number[];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AddedSource"];
-        };
-      };
-      413: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getSource: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Source"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  forgetSource: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Forgotten"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listSourceChunks: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChunkView"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  downloadSource: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": number[];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  shareSource: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ShareRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Source"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getMemoryStatus: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MemoryStatus"];
-        };
-      };
-    };
-  };
-  listModelPrices: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PriceDto"][];
-        };
-      };
-    };
-  };
-  addModelPrice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NewPriceRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PriceDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteModelPrice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setModelProfile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SetProfileRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ModelProfilesDto"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getModelProfiles: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ModelProfilesDto"];
-        };
-      };
-    };
-  };
-  setModelRoutes: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        profile: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SetRoutesRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ModelProfilesDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listNotifications: {
-    parameters: {
-      query?: {
-        unread?: boolean | null;
-        /** @description RFC 3339: older than this (paging). */
-        before?: string | null;
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Inbox"];
-        };
-      };
-    };
-  };
-  countNotifications: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["InboxCount"];
-        };
-      };
-    };
-  };
-  listPushDevices: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PushDevice"][];
-        };
-      };
-    };
-  };
-  addPushDevice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PushSubscribe"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PushSubscribed"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  forgetPushDevice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PushForget"];
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  deletePushDevice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  markNotificationsRead: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MarkReadRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MarkedRead"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getNotificationSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["NotificationSettingsView"];
-        };
-      };
-    };
-  };
-  putNotificationSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NotificationSettings"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["NotificationSettings"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  sendTestNotification: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TestSent"];
-        };
-      };
-    };
-  };
-  deleteNotification: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listPeople: {
-    parameters: {
-      query?: {
-        q?: string | null;
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"][];
-        };
-      };
-    };
-  };
-  createPerson: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PersonRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  upcomingBirthdays: {
-    parameters: {
-      query?: {
-        /** @description 1–366, default 30. */
-        days?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"][];
-        };
-      };
-    };
-  };
-  listPeopleDuplicates: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DuplicatePair"][];
-        };
-      };
-    };
-  };
-  getPerson: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updatePerson: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PersonRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  mergePerson: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MergePersonRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Person"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listProviders: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProviderDto"][];
-        };
-      };
-    };
-  };
-  createProvider: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateProviderRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProviderDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listProviderCatalog: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CatalogEntryDto"][];
-        };
-      };
-    };
-  };
-  deleteProvider: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateProvider: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateProviderRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProviderDto"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  refreshProviderModels: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ModelDto"][];
-        };
-      };
-      502: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listRuns: {
-    parameters: {
-      query?: {
-        conversation_id?: string | null;
-        /** @description 1–200, default 50. */
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunDto"][];
-        };
-      };
-    };
-  };
-  startRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateRunRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CreatedRun"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  cancelRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listRunEvents: {
-    parameters: {
-      query?: {
-        /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */
-        after?: number | null;
-        /** @description 1–1000, default 200. */
-        limit?: number | null;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunEventDto"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  streamRunEvents: {
-    parameters: {
-      query?: {
-        /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */
-        after?: number | null;
-        /** @description 1–1000, default 200. */
-        limit?: number | null;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description text/event-stream of run events */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "text/event-stream": unknown;
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  pauseRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  resumeRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  steerRun: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SteerRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MessageDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  bootstrap: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BootstrapRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MeDto"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  status: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SetupStatus"];
-        };
-      };
-    };
-  };
-  downloadSharedFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        token: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": number[];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTaskLabels: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Label"][];
-        };
-      };
-    };
-  };
-  createTaskLabel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["LabelFields"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Label"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteTaskLabel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateTaskLabel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["LabelFields"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Label"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTaskLists: {
-    parameters: {
-      query?: {
-        archived?: boolean | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskList"][];
-        };
-      };
-    };
-  };
-  createTaskList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ListFields"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskList"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteTaskList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateTaskList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ListFields"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskList"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTasks: {
-    parameters: {
-      query?: {
-        /** @description `inbox`, `list` (with `list_id`), `subtasks` (with `parent_id`) or `all` (default). */
-        place?: string | null;
-        list_id?: string | null;
-        parent_id?: string | null;
-        workspace_id?: string | null;
-        /** @description Comma-separated: `todo`, `in_progress`, `done`, `cancelled`. Default: every status. */
-        status?: string | null;
-        label_id?: string | null;
-        /** @description `me`, `agent`, `nobody` or a user id. */
-        assignee?: string | null;
-        /** @description RFC 3339. */
-        due_before?: string | null;
-        /** @description RFC 3339. */
-        due_after?: string | null;
-        /** @description Only tasks proposed by the agent and not yet accepted (`true`), or only accepted ones. */
-        review?: boolean | null;
-        q?: string | null;
-        /** @description `position` (default), `due`, `priority` or `updated`. */
-        sort?: string | null;
-        limit?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskRow"][];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  createTask: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskRow"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTaskAssignables: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Assignable"][];
-        };
-      };
-    };
-  };
-  getTask: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskDetail"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteTask: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateTask: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskRow"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  addTaskDependency: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DependencyRequest"];
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  removeTaskDependency: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        depends_on: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTaskEvents: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskEvent"][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  addTaskLink: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["LinkRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Link"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  removeTaskLink: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        link_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  addTaskReminder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ReminderRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Reminder"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  removeTaskReminder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        reminder_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listTools: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ToolsDto"];
-        };
-      };
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  setToolPolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        name: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SetToolPolicyRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ToolsDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  resetToolPolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        name: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ToolsDto"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getUsage: {
-    parameters: {
-      query?: {
-        /** @description 1–366, default 30. */
-        days?: number | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["UsageDayDto"][];
-        };
-      };
-    };
-  };
-  exportVault: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VaultExportRequest"];
-      };
-    };
-    responses: {
-      /** @description The export file */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": unknown;
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  importVault: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VaultImportRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultImportResult"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  previewVaultImport: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VaultImportFile"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultImportPreview"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  listVaultItems: {
-    parameters: {
-      query?: {
-        /** @description `login`, `api_key`, `note`, `totp`, `provider_key` or `connector_token`. */
-        kind?: string | null;
-        /** @description Words of the name or the site address. */
-        q?: string | null;
-        tag?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultItem"][];
-        };
-      };
-    };
-  };
-  createVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateVaultItem"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultItem"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  getVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultItemDetail"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  deleteVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  updateVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateVaultItem"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultItem"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  vaultItemCode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultCode"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  revealVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VaultRevealRequest"];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["VaultFields"];
-        };
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  shareVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VaultShareRequest"];
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  unshareVaultItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        user_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  create: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateWorkspaceRequest"];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CreatedWorkspace"];
-        };
-      };
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  liveness: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Liveness"];
-        };
-      };
-    };
-  };
-  readiness: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Readiness"];
-        };
-      };
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Readiness"];
-        };
-      };
-    };
-  };
+    discovery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDiscovery"];
+                };
+            };
+        };
+    };
+    listActivity: {
+        parameters: {
+            query?: {
+                filter?: components["schemas"]["ActivityFilter"] | null;
+                /** @description Words of the request or the automation's name. */
+                q?: string | null;
+                /** @description Runs started before this one (paging). */
+                before?: string | null;
+                /** @description 1–100, default 40. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityRun"][];
+                };
+            };
+        };
+    };
+    getActivityGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityGraph"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceAgentsHalted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HaltRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setInstanceCurrency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrencyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getEmbeddingSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setEmbeddingSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmbeddingSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listStorageBackends: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageBackend"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createStorageBackend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewS3Backend"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageBackend"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listStorageMigrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StorageMigrationRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StorageMigrationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigrationPreview"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    actOnStorageMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MigrationActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageMigration"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteStorageBackend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    activateStorageBackend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageBackend"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testStorageBackend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageBackend"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAgentHalted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HaltRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPendingApprovals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalDto"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decideApproval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    second_factor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SecondFactorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    redeem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RedeemPairing"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairedDevice"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    refresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_sessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionDto"][];
+                };
+            };
+        };
+    };
+    revoke_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"][];
+                };
+            };
+        };
+    };
+    createAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationPreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAutomationRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    retryAutomationRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationPaused: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPaused"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    runAutomationNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationRuns: {
+        parameters: {
+            query?: {
+                /** @description At most 200 (default 50). */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rotateAutomationWebhookSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookSecret"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listBudgets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+        };
+    };
+    createBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBudgetRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listConversations: {
+        parameters: {
+            query?: {
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDto"][];
+                };
+            };
+        };
+    };
+    listConversationMessages: {
+        parameters: {
+            query?: {
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"][];
+                };
+            };
+        };
+    };
+    listFiles: {
+        parameters: {
+            query?: {
+                /** @description Defaults to the personal workspace. */
+                workspace_id?: string | null;
+                /** @description A folder; the workspace root when absent. */
+                folder_id?: string | null;
+                /** @description Name search across the workspace (ignores the folder). */
+                q?: string | null;
+                tag?: string | null;
+                /** @description Only the caller's favorites, across the workspace. */
+                favorites?: boolean;
+                /** @description The trash instead of live files. */
+                trash?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderListing"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeFileLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFileRules: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"][];
+                };
+            };
+        };
+    };
+    createFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRulePreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileRuleInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRule"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    runFileRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRuleRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadSignedFile: {
+        parameters: {
+            query: {
+                v: number;
+                exp: number;
+                dl?: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFileSorting: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+                /** @description Only actions in this state. */
+                status?: components["schemas"]["FileOrganizeStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileOrganizeAction"][];
+                };
+            };
+        };
+    };
+    decideFileSorting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileSortingDecisionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileOrganizeAction"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    emptyTrash: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmptiedTrash"];
+                };
+            };
+        };
+    };
+    uploadFile: {
+        parameters: {
+            query: {
+                /** @description The file name (the type is detected from the content). */
+                name: string;
+                workspace_id?: string | null;
+                folder_id?: string | null;
+                /** @description Upload a new version of this file. */
+                replace?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getStorageUsage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageUsage"];
+                };
+            };
+        };
+    };
+    getFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    trashFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FilePatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadFile: {
+        parameters: {
+            query?: {
+                /** @description A version number; the current one by default. */
+                version?: number | null;
+                /** @description Always as an attachment. */
+                download?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setFileFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+        };
+    };
+    deleteFileForever: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFileLinks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileLink"][];
+                };
+            };
+        };
+    };
+    createFileLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewFileLink"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedFileLink"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+        };
+    };
+    signFileUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignedUrlRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedUrl"];
+                };
+            };
+        };
+    };
+    listFileVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileVersion"][];
+                };
+            };
+        };
+    };
+    deleteFileVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreFileVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+        };
+    };
+    listFolders: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"][];
+                };
+            };
+        };
+    };
+    createFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewFolder"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    trashFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FolderPatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"];
+                };
+            };
+        };
+    };
+    receiveAutomationWebhook: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Unix seconds, within 5 minutes */
+                "X-Bragnan-Timestamp": string;
+                /** @description v1=<hex HMAC-SHA256 of "{timestamp}.{body}"> */
+                "X-Bragnan-Signature": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
+        requestBody: {
+            content: {
+                "text/plain": string;
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookAccepted"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSentInvitations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+        };
+    };
+    createInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateInvitation"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewInvitation"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    acceptInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptInvitation"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitationToken"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitationPreview"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMyInvitations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"][];
+                };
+            };
+        };
+    };
+    acceptMyInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptMyInvitation"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPairings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePairing"][];
+                };
+            };
+        };
+    };
+    createPairing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePairing"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDevicePairing"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPairing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePairing"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelPairing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorStatus"];
+                };
+            };
+        };
+    };
+    confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwoFactorConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryCodes"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwoFactorProofRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    regenerate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwoFactorProofRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryCodes"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwoFactorSetupRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorSetup"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContexts: {
+        parameters: {
+            query?: {
+                archived?: boolean;
+                /** @description 1–500, default 100. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"][];
+                };
+            };
+        };
+    };
+    createContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateContextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetContext: {
+        parameters: {
+            query?: {
+                /** @description Also delete the conversation messages filed under it. */
+                with_messages?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateContextRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContextEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContextEvent"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    mergeContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeContextRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContextMessages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContextMessage"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    splitContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitContextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Context"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listEntities: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                q?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entity"][];
+                };
+            };
+        };
+    };
+    deleteEntity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateEntity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEntityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entity"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    exportMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Export"];
+                };
+            };
+        };
+    };
+    forgetEverything: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgetEverythingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryGraph: {
+        parameters: {
+            query?: {
+                /** @description Local view around this node. */
+                center?: string | null;
+                /** @description Steps from the center (1–3, default 2). */
+                depth?: number | null;
+                /** @description Comma-separated node kinds. */
+                kinds?: string | null;
+                /** @description 10–500 nodes, default 150. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Graph"];
+                };
+            };
+        };
+    };
+    importMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Export"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportReport"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryItems: {
+        parameters: {
+            query?: {
+                /** @description `profile`, `episodic`, `semantic` or `procedural`. */
+                layer?: string | null;
+                /** @description `confirmed`, `inferred` or `hypothesis`. */
+                status?: string | null;
+                context_id?: string | null;
+                /** @description Items about this entity. */
+                subject_id?: string | null;
+                /** @description Only contradictions and hypotheses waiting for a decision. */
+                review?: boolean;
+                /** @description Items updated before this instant (RFC 3339), for the next page. */
+                before?: string | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"][];
+                };
+            };
+        };
+    };
+    createMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateItemRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Remembered"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateItemRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    confirmMemoryItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryProvenance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provenance"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resolveMemoryConflict: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryItem"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPrivateMode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrivateModeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryStatus"];
+                };
+            };
+        };
+    };
+    createRelation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Relation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteRelation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResult"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSources: {
+        parameters: {
+            query?: {
+                context_id?: string | null;
+                /** @description 1–500, default 100. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"][];
+                };
+            };
+        };
+    };
+    addNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    uploadSource: {
+        parameters: {
+            query: {
+                /** @description The file's name (its extension helps recognise the format). */
+                file_name: string;
+                title?: string | null;
+                context_id?: string | null;
+                /** @description Share with the workspace (read only for the other members). */
+                shared?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddedSource"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forgotten"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSourceChunks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChunkView"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Source"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMemoryStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryStatus"];
+                };
+            };
+        };
+    };
+    listModelPrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceDto"][];
+                };
+            };
+        };
+    };
+    addModelPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPriceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteModelPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setModelProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetProfileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getModelProfiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+        };
+    };
+    setModelRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRoutesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfilesDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listNotifications: {
+        parameters: {
+            query?: {
+                unread?: boolean | null;
+                /** @description RFC 3339: older than this (paging). */
+                before?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Inbox"];
+                };
+            };
+        };
+    };
+    countNotifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InboxCount"];
+                };
+            };
+        };
+    };
+    listPushDevices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushDevice"][];
+                };
+            };
+        };
+    };
+    addPushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushSubscribe"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushSubscribed"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetPushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushForget"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deletePushDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markNotificationsRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkReadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarkedRead"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettingsView"];
+                };
+            };
+        };
+    };
+    putNotificationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettings"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendTestNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestSent"];
+                };
+            };
+        };
+    };
+    deleteNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPeople: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    createPerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    upcomingBirthdays: {
+        parameters: {
+            query?: {
+                /** @description 1–366, default 30. */
+                days?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    listPeopleDuplicates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicatePair"][];
+                };
+            };
+        };
+    };
+    getPerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    mergePerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergePersonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"][];
+                };
+            };
+        };
+    };
+    createProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateProviderRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listProviderCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogEntryDto"][];
+                };
+            };
+        };
+    };
+    deleteProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProviderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    refreshProviderModels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDto"][];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRuns: {
+        parameters: {
+            query?: {
+                conversation_id?: string | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"][];
+                };
+            };
+        };
+    };
+    startRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRunRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRunEvents: {
+        parameters: {
+            query?: {
+                /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */
+                after?: number | null;
+                /** @description 1–1000, default 200. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEventDto"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    streamRunEvents: {
+        parameters: {
+            query?: {
+                /** @description Return events with a sequence number greater than this (resume cursor). Default 0. */
+                after?: number | null;
+                /** @description 1–1000, default 200. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of run events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pauseRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resumeRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    steerRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SteerRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    bootstrap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BootstrapRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetupStatus"];
+                };
+            };
+        };
+    };
+    downloadSharedFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTaskLabels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Label"][];
+                };
+            };
+        };
+    };
+    createTaskLabel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelFields"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Label"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTaskLabel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTaskLabel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelFields"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Label"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTaskLists: {
+        parameters: {
+            query?: {
+                archived?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskList"][];
+                };
+            };
+        };
+    };
+    createTaskList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListFields"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTaskList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTaskList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListFields"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTasks: {
+        parameters: {
+            query?: {
+                /** @description `inbox`, `list` (with `list_id`), `subtasks` (with `parent_id`) or `all` (default). */
+                place?: string | null;
+                list_id?: string | null;
+                parent_id?: string | null;
+                workspace_id?: string | null;
+                /** @description Comma-separated: `todo`, `in_progress`, `done`, `cancelled`. Default: every status. */
+                status?: string | null;
+                label_id?: string | null;
+                /** @description `me`, `agent`, `nobody` or a user id. */
+                assignee?: string | null;
+                /** @description RFC 3339. */
+                due_before?: string | null;
+                /** @description RFC 3339. */
+                due_after?: string | null;
+                /** @description Only tasks proposed by the agent and not yet accepted (`true`), or only accepted ones. */
+                review?: boolean | null;
+                q?: string | null;
+                /** @description `position` (default), `due`, `priority` or `updated`. */
+                sort?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"][];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTaskAssignables: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignable"][];
+                };
+            };
+        };
+    };
+    getTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRow"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTaskDependency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DependencyRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeTaskDependency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                depends_on: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTaskEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskEvent"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTaskLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Link"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeTaskLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTaskReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReminderRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reminder"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeTaskReminder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                reminder_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTools: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setToolPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetToolPolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resetToolPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getUsage: {
+        parameters: {
+            query?: {
+                /** @description 1–366, default 30. */
+                days?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageDayDto"][];
+                };
+            };
+        };
+    };
+    exportVault: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultExportRequest"];
+            };
+        };
+        responses: {
+            /** @description The export file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importVault: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultImportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportResult"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewVaultImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultImportFile"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportPreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listVaultItems: {
+        parameters: {
+            query?: {
+                /** @description `login`, `api_key`, `note`, `totp`, `provider_key` or `connector_token`. */
+                kind?: string | null;
+                /** @description Words of the name or the site address. */
+                q?: string | null;
+                tag?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"][];
+                };
+            };
+        };
+    };
+    createVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVaultItem"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItemDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateVaultItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultItem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    vaultItemCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultCode"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revealVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultRevealRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultFields"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultShareRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unshareVaultItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createWorkspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateWorkspaceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedWorkspace"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listWorkspaceMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceMember"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setMemberRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMember"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    liveness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Liveness"];
+                };
+            };
+        };
+    };
+    readiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+        };
+    };
 }

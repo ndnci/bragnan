@@ -99,7 +99,7 @@ pub struct NewPairingDto {
     pub url: String,
 }
 
-#[utoipa::path(post, path = "/api/v1/me/pairings", tag = "pairing", request_body = CreateRequest,
+#[utoipa::path(post, operation_id = "createPairing", path = "/api/v1/me/pairings", tag = "pairing", request_body = CreateRequest,
     responses((status = 201, body = NewPairingDto), (status = 409, body = Problem), (status = 422, body = Problem)))]
 pub async fn create(
     State(state): State<AppState>,
@@ -136,7 +136,7 @@ pub async fn create(
     ))
 }
 
-#[utoipa::path(get, path = "/api/v1/me/pairings", tag = "pairing",
+#[utoipa::path(get, operation_id = "listPairings", path = "/api/v1/me/pairings", tag = "pairing",
     responses((status = 200, body = [PairingDto])))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<PairingDto>>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -145,7 +145,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     Ok(Json(rows.into_iter().map(Into::into).collect()))
 }
 
-#[utoipa::path(get, path = "/api/v1/me/pairings/{id}", tag = "pairing",
+#[utoipa::path(get, operation_id = "getPairing", path = "/api/v1/me/pairings/{id}", tag = "pairing",
     params(("id" = Uuid, Path)), responses((status = 200, body = PairingDto), (status = 404, body = Problem)))]
 pub async fn get(
     State(state): State<AppState>,
@@ -158,7 +158,7 @@ pub async fn get(
     Ok(Json(p.into()))
 }
 
-#[utoipa::path(delete, path = "/api/v1/me/pairings/{id}", tag = "pairing",
+#[utoipa::path(delete, operation_id = "cancelPairing", path = "/api/v1/me/pairings/{id}", tag = "pairing",
     params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
 pub async fn cancel(
     State(state): State<AppState>,

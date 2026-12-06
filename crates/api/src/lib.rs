@@ -63,6 +63,20 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/me/two-factor/disable", post(routes::two_factor::disable))
         .route("/workspaces", post(routes::workspaces::create))
+        .route("/workspaces/{id}/members", get(routes::invitations::members))
+        .route(
+            "/workspaces/{id}/members/{user_id}",
+            axum::routing::patch(routes::invitations::set_role).delete(routes::invitations::remove),
+        )
+        .route(
+            "/invitations",
+            get(routes::invitations::list_sent).post(routes::invitations::create),
+        )
+        .route("/invitations/{id}", delete(routes::invitations::revoke))
+        .route("/invitations/preview", post(routes::invitations::preview))
+        .route("/invitations/accept", post(routes::invitations::accept_new))
+        .route("/me/invitations", get(routes::invitations::list_mine))
+        .route("/me/invitations/accept", post(routes::invitations::accept_mine))
         .route("/runs", post(routes::runs::create).get(routes::runs::list))
         .route("/activity/runs", get(routes::activity::list))
         .route(

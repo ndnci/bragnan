@@ -152,7 +152,8 @@
       "memory": "Memory",
       "storage": "Storage",
       "notifications": "Notifications",
-      "security": "Security"
+      "security": "Security",
+      "people": "People"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -472,7 +473,9 @@
       "unreadable": "This file could not be read.",
       "unknown_format": "This file is not an export format Bragnan knows.",
       "encrypted_export": "This export is encrypted. Export again without a password (a plain JSON or CSV file).",
-      "incorrect": "This password is incorrect."
+      "incorrect": "This password is incorrect.",
+      "already_member": "This person is already a member.",
+      "last_owner": "A shared space needs at least one owner."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1775,5 +1778,63 @@
     "cancel": "Cancel",
     "close": "Close",
     "devices": "Signed-in devices"
+  },
+  "people": {
+    "forMe": "Invitations for you",
+    "invitedYou": "{name} invites you to {place} as {role}.",
+    "thisInstance": "this instance",
+    "joined": "You joined {place}.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "spaces": "Shared spaces",
+    "newSpace": "New shared space",
+    "spacesIntro": "Spaces you share with family or colleagues. Your personal space stays yours alone.",
+    "noSpaces": "You are not in any shared space yet.",
+    "spaceName": "Name",
+    "spaceKind": "Kind",
+    "kinds": {
+      "family": "Family",
+      "team": "Team"
+    },
+    "create": "Create",
+    "yourRole": "You: {role}",
+    "members": "Members of {name}",
+    "roleOf": "Role of {name}",
+    "roleChanged": "Role changed.",
+    "left": "You left {place}.",
+    "leave": "Leave",
+    "removeWho": "Remove {name}",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member",
+      "viewer": "Viewer"
+    },
+    "invite": "Invite someone",
+    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from their settings.",
+    "email": "Their email",
+    "place": "Into",
+    "role": "Role",
+    "accountOnly": "An account only, no shared space",
+    "createLink": "Create invitation link",
+    "close": "Close",
+    "linkReady": "Invitation for {email}",
+    "linkHelp": "Send this link to them. It will not be shown again.",
+    "copyLink": "Copy link",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy. Select the link and copy it.",
+    "sent": "Waiting invitations",
+    "sentTo": "{place}, {role}",
+    "expires": "expires {date}",
+    "revoke": "Revoke"
+  },
+  "invite": {
+    "title": "You are invited",
+    "invalid": "This invitation link no longer works. Ask for a new one.",
+    "toSpace": "{name} invites you to join {place} as {role}.",
+    "toInstance": "{name} invites you to this Bragnan instance.",
+    "signIn": "{email} already has an account here. Sign in, then accept the invitation in Settings, People.",
+    "otherAccount": "This invitation is for {email}. Sign out and sign in with that account to accept it.",
+    "create": "Create my account"
   }
 }

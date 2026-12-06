@@ -23,7 +23,7 @@ pub struct CreatedWorkspace {
     pub id: Uuid,
 }
 
-#[utoipa::path(post, path = "/api/v1/workspaces", tag = "workspaces", request_body = CreateWorkspaceRequest,
+#[utoipa::path(post, operation_id = "createWorkspace", path = "/api/v1/workspaces", tag = "workspaces", request_body = CreateWorkspaceRequest,
     responses((status = 201, body = CreatedWorkspace), (status = 422, body = Problem)))]
 pub async fn create(
     State(state): State<AppState>,

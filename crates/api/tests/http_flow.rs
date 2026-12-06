@@ -1916,3 +1916,256 @@ async fn pairing_with_signed_discovery_and_one_time_codes() {
         "only the used one is still listed: {list}"
     );
 }
+
+#[tokio::test]
+async fn invitations_accounts_roles_and_leaving() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let as_user = |cookie: String, csrf: String| {
+        let app = app.clone();
+        move |method: &str, uri: &str, body: Value| {
+            let req = json_req(method, uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(if body.is_null() {
+                    Body::empty()
+                } else {
+                    Body::from(body.to_string())
+                })
+                .unwrap();
+            let app = app.clone();
+            async move { call(&app, req).await }
+        }
+    };
+    let public = |uri: &str, body: Value| {
+        json_req("POST", uri, body.clone())
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let ada = as_user(cookie.clone(), csrf.clone());
+    let (_, _, ws) = ada(
+        "POST",
+        "/api/v1/workspaces",
+        json!({ "kind": "family", "name": "Home" }),
+    )
+    .await;
+    let home = ws["id"].as_str().unwrap().to_owned();
+
+    // Ada invites Bob into the family workspace; Bob has no account yet.
+    let (s, _, inv) = ada(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "Bob@Example.test", "workspace_id": home, "role": "member" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{inv}");
+    let link = inv["link"].as_str().unwrap();
+    assert!(link.starts_with("http://localhost:3000/invite#token=bgi_"));
+    let token = link.split("token=").nth(1).unwrap().to_owned();
+    let (s, _, p) = call(
+        &app,
+        public("/api/v1/invitations/preview", json!({ "token": token })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(p["email"], "bob@example.test");
+    assert_eq!(p["workspace_name"], "Home");
+    assert_eq!(p["account_exists"], false);
+    let (_, _, sent) = ada("GET", "/api/v1/invitations", Value::Null).await;
+    assert_eq!(sent.as_array().unwrap().len(), 1);
+
+    let accept = json!({
+        "token": token, "display_name": "Bob", "password": "another long passphrase",
+        "agent_name": "Max", "locale": "en", "timezone": "UTC"
+    });
+    let (s, h, body) = call(&app, public("/api/v1/invitations/accept", accept.clone())).await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
+    let (bob_session, bob_csrf) = cookies(&h);
+    let bob = as_user(
+        format!("bragnan_session={bob_session}; bragnan_csrf={bob_csrf}"),
+        bob_csrf.clone(),
+    );
+    let (_, _, me) = bob("GET", "/api/v1/me", Value::Null).await;
+    assert_eq!(me["user"]["email"], "bob@example.test");
+    assert!(
+        me["workspaces"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|w| w["name"] == "Home" && w["role"] == "member")
+    );
+    // The link worked once.
+    let (s, _, _) = call(&app, public("/api/v1/invitations/accept", accept)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // Members see each other; a plain member manages nothing.
+    let (_, _, members) = bob("GET", &format!("/api/v1/workspaces/{home}/members"), Value::Null).await;
+    assert_eq!(members.as_array().unwrap().len(), 2);
+    let ada_id = members[0]["user_id"].as_str().unwrap().to_owned();
+    let bob_id = members[1]["user_id"].as_str().unwrap().to_owned();
+    let (s, _, _) = bob(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "carol@example.test", "workspace_id": home }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, _, _) = bob(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "carol@example.test" }),
+    )
+    .await;
+    assert_eq!(
+        s,
+        StatusCode::FORBIDDEN,
+        "only instance administrators invite without a workspace"
+    );
+    let (s, _, _) = bob(
+        "PATCH",
+        &format!("/api/v1/workspaces/{home}/members/{ada_id}"),
+        json!({ "role": "viewer" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // Ada keeps at least one owner and promotes Bob, who can then invite.
+    let (s, _, body) = ada(
+        "PATCH",
+        &format!("/api/v1/workspaces/{home}/members/{ada_id}"),
+        json!({ "role": "admin" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+    let (s, _, _) = ada(
+        "PATCH",
+        &format!("/api/v1/workspaces/{home}/members/{bob_id}"),
+        json!({ "role": "admin" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = bob(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "carol@example.test", "workspace_id": home }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED);
+    // An admin does not touch owners.
+    let (s, _, _) = bob(
+        "DELETE",
+        &format!("/api/v1/workspaces/{home}/members/{ada_id}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // An existing account accepts from inside the app; it is never added without accepting.
+    let (_, _, team) = ada(
+        "POST",
+        "/api/v1/workspaces",
+        json!({ "kind": "team", "name": "Studio" }),
+    )
+    .await;
+    let studio = team["id"].as_str().unwrap().to_owned();
+    let (s, _, inv) = ada(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "bob@example.test", "workspace_id": studio, "role": "viewer" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED);
+    let token = inv["link"]
+        .as_str()
+        .unwrap()
+        .split("token=")
+        .nth(1)
+        .unwrap()
+        .to_owned();
+    let (_, _, p) = call(
+        &app,
+        public("/api/v1/invitations/preview", json!({ "token": token })),
+    )
+    .await;
+    assert_eq!(p["account_exists"], true);
+    let (s, _, _) = call(
+        &app,
+        public(
+            "/api/v1/invitations/accept",
+            json!({ "token": token, "display_name": "Mallory", "password": "yet another passphrase",
+                    "agent_name": "X", "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "no second account for the same email");
+    let (_, _, mine) = bob("GET", "/api/v1/me/invitations", Value::Null).await;
+    assert_eq!(mine.as_array().unwrap().len(), 1);
+    assert_eq!(mine[0]["workspace_name"], "Studio");
+    // Ada cannot accept Bob's invitation for him.
+    let (s, _, _) = ada(
+        "POST",
+        "/api/v1/me/invitations/accept",
+        json!({ "id": mine[0]["id"] }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = bob(
+        "POST",
+        "/api/v1/me/invitations/accept",
+        json!({ "id": mine[0]["id"] }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, members) = ada(
+        "GET",
+        &format!("/api/v1/workspaces/{studio}/members"),
+        Value::Null,
+    )
+    .await;
+    assert!(
+        members
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|m| m["email"] == "bob@example.test" && m["role"] == "viewer")
+    );
+
+    // Anyone can leave; the last owner cannot.
+    let (s, _, _) = bob(
+        "DELETE",
+        &format!("/api/v1/workspaces/{studio}/members/{bob_id}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = ada(
+        "DELETE",
+        &format!("/api/v1/workspaces/{studio}/members/{ada_id}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    // Revoked invitations stop working.
+    let (_, _, inv) = ada(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "dan@example.test" }),
+    )
+    .await;
+    let id = inv["invitation"]["id"].as_str().unwrap();
+    let token = inv["link"]
+        .as_str()
+        .unwrap()
+        .split("token=")
+        .nth(1)
+        .unwrap()
+        .to_owned();
+    let (s, _, _) = ada("DELETE", &format!("/api/v1/invitations/{id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = call(
+        &app,
+        public("/api/v1/invitations/preview", json!({ "token": token })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

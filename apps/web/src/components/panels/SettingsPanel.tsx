@@ -18,6 +18,7 @@ import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
 import { ModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
+import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { StorageSettings } from "./StorageSettings";
@@ -34,6 +35,8 @@ export default function SettingsPanel() {
       defaultValue={settingsTab ?? "general"}
       variant="pills"
       radius="md"
+      // A section loads (and refreshes) when it is shown, not every section when Settings opens.
+      keepMounted={false}
       orientation={narrow ? "horizontal" : "vertical"}
       classNames={{ panel: narrow ? "pt-4" : "min-w-0 pl-5" }}
       styles={narrow ? undefined : { tabLabel: { textAlign: "start" }, list: { width: 200, gap: 4 } }}
@@ -69,6 +72,9 @@ export default function SettingsPanel() {
       </Tabs.Panel>
       <Tabs.Panel value="memory">
         <EmbeddingsSettings />
+      </Tabs.Panel>
+      <Tabs.Panel value="people">
+        <PeopleSettings />
       </Tabs.Panel>
       <Tabs.Panel value="storage">
         <StorageSettings />

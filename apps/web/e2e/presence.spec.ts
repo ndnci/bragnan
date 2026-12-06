@@ -1045,6 +1045,55 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "People" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New shared space" }).click();
+  const create = dialog.getByRole("form", { name: "New shared space" });
+  await create.getByRole("textbox", { name: "Name" }).fill("Lovelace family");
+  await create.getByRole("button", { name: "Create" }).click();
+  const space = dialog.getByRole("group", { name: "Lovelace family" });
+  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Ada Lovelace");
+
+  const invite = dialog.getByRole("form", { name: "Invite someone" });
+  await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
+  await invite.getByRole("button", { name: "Create invitation link" }).click();
+  const link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
+  expect(link).toContain("/invite#token=bgi_");
+  await expect(dialog.getByRole("list").filter({ hasText: "byron@example.test" })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/people.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // The invited person opens the link in their own browser and creates an account.
+  const other = await (await browser.newContext()).newPage();
+  await other.goto(new URL(link).pathname + new URL(link).hash);
+  await expect(other.getByRole("heading", { name: "You are invited" })).toBeVisible();
+  await expect(other.getByText("Ada Lovelace invites you to join Lovelace family as Member.")).toBeVisible();
+  await expect(other).not.toHaveURL(/token=/);
+  await expect(other.getByRole("textbox", { name: "Email" })).toHaveValue("byron@example.test");
+  await other.getByRole("textbox", { name: "Your name", exact: true }).fill("Lord Byron");
+  await other.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
+  await other.screenshot({ path: "e2e/.results/invite.png" });
+  await other.getByRole("button", { name: "Create my account" }).click();
+  await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
+  await other.context().close();
+
+  // Ada sees the new member and makes them an admin.
+  await page.getByRole("tab", { name: "Security" }).click();
+  await page.getByRole("tab", { name: "People" }).click();
+  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Lord Byron");
+  await space.getByRole("combobox", { name: "Role of Lord Byron" }).click();
+  await page.getByRole("option", { name: "Admin" }).click();
+  await expect(page.getByText("Role changed.")).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Waiting invitations" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("search: Ctrl K finds settings sections and files; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");

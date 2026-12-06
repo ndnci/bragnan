@@ -5,6 +5,7 @@ pub mod automations;
 pub mod billing;
 pub mod files;
 pub mod health;
+pub mod invitations;
 pub mod me;
 pub mod memory;
 pub mod notifications;

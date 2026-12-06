@@ -72,6 +72,26 @@ same flow and are recorded when they land.
 - **Turning off** needs the password and a current code or recovery code, and deletes the seed and
   recovery codes.
 
+### Invitations and shared workspaces
+- **Who invites**: owners and admins of a shared (family or team) workspace invite into it with
+  the `admin`, `member` or `viewer` role; only instance administrators invite someone with no
+  workspace (an account only). Nobody is invited as owner: ownership is given afterwards.
+- **The link**: `{public_url}/invite#token=bgi_…`, valid once for 7 days, stored as SHA-256. The
+  token sits in the URL fragment, so it never reaches server logs, and the page removes it from the
+  address bar. The person who invites sends the link themselves; the server does not email it.
+- **Accepting**: a new person creates their own account and personal space from the link (the
+  same password rules as setup) and is signed in. An address that already has an account never
+  gets a second one and is never added without accepting: they accept from Settings → People
+  (or the link while signed in as that address). The preview is public but rate limited and only
+  says who invites, where, and whether an account exists.
+- **Probing**: whether an address has an account is answered by a `SECURITY DEFINER` function
+  that only people who can invite may call.
+- **Names**: the workspace and inviter names are copied onto the invitation, because the invitee
+  cannot read either before joining (row-level security).
+- **Roles**: owners change any role; admins manage members and viewers but never owners. A
+  workspace always keeps one owner. Anyone can leave a shared workspace; personal workspaces never
+  change members. Every step is audited (`invitation.*`, `workspace.member.*`).
+
 ## Consequences
 - Losing both the phone and the recovery codes locks the person out of the web app; an operator
   with shell access runs `bragnan admin reset-two-factor --email …`, which turns it off and is

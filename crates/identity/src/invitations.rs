@@ -1,0 +1,642 @@
+//! Invitations and workspace members (B-012).
+//!
+//! - An instance administrator can invite anyone to the instance; an owner or admin of a shared
+//!   workspace can invite someone into it (creating their account if they have none).
+//! - The link carries a one-time token (`bgi_…`, 7 days, hashed). A new person opens it and creates
+//!   their account (the email is the invited one); an existing account accepts while signed in.
+//!   Nobody is added to a workspace without accepting.
+//! - Members are listed to every member; owners and admins change roles and remove people; anyone
+//!   can leave. A workspace always keeps an owner, and personal workspaces have no other members.
+
+use bragnan_core::{Error, ErrorKind, redact::Secret, token};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
+use serde::Serialize;
+use time::{Duration, OffsetDateTime};
+use uuid::Uuid;
+
+use crate::session::{self, IssuedSession, SessionKind, SessionMeta};
+use crate::{bootstrap, password, validate};
+
+pub const INVITE_TTL: Duration = Duration::days(7);
+const PREFIX: &str = "bgi_";
+const MAX_PENDING: i64 = 50;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Role {
+    Owner,
+    Admin,
+    Member,
+    Viewer,
+}
+
+impl Role {
+    pub fn parse(s: &str) -> Option<Self> {
+        Some(match s {
+            "owner" => Role::Owner,
+            "admin" => Role::Admin,
+            "member" => Role::Member,
+            "viewer" => Role::Viewer,
+            _ => return None,
+        })
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Role::Owner => "owner",
+            Role::Admin => "admin",
+            Role::Member => "member",
+            Role::Viewer => "viewer",
+        }
+    }
+}
+
+fn entry<'a>(
+    scope: Scope,
+    action: &'a str,
+    target_type: &'a str,
+    id: Uuid,
+    metadata: serde_json::Value,
+) -> AuditEntry<'a> {
+    AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some(target_type),
+        target_id: Some(id.to_string()),
+        metadata,
+        ..AuditEntry::new(action, "success")
+    }
+}
+
+/// The caller's role in a workspace and its kind, or not found.
+async fn my_role(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<(Role, String), Error> {
+    let row: Option<(String, String)> = sqlx::query_as(
+        "SELECT m.role::text, w.kind::text FROM memberships m JOIN workspaces w ON w.id = m.workspace_id
+         WHERE m.workspace_id = $1 AND m.user_id = $2",
+    )
+    .bind(workspace_id)
+    .bind(scope.user_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let (role, kind) = row.ok_or_else(Error::not_found)?;
+    Ok((Role::parse(&role).unwrap_or(Role::Viewer), kind))
+}
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct Invitation {
+    pub id: Uuid,
+    pub email: String,
+    pub workspace_id: Option<Uuid>,
+    pub workspace_name: Option<String>,
+    pub role: String,
+    pub invited_by_name: Option<String>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub expires_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub accepted_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+}
+
+const SELECT: &str =
+    "SELECT i.id, i.email::text AS email, i.workspace_id, i.workspace_name, i.role::text AS role,
+        i.invited_by_name, i.expires_at, i.accepted_at, i.created_at
+   FROM invitations i";
+
+pub struct NewInvitation {
+    pub invitation: Invitation,
+    pub token: Secret<String>,
+}
+
+/// Invites `email` to the instance and/or a shared workspace with `role`.
+pub async fn create(
+    tx: &mut Tx,
+    scope: Scope,
+    is_instance_admin: bool,
+    email: &str,
+    workspace_id: Option<Uuid>,
+    role: Role,
+) -> Result<NewInvitation, Error> {
+    let email = validate::email(email)?;
+    if role == Role::Owner {
+        return Err(Error::field("role", "invalid"));
+    }
+    match workspace_id {
+        None if !is_instance_admin => return Err(Error::forbidden()),
+        None => {}
+        Some(ws) => {
+            let (mine, kind) = my_role(tx, scope, ws).await?;
+            if kind == "personal" {
+                return Err(Error::field("workspace_id", "invalid"));
+            }
+            if !matches!(mine, Role::Owner | Role::Admin) {
+                return Err(Error::forbidden());
+            }
+        }
+    }
+    // Does the person already have an account here? (system-level fact, asked without RLS.)
+    let existing: Option<Uuid> = sqlx::query_scalar("SELECT app_user_id_by_email($1::citext)")
+        .bind(&email)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if let Some(user) = existing {
+        let Some(ws) = workspace_id else {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "This person already has an account here.",
+            ));
+        };
+        let member: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM memberships WHERE workspace_id = $1 AND user_id = $2)",
+        )
+        .bind(ws)
+        .bind(user)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        if member {
+            return Err(Error::field("email", "already_member"));
+        }
+    }
+    let pending: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM invitations WHERE invited_by = $1 AND accepted_at IS NULL AND revoked_at IS NULL
+           AND expires_at > now()",
+    )
+    .bind(scope.user_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if pending >= MAX_PENDING {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Too many invitations are waiting.",
+        ));
+    }
+    // A new invitation to the same place replaces the previous one.
+    sqlx::query(
+        "UPDATE invitations SET revoked_at = now()
+         WHERE email = $1 AND workspace_id IS NOT DISTINCT FROM $2 AND accepted_at IS NULL AND revoked_at IS NULL",
+    )
+    .bind(&email)
+    .bind(workspace_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let issued = token::issue(PREFIX);
+    let id = bragnan_core::ids::new_id();
+    sqlx::query(
+        "INSERT INTO invitations (id, tenant_id, invited_by, email, token_hash, workspace_id, role, expires_at,
+                                  workspace_name, invited_by_name)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::member_role, $8,
+                 (SELECT name FROM workspaces WHERE id = $6), (SELECT display_name FROM users WHERE id = $3))",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&email)
+    .bind(&issued.hash)
+    .bind(workspace_id)
+    .bind(role.as_str())
+    .bind(OffsetDateTime::now_utc() + INVITE_TTL)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "invitation.created",
+            "invitation",
+            id,
+            serde_json::json!({ "workspace_id": workspace_id, "role": role.as_str(), "existing_account": existing.is_some() }),
+        ),
+    )
+    .await?;
+    let invitation =
+        sqlx::query_as::<_, Invitation>(sqlx::AssertSqlSafe(format!("{SELECT} WHERE i.id = $1")))
+            .bind(id)
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    Ok(NewInvitation {
+        invitation,
+        token: issued.plaintext,
+    })
+}
+
+/// Pending invitations the caller can see: sent by them, to workspaces they run (or all, for
+/// instance administrators), excluding those addressed to themselves.
+pub async fn list_sent(tx: &mut Tx, scope: Scope) -> Result<Vec<Invitation>, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "{SELECT} WHERE i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()
+           AND i.email <> (SELECT email FROM users WHERE id = $1)
+         ORDER BY i.created_at DESC LIMIT 100"
+    )))
+    .bind(scope.user_id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Pending invitations addressed to the caller's email.
+pub async fn list_mine(tx: &mut Tx, scope: Scope) -> Result<Vec<Invitation>, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "{SELECT} WHERE i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()
+           AND i.email = (SELECT email FROM users WHERE id = $1)
+         ORDER BY i.created_at DESC"
+    )))
+    .bind(scope.user_id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Revokes an invitation the caller sent or administers, or declines one addressed to them.
+pub async fn revoke(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let n = sqlx::query(
+        "UPDATE invitations SET revoked_at = now() WHERE id = $1 AND accepted_at IS NULL AND revoked_at IS NULL",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        entry(
+            scope,
+            "invitation.revoked",
+            "invitation",
+            id,
+            serde_json::json!({}),
+        ),
+    )
+    .await
+}
+
+/// What the invited person sees before accepting (public, by token).
+#[derive(Debug, Clone, Serialize)]
+pub struct Preview {
+    pub email: String,
+    pub invited_by_name: String,
+    pub workspace_name: Option<String>,
+    pub role: String,
+    pub account_exists: bool,
+    #[serde(with = "time::serde::rfc3339")]
+    pub expires_at: OffsetDateTime,
+}
+
+fn link_refused() -> Error {
+    Error::new(
+        ErrorKind::NotFound,
+        "This invitation is not valid any more. Ask for a new one.",
+    )
+}
+
+type InviteRow = (Uuid, Uuid, String, Option<Uuid>, String, OffsetDateTime);
+
+async fn by_token(tx: &mut Tx, token_plain: &str, lock: bool) -> Result<InviteRow, Error> {
+    if !token_plain.starts_with(PREFIX) || token_plain.len() > 100 {
+        return Err(link_refused());
+    }
+    let sql = format!(
+        "SELECT id, tenant_id, email::text, workspace_id, role::text, expires_at FROM invitations
+         WHERE token_hash = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now(){}",
+        if lock { " FOR UPDATE" } else { "" }
+    );
+    sqlx::query_as::<_, InviteRow>(sqlx::AssertSqlSafe(sql))
+        .bind(token::hash_token(token_plain))
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(link_refused)
+}
+
+/// Public lookup (system path): who invites you, where, and whether you already have an account.
+pub async fn preview(db: &Db, token_plain: &str) -> Result<Preview, Error> {
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    let (id, _, email, workspace_id, role, expires_at) = by_token(&mut tx, token_plain, false).await?;
+    let (invited_by_name, workspace_name): (String, Option<String>) = sqlx::query_as(
+        "SELECT u.display_name, w.name FROM invitations i JOIN users u ON u.id = i.invited_by
+         LEFT JOIN workspaces w ON w.id = i.workspace_id WHERE i.id = $1",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let account_exists: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE email = $1)")
+        .bind(&email)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Preview {
+        email,
+        invited_by_name,
+        workspace_name: workspace_id.and(workspace_name),
+        role,
+        account_exists,
+        expires_at,
+    })
+}
+
+async fn join(
+    tx: &mut Tx,
+    tenant: Uuid,
+    workspace_id: Option<Uuid>,
+    user: Uuid,
+    role: &str,
+) -> Result<(), Error> {
+    if let Some(ws) = workspace_id {
+        sqlx::query(
+            "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, $4::member_role)
+             ON CONFLICT (workspace_id, user_id) DO NOTHING",
+        )
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .bind(role)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
+    Ok(())
+}
+
+pub struct NewAccount {
+    pub token: String,
+    pub display_name: String,
+    pub password: String,
+    pub agent_name: String,
+    pub locale: String,
+    pub timezone: String,
+}
+
+/// A new person accepts: creates their account (with the invited email), personal space and agent,
+/// joins the workspace if any, and signs in on the web (system path).
+pub async fn accept_new(
+    db: &Db,
+    input: NewAccount,
+    session_ttl: Duration,
+    meta: &SessionMeta,
+) -> Result<IssuedSession, Error> {
+    let display_name = validate::display_name(&input.display_name)?;
+    let agent_name = validate::agent_name(&input.agent_name)?;
+    let locale = validate::locale(&input.locale)?;
+    let timezone = validate::timezone(&input.timezone)?;
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    let (id, tenant, email, workspace_id, role, _) = by_token(&mut tx, &input.token, true).await?;
+    let taken: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE email = $1)")
+        .bind(&email)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    if taken {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "An account with this email exists. Sign in to accept the invitation.",
+        ));
+    }
+    password::check_policy(&input.password, &email)?;
+    let password_hash = password::hash(input.password).await?;
+    let user = bragnan_core::ids::new_id();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)",
+    )
+    .bind(user)
+    .bind(tenant)
+    .bind(&email)
+    .bind(&display_name)
+    .bind(&locale)
+    .bind(&timezone)
+    .bind(&password_hash)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    bootstrap::create_personal_space(
+        &mut tx,
+        tenant,
+        user,
+        bragnan_core::ids::new_id(),
+        bragnan_core::ids::new_id(),
+        &agent_name,
+    )
+    .await?;
+    join(&mut tx, tenant, workspace_id, user, &role).await?;
+    sqlx::query("UPDATE invitations SET accepted_at = now(), accepted_by = $2 WHERE id = $1")
+        .bind(id)
+        .bind(user)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let scope = Scope {
+        tenant_id: tenant,
+        user_id: user,
+    };
+    audit(
+        &mut tx,
+        AuditEntry {
+            ip: meta.ip.clone(),
+            request_id: meta.request_id.clone(),
+            ..entry(
+                scope,
+                "invitation.accepted",
+                "invitation",
+                id,
+                serde_json::json!({ "new_account": true }),
+            )
+        },
+    )
+    .await?;
+    let issued = session::issue_in(&mut tx, tenant, user, SessionKind::Web, session_ttl, meta).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(issued)
+}
+
+/// A signed-in person accepts an invitation addressed to their email (by token or by id).
+pub async fn accept_existing(
+    db: &Db,
+    scope: Scope,
+    token_plain: Option<&str>,
+    id: Option<Uuid>,
+) -> Result<(), Error> {
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    let row = match (token_plain, id) {
+        (Some(t), _) => by_token(&mut tx, t, true).await?,
+        (None, Some(id)) => sqlx::query_as::<_, InviteRow>(
+            "SELECT id, tenant_id, email::text, workspace_id, role::text, expires_at FROM invitations
+             WHERE id = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > now() FOR UPDATE",
+        )
+        .bind(id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(link_refused)?,
+        (None, None) => return Err(link_refused()),
+    };
+    let (id, tenant, email, workspace_id, role, _) = row;
+    let mine: Option<String> =
+        sqlx::query_scalar("SELECT email::text FROM users WHERE id = $1 AND tenant_id = $2")
+            .bind(scope.user_id)
+            .bind(scope.tenant_id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    // The invitation is for someone else (or another instance's tenant): same answer as unknown.
+    if tenant != scope.tenant_id || mine.as_deref().map(str::to_lowercase) != Some(email.to_lowercase()) {
+        return Err(link_refused());
+    }
+    join(&mut tx, tenant, workspace_id, scope.user_id, &role).await?;
+    sqlx::query("UPDATE invitations SET accepted_at = now(), accepted_by = $2 WHERE id = $1")
+        .bind(id)
+        .bind(scope.user_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        &mut tx,
+        entry(
+            scope,
+            "invitation.accepted",
+            "invitation",
+            id,
+            serde_json::json!({ "new_account": false }),
+        ),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(())
+}
+
+// ── Members ─────────────────────────────────────────────────────────────────
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct Member {
+    pub user_id: Uuid,
+    pub display_name: String,
+    pub email: String,
+    pub role: String,
+    #[serde(with = "time::serde::rfc3339")]
+    pub joined_at: OffsetDateTime,
+}
+
+pub async fn members(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Vec<Member>, Error> {
+    my_role(tx, scope, workspace_id).await?;
+    sqlx::query_as(
+        "SELECT m.user_id, u.display_name, u.email::text AS email, m.role::text AS role, m.created_at AS joined_at
+         FROM memberships m JOIN users u ON u.id = m.user_id
+         WHERE m.workspace_id = $1
+         ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 WHEN 'member' THEN 2 ELSE 3 END, u.display_name",
+    )
+    .bind(workspace_id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+async fn owners(tx: &mut Tx, workspace_id: Uuid) -> Result<i64, Error> {
+    sqlx::query_scalar("SELECT count(*) FROM memberships WHERE workspace_id = $1 AND role = 'owner'")
+        .bind(workspace_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
+async fn role_of(tx: &mut Tx, workspace_id: Uuid, user: Uuid) -> Result<Role, Error> {
+    let r: Option<String> =
+        sqlx::query_scalar("SELECT role::text FROM memberships WHERE workspace_id = $1 AND user_id = $2")
+            .bind(workspace_id)
+            .bind(user)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    r.as_deref().and_then(Role::parse).ok_or_else(Error::not_found)
+}
+
+/// Changes someone's role. Owners and admins manage members; only owners grant or remove the owner
+/// role, and the last owner cannot step down.
+pub async fn set_role(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+    user: Uuid,
+    role: Role,
+) -> Result<(), Error> {
+    let (mine, kind) = my_role(tx, scope, workspace_id).await?;
+    if kind == "personal" {
+        return Err(Error::forbidden());
+    }
+    let current = role_of(tx, workspace_id, user).await?;
+    let touches_owner = current == Role::Owner || role == Role::Owner;
+    if !matches!(mine, Role::Owner | Role::Admin) || (touches_owner && mine != Role::Owner) {
+        return Err(Error::forbidden());
+    }
+    if current == Role::Owner && role != Role::Owner && owners(tx, workspace_id).await? <= 1 {
+        return Err(Error::field("role", "last_owner"));
+    }
+    sqlx::query("UPDATE memberships SET role = $3::member_role WHERE workspace_id = $1 AND user_id = $2")
+        .bind(workspace_id)
+        .bind(user)
+        .bind(role.as_str())
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "workspace.member.role",
+            "workspace",
+            workspace_id,
+            serde_json::json!({ "user_id": user, "role": role.as_str() }),
+        ),
+    )
+    .await
+}
+
+/// Removes someone (owners and admins), or leaves (anyone). The last owner cannot leave.
+pub async fn remove(tx: &mut Tx, scope: Scope, workspace_id: Uuid, user: Uuid) -> Result<(), Error> {
+    let (mine, kind) = my_role(tx, scope, workspace_id).await?;
+    if kind == "personal" {
+        return Err(Error::forbidden());
+    }
+    let current = role_of(tx, workspace_id, user).await?;
+    let leaving = user == scope.user_id;
+    if !leaving
+        && (!matches!(mine, Role::Owner | Role::Admin) || (current == Role::Owner && mine != Role::Owner))
+    {
+        return Err(Error::forbidden());
+    }
+    if current == Role::Owner && owners(tx, workspace_id).await? <= 1 {
+        return Err(Error::field("user_id", "last_owner"));
+    }
+    // Leaving runs as the person themself, who cannot write memberships through RLS.
+    sqlx::query("SELECT app_leave_or_remove_member($1, $2)")
+        .bind(workspace_id)
+        .bind(user)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            if leaving {
+                "workspace.member.left"
+            } else {
+                "workspace.member.removed"
+            },
+            "workspace",
+            workspace_id,
+            serde_json::json!({ "user_id": user }),
+        ),
+    )
+    .await
+}

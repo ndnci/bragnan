@@ -152,7 +152,8 @@
       "memory": "Memoria",
       "storage": "Almacenamiento",
       "notifications": "Notificaciones",
-      "security": "Seguridad"
+      "security": "Seguridad",
+      "people": "Personas"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -472,7 +473,9 @@
       "unreadable": "No se pudo leer este archivo.",
       "unknown_format": "Este archivo no es un formato de exportación que Bragnan conozca.",
       "encrypted_export": "Esta exportación está cifrada. Exporta de nuevo sin contraseña (un archivo JSON o CSV sin cifrar).",
-      "incorrect": "Esta contraseña es incorrecta."
+      "incorrect": "Esta contraseña es incorrecta.",
+      "already_member": "Esta persona ya es miembro.",
+      "last_owner": "Un espacio compartido necesita al menos un propietario."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1775,5 +1778,63 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "devices": "Dispositivos conectados"
+  },
+  "people": {
+    "forMe": "Invitaciones para ti",
+    "invitedYou": "{name} te invita a {place} como {role}.",
+    "thisInstance": "esta instancia",
+    "joined": "Te has unido a {place}.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "spaces": "Espacios compartidos",
+    "newSpace": "Nuevo espacio compartido",
+    "spacesIntro": "Espacios que compartes con tu familia o tus colegas. Tu espacio personal sigue siendo solo tuyo.",
+    "noSpaces": "Todavía no estás en ningún espacio compartido.",
+    "spaceName": "Nombre",
+    "spaceKind": "Tipo",
+    "kinds": {
+      "family": "Familia",
+      "team": "Equipo"
+    },
+    "create": "Crear",
+    "yourRole": "Tú: {role}",
+    "members": "Miembros de {name}",
+    "roleOf": "Rol de {name}",
+    "roleChanged": "Rol cambiado.",
+    "left": "Has salido de {place}.",
+    "leave": "Salir",
+    "removeWho": "Quitar a {name}",
+    "roles": {
+      "owner": "Propietario",
+      "admin": "Admin",
+      "member": "Miembro",
+      "viewer": "Lector"
+    },
+    "invite": "Invitar a alguien",
+    "inviteIntro": "Crea un enlace y envíaselo tú mismo a la persona. Funciona una vez, durante 7 días. Quien ya tiene una cuenta aquí lo acepta desde sus ajustes.",
+    "email": "Su correo",
+    "place": "En",
+    "role": "Rol",
+    "accountOnly": "Solo una cuenta, sin espacio compartido",
+    "createLink": "Crear enlace de invitación",
+    "close": "Cerrar",
+    "linkReady": "Invitación para {email}",
+    "linkHelp": "Envíale este enlace. No se volverá a mostrar.",
+    "copyLink": "Copiar enlace",
+    "copied": "Copiado.",
+    "copyFailed": "No se pudo copiar. Selecciona el enlace y cópialo.",
+    "sent": "Invitaciones pendientes",
+    "sentTo": "{place}, {role}",
+    "expires": "caduca el {date}",
+    "revoke": "Revocar"
+  },
+  "invite": {
+    "title": "Estás invitado",
+    "invalid": "Este enlace de invitación ya no funciona. Pide uno nuevo.",
+    "toSpace": "{name} te invita a unirte a {place} como {role}.",
+    "toInstance": "{name} te invita a esta instancia de Bragnan.",
+    "signIn": "{email} ya tiene una cuenta aquí. Inicia sesión y acepta la invitación en Ajustes, Personas.",
+    "otherAccount": "Esta invitación es para {email}. Cierra sesión e inicia sesión con esa cuenta para aceptarla.",
+    "create": "Crear mi cuenta"
   }
 }

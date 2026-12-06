@@ -152,7 +152,8 @@
       "memory": "Mémoire",
       "storage": "Stockage",
       "notifications": "Notifications",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "people": "Personnes"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -472,7 +473,9 @@
       "unreadable": "Ce fichier n'a pas pu être lu.",
       "unknown_format": "Ce fichier n'est pas un format d'export connu de Bragnan.",
       "encrypted_export": "Cet export est chiffré. Exportez à nouveau sans mot de passe (fichier JSON ou CSV en clair).",
-      "incorrect": "Ce mot de passe est incorrect."
+      "incorrect": "Ce mot de passe est incorrect.",
+      "already_member": "Cette personne est déjà membre.",
+      "last_owner": "Un espace partagé doit garder au moins un propriétaire."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1775,5 +1778,63 @@
     "cancel": "Annuler",
     "close": "Fermer",
     "devices": "Appareils connectés"
+  },
+  "people": {
+    "forMe": "Invitations pour vous",
+    "invitedYou": "{name} vous invite dans {place} en tant que {role}.",
+    "thisInstance": "cette instance",
+    "joined": "Vous avez rejoint {place}.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "spaces": "Espaces partagés",
+    "newSpace": "Nouvel espace partagé",
+    "spacesIntro": "Les espaces que vous partagez avec votre famille ou vos collègues. Votre espace personnel reste à vous seul.",
+    "noSpaces": "Vous n’êtes encore dans aucun espace partagé.",
+    "spaceName": "Nom",
+    "spaceKind": "Type",
+    "kinds": {
+      "family": "Famille",
+      "team": "Équipe"
+    },
+    "create": "Créer",
+    "yourRole": "Vous : {role}",
+    "members": "Membres de {name}",
+    "roleOf": "Rôle de {name}",
+    "roleChanged": "Rôle modifié.",
+    "left": "Vous avez quitté {place}.",
+    "leave": "Quitter",
+    "removeWho": "Retirer {name}",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Admin",
+      "member": "Membre",
+      "viewer": "Lecteur"
+    },
+    "invite": "Inviter quelqu’un",
+    "inviteIntro": "Créez un lien et envoyez-le vous-même à la personne. Il fonctionne une fois, pendant 7 jours. Une personne qui a déjà un compte ici l’accepte depuis ses réglages.",
+    "email": "Son e-mail",
+    "place": "Dans",
+    "role": "Rôle",
+    "accountOnly": "Un compte seulement, sans espace partagé",
+    "createLink": "Créer le lien d’invitation",
+    "close": "Fermer",
+    "linkReady": "Invitation pour {email}",
+    "linkHelp": "Envoyez-lui ce lien. Il ne sera plus affiché.",
+    "copyLink": "Copier le lien",
+    "copied": "Copié.",
+    "copyFailed": "Copie impossible. Sélectionnez le lien et copiez-le.",
+    "sent": "Invitations en attente",
+    "sentTo": "{place}, {role}",
+    "expires": "expire le {date}",
+    "revoke": "Révoquer"
+  },
+  "invite": {
+    "title": "Vous êtes invité",
+    "invalid": "Ce lien d’invitation ne fonctionne plus. Demandez-en un nouveau.",
+    "toSpace": "{name} vous invite à rejoindre {place} en tant que {role}.",
+    "toInstance": "{name} vous invite sur cette instance Bragnan.",
+    "signIn": "{email} a déjà un compte ici. Connectez-vous, puis acceptez l’invitation dans Réglages, Personnes.",
+    "otherAccount": "Cette invitation est pour {email}. Déconnectez-vous et connectez-vous avec ce compte pour l’accepter.",
+    "create": "Créer mon compte"
   }
 }
