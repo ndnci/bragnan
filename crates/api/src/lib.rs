@@ -56,6 +56,7 @@ pub fn router(state: AppState) -> Router {
                 .patch(routes::vault::update)
                 .delete(routes::vault::delete),
         )
+        .route("/vault/export", post(routes::vault::export))
         .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
         .route("/vault/items/{id}/code", post(routes::vault::code))
         .route("/vault/items/{id}/shares", post(routes::vault::share))
@@ -368,6 +369,8 @@ pub fn router(state: AppState) -> Router {
     let large = Router::new()
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/memory/import", post(routes::memory::import_memory))
+        .route("/vault/import/preview", post(routes::vault::import_preview))
+        .route("/vault/import", post(routes::vault::import))
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(

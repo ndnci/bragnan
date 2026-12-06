@@ -16,6 +16,7 @@ pub mod keyring;
 pub mod rewrap;
 pub mod store;
 pub mod totp;
+pub mod transfer;
 
 pub use crypto::{Envelope, Sealed};
 pub use keyring::Keyring;

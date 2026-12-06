@@ -59,3 +59,22 @@ Status: Accepted · Date: 2026-12-04
   `[secret]` in it and in any `Location`.
 - Each grant (`vault.grant`, actor `agent`) and each use (`vault.reveal`, reason
   `broker:<tool>`) is in the item's history.
+
+## Import and export (V-004)
+
+- **Import** reads unencrypted exports from Bitwarden (JSON, CSV), 1Password (1PUX, CSV), Proton
+  Pass (JSON or its ZIP, CSV) and LastPass (CSV). The format is detected from the content when not
+  given. Files are capped at 10 MiB (50 MiB per archive entry, 5,000 items); cards, identities and
+  empty entries are counted as skipped, and an unreadable one-time code key is dropped with a note
+  rather than failing the item.
+- Import is two steps: `POST /vault/import/preview` parses the file and returns names, usernames,
+  sites and flags only, never passwords; nothing is stored. `POST /vault/import` sends the same
+  file again with the chosen indices. Duplicates are matched against the person's own items
+  (decrypted in memory, keyed by kind, name, site and username) and against earlier entries of the
+  same file; the UI leaves both unticked.
+- **Encrypted exports are refused** (`encrypted_export`): Bragnan never asks for another manager's
+  master password. The UI warns that plain exports hold passwords in clear and should be deleted.
+- **Export** gives the person's own items (not those shared with them) as Bitwarden JSON or CSV,
+  unencrypted. It needs the account password (rate limited per person), is audited as
+  `vault.export`, and is sent with `Cache-Control: no-store`.
+- Imports are one-off copies. Live sync with other managers is not part of this decision.

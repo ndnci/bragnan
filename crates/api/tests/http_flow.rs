@@ -1532,3 +1532,102 @@ async fn vault_items_reveal_codes_and_history() {
     let (s, _, _) = send("GET", format!("/api/v1/vault/items/{id}"), Value::Null).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
 }
+
+#[tokio::test]
+async fn vault_import_preview_dedup_and_export() {
+    use base64::Engine;
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let post = |uri: &'static str, body: Value| {
+        let app = app.clone();
+        let (cookie, csrf) = (cookie.clone(), csrf.clone());
+        async move {
+            let res = app
+                .oneshot(
+                    json_req("POST", uri, body.clone())
+                        .header(header::COOKIE, &cookie)
+                        .header("x-csrf-token", &csrf)
+                        .body(Body::from(body.to_string()))
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            let status = res.status();
+            let headers = res.headers().clone();
+            let bytes = res.into_body().collect().await.unwrap().to_bytes();
+            (status, headers, String::from_utf8_lossy(&bytes).into_owned())
+        }
+    };
+    let csv = "url,username,password,totp,extra,name,grouping,fav\n\
+               https://bank.example.test,ada,pw-bank-123,,,Bank,Money,0\n\
+               http://sn,,,,alarm code 4321,Alarm,,0\n";
+    let data = base64::engine::general_purpose::STANDARD.encode(csv);
+
+    let (s, _, body) = post("/api/v1/vault/import/preview", json!({ "data": data })).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let preview: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(preview["format"], "lastpass_csv");
+    assert_eq!(preview["items"].as_array().unwrap().len(), 2);
+    assert_eq!(preview["items"][0]["username"], "ada");
+    assert_eq!(preview["items"][0]["has_password"], true);
+    assert!(!body.contains("pw-bank-123"));
+
+    let (s, _, body) = post("/api/v1/vault/import", json!({ "data": data, "indices": [0, 1] })).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert_eq!(serde_json::from_str::<Value>(&body).unwrap()["created"], 2);
+
+    // A second preview knows both are already there.
+    let (_, _, body) = post("/api/v1/vault/import/preview", json!({ "data": data })).await;
+    let preview: Value = serde_json::from_str(&body).unwrap();
+    assert!(
+        preview["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|i| i["duplicate_of"].is_string())
+    );
+
+    // Encrypted exports and unknown files are explained, not guessed.
+    let enc = base64::engine::general_purpose::STANDARD.encode(r#"{"encrypted":true,"items":[]}"#);
+    let (s, _, body) = post("/api/v1/vault/import/preview", json!({ "data": enc })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(body.contains("encrypted_export"));
+
+    // Export needs the account password.
+    let (s, _, _) = post(
+        "/api/v1/vault/export",
+        json!({ "format": "csv", "password": "wrong password" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, headers, body) = post(
+        "/api/v1/vault/export",
+        json!({ "format": "bitwarden_json", "password": "correct horse battery staple" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(
+        headers[header::CONTENT_DISPOSITION]
+            .to_str()
+            .unwrap()
+            .contains("bragnan-vault.json")
+    );
+    let doc: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(doc["encrypted"], false);
+    assert_eq!(doc["items"].as_array().unwrap().len(), 2);
+    assert!(body.contains("pw-bank-123"));
+    assert_eq!(doc["folders"][0]["name"], "money");
+
+    // The exported file imports again (round trip) and is recognised as Bitwarden.
+    let again = base64::engine::general_purpose::STANDARD.encode(&body);
+    let (_, _, body) = post("/api/v1/vault/import/preview", json!({ "data": again })).await;
+    let preview: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(preview["format"], "bitwarden_json");
+    assert!(
+        preview["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|i| i["duplicate_of"].is_string())
+    );
+}

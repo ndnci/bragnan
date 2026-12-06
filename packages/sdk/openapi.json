@@ -7860,6 +7860,129 @@
         }
       }
     },
+    "/api/v1/vault/export": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Downloads the caller's own items unencrypted. Asks for the account password; audited.",
+        "operationId": "exportVault",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The export file",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/import": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Imports the chosen entries of an export file, all or nothing.",
+        "operationId": "importVault",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultImportResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/import/preview": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Reads an export file and lists what would be imported (no passwords), with duplicates.",
+        "operationId": "previewVaultImport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultImportFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultImportPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/items": {
       "get": {
         "tags": [
@@ -15469,6 +15592,23 @@
           }
         }
       },
+      "VaultExportRequest": {
+        "type": "object",
+        "required": [
+          "format",
+          "password"
+        ],
+        "properties": {
+          "format": {
+            "type": "string",
+            "description": "`bitwarden_json` or `csv` (Bitwarden CSV columns)."
+          },
+          "password": {
+            "type": "string",
+            "description": "The account password, to confirm."
+          }
+        }
+      },
       "VaultFields": {
         "type": "object",
         "required": [
@@ -15483,6 +15623,160 @@
             "propertyNames": {
               "type": "string"
             }
+          }
+        }
+      },
+      "VaultImportFile": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "The export file, Base64-encoded (10 MiB at most)."
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`bitwarden_json`, `bitwarden_csv`, `1password_1pux`, `1password_csv`, `protonpass_json`,\n`protonpass_csv` or `lastpass_csv`; detected when absent."
+          }
+        }
+      },
+      "VaultImportItem": {
+        "type": "object",
+        "required": [
+          "index",
+          "kind",
+          "name",
+          "has_password",
+          "has_totp",
+          "tags",
+          "repeated",
+          "notes"
+        ],
+        "properties": {
+          "duplicate_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Already in the vault."
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "has_totp": {
+            "type": "boolean"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Fixes made while reading: `totp_dropped`."
+          },
+          "repeated": {
+            "type": "boolean",
+            "description": "Earlier in the same file."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "VaultImportPreview": {
+        "type": "object",
+        "required": [
+          "format",
+          "skipped",
+          "items"
+        ],
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VaultImportItem"
+            }
+          },
+          "skipped": {
+            "type": "integer",
+            "description": "Entries left out (cards, identities, empty entries…).",
+            "minimum": 0
+          }
+        }
+      },
+      "VaultImportRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VaultImportFile"
+          },
+          {
+            "type": "object",
+            "required": [
+              "indices"
+            ],
+            "properties": {
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Indexes from the preview to import."
+              },
+              "workspace_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Defaults to the personal workspace."
+              }
+            }
+          }
+        ]
+      },
+      "VaultImportResult": {
+        "type": "object",
+        "required": [
+          "created"
+        ],
+        "properties": {
+          "created": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },

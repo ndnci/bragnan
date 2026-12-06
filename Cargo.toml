@@ -75,6 +75,10 @@ chacha20poly1305 = "0.11"
 hkdf = "0.13"
 zeroize = { version = "1.9", features = ["derive"] }
 
+# Vault import/export: CSV files and zip archives (1Password 1PUX, Proton Pass), read in memory only.
+csv = "1.4"
+zip = { version = "9.9", default-features = false, features = ["deflate"] }
+
 # Agent tools: JSON Schema validation without remote $ref resolution; IANA time zones bundled.
 jsonschema = { version = "0.64", default-features = false }
 jiff = { version = "1.1", features = ["tzdb-bundle-always"] }

@@ -330,6 +330,32 @@ export function useVaultCode() {
   );
 }
 
+export type VaultImportPreview = Schemas["VaultImportPreview"];
+export type VaultImportItem = Schemas["VaultImportItem"];
+export type VaultExportFormat = Schemas["VaultExportRequest"]["format"];
+
+/** Reads an export file in the vault's format list and lists what it holds; nothing is saved. */
+export function usePreviewVaultImport() {
+  return useMutation({
+    mutationFn: (body: Schemas["VaultImportFile"]) =>
+      unwrap(api.POST("/api/v1/vault/import/preview", { body })),
+  });
+}
+
+export function useImportVault() {
+  return useVaultMutation((body: Schemas["VaultImportRequest"]) =>
+    unwrap(api.POST("/api/v1/vault/import", { body })),
+  );
+}
+
+/** Downloads the person's own items as a plain (unencrypted) file. */
+export function useExportVault() {
+  return useMutation({
+    mutationFn: (body: Schemas["VaultExportRequest"]) =>
+      unwrap(api.POST("/api/v1/vault/export", { body, parseAs: "text" })) as Promise<string>,
+  });
+}
+
 // ── Tools, permissions and approvals ─────────────────────────────────────────
 
 export const toolKeys = { list: ["tools"] as const };
@@ -551,7 +577,7 @@ function useMemoryMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: fn,
-    onSuccess: () => qc.invalidateQueries({ queryKey: memoryKeys.all }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: memoryKeys.all }),
   });
 }
 

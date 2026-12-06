@@ -456,7 +456,11 @@
       "invalid_totp": "This is not a valid one-time code key.",
       "string_required": "Enter text.",
       "managed": "Managed elsewhere.",
-      "forbidden": "You can’t use this workspace."
+      "forbidden": "You can’t use this workspace.",
+      "unreadable": "This file could not be read.",
+      "unknown_format": "This file is not an export format Bragnan knows.",
+      "encrypted_export": "This export is encrypted. Export again without a password (a plain JSON or CSV file).",
+      "incorrect": "This password is incorrect."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1652,6 +1656,47 @@
         "broker": "used by {tool}"
       },
       "agent": "{name}’s agent"
+    },
+    "transfer": {
+      "open": "Import or export",
+      "importTitle": "Import from another password manager",
+      "importHelp": "Bitwarden, 1Password, Proton Pass and LastPass exports are supported (JSON, CSV, 1PUX or ZIP, 10 MB at most). Nothing is saved until you choose what to import.",
+      "file": "Export file",
+      "filePlaceholder": "Choose a file",
+      "plainWarning": "Export files from other managers hold your passwords in plain text. Delete the file once it is imported.",
+      "reading": "Reading the file…",
+      "found": "{count, plural, one {# item} other {# items}} found in this {format} export.",
+      "skipped": "{count, plural, one {# entry was} other {# entries were}} left out (cards, identities or empty entries).",
+      "previewTable": "Items in the file",
+      "selectAll": "Select all",
+      "name": "Name",
+      "details": "Details",
+      "include": "Import {name}",
+      "duplicate": "Already in your vault",
+      "repeated": "Repeated in the file",
+      "hasCode": "One-time code",
+      "codeDropped": "Unreadable code key left out",
+      "importButton": "{count, plural, one {Import # item} other {Import # items}}",
+      "imported": "{count, plural, one {# item imported.} other {# items imported.}}",
+      "exportTitle": "Export your items",
+      "exportHelp": "Downloads the items you own (not those shared with you) as a file Bitwarden and most password managers can import.",
+      "exportWarning": "The file is not encrypted: anyone who gets it can read every password. Keep it somewhere safe and delete it when you are done.",
+      "format": "Format",
+      "password": "Your account password",
+      "exportButton": "Download export",
+      "exported": "Export downloaded.",
+      "syncLater": "Imports are one-off copies: changes made later in the other manager are not synced.",
+      "formats": {
+        "bitwarden_json": "Bitwarden (JSON)",
+        "bitwarden_csv": "Bitwarden (CSV)",
+        "1password_1pux": "1Password (1PUX)",
+        "1password_csv": "1Password (CSV)",
+        "protonpass_json": "Proton Pass (JSON)",
+        "protonpass_csv": "Proton Pass (CSV)",
+        "lastpass_csv": "LastPass (CSV)",
+        "csv": "CSV (Bitwarden columns)"
+      },
+      "clearFile": "Remove the file"
     }
   }
 }

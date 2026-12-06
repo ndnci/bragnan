@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, test, type Page } from "@playwright/test";
@@ -310,8 +311,12 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await openMenuItem("Memory");
   await expect(page.getByRole("dialog").getByText("The user likes jazz")).toHaveCount(0);
-  await page.getByRole("dialog").getByRole("switch", { name: "Private mode" }).click({ force: true });
-  await expect(page.getByRole("dialog").getByRole("switch", { name: "Private mode" })).not.toBeChecked();
+  const privateAgain = page.getByRole("dialog").getByRole("switch", { name: "Private mode" });
+  await expect(privateAgain).toBeChecked();
+  await expect(privateAgain).toBeEnabled();
+  await page.waitForTimeout(300); // let the panel finish opening
+  await privateAgain.click({ force: true });
+  await expect(privateAgain).not.toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -865,6 +870,66 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Delete" }).click();
   await expect(dialog.getByText("Pick an item, or add one.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("vault: import a LastPass CSV with a preview, then export with the account password", async () => {
+  await openMenuItem("Vault");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Import or export" }).click();
+  const csv =
+    "url,username,password,totp,extra,name,grouping,fav\n" +
+    "https://bank.example.test,ada,pw-bank-123,,,Bank,Money,0\n" +
+    "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n" +
+    "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n";
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "lastpass_export.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(csv),
+  });
+  await expect(dialog.getByText("3 items found in this LastPass (CSV) export.")).toBeVisible();
+  const table = dialog.getByRole("table", { name: "Items in the file" });
+  await expect(table.getByText("Repeated in the file")).toHaveCount(1);
+  // The repeated entry starts unticked.
+  await expect(dialog.getByRole("button", { name: "Import 2 items" })).toBeEnabled();
+  await expect(dialog.getByText("plain text", { exact: false }).first()).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/vault-import.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await dialog.getByRole("button", { name: "Import 2 items" }).click();
+  await expect(page.getByText("2 items imported.")).toBeVisible();
+  const list = dialog.getByRole("list", { name: "Vault items" });
+  await expect(list.getByRole("button", { name: /Bank/ })).toBeVisible();
+  await expect(list.getByRole("button", { name: /Mail/ })).toBeVisible();
+
+  // A second look at the same file sees every entry as already there.
+  await dialog.getByRole("button", { name: "Import or export" }).click();
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: "lastpass_export.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(csv),
+  });
+  await expect(dialog.getByText("Already in your vault")).toHaveCount(3);
+  await expect(dialog.getByRole("button", { name: "Import 0 items" })).toBeDisabled();
+
+  const pw = dialog.getByLabel("Your account password");
+  await pw.fill("not the password");
+  await dialog.getByRole("button", { name: "Download export" }).click();
+  await expect(dialog.getByText("This password is incorrect.")).toBeVisible();
+  await pw.fill(password);
+  const download = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Download export" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("bragnan-vault.json");
+  const text = await readFile(await file.path(), "utf8");
+  const doc = JSON.parse(text) as { encrypted: boolean; items: { name: string }[] };
+  expect(doc.encrypted).toBe(false);
+  expect(doc.items.map((i) => i.name).sort()).toEqual(["Bank", "Mail"]);
+  await expect(pw).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

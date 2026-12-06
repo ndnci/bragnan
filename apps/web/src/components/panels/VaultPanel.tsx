@@ -1,17 +1,23 @@
 "use client";
 
-import { Badge, Button, Loader, SegmentedControl, TextInput } from "@mantine/core";
+import { ActionIcon, Badge, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
-import { IconArrowLeft, IconPlus, IconSearch } from "@tabler/icons-react";
+import { IconArrowLeft, IconArrowsTransferDown, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
 import { Empty } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
 import { ItemEditor } from "./vault/ItemEditor";
+import { Transfer } from "./vault/Transfer";
 import { hostOf, KindIcon, vaultKinds } from "./vault/kinds";
 
-type Mode = { view: "none" } | { view: "item"; id: string } | { view: "new" } | { view: "edit"; id: string };
+type Mode =
+  | { view: "none" }
+  | { view: "item"; id: string }
+  | { view: "new" }
+  | { view: "edit"; id: string }
+  | { view: "transfer" };
 
 /** Vault (W-009): logins, API keys, secure notes and one-time codes, encrypted at rest. */
 export default function VaultPanel() {
@@ -49,6 +55,17 @@ export default function VaultPanel() {
               >
                 {t("new")}
               </Button>
+              <Tooltip label={t("transfer.open")}>
+                <ActionIcon
+                  size="md"
+                  variant="default"
+                  aria-label={t("transfer.open")}
+                  aria-pressed={mode.view === "transfer"}
+                  onClick={() => setMode({ view: "transfer" })}
+                >
+                  <IconArrowsTransferDown size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
             </div>
             <SegmentedControl
               size="xs"
@@ -108,6 +125,7 @@ export default function VaultPanel() {
                 onCancel={() => setMode({ view: "none" })}
               />
             )}
+            {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
             {mode.view === "edit" && (
               <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
             )}

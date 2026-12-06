@@ -38,6 +38,8 @@
   --danger: #b4303c;
   --shadow: 0 24px 80px #3b315b19;
   --orb-glow: #a28bff21;
+  /* Mantine's light yellow text is too pale on white; use the warning ink instead. */
+  --mantine-color-yellow-light-color: var(--warn);
 }
 
 /* Mantine's neutral surfaces follow our tokens (default buttons, inputs, popovers, notifications). */

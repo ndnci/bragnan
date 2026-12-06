@@ -2272,6 +2272,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Downloads the caller's own items unencrypted. Asks for the account password; audited. */
+        post: operations["exportVault"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Imports the chosen entries of an export file, all or nothing. */
+        post: operations["importVault"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads an export file and lists what would be imported (no passwords), with duplicates. */
+        post: operations["previewVaultImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/items": {
         parameters: {
             query?: never;
@@ -4640,10 +4691,62 @@ export interface components {
              */
             remaining: number;
         };
+        VaultExportRequest: {
+            /** @description `bitwarden_json` or `csv` (Bitwarden CSV columns). */
+            format: string;
+            /** @description The account password, to confirm. */
+            password: string;
+        };
         VaultFields: {
             fields: {
                 [key: string]: string;
             };
+        };
+        VaultImportFile: {
+            /** @description The export file, Base64-encoded (10 MiB at most). */
+            data: string;
+            /**
+             * @description `bitwarden_json`, `bitwarden_csv`, `1password_1pux`, `1password_csv`, `protonpass_json`,
+             *     `protonpass_csv` or `lastpass_csv`; detected when absent.
+             */
+            format?: string | null;
+        };
+        VaultImportItem: {
+            /**
+             * Format: uuid
+             * @description Already in the vault.
+             */
+            duplicate_of?: string | null;
+            has_password: boolean;
+            has_totp: boolean;
+            index: number;
+            kind: string;
+            name: string;
+            /** @description Fixes made while reading: `totp_dropped`. */
+            notes: string[];
+            /** @description Earlier in the same file. */
+            repeated: boolean;
+            tags: string[];
+            url?: string | null;
+            username?: string | null;
+        };
+        VaultImportPreview: {
+            format: string;
+            items: components["schemas"]["VaultImportItem"][];
+            /** @description Entries left out (cards, identities, empty entries…). */
+            skipped: number;
+        };
+        VaultImportRequest: components["schemas"]["VaultImportFile"] & {
+            /** @description Indexes from the preview to import. */
+            indices: number[];
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        VaultImportResult: {
+            created: number;
         };
         VaultItem: {
             /** Format: date-time */
@@ -10296,6 +10399,108 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageDayDto"][];
+                };
+            };
+        };
+    };
+    exportVault: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultExportRequest"];
+            };
+        };
+        responses: {
+            /** @description The export file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importVault: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultImportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportResult"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewVaultImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultImportFile"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportPreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

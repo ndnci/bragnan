@@ -563,3 +563,209 @@ pub async fn unshare(
     commit(tx).await?;
     Ok(StatusCode::NO_CONTENT)
 }
+
+// ── Import and export (V-004) ───────────────────────────────────────────────
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = VaultImportFile)]
+pub struct ImportFile {
+    /// The export file, Base64-encoded (10 MiB at most).
+    pub data: String,
+    /// `bitwarden_json`, `bitwarden_csv`, `1password_1pux`, `1password_csv`, `protonpass_json`,
+    /// `protonpass_csv` or `lastpass_csv`; detected when absent.
+    pub format: Option<String>,
+}
+
+fn read_file(f: &ImportFile) -> Result<bragnan_vault::transfer::Parsed, Error> {
+    use base64::Engine;
+    let format = f
+        .format
+        .as_deref()
+        .filter(|s| !s.is_empty())
+        .map(|s| bragnan_vault::transfer::Format::parse(s).ok_or_else(|| Error::field("format", "invalid")))
+        .transpose()?;
+    if f.data.len() > bragnan_vault::transfer::MAX_FILE / 3 * 4 + 8 {
+        return Err(Error::field("file", "too_large"));
+    }
+    let bytes = Zeroizing::new(
+        base64::engine::general_purpose::STANDARD
+            .decode(f.data.trim())
+            .map_err(|_| Error::field("file", "unreadable"))?,
+    );
+    bragnan_vault::transfer::parse(&bytes, format)
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = VaultImportItem)]
+pub struct ImportItemDto {
+    pub index: usize,
+    pub kind: String,
+    pub name: String,
+    pub url: Option<String>,
+    pub username: Option<String>,
+    pub has_password: bool,
+    pub has_totp: bool,
+    pub tags: Vec<String>,
+    /// Already in the vault.
+    pub duplicate_of: Option<Uuid>,
+    /// Earlier in the same file.
+    pub repeated: bool,
+    /// Fixes made while reading: `totp_dropped`.
+    pub notes: Vec<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = VaultImportPreview)]
+pub struct ImportPreviewDto {
+    pub format: String,
+    /// Entries left out (cards, identities, empty entries…).
+    pub skipped: usize,
+    pub items: Vec<ImportItemDto>,
+}
+
+/// Reads an export file and lists what would be imported (no passwords), with duplicates.
+#[utoipa::path(post, operation_id = "previewVaultImport", path = "/api/v1/vault/import/preview", tag = "vault",
+    request_body = ImportFile, responses((status = 200, body = ImportPreviewDto), (status = 422, body = Problem)))]
+pub async fn import_preview(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ImportFile>,
+) -> ApiResult<Json<ImportPreviewDto>> {
+    let parsed = read_file(&req)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let existing = bragnan_vault::transfer::existing(&mut tx, &state.envelope, ctx.scope()).await?;
+    commit(tx).await?;
+    let items = bragnan_vault::transfer::preview(&parsed, &existing)
+        .into_iter()
+        .map(|p| ImportItemDto {
+            index: p.index,
+            kind: p.kind.into(),
+            name: p.name,
+            url: p.url,
+            username: p.username,
+            has_password: p.has_password,
+            has_totp: p.has_totp,
+            tags: p.tags,
+            duplicate_of: p.duplicate_of,
+            repeated: p.repeated,
+            notes: p.notes.into_iter().map(str::to_owned).collect(),
+        })
+        .collect();
+    Ok(Json(ImportPreviewDto {
+        format: parsed.format.as_str().into(),
+        skipped: parsed.skipped,
+        items,
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = VaultImportRequest)]
+pub struct ImportRequest {
+    #[serde(flatten)]
+    pub file: ImportFile,
+    /// Indexes from the preview to import.
+    pub indices: Vec<usize>,
+    /// Defaults to the personal workspace.
+    pub workspace_id: Option<Uuid>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = VaultImportResult)]
+pub struct ImportResultDto {
+    pub created: usize,
+}
+
+/// Imports the chosen entries of an export file, all or nothing.
+#[utoipa::path(post, operation_id = "importVault", path = "/api/v1/vault/import", tag = "vault",
+    request_body = ImportRequest, responses((status = 200, body = ImportResultDto), (status = 422, body = Problem)))]
+pub async fn import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ImportRequest>,
+) -> ApiResult<Json<ImportResultDto>> {
+    let parsed = read_file(&req.file)?;
+    let chosen: std::collections::HashSet<usize> = req.indices.into_iter().collect();
+    if chosen.is_empty() {
+        return Err(Error::field("indices", "required").into());
+    }
+    if chosen.iter().any(|i| *i >= parsed.items.len()) {
+        return Err(Error::field("indices", "invalid").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let workspace_id = match req.workspace_id {
+        Some(w) => {
+            writable_workspace(&mut tx, w).await?;
+            w
+        }
+        None => personal_workspace(&mut tx).await?,
+    };
+    let created = bragnan_vault::transfer::import(
+        &mut tx,
+        &state.envelope,
+        ctx.scope(),
+        workspace_id,
+        parsed,
+        &chosen,
+    )
+    .await?;
+    commit(tx).await?;
+    Ok(Json(ImportResultDto { created }))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = VaultExportRequest)]
+pub struct ExportRequest {
+    /// `bitwarden_json` or `csv` (Bitwarden CSV columns).
+    pub format: String,
+    /// The account password, to confirm.
+    pub password: String,
+}
+
+/// Downloads the caller's own items unencrypted. Asks for the account password; audited.
+#[utoipa::path(post, operation_id = "exportVault", path = "/api/v1/vault/export", tag = "vault",
+    request_body = ExportRequest,
+    responses((status = 200, description = "The export file", content_type = "application/octet-stream"),
+        (status = 403, body = Problem), (status = 429, body = Problem)))]
+pub async fn export(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ExportRequest>,
+) -> ApiResult<axum::response::Response> {
+    use axum::response::IntoResponse;
+    let format = match req.format.as_str() {
+        "bitwarden_json" => bragnan_vault::transfer::ExportFormat::BitwardenJson,
+        "csv" => bragnan_vault::transfer::ExportFormat::Csv,
+        _ => return Err(Error::field("format", "invalid").into()),
+    };
+    if !state.auth_limiter.check(&format!("vault-export|{}", ctx.user_id)) {
+        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
+    }
+    let stored: Option<String> = sqlx::query_scalar("SELECT password_hash FROM users WHERE id = $1")
+        .bind(ctx.user_id)
+        .fetch_optional(state.db.system())
+        .await
+        .map_err(db_err)?
+        .flatten();
+    if !bragnan_identity::password::verify(req.password, stored).await {
+        return Err(Error::field("password", "incorrect").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let body = bragnan_vault::transfer::export(&mut tx, &state.envelope, ctx.scope(), format).await?;
+    commit(tx).await?;
+    let (name, mime) = match format {
+        bragnan_vault::transfer::ExportFormat::BitwardenJson => ("bragnan-vault.json", "application/json"),
+        bragnan_vault::transfer::ExportFormat::Csv => ("bragnan-vault.csv", "text/csv; charset=utf-8"),
+    };
+    Ok((
+        [
+            (axum::http::header::CONTENT_TYPE, mime.to_owned()),
+            (
+                axum::http::header::CONTENT_DISPOSITION,
+                format!("attachment; filename=\"{name}\""),
+            ),
+            (axum::http::header::CACHE_CONTROL, "no-store".to_owned()),
+        ],
+        body.to_string(),
+    )
+        .into_response())
+}

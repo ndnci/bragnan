@@ -456,7 +456,11 @@
       "invalid_totp": "Non è una chiave di codice monouso valida.",
       "string_required": "Inserisci del testo.",
       "managed": "Gestito altrove.",
-      "forbidden": "Non puoi usare questo spazio."
+      "forbidden": "Non puoi usare questo spazio.",
+      "unreadable": "Impossibile leggere questo file.",
+      "unknown_format": "Questo file non è un formato di esportazione noto a Bragnan.",
+      "encrypted_export": "Questa esportazione è cifrata. Esporta di nuovo senza password (un file JSON o CSV in chiaro).",
+      "incorrect": "Questa password non è corretta."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1652,6 +1656,47 @@
         "broker": "usato da {tool}"
       },
       "agent": "l’agente di {name}"
+    },
+    "transfer": {
+      "open": "Importa o esporta",
+      "importTitle": "Importa da un altro gestore di password",
+      "importHelp": "Sono supportate le esportazioni di Bitwarden, 1Password, Proton Pass e LastPass (JSON, CSV, 1PUX o ZIP, al massimo 10 MB). Non viene salvato nulla finché non scegli cosa importare.",
+      "file": "File di esportazione",
+      "filePlaceholder": "Scegli un file",
+      "plainWarning": "I file esportati da altri gestori contengono le password in chiaro. Elimina il file dopo l'importazione.",
+      "reading": "Lettura del file…",
+      "found": "{count, plural, one {# elemento trovato} other {# elementi trovati}} in questa esportazione {format}.",
+      "skipped": "{count, plural, one {# voce è stata esclusa} other {# voci sono state escluse}} (carte, identità o voci vuote).",
+      "previewTable": "Elementi nel file",
+      "selectAll": "Seleziona tutto",
+      "name": "Nome",
+      "details": "Dettagli",
+      "include": "Importa {name}",
+      "duplicate": "Già nella cassaforte",
+      "repeated": "Ripetuto nel file",
+      "hasCode": "Codice monouso",
+      "codeDropped": "Chiave del codice illeggibile esclusa",
+      "importButton": "{count, plural, one {Importa # elemento} other {Importa # elementi}}",
+      "imported": "{count, plural, one {# elemento importato.} other {# elementi importati.}}",
+      "exportTitle": "Esporta i tuoi elementi",
+      "exportHelp": "Scarica gli elementi che ti appartengono (non quelli condivisi con te) in un file che Bitwarden e la maggior parte dei gestori sanno importare.",
+      "exportWarning": "Il file non è cifrato: chiunque lo ottenga può leggere tutte le password. Conservalo in un luogo sicuro ed eliminalo al termine.",
+      "format": "Formato",
+      "password": "La password del tuo account",
+      "exportButton": "Scarica l'esportazione",
+      "exported": "Esportazione scaricata.",
+      "syncLater": "Un'importazione è una copia una tantum: le modifiche successive nell'altro gestore non vengono sincronizzate.",
+      "formats": {
+        "bitwarden_json": "Bitwarden (JSON)",
+        "bitwarden_csv": "Bitwarden (CSV)",
+        "1password_1pux": "1Password (1PUX)",
+        "1password_csv": "1Password (CSV)",
+        "protonpass_json": "Proton Pass (JSON)",
+        "protonpass_csv": "Proton Pass (CSV)",
+        "lastpass_csv": "LastPass (CSV)",
+        "csv": "CSV (colonne Bitwarden)"
+      },
+      "clearFile": "Rimuovi il file"
     }
   }
 }

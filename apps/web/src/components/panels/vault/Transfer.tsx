@@ -1,0 +1,301 @@
+"use client";
+
+import { Alert, Badge, Button, Checkbox, FileInput, PasswordInput, Select, Table } from "@mantine/core";
+import { IconAlertTriangle, IconDownload, IconFileImport } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import {
+  useExportVault,
+  useImportVault,
+  usePreviewVaultImport,
+  type VaultExportFormat,
+  type VaultImportPreview,
+} from "@/lib/api";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useNotify } from "../ui";
+import { KindIcon } from "./kinds";
+
+const MAX_BYTES = 10 * 1024 * 1024;
+
+/** Base64 of a file's bytes, in chunks so large files do not overflow the call stack. */
+async function toBase64(file: File): Promise<string> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+/** Import from another password manager's export, and export the person's own items (V-004). */
+export function Transfer({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("vault.transfer");
+  return (
+    <div className="flex flex-col gap-6">
+      <ImportSection onDone={onDone} />
+      <div className="border-t border-line" />
+      <ExportSection />
+      <p className="m-0 text-xs text-muted">{t("syncLater")}</p>
+    </div>
+  );
+}
+
+function ImportSection({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("vault.transfer");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const preview = usePreviewVaultImport();
+  const run = useImportVault();
+  const [file, setFile] = useState<File | null>(null);
+  const [data, setData] = useState<string | null>(null);
+  const [result, setResult] = useState<VaultImportPreview | null>(null);
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const [error, setError] = useState<string | null>(null);
+
+  async function choose(f: File | null) {
+    setFile(f);
+    setResult(null);
+    setData(null);
+    setError(null);
+    if (!f) return;
+    if (f.size > MAX_BYTES) {
+      setError(tc("errors.fields.too_large"));
+      return;
+    }
+    const encoded = await toBase64(f);
+    preview.mutate(
+      { data: encoded },
+      {
+        onSuccess: (p) => {
+          setData(encoded);
+          setResult(p);
+          setPicked(new Set(p.items.filter((i) => !i.duplicate_of && !i.repeated).map((i) => i.index)));
+        },
+        onError: (e) => setError(fieldErrors(e, tc).file ?? errorMessage(e, tc)),
+      },
+    );
+  }
+
+  function toggle(index: number, on: boolean) {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(index);
+      else next.delete(index);
+      return next;
+    });
+  }
+
+  function submit() {
+    if (!data || !result) return;
+    run.mutate(
+      { data, format: result.format, indices: [...picked].sort((a, b) => a - b) },
+      {
+        onSuccess: (r) => {
+          notify.saved(t("imported", { count: r.created }));
+          setFile(null);
+          setData(null);
+          setResult(null);
+          onDone();
+        },
+        onError: (e) => notify.error(e),
+      },
+    );
+  }
+
+  const items = result?.items ?? [];
+  const all = items.length > 0 && picked.size === items.length;
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="vault-import">
+      <h3 id="vault-import" className="m-0 text-base font-semibold text-ink">
+        {t("importTitle")}
+      </h3>
+      <p className="m-0 text-sm text-muted">{t("importHelp")}</p>
+      <FileInput
+        size="xs"
+        label={t("file")}
+        placeholder={t("filePlaceholder")}
+        accept=".json,.csv,.1pux,.zip"
+        clearable
+        clearButtonProps={{ "aria-label": t("clearFile") }}
+        value={file}
+        onChange={(f) => void choose(f)}
+        error={error}
+        leftSection={<IconFileImport size={14} aria-hidden="true" />}
+      />
+      <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+        {t("plainWarning")}
+      </Alert>
+      {preview.isPending && <p className="m-0 text-sm text-muted">{t("reading")}</p>}
+      {result && (
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-sm text-ink">
+            {t("found", { count: items.length, format: t(`formats.${result.format}`) })}
+            {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
+          </p>
+          {items.length > 0 && (
+            <div className="max-h-[360px] overflow-auto rounded-xl border border-line">
+              <Table highlightOnHover verticalSpacing={6} aria-label={t("previewTable")}>
+                <Table.Thead>
+                  <Table.Tr>
+                    <Table.Th className="w-8">
+                      <Checkbox
+                        size="xs"
+                        aria-label={t("selectAll")}
+                        checked={all}
+                        indeterminate={picked.size > 0 && !all}
+                        onChange={(e) =>
+                          setPicked(e.currentTarget.checked ? new Set(items.map((i) => i.index)) : new Set())
+                        }
+                      />
+                    </Table.Th>
+                    <Table.Th>{t("name")}</Table.Th>
+                    <Table.Th>{t("details")}</Table.Th>
+                  </Table.Tr>
+                </Table.Thead>
+                <Table.Tbody>
+                  {items.map((i) => (
+                    <Table.Tr key={i.index}>
+                      <Table.Td>
+                        <Checkbox
+                          size="xs"
+                          aria-label={t("include", { name: i.name })}
+                          checked={picked.has(i.index)}
+                          onChange={(e) => toggle(i.index, e.currentTarget.checked)}
+                        />
+                      </Table.Td>
+                      <Table.Td>
+                        <span className="flex items-center gap-2">
+                          <span className="text-accent">
+                            <KindIcon kind={i.kind} />
+                          </span>
+                          <span className="flex min-w-0 flex-col">
+                            <span className="truncate text-sm text-ink">{i.name}</span>
+                            {(i.username || i.url) && (
+                              <span className="truncate text-xs text-muted">
+                                {[i.username, i.url].filter(Boolean).join(" · ")}
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                      </Table.Td>
+                      <Table.Td>
+                        <span className="flex flex-wrap gap-1">
+                          {i.duplicate_of && (
+                            <Badge size="xs" color="yellow" variant="light">
+                              {t("duplicate")}
+                            </Badge>
+                          )}
+                          {i.repeated && (
+                            <Badge size="xs" color="yellow" variant="light">
+                              {t("repeated")}
+                            </Badge>
+                          )}
+                          {i.has_totp && (
+                            <Badge size="xs" variant="light">
+                              {t("hasCode")}
+                            </Badge>
+                          )}
+                          {i.notes.includes("totp_dropped") && (
+                            <Badge size="xs" color="red" variant="light">
+                              {t("codeDropped")}
+                            </Badge>
+                          )}
+                        </span>
+                      </Table.Td>
+                    </Table.Tr>
+                  ))}
+                </Table.Tbody>
+              </Table>
+            </div>
+          )}
+          <div className="flex gap-2">
+            <Button size="xs" onClick={submit} loading={run.isPending} disabled={picked.size === 0}>
+              {t("importButton", { count: picked.size })}
+            </Button>
+            <Button size="xs" variant="default" onClick={() => void choose(null)}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ExportSection() {
+  const t = useTranslations("vault.transfer");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const run = useExportVault();
+  const [format, setFormat] = useState<VaultExportFormat>("bitwarden_json");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    run.mutate(
+      { format, password },
+      {
+        onSuccess: (text) => {
+          setPassword("");
+          const csv = format === "csv";
+          const blob = new Blob([text], { type: csv ? "text/csv" : "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = csv ? "bragnan-vault.csv" : "bragnan-vault.json";
+          a.click();
+          URL.revokeObjectURL(url);
+          notify.saved(t("exported"));
+        },
+        onError: (err) => setError(fieldErrors(err, tc).password ?? errorMessage(err, tc)),
+      },
+    );
+  }
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="vault-export">
+      <h3 id="vault-export" className="m-0 text-base font-semibold text-ink">
+        {t("exportTitle")}
+      </h3>
+      <p className="m-0 text-sm text-muted">{t("exportHelp")}</p>
+      <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+        {t("exportWarning")}
+      </Alert>
+      <form className="flex flex-col gap-3" onSubmit={submit}>
+        <Select
+          size="xs"
+          label={t("format")}
+          allowDeselect={false}
+          value={format}
+          onChange={(v) => v && setFormat(v)}
+          data={[
+            { value: "bitwarden_json", label: t("formats.bitwarden_json") },
+            { value: "csv", label: t("formats.csv") },
+          ]}
+        />
+        <PasswordInput
+          size="xs"
+          label={t("password")}
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.currentTarget.value)}
+          error={error}
+        />
+        <Button
+          size="xs"
+          type="submit"
+          className="self-start"
+          loading={run.isPending}
+          disabled={!password}
+          leftSection={<IconDownload size={14} aria-hidden="true" />}
+        >
+          {t("exportButton")}
+        </Button>
+      </form>
+    </section>
+  );
+}

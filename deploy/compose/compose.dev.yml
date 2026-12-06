@@ -4,6 +4,8 @@ services:
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
     restart: unless-stopped
+    # Parallel queries from many test databases at once outgrow Docker's 64 MB default.
+    shm_size: 256m
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
