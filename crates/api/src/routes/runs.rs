@@ -423,6 +423,101 @@ pub async fn stream(
 }
 
 #[derive(Deserialize, IntoParams)]
+pub struct RecentQuery {
+    /// Only requests whose words contain this.
+    pub q: Option<String>,
+    /// 1–100, default 20.
+    pub limit: Option<i64>,
+}
+
+/// A request the person made, for the composer's history.
+#[derive(Serialize, ToSchema)]
+#[schema(as = RecentRequest)]
+pub struct RecentDto {
+    pub run_id: Uuid,
+    pub conversation_id: Uuid,
+    /// What the person asked (at most 300 characters).
+    pub question: String,
+    pub status: String,
+    /// The topic it was filed under.
+    pub context_id: Option<Uuid>,
+    pub context_title: Option<String>,
+    #[schema(format = DateTime)]
+    pub created_at: String,
+}
+
+#[utoipa::path(get, operation_id = "listRecentRequests", path = "/api/v1/runs/recent", tag = "runs", params(RecentQuery),
+    responses((status = 200, body = Vec<RecentDto>)))]
+pub async fn recent(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<RecentQuery>,
+) -> ApiResult<Json<Vec<RecentDto>>> {
+    if q.q.as_deref().is_some_and(|q| q.chars().count() > 200) {
+        return Err(Error::field("q", "too_long").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let rows = runs::recent(&mut tx, q.q.as_deref(), q.limit.unwrap_or(20)).await?;
+    Ok(Json(
+        rows.into_iter()
+            .map(|r| RecentDto {
+                run_id: r.run_id,
+                conversation_id: r.conversation_id,
+                question: r.question,
+                status: r.status,
+                context_id: r.context_id,
+                context_title: r.context_title,
+                created_at: rfc3339(r.created_at),
+            })
+            .collect(),
+    ))
+}
+
+/// Where to move an exchange: one of the person's topics, or a new one.
+#[derive(Deserialize, ToSchema)]
+pub struct RefileRequest {
+    pub context_id: Option<Uuid>,
+    /// The title of a new topic (instead of `context_id`).
+    pub title: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = RunTopic)]
+pub struct RefiledDto {
+    pub context_id: Uuid,
+    pub title: String,
+    /// A new topic was created for it.
+    pub created: bool,
+}
+
+#[utoipa::path(post, operation_id = "moveRunToTopic", path = "/api/v1/runs/{id}/topic", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = RefileRequest,
+    responses((status = 200, body = RefiledDto), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn refile(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RefileRequest>,
+) -> ApiResult<Json<RefiledDto>> {
+    use bragnan_agent::memory::{self as agent_memory, Refile};
+    let to = match (req.context_id, req.title) {
+        (Some(c), None) => Refile::Existing(c),
+        (None, Some(t)) => Refile::New(t),
+        _ => return Err(Error::field("context_id", "invalid").into()),
+    };
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let r = agent_memory::refile(&mut tx, scope, id, to).await?;
+    agent_memory::request_embedding(&mut tx, scope).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(RefiledDto {
+        context_id: r.context_id,
+        title: r.title,
+        created: r.created,
+    }))
+}
+
+#[derive(Deserialize, IntoParams)]
 pub struct LimitQuery {
     pub limit: Option<i64>,
 }

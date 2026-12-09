@@ -99,8 +99,8 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | ID | Requirement | Status | Code | Tests | Docs |
 |---|---|---|---|---|---|
 | W-001..003 | App shell, i18n x5, themes, sphere, orbital menu | done | `apps/web/src`, `packages/i18n/messages` | `packages/i18n/src/catalogs.test.ts`, E2E "presence screen", "orbital menu" | ADR-0004 |
-| W-004 | Composer | partial: no microphone (VO-001), no history browser | `apps/web/src/components` | E2E "composer" | — |
-| W-005 | Result surfaces, global search | partial: search done; result cards per kind incomplete | `apps/web/src/components/Search.tsx` | E2E "search" | — |
+| W-004 | Composer: multiline, drag and drop, attachments, microphone (browser speech; local voice is VO-001), send, stop, steer, new topic, recent requests with search, moving an exchange to another topic | done | `apps/web/src/components/Composer.tsx`, `apps/web/src/components/RecentRequests.tsx`, `apps/web/src/components/RunResult.tsx`, `crates/api/src/routes/runs.rs`, `crates/agent/src/memory.rs` | `crates/api/tests/http_flow.rs`, E2E "composer", "history" | ADR-0011 |
+| W-005 | Result surfaces (plan, actions with a link to what they made, sources and memory used, attached files, approvals, pause and resume, change of topic) and global search (places, settings, requests, memories, files, tasks, people) | done | `apps/web/src/components/Search.tsx`, `apps/web/src/components/RunResult.tsx`, `crates/agent/src/steps.rs` | E2E "search", "tasks", "history" | — |
 | W-006 | Setup, login, onboarding, guide | partial: no advanced onboarding wizard | `apps/web/src/app` | E2E "first run", "presence screen" | — |
 | W-007 | Activity | done | `apps/web/src/components/panels/ActivityPanel.tsx` | `crates/agent/tests/activity.rs`, E2E "activity" | ADR-0016 |
 | W-008..009 | Memory and graph, vault | done | `apps/web/src/components/panels` | E2E "memory", "vault" | — |

@@ -55,10 +55,26 @@ export function Presence() {
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
-  const [run, setRun] = useState<{ id: string; question: string; files: string[] } | null>(null);
+  // The exchange on screen; the next message continues its conversation.
+  const [run, setRun] = useState<{
+    id: string;
+    question: string;
+    files: string[];
+    conversationId: string;
+  } | null>(null);
   // Attachments go to Files first (progress 0..1), then ride with the message.
   const [uploading, setUploading] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
+  // A past request opened from the search.
+  useEffect(
+    () =>
+      useUi.subscribe((state) => {
+        if (!state.focusRequest) return;
+        setRun({ ...state.focusRequest, files: [] });
+        state.setFocusRequest(null);
+      }),
+    [],
+  );
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
 
   const fail = (e: unknown) =>
@@ -85,10 +101,20 @@ export function Presence() {
       }
     }
     startRun.mutate(
-      { text, new_topic: newTopic, attachments },
+      {
+        text,
+        new_topic: newTopic,
+        attachments,
+        conversation_id: newTopic ? undefined : run?.conversationId,
+      },
       {
         onSuccess: (created) => {
-          setRun({ id: created.run.id, question: text, files: files.map((f) => f.name) });
+          setRun({
+            id: created.run.id,
+            question: text,
+            files: files.map((f) => f.name),
+            conversationId: created.run.conversation_id,
+          });
           setRunning(true);
         },
         onError: fail,
@@ -261,6 +287,9 @@ export function Presence() {
         attachments
         uploading={uploading}
         onSend={(text, files, newTopic) => void send(text, files, newTopic)}
+        onOpenRecent={(r) =>
+          setRun({ id: r.run_id, question: r.question, files: [], conversationId: r.conversation_id })
+        }
         onStop={() => run && cancelRun.mutate(run.id)}
         onSteer={(text) =>
           run &&

@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST_AUTOMATIONS: &str = "list_automations";
 pub const CREATE_AUTOMATION: &str = "create_automation";
@@ -94,11 +94,13 @@ impl Tool for ListAutomations {
                 return Ok(ToolOutput {
                     content: "The user has no automations.".into(),
                     summary: "Looked at automations: none.".into(),
+                    subject: None,
                 });
             }
             Ok(ToolOutput {
                 content: all.iter().map(describe).collect::<Vec<_>>().join("\n"),
                 summary: format!("Looked at {} automation(s).", all.len()),
+                subject: None,
             })
         })
     }
@@ -210,6 +212,7 @@ impl Tool for CreateAutomation {
             Ok(ToolOutput {
                 content: format!("Created automation [{}] “{}”.{next}", a.id, a.name),
                 summary: format!("Created the automation “{}”.", a.name),
+                subject: Subject::new("automation", a.id),
             })
         })
     }

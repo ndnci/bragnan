@@ -141,6 +141,7 @@ pub async fn call(
                 ToolResultRecord {
                     content: text,
                     is_error: false,
+                    subject: None,
                 },
             )
         }
@@ -150,6 +151,7 @@ pub async fn call(
             ToolResultRecord {
                 content: m,
                 is_error: true,
+                subject: None,
             },
         ),
         Err(_) if def.effect == Effect::Read => (
@@ -158,6 +160,7 @@ pub async fn call(
             ToolResultRecord {
                 content: "The action timed out.".into(),
                 is_error: true,
+                subject: None,
             },
         ),
         Err(_) => (
@@ -167,6 +170,7 @@ pub async fn call(
                 content: "The action timed out; whether it took effect is uncertain. Do not repeat it."
                     .into(),
                 is_error: true,
+                subject: None,
             },
         ),
     };

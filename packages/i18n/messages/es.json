@@ -108,7 +108,16 @@
     "unavailable": "Tu agente aún no puede actuar: conecta un proveedor de modelos en Ajustes.",
     "steer": "Añadir a la solicitud en curso",
     "steerPlaceholder": "Añade una instrucción mientras tu agente trabaja…",
-    "uploading": "Subiendo adjuntos…"
+    "uploading": "Subiendo adjuntos…",
+    "recent": {
+      "open": "Solicitudes recientes",
+      "title": "Solicitudes recientes",
+      "search": "Buscar en tus solicitudes",
+      "empty": "Aún no hay solicitudes.",
+      "noMatch": "Ninguna solicitud coincide.",
+      "error": "No se pudieron cargar tus solicitudes.",
+      "topic": "tema {title}"
+    }
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -577,7 +586,26 @@
       "inferred": "deducido",
       "hypothesis": "suposición"
     },
-    "attached": "Archivos adjuntos"
+    "attached": "Archivos adjuntos",
+    "changeTopic": {
+      "open": "Cambiar de tema",
+      "title": "Cambiar de tema",
+      "intro": "¿Archivada en el tema equivocado? Mueve esta solicitud y su respuesta; los mensajes siguientes irán allí.",
+      "existing": "Mover a un tema",
+      "pick": "Elige un tema",
+      "none": "No hay otro tema",
+      "move": "Mover",
+      "new": "O un tema nuevo",
+      "create": "Crear y mover",
+      "done": "Movida a «{title}»."
+    },
+    "openKind": {
+      "task": "Abrir la tarea",
+      "automation": "Abrir la automatización",
+      "person": "Abrir la ficha",
+      "file": "Abrir el archivo",
+      "app": "Abrir la aplicación"
+    }
   },
   "memory": {
     "tabs": {
@@ -1511,7 +1539,7 @@
     "shortcut": "Ctrl K",
     "title": "Búsqueda",
     "close": "Cerrar la búsqueda",
-    "placeholder": "Buscar secciones, ajustes, archivos, tareas, personas…",
+    "placeholder": "Buscar lugares, ajustes, solicitudes, recuerdos, archivos, tareas, personas…",
     "empty": "Sin resultados.",
     "searching": "Buscando…",
     "results": "{count, plural, =0 {Sin resultados} one {# resultado} other {# resultados}}",
@@ -1519,6 +1547,8 @@
     "groups": {
       "places": "Ir a",
       "settings": "Ajustes",
+      "requests": "Tus solicitudes",
+      "memories": "Recuerdos",
       "files": "Archivos",
       "tasks": "Tareas",
       "people": "Personas"
@@ -1527,7 +1557,8 @@
       "account": "Tu cuenta",
       "settings": "Ajustes",
       "admin": "Administración"
-    }
+    },
+    "topic": "Tema: {title}"
   },
   "activity": {
     "search": "Buscar ejecuciones",

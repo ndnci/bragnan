@@ -3182,6 +3182,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRecentRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}": {
         parameters: {
             query?: never;
@@ -3292,6 +3308,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["steerRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/topic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["moveRunToTopic"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6261,6 +6293,24 @@ export interface components {
             migrations: string;
             status: string;
         };
+        /** @description A request the person made, for the composer's history. */
+        RecentRequest: {
+            /**
+             * Format: uuid
+             * @description The topic it was filed under.
+             */
+            context_id?: string | null;
+            context_title?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the person asked (at most 300 characters). */
+            question: string;
+            /** Format: uuid */
+            run_id: string;
+            status: string;
+        };
         RecoveryCodes: {
             /** @description Shown once. Each works once in place of a code. */
             codes: string[];
@@ -6269,6 +6319,13 @@ export interface components {
             code: string;
             /** @description How the device calls itself (e.g. "Ada's phone"). */
             device_name?: string | null;
+        };
+        /** @description Where to move an exchange: one of the person's topics, or a new one. */
+        RefileRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** @description The title of a new topic (instead of `context_id`). */
+            title?: string | null;
         };
         RefreshRequest: {
             refresh_token: string;
@@ -6598,6 +6655,13 @@ export interface components {
             succeeded: number;
             /** Format: int64 */
             total: number;
+        };
+        RunTopic: {
+            /** Format: uuid */
+            context_id: string;
+            /** @description A new topic was created for it. */
+            created: boolean;
+            title: string;
         };
         SearchRequest: {
             /** Format: uuid */
@@ -14994,6 +15058,30 @@ export interface operations {
             };
         };
     };
+    listRecentRequests: {
+        parameters: {
+            query?: {
+                /** @description Only requests whose words contain this. */
+                q?: string | null;
+                /** @description 1–100, default 20. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecentRequest"][];
+                };
+            };
+        };
+    };
     getRun: {
         parameters: {
             query?: never;
@@ -15224,6 +15312,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    moveRunToTopic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunTopic"];
                 };
             };
             404: {

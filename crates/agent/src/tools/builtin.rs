@@ -80,6 +80,7 @@ impl Tool for CurrentTime {
             Ok(ToolOutput {
                 content: format!("{text} in {tz}"),
                 summary: format!("Checked the time in {tz}."),
+                subject: None,
             })
         })
     }
@@ -142,6 +143,7 @@ impl Tool for SearchConversations {
                 return Ok(ToolOutput {
                     content: format!("No past message contains “{query}”."),
                     summary: "Searched past conversations: nothing found.".into(),
+                    subject: None,
                 });
             }
             let lines: Vec<String> = rows
@@ -155,6 +157,7 @@ impl Tool for SearchConversations {
             Ok(ToolOutput {
                 content: lines.join("\n"),
                 summary: format!("Searched past conversations: {} match(es).", rows.len()),
+                subject: None,
             })
         })
     }
@@ -208,6 +211,7 @@ impl Tool for RenameAgent {
             Ok(ToolOutput {
                 content: format!("Your name is now {name}."),
                 summary: format!("Renamed the agent to {name}."),
+                subject: None,
             })
         })
     }
@@ -282,6 +286,7 @@ impl Tool for UpdatePlan {
             Ok(ToolOutput {
                 content: "Plan saved.".into(),
                 summary: format!("Plan updated: {done}/{n} step(s) done."),
+                subject: None,
             })
         })
     }

@@ -837,6 +837,7 @@ fn error_record(content: impl Into<String>) -> ToolResultRecord {
     ToolResultRecord {
         content: content.into(),
         is_error: true,
+        subject: None,
     }
 }
 
@@ -1538,6 +1539,7 @@ impl AgentLoop<'_> {
                     let record = ToolResultRecord {
                         content: bounded(&out.content),
                         is_error: false,
+                        subject: out.subject.clone(),
                     };
                     self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                         .await
@@ -1712,6 +1714,7 @@ impl AgentLoop<'_> {
             let record = ToolResultRecord {
                 content: bounded(&content),
                 is_error: false,
+                subject: None,
             };
             return self
                 .finish_call(run, step.id, StepStatus::Succeeded, &summary, record)
@@ -1735,6 +1738,7 @@ impl AgentLoop<'_> {
                 let record = ToolResultRecord {
                     content: bounded(&out.content),
                     is_error: false,
+                    subject: out.subject.clone(),
                 };
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
@@ -1832,6 +1836,7 @@ impl AgentLoop<'_> {
                 ToolResultRecord {
                     content: bounded(&text),
                     is_error: false,
+                    subject: None,
                 },
             ),
             LoopEnd::Cancelled(_) => (

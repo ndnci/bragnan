@@ -10008,6 +10008,55 @@
         }
       }
     },
+    "/api/v1/runs/recent": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "listRecentRequests",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Only requests whose words contain this.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–100, default 20.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecentRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}": {
       "get": {
         "tags": [
@@ -10355,6 +10404,73 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MessageDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/topic": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "moveRunToTopic",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunTopic"
                 }
               }
             }
@@ -20395,6 +20511,52 @@
           }
         }
       },
+      "RecentRequest": {
+        "type": "object",
+        "description": "A request the person made, for the composer's history.",
+        "required": [
+          "run_id",
+          "conversation_id",
+          "question",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The topic it was filed under."
+          },
+          "context_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question": {
+            "type": "string",
+            "description": "What the person asked (at most 300 characters)."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
       "RecoveryCodes": {
         "type": "object",
         "required": [
@@ -20425,6 +20587,26 @@
               "null"
             ],
             "description": "How the device calls itself (e.g. \"Ada's phone\")."
+          }
+        }
+      },
+      "RefileRequest": {
+        "type": "object",
+        "description": "Where to move an exchange: one of the person's topics, or a new one.",
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The title of a new topic (instead of `context_id`)."
           }
         }
       },
@@ -21478,6 +21660,27 @@
           "total": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "RunTopic": {
+        "type": "object",
+        "required": [
+          "context_id",
+          "title",
+          "created"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created": {
+            "type": "boolean",
+            "description": "A new topic was created for it."
+          },
+          "title": {
+            "type": "string"
           }
         }
       },

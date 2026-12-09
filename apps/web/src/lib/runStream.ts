@@ -13,6 +13,8 @@ export interface RunStep {
   tool: string | null;
   status: string;
   summary: string | null;
+  /** What the step created or changed (a task, an automation…), to open from the result. */
+  subject: { kind: string; id: string } | null;
 }
 
 export interface PlanStep {
@@ -175,6 +177,7 @@ export function useRunStream(runId: string): RunView {
         tool: p.tool ?? null,
         status: p.status ?? "running",
         summary: null,
+        subject: null,
       };
       setView((v) => (v.steps.some((s) => s.id === step.id) ? v : { ...v, steps: [...v.steps, step] }));
     });
@@ -183,12 +186,21 @@ export function useRunStream(runId: string): RunView {
         step_id?: string;
         status?: string;
         summary?: string | null;
+        subject?: { kind?: string; id?: string } | null;
       };
       if (!p.step_id) return;
+      const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
       setView((v) => ({
         ...v,
         steps: v.steps.map((s) =>
-          s.id === p.step_id ? { ...s, status: p.status ?? s.status, summary: p.summary ?? s.summary } : s,
+          s.id === p.step_id
+            ? {
+                ...s,
+                status: p.status ?? s.status,
+                summary: p.summary ?? s.summary,
+                subject: subject ?? s.subject,
+              }
+            : s,
         ),
       }));
     });

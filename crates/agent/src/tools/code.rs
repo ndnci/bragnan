@@ -230,6 +230,7 @@ impl Tool for RunCode {
             Ok(ToolOutput {
                 content: describe(&r),
                 summary,
+                subject: None,
             })
         })
     }

@@ -371,6 +371,41 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("history: reopen a past request from the composer and move it to another topic", async () => {
+  await send("Plan a picnic for Sunday");
+  await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await send("What time is it in Tokyo?");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // The composer's history finds the earlier request and shows its result again.
+  await page.getByRole("button", { name: "Recent requests" }).click();
+  const recent = page.getByRole("dialog", { name: "Recent requests" });
+  await recent.getByRole("textbox", { name: "Search your requests" }).fill("picnic");
+  await expect(recent.getByRole("button")).toHaveCount(1);
+  await recent.getByRole("button", { name: /^Plan a picnic for Sunday/ }).click();
+  await expect(recent).toHaveCount(0);
+  await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
+
+  // Filed under the wrong topic: moved to a new one, as the person's decision.
+  await page.getByRole("button", { name: "Change topic" }).click();
+  const change = page.getByRole("dialog", { name: "Change topic" });
+  await change.getByRole("textbox", { name: "Or a new topic" }).fill("Weekend plans");
+  await change.getByRole("button", { name: "Create and move" }).click();
+  await expect(page.getByTestId("run-memory")).toContainText("New topic: Weekend plans");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/change-topic.png" });
+  await page.getByRole("button", { name: "Recent requests" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Recent requests" }).getByRole("button", { name: /^Plan a picnic/ }),
+  ).toContainText("topic Weekend plans");
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCount(0);
+});
+
 test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {
   // Something the agent adds on its own is only proposed.
   await send(
@@ -379,8 +414,16 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(page.getByTestId("run-steps")).toContainText("Proposed the task", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  await openMenuItem("Tasks");
+  // The result links to what the agent made: the task opens in its editor.
+  await page
+    .getByTestId("run-steps")
+    .getByRole("button", { name: /^Open the task/ })
+    .click();
   const dialog = page.getByRole("dialog");
+  const opened = dialog.getByRole("region", { name: "Renew the passport" });
+  await expect(opened).toBeVisible();
+  await opened.getByRole("button", { name: "Close" }).click();
+  await expect(opened).toHaveCount(0);
   const proposals = dialog.getByRole("region", { name: "Proposed by your agent" });
   await expect(proposals).toContainText("Renew the passport");
   await page.screenshot({ path: "e2e/.results/tasks-proposal.png" });
@@ -1283,11 +1326,13 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("search: Ctrl K finds settings sections and files; settings list their sections on the left", async () => {
+test("search: Ctrl K finds settings sections, files, requests and memories; settings list their sections on the left", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Control+k");
   const spot = page.getByRole("dialog", { name: "Search" });
-  const search = spot.getByRole("textbox", { name: "Search places, settings, files, tasks, people…" });
+  const search = spot.getByRole("textbox", {
+    name: "Search places, settings, requests, memories, files, tasks, people…",
+  });
   await expect(search).toBeFocused();
   // Words from inside a section find it.
   await search.fill("quiet hours");
@@ -1314,6 +1359,22 @@ test("search: Ctrl K finds settings sections and files; settings list their sect
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Q3 notes.txt" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A memory opens Memory with the same words searched.
+  await page.keyboard.press("Control+k");
+  await search.fill("Lyon");
+  await spot.getByRole("button", { name: /^The user lives in Lyon/ }).click();
+  const memory = page.getByRole("dialog");
+  await expect(memory.getByRole("textbox", { name: "Search memory and documents" })).toHaveValue("Lyon");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A past request shows its result again on the main screen.
+  await page.keyboard.press("Control+k");
+  await search.fill("picnic");
+  await spot.getByRole("button", { name: /^Plan a picnic for Sunday/ }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("Plan a picnic for Sunday", { exact: true })).toBeVisible();
 });
 
 test("stats: totals, day by day with a table view, breakdowns, everyone and a CSV export", async () => {

@@ -108,7 +108,16 @@
     "unavailable": "Your agent can’t act yet: connect a model provider in Settings.",
     "steer": "Add to the current request",
     "steerPlaceholder": "Add an instruction while your agent works…",
-    "uploading": "Uploading attachments…"
+    "uploading": "Uploading attachments…",
+    "recent": {
+      "open": "Recent requests",
+      "title": "Recent requests",
+      "search": "Search your requests",
+      "empty": "No requests yet.",
+      "noMatch": "No request matches.",
+      "error": "Your requests could not be loaded.",
+      "topic": "topic {title}"
+    }
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -577,7 +586,26 @@
       "inferred": "inferred",
       "hypothesis": "guess"
     },
-    "attached": "Attached files"
+    "attached": "Attached files",
+    "changeTopic": {
+      "open": "Change topic",
+      "title": "Change topic",
+      "intro": "Filed under the wrong topic? Move this request and its answer; the next messages follow.",
+      "existing": "Move to a topic",
+      "pick": "Choose a topic",
+      "none": "No other topic",
+      "move": "Move",
+      "new": "Or a new topic",
+      "create": "Create and move",
+      "done": "Moved to “{title}”."
+    },
+    "openKind": {
+      "task": "Open the task",
+      "automation": "Open the automation",
+      "person": "Open the card",
+      "file": "Open the file",
+      "app": "Open the app"
+    }
   },
   "memory": {
     "tabs": {
@@ -1511,7 +1539,7 @@
     "shortcut": "Ctrl K",
     "title": "Search",
     "close": "Close the search",
-    "placeholder": "Search places, settings, files, tasks, people…",
+    "placeholder": "Search places, settings, requests, memories, files, tasks, people…",
     "empty": "Nothing found.",
     "searching": "Searching…",
     "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
@@ -1519,6 +1547,8 @@
     "groups": {
       "places": "Go to",
       "settings": "Settings",
+      "requests": "Your requests",
+      "memories": "Memories",
       "files": "Files",
       "tasks": "Tasks",
       "people": "People"
@@ -1527,7 +1557,8 @@
       "account": "Your account",
       "settings": "Settings",
       "admin": "Administration"
-    }
+    },
+    "topic": "Topic: {title}"
   },
   "activity": {
     "search": "Search runs",

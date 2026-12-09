@@ -10,7 +10,9 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import type { RecentRequest } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { RecentRequests } from "./RecentRequests";
 
 /** Minimal typing for the Web Speech API (not in lib.dom for all engines). */
 interface SpeechRecognitionLike {
@@ -45,6 +47,8 @@ export interface ComposerProps {
   onStop?: () => void;
   /** While busy, sending adds an instruction to the request in progress. */
   onSteer?: (text: string) => void;
+  /** Reopens a past request (the history button is shown when given). */
+  onOpenRecent?: (r: RecentRequest) => void;
 }
 
 export function Composer({
@@ -56,6 +60,7 @@ export function Composer({
   onSend,
   onStop,
   onSteer,
+  onOpenRecent,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const [text, setText] = useState("");
@@ -271,6 +276,7 @@ export function Composer({
               <IconPlus size={20} stroke={1.6} />
             </ActionIcon>
           </Tooltip>
+          {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
           <span className="ml-auto hidden text-[11px] text-muted sm:inline">{t("sendHint")}</span>
           {busy ? (
             <>

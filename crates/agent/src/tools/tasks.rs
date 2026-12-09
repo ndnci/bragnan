@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST_TASKS: &str = "list_tasks";
 pub const CREATE_TASK: &str = "create_task";
@@ -203,12 +203,14 @@ impl Tool for ListTasks {
                 return Ok(ToolOutput {
                     content: "No matching tasks.".into(),
                     summary: "Looked at tasks: none matched.".into(),
+                    subject: None,
                 });
             }
             let lines: Vec<String> = found.iter().map(|t| line(t, &names)).collect();
             Ok(ToolOutput {
                 content: lines.join("\n"),
                 summary: format!("Looked at {} task(s).", found.len()),
+                subject: None,
             })
         })
     }
@@ -330,6 +332,7 @@ impl Tool for CreateTask {
                 } else {
                     format!("Proposed the task “{}”.", task.title)
                 },
+                subject: Subject::new("task", task.id),
             })
         })
     }
@@ -421,6 +424,7 @@ impl Tool for UpdateTask {
             Ok(ToolOutput {
                 content: format!("Updated: [{}] {} · {}", task.id, task.title, task.status.as_str()),
                 summary: format!("Updated the task “{}”.", task.title),
+                subject: Subject::new("task", task.id),
             })
         })
     }
@@ -465,6 +469,7 @@ impl Tool for DeleteTask {
             Ok(ToolOutput {
                 content: format!("Deleted: {}", task.title),
                 summary: format!("Deleted the task “{}”.", task.title),
+                subject: None,
             })
         })
     }

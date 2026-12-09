@@ -70,6 +70,28 @@ async fn the_agent_creates_proposes_updates_and_asks_before_deleting() {
         (false, true, Some(asked.run_id))
     );
     assert!(rows[1].1, "not asked for: proposed for review");
+    // The step names the task it made, so the result can open it (never sent to the model).
+    let (task_id, subject): (Uuid, serde_json::Value) = {
+        let mut tx = db.scoped(ada).await.unwrap();
+        let id = sqlx::query_scalar("SELECT id FROM tasks WHERE created_run_id = $1")
+            .bind(asked.run_id)
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+        let subject = sqlx::query_scalar(
+            "SELECT payload->'subject' FROM run_events WHERE run_id = $1 AND type = 'step.updated'
+               AND jsonb_typeof(payload->'subject') = 'object' ORDER BY seq DESC LIMIT 1",
+        )
+        .bind(asked.run_id)
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+        (id, subject)
+    };
+    assert_eq!(
+        subject,
+        serde_json::json!({ "kind": "task", "id": task_id.to_string() })
+    );
 
     // Secrets are refused.
     let secret = run_job(

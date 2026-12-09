@@ -17,7 +17,7 @@ use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
     vec![
@@ -201,7 +201,11 @@ impl Tool for Remember {
             }
             tx.commit().await.map_err(db_err)?;
             let (content, summary) = describe(&r);
-            Ok(ToolOutput { content, summary })
+            Ok(ToolOutput {
+                content,
+                summary,
+                subject: None,
+            })
         })
     }
 }
@@ -261,11 +265,13 @@ impl Tool for Recall {
                 return Ok(ToolOutput {
                     content: format!("Nothing in memory or documents matches “{query}”."),
                     summary: "Searched memory: nothing found.".into(),
+                    subject: None,
                 });
             }
             Ok(ToolOutput {
                 content: search::render_for_prompt(&hits),
                 summary: format!("Searched memory: {} result(s).", hits.len()),
+                subject: None,
             })
         })
     }
@@ -340,6 +346,7 @@ impl Tool for ForgetMemory {
                 return Ok(ToolOutput {
                     content: format!("No memory matches “{what}”; nothing was forgotten."),
                     summary: "Nothing to forget.".into(),
+                    subject: None,
                 });
             }
             Ok(ToolOutput {
@@ -353,6 +360,7 @@ impl Tool for ForgetMemory {
                         .join("\n")
                 ),
                 summary: format!("Forgot {} memory item(s).", forgotten.len()),
+                subject: None,
             })
         })
     }
@@ -433,6 +441,7 @@ impl Tool for SavePerson {
                 return Ok(ToolOutput {
                     content: "Not saved: private mode is on.".into(),
                     summary: "Not saved: private mode.".into(),
+                    subject: None,
                 });
             }
             let existing = people::list(&mut tx, Some(&name), 5)
@@ -466,6 +475,7 @@ impl Tool for SavePerson {
             Ok(ToolOutput {
                 content: format!("{verb} the card of {} ({}).", person.row.name, details.join(", ")),
                 summary: format!("{verb} a contact card."),
+                subject: Subject::new("person", person.row.entity_id),
             })
         })
     }

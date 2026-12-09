@@ -141,6 +141,7 @@ impl Tool for MailSearch {
             Ok(ToolOutput {
                 content,
                 summary: format!("Searched {}: {} message(s).", account.address, found.len()),
+                subject: None,
             })
         })
     }
@@ -224,6 +225,7 @@ impl Tool for MailRead {
             Ok(ToolOutput {
                 content,
                 summary: format!("Read the email “{}” from {}.", m.subject, m.from),
+                subject: None,
             })
         })
     }
@@ -335,6 +337,7 @@ impl Tool for MailDraft {
                     out.to.join(", ")
                 ),
                 summary: format!("Saved an email draft “{}” to {}.", out.subject, out.to.join(", ")),
+                subject: None,
             })
         })
     }
@@ -360,6 +363,7 @@ impl Tool for MailDraft {
             Ok(found?.first().map(|_| ToolOutput {
                 content: format!("Draft saved in {folder} of {}.", account.address),
                 summary: "Saved an email draft.".into(),
+                subject: None,
             }))
         })
     }
@@ -413,6 +417,7 @@ impl Tool for MailSend {
             Ok(ToolOutput {
                 content: format!("Sent from {} to {}.", account.address, recipients.join(", ")),
                 summary: format!("Sent the email “{}” to {}.", out.subject, recipients.join(", ")),
+                subject: None,
             })
         })
     }
@@ -441,6 +446,7 @@ impl Tool for MailSend {
             Ok(found?.first().map(|m| ToolOutput {
                 content: format!("Sent from {} (found in the sent folder).", account.address),
                 summary: format!("Sent the email “{}”.", m.subject),
+                subject: None,
             }))
         })
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, SegmentedControl } from "@mantine/core";
+import { Badge, Button, Loader, Popover, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
@@ -20,11 +20,11 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useDecideApproval, usePauseRun, useResumeRun } from "@/lib/api";
+import { useContexts, useDecideApproval, useMoveRunToTopic, usePauseRun, useResumeRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
-import { useUi } from "@/lib/store";
+import { openSubject, useUi } from "@/lib/store";
 
 /**
  * The contextual result surface for the current request: the user's words, the agent's plan and
@@ -155,7 +155,7 @@ export function RunResult({
           </ol>
         </div>
       )}
-      {(view.context || view.memory.length > 0) && <MemoryLine view={view} />}
+      {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
       {view.steps.length > 0 && (
         <ul
           className="m-0 shrink-0 list-none space-y-1.5 p-0"
@@ -243,6 +243,9 @@ export function RunResult({
   );
 }
 
+/** Kinds a step can link to (see `openSubject`). */
+const OPENABLE = new Set(["task", "automation", "person", "file", "app"]);
+
 function StepLine({ step }: { step: RunStep }) {
   const t = useTranslations("run");
   const icon =
@@ -263,6 +266,17 @@ function StepLine({ step }: { step: RunStep }) {
         <span className="sr-only"> · {t(`stepStatus.${step.status}`)}</span>
         {step.summary && <span className="text-muted"> · {step.summary}</span>}
       </span>
+      {step.subject && step.status === "succeeded" && OPENABLE.has(step.subject.kind) && (
+        <Button
+          size="compact-xs"
+          variant="light"
+          className="ml-auto shrink-0"
+          aria-label={`${t(`openKind.${step.subject.kind}`)}: ${step.title}`}
+          onClick={() => openSubject(step.subject)}
+        >
+          {t(`openKind.${step.subject.kind}`)}
+        </Button>
+      )}
     </li>
   );
 }
@@ -336,38 +350,148 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
 }
 
 /** Which topic the message was filed under and what memory was used, with the details on demand. */
-function MemoryLine({ view }: { view: RunView }) {
+function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   const t = useTranslations("run");
+  // A correction made here wins over what the router decided.
+  const [moved, setMoved] = useState<{ id: string; title: string; created: boolean } | null>(null);
+  const context = moved ?? view.context;
   const summary = [
-    view.context &&
-      (view.context.created
-        ? t("topicNew", { title: view.context.title })
-        : t("topic", { title: view.context.title })),
+    context &&
+      (context.created ? t("topicNew", { title: context.title }) : t("topic", { title: context.title })),
     view.memory.length > 0 && t("memoryUsed", { count: view.memory.length }),
   ]
     .filter(Boolean)
     .join(" · ");
   return (
-    <details className="shrink-0 text-xs text-muted" data-testid="run-memory">
-      <summary className="flex cursor-pointer list-none items-center gap-2">
-        <IconBrain size={14} className="shrink-0 text-accent" aria-hidden="true" />
-        <span>{summary}</span>
-      </summary>
-      {view.memory.length > 0 && (
-        <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 pl-[22px]">
-          {view.memory.map((m) => (
-            <li key={`${m.kind}-${m.id}`}>
-              <span className="text-[color:var(--mantine-color-text)]">{m.snippet}</span>
-              <span>
-                {" · "}
-                {m.kind === "chunk"
-                  ? t("fromDocument", { title: m.sourceTitle ?? "—" })
-                  : t(`memoryStatus.${m.status}`)}
-              </span>
-            </li>
-          ))}
-        </ul>
+    <div className="flex shrink-0 items-start gap-2">
+      <details className="min-w-0 flex-1 text-xs text-muted" data-testid="run-memory">
+        <summary className="flex cursor-pointer list-none items-center gap-2">
+          <IconBrain size={14} className="shrink-0 text-accent" aria-hidden="true" />
+          <span>{summary}</span>
+        </summary>
+        {view.memory.length > 0 && (
+          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0 pl-[22px]">
+            {view.memory.map((m) => (
+              <li key={`${m.kind}-${m.id}`}>
+                <span className="text-[color:var(--mantine-color-text)]">{m.snippet}</span>
+                <span>
+                  {" · "}
+                  {m.kind === "chunk"
+                    ? t("fromDocument", { title: m.sourceTitle ?? "—" })
+                    : t(`memoryStatus.${m.status}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+      {context && (
+        <ChangeTopic
+          runId={runId}
+          current={context.id}
+          onMoved={(c) => setMoved({ id: c.context_id, title: c.title, created: c.created })}
+        />
       )}
-    </details>
+    </div>
+  );
+}
+
+/** Moves the exchange to another topic, or a new one, when it was filed under the wrong one. */
+function ChangeTopic({
+  runId,
+  current,
+  onMoved,
+}: {
+  runId: string;
+  current: string;
+  onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
+}) {
+  const t = useTranslations("run.changeTopic");
+  const tc = useTranslations();
+  const [opened, setOpened] = useState(false);
+  const [target, setTarget] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const topics = useContexts(false);
+  const move = useMoveRunToTopic();
+  const options = (topics.data ?? [])
+    .filter((c) => c.id !== current && !c.merged_into)
+    .map((c) => ({ value: c.id, label: c.title }));
+  const submit = (body: { context_id?: string; title?: string }) =>
+    move.mutate(
+      { id: runId, ...body },
+      {
+        onSuccess: (c) => {
+          onMoved(c);
+          setOpened(false);
+          setTarget(null);
+          setTitle("");
+          notifications.show({
+            message: t("done", { title: c.title }),
+            color: "accent",
+            closeButtonProps: { "aria-label": tc("common.close") },
+          });
+        },
+        onError: (e) =>
+          notifications.show({
+            message: errorMessage(e, tc),
+            color: "red",
+            closeButtonProps: { "aria-label": tc("common.close") },
+          }),
+      },
+    );
+  return (
+    <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
+      <Popover.Target>
+        <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setOpened((o) => !o)}>
+          {t("open")}
+        </Button>
+      </Popover.Target>
+      <Popover.Dropdown aria-label={t("title")}>
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-xs text-muted">{t("intro")}</p>
+          <div className="flex items-end gap-2">
+            <Select
+              className="flex-1"
+              size="xs"
+              label={t("existing")}
+              placeholder={t("pick")}
+              searchable
+              data={options}
+              value={target}
+              onChange={setTarget}
+              nothingFoundMessage={t("none")}
+              comboboxProps={{ withinPortal: false }}
+            />
+            <Button
+              size="xs"
+              disabled={!target}
+              loading={move.isPending && !!target}
+              onClick={() => target && submit({ context_id: target })}
+            >
+              {t("move")}
+            </Button>
+          </div>
+          <form
+            className="flex items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (title.trim()) submit({ title: title.trim() });
+            }}
+          >
+            <TextInput
+              className="flex-1"
+              size="xs"
+              label={t("new")}
+              value={title}
+              maxLength={200}
+              onChange={(e) => setTitle(e.currentTarget.value)}
+            />
+            <Button size="xs" type="submit" variant="default" disabled={!title.trim()}>
+              {t("create")}
+            </Button>
+          </form>
+        </div>
+      </Popover.Dropdown>
+    </Popover>
   );
 }

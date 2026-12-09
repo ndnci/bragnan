@@ -171,6 +171,7 @@ impl Tool for McpTool {
                     self.server_name
                 ),
                 summary: format!("{} answered.", self.def.title),
+                subject: None,
             })
         })
     }

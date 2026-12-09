@@ -332,6 +332,45 @@ pub async fn list(tx: &mut Tx, conversation_id: Option<Uuid>, limit: i64) -> Res
     .map_err(db_err)
 }
 
+/// A request the person made, for the composer's history.
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct Recent {
+    pub run_id: Uuid,
+    pub conversation_id: Uuid,
+    /// What the person asked.
+    pub question: String,
+    pub status: String,
+    pub context_id: Option<Uuid>,
+    pub context_title: Option<String>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+}
+
+/// The person's latest requests (not helper runs, automations or calls from other apps), newest
+/// first, optionally only those whose words contain `search`.
+pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec<Recent>, Error> {
+    let pattern = search
+        .map(str::trim)
+        .filter(|q| !q.is_empty())
+        .map(crate::tools::builtin::like_pattern);
+    sqlx::query_as::<_, Recent>(
+        "SELECT r.id AS run_id, r.conversation_id, left(m.content, 300) AS question, r.status::text AS status,
+                r.context_id, c.title AS context_title, r.created_at
+         FROM runs r
+         JOIN messages m ON m.id = r.input_message_id
+         JOIN conversations cv ON cv.id = r.conversation_id AND cv.archived_at IS NULL
+         LEFT JOIN contexts c ON c.id = r.context_id
+         WHERE r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')
+           AND ($1::text IS NULL OR m.content ILIKE $1 ESCAPE '\\')
+         ORDER BY r.created_at DESC LIMIT $2",
+    )
+    .bind(pattern)
+    .bind(limit.clamp(1, 100))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 pub async fn conversations(tx: &mut Tx, limit: i64) -> Result<Vec<Conversation>, Error> {
     sqlx::query_as::<_, Conversation>(
         "SELECT id, title, created_at, updated_at FROM conversations WHERE archived_at IS NULL

@@ -69,6 +69,7 @@ impl Tool for UseSkill {
                     s.name, s.version, s.description, s.instructions
                 ),
                 summary: format!("Used the skill {}.", s.name),
+                subject: None,
             })
         })
     }
@@ -145,6 +146,7 @@ impl Tool for SaveSkill {
                     saved.name
                 ),
                 summary: format!("Proposed the skill {} (waiting for review).", saved.name),
+                subject: None,
             })
         })
     }

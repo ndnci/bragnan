@@ -69,6 +69,14 @@ interface UiState {
   setFocusApp: (id: string | null) => void;
   /** A registry submission to show in Apps, Publish. */
   focusSubmission: string | null;
+  /** A past request to show on the presence screen (from the search). */
+  focusRequest: { id: string; question: string; conversationId: string } | null;
+  openRequest: (r: { id: string; question: string; conversationId: string }) => void;
+  setFocusRequest: (r: null) => void;
+  /** Words to search in Memory when it opens (from the search). */
+  memoryQuery: string | null;
+  openMemorySearch: (q: string) => void;
+  setMemoryQuery: (q: null) => void;
   openSubmission: (id: string) => void;
   setFocusSubmission: (id: string | null) => void;
 }
@@ -86,6 +94,8 @@ export const useUi = create<UiState>((set) => ({
   focusFile: null,
   focusApp: null,
   focusSubmission: null,
+  focusRequest: null,
+  memoryQuery: null,
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   // Opened from the menu: no focused person or preselected tab.
@@ -122,6 +132,12 @@ export const useUi = create<UiState>((set) => ({
   openSubmission: (focusSubmission) =>
     set({ panel: "apps", lastPanel: "apps", menuOpen: false, focusApp: null, focusSubmission }),
   setFocusSubmission: (focusSubmission) => set({ focusSubmission }),
+  // The presence screen is behind every panel: close them to show the request.
+  openRequest: (focusRequest) => set({ panel: null, menuOpen: false, focusRequest }),
+  setFocusRequest: (focusRequest) => set({ focusRequest }),
+  openMemorySearch: (memoryQuery) =>
+    set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
+  setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */

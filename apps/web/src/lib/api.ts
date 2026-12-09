@@ -184,6 +184,32 @@ export function useStartRun() {
   });
 }
 
+export type RecentRequest = Schemas["RecentRequest"];
+
+/** The person's latest requests, for the composer's history (refreshed when it opens). */
+export function useRecentRequests(q: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["runs", "recent", q],
+    enabled,
+    staleTime: 0,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/runs/recent", { params: { query: { q: q || undefined, limit: 20 } } })),
+  });
+}
+
+/** Moves an exchange to another topic, or to a new one (corrects an automatic attachment). */
+export function useMoveRunToTopic() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; context_id?: string; title?: string }) =>
+      unwrap(api.POST("/api/v1/runs/{id}/topic", { params: { path: { id } }, body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: memoryKeys.all });
+      void qc.invalidateQueries({ queryKey: ["runs", "recent"] });
+    },
+  });
+}
+
 export function useCancelRun() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/cancel", { params: { path: { id } } })),

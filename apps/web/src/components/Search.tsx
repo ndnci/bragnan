@@ -4,8 +4,10 @@ import { ActionIcon, CloseButton, Kbd, UnstyledButton } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { createSpotlight, Spotlight } from "@mantine/spotlight";
 import {
+  IconBrain,
   IconChecklist,
   IconFile,
+  IconHistory,
   IconSearch,
   IconServerCog,
   IconUser,
@@ -36,7 +38,7 @@ type Result = {
   run: () => void;
 };
 
-/** Global search (Ctrl/⌘ K): places, settings sections, files, tasks and people. */
+/** Global search (Ctrl/⌘ K): places, settings sections, your requests, memories, files, tasks and people. */
 export function Search() {
   const t = useTranslations("search");
   const tm = useTranslations("menu.items");
@@ -63,6 +65,17 @@ export function Search() {
     queryKey: ["search", "tasks", q],
     enabled: live,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query: { q, place: "all" } } })),
+  });
+  const requests = useQuery({
+    queryKey: ["search", "requests", q],
+    enabled: live,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/recent", { params: { query: { q, limit: 6 } } })),
+  });
+  const memories = useQuery({
+    queryKey: ["search", "memories", q],
+    enabled: live,
+    queryFn: () =>
+      unwrap(api.POST("/api/v1/memory/search", { body: { query: q, documents: false, limit: 6 } })),
   });
   const people = useQuery({
     queryKey: ["search", "people", q],
@@ -120,6 +133,25 @@ export function Search() {
       run: () => ui.openTask(x.id),
     })),
   );
+  const requestResults = found(
+    requests.data?.map((r) => ({
+      key: `request-${r.run_id}`,
+      label: r.question,
+      description: r.context_title ? t("topic", { title: r.context_title }) : undefined,
+      icon: <IconHistory size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.openRequest({ id: r.run_id, question: r.question, conversationId: r.conversation_id }),
+    })),
+  );
+  const memoryResults = found(
+    memories.data?.hits.map((h) => ({
+      key: `memory-${h.id}`,
+      label: h.content.length > 140 ? `${h.content.slice(0, 140)}…` : h.content,
+      icon: <IconBrain size={20} stroke={1.6} aria-hidden="true" />,
+      strong: true,
+      run: () => ui.openMemorySearch(q),
+    })),
+  );
   const personResults = found(
     people.data?.map((p) => ({
       key: `person-${p.entity_id}`,
@@ -133,12 +165,16 @@ export function Search() {
   const groups: [string, Result[]][] = [
     ["places", places],
     ["settings", settings],
+    ["requests", requestResults],
+    ["memories", memoryResults],
     ["files", fileResults],
     ["tasks", taskResults],
     ["people", personResults],
   ];
   const count = groups.reduce((n, [, rs]) => n + rs.length, 0);
-  const loading = live && (files.isFetching || tasks.isFetching || people.isFetching);
+  const loading =
+    live &&
+    (files.isFetching || tasks.isFetching || people.isFetching || requests.isFetching || memories.isFetching);
 
   return (
     <>

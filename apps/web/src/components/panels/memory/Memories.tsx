@@ -22,7 +22,7 @@ import {
   IconUpload,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useConfirmMemory,
   useCreateMemory,
@@ -37,6 +37,7 @@ import {
   type MemoryFilter,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Item = Schemas["MemoryItem"];
@@ -53,7 +54,16 @@ export function Memories() {
   const filter: MemoryFilter = { layer: layer ?? undefined, review: view === "review" || undefined };
   const items = useMemoryItems(filter);
   const search = useMemorySearch();
-  const [query, setQuery] = useState("");
+  // Opened from the global search: start with its words, searched.
+  const [query, setQuery] = useState(() => useUi.getState().memoryQuery ?? "");
+  useEffect(() => {
+    const q = useUi.getState().memoryQuery;
+    if (!q) return;
+    useUi.getState().setMemoryQuery(null);
+    if (q.trim().length >= 2) search.mutate(q.trim());
+    // Once, when the tab opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [why, setWhy] = useState<string | null>(null);
 
   return (

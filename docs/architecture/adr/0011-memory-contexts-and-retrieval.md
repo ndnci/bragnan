@@ -36,6 +36,12 @@ down or take over the worker that reads it.
   "Topic: …".
 - Users can rename, pin, archive, merge and split contexts. Every change is recorded in
   `context_events`.
+- A misfiled exchange is corrected from its result ("Change topic", `POST
+  /api/v1/runs/{id}/topic`): the request and its replies move to another topic or a new one, the
+  conversation follows so the next messages are routed there, the move is recorded as the
+  person's, and the run gets a new `context.routed` event (decision `user`). Past requests are
+  found from the composer (`GET /api/v1/runs/recent`, with a literal word search), which reopens
+  one without a chat log on the main screen.
 - The prompt keeps earlier messages from other contexts out, but always keeps the last four
   messages.
 

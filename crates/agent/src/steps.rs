@@ -132,6 +132,9 @@ pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u6
 pub struct ToolResultRecord {
     pub content: String,
     pub is_error: bool,
+    /// What the call created or changed (shown as a link in the result, never to the model).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subject: Option<crate::tools::Subject>,
 }
 
 #[derive(Debug, Clone)]
@@ -265,7 +268,8 @@ pub async fn finish_tool(
         run_id,
         Some(step_id),
         EventType::StepUpdated,
-        json!({ "step_id": step_id, "status": status.as_str(), "summary": summary }),
+        json!({ "step_id": step_id, "status": status.as_str(), "summary": summary,
+                "subject": result.subject }),
     )
     .await?;
     tx.commit().await.map_err(db_err)

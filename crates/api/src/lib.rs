@@ -244,7 +244,9 @@ pub fn router(state: AppState) -> Router {
             delete(routes::vault::unshare),
         )
         .route("/activity/runs/{id}", get(routes::activity::graph))
+        .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}/topic", post(routes::runs::refile))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))

@@ -134,6 +134,8 @@ use crate::{error, routes};
         routes::invitations::remove,
         routes::runs::create,
         routes::runs::list,
+        routes::runs::recent,
+        routes::runs::refile,
         routes::activity::list,
         routes::activity::graph,
         routes::vault::list,

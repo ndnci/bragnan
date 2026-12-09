@@ -117,6 +117,26 @@ pub struct ToolOutput {
     pub content: String,
     /// Public, factual one-liner for Activity.
     pub summary: String,
+    /// What the call created or changed, so the person can open it from the result.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subject: Option<Subject>,
+}
+
+/// Something in Bragnan a tool call is about: `task`, `automation`, `file`, `person`, `app`,
+/// `skill`… with its id, as notifications name what they are about.
+#[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
+pub struct Subject {
+    pub kind: String,
+    pub id: String,
+}
+
+impl Subject {
+    pub fn new(kind: &str, id: impl ToString) -> Option<Self> {
+        Some(Self {
+            kind: kind.to_owned(),
+            id: id.to_string(),
+        })
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]

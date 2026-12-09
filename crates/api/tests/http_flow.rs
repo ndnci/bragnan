@@ -421,6 +421,145 @@ async fn runs_conversations_and_event_stream() {
 }
 
 #[tokio::test]
+async fn recent_requests_and_moving_an_exchange_to_another_topic() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: String, body: Value| {
+        json_req(method, &uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: String| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+    let mut ids = Vec::new();
+    for text in ["Plan the garden at 50%_off", "Book flights to Rome"] {
+        let (s, _, created) = call(&app, send("POST", "/api/v1/runs".into(), json!({ "text": text }))).await;
+        assert_eq!(s, StatusCode::CREATED, "{created}");
+        ids.push(created["run"]["id"].as_str().unwrap().to_owned());
+    }
+
+    // Newest first; the search matches words literally (no wildcards).
+    let (s, _, recent) = call(&app, get("/api/v1/runs/recent".into())).await;
+    assert_eq!(s, StatusCode::OK);
+    let questions: Vec<&str> = recent
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["question"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        questions,
+        vec!["Book flights to Rome", "Plan the garden at 50%_off"]
+    );
+    let (_, _, found) = call(&app, get("/api/v1/runs/recent?q=50%25_off".into())).await;
+    assert_eq!(found.as_array().unwrap().len(), 1);
+    let (_, _, none) = call(&app, get("/api/v1/runs/recent?q=%25".into())).await;
+    assert_eq!(
+        none.as_array().unwrap().len(),
+        1,
+        "only the request with a % sign"
+    );
+    let (_, _, none) = call(&app, get("/api/v1/runs/recent?q=gard_n".into())).await;
+    assert_eq!(none.as_array().unwrap().len(), 0);
+
+    // The second request goes to a new topic, the first one joins it.
+    let (s, _, moved) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{}/topic", ids[1]),
+            json!({ "title": "Travel" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{moved}");
+    assert_eq!(
+        (moved["title"].as_str(), moved["created"].as_bool()),
+        (Some("Travel"), Some(true))
+    );
+    let travel = moved["context_id"].as_str().unwrap().to_owned();
+    let (s, _, moved) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{}/topic", ids[0]),
+            json!({ "context_id": travel }),
+        ),
+    )
+    .await;
+    assert_eq!((s, moved["created"].as_bool()), (StatusCode::OK, Some(false)));
+    let (_, _, recent) = call(&app, get("/api/v1/runs/recent".into())).await;
+    assert!(
+        recent
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|r| r["context_title"] == "Travel")
+    );
+    let (_, _, topics) = call(&app, get("/api/v1/memory/contexts".into())).await;
+    let topic = topics
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["title"] == "Travel")
+        .unwrap();
+    assert_eq!(topic["message_count"], 2);
+    // The run's result shows the new topic, as the person's decision.
+    let (_, _, page) = call(&app, get(format!("/api/v1/runs/{}/events?after=0", ids[0]))).await;
+    let routed = page
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["type"] == "context.routed")
+        .unwrap_or_else(|| panic!("{page}"));
+    assert_eq!(routed["payload"]["decision"], "user");
+
+    // Both a topic and a title, neither, or an unknown run are refused.
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{}/topic", ids[0]),
+            json!({ "context_id": travel, "title": "Other" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(
+        &app,
+        send("POST", format!("/api/v1/runs/{}/topic", ids[0]), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{}/topic", uuid::Uuid::now_v7()),
+            json!({ "title": "Nowhere" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            format!("/api/v1/runs/{}/topic", ids[0]),
+            json!({ "context_id": uuid::Uuid::now_v7() }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
 async fn provider_settings_never_return_keys() {
     let (app, db) = app().await;
     let (cookie, csrf) = signed_in(&app, &db).await;

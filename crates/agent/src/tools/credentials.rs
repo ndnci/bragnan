@@ -135,6 +135,7 @@ impl Tool for FindCredentials {
                         "No saved credential for {site}. Ask the user to add one in their vault."
                     ),
                     summary: format!("Looked for saved credentials for {site}: none."),
+                    subject: None,
                 });
             }
             let mut lines = Vec::new();
@@ -169,6 +170,7 @@ impl Tool for FindCredentials {
                     lines.join("\n")
                 ),
                 summary: format!("Got access to {} saved credential(s) for {site}.", found.len()),
+                subject: None,
             })
         })
     }
@@ -410,6 +412,7 @@ impl Tool for CallApi {
             Ok(ToolOutput {
                 content,
                 summary: format!("Called {display}: {}.", status.as_u16()),
+                subject: None,
             })
         })
     }

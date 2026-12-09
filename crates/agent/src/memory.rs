@@ -556,3 +556,114 @@ pub async fn request_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Resul
     bragnan_queue::Queue::enqueue_in(tx, job).await?;
     Ok(())
 }
+
+/// Where the person moves an exchange the router filed under the wrong topic.
+pub enum Refile {
+    /// One of the person's topics.
+    Existing(Uuid),
+    /// A new topic with this title.
+    New(String),
+}
+
+/// The topic an exchange now belongs to.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Refiled {
+    pub context_id: Uuid,
+    pub title: String,
+    pub created: bool,
+}
+
+/// Moves a run's request and its replies to another topic: the correction of an automatic
+/// attachment. The conversation follows, so the next messages are routed there too; the topics'
+/// activity records the move as the person's, and the run gets a new `context.routed` event.
+pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Result<Refiled, Error> {
+    use bragnan_core::error::ErrorKind;
+    use bragnan_memory::contexts;
+
+    let run = crate::runs::get(tx, run_id).await?;
+    let Some(message_id) = run.input_message_id.filter(|_| run.parent_run_id.is_none()) else {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Only a request someone made can be moved to another topic.",
+        ));
+    };
+    let ephemeral: bool = sqlx::query_scalar("SELECT ephemeral FROM messages WHERE id = $1")
+        .bind(message_id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(Error::not_found)?;
+    if ephemeral {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Messages written in private mode are not filed under a topic.",
+        ));
+    }
+    let (context_id, created) = match to {
+        Refile::Existing(id) => (id, false),
+        Refile::New(title) => {
+            let ws = store::personal_workspace(tx).await?;
+            let locale = store::user_locale(tx).await?;
+            let lang = store::text_config(&title, &locale);
+            let c = contexts::create(tx, scope, ws, &title, "topic", lang, "user").await?;
+            (c.id, true)
+        }
+    };
+    let ids: Vec<Uuid> =
+        sqlx::query_scalar("SELECT id FROM messages WHERE id = $1 OR run_id = $2 ORDER BY created_at")
+            .bind(message_id)
+            .bind(run_id)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    for id in ids {
+        contexts::attach_message(
+            tx,
+            scope,
+            id,
+            context_id,
+            "user",
+            json!({ "correction": true, "run_id": run_id }),
+        )
+        .await?;
+    }
+    sqlx::query("UPDATE runs SET context_id = $2 WHERE id = $1")
+        .bind(run_id)
+        .bind(context_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    sqlx::query("UPDATE conversations SET context_id = $2 WHERE id = $1")
+        .bind(run.conversation_id)
+        .bind(context_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let title: String = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
+        .bind(context_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    events::append(
+        tx,
+        scope.tenant_id,
+        run_id,
+        None,
+        EventType::ContextRouted,
+        json!({
+            "context_id": context_id,
+            "title": title,
+            "decision": "user",
+            "confidence": 1.0,
+            "created": created,
+            "ask": false,
+            "candidates": [],
+        }),
+    )
+    .await?;
+    Ok(Refiled {
+        context_id,
+        title,
+        created,
+    })
+}

@@ -108,7 +108,16 @@
     "unavailable": "Il tuo agente non può ancora agire: collega un fornitore di modelli nelle Impostazioni.",
     "steer": "Aggiungi alla richiesta in corso",
     "steerPlaceholder": "Aggiungi un’istruzione mentre il tuo agente lavora…",
-    "uploading": "Caricamento degli allegati…"
+    "uploading": "Caricamento degli allegati…",
+    "recent": {
+      "open": "Richieste recenti",
+      "title": "Richieste recenti",
+      "search": "Cerca tra le tue richieste",
+      "empty": "Ancora nessuna richiesta.",
+      "noMatch": "Nessuna richiesta corrisponde.",
+      "error": "Impossibile caricare le tue richieste.",
+      "topic": "argomento {title}"
+    }
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -577,7 +586,26 @@
       "inferred": "dedotto",
       "hypothesis": "supposizione"
     },
-    "attached": "File allegati"
+    "attached": "File allegati",
+    "changeTopic": {
+      "open": "Cambia argomento",
+      "title": "Cambia argomento",
+      "intro": "Archiviata nell'argomento sbagliato? Sposta questa richiesta e la sua risposta; i messaggi successivi seguiranno.",
+      "existing": "Sposta in un argomento",
+      "pick": "Scegli un argomento",
+      "none": "Nessun altro argomento",
+      "move": "Sposta",
+      "new": "Oppure un nuovo argomento",
+      "create": "Crea e sposta",
+      "done": "Spostata in «{title}»."
+    },
+    "openKind": {
+      "task": "Apri l'attività",
+      "automation": "Apri l'automazione",
+      "person": "Apri la scheda",
+      "file": "Apri il file",
+      "app": "Apri l'app"
+    }
   },
   "memory": {
     "tabs": {
@@ -1511,7 +1539,7 @@
     "shortcut": "Ctrl K",
     "title": "Ricerca",
     "close": "Chiudi la ricerca",
-    "placeholder": "Cerca sezioni, impostazioni, file, attività, persone…",
+    "placeholder": "Cerca luoghi, impostazioni, richieste, ricordi, file, attività, persone…",
     "empty": "Nessun risultato.",
     "searching": "Ricerca…",
     "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
@@ -1519,6 +1547,8 @@
     "groups": {
       "places": "Vai a",
       "settings": "Impostazioni",
+      "requests": "Le tue richieste",
+      "memories": "Ricordi",
       "files": "File",
       "tasks": "Attività",
       "people": "Persone"
@@ -1527,7 +1557,8 @@
       "account": "Il tuo account",
       "settings": "Impostazioni",
       "admin": "Amministrazione"
-    }
+    },
+    "topic": "Argomento: {title}"
   },
   "activity": {
     "search": "Cerca esecuzioni",

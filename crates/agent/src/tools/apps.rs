@@ -172,6 +172,7 @@ impl Tool for AppTool {
                 Ok(r) => Ok(ToolOutput {
                     content: r.content,
                     summary: r.summary,
+                    subject: None,
                 }),
                 Err(CallError::Invalid(msg)) => Err(ToolError::Invalid(msg)),
                 Err(e) => Err(ToolError::Failed(e.to_string())),
@@ -316,6 +317,7 @@ pub async fn call_direct(
                 Ok(DirectCall::Done(ToolOutput {
                     content: r.content,
                     summary: r.summary,
+                    subject: None,
                 })),
                 "success",
                 s,

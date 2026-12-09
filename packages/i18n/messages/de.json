@@ -108,7 +108,16 @@
     "unavailable": "Dein Agent kann noch nicht handeln: Verbinde einen Modellanbieter in den Einstellungen.",
     "steer": "Zur laufenden Anfrage hinzufügen",
     "steerPlaceholder": "Füge eine Anweisung hinzu, während dein Agent arbeitet…",
-    "uploading": "Anhänge werden hochgeladen…"
+    "uploading": "Anhänge werden hochgeladen…",
+    "recent": {
+      "open": "Letzte Anfragen",
+      "title": "Letzte Anfragen",
+      "search": "Deine Anfragen durchsuchen",
+      "empty": "Noch keine Anfragen.",
+      "noMatch": "Keine Anfrage passt.",
+      "error": "Deine Anfragen konnten nicht geladen werden.",
+      "topic": "Thema {title}"
+    }
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -577,7 +586,26 @@
       "inferred": "abgeleitet",
       "hypothesis": "Vermutung"
     },
-    "attached": "Angehängte Dateien"
+    "attached": "Angehängte Dateien",
+    "changeTopic": {
+      "open": "Thema ändern",
+      "title": "Thema ändern",
+      "intro": "Unter dem falschen Thema abgelegt? Verschiebe diese Anfrage und ihre Antwort; die nächsten Nachrichten folgen.",
+      "existing": "In ein Thema verschieben",
+      "pick": "Thema wählen",
+      "none": "Kein anderes Thema",
+      "move": "Verschieben",
+      "new": "Oder ein neues Thema",
+      "create": "Erstellen und verschieben",
+      "done": "Nach „{title}“ verschoben."
+    },
+    "openKind": {
+      "task": "Aufgabe öffnen",
+      "automation": "Automatisierung öffnen",
+      "person": "Karte öffnen",
+      "file": "Datei öffnen",
+      "app": "App öffnen"
+    }
   },
   "memory": {
     "tabs": {
@@ -1511,7 +1539,7 @@
     "shortcut": "Strg K",
     "title": "Suche",
     "close": "Suche schließen",
-    "placeholder": "Bereiche, Einstellungen, Dateien, Aufgaben, Personen suchen…",
+    "placeholder": "Orte, Einstellungen, Anfragen, Erinnerungen, Dateien, Aufgaben, Personen suchen…",
     "empty": "Nichts gefunden.",
     "searching": "Suche läuft…",
     "results": "{count, plural, =0 {Keine Treffer} one {# Treffer} other {# Treffer}}",
@@ -1519,6 +1547,8 @@
     "groups": {
       "places": "Gehe zu",
       "settings": "Einstellungen",
+      "requests": "Deine Anfragen",
+      "memories": "Erinnerungen",
       "files": "Dateien",
       "tasks": "Aufgaben",
       "people": "Personen"
@@ -1527,7 +1557,8 @@
       "account": "Dein Konto",
       "settings": "Einstellungen",
       "admin": "Verwaltung"
-    }
+    },
+    "topic": "Thema: {title}"
   },
   "activity": {
     "search": "Ausführungen suchen",
