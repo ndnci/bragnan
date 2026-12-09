@@ -7,6 +7,8 @@
 //! - The checked addresses are pinned in the client (no second DNS lookup → no DNS rebinding).
 //! - Redirects are never followed automatically; public targets must use HTTPS.
 
+pub mod proxy;
+
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::time::Duration;
 

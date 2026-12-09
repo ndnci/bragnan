@@ -8,7 +8,9 @@
 //! Each run gets: gVisor (`runsc`) when the engine has it, a non-root user, a read-only root file
 //! system, no capabilities, `no-new-privileges`, the engine's default seccomp profile, limits on
 //! memory, CPU, processes and open files, size-limited `tmpfs` for `/work` and `/tmp`, and no
-//! network. The code and its input files go in as a tar archive on standard input; the results
+//! network. A run may ask for network when the controller allows some (ADR-0026): it then gets an
+//! internal network of its own whose only way out is an egress proxy for that run, which applies
+//! the controller's rules and records every destination. The code and its input files go in as a tar archive on standard input; the results
 //! (output streams, exit status, files written to `out/`) come back as a tar archive on standard
 //! output. The container is removed after the run, whatever happened.
 //!
@@ -85,6 +87,21 @@ pub struct RunRequest {
     /// Seconds; [`DEFAULT_TIMEOUT`] when absent, at most [`MAX_TIMEOUT`].
     #[serde(default)]
     pub timeout_secs: Option<u32>,
+    /// Reach the network through the egress proxy (refused when the controller allows none).
+    #[serde(default)]
+    pub network: bool,
+}
+
+/// A destination a run asked the egress proxy for.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NetworkUse {
+    pub host: String,
+    pub port: u16,
+    /// Why it was refused (`not_allowed`, `port`, `address`, `unresolvable`, `unreachable`,
+    /// `limit`, `bad_request`); absent when the connection was made.
+    pub refused: Option<String>,
+    pub sent: u64,
+    pub received: u64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -119,6 +136,9 @@ pub struct RunResult {
     pub duration_ms: u64,
     /// `gvisor` (runsc) or `container` (the engine's default runtime).
     pub isolation: String,
+    /// Destinations asked of the egress proxy, in order (runs with network only).
+    #[serde(default)]
+    pub network: Vec<NetworkUse>,
 }
 
 /// Why a run could not be made. The message is safe to show.

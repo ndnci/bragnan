@@ -143,6 +143,9 @@ pub struct SandboxConfig {
     pub url: String,
     /// Shared with the controller (`BRAGNAN_SANDBOX_TOKEN` or `_FILE`, at least 32 characters).
     pub token: Secret<String>,
+    /// Offer runs with internet access (`BRAGNAN_SANDBOX_INTERNET`, default off); the controller
+    /// must allow some destinations (`BRAGNAN_SANDBOX_EGRESS_ALLOW`).
+    pub internet: bool,
 }
 
 /// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
@@ -774,6 +777,7 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
     Ok(Some(SandboxConfig {
         url,
         token: Secret::new(token.trim().to_owned()),
+        internet: parse_or(get, "BRAGNAN_SANDBOX_INTERNET", false)?,
     }))
 }
 
@@ -1205,7 +1209,15 @@ mod tests {
             ("BRAGNAN_SANDBOX_TOKEN", token),
         ])
         .unwrap_or_else(|e| panic!("{e}"));
+        assert!(!c.sandbox.as_ref().is_some_and(|s| s.internet));
         assert_eq!(c.sandbox.map(|s| s.url).as_deref(), Some("http://sandbox:8095"));
+        let online = cfg(&[
+            ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),
+            ("BRAGNAN_SANDBOX_TOKEN", token),
+            ("BRAGNAN_SANDBOX_INTERNET", "true"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(online.sandbox.is_some_and(|s| s.internet));
         assert!(cfg(&[("BRAGNAN_SANDBOX_URL", "http://sandbox:8095")]).is_err());
         assert!(
             cfg(&[

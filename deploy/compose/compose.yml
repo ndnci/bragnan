@@ -86,6 +86,8 @@ x-server-env: &server-env
   # the assistant cannot run code without it.
   BRAGNAN_SANDBOX_URL: ${BRAGNAN_SANDBOX_URL:-}
   BRAGNAN_SANDBOX_TOKEN_FILE: ${BRAGNAN_SANDBOX_TOKEN_FILE:-}
+  # Also offer runs with internet access (the sandbox service's BRAGNAN_SANDBOX_EGRESS_* say where).
+  BRAGNAN_SANDBOX_INTERNET: ${BRAGNAN_SANDBOX_INTERNET:-false}
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -173,6 +175,8 @@ services:
   # which it uses for one thing: a locked-down, network-less container per run. It is reached
   # by the worker and the API on the internal network, with the token in secrets/sandbox.token.
   # BRAGNAN_DOCKER_GID is the group owning the engine socket (`stat -c %g /var/run/docker.sock`).
+  # Runs get no network unless BRAGNAN_SANDBOX_EGRESS_ALLOW names hosts (ADR-0026): such a run
+  # gets an internal network of its own whose only way out is the egress proxy in this service.
   sandbox:
     profiles: [sandbox]
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
@@ -190,6 +194,8 @@ services:
       BRAGNAN_SANDBOX_PIDS: ${BRAGNAN_SANDBOX_PIDS:-128}
       BRAGNAN_SANDBOX_WORK_MB: ${BRAGNAN_SANDBOX_WORK_MB:-256}
       BRAGNAN_SANDBOX_MAX_RUNS: ${BRAGNAN_SANDBOX_MAX_RUNS:-2}
+      BRAGNAN_SANDBOX_EGRESS_ALLOW: ${BRAGNAN_SANDBOX_EGRESS_ALLOW:-}
+      BRAGNAN_SANDBOX_EGRESS_PRIVATE: ${BRAGNAN_SANDBOX_EGRESS_PRIVATE:-}
       BRAGNAN_LOG_FORMAT: json
       RUST_LOG: ${RUST_LOG:-info}
     group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
@@ -202,7 +208,8 @@ services:
       timeout: 5s
       start_period: 120s
       retries: 5
-    networks: [internal]
+    # egress: for the proxy of runs with network only.
+    networks: [internal, egress]
     mem_limit: 256m
     pids_limit: 128
 

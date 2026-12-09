@@ -15,6 +15,7 @@ use crate::{MAX_TIMEOUT, RunRequest, RunResult};
 pub struct SandboxClient {
     url: Url,
     token: Secret<String>,
+    internet: bool,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -31,6 +32,9 @@ pub struct Health {
     pub engine: bool,
     pub isolation: String,
     pub free_slots: u64,
+    /// Whether runs may ask for network.
+    #[serde(default)]
+    pub network: bool,
 }
 
 impl SandboxClient {
@@ -38,7 +42,7 @@ impl SandboxClient {
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let sb = cfg.sandbox.as_ref()?;
         match Self::new(&sb.url, sb.token.clone()) {
-            Ok(c) => Some(c),
+            Ok(c) => Some(c.with_internet(sb.internet)),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
                 None
@@ -49,7 +53,21 @@ impl SandboxClient {
     pub fn new(url: &str, token: Secret<String>) -> Result<Self, Error> {
         let url = bragnan_net::validate_url(url)
             .map_err(|_| Error::new(ErrorKind::Internal, "BRAGNAN_SANDBOX_URL is not a valid URL"))?;
-        Ok(SandboxClient { url, token })
+        Ok(SandboxClient {
+            url,
+            token,
+            internet: false,
+        })
+    }
+
+    /// Whether runs with internet access are offered (the controller decides where they go).
+    pub fn with_internet(mut self, internet: bool) -> Self {
+        self.internet = internet;
+        self
+    }
+
+    pub fn internet(&self) -> bool {
+        self.internet
     }
 
     fn endpoint(&self, path: &str) -> Result<Url, Error> {

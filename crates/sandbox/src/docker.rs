@@ -262,6 +262,86 @@ impl Docker {
             })
             .unwrap_or_default())
     }
+
+    /// Inspects a container (`/containers/{id}/json`).
+    pub async fn inspect(&self, id: &str) -> Result<Value, DockerError> {
+        self.call(Method::GET, &format!("/containers/{}/json", encode(id)), None)
+            .await
+    }
+
+    /// Creates an internal bridge network (no route out of the host), labelled like the runs.
+    /// Without a gateway, the host itself has no address on it either.
+    pub async fn create_network(
+        &self,
+        name: &str,
+        labels: &Value,
+        gateway: bool,
+    ) -> Result<String, DockerError> {
+        let mut body = serde_json::json!({
+            "Name": name,
+            "Driver": "bridge",
+            "Internal": true,
+            "EnableIPv6": false,
+            "Labels": labels,
+        });
+        if !gateway {
+            body["Options"] = serde_json::json!({ "com.docker.network.bridge.inhibit_ipv4": "true" });
+        }
+        let v = self.call(Method::POST, "/networks/create", Some(&body)).await?;
+        v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)
+    }
+
+    pub async fn inspect_network(&self, id: &str) -> Result<Value, DockerError> {
+        self.call(Method::GET, &format!("/networks/{}", encode(id)), None)
+            .await
+    }
+
+    pub async fn connect_network(&self, network: &str, container: &str) -> Result<(), DockerError> {
+        let body = serde_json::json!({ "Container": container });
+        self.call(
+            Method::POST,
+            &format!("/networks/{}/connect", encode(network)),
+            Some(&body),
+        )
+        .await
+        .map(|_| ())
+    }
+
+    pub async fn disconnect_network(&self, network: &str, container: &str) -> Result<(), DockerError> {
+        let body = serde_json::json!({ "Container": container, "Force": true });
+        self.call(
+            Method::POST,
+            &format!("/networks/{}/disconnect", encode(network)),
+            Some(&body),
+        )
+        .await
+        .map(|_| ())
+    }
+
+    pub async fn remove_network(&self, id: &str) -> Result<(), DockerError> {
+        self.call(Method::DELETE, &format!("/networks/{}", encode(id)), None)
+            .await
+            .map(|_| ())
+    }
+
+    /// IDs of the networks carrying a label.
+    pub async fn labeled_networks(&self, label: &str) -> Result<Vec<String>, DockerError> {
+        let filters = serde_json::json!({ "label": [label] }).to_string();
+        let v = self
+            .call(
+                Method::GET,
+                &format!("/networks?filters={}", encode(&filters)),
+                None,
+            )
+            .await?;
+        Ok(v.as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|n| n["Id"].as_str().map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default())
+    }
 }
 
 /// Whether an image reference is plain: `registry/name:tag` or `name@sha256:…`.

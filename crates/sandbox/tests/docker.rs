@@ -13,7 +13,7 @@ use bragnan_core::error::ErrorKind;
 use bragnan_core::redact::Secret;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::docker::Docker;
-use bragnan_sandbox::runner::{LABEL, Settings};
+use bragnan_sandbox::runner::{Egress, LABEL, Settings};
 use bragnan_sandbox::server::{Controller, router};
 use bragnan_sandbox::{InputFile, Language, Outcome, RunRequest, RunResult};
 use tokio::sync::Semaphore;
@@ -50,7 +50,7 @@ async fn ensure_image(docker: &Docker, image: &str) {
     assert!(status.success(), "building the sandbox runtime image failed");
 }
 
-async fn controller(memory_mb: i64) -> (SandboxClient, String, Docker) {
+async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClient, String, Docker) {
     let docker = Docker::new("/var/run/docker.sock");
     let image = image();
     ensure_image(&docker, &image).await;
@@ -64,6 +64,7 @@ async fn controller(memory_mb: i64) -> (SandboxClient, String, Docker) {
             nano_cpus: 1_000_000_000,
             pids: 64,
             work_bytes: 32 << 20,
+            egress,
         },
         token: Zeroizing::new(TOKEN.into()),
         slots: Semaphore::new(2),
@@ -83,6 +84,7 @@ fn req(language: Language, code: &str) -> RunRequest {
         code: code.into(),
         files: Vec::new(),
         timeout_secs: Some(20),
+        network: false,
     }
 }
 
@@ -92,7 +94,7 @@ async fn run(c: &SandboxClient, r: RunRequest) -> RunResult {
 
 #[tokio::test]
 async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
-    let (c, url, docker) = controller(128).await;
+    let (c, url, docker) = controller(128, None).await;
     let health = c.health().await.unwrap();
     assert!(health.engine);
 
@@ -204,6 +206,10 @@ async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
         content_base64: String::new(),
     });
     assert_eq!(c.run(&bad).await.unwrap_err().kind, ErrorKind::Validation);
+    // This controller allows no network: asking for it is refused.
+    let mut online = req(Language::Bash, "echo hi");
+    online.network = true;
+    assert_eq!(c.run(&online).await.unwrap_err().kind, ErrorKind::Validation);
     let intruder =
         SandboxClient::new(&url, Secret::new("not-the-token-but-just-as-long-xxxxxxx".into())).unwrap();
     assert_eq!(
@@ -217,4 +223,68 @@ async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
 
     // Every container is gone.
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
+
+    network_goes_only_through_the_proxy().await;
+}
+
+/// A run with network: its own internal network, the proxy as the only way out, the rules
+/// applied and every destination reported; nothing left behind.
+async fn network_goes_only_through_the_proxy() {
+    // A service on this host's loopback, listed as a private destination.
+    let origin = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = origin.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        loop {
+            let (mut s, _) = origin.accept().await.unwrap();
+            let mut buf = [0u8; 4096];
+            let _ = s.read(&mut buf).await;
+            let _ = s
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello")
+                .await;
+        }
+    });
+    let rules = bragnan_net::proxy::Rules::parse("pypi.org", &format!("localhost:{port}")).unwrap();
+    let (c, _, docker) = controller(
+        128,
+        Some(Egress {
+            rules: Arc::new(rules),
+            container: None,
+            subnets: Default::default(),
+        }),
+    )
+    .await;
+    assert!(c.health().await.unwrap().network);
+
+    let mut r = req(
+        Language::Python,
+        &format!(
+            "import socket, urllib.request\n\
+             def tries(f):\n    try:\n        return f()\n    except Exception:\n        return 'no'\n\
+             print(tries(lambda: urllib.request.urlopen('http://localhost:{port}/x', timeout=10).read().decode()))\n\
+             print(tries(lambda: urllib.request.urlopen('https://example.com/', timeout=10).status))\n\
+             print(tries(lambda: socket.create_connection(('1.1.1.1', 443), timeout=3) and 'yes'))\n\
+             print(tries(lambda: socket.getaddrinfo('example.com', 443) and 'yes'))\n"
+        ),
+    );
+    r.network = true;
+    let out = run(&c, r).await;
+    assert_eq!(out.stdout, "hello\nno\nno\nno\n", "{out:?}");
+    let seen: Vec<_> = out
+        .network
+        .iter()
+        .map(|d| (d.host.as_str(), d.port, d.refused.as_deref()))
+        .collect();
+    assert_eq!(
+        seen,
+        vec![
+            ("localhost", port, None),
+            ("example.com", 443, Some("not_allowed"))
+        ],
+        "{out:?}"
+    );
+    assert!(out.network[0].received >= 5);
+
+    assert!(docker.labeled(LABEL).await.unwrap().is_empty());
+    assert!(docker.labeled_networks(LABEL).await.unwrap().is_empty());
 }

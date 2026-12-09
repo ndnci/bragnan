@@ -1,6 +1,6 @@
 # Threat model
 
-Version 14 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 15 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -101,6 +101,17 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
 - Addresses an MCP server announces for its sign-in (metadata, authorization, token,
   registration and revocation endpoints) are held to the same rule as the server (ADR-0024).
+- Code in the sandbox reaches the network only when an administrator names destinations
+  (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, private ones by `host:port`), and only through an egress proxy
+  started for that run (ADR-0026): the run's own internal network has no other way out and no
+  DNS resolver; the proxy applies the rules, then the same address checks as the core (metadata
+  always refused), connects to the address it checked and records every destination.
+- **Residual (sandbox network):** the rules are about names; through `CONNECT` the proxy cannot
+  see which name is used inside TLS, so a shared front (CDN) may serve another site. `*` allows
+  any public host, and with it exfiltration of whatever the run was given. When the controller
+  runs on the host instead of in a container, runs with network can reach the host's services
+  listening on all addresses (`BRAGNAN_SANDBOX_PROXY_ON_HOST` must be set, and the guide says to
+  firewall them).
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 
@@ -121,6 +132,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   (no swap), CPU, processes, open files and the size of its `noexec` working directory, killed
   at its time limit and always removed. Output is read from a tar stream with caps on every
   part and reaches the model framed as data.
+- Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
+  policy asks for approval unless the person allowed it. The controller's API refuses requests
+  from the networks of runs in progress.
 - **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability
   reachable from a locked-down container could let a program escape. The controller warns at
   start and the health center shows it; `BRAGNAN_SANDBOX_RUNTIME=runsc` refuses to run without

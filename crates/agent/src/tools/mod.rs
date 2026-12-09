@@ -349,9 +349,15 @@ mod tests {
             bragnan_core::redact::Secret::new("x".repeat(32)),
         )
         .unwrap();
-        let r = Registry::builtin().with_sandbox(Some(client));
+        let r = Registry::builtin().with_sandbox(Some(client.clone()));
         let def = r.get(code::RUN).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Low, Effect::Read));
+        assert!(r.get(code::RUN_ONLINE).is_none());
+        // With internet access: a second, external and sensitive tool.
+        let r = Registry::builtin().with_sandbox(Some(client.with_internet(true)));
+        let def = r.get(code::RUN_ONLINE).map(|t| t.def().clone()).unwrap();
+        assert_eq!((def.risk, def.effect), (Risk::Sensitive, Effect::External));
+        assert!(r.get(code::RUN).is_some());
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.

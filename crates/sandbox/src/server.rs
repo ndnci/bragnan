@@ -37,7 +37,27 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
         .layer(DefaultBodyLimit::max(MAX_REQUEST))
+        .layer(axum::middleware::from_fn_with_state(c.clone(), not_from_runs))
         .with_state(c)
+}
+
+/// Runs with network share a network with the controller: their requests are refused outright.
+/// (The peer address is known when the router is served with connect info, as the binary does.)
+async fn not_from_runs(
+    State(c): State<Arc<Controller>>,
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Response {
+    let peer = req
+        .extensions()
+        .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+        .map(|i| i.0.ip());
+    if let (Some(peer), Some(egress)) = (peer, &c.settings.egress)
+        && egress.subnets.contains(peer)
+    {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    next.run(req).await
 }
 
 async fn health(State(c): State<Arc<Controller>>) -> Response {
@@ -53,6 +73,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "engine": engine,
             "isolation": c.settings.isolation(),
             "free_slots": c.slots.available_permits(),
+            "network": c.settings.egress.is_some(),
         })),
     )
         .into_response()

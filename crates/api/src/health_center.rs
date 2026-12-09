@@ -397,13 +397,13 @@ async fn code_sandbox(state: &AppState) -> Check {
             ID,
             Category::Optional,
             Status::Ok,
-            json!({ "isolation": h.isolation }),
+            json!({ "isolation": h.isolation, "network": h.network }),
         ),
         Ok(h) if h.engine => check(
             ID,
             Category::Optional,
             Status::Warning,
-            json!({ "isolation": h.isolation }),
+            json!({ "isolation": h.isolation, "network": h.network }),
         ),
         Ok(_) => check(
             ID,

@@ -85,7 +85,7 @@ limits.
 | `crates/queue` | Durable job queue, outbox, worker runtime |
 | `crates/identity` | Users, bootstrap, passwords, sessions, two-step sign-in, passkeys, OIDC, device tokens, pairing, workspaces, invitations, API tokens |
 | `crates/vault` | Envelope encryption, keyring, vault items, TOTP, import/export, secret broker |
-| `crates/net` | Egress guard and hardened HTTP clients |
+| `crates/net` | Egress guard, hardened HTTP clients, and the egress proxy for sandbox runs with network |
 | `crates/providers` | Model provider adapters, catalogue, prices |
 | `crates/agent` | Run protocol, executor, tools, policy, approvals, budgets, activity, skills |
 | `crates/memory` | Context router, memory items, ingestion, embeddings, retrieval, people |

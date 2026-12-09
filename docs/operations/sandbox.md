@@ -71,6 +71,7 @@ The worker and the API:
 |---|---|---|
 | `BRAGNAN_SANDBOX_URL` | — | The controller's base URL. Empty: no sandbox. |
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
+| `BRAGNAN_SANDBOX_INTERNET` | `false` | Also offer **Run code with internet access** (see below). |
 
 The controller (`bragnan-sandbox`):
 
@@ -86,10 +87,44 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_PIDS` | `128` | Processes and threads per run. |
 | `BRAGNAN_SANDBOX_WORK_MB` | `256` | Size of the run's working directory. |
 | `BRAGNAN_SANDBOX_MAX_RUNS` | `2` | Runs at the same time; others wait up to 30 seconds. |
+| `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. |
+| `BRAGNAN_SANDBOX_EGRESS_PRIVATE` | — | Private `host:port` destinations they may reach as well. |
+| `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
 
 Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time limit of 1 to 300
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
 all).
+
+## Internet access
+
+By default programs have no network at all. To let the assistant fetch data or install pure
+Python and JavaScript packages, name the destinations on the controller and turn the second tool
+on for the worker and the API (design: ADR-0026):
+
+```
+BRAGNAN_SANDBOX_EGRESS_ALLOW=pypi.org,files.pythonhosted.org,registry.npmjs.org
+BRAGNAN_SANDBOX_INTERNET=true
+```
+
+- Entries are host names (`pypi.org`), a domain's subdomains (`*.example.com`, not the domain
+  itself) or `*` for any public host, on ports 80 and 443. List a service on your network by
+  `host:port` in `BRAGNAN_SANDBOX_EGRESS_PRIVATE` (for example `nas.lan:8080`). Cloud metadata
+  addresses are always refused, and a name allowed as public that resolves to a private address
+  is refused too.
+- The assistant then has **Run code with internet access** next to **Run code**. It asks for your
+  approval like other tools that send data out, unless you allowed it. Its result lists every
+  host the program tried to reach, and whether it was refused.
+- Each such run gets its own internal network whose only way out is a proxy for that run, and no
+  DNS: Python (`urllib`, `pip`), Node.js (`fetch`, `npm`) and other tools that honour
+  `HTTPS_PROXY` work; anything else has no route.
+- `*` lets a program send whatever it was given anywhere. Prefer a short list.
+
+With Docker Compose the controller runs in a container and nothing more is needed: run networks
+have no gateway, so a run cannot reach the host. If you run `bragnan-sandbox` directly on a host,
+the proxy has to listen on each run network's gateway, which is an address of the host: runs
+could then reach every host service listening on all addresses. The controller refuses to start
+with egress rules in that case unless `BRAGNAN_SANDBOX_PROXY_ON_HOST=true`; firewall those
+services from Docker's bridge networks first.
 
 ## Libraries
 
@@ -104,8 +139,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3-pandas 
 USER 65534:65534
 ```
 
-Keep the entry point (`/usr/local/bin/bragnan-run`) and the `nobody` user. Programs have no
-network, so they cannot install anything themselves.
+Keep the entry point (`/usr/local/bin/bragnan-run`), `/usr/local/lib/bragnan/` and the `nobody`
+user. Without internet access, programs cannot install anything themselves.
 
 ## Troubleshooting
 
@@ -113,8 +148,10 @@ network, so they cannot install anything themselves.
   `BRAGNAN_DOCKER_GID` shows as a permission error on the socket.
 - **Runs fail with "busy"**: raise `BRAGNAN_SANDBOX_MAX_RUNS` if the host has room.
 - **"killed" results**: the program used more than `BRAGNAN_SANDBOX_MEMORY_MB`.
-- The controller removes its containers after every run and any leftovers (label
-  `bragnan.sandbox=run`) when it starts.
+- The controller removes its containers and run networks after every run and any leftovers
+  (label `bragnan.sandbox=run`) when it starts.
+- **"This sandbox has no network access"**: `BRAGNAN_SANDBOX_INTERNET` is on for the worker but
+  the controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 
 ## Outside Docker Compose
 

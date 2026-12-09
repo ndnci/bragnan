@@ -8,10 +8,11 @@
 ARG RUNTIME_IMAGE=debian:trixie-slim
 FROM ${RUNTIME_IMAGE}
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 nodejs bash coreutils tar \
+    && apt-get install -y --no-install-recommends python3 nodejs bash coreutils tar ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY deploy/docker/sandbox-run.sh /usr/local/bin/bragnan-run
-RUN chmod 0755 /usr/local/bin/bragnan-run
+COPY deploy/docker/sandbox-node-proxy.cjs /usr/local/lib/bragnan/node-proxy.cjs
+RUN chmod 0755 /usr/local/bin/bragnan-run && chmod 0644 /usr/local/lib/bragnan/node-proxy.cjs
 USER 65534:65534
 WORKDIR /work
 CMD ["/usr/local/bin/bragnan-run"]

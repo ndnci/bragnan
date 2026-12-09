@@ -10,6 +10,15 @@
 //!   or `runc`.
 //! - `BRAGNAN_SANDBOX_MEMORY_MB` (512), `BRAGNAN_SANDBOX_CPUS` (1), `BRAGNAN_SANDBOX_PIDS` (128),
 //!   `BRAGNAN_SANDBOX_WORK_MB` (256), `BRAGNAN_SANDBOX_MAX_RUNS` (2).
+//! - `BRAGNAN_SANDBOX_EGRESS_ALLOW`: hosts runs may reach when they ask for network (ADR-0026),
+//!   comma-separated: `pypi.org`, `*.pythonhosted.org` (subdomains), or `*` (any public host);
+//!   ports 80 and 443. Empty (the default): runs never get network.
+//! - `BRAGNAN_SANDBOX_EGRESS_PRIVATE`: `host:port` destinations on a private network runs may
+//!   reach as well (a LAN service), comma-separated.
+//! - `BRAGNAN_SANDBOX_PROXY_ON_HOST`: `true` to allow network when the controller does not run in
+//!   a container of the engine. The proxy then listens on each run network's gateway, an address
+//!   of the host, so runs can also reach the host's services listening on all addresses: firewall
+//!   them. In a container (Docker Compose), run networks have no gateway and this is not needed.
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
 //!
 //! `bragnan-sandbox check` asks the running controller on the bind address whether it is healthy
@@ -18,7 +27,7 @@
 use std::sync::Arc;
 
 use bragnan_sandbox::docker::{Docker, valid_image};
-use bragnan_sandbox::runner::{self, Settings};
+use bragnan_sandbox::runner::{self, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
 use tokio::sync::Semaphore;
 use zeroize::Zeroizing;
@@ -54,6 +63,18 @@ fn token() -> Result<Zeroizing<String>, String> {
     Ok(t)
 }
 
+/// The controller's own container, when it runs in one of this engine: the ID in the path the
+/// engine mounts `/etc/hostname` from, confirmed by the engine.
+async fn own_container(docker: &Docker) -> Option<String> {
+    let mounts = std::fs::read_to_string("/proc/self/mountinfo").ok()?;
+    let id = mounts.split("/containers/").skip(1).find_map(|rest| {
+        let id: String = rest.chars().take_while(char::is_ascii_hexdigit).collect();
+        (id.len() == 64).then_some(id)
+    })?;
+    let v = docker.inspect(&id).await.ok()?;
+    (v["Id"].as_str() == Some(id.as_str())).then_some(id)
+}
+
 async fn start() -> Result<(), String> {
     let token = token()?;
     let image = var("BRAGNAN_SANDBOX_IMAGE").ok_or("BRAGNAN_SANDBOX_IMAGE is required")?;
@@ -67,6 +88,11 @@ async fn start() -> Result<(), String> {
     let pids: i64 = number("BRAGNAN_SANDBOX_PIDS", 128, 16, 4096)?;
     let work_mb: i64 = number("BRAGNAN_SANDBOX_WORK_MB", 256, 16, 4096)?;
     let max_runs: usize = number("BRAGNAN_SANDBOX_MAX_RUNS", 2, 1, 64)?;
+    let rules = bragnan_net::proxy::Rules::parse(
+        &var("BRAGNAN_SANDBOX_EGRESS_ALLOW").unwrap_or_default(),
+        &var("BRAGNAN_SANDBOX_EGRESS_PRIVATE").unwrap_or_default(),
+    )
+    .map_err(|e| format!("BRAGNAN_SANDBOX_EGRESS_*: {e}"))?;
 
     let docker = Docker::new(socket);
     docker
@@ -94,7 +120,30 @@ async fn start() -> Result<(), String> {
             .await
             .map_err(|e| format!("pulling {image}: {e}"))?;
     }
-    runner::clean_leftovers(&docker).await;
+    let me = own_container(&docker).await;
+    runner::clean_leftovers(&docker, me.as_deref()).await;
+    if !rules.is_empty() && me.is_none() && var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() != Some("true") {
+        return Err(
+            "runs with network need the controller in a container, or BRAGNAN_SANDBOX_PROXY_ON_HOST=true \
+                    (runs can then reach the host's services: docs/operations/sandbox.md)"
+                .into(),
+        );
+    }
+    let egress = (!rules.is_empty()).then(|| Egress {
+        rules: Arc::new(rules),
+        container: me,
+        subnets: Default::default(),
+    });
+    if let Some(e) = &egress {
+        tracing::info!(
+            proxy_on = if e.container.is_some() {
+                "own container"
+            } else {
+                "network gateway"
+            },
+            "runs may ask for network through the egress proxy"
+        );
+    }
 
     let settings = Settings {
         image,
@@ -103,6 +152,7 @@ async fn start() -> Result<(), String> {
         nano_cpus: (cpus * 1e9) as i64,
         pids,
         work_bytes: work_mb << 20,
+        egress,
     };
     tracing::info!(isolation = settings.isolation(), %bind, max_runs, "sandbox controller ready");
     let controller = Arc::new(Controller {
@@ -114,10 +164,13 @@ async fn start() -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
-    axum::serve(listener, router(controller))
-        .with_graceful_shutdown(shutdown())
-        .await
-        .map_err(|e| e.to_string())
+    axum::serve(
+        listener,
+        router(controller).into_make_service_with_connect_info::<std::net::SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown())
+    .await
+    .map_err(|e| e.to_string())
 }
 
 /// Ctrl-C or SIGTERM (what `docker stop` sends).

@@ -144,6 +144,7 @@ mod tests {
             code: "print(1)".into(),
             files,
             timeout_secs: None,
+            network: false,
         }
     }
 

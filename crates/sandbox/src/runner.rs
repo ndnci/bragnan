@@ -1,13 +1,20 @@
 //! One run: a fresh hardened container, the program in, the results out, the container removed.
 
+use std::net::IpAddr;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use bragnan_net::proxy::{self, Log, Rules};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpListener;
+use tokio::task::JoinHandle;
 
 use crate::archive;
-use crate::docker::{Demux, Docker};
-use crate::{DEFAULT_TIMEOUT, MAX_OUTPUT_BYTES, MAX_TIMEOUT, Outcome, RunError, RunRequest, RunResult};
+use crate::docker::{Demux, Docker, DockerError};
+use crate::{
+    DEFAULT_TIMEOUT, MAX_OUTPUT_BYTES, MAX_TIMEOUT, NetworkUse, Outcome, RunError, RunRequest, RunResult,
+};
 
 /// The label every sandbox container carries, to clean up after a crash.
 pub const LABEL: &str = "bragnan.sandbox=run";
@@ -27,9 +34,97 @@ pub struct Settings {
     pub pids: i64,
     /// Size of `/work` (program, inputs, outputs).
     pub work_bytes: i64,
+    /// Network for runs that ask for it, through the egress proxy; `None`: never.
+    pub egress: Option<Egress>,
+}
+
+/// How runs with network reach it (ADR-0026).
+#[derive(Debug, Clone)]
+pub struct Egress {
+    pub rules: Arc<Rules>,
+    /// The controller's own container (full ID) when it runs in one: it joins each run's network,
+    /// which then has no gateway (the host is not reachable from it), and serves the proxy there.
+    /// `None`: the proxy listens on the network's gateway address, on the host, which the run can
+    /// then reach as well.
+    pub container: Option<String>,
+    /// Subnets of the networks of runs in progress: the controller's API refuses them.
+    pub subnets: RunSubnets,
+}
+
+/// Subnets of the networks of runs in progress.
+#[derive(Debug, Clone, Default)]
+pub struct RunSubnets(Arc<Mutex<Vec<(IpAddr, u8)>>>);
+
+impl RunSubnets {
+    fn add(&self, net: (IpAddr, u8)) {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .push(net);
+    }
+
+    fn remove(&self, net: (IpAddr, u8)) {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .retain(|n| *n != net);
+    }
+
+    /// Whether an address belongs to a run's network.
+    pub fn contains(&self, ip: IpAddr) -> bool {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .iter()
+            .any(|(net, len)| in_subnet(ip, *net, *len))
+    }
+}
+
+fn in_subnet(ip: IpAddr, net: IpAddr, len: u8) -> bool {
+    match (ip.to_canonical(), net) {
+        (IpAddr::V4(ip), IpAddr::V4(net)) if len <= 32 => {
+            let mask = if len == 0 {
+                0
+            } else {
+                u32::MAX << (32 - u32::from(len))
+            };
+            u32::from(ip) & mask == u32::from(net) & mask
+        }
+        (IpAddr::V6(ip), IpAddr::V6(net)) if len <= 128 => {
+            let mask = if len == 0 {
+                0
+            } else {
+                u128::MAX << (128 - u32::from(len))
+            };
+            u128::from(ip) & mask == u128::from(net) & mask
+        }
+        _ => false,
+    }
+}
+
+fn parse_subnet(s: &str) -> Option<(IpAddr, u8)> {
+    let (ip, len) = s.split_once('/')?;
+    Some((ip.parse().ok()?, len.parse().ok()?))
+}
+
+/// A run's own network and its egress proxy.
+struct RunNet {
+    id: String,
+    name: String,
+    proxy_url: String,
+    log: Log,
+    task: JoinHandle<()>,
+    joined: Option<String>,
+    subnet: Option<(IpAddr, u8)>,
+    subnets: RunSubnets,
 }
 
 impl Settings {
+    /// The container of a run without network.
+    pub fn spec(&self) -> Value {
+        self.spec_for(None)
+    }
+
     pub fn isolation(&self) -> &'static str {
         if self.runtime.as_deref() == Some("runsc") {
             "gvisor"
@@ -38,10 +133,11 @@ impl Settings {
         }
     }
 
-    /// The container: no network, no capabilities, read-only root, unprivileged user, limits.
-    pub fn spec(&self) -> Value {
+    /// The container: no capabilities, read-only root, unprivileged user, limits, and either no
+    /// network or the run's own internal network with the proxy as the only way out.
+    fn spec_for(&self, net: Option<&RunNet>) -> Value {
         let mut host = json!({
-            "NetworkMode": "none",
+            "NetworkMode": net.map_or("none", |n| n.name.as_str()),
             "ReadonlyRootfs": true,
             "CapDrop": ["ALL"],
             "SecurityOpt": ["no-new-privileges:true"],
@@ -63,25 +159,49 @@ impl Settings {
         if let Some(rt) = &self.runtime {
             host["Runtime"] = json!(rt);
         }
+        let mut env: Vec<String> = [
+            "HOME=/tmp",
+            "LANG=C.UTF-8",
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "PYTHONDONTWRITEBYTECODE=1",
+            "MPLCONFIGDIR=/tmp",
+        ]
+        .map(String::from)
+        .into();
+        if let Some(n) = net {
+            // Names are resolved by the proxy; the run itself has no resolver to ask.
+            host["Dns"] = json!(["127.0.0.1"]);
+            for var in [
+                "HTTP_PROXY",
+                "HTTPS_PROXY",
+                "http_proxy",
+                "https_proxy",
+                "npm_config_proxy",
+                "npm_config_https_proxy",
+            ] {
+                env.push(format!("{var}={}", n.proxy_url));
+            }
+            env.extend([
+                "NO_PROXY=".into(),
+                "no_proxy=".into(),
+                "NODE_USE_ENV_PROXY=1".into(),
+                // Node.js 20's fetch ignores the variables above (runtime image).
+                "NODE_OPTIONS=--require /usr/local/lib/bragnan/node-proxy.cjs".into(),
+            ]);
+        }
         json!({
             "Image": self.image,
             "Cmd": ["/usr/local/bin/bragnan-run"],
             "User": USER,
             "WorkingDir": "/work",
-            "Env": [
-                "HOME=/tmp",
-                "LANG=C.UTF-8",
-                "PATH=/usr/local/bin:/usr/bin:/bin",
-                "PYTHONDONTWRITEBYTECODE=1",
-                "MPLCONFIGDIR=/tmp"
-            ],
+            "Env": env,
             "AttachStdin": true,
             "AttachStdout": true,
             "AttachStderr": true,
             "OpenStdin": true,
             "StdinOnce": true,
             "Tty": false,
-            "NetworkDisabled": true,
+            "NetworkDisabled": net.is_none(),
             "Labels": { "bragnan.sandbox": "run" },
             "HostConfig": host,
         })
@@ -93,15 +213,30 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
     let timeout = req.timeout_secs.unwrap_or(DEFAULT_TIMEOUT).clamp(1, MAX_TIMEOUT);
     let input = archive::input(req, timeout)?;
     let name = format!("bragnan-sbx-{}", uuid::Uuid::now_v7().simple());
-    let id = docker.create(&name, &s.spec()).await.map_err(|e| {
-        tracing::error!(error = %e, "sandbox container not created");
-        RunError::Failed
-    })?;
+    let net = match (req.network, &s.egress) {
+        (false, _) => None,
+        (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
+        (true, Some(egress)) => Some(open_network(docker, egress, &name).await?),
+    };
+    let id = match docker.create(&name, &s.spec_for(net.as_ref())).await {
+        Ok(id) => id,
+        Err(e) => {
+            tracing::error!(error = %e, "sandbox container not created");
+            if let Some(n) = net {
+                close_network(docker, n).await;
+            }
+            return Err(RunError::Failed);
+        }
+    };
     let started = Instant::now();
     let outcome = drive(docker, &id, input, Duration::from_secs(timeout.into())).await;
     if let Err(e) = docker.remove(&id).await {
         tracing::warn!(error = %e, container = %id, "sandbox container not removed (cleaned at restart)");
     }
+    let network = match net {
+        Some(n) => close_network(docker, n).await,
+        None => Vec::new(),
+    };
     let (demux, finished) = outcome?;
     let duration_ms = started.elapsed().as_millis() as u64;
 
@@ -116,6 +251,7 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
             files: Vec::new(),
             duration_ms,
             isolation: s.isolation().into(),
+            network,
         });
     }
     if demux.overflow || demux.stdout.is_empty() {
@@ -143,7 +279,119 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
         files: r.files,
         duration_ms,
         isolation: s.isolation().into(),
+        network,
     })
+}
+
+fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
+    move |e| {
+        tracing::error!(error = %e, "sandbox network: {what}");
+        RunError::Failed
+    }
+}
+
+/// Creates the run's internal network and starts its egress proxy on an address of that network
+/// the controller owns.
+async fn open_network(docker: &Docker, egress: &Egress, name: &str) -> Result<RunNet, RunError> {
+    let id = docker
+        .create_network(
+            name,
+            &json!({ "bragnan.sandbox": "run" }),
+            egress.container.is_none(),
+        )
+        .await
+        .map_err(network_failed("not created"))?;
+    let mut joined = None;
+    let mut subnet = None;
+    let bound: Result<TcpListener, RunError> = async {
+        if let Some(me) = &egress.container {
+            docker
+                .connect_network(&id, me)
+                .await
+                .map_err(network_failed("not joined"))?;
+            joined = Some(me.clone());
+        }
+        let v = docker
+            .inspect_network(&id)
+            .await
+            .map_err(network_failed("not inspected"))?;
+        subnet = v["IPAM"]["Config"][0]["Subnet"].as_str().and_then(parse_subnet);
+        if let Some(s) = subnet {
+            egress.subnets.add(s);
+        }
+        let ip = match &egress.container {
+            None => v["IPAM"]["Config"][0]["Gateway"]
+                .as_str()
+                .and_then(|g| g.parse::<IpAddr>().ok()),
+            Some(me) => v["Containers"][me.as_str()]["IPv4Address"]
+                .as_str()
+                .and_then(|a| a.split('/').next())
+                .and_then(|a| a.parse::<IpAddr>().ok()),
+        };
+        let ip = ip.ok_or_else(|| {
+            tracing::error!("sandbox network: no address for the proxy");
+            RunError::Failed
+        })?;
+        TcpListener::bind((ip, 0)).await.map_err(|e| {
+            tracing::error!(error = %e, "sandbox network: the proxy cannot listen");
+            RunError::Failed
+        })
+    }
+    .await;
+    let listener = match bound {
+        Ok(l) => l,
+        Err(e) => {
+            if let Some(me) = &joined {
+                let _ = docker.disconnect_network(&id, me).await;
+            }
+            let _ = docker.remove_network(&id).await;
+            if let Some(s) = subnet {
+                egress.subnets.remove(s);
+            }
+            return Err(e);
+        }
+    };
+    let proxy_url = match listener.local_addr() {
+        Ok(a) => format!("http://{a}"),
+        Err(_) => return Err(RunError::Failed),
+    };
+    let log = Log::default();
+    let task = tokio::spawn(proxy::serve(listener, egress.rules.clone(), log.clone()));
+    Ok(RunNet {
+        id,
+        name: name.to_owned(),
+        proxy_url,
+        log,
+        task,
+        joined,
+        subnet,
+        subnets: egress.subnets.clone(),
+    })
+}
+
+/// Stops the proxy, removes the network (after the container) and returns what the run asked for.
+async fn close_network(docker: &Docker, n: RunNet) -> Vec<NetworkUse> {
+    n.task.abort();
+    let _ = n.task.await;
+    if let Some(me) = &n.joined {
+        let _ = docker.disconnect_network(&n.id, me).await;
+    }
+    if let Err(e) = docker.remove_network(&n.id).await {
+        tracing::warn!(error = %e, network = %n.id, "sandbox network not removed (cleaned at restart)");
+    }
+    if let Some(s) = n.subnet {
+        n.subnets.remove(s);
+    }
+    let log = n.log.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    log.iter()
+        .map(|d| NetworkUse {
+            host: d.host.clone(),
+            port: d.port,
+            refused: d.refused.map(|r| r.as_str().to_owned()),
+            sent: d.sent,
+            received: d.received,
+        })
+        .collect()
 }
 
 /// Attaches, starts, sends the input, collects the output until the container stops or the
@@ -205,8 +453,8 @@ async fn drive(
     }
 }
 
-/// Removes containers left by a previous controller (crash, restart).
-pub async fn clean_leftovers(docker: &Docker) {
+/// Removes containers and networks left by a previous controller (crash, restart).
+pub async fn clean_leftovers(docker: &Docker, me: Option<&str>) {
     match docker.labeled(LABEL).await {
         Ok(ids) => {
             for id in ids {
@@ -214,6 +462,17 @@ pub async fn clean_leftovers(docker: &Docker) {
             }
         }
         Err(e) => tracing::warn!(error = %e, "could not list leftover sandbox containers"),
+    }
+    match docker.labeled_networks(LABEL).await {
+        Ok(ids) => {
+            for id in ids {
+                if let Some(me) = me {
+                    let _ = docker.disconnect_network(&id, me).await;
+                }
+                let _ = docker.remove_network(&id).await;
+            }
+        }
+        Err(e) => tracing::warn!(error = %e, "could not list leftover sandbox networks"),
     }
 }
 
@@ -230,6 +489,7 @@ mod tests {
             nano_cpus: 1_000_000_000,
             pids: 128,
             work_bytes: 256 << 20,
+            egress: None,
         };
         let spec = s.spec();
         let h = &spec["HostConfig"];
@@ -244,7 +504,24 @@ mod tests {
         assert_eq!(spec["NetworkDisabled"], true);
         assert_eq!(s.isolation(), "gvisor");
         let plain = Settings { runtime: None, ..s };
+        assert!(plain.spec()["HostConfig"].get("Dns").is_none());
         assert!(plain.spec()["HostConfig"].get("Runtime").is_none());
         assert_eq!(plain.isolation(), "container");
+    }
+
+    #[test]
+    fn run_networks_are_recognised() {
+        let subnets = RunSubnets::default();
+        let net = parse_subnet("172.20.0.0/16").unwrap_or_else(|| panic!("subnet"));
+        subnets.add(net);
+        let ip = |s: &str| s.parse::<IpAddr>().unwrap_or_else(|_| panic!("{s}"));
+        assert!(subnets.contains(ip("172.20.3.4")));
+        assert!(subnets.contains(ip("::ffff:172.20.0.9")));
+        assert!(!subnets.contains(ip("172.21.0.1")));
+        assert!(!subnets.contains(ip("10.0.0.1")));
+        subnets.remove(net);
+        assert!(!subnets.contains(ip("172.20.3.4")));
+        assert!(in_subnet(ip("fd00::5"), ip("fd00::"), 64));
+        assert!(parse_subnet("nonsense").is_none());
     }
 }
