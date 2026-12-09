@@ -1,0 +1,738 @@
+//! Instance administration from a shell on the server: configuration check, doctor, updates,
+//! API tokens, the agent kill switch and background tasks. Every command reads the same
+//! environment as the API and worker; nothing here prints a secret except a token the operator
+//! has just asked for.
+
+use std::path::Path;
+
+use anyhow::{Context, bail};
+use bragnan_api::health_center::{self, Status};
+use bragnan_core::config::Config;
+use bragnan_db::{AuditEntry, Db, Scope, audit, sqlx};
+use bragnan_identity::api_tokens::{self, Access};
+use clap::{Subcommand, ValueEnum};
+use time::OffsetDateTime;
+use time::format_description::well_known::Rfc3339;
+use uuid::Uuid;
+
+#[derive(Subcommand)]
+pub enum ConfigAction {
+    /// Validate the configuration and show what it sets (secrets are never printed)
+    Check,
+}
+
+#[derive(Subcommand)]
+pub enum UpdateAction {
+    /// Show this version and the releases found by the last check
+    Status,
+    /// Queue a check of the release manifest now (the worker runs it)
+    Check,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum AccessArg {
+    Read,
+    Full,
+}
+
+#[derive(Subcommand)]
+pub enum TokenAction {
+    /// List the API tokens that still work for an account
+    List {
+        #[arg(long)]
+        email: String,
+    },
+    /// Create an API token for an administrator account (shown once)
+    Create {
+        /// Email of an instance administrator
+        #[arg(long)]
+        email: String,
+        #[arg(long)]
+        name: String,
+        #[arg(long, value_enum, default_value = "read")]
+        access: AccessArg,
+        /// Days before it expires (1 to 366)
+        #[arg(long, default_value_t = 30)]
+        days: i64,
+    },
+    /// Revoke a token (for example one that leaked)
+    Revoke {
+        #[arg(long)]
+        email: String,
+        id: Uuid,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum AgentAction {
+    /// Show whether agents are stopped, for the instance and per account
+    Status,
+    /// Stop agents: every agent of the instance, or one account's with --email
+    Pause {
+        #[arg(long)]
+        email: Option<String>,
+    },
+    /// Let agents run again (the instance switch, or one account's with --email)
+    Resume {
+        #[arg(long)]
+        email: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum TaskAction {
+    /// Background tasks by queue and status, then the latest ones
+    List {
+        /// Only this status: queued, running, done, failed, dead or cancelled
+        #[arg(long)]
+        status: Option<String>,
+        #[arg(long, default_value_t = 20)]
+        limit: i64,
+    },
+    /// Run a task that gave up (status dead) once more
+    Retry { id: Uuid },
+    /// Cancel a task that has not started
+    Cancel { id: Uuid },
+}
+
+// ---------------------------------------------------------------------------------------------
+// config check
+
+/// One line of the configuration report: `ok` false means the instance will not work as set.
+pub struct Finding {
+    pub ok: bool,
+    pub text: String,
+}
+
+fn yes_no(b: bool) -> &'static str {
+    if b { "on" } else { "off" }
+}
+
+/// What the configuration sets, then the problems with files it points at.
+pub fn config_report(cfg: &Config) -> (Vec<String>, Vec<Finding>) {
+    let mut lines = vec![
+        format!("mode: {}", cfg.mode),
+        format!("public URL: {}", cfg.public_url),
+        format!("listening on: {}", cfg.bind_addr),
+        format!("database pool: {} connection(s)", cfg.db_max_connections),
+        format!("vault key file: {}", cfg.master_key_file.display()),
+        format!("storage: {}", cfg.storage_dir.display()),
+        format!(
+            "logs: {:?}{}",
+            cfg.log_format,
+            cfg.log_dir
+                .as_ref()
+                .map(|d| format!(", files in {} kept {} days", d.display(), cfg.log_keep_days))
+                .unwrap_or_default()
+        ),
+        format!(
+            "metrics: {}{}",
+            yes_no(cfg.metrics_enabled),
+            if cfg.metrics_enabled {
+                format!(" on {}", cfg.metrics_addr)
+            } else {
+                String::new()
+            }
+        ),
+        format!("trust proxy headers: {}", yes_no(cfg.trust_proxy_headers)),
+        format!(
+            "email: {}",
+            cfg.smtp
+                .as_ref()
+                .map_or("off".to_string(), |s| format!("{}:{}", s.host, s.port))
+        ),
+        format!(
+            "single sign-on: {}",
+            cfg.oidc.as_ref().map_or("off".to_string(), |o| o.issuer.clone())
+        ),
+        format!(
+            "update checks: {}",
+            cfg.updates.as_ref().map_or("off".to_string(), |u| format!(
+                "{} ({})",
+                u.manifest_url, u.channel
+            ))
+        ),
+        format!(
+            "malware scan: {}",
+            cfg.files.clamav_addr.clone().unwrap_or_else(|| "off".into())
+        ),
+        format!("app registries read: {}", cfg.apps.registries.len()),
+        format!(
+            "app registry served: {}",
+            cfg.apps
+                .registry
+                .as_ref()
+                .map_or("no".to_string(), |r| r.name.clone())
+        ),
+    ];
+    if cfg.apps.allow_unsigned {
+        lines.push("unsigned apps: allowed".into());
+    }
+    let mut findings = Vec::new();
+    findings.push(key_file(&cfg.master_key_file));
+    findings.push(writable_dir("storage", &cfg.storage_dir));
+    findings.push(writable_dir("app data", &cfg.apps.data_dir));
+    if let Some(d) = &cfg.log_dir {
+        findings.push(writable_dir("log", d));
+    }
+    if cfg.mode == bragnan_core::config::Mode::Production && cfg.apps.allow_unsigned {
+        findings.push(Finding {
+            ok: false,
+            text: "unsigned apps are allowed in production".into(),
+        });
+    }
+    (lines, findings)
+}
+
+fn key_file(path: &Path) -> Finding {
+    match std::fs::metadata(path) {
+        Err(_) => Finding {
+            ok: false,
+            text: format!("the vault key file {} cannot be read", path.display()),
+        },
+        Ok(m) => {
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                if m.permissions().mode() & 0o077 != 0 {
+                    return Finding {
+                        ok: false,
+                        text: format!(
+                            "the vault key file {} can be read by other users (chmod 600 it)",
+                            path.display()
+                        ),
+                    };
+                }
+            }
+            let _ = m;
+            Finding {
+                ok: true,
+                text: "vault key file readable by its owner only".into(),
+            }
+        }
+    }
+}
+
+fn writable_dir(what: &str, dir: &Path) -> Finding {
+    if let Err(e) = std::fs::create_dir_all(dir) {
+        return Finding {
+            ok: false,
+            text: format!("the {what} folder {} cannot be created: {e}", dir.display()),
+        };
+    }
+    let probe = dir.join(format!(".bragnan-write-check-{}", Uuid::new_v4().simple()));
+    match std::fs::write(&probe, b"") {
+        Ok(()) => {
+            let _ = std::fs::remove_file(&probe);
+            Finding {
+                ok: true,
+                text: format!("{what} folder writable"),
+            }
+        }
+        Err(e) => Finding {
+            ok: false,
+            text: format!("the {what} folder {} is not writable: {e}", dir.display()),
+        },
+    }
+}
+
+pub fn config_check() -> anyhow::Result<bool> {
+    let cfg = match Config::from_env() {
+        Ok(c) => c,
+        Err(e) => {
+            println!("✗ {e}");
+            return Ok(false);
+        }
+    };
+    let (lines, findings) = config_report(&cfg);
+    for l in lines {
+        println!("  {l}");
+    }
+    let mut ok = true;
+    for f in findings {
+        println!("{} {}", if f.ok { "✓" } else { "✗" }, f.text);
+        ok &= f.ok;
+    }
+    Ok(ok)
+}
+
+// ---------------------------------------------------------------------------------------------
+// doctor
+
+fn mark(s: Status) -> &'static str {
+    match s {
+        Status::Ok => "✓",
+        Status::Off => "·",
+        Status::Unknown => "?",
+        Status::Warning => "!",
+        Status::Critical => "✗",
+    }
+}
+
+/// Runs the health center's instance checks. False when one of them is critical.
+pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
+    let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
+        Ok(r) => r,
+        Err(e) => {
+            println!("✗ vault keys: {}", e.message);
+            return Ok(false);
+        }
+    };
+    let state = bragnan_api::AppState::new(cfg, db, bragnan_vault::Envelope::new(std::sync::Arc::new(ring)));
+    let checks = health_center::instance(&state).await;
+    for c in &checks {
+        let facts = match &c.facts {
+            serde_json::Value::Object(m) if m.is_empty() => String::new(),
+            f => format!("  {f}"),
+        };
+        println!("{} {:<16} {:?}{facts}", mark(c.status), c.id, c.status);
+    }
+    println!("(✓ ok, · off, ? cannot tell, ! warning, ✗ critical; details in Settings → Health)");
+    Ok(!checks.iter().any(|c| c.status == Status::Critical))
+}
+
+// ---------------------------------------------------------------------------------------------
+// updates
+
+pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Result<()> {
+    match action {
+        UpdateAction::Status => {
+            println!("this version: {}", env!("CARGO_PKG_VERSION"));
+            let Some(u) = &cfg.updates else {
+                println!("update checks are off (set BRAGNAN_UPDATE_MANIFEST_URL to turn them on)");
+                return Ok(());
+            };
+            println!("channel: {}", u.channel);
+            let (checked_at, error, releases): (Option<OffsetDateTime>, Option<String>, serde_json::Value) =
+                sqlx::query_as("SELECT checked_at, error, releases FROM update_status")
+                    .fetch_one(db.system())
+                    .await?;
+            match checked_at {
+                Some(t) => println!("last check: {}", t.format(&Rfc3339)?),
+                None => println!("last check: never"),
+            }
+            if let Some(e) = error {
+                println!("last check failed: {e}");
+            }
+            let list = releases.as_array().cloned().unwrap_or_default();
+            if list.is_empty() {
+                println!("no newer release");
+            }
+            for r in list {
+                println!(
+                    "newer: {} ({})",
+                    r.get("version").and_then(|v| v.as_str()).unwrap_or("?"),
+                    r.get("published_at").and_then(|v| v.as_str()).unwrap_or("?")
+                );
+            }
+            println!("to update, follow docs/operations/updates.md (backup first, then pull the new images)");
+        }
+        UpdateAction::Check => {
+            if cfg.updates.is_none() {
+                bail!("update checks are off (set BRAGNAN_UPDATE_MANIFEST_URL)");
+            }
+            let minute = OffsetDateTime::now_utc().unix_timestamp() / 60;
+            let job = bragnan_queue::NewJob::new("maintenance", "updates.check", serde_json::json!({}))
+                .idempotency_key(format!("updates.check:manual:{minute}"))
+                .priority(5)
+                .max_attempts(1);
+            bragnan_queue::Queue::new(db.clone()).enqueue(job).await?;
+            println!("check queued; run `bragnan update status` in a moment");
+        }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------------------------
+// tokens
+
+async fn account(db: &Db, email: &str) -> anyhow::Result<(Scope, bool)> {
+    let row: Option<(Uuid, Uuid, bool)> =
+        sqlx::query_as("SELECT tenant_id, id, is_instance_admin FROM users WHERE lower(email) = lower($1)")
+            .bind(email)
+            .fetch_optional(db.system())
+            .await?;
+    let (tenant_id, user_id, admin) = row.with_context(|| format!("no account with the email {email}"))?;
+    Ok((Scope { tenant_id, user_id }, admin))
+}
+
+async fn operator_audit(
+    tx: &mut bragnan_db::Tx,
+    scope: Scope,
+    action: &'static str,
+    target: Uuid,
+) -> anyhow::Result<()> {
+    audit(
+        tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "system",
+            target_type: Some("api_token"),
+            target_id: Some(target.to_string()),
+            metadata: serde_json::json!({ "via": "cli", "user_id": scope.user_id }),
+            ..AuditEntry::new(action, "success")
+        },
+    )
+    .await?;
+    Ok(())
+}
+
+pub async fn token(db: &Db, action: TokenAction) -> anyhow::Result<()> {
+    match action {
+        TokenAction::List { email } => {
+            let (scope, _) = account(db, &email).await?;
+            let mut tx = db.scoped(scope).await?;
+            let tokens = api_tokens::list(&mut tx, scope).await?;
+            tx.commit().await?;
+            if tokens.is_empty() {
+                println!("no working token for {email}");
+            }
+            for t in tokens {
+                println!(
+                    "{}  {}…  {:?}  expires {}  last used {}  {}",
+                    t.id,
+                    t.hint,
+                    t.access,
+                    t.expires_at.format(&Rfc3339)?,
+                    t.last_used_at
+                        .map(|d| d.format(&Rfc3339))
+                        .transpose()?
+                        .unwrap_or_else(|| "never".into()),
+                    t.name
+                );
+            }
+        }
+        TokenAction::Create {
+            email,
+            name,
+            access,
+            days,
+        } => {
+            let plain = create_token(db, &email, &name, access, days).await?;
+            println!("Token for {email} (shown once; store it like a password):\n{plain}");
+        }
+        TokenAction::Revoke { email, id } => {
+            let (scope, _) = account(db, &email).await?;
+            let mut tx = db.scoped(scope).await?;
+            api_tokens::revoke(&mut tx, scope, id)
+                .await
+                .map_err(|e| anyhow::anyhow!(e.message))
+                .context("no such working token for this account")?;
+            operator_audit(&mut tx, scope, "auth.api_token.revoked_by_operator", id).await?;
+            tx.commit().await?;
+            println!("revoked");
+        }
+    }
+    Ok(())
+}
+
+/// Creates a token for an administrator account; other accounts make their own in the web app.
+/// Like every API token it never carries administrator powers.
+pub async fn create_token(
+    db: &Db,
+    email: &str,
+    name: &str,
+    access: AccessArg,
+    days: i64,
+) -> anyhow::Result<String> {
+    let (scope, admin) = account(db, email).await?;
+    if !admin {
+        bail!("{email} is not an instance administrator; people create their own tokens in Settings");
+    }
+    let access = match access {
+        AccessArg::Read => Access::Read,
+        AccessArg::Full => Access::Full,
+    };
+    let mut tx = db.scoped(scope).await?;
+    let (row, plain) = api_tokens::create(&mut tx, scope, name, access, days, &Default::default())
+        .await
+        .map_err(|e| anyhow::anyhow!(e.message))?;
+    operator_audit(&mut tx, scope, "auth.api_token.created_by_operator", row.id).await?;
+    tx.commit().await?;
+    Ok(plain.expose().clone())
+}
+
+// ---------------------------------------------------------------------------------------------
+// agent kill switch
+
+/// The oldest administrator: the instance switch is changed in an administrator's name.
+async fn first_admin(db: &Db) -> anyhow::Result<Scope> {
+    let row: Option<(Uuid, Uuid)> =
+        sqlx::query_as("SELECT tenant_id, id FROM users WHERE is_instance_admin ORDER BY created_at LIMIT 1")
+            .fetch_optional(db.system())
+            .await?;
+    let (tenant_id, user_id) = row.context("the instance is not set up yet")?;
+    Ok(Scope { tenant_id, user_id })
+}
+
+/// Pauses (`halted`) or resumes agents. Returns how many runs were stopped.
+pub async fn set_halted(db: &Db, email: Option<&str>, halted: bool) -> anyhow::Result<u64> {
+    match email {
+        None => {
+            let scope = first_admin(db).await?;
+            let mut tx = db.scoped(scope).await?;
+            bragnan_agent::policy::set_instance_halted(&mut tx, halted)
+                .await
+                .map_err(|e| anyhow::anyhow!(e.message))?;
+            tx.commit().await?;
+            Ok(0)
+        }
+        Some(email) => {
+            let (scope, _) = account(db, email).await?;
+            let mut tx = db.scoped(scope).await?;
+            let n = bragnan_agent::policy::set_agent_halted(&mut tx, scope, halted)
+                .await
+                .map_err(|e| anyhow::anyhow!(e.message))?;
+            tx.commit().await?;
+            Ok(n)
+        }
+    }
+}
+
+pub async fn agent(db: &Db, action: AgentAction) -> anyhow::Result<()> {
+    match action {
+        AgentAction::Status => {
+            let halted: bool = sqlx::query_scalar("SELECT agents_halted FROM instance_settings")
+                .fetch_optional(db.system())
+                .await?
+                .unwrap_or(false);
+            println!(
+                "instance: {}",
+                if halted {
+                    "agents stopped"
+                } else {
+                    "agents allowed"
+                }
+            );
+            let stopped: Vec<(String,)> = sqlx::query_as(
+                "SELECT u.email FROM agents a JOIN users u ON u.id = a.owner_user_id
+                 WHERE a.halted_at IS NOT NULL ORDER BY u.email",
+            )
+            .fetch_all(db.system())
+            .await?;
+            if stopped.is_empty() {
+                println!("no account has stopped its agent");
+            }
+            for (email,) in stopped {
+                println!("stopped by its owner: {email}");
+            }
+        }
+        AgentAction::Pause { email } => {
+            let n = set_halted(db, email.as_deref(), true).await?;
+            match email {
+                None => println!("every agent is stopped until `bragnan agent resume`"),
+                Some(e) => println!("the agent of {e} is stopped ({n} run(s) cancelled)"),
+            }
+        }
+        AgentAction::Resume { email } => {
+            set_halted(db, email.as_deref(), false).await?;
+            match email {
+                None => println!("agents may run again (accounts that stopped their own stay stopped)"),
+                Some(e) => println!("the agent of {e} may run again"),
+            }
+        }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------------------------
+// background tasks
+
+/// id, queue, kind, status, attempts, max attempts, last change, last error.
+type JobRow = (
+    Uuid,
+    String,
+    String,
+    String,
+    i32,
+    i32,
+    OffsetDateTime,
+    Option<String>,
+);
+
+const STATUSES: [&str; 6] = ["queued", "running", "done", "failed", "dead", "cancelled"];
+
+pub async fn task(db: &Db, action: TaskAction) -> anyhow::Result<()> {
+    let queue = bragnan_queue::Queue::new(db.clone());
+    match action {
+        TaskAction::List { status, limit } => {
+            if let Some(s) = &status
+                && !STATUSES.contains(&s.as_str())
+            {
+                bail!("status must be one of {}", STATUSES.join(", "));
+            }
+            if !(1..=500).contains(&limit) {
+                bail!("limit must be 1 to 500");
+            }
+            for (q, s, n) in queue.stats().await? {
+                println!("{q:<14} {s:<10} {n}");
+            }
+            // Payloads are not shown: they may carry personal data.
+            let rows: Vec<JobRow> = sqlx::query_as(
+                "SELECT id, queue, kind, status::text, attempts, max_attempts, updated_at, last_error
+                     FROM jobs WHERE ($1::text IS NULL OR status::text = $1)
+                     ORDER BY updated_at DESC LIMIT $2",
+            )
+            .bind(status)
+            .bind(limit)
+            .fetch_all(db.system())
+            .await?;
+            println!();
+            for (id, q, kind, s, attempts, max, at, err) in rows {
+                println!(
+                    "{id}  {q}/{kind}  {s}  {attempts}/{max}  {}",
+                    at.format(&Rfc3339)?
+                );
+                if let Some(e) = err {
+                    println!("    {}", e.chars().take(200).collect::<String>());
+                }
+            }
+        }
+        TaskAction::Retry { id } => {
+            if !queue.retry_dead(id).await? {
+                bail!("no task {id} that gave up");
+            }
+            println!("queued again");
+        }
+        TaskAction::Cancel { id } => {
+            if !queue.cancel(id).await? {
+                bail!("no task {id} waiting to start");
+            }
+            println!("cancelled");
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+    use bragnan_db::testing::fresh_db;
+
+    async fn seed(db: &Db, email: &str, admin: bool) -> Scope {
+        let (tenant, user, ws) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+        let pool = db.system();
+        sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, 't')")
+            .bind(tenant)
+            .execute(pool)
+            .await
+            .unwrap();
+        sqlx::query(
+            "INSERT INTO users (id, tenant_id, email, display_name, is_instance_admin) VALUES ($1, $2, $3, 'A', $4)",
+        )
+        .bind(user)
+        .bind(tenant)
+        .bind(email)
+        .bind(admin)
+        .execute(pool)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
+        )
+        .bind(ws)
+        .bind(tenant)
+        .bind(user)
+        .execute(pool)
+        .await
+        .unwrap();
+        sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'N')")
+            .bind(Uuid::now_v7())
+            .bind(tenant)
+            .bind(ws)
+            .bind(user)
+            .execute(pool)
+            .await
+            .unwrap();
+        Scope {
+            tenant_id: tenant,
+            user_id: user,
+        }
+    }
+
+    #[tokio::test]
+    async fn tokens_are_only_issued_to_administrators_and_audited() {
+        let db = fresh_db().await;
+        seed(&db, "admin@example.test", true).await;
+        seed(&db, "ada@example.test", false).await;
+        let err = create_token(&db, "ada@example.test", "ci", AccessArg::Read, 30)
+            .await
+            .unwrap_err();
+        assert!(err.to_string().contains("not an instance administrator"));
+        let plain = create_token(&db, "ADMIN@example.test", "ci", AccessArg::Full, 30)
+            .await
+            .unwrap();
+        assert!(plain.starts_with(api_tokens::PREFIX));
+        let (ctx, access) = api_tokens::authenticate(&db, &plain).await.unwrap().unwrap();
+        // A token acts as the person, never with administrator powers.
+        assert!(!ctx.is_instance_admin);
+        assert_eq!(access, Access::Full);
+        let n: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM audit_log WHERE action = 'auth.api_token.created_by_operator'",
+        )
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+        assert_eq!(n, 1);
+    }
+
+    #[tokio::test]
+    async fn agents_pause_and_resume_for_the_instance_or_one_account() {
+        let db = fresh_db().await;
+        seed(&db, "admin@example.test", true).await;
+        let ada = seed(&db, "ada@example.test", false).await;
+        let instance = || async {
+            sqlx::query_scalar::<_, bool>("SELECT agents_halted FROM instance_settings")
+                .fetch_one(db.system())
+                .await
+                .unwrap()
+        };
+        set_halted(&db, None, true).await.unwrap();
+        assert!(instance().await);
+        set_halted(&db, None, false).await.unwrap();
+        assert!(!instance().await);
+
+        set_halted(&db, Some("ada@example.test"), true).await.unwrap();
+        let halted: Option<OffsetDateTime> =
+            sqlx::query_scalar("SELECT halted_at FROM agents WHERE owner_user_id = $1")
+                .bind(ada.user_id)
+                .fetch_one(db.system())
+                .await
+                .unwrap();
+        assert!(halted.is_some());
+        assert!(set_halted(&db, Some("nobody@example.test"), true).await.is_err());
+    }
+
+    #[test]
+    fn config_report_flags_a_readable_key_file_and_never_prints_secrets() {
+        let dir = std::env::temp_dir().join(format!("bragnan-cli-{}", Uuid::new_v4().simple()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let key = dir.join("master.key");
+        std::fs::write(&key, "k").unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&key, std::fs::Permissions::from_mode(0o644)).unwrap();
+        }
+        let vars = [
+            ("BRAGNAN_PUBLIC_URL", "https://bragnan.example.test".to_string()),
+            ("DATABASE_URL", "postgres://u:do-not-print-me@db/x".to_string()),
+            ("BRAGNAN_MASTER_KEY_FILE", key.display().to_string()),
+            ("BRAGNAN_STORAGE_DIR", dir.join("objects").display().to_string()),
+            ("BRAGNAN_APPS_DIR", dir.join("apps").display().to_string()),
+        ];
+        let cfg =
+            Config::from_lookup(|k| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| v.clone())).unwrap();
+        let (lines, findings) = config_report(&cfg);
+        assert!(lines.iter().all(|l| !l.contains("do-not-print-me")));
+        #[cfg(unix)]
+        assert!(findings.iter().any(|f| !f.ok && f.text.contains("chmod 600")));
+        assert!(
+            findings
+                .iter()
+                .any(|f| f.ok && f.text == "storage folder writable")
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

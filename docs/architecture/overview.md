@@ -33,7 +33,9 @@ mitigations in the [threat model](../security/threat-model.md).
   statistics roll-ups. A crash never loses a job: leases expire and the job is retried.
 - **apps/web** renders the "presence" interface (sphere, orbital menu, panels). `/` is rendered on
   the server with prefetched data; everything else talks to the API through `/api/*`.
-- **bragnan** (CLI) administers an instance: setup, status, apps, release signing, evaluations.
+- **bragnan** (CLI) administers an instance: setup, doctor, configuration check, updates, tokens,
+  the agent kill switch, background tasks, apps, release signing, evaluations
+  ([reference](../operations/cli.md)).
 
 Nothing in the core or the agent gets a host shell or the Docker socket. Third-party code runs as
 WebAssembly in the app sandbox (ADR-0018).

@@ -550,6 +550,7 @@ dependencies = [
  "anyhow",
  "aws-lc-rs",
  "base64 0.22.1",
+ "bragnan-agent",
  "bragnan-api",
  "bragnan-apps",
  "bragnan-core",

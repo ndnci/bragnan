@@ -17,7 +17,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | F-005 | This matrix | done | `scripts/check-requirements-matrix.sh` | `make lint` | this page |
 | F-006 | Licence, notice, trademarks, security policy, contributing, code of conduct | done | `LICENSE`, `NOTICE`, `TRADEMARKS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | — | — |
 | F-007 | Rust toolchain and workspace | done | `rust-toolchain.toml`, `Cargo.toml` | CI | — |
-| F-008 | pnpm workspace, strict TypeScript, Prettier, ESLint | partial: no turbo pipeline yet | `pnpm-workspace.yaml`, `apps/web/eslint.config.mjs` | CI | — |
+| F-008 | pnpm workspace, strict TypeScript, Prettier, ESLint | done (no Turborepo: `pnpm -r` is enough with one web app; revisit with mobile and extension) | `pnpm-workspace.yaml`, `tsconfig.base.json`, `apps/web/eslint.config.mjs` | CI | — |
 | F-009 | Makefile with every required target | done | `Makefile`, `make/build.mk` | — | `AGENTS.md` |
 | F-010 | Dev and production Compose | done | `deploy/compose` | local smoke run | `docs/operations/docker-compose.md` |
 | F-011 | CI (Rust, JS, E2E, images) | done (not yet run remotely) | `.github/workflows/ci.yml` | — | — |
@@ -39,7 +39,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | B-012 | Workspaces, roles, invitations | done | `crates/identity/src/invitations.rs` | E2E "people" | — |
 | B-013 | Pairing, signed discovery, instance identity | done | `crates/identity/src/pairing.rs`, `packages/sdk/src` | `crates/api/tests/http_flow.rs`, E2E "devices" | — |
 | B-014 | Worker binary, scheduler, graceful shutdown | done | `crates/worker` | `crates/worker/tests/updates.rs` | — |
-| B-015 | Admin CLI | partial: backup, restore, update, agent and task commands missing | `crates/cli` | — | — |
+| B-015 | Admin CLI: setup, status, doctor, config, update, admin, token, agent, task, app | done (backup and restore stay scripts, see D-002) | `crates/cli/src/admin.rs`, `crates/cli/src/main.rs` | `admin::tests` (tokens, kill switch, config report) | `docs/operations/cli.md` |
 | C-004 | Signed webhooks, API tokens | done | `crates/automations/src/webhook.rs`, `crates/api/src/routes/api_tokens.rs` | `crates/api/tests/api_tokens.rs`, E2E "API tokens" | ADR-0014 |
 
 ## Agent, providers, budgets

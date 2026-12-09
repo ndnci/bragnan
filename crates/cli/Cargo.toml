@@ -20,6 +20,7 @@ local-embeddings = ["bragnan-memory/local-embeddings", "bragnan-evals/local-embe
 
 [dependencies]
 bragnan-apps.workspace = true
+bragnan-agent.workspace = true
 uuid.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true

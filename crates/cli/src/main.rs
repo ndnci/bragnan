@@ -7,6 +7,7 @@ use bragnan_identity::bootstrap::{self, BootstrapInput, BootstrapState};
 use clap::{Parser, Subcommand};
 use utoipa::OpenApi;
 
+mod admin;
 mod apps;
 mod release;
 
@@ -77,6 +78,36 @@ enum Command {
     App {
         #[command(subcommand)]
         action: apps::AppAction,
+    },
+    /// First start: apply migrations and print the one-time setup link (same as
+    /// `admin bootstrap-token`)
+    Setup,
+    /// Configuration: validate it and show what it sets
+    Config {
+        #[command(subcommand)]
+        action: admin::ConfigAction,
+    },
+    /// Run the instance health checks (exits with 1 when one is critical)
+    Doctor,
+    /// Release updates: what is available, check now
+    Update {
+        #[command(subcommand)]
+        action: admin::UpdateAction,
+    },
+    /// API tokens: list, create for an administrator, revoke
+    Token {
+        #[command(subcommand)]
+        action: admin::TokenAction,
+    },
+    /// Agent kill switch for the whole instance or one account
+    Agent {
+        #[command(subcommand)]
+        action: admin::AgentAction,
+    },
+    /// Background tasks (the job queue): list, retry, cancel
+    Task {
+        #[command(subcommand)]
+        action: admin::TaskAction,
     },
     /// Print the OpenAPI document (JSON) to stdout
     Openapi,
@@ -537,7 +568,37 @@ async fn main() -> anyhow::Result<()> {
                 }
             }
         }
-        Command::Admin {
+        Command::Config {
+            action: admin::ConfigAction::Check,
+        } => {
+            if !admin::config_check()? {
+                std::process::exit(1);
+            }
+        }
+        Command::Doctor => {
+            let (cfg, db) = connect().await?;
+            if !admin::doctor(cfg, db).await? {
+                std::process::exit(1);
+            }
+        }
+        Command::Update { action } => {
+            let (cfg, db) = connect_migrated().await?;
+            admin::update(&cfg, &db, action).await?;
+        }
+        Command::Token { action } => {
+            let (_, db) = connect_migrated().await?;
+            admin::token(&db, action).await?;
+        }
+        Command::Agent { action } => {
+            let (_, db) = connect_migrated().await?;
+            admin::agent(&db, action).await?;
+        }
+        Command::Task { action } => {
+            let (_, db) = connect_migrated().await?;
+            admin::task(&db, action).await?;
+        }
+        Command::Setup
+        | Command::Admin {
             action: AdminAction::BootstrapToken,
         } => {
             let (cfg, db) = connect().await?;
@@ -651,6 +712,19 @@ async fn main() -> anyhow::Result<()> {
 async fn connect() -> anyhow::Result<(Config, Db)> {
     let cfg = Config::from_env().context("invalid configuration")?;
     let db = Db::connect(cfg.database_url.expose(), 2).await?;
+    Ok((cfg, db))
+}
+
+/// Like `connect`, for commands that read the schema: refuses while migrations are pending.
+async fn connect_migrated() -> anyhow::Result<(Config, Db)> {
+    let (cfg, db) = connect().await?;
+    let (_, pending) = db.migration_status().await?;
+    if !pending.is_empty() {
+        bail!(
+            "{} database migration(s) pending: run `bragnan db migrate` (or `make db-migrate`) first",
+            pending.len()
+        );
+    }
     Ok((cfg, db))
 }
 

@@ -63,22 +63,31 @@ const WORKER_SILENCE: Duration = Duration::from_secs(120);
 pub async fn run(state: &AppState, scope: Scope, admin: bool) -> Vec<Check> {
     let mut out = vec![own_sign_in(state, scope).await];
     if admin {
-        out.push(database(state).await);
-        out.push(worker(state).await);
-        out.push(queue(state).await);
-        out.push(disk(&state.cfg.storage_dir));
-        out.push(memory());
-        out.push(https(state));
-        out.push(vault_keys(state).await);
-        out.push(admins_sign_in(state).await);
-        out.push(models(state).await);
-        out.push(budgets(state).await);
-        out.push(backups());
-        out.push(email(state));
-        out.push(malware_scan(state).await);
-        out.push(single_sign_on(state));
-        out.push(updates(state).await);
+        out.extend(instance(state).await);
     }
+    out.sort_by_key(|c| (c.status, c.category as u8));
+    out
+}
+
+/// The instance checks only (administrators, and `bragnan doctor`), sorted worst first.
+pub async fn instance(state: &AppState) -> Vec<Check> {
+    let mut out = vec![
+        database(state).await,
+        worker(state).await,
+        queue(state).await,
+        disk(&state.cfg.storage_dir),
+        memory(),
+        https(state),
+        vault_keys(state).await,
+        admins_sign_in(state).await,
+        models(state).await,
+        budgets(state).await,
+        backups(),
+        email(state),
+        malware_scan(state).await,
+        single_sign_on(state),
+        updates(state).await,
+    ];
     out.sort_by_key(|c| (c.status, c.category as u8));
     out
 }
