@@ -1875,6 +1875,77 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
+const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
+
+test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const dialog = page.getByRole("dialog");
+  const servers = dialog.getByRole("region", { name: "MCP servers" });
+  await servers.getByRole("button", { name: "Add a server" }).click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("textbox", { name: "Name" }).fill("Greeter");
+  await add.getByText("Program", { exact: true }).click();
+  // A program that does not speak MCP is refused once started.
+  await add.getByRole("textbox", { name: "Program and arguments" }).fill("node\n-e\nprocess.exit(0)");
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(add).toContainText("The program stopped before it answered.", { timeout: 60_000 });
+  // A variable the sandbox sets itself is refused before anything starts.
+  await add.getByRole("textbox", { name: "Program and arguments" }).fill(`node\n-e\n${GREETER}`);
+  await add.getByRole("button", { name: "Add a variable" }).click();
+  await add.getByRole("textbox", { name: "Name", exact: true }).nth(1).fill("https_proxy");
+  await add.getByLabel("Value").fill("http://elsewhere.example");
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(add).toContainText("none the sandbox sets itself");
+  await add.getByRole("textbox", { name: "Name", exact: true }).nth(1).fill("GREETING");
+  await add.getByLabel("Value").fill("Bonjour");
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(add).toHaveCount(0, { timeout: 60_000 });
+
+  const row = servers.getByRole("listitem").filter({ hasText: "Greeter" }).first();
+  await expect(row).toContainText("Working");
+  await expect(row).toContainText("Program");
+  await expect(row).toContainText("Variables: GREETING");
+  await expect(row).not.toContainText("Bonjour");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/mcp-program.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The assistant uses its tool; the program got the sealed variable.
+  await send('Greet Grace with the greeter [[tool:mcp_greeter_greet {"name":"Grace"}]]');
+  await expect(page.getByTestId("run-steps")).toContainText("Greeter: Greet answered.", { timeout: 60_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
+
+  // New values replace the old ones once the program started with them; then it is removed.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  await dialog
+    .getByRole("listitem")
+    .filter({ hasText: "Greeter" })
+    .first()
+    .getByRole("button", { name: "Variables" })
+    .click();
+  const edit = page.getByRole("dialog", { name: "Variables of Greeter" });
+  await expect(edit.getByRole("textbox", { name: "Name", exact: true })).toHaveValue("GREETING");
+  await edit.getByLabel("Value").fill("Hola");
+  await edit.getByRole("button", { name: "Add a variable" }).click();
+  await edit.getByRole("textbox", { name: "Name", exact: true }).nth(1).fill("REGION");
+  await edit.getByLabel("Value").nth(1).fill("eu");
+  await edit.getByRole("button", { name: "Check and save" }).click();
+  await expect(edit).toHaveCount(0, { timeout: 60_000 });
+  await expect(dialog.getByRole("listitem").filter({ hasText: "Greeter" }).first()).toContainText(
+    "Variables: GREETING, REGION",
+  );
+  page.once("dialog", (d) => void d.accept());
+  await dialog.getByRole("button", { name: "Remove Greeter" }).click();
+  await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

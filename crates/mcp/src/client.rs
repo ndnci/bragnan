@@ -1,5 +1,6 @@
 //! An MCP client over Streamable HTTP: JSON-RPC requests POSTed to one endpoint, answered with
-//! JSON or with a server-sent event stream. Each use opens its own session (initialize, then the
+//! JSON or with a server-sent event stream. Or over stdio: a program started in the code sandbox
+//! for the session, which relays the messages (ADR-0027). Each use opens its own session (initialize, then the
 //! requests, then a DELETE that ends it), so nothing is shared between people or runs.
 //!
 //! Servers are reached through the egress guard: public ones over HTTPS only, private ones when an
@@ -22,6 +23,8 @@ pub const MAX_BODY: usize = 4 * 1024 * 1024;
 pub const CHECK_TIMEOUT: Duration = Duration::from_secs(20);
 /// One tool call, from the first request to the result.
 pub const CALL_TIMEOUT: Duration = Duration::from_secs(60);
+/// Checking a program (stdio): starting it may first install it.
+pub const STDIO_CHECK_TIMEOUT: Duration = Duration::from_secs(120);
 const MAX_PAGES: usize = 20;
 
 /// Why talking to a server failed. Codes are stable (`url` field errors in the API).
@@ -40,6 +43,12 @@ pub enum Failure {
     Timeout,
     /// The server answered the request with a JSON-RPC error.
     Rpc(String),
+    /// A program (stdio) stopped; the end of its standard error, never shown to the model.
+    Stopped(String),
+    /// The instance has no code sandbox to start a program in.
+    NoSandbox,
+    /// The sandbox is busy.
+    Busy,
 }
 
 impl Failure {
@@ -54,6 +63,9 @@ impl Failure {
             Failure::TooLarge => "too_large",
             Failure::Timeout => "timeout",
             Failure::Rpc(_) => "refused",
+            Failure::Stopped(_) => "stopped",
+            Failure::NoSandbox => "no_sandbox",
+            Failure::Busy => "busy",
         }
     }
 
@@ -69,6 +81,9 @@ impl Failure {
             Failure::Unauthorized => "The MCP server refused the token.".into(),
             Failure::Timeout => "The MCP server did not answer in time.".into(),
             Failure::NotAllowed => "This MCP server's address is not allowed.".into(),
+            Failure::Stopped(_) => "The MCP server's program stopped.".into(),
+            Failure::NoSandbox => "MCP servers that run as a program need the code sandbox.".into(),
+            Failure::Busy => "The code sandbox is busy. Try again in a moment.".into(),
             other => format!("The MCP server could not be used ({}).", other.code()),
         }
     }
@@ -86,6 +101,16 @@ pub struct Target<'a> {
     pub token: Option<&'a str>,
     /// Origins (`scheme://host:port`) an administrator allowed on private networks.
     pub private_origins: &'a [String],
+}
+
+/// A program to start in the code sandbox (ADR-0027).
+pub struct StdioTarget<'a> {
+    /// `None` when the instance has no sandbox.
+    pub sandbox: Option<&'a bragnan_sandbox::client::SandboxClient>,
+    pub command: &'a [String],
+    pub env: std::collections::BTreeMap<String, String>,
+    /// Reach the network through the sandbox's egress proxy.
+    pub network: bool,
 }
 
 /// What the server said about itself.
@@ -128,90 +153,22 @@ fn send_failure(e: &reqwest::Error) -> Failure {
     }
 }
 
-/// One open session with a server.
-pub struct Session {
+/// How messages travel: Streamable HTTP, or the standard streams of a program in the sandbox.
+enum Wire {
+    Http(Http),
+    /// `None` once closed.
+    Stdio(Option<bragnan_sandbox::client::SandboxSession>),
+}
+
+struct Http {
     client: reqwest::Client,
     url: Url,
     token: Option<Zeroizing<String>>,
     session_id: Option<String>,
     protocol: Option<String>,
-    next_id: u64,
-    pub info: ServerInfo,
 }
 
-impl Session {
-    /// Connects and initializes; the server must speak one of [`PROTOCOL_VERSIONS`].
-    pub async fn open(t: Target<'_>, timeout: Duration) -> Result<Self, Failure> {
-        let (url, policy) = endpoint(t.url, t.private_origins)?;
-        let client = bragnan_net::client_for(&url, policy, timeout)
-            .await
-            .map_err(net_failure)?;
-        let mut s = Session {
-            client,
-            url,
-            token: t.token.map(|t| Zeroizing::new(t.to_owned())),
-            session_id: None,
-            protocol: None,
-            next_id: 1,
-            info: ServerInfo {
-                name: String::new(),
-                version: String::new(),
-                protocol_version: String::new(),
-            },
-        };
-        let init = s
-            .request(
-                "initialize",
-                json!({
-                    "protocolVersion": PROTOCOL_VERSIONS[0],
-                    "capabilities": {},
-                    "clientInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") }
-                }),
-            )
-            .await?;
-        let version = init["protocolVersion"].as_str().unwrap_or_default();
-        if !PROTOCOL_VERSIONS.contains(&version) {
-            return Err(Failure::UnsupportedVersion);
-        }
-        if init["capabilities"].get("tools").is_none() {
-            return Err(Failure::NotMcp);
-        }
-        let text = |v: &Value, max: usize| {
-            v.as_str()
-                .unwrap_or_default()
-                .chars()
-                .take(max)
-                .collect::<String>()
-        };
-        s.info = ServerInfo {
-            name: text(&init["serverInfo"]["name"], 200),
-            version: text(&init["serverInfo"]["version"], 100),
-            protocol_version: version.to_owned(),
-        };
-        s.protocol = Some(version.to_owned());
-        s.post(notification("notifications/initialized"), None).await?;
-        Ok(s)
-    }
-
-    async fn request(&mut self, method: &str, params: Value) -> Result<Value, Failure> {
-        let id = self.next_id;
-        self.next_id += 1;
-        let reply = self
-            .post(request(id, method, params), Some(id))
-            .await?
-            .ok_or(Failure::NotMcp)?;
-        if let Some(e) = reply.get("error") {
-            let msg: String = e["message"]
-                .as_str()
-                .unwrap_or("error")
-                .chars()
-                .take(300)
-                .collect();
-            return Err(Failure::Rpc(msg));
-        }
-        reply.get("result").cloned().ok_or(Failure::NotMcp)
-    }
-
+impl Http {
     async fn post(&mut self, body: Value, expect: Option<u64>) -> Result<Option<Value>, Failure> {
         let mut req = self
             .client
@@ -276,6 +233,154 @@ impl Session {
         let v: Value = serde_json::from_slice(&buf).map_err(|_| Failure::NotMcp)?;
         answer_to(&v.to_string(), expect).map(Some).ok_or(Failure::NotMcp)
     }
+}
+
+/// One open session with a server.
+pub struct Session {
+    wire: Wire,
+    timeout: Duration,
+    next_id: u64,
+    pub info: ServerInfo,
+}
+
+impl Session {
+    /// Connects over Streamable HTTP and initializes; the server must speak one of
+    /// [`PROTOCOL_VERSIONS`].
+    pub async fn open(t: Target<'_>, timeout: Duration) -> Result<Self, Failure> {
+        let (url, policy) = endpoint(t.url, t.private_origins)?;
+        let client = bragnan_net::client_for(&url, policy, timeout)
+            .await
+            .map_err(net_failure)?;
+        let wire = Wire::Http(Http {
+            client,
+            url,
+            token: t.token.map(|t| Zeroizing::new(t.to_owned())),
+            session_id: None,
+            protocol: None,
+        });
+        Self::start(wire, timeout).await
+    }
+
+    /// Starts the program in the code sandbox and initializes it.
+    pub async fn open_stdio(t: StdioTarget<'_>, timeout: Duration) -> Result<Self, Failure> {
+        let sandbox = t.sandbox.ok_or(Failure::NoSandbox)?;
+        // Network for programs follows the same switch as code runs with internet access.
+        if t.network && !sandbox.internet() {
+            return Err(Failure::NotAllowed);
+        }
+        let req = bragnan_sandbox::session::SessionRequest {
+            command: t.command.to_vec(),
+            env: t.env,
+            network: t.network,
+        };
+        let session = sandbox
+            .open_session(&req)
+            .await
+            .map_err(|e| sandbox_failure(&e))?;
+        // A program's standard error may echo what it was given: it is never logged.
+        Self::start(Wire::Stdio(Some(session)), timeout).await
+    }
+
+    async fn start(wire: Wire, timeout: Duration) -> Result<Self, Failure> {
+        let mut s = Session {
+            wire,
+            timeout,
+            next_id: 1,
+            info: ServerInfo {
+                name: String::new(),
+                version: String::new(),
+                protocol_version: String::new(),
+            },
+        };
+        let init = match s
+            .request(
+                "initialize",
+                json!({
+                    "protocolVersion": PROTOCOL_VERSIONS[0],
+                    "capabilities": {},
+                    "clientInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") }
+                }),
+            )
+            .await
+        {
+            Ok(init) => init,
+            Err(f) => {
+                s.close().await;
+                return Err(f);
+            }
+        };
+        let version = init["protocolVersion"].as_str().unwrap_or_default().to_owned();
+        let refused = if !PROTOCOL_VERSIONS.contains(&version.as_str()) {
+            Some(Failure::UnsupportedVersion)
+        } else if init["capabilities"].get("tools").is_none() {
+            Some(Failure::NotMcp)
+        } else {
+            None
+        };
+        if let Some(f) = refused {
+            s.close().await;
+            return Err(f);
+        }
+        let text = |v: &Value, max: usize| {
+            v.as_str()
+                .unwrap_or_default()
+                .chars()
+                .take(max)
+                .collect::<String>()
+        };
+        s.info = ServerInfo {
+            name: text(&init["serverInfo"]["name"], 200),
+            version: text(&init["serverInfo"]["version"], 100),
+            protocol_version: version.clone(),
+        };
+        if let Wire::Http(h) = &mut s.wire {
+            h.protocol = Some(version);
+        }
+        if let Err(f) = s.post(notification("notifications/initialized"), None).await {
+            s.close().await;
+            return Err(f);
+        }
+        Ok(s)
+    }
+
+    async fn request(&mut self, method: &str, params: Value) -> Result<Value, Failure> {
+        let id = self.next_id;
+        self.next_id += 1;
+        let reply = self
+            .post(request(id, method, params), Some(id))
+            .await?
+            .ok_or(Failure::NotMcp)?;
+        if let Some(e) = reply.get("error") {
+            let msg: String = e["message"]
+                .as_str()
+                .unwrap_or("error")
+                .chars()
+                .take(300)
+                .collect();
+            return Err(Failure::Rpc(msg));
+        }
+        reply.get("result").cloned().ok_or(Failure::NotMcp)
+    }
+
+    async fn post(&mut self, body: Value, expect: Option<u64>) -> Result<Option<Value>, Failure> {
+        match &mut self.wire {
+            Wire::Http(h) => h.post(body, expect).await,
+            Wire::Stdio(session) => {
+                let session = session.as_ref().ok_or(Failure::Stopped(String::new()))?;
+                let reply = session
+                    .exchange(&body, expect, self.timeout)
+                    .await
+                    .map_err(|e| sandbox_failure(&e))?;
+                if reply.ended {
+                    return Err(Failure::Stopped(reply.stderr));
+                }
+                if serde_json::to_vec(&reply.reply).map_or(0, |v| v.len()) > MAX_BODY {
+                    return Err(Failure::TooLarge);
+                }
+                Ok(reply.reply)
+            }
+        }
+    }
 
     /// Every tool, checked. Tools that do not pass the checks are left out.
     pub async fn list_tools(&mut self) -> Result<Vec<ToolInfo>, Failure> {
@@ -310,14 +415,24 @@ impl Session {
             .await
     }
 
-    /// Ends the session (servers may not support it; errors are ignored).
-    pub async fn close(self) {
-        if let Some(id) = &self.session_id {
-            let mut req = self.client.delete(self.url.clone()).header("mcp-session-id", id);
-            if let Some(t) = &self.token {
-                req = req.bearer_auth(t.as_str());
+    /// Ends the session (HTTP servers may not support it; errors are ignored). A program is
+    /// stopped and its container removed.
+    pub async fn close(mut self) {
+        match &mut self.wire {
+            Wire::Http(h) => {
+                if let Some(id) = &h.session_id {
+                    let mut req = h.client.delete(h.url.clone()).header("mcp-session-id", id);
+                    if let Some(t) = &h.token {
+                        req = req.bearer_auth(t.as_str());
+                    }
+                    let _ = req.send().await;
+                }
             }
-            let _ = req.send().await;
+            Wire::Stdio(session) => {
+                if let Some(s) = session.take() {
+                    s.close().await;
+                }
+            }
         }
     }
 }
@@ -329,6 +444,25 @@ pub async fn check(t: Target<'_>) -> Result<(ServerInfo, Vec<ToolInfo>), Failure
     let info = s.info.clone();
     s.close().await;
     Ok((info, tools?))
+}
+
+/// Starts the program, reads its tools and stops it.
+pub async fn check_stdio(t: StdioTarget<'_>) -> Result<(ServerInfo, Vec<ToolInfo>), Failure> {
+    // Starting a program may first install it: more time than an HTTP server.
+    let mut s = Session::open_stdio(t, STDIO_CHECK_TIMEOUT).await?;
+    let tools = s.list_tools().await;
+    let info = s.info.clone();
+    s.close().await;
+    Ok((info, tools?))
+}
+
+fn sandbox_failure(e: &Error) -> Failure {
+    match e.kind {
+        ErrorKind::Validation => Failure::Invalid,
+        ErrorKind::RateLimited => Failure::Busy,
+        _ if e.message.contains("did not answer in time") => Failure::Timeout,
+        _ => Failure::Unreachable,
+    }
 }
 
 /// The reply to request `id` in one JSON-RPC message, if that is what it is.

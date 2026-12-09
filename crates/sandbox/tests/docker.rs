@@ -12,71 +12,9 @@ use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::ErrorKind;
 use bragnan_core::redact::Secret;
 use bragnan_sandbox::client::SandboxClient;
-use bragnan_sandbox::docker::Docker;
-use bragnan_sandbox::runner::{Egress, LABEL, Settings};
-use bragnan_sandbox::server::{Controller, router};
+use bragnan_sandbox::runner::{Egress, LABEL};
+use bragnan_sandbox::testing::controller;
 use bragnan_sandbox::{InputFile, Language, Outcome, RunRequest, RunResult};
-use tokio::sync::Semaphore;
-use zeroize::Zeroizing;
-
-const TOKEN: &str = "a-test-token-that-is-long-enough-to-use";
-
-fn image() -> String {
-    std::env::var("BRAGNAN_TEST_SANDBOX_IMAGE").unwrap_or_else(|_| "bragnan-sandbox-runtime:dev".into())
-}
-
-async fn ensure_image(docker: &Docker, image: &str) {
-    docker
-        .ping()
-        .await
-        .unwrap_or_else(|e| panic!("Docker is needed for the sandbox tests: {e}"));
-    if docker.image_exists(image).await.unwrap() {
-        return;
-    }
-    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
-    let status = std::process::Command::new("docker")
-        .args([
-            "build",
-            "-q",
-            "-f",
-            "deploy/docker/sandbox-runtime.Dockerfile",
-            "-t",
-            image,
-            ".",
-        ])
-        .current_dir(root)
-        .status()
-        .expect("docker build");
-    assert!(status.success(), "building the sandbox runtime image failed");
-}
-
-async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClient, String, Docker) {
-    let docker = Docker::new("/var/run/docker.sock");
-    let image = image();
-    ensure_image(&docker, &image).await;
-    let gvisor = docker.has_runtime("runsc").await.unwrap();
-    let c = Arc::new(Controller {
-        docker: docker.clone(),
-        settings: Settings {
-            image,
-            runtime: gvisor.then(|| "runsc".into()),
-            memory_bytes: memory_mb << 20,
-            nano_cpus: 1_000_000_000,
-            pids: 64,
-            work_bytes: 32 << 20,
-            egress,
-        },
-        token: Zeroizing::new(TOKEN.into()),
-        slots: Semaphore::new(2),
-    });
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let url = format!("http://{}", listener.local_addr().unwrap());
-    tokio::spawn(async move {
-        axum::serve(listener, router(c)).await.unwrap();
-    });
-    let client = SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap();
-    (client, url, docker)
-}
 
 fn req(language: Language, code: &str) -> RunRequest {
     RunRequest {
@@ -221,6 +159,8 @@ async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
         ErrorKind::Unavailable
     );
 
+    sessions_answer_json_rpc_until_closed(&c).await;
+
     // Every container is gone.
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
 
@@ -287,4 +227,96 @@ async fn network_goes_only_through_the_proxy() {
 
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
     assert!(docker.labeled_networks(LABEL).await.unwrap().is_empty());
+}
+
+/// A JSON-RPC program on its standard streams, like an MCP server over stdio. `tools/call` first
+/// asks the client something, to check that such requests are answered.
+const ECHO_SERVER: &str = r#"
+const rl = require('readline').createInterface({ input: process.stdin });
+const send = (m) => process.stdout.write(JSON.stringify(m) + '\n');
+let pending = null;
+console.error('echo server ready');
+rl.on('line', (line) => {
+  const m = JSON.parse(line);
+  if (m.method === 'initialize') {
+    send({ jsonrpc: '2.0', method: 'notifications/message', params: { level: 'info', data: 'hello' } });
+    send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'echo', version: '1' } } });
+  } else if (m.method === 'tools/call') {
+    pending = m;
+    send({ jsonrpc: '2.0', id: 'ask-1', method: 'roots/list' });
+  } else if (m.id === 'ask-1') {
+    const text = pending.params.arguments.text + ' ' + (m.error ? 'refused' : 'answered') + ' ' + process.env.GREETING;
+    send({ jsonrpc: '2.0', id: pending.id, result: { content: [{ type: 'text', text }] } });
+  } else if (m.method === 'quit') {
+    process.exit(0);
+  }
+});
+"#;
+
+async fn sessions_answer_json_rpc_until_closed(c: &SandboxClient) {
+    use bragnan_sandbox::session::SessionRequest;
+    use serde_json::json;
+    use std::time::Duration;
+
+    let wait = Duration::from_secs(20);
+    let mut req = SessionRequest {
+        command: vec!["node".into(), "-e".into(), ECHO_SERVER.into()],
+        env: [("GREETING".to_owned(), "from env".to_owned())].into(),
+        network: false,
+    };
+    let s = c.open_session(&req).await.unwrap();
+    let init = s
+        .exchange(
+            &json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {} }),
+            Some(1),
+            wait,
+        )
+        .await
+        .unwrap();
+    assert_eq!(init.reply.unwrap()["result"]["serverInfo"]["name"], "echo");
+    let note = s
+        .exchange(
+            &json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }),
+            None,
+            wait,
+        )
+        .await
+        .unwrap();
+    assert_eq!(note.reply, None);
+    let call = s
+        .exchange(
+            &json!({ "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": { "name": "echo", "arguments": { "text": "hi" } } }),
+            Some(2),
+            wait,
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        call.reply.unwrap()["result"]["content"][0]["text"],
+        "hi refused from env"
+    );
+    // The program stops: the session says so, with its standard error.
+    let quit = s
+        .exchange(
+            &json!({ "jsonrpc": "2.0", "id": 3, "method": "quit" }),
+            Some(3),
+            wait,
+        )
+        .await
+        .unwrap();
+    assert!(
+        quit.ended && quit.stderr.contains("echo server ready"),
+        "{quit:?}"
+    );
+    s.close().await;
+
+    // A reserved variable is refused; a session that is closed is gone.
+    req.env.insert("LD_PRELOAD".into(), "/tmp/x.so".into());
+    assert_eq!(
+        c.open_session(&req).await.err().unwrap().kind,
+        ErrorKind::Validation
+    );
+    req.env.remove("LD_PRELOAD");
+    let s = c.open_session(&req).await.unwrap();
+    s.close().await;
 }

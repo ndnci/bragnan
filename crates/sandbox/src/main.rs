@@ -29,7 +29,6 @@ use std::sync::Arc;
 use bragnan_sandbox::docker::{Docker, valid_image};
 use bragnan_sandbox::runner::{self, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
-use tokio::sync::Semaphore;
 use zeroize::Zeroizing;
 
 fn var(name: &str) -> Option<String> {
@@ -155,12 +154,7 @@ async fn start() -> Result<(), String> {
         egress,
     };
     tracing::info!(isolation = settings.isolation(), %bind, max_runs, "sandbox controller ready");
-    let controller = Arc::new(Controller {
-        docker,
-        settings,
-        token,
-        slots: Semaphore::new(max_runs),
-    });
+    let controller = Arc::new(Controller::new(docker, settings, token, max_runs));
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;

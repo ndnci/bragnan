@@ -5588,13 +5588,19 @@ export interface components {
         McpServer: {
             /** Format: date-time */
             checked_at?: string | null;
+            /** @description The program and its arguments (`stdio`). */
+            command?: string[] | null;
             /** Format: date-time */
             created_at: string;
             enabled: boolean;
+            /** @description Names of the program's environment variables; their values are never returned. */
+            env_names: string[];
             has_token: boolean;
             /** Format: uuid */
             id: string;
             name: string;
+            /** @description The program may reach the network through the sandbox's egress proxy. */
+            network: boolean;
             /** @description Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token. */
             oauth: boolean;
             /** @description Different tools found by the last check, waiting for review. */
@@ -5611,26 +5617,49 @@ export interface components {
             status: string;
             /** @description The tools accepted, with what the agent sees. */
             tools: components["schemas"]["McpToolEntry"][];
-            url: string;
+            /** @description `http` (an address) or `stdio` (a program in the code sandbox). */
+            transport: string;
+            url?: string | null;
         };
         McpServerInput: {
+            /** @description Instead of an address: a program and its arguments, started in the code sandbox (stdio). */
+            command?: string[] | null;
+            /** @description The program's environment variables (credentials it needs); sealed, never returned. */
+            env?: {
+                [key: string]: string;
+            } | null;
             name: string;
+            /** @description The program may reach the network through the sandbox's egress proxy. */
+            network?: boolean | null;
             /** @description Sent as `Authorization: Bearer …`. */
             token?: string | null;
             /** @description The server's Streamable HTTP endpoint (`https://…`; private addresses only when allowed). */
-            url: string;
+            url?: string | null;
         };
         McpServerUpdate: {
             /** @description Tools (server names) the agent must not use. */
             disabled_tools?: string[] | null;
             enabled?: boolean | null;
+            /**
+             * @description A program's whole environment, replacing the current one (`stdio`). Checked by starting
+             *     the program before it is kept.
+             */
+            env?: {
+                [key: string]: string;
+            } | null;
             name?: string | null;
+            /** @description Whether a program may reach the network (`stdio`). */
+            network?: boolean | null;
             /** @description A new token; `null` removes it. Checked against the server before it is kept. */
             token?: string | null;
         };
         McpServers: {
             /** @description Bragnan's own MCP endpoint, for other programs. */
             endpoint: string;
+            /** @description Servers that run as a program can be added (the code sandbox is set up). */
+            programs: boolean;
+            /** @description Programs may be given internet access (`BRAGNAN_SANDBOX_INTERNET`). */
+            programs_online: boolean;
             servers: components["schemas"]["McpServer"][];
         };
         McpSignIn: {

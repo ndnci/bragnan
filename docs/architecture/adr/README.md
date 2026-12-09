@@ -31,3 +31,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0024](0024-oauth-connections.md) | OAuth connections: email at Google and Microsoft (XOAUTH2) and MCP servers found by discovery, with PKCE, sealed tokens and rotation | Accepted |
 | [0025](0025-code-sandbox.md) | Code sandbox: a separate controller, the only one with the container engine, and one network-less, locked-down container per run (gVisor when available) | Accepted |
 | [0026](0026-egress-proxy.md) | Egress proxy for sandbox runs with internet access: allowlist rules, then the egress guard, a per-run internal network and proxy, every destination recorded | Accepted |
+| [0027](0027-mcp-stdio.md) | MCP servers over stdio: a hardened sandbox session per call, the program's environment sealed, network only through the egress proxy | Accepted |

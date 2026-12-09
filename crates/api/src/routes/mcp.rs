@@ -1,8 +1,10 @@
 //! MCP (C-003, ADR-0023).
 //!
-//! - `/mcp/servers`: the MCP servers a person connects their assistant to. A server is checked
-//!   (initialize, then its tools) before it is saved; its token is sealed and never returned. A
-//!   later check that finds different tools keeps them for review: they are used once accepted.
+//! - `/mcp/servers`: the MCP servers a person connects their assistant to: an address (Streamable
+//!   HTTP) or a program started in the code sandbox (stdio, ADR-0027). A server is checked
+//!   (initialize, then its tools) before it is saved; its token or its program's environment is
+//!   sealed and never returned. A later check that finds different tools keeps them for review:
+//!   they are used once accepted.
 //! - `/mcp`: Bragnan's own MCP endpoint (Streamable HTTP, JSON responses). Other programs use the
 //!   person's tools with an API token in the `Authorization` header; cookies are not accepted. See
 //!   `bragnan_agent::mcp_server` for which tools are offered.
@@ -19,9 +21,11 @@ use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, audit, db_err};
 use bragnan_identity::api_tokens;
 use bragnan_identity::session::AuthContext;
-use bragnan_mcp::client::{self, Target};
+use std::collections::BTreeMap;
+
+use bragnan_mcp::client::{self, StdioTarget, Target};
 use bragnan_mcp::protocol;
-use bragnan_mcp::servers::{self, New, Server, Update};
+use bragnan_mcp::servers::{self, New, NewStdio, Server, Update};
 use bragnan_mcp::{PROTOCOL_VERSIONS, ToolInfo};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -48,7 +52,15 @@ pub struct McpServerDto {
     pub name: String,
     /// Prefix of its tools for the agent: `mcp_<slug>_…`.
     pub slug: String,
-    pub url: String,
+    /// `http` (an address) or `stdio` (a program in the code sandbox).
+    pub transport: String,
+    pub url: Option<String>,
+    /// The program and its arguments (`stdio`).
+    pub command: Option<Vec<String>>,
+    /// Names of the program's environment variables; their values are never returned.
+    pub env_names: Vec<String>,
+    /// The program may reach the network through the sandbox's egress proxy.
+    pub network: bool,
     pub has_token: bool,
     pub enabled: bool,
     pub server_name: Option<String>,
@@ -106,7 +118,11 @@ fn dto(s: Server) -> McpServerDto {
         id: s.id,
         name: s.name,
         slug: s.slug,
+        transport: s.transport,
         url: s.url,
+        command: s.command,
+        env_names: s.env_names,
+        network: s.network,
         has_token: s.has_token,
         enabled: s.enabled,
         server_name: s.server_name,
@@ -125,6 +141,10 @@ pub struct McpServersDto {
     pub servers: Vec<McpServerDto>,
     /// Bragnan's own MCP endpoint, for other programs.
     pub endpoint: String,
+    /// Servers that run as a program can be added (the code sandbox is set up).
+    pub programs: bool,
+    /// Programs may be given internet access (`BRAGNAN_SANDBOX_INTERNET`).
+    pub programs_online: bool,
 }
 
 /// Each check reaches another server: limited like sign-in attempts.
@@ -147,6 +167,8 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     Ok(Json(McpServersDto {
         servers: all.into_iter().map(dto).collect(),
         endpoint: format!("{}{ENDPOINT}", state.cfg.public_url.trim_end_matches('/')),
+        programs: state.sandbox.is_some(),
+        programs_online: online(&state),
     }))
 }
 
@@ -155,9 +177,15 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
 pub struct NewServer {
     pub name: String,
     /// The server's Streamable HTTP endpoint (`https://…`; private addresses only when allowed).
-    pub url: String,
+    pub url: Option<String>,
     /// Sent as `Authorization: Bearer …`.
     pub token: Option<String>,
+    /// Instead of an address: a program and its arguments, started in the code sandbox (stdio).
+    pub command: Option<Vec<String>>,
+    /// The program's environment variables (credentials it needs); sealed, never returned.
+    pub env: Option<BTreeMap<String, String>>,
+    /// The program may reach the network through the sandbox's egress proxy.
+    pub network: Option<bool>,
 }
 
 #[utoipa::path(post, operation_id = "createMcpServer", path = "/api/v1/mcp/servers", tag = "mcp",
@@ -168,16 +196,25 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(body): Json<NewServer>,
 ) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
+    if let Some(command) = &body.command {
+        if body.url.is_some() || body.token.is_some() {
+            return Err(Error::field("command", "invalid").into());
+        }
+        return create_program(&state, &ctx, &body, command).await;
+    }
+    let Some(url) = body.url.as_deref() else {
+        return Err(Error::field("url", "required").into());
+    };
     let token = body.token.as_deref().map(str::trim).filter(|t| !t.is_empty());
     let new = New {
         name: &body.name,
-        url: &body.url,
+        url,
         token,
     };
     servers::validate(&new)?;
     limit(&state, &ctx)?;
     let checked = client::check(Target {
-        url: &body.url,
+        url,
         token,
         private_origins: &state.cfg.mcp_private,
     })
@@ -187,7 +224,7 @@ pub async fn create(
         // Without a token, a server that announces OAuth asks the person to sign in instead.
         Err(client::Failure::Unauthorized)
             if token.is_none()
-                && bragnan_oauth::discovery::discover(&state.oauth, &body.url)
+                && bragnan_oauth::discovery::discover(&state.oauth, url)
                     .await
                     .is_ok() =>
         {
@@ -197,6 +234,48 @@ pub async fn create(
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let server = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(server))))
+}
+
+/// Programs may reach the network: the sandbox is set up with internet access.
+fn online(state: &AppState) -> bool {
+    state.sandbox.as_ref().is_some_and(|s| s.internet())
+}
+
+/// Adds a server that runs as a program: started in the sandbox, its tools listed, then stopped.
+async fn create_program(
+    state: &AppState,
+    ctx: &AuthContext,
+    body: &NewServer,
+    command: &[String],
+) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
+    if state.sandbox.is_none() {
+        return Err(Error::field("command", "no_sandbox").into());
+    }
+    let env = body.env.clone().unwrap_or_default();
+    let network = body.network.unwrap_or(false);
+    if network && !online(state) {
+        return Err(Error::field("network", "not_allowed").into());
+    }
+    let new = NewStdio {
+        name: &body.name,
+        command,
+        env: &env,
+        network,
+    };
+    servers::validate_stdio(&new)?;
+    limit(state, ctx)?;
+    let (info, tools) = client::check_stdio(StdioTarget {
+        sandbox: state.sandbox.as_ref(),
+        command,
+        env: env.clone(),
+        network,
+    })
+    .await
+    .map_err(|f| Error::field("command", f.code()))?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let server = servers::create_stdio(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
     tx.commit().await.map_err(db_err)?;
     Ok((StatusCode::CREATED, Json(dto(server))))
 }
@@ -212,6 +291,11 @@ pub struct ServerPatch {
     pub token: Option<Option<String>>,
     /// Tools (server names) the agent must not use.
     pub disabled_tools: Option<Vec<String>>,
+    /// A program's whole environment, replacing the current one (`stdio`). Checked by starting
+    /// the program before it is kept.
+    pub env: Option<BTreeMap<String, String>>,
+    /// Whether a program may reach the network (`stdio`).
+    pub network: Option<bool>,
 }
 
 #[utoipa::path(patch, operation_id = "updateMcpServer", path = "/api/v1/mcp/servers/{id}", tag = "mcp",
@@ -235,13 +319,43 @@ pub async fn update(
         if current.oauth_connection_id.is_some() {
             return Err(Error::field("token", "oauth").into());
         }
+        let Some(url) = current.url.as_deref() else {
+            return Err(Error::field("token", "invalid").into());
+        };
         client::check(Target {
-            url: &current.url,
+            url,
             token: Some(t),
             private_origins: &state.cfg.mcp_private,
         })
         .await
         .map_err(|f| Error::field("token", f.code()))?;
+    }
+    if body.network == Some(true) && !online(&state) {
+        return Err(Error::field("network", "not_allowed").into());
+    }
+    // So must a program's new environment.
+    if let Some(env) = &body.env {
+        limit(&state, &ctx)?;
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let current = servers::get(&mut tx, id).await?;
+        tx.commit().await.map_err(db_err)?;
+        let Some(command) = current.command.as_deref() else {
+            return Err(Error::field("env", "invalid").into());
+        };
+        servers::validate_stdio(&NewStdio {
+            name: &current.name,
+            command,
+            env,
+            network: false,
+        })?;
+        client::check_stdio(StdioTarget {
+            sandbox: state.sandbox.as_ref(),
+            command,
+            env: env.clone(),
+            network: body.network.unwrap_or(current.network),
+        })
+        .await
+        .map_err(|f| Error::field("env", f.code()))?;
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let server = servers::update(
@@ -253,6 +367,8 @@ pub async fn update(
             name: body.name,
             enabled: body.enabled,
             token,
+            env: body.env,
+            network: body.network,
             disabled_tools: body.disabled_tools,
         },
     )
@@ -279,20 +395,17 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     let mut tx = state.db.scoped(scope).await?;
     let current = servers::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
-    let outcome = match servers::bearer(&state.db, &state.envelope, &state.oauth, scope, id).await {
-        Ok(token) => {
-            client::check(Target {
-                url: &current.url,
-                token: token.as_ref().map(|t| t.as_str()),
-                private_origins: &state.cfg.mcp_private,
-            })
-            .await
-        }
-        // The OAuth connection was refused or removed: a new sign-in is needed.
-        Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
-            Err(client::Failure::Unauthorized)
-        }
-        Err(e) => return Err(e),
+    let outcome = if let Some(command) = current.command.as_deref() {
+        let env = servers::environment(&state.db, &state.envelope, scope, id).await?;
+        client::check_stdio(StdioTarget {
+            sandbox: state.sandbox.as_ref(),
+            command,
+            env,
+            network: current.network,
+        })
+        .await
+    } else {
+        check_http(state, scope, id, &current).await?
     };
     let mut tx = state.db.scoped(scope).await?;
     let server = match &outcome {
@@ -301,6 +414,34 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     };
     tx.commit().await.map_err(db_err)?;
     Ok(server)
+}
+
+type Checked = Result<(client::ServerInfo, Vec<ToolInfo>), client::Failure>;
+
+async fn check_http(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    id: Uuid,
+    current: &Server,
+) -> Result<Checked, Error> {
+    let url = current.url.as_deref().unwrap_or_default();
+    Ok(
+        match servers::bearer(&state.db, &state.envelope, &state.oauth, scope, id).await {
+            Ok(token) => {
+                client::check(Target {
+                    url,
+                    token: token.as_ref().map(|t| t.as_str()),
+                    private_origins: &state.cfg.mcp_private,
+                })
+                .await
+            }
+            // The OAuth connection was refused or removed: a new sign-in is needed.
+            Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
+                Err(client::Failure::Unauthorized)
+            }
+            Err(e) => return Err(e),
+        },
+    )
 }
 
 #[derive(Serialize, ToSchema)]
@@ -313,7 +454,11 @@ pub struct SignInDto {
 
 /// Discovers the server's authorization server, registers Bragnan there and starts a sign-in.
 async fn begin_sign_in(state: &AppState, scope: bragnan_db::Scope, server: &Server) -> Result<String, Error> {
-    let found = bragnan_oauth::discovery::discover(&state.oauth, &server.url)
+    let url = server
+        .url
+        .as_deref()
+        .ok_or_else(|| Error::field("url", "invalid"))?;
+    let found = bragnan_oauth::discovery::discover(&state.oauth, url)
         .await
         .map_err(|f| f.into_field("url"))?;
     let client = bragnan_oauth::discovery::register(&state.oauth, &found)

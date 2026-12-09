@@ -13,11 +13,13 @@ WEB_PORT=13000
 IDP_PORT=18090
 TELEGRAM_PORT=18091
 MCP_OAUTH_PORT=18092
+SANDBOX_PORT=18093
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
 telegram_pid=""
 mcp_oauth_pid=""
+sandbox_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -27,6 +29,7 @@ cleanup() {
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
+  [ -n "$sandbox_pid" ] && kill "$sandbox_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -34,7 +37,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -87,8 +90,20 @@ fi
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
 HOST_CARGO="$(host_cargo)"
+SANDBOX=""
 if [ -n "$HOST_CARGO" ]; then
-  "$HOST_CARGO" build -q -p bragnan-api -p bragnan-worker
+  "$HOST_CARGO" build -q -p bragnan-api -p bragnan-worker -p bragnan-sandbox
+  # The code sandbox controller on the loopback (X-003), for the MCP program story: it starts
+  # containers from the runtime image, built here when it is missing.
+  SANDBOX_IMAGE="${BRAGNAN_TEST_SANDBOX_IMAGE:-bragnan-sandbox-runtime:dev}"
+  docker image inspect "$SANDBOX_IMAGE" >/dev/null 2>&1 ||
+    docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t "$SANDBOX_IMAGE" . >"$LOG_DIR/sandbox-image.log" 2>&1
+  BRAGNAN_SANDBOX_TOKEN="$(head -c 32 /dev/urandom | base64 | tr -d '/+=')"
+  BRAGNAN_SANDBOX_TOKEN="$BRAGNAN_SANDBOX_TOKEN" BRAGNAN_SANDBOX_IMAGE="$SANDBOX_IMAGE" \
+    BRAGNAN_SANDBOX_BIND="127.0.0.1:$SANDBOX_PORT" target/debug/bragnan-sandbox >"$LOG_DIR/sandbox.log" 2>&1 &
+  sandbox_pid=$!
+  export BRAGNAN_SANDBOX_URL="http://127.0.0.1:$SANDBOX_PORT" BRAGNAN_SANDBOX_TOKEN
+  SANDBOX=1
   # Run the binaries directly so the cleanup stops the real processes.
   target/debug/bragnan-api >"$LOG_DIR/api.log" 2>&1 &
   api_pid=$!
@@ -113,7 +128,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

@@ -200,3 +200,49 @@ async fn serve(shared: Shared) -> FakeServer {
         shared,
     }
 }
+
+/// A small MCP server spoken over stdio, as a Node script for `node -e` in the sandbox runtime: a
+/// read-only `greet` tool whose answer includes the `GREETING` environment variable, and a
+/// non-destructive `count` tool. It asks the client `roots/list` once during a call, as servers
+/// can, and answers `ping`.
+pub const STDIO_SERVER: &str = r#"
+const rl = require('readline').createInterface({ input: process.stdin });
+const send = (m) => process.stdout.write(JSON.stringify(m) + '\n');
+let pending = null;
+let count = 0;
+console.error('stdio notes ready');
+rl.on('line', (line) => {
+  let m;
+  try { m = JSON.parse(line); } catch { return; }
+  if (m.method === 'initialize') {
+    send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'Stdio greeter', version: '1.0.0' } } });
+  } else if (m.method === 'ping') {
+    send({ jsonrpc: '2.0', id: m.id, result: {} });
+  } else if (m.method === 'tools/list') {
+    send({ jsonrpc: '2.0', id: m.id, result: { tools: [
+      { name: 'greet', title: 'Greet', description: 'Greets someone by name.',
+        inputSchema: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] },
+        annotations: { readOnlyHint: true } },
+      { name: 'count', description: 'Counts the calls so far.', inputSchema: { type: 'object' },
+        annotations: { destructiveHint: false } }
+    ] } });
+  } else if (m.method === 'tools/call' && m.params.name === 'greet') {
+    pending = m;
+    send({ jsonrpc: '2.0', id: 'roots-1', method: 'roots/list' });
+  } else if (m.id === 'roots-1' && pending) {
+    const text = (process.env.GREETING || 'Hello') + ', ' + pending.params.arguments.name + '!';
+    send({ jsonrpc: '2.0', id: pending.id, result: { content: [{ type: 'text', text }] } });
+    pending = null;
+  } else if (m.method === 'tools/call' && m.params.name === 'count') {
+    count += 1;
+    send({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text: String(count) }] } });
+  } else if (m.id !== undefined && m.method) {
+    send({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'Method not found' } });
+  }
+});
+"#;
+
+/// The command that runs [`STDIO_SERVER`] in the sandbox runtime.
+pub fn stdio_command() -> Vec<String> {
+    vec!["node".into(), "-e".into(), STDIO_SERVER.into()]
+}

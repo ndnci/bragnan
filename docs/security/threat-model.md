@@ -1,6 +1,6 @@
 # Threat model
 
-Version 15 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 16 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -48,7 +48,8 @@ zero-knowledge.
 7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
    number; a chat acts for a person only once linked with a one-time code (ADR-0022).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
-   Bragnan's own MCP endpoint with an API token (ADR-0023).
+   Bragnan's own MCP endpoint with an API token (ADR-0023). Servers that are a program run in the
+   code sandbox, with the credentials the person gave them (ADR-0027).
 9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
    server's authorization server with a code; Bragnan then holds tokens for that person's
    accounts there (ADR-0024).
@@ -132,6 +133,12 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   (no swap), CPU, processes, open files and the size of its `noexec` working directory, killed
   at its time limit and always removed. Output is read from a tar stream with caps on every
   part and reaches the model framed as data.
+- MCP servers that are a program (stdio, ADR-0027) run only in the code sandbox, as sessions
+  hardened like runs: one container per check or tool call, removed after the answer, closed
+  when idle or old, counted against the run slots. The controller takes the program and its
+  arguments, never an image, mount or option, and refuses environment variables it sets itself
+  (`PATH`, `HOME`, proxies, `LD_*`, `NODE_OPTIONS`, …). Programs cannot install anything at
+  start: what runs is what the administrator put in the runtime image.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.
@@ -310,7 +317,12 @@ An app holding an API token tries to do more over MCP than the person allowed.
 - Risk comes from the server's hints read in the safe direction: without `readOnlyHint` a tool
   asks first, and without `destructiveHint: false` it asks every time. Arguments and structured
   results are checked against the schemas; results reach the model framed as data.
-- Server tokens are sealed per person and sent only to that server.
+- Server tokens are sealed per person and sent only to that server. A program's environment
+  variables are sealed the same way, given only to that program's container, and never returned
+  (only their names are); its error output is neither logged nor shown, since it may echo them.
+- A program has no network unless the instance allows code with internet access and the person
+  turned it on; it then reaches only the egress proxy's allowlist (ADR-0026). Requests from a
+  program to Bragnan are refused except `ping`: no sampling, roots or elicitation.
 - Bragnan's endpoint accepts bearer tokens only, refuses foreign `Origin` headers, and offers only
   tools the policy allows without asking for that person (read tools only for a read-only token).
   Every call is checked again, runs as an `mcp` run and is audited; the kill switch stops it.
@@ -318,10 +330,12 @@ An app holding an API token tries to do more over MCP than the person allowed.
 **Residual:** a server's own behaviour behind a tool is not visible to Bragnan: a "read-only" tool
 that is not read-only is trusted for what it claims. The person decides which servers to add.
 
-**Tested** (`crates/agent/tests/mcp.rs`, `crates/api/tests/mcp.rs`): a wrong token, a server that
-is not MCP, changed definitions held for review, risks from hints, an error result, another
-person's server, a read-only token, a foreign origin, a batch, an unsupported version and the
-kill switch.
+**Tested** (`crates/agent/tests/mcp.rs`, `crates/api/tests/mcp.rs`, `crates/sandbox/tests/docker.rs`):
+a wrong token, a server that is not MCP, changed definitions held for review, risks from hints, an
+error result, another person's server, a read-only token, a foreign origin, a batch, an
+unsupported version, the kill switch; for programs: no sandbox, a reserved variable, a program
+that stops, network without the instance's switch, sealed values never returned, requests from
+the program refused, and containers removed.
 
 ### Stolen or misused OAuth sign-ins
 

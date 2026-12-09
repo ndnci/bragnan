@@ -6,9 +6,10 @@ use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
-use bragnan_net::{Policy, Url};
+use bragnan_net::{Policy, Url, reqwest};
 use serde_json::Value;
 
+use crate::session::{MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
 use crate::{MAX_TIMEOUT, RunRequest, RunResult};
 
 #[derive(Clone)]
@@ -99,26 +100,27 @@ impl SandboxClient {
             .send()
             .await
             .map_err(|_| Self::unavailable())?;
-        let status = res.status().as_u16();
-        let body: Value = res.json().await.map_err(|_| Self::unavailable())?;
-        let message = || {
-            body["error"]
-                .as_str()
-                .unwrap_or("The sandbox could not run the program.")
-                .chars()
-                .take(300)
-                .collect::<String>()
-        };
-        match status {
-            200 => serde_json::from_value(body.clone()).map_err(|_| Self::unavailable()),
-            422 => Err(Error::new(ErrorKind::Validation, message())),
-            429 => Err(Error::new(ErrorKind::RateLimited, message())),
-            401 => {
-                tracing::error!("the sandbox refused the token (BRAGNAN_SANDBOX_TOKEN differs)");
-                Err(Self::unavailable())
-            }
-            _ => Err(Error::new(ErrorKind::Unavailable, message())),
+        answer(res).await
+    }
+
+    /// Calls the controller with a JSON body (or none, for a removal).
+    async fn send<T: serde::de::DeserializeOwned>(
+        &self,
+        method: reqwest::Method,
+        path: &str,
+        body: Option<&impl serde::Serialize>,
+        timeout: Duration,
+    ) -> Result<T, Error> {
+        let url = self.endpoint(path)?;
+        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, timeout)
+            .await
+            .map_err(|_| Self::unavailable())?;
+        let mut req = client.request(method, url).bearer_auth(self.token.expose());
+        if let Some(b) = body {
+            req = req.json(b);
         }
+        let res = req.send().await.map_err(|_| Self::unavailable())?;
+        answer(res).await
     }
 
     pub async fn health(&self) -> Result<Health, Error> {
@@ -128,5 +130,100 @@ impl SandboxClient {
             .map_err(|_| Self::unavailable())?;
         let res = client.get(url).send().await.map_err(|_| Self::unavailable())?;
         res.json().await.map_err(|_| Self::unavailable())
+    }
+
+    /// Starts a program that answers JSON-RPC on its standard streams (an MCP server over stdio).
+    pub async fn open_session(&self, req: &SessionRequest) -> Result<SandboxSession, Error> {
+        // The queue, the network and the container's start.
+        let v: Value = self
+            .send(
+                reqwest::Method::POST,
+                "v1/sessions",
+                Some(req),
+                Duration::from_secs(90),
+            )
+            .await?;
+        let id = v["id"]
+            .as_str()
+            .filter(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_hexdigit()))
+            .ok_or_else(Self::unavailable)?;
+        Ok(SandboxSession {
+            client: self.clone(),
+            id: id.to_owned(),
+        })
+    }
+}
+
+/// The controller's answer: the value on success, an error that is safe to show otherwise.
+async fn answer<T: serde::de::DeserializeOwned>(res: reqwest::Response) -> Result<T, Error> {
+    let status = res.status().as_u16();
+    if status == 204 {
+        return serde_json::from_value(Value::Null).map_err(|_| SandboxClient::unavailable());
+    }
+    let body: Value = res.json().await.map_err(|_| SandboxClient::unavailable())?;
+    let message = || {
+        body["error"]
+            .as_str()
+            .unwrap_or("The sandbox could not run the program.")
+            .chars()
+            .take(300)
+            .collect::<String>()
+    };
+    match status {
+        200 => serde_json::from_value(body.clone()).map_err(|_| SandboxClient::unavailable()),
+        422 => Err(Error::new(ErrorKind::Validation, message())),
+        429 => Err(Error::new(ErrorKind::RateLimited, message())),
+        404 => Err(Error::new(ErrorKind::NotFound, message())),
+        401 => {
+            tracing::error!("the sandbox refused the token (BRAGNAN_SANDBOX_TOKEN differs)");
+            Err(SandboxClient::unavailable())
+        }
+        _ => Err(Error::new(ErrorKind::Unavailable, message())),
+    }
+}
+
+/// A program running in the sandbox for as long as it is used (see [`crate::session`]).
+pub struct SandboxSession {
+    client: SandboxClient,
+    id: String,
+}
+
+impl SandboxSession {
+    /// Sends a message; with `expect`, waits up to `wait` for the answer to that request ID.
+    pub async fn exchange(
+        &self,
+        message: &Value,
+        expect: Option<u64>,
+        wait: Duration,
+    ) -> Result<MessageReply, Error> {
+        let secs = u32::try_from(wait.as_secs())
+            .unwrap_or(MAX_WAIT)
+            .clamp(1, MAX_WAIT);
+        let req = MessageRequest {
+            message: message.clone(),
+            expect,
+            timeout_secs: Some(secs),
+        };
+        self.client
+            .send(
+                reqwest::Method::POST,
+                &format!("v1/sessions/{}/messages", self.id),
+                Some(&req),
+                Duration::from_secs(u64::from(secs) + 15),
+            )
+            .await
+    }
+
+    /// Stops the program (errors are ignored: the controller closes idle sessions anyway).
+    pub async fn close(self) {
+        let _: Result<Value, Error> = self
+            .client
+            .send(
+                reqwest::Method::DELETE,
+                &format!("v1/sessions/{}", self.id),
+                None::<&Value>,
+                Duration::from_secs(30),
+            )
+            .await;
     }
 }

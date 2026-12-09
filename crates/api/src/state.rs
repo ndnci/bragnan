@@ -42,6 +42,8 @@ pub struct AppState {
     pub chats: bragnan_channels::Clients,
     /// OAuth sign-in for email and MCP servers (C-005).
     pub oauth: bragnan_oauth::Clients,
+    /// The code sandbox, when configured (MCP servers that run as a program are checked there).
+    pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
 }
 
 impl AppState {
@@ -76,6 +78,7 @@ impl AppState {
                 })
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg)),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),
                 cfg.mode,

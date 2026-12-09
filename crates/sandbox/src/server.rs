@@ -18,6 +18,7 @@ use zeroize::Zeroizing;
 
 use crate::docker::Docker;
 use crate::runner::{self, Settings};
+use crate::session::{MessageRequest, SessionError, SessionRequest, Sessions};
 use crate::{RunError, RunRequest};
 
 /// Largest request: the program and its inputs, base64-encoded.
@@ -29,13 +30,40 @@ pub struct Controller {
     pub docker: Docker,
     pub settings: Settings,
     pub token: Zeroizing<String>,
-    pub slots: Semaphore,
+    /// Runs and sessions in progress share these.
+    pub slots: Arc<Semaphore>,
+    pub sessions: Sessions,
+}
+
+impl Controller {
+    pub fn new(docker: Docker, settings: Settings, token: Zeroizing<String>, max_runs: usize) -> Self {
+        Self {
+            docker,
+            settings,
+            token,
+            slots: Arc::new(Semaphore::new(max_runs)),
+            sessions: Sessions::default(),
+        }
+    }
 }
 
 pub fn router(c: Arc<Controller>) -> Router {
+    // Idle and old sessions are closed in the background, as long as the controller lives.
+    let weak = Arc::downgrade(&c);
+    tokio::spawn(async move {
+        let mut tick = tokio::time::interval(Duration::from_secs(10));
+        loop {
+            tick.tick().await;
+            let Some(c) = weak.upgrade() else { return };
+            c.sessions.reap(&c.docker).await;
+        }
+    });
     Router::new()
         .route("/healthz", get(health))
         .route("/v1/runs", post(run))
+        .route("/v1/sessions", post(open_session))
+        .route("/v1/sessions/{id}/messages", post(session_message))
+        .route("/v1/sessions/{id}", axum::routing::delete(close_session))
         .layer(DefaultBodyLimit::max(MAX_REQUEST))
         .layer(axum::middleware::from_fn_with_state(c.clone(), not_from_runs))
         .with_state(c)
@@ -115,8 +143,81 @@ async fn run(State(c): State<Arc<Controller>>, headers: HeaderMap, body: axum::b
             );
             Json(r).into_response()
         }
-        Err(e @ RunError::Invalid(_)) => problem(StatusCode::UNPROCESSABLE_ENTITY, &e.to_string()),
-        Err(e @ RunError::Busy) => problem(StatusCode::TOO_MANY_REQUESTS, &e.to_string()),
-        Err(e @ RunError::Failed) => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+        Err(e) => run_error(&e),
+    }
+}
+
+fn run_error(e: &RunError) -> Response {
+    match e {
+        RunError::Invalid(_) => problem(StatusCode::UNPROCESSABLE_ENTITY, &e.to_string()),
+        RunError::Busy => problem(StatusCode::TOO_MANY_REQUESTS, &e.to_string()),
+        RunError::Failed => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+    }
+}
+
+fn session_error(e: &SessionError) -> Response {
+    match e {
+        SessionError::Run(r) => run_error(r),
+        SessionError::NotFound => problem(StatusCode::NOT_FOUND, &e.to_string()),
+        SessionError::Timeout => problem(StatusCode::GATEWAY_TIMEOUT, &e.to_string()),
+    }
+}
+
+async fn open_session(
+    State(c): State<Arc<Controller>>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<SessionRequest>(&body) else {
+        return problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "The request is not a valid session.",
+        );
+    };
+    match c.sessions.open(&c.docker, &c.settings, &c.slots, &req).await {
+        Ok(id) => {
+            // The command may name a package; its arguments and environment may hold secrets.
+            tracing::info!(network = req.network, "sandbox session opened");
+            Json(json!({ "id": id })).into_response()
+        }
+        Err(e) => run_error(&e),
+    }
+}
+
+async fn session_message(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<String>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    let Ok(req) = serde_json::from_slice::<MessageRequest>(&body) else {
+        return problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "The request is not a valid message.",
+        );
+    };
+    match c.sessions.message(&id, &req).await {
+        Ok(reply) => Json(reply).into_response(),
+        Err(e) => session_error(&e),
+    }
+}
+
+async fn close_session(
+    State(c): State<Arc<Controller>>,
+    axum::extract::Path(id): axum::extract::Path<String>,
+    headers: HeaderMap,
+) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    match c.sessions.close(&c.docker, &id).await {
+        Ok(()) => StatusCode::NO_CONTENT.into_response(),
+        Err(e) => session_error(&e),
     }
 }

@@ -77,7 +77,7 @@ check.
   program escape. Administrators are told so at start and in the health center.
 - Programs have no network. Runs that need it (installing packages, fetching data) can get it
   through a per-run egress proxy when the administrator names destinations (ADR-0026). MCP
-  servers over stdio (C-003) will run in this sandbox.
+  servers over stdio (C-003) run in this sandbox as sessions (ADR-0027).
 - One container per run costs about a second of start-up (more with gVisor). That is acceptable
   for an assistant's tool call; nothing is reused between runs, which is the point.
 - Tested against the real engine (`crates/sandbox/tests/docker.rs`): files in and out, no network,

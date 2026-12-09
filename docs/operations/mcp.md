@@ -1,6 +1,7 @@
 # MCP: other apps' tools, and Bragnan for other apps
 
-Bragnan speaks the Model Context Protocol (MCP) both ways, over Streamable HTTP. Design: ADR-0023.
+Bragnan speaks the Model Context Protocol (MCP) both ways, over Streamable HTTP, and starts MCP
+servers distributed as a program (stdio) in the code sandbox. Design: ADR-0023, ADR-0027.
 
 ## Connecting an MCP server
 
@@ -35,7 +36,31 @@ authorization server's addresses follow the same rule as the server: public `htt
 listed in `BRAGNAN_MCP_PRIVATE`. A server that offers no sign-in Bragnan can use (no PKCE, no
 dynamic registration) takes an access token instead.
 
-**Not yet:** servers started as a local program (the stdio transport) need the sandbox (X-003).
+## Servers that run as a program (stdio)
+
+Some MCP servers are a program to start rather than an address. When the code sandbox is set up
+(docs/operations/sandbox.md, `BRAGNAN_SANDBOX_URL` for the API and the worker), the form offers
+**Program**: the program and its arguments, one per line, and environment variables for the keys
+it needs. Bragnan starts it in a locked-down sandbox container, lists its tools and stops it;
+each tool call starts it again, in a new container, and stops it after the answer.
+
+- Variable values are stored encrypted with the person's key and never shown again; only their
+  names are. **Variables** replaces them all: the program must start with the new values before
+  they are kept. Arguments are shown in clear: put secrets in variables.
+- Variables the sandbox sets itself are refused (`PATH`, `HOME`, proxies, `LD_*`, …).
+- **Internet access** is offered only when `BRAGNAN_SANDBOX_INTERNET=true`; the program then goes
+  out through the sandbox's egress proxy, to the destinations in `BRAGNAN_SANDBOX_EGRESS_ALLOW`
+  only (docs/operations/sandbox.md, "Internet access"). Without it, the program has no network.
+- The program runs from the sandbox's runtime image, as `nobody`, with `/work` not executable.
+  A server that is a single Python or JavaScript file runs as is (`node`, `-e` or `python3`,
+  `-c`, …). Anything else must be **installed in a custom runtime image**: see "MCP servers in
+  the runtime image" in docs/operations/sandbox.md. `npx -y …` does not work, by design: what
+  runs is what you put in the image.
+- Sessions share the sandbox's slots (`BRAGNAN_SANDBOX_MAX_RUNS`) with code runs; a busy sandbox
+  answers "busy" after 30 s. Programs that do not answer in 120 s when checked fail with
+  "took too long".
+- A program's error output is never logged or shown: test it by hand with the image when it
+  stops (`docker run --rm -i <image> <program> <args…>`).
 
 ## Using Bragnan from another app
 

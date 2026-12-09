@@ -34,4 +34,9 @@ uuid.workspace = true
 zeroize.workspace = true
 
 [dev-dependencies]
+bragnan-sandbox = { workspace = true, features = ["testing"] }
 tokio.workspace = true
+
+[features]
+# A controller on the loopback for other crates' tests (needs Docker).
+testing = []

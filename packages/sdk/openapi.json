@@ -18257,7 +18257,9 @@
           "id",
           "name",
           "slug",
-          "url",
+          "transport",
+          "env_names",
+          "network",
           "has_token",
           "enabled",
           "tools",
@@ -18273,12 +18275,29 @@
             ],
             "format": "date-time"
           },
+          "command": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The program and its arguments (`stdio`)."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
           },
           "enabled": {
             "type": "boolean"
+          },
+          "env_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the program's environment variables; their values are never returned."
           },
           "has_token": {
             "type": "boolean"
@@ -18289,6 +18308,10 @@
           },
           "name": {
             "type": "string"
+          },
+          "network": {
+            "type": "boolean",
+            "description": "The program may reach the network through the sandbox's egress proxy."
           },
           "oauth": {
             "type": "boolean",
@@ -18337,20 +18360,56 @@
             },
             "description": "The tools accepted, with what the agent sees."
           },
+          "transport": {
+            "type": "string",
+            "description": "`http` (an address) or `stdio` (a program in the code sandbox)."
+          },
           "url": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
       "McpServerInput": {
         "type": "object",
         "required": [
-          "name",
-          "url"
+          "name"
         ],
         "properties": {
+          "command": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Instead of an address: a program and its arguments, started in the code sandbox (stdio)."
+          },
+          "env": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The program's environment variables (credentials it needs); sealed, never returned.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "name": {
             "type": "string"
+          },
+          "network": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The program may reach the network through the sandbox's egress proxy."
           },
           "token": {
             "type": [
@@ -18360,7 +18419,10 @@
             "description": "Sent as `Authorization: Bearer …`."
           },
           "url": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The server's Streamable HTTP endpoint (`https://…`; private addresses only when allowed)."
           }
         }
@@ -18384,11 +18446,31 @@
               "null"
             ]
           },
+          "env": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "A program's whole environment, replacing the current one (`stdio`). Checked by starting\nthe program before it is kept.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "name": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "network": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether a program may reach the network (`stdio`)."
           },
           "token": {
             "type": [
@@ -18403,12 +18485,22 @@
         "type": "object",
         "required": [
           "servers",
-          "endpoint"
+          "endpoint",
+          "programs",
+          "programs_online"
         ],
         "properties": {
           "endpoint": {
             "type": "string",
             "description": "Bragnan's own MCP endpoint, for other programs."
+          },
+          "programs": {
+            "type": "boolean",
+            "description": "Servers that run as a program can be added (the code sandbox is set up)."
+          },
+          "programs_online": {
+            "type": "boolean",
+            "description": "Programs may be given internet access (`BRAGNAN_SANDBOX_INTERNET`)."
           },
           "servers": {
             "type": "array",

@@ -37,7 +37,8 @@ mitigations in the [threat model](../security/threat-model.md).
 - **apps/web** renders the "presence" interface (sphere, orbital menu, panels). `/` is rendered on
   the server with prefetched data; everything else talks to the API through `/api/*`.
 - **bragnan-sandbox** (optional) runs the code the assistant writes, one network-less, locked-down
-  container per run, gVisor when available (ADR-0025, [operations](../operations/sandbox.md)).
+  container per run, gVisor when available, and MCP servers that are a program as sessions
+  (ADR-0025, ADR-0027, [operations](../operations/sandbox.md)).
 - **bragnan** (CLI) administers an instance: setup, doctor, configuration check, updates, tokens,
   the agent kill switch, background tasks, apps, release signing, evaluations
   ([reference](../operations/cli.md)).
@@ -96,7 +97,7 @@ limits.
 | `crates/apps` | App manifest, packages, WebAssembly runtime, catalogue, registries |
 | `crates/mail` | IMAP and SMTP accounts (password or XOAUTH2), message parsing, authenticated commands by email |
 | `crates/channels` | Telegram and WhatsApp APIs, chat links |
-| `crates/mcp` | MCP client (Streamable HTTP), tool validation, connected servers |
+| `crates/mcp` | MCP client (Streamable HTTP, and stdio through code sandbox sessions), tool validation, connected servers |
 | `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output) and the client the agent's `run_code` tool uses |
 | `crates/oauth` | OAuth connections: sign-in at email providers and MCP servers (discovery, registration, PKCE), sealed tokens, refresh with rotation, revocation |
 | `crates/evals` | Reproducible retrieval and memory evaluations |

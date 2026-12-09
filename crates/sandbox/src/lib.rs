@@ -16,6 +16,8 @@
 //!
 //! - [`docker`]: a minimal Docker Engine API client over the Unix socket (controller only).
 //! - [`runner`]: one run, from request to result (controller only).
+//! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
+//!   servers over stdio), in the same containers.
 //! - [`server`]: the controller's HTTP API.
 //! - [`client`]: what the worker uses to ask for a run.
 
@@ -24,6 +26,9 @@ pub mod client;
 pub mod docker;
 pub mod runner;
 pub mod server;
+pub mod session;
+#[cfg(feature = "testing")]
+pub mod testing;
 
 use serde::{Deserialize, Serialize};
 

@@ -1,7 +1,24 @@
 "use client";
 
-import { Badge, Button, CopyButton, Modal, PasswordInput, Switch, TextInput } from "@mantine/core";
-import { IconPlugConnected, IconRefresh, IconTrash } from "@tabler/icons-react";
+import {
+  Badge,
+  Button,
+  CopyButton,
+  Modal,
+  PasswordInput,
+  SegmentedControl,
+  Switch,
+  Textarea,
+  TextInput,
+} from "@mantine/core";
+import {
+  IconPlugConnected,
+  IconPlus,
+  IconRefresh,
+  IconTerminal2,
+  IconTrash,
+  IconX,
+} from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -38,9 +55,78 @@ const FAILURES = new Set([
   "invalid_response",
 ]);
 
+/** Failures only a program (stdio) can report, or that read differently for one. */
+const PROGRAM_FAILURES = new Set(["invalid", "stopped", "no_sandbox", "busy", "not_mcp", "timeout"]);
+
 function useFailure() {
   const t = useTranslations("mcp");
-  return (code: string) => (FAILURES.has(code) ? t(`errors.${code}`) : null);
+  return (code: string, program = false) =>
+    program && PROGRAM_FAILURES.has(code)
+      ? t(`programErrors.${code}`)
+      : FAILURES.has(code)
+        ? t(`errors.${code}`)
+        : null;
+}
+
+type Variable = { name: string; value: string };
+
+/** The variables a program is started with, as the API takes them. */
+function toEnv(vars: Variable[]): Record<string, string> {
+  return Object.fromEntries(vars.filter((v) => v.name.trim()).map((v) => [v.name.trim(), v.value]));
+}
+
+/** Name and value pairs; values are typed, never shown back by the server. */
+function Variables({ vars, onChange }: { vars: Variable[]; onChange: (v: Variable[]) => void }) {
+  const t = useTranslations("mcp");
+  const set = (i: number, v: Partial<Variable>) =>
+    onChange(vars.map((x, j) => (j === i ? { ...x, ...v } : x)));
+  return (
+    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+      <legend className="mb-1 p-0 text-sm font-medium">{t("env")}</legend>
+      <p className="m-0 text-xs text-muted">{t("envHint")}</p>
+      {vars.map((v, i) => (
+        <div key={i} className="flex items-end gap-2">
+          <TextInput
+            className="flex-1"
+            size="xs"
+            label={t("envName")}
+            autoComplete="off"
+            spellCheck={false}
+            value={v.name}
+            onChange={(e) => set(i, { name: e.currentTarget.value.toUpperCase() })}
+          />
+          <PasswordInput
+            className="flex-1"
+            size="xs"
+            label={t("envValue")}
+            autoComplete="off"
+            value={v.value}
+            onChange={(e) => set(i, { value: e.currentTarget.value })}
+          />
+          <Button
+            size="compact-sm"
+            variant="subtle"
+            color="gray"
+            aria-label={t("envRemove", { name: v.name || String(i + 1) })}
+            onClick={() => onChange(vars.filter((_, j) => j !== i))}
+          >
+            <IconX size={14} aria-hidden="true" />
+          </Button>
+        </div>
+      ))}
+      <div>
+        <Button
+          size="compact-xs"
+          variant="default"
+          leftSection={<IconPlus size={12} aria-hidden="true" />}
+          disabled={vars.length >= 64}
+          onClick={() => onChange([...vars, { name: "", value: "" }])}
+        >
+          {t("envAdd")}
+        </Button>
+      </div>
+    </fieldset>
+  );
 }
 
 /** Settings → MCP (C-003): servers the assistant uses, and Bragnan's own MCP endpoint. */
@@ -100,7 +186,7 @@ export function McpSettings() {
           <p className="m-0 text-xs text-muted">{t("endpoint.rules")}</p>
         </Card>
       )}
-      <AddServer opened={adding} onClose={() => setAdding(false)} />
+      <AddServer opened={adding} programs={data?.programs ?? false} onClose={() => setAdding(false)} />
     </div>
   );
 }
@@ -144,9 +230,11 @@ function ServerRow({ server: s }: { server: McpServer }) {
   const remove = useDeleteMcpServer();
   const signIn = useMcpSignInAgain();
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const program = s.transport === "stdio";
   const waiting = s.status === "sign_in";
   // Signed in through OAuth, or refused without a token: a sign-in is what it needs.
-  const signedOut = waiting || (s.status === "unauthorized" && (s.oauth || !s.has_token));
+  const signedOut = !program && (waiting || (s.status === "unauthorized" && (s.oauth || !s.has_token)));
   const setTool = (name: string, on: boolean) => {
     const off = new Set(s.tools.filter((x) => !x.enabled).map((x) => x.name));
     if (on) off.delete(name);
@@ -174,19 +262,38 @@ function ServerRow({ server: s }: { server: McpServer }) {
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
-        <IconPlugConnected size={20} className="text-accent" aria-hidden="true" />
+        {program ? (
+          <IconTerminal2 size={20} className="text-accent" aria-hidden="true" />
+        ) : (
+          <IconPlugConnected size={20} className="text-accent" aria-hidden="true" />
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{s.name}</b>
             {status}
+            {program && (
+              <Badge size="xs" variant="light" color="gray">
+                {t("program")}
+              </Badge>
+            )}
+            {program && s.network && (
+              <Badge size="xs" variant="light" color="blue">
+                {t("internet")}
+              </Badge>
+            )}
           </div>
           <small className="block truncate text-[11px] text-muted">
-            {s.url}
+            {program ? <code>{s.command?.join(" ")}</code> : s.url}
             {s.checked_at && ` · ${t("checked", { date: format.relativeTime(new Date(s.checked_at)) })}`}
           </small>
+          {program && s.env_names.length > 0 && (
+            <small className="block truncate text-[11px] text-muted">
+              {t("envNames", { names: s.env_names.join(", ") })}
+            </small>
+          )}
           {s.status !== "ok" && s.status !== "review" && (
             <small className="block text-[11px] text-red-600">
-              {signedOut ? t("signIn.needed") : (failure(s.status) ?? t("errors.refused"))}
+              {signedOut ? t("signIn.needed") : (failure(s.status, program) ?? t("errors.refused"))}
             </small>
           )}
         </div>
@@ -208,6 +315,11 @@ function ServerRow({ server: s }: { server: McpServer }) {
             }
           >
             {t("signIn.again")}
+          </Button>
+        )}
+        {program && (
+          <Button size="compact-sm" variant="default" onClick={() => setEditing(true)}>
+            {t("variables")}
           </Button>
         )}
         <Button
@@ -285,20 +397,126 @@ function ServerRow({ server: s }: { server: McpServer }) {
           </ul>
         )}
       </div>
+      {program && <EditProgram server={s} opened={editing} onClose={() => setEditing(false)} />}
     </li>
   );
 }
 
-function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }) {
+/** Replaces a program's variables (values are typed again) and its network access. */
+function EditProgram({
+  server: s,
+  opened,
+  onClose,
+}: {
+  server: McpServer;
+  opened: boolean;
+  onClose: () => void;
+}) {
+  const t = useTranslations("mcp");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const failure = useFailure();
+  const update = useUpdateMcpServer();
+  // Network can be turned off at any time, and on only when the sandbox has internet access.
+  const online = useMcpServers().data?.programs_online ?? false;
+  const fresh = () => s.env_names.map((name) => ({ name, value: "" }));
+  const [vars, setVars] = useState<Variable[]>(fresh);
+  const [network, setNetwork] = useState(s.network);
+  const errs = fieldErrors(update.error, tc);
+  if (update.error instanceof ApiError) {
+    for (const f of update.error.fields) {
+      if (f.field === "env")
+        errs.env =
+          f.code === "invalid" ? t("programErrors.env") : (failure(f.code, true) ?? t("errors.refused"));
+    }
+  }
+  const close = () => {
+    setVars(fresh());
+    setNetwork(s.network);
+    update.reset();
+    onClose();
+  };
+  return (
+    <Modal
+      opened={opened}
+      onClose={close}
+      title={t("variablesOf", { name: s.name })}
+      centered
+      closeButtonProps={{ "aria-label": tc("common.close") }}
+    >
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          update.mutate(
+            { id: s.id, body: { env: toEnv(vars), network } },
+            {
+              onSuccess: () => {
+                notify.saved(tc("common.saved"));
+                close();
+              },
+              onError: (err) => {
+                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+              },
+            },
+          );
+        }}
+      >
+        <p className="m-0 text-xs text-muted">{t("variablesHint")}</p>
+        <Variables vars={vars} onChange={setVars} />
+        {errs.env && (
+          <p className="m-0 text-xs text-red-600" role="alert">
+            {errs.env}
+          </p>
+        )}
+        {(online || s.network) && (
+          <Switch
+            color="accent"
+            label={t("network")}
+            description={t("networkHint")}
+            checked={network}
+            error={errs.network}
+            disabled={!online && !network}
+            onChange={(e) => setNetwork(e.currentTarget.checked)}
+          />
+        )}
+        <div className="flex justify-end gap-2">
+          <Button variant="default" onClick={close}>
+            {tc("common.cancel")}
+          </Button>
+          <Button type="submit" loading={update.isPending}>
+            {t("checkAndSave")}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function AddServer({
+  opened,
+  programs,
+  onClose,
+}: {
+  opened: boolean;
+  programs: boolean;
+  onClose: () => void;
+}) {
   const t = useTranslations("mcp");
   const tc = useTranslations();
   const create = useCreateMcpServer();
   const signIn = useMcpSignIn();
+  const online = useMcpServers().data?.programs_online ?? false;
   const notify = useNotify();
   const failure = useFailure();
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [token, setToken] = useState("");
+  const [kind, setKind] = useState<"http" | "stdio">("http");
+  const [command, setCommand] = useState("");
+  const [vars, setVars] = useState<Variable[]>([]);
+  const [network, setNetwork] = useState(false);
+  const program = programs && kind === "stdio";
   const err = signIn.error ?? create.error;
   const errs = fieldErrors(err, tc);
   let wantsSignIn = false;
@@ -309,7 +527,14 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
         delete errs.url;
         continue;
       }
-      const own = f.field === "url" || (f.field === "token" && f.code !== "invalid") ? failure(f.code) : null;
+      const own =
+        f.field === "command"
+          ? failure(f.code, true)
+          : f.field === "env"
+            ? t("programErrors.env")
+            : f.field === "url" || (f.field === "token" && f.code !== "invalid")
+              ? failure(f.code)
+              : null;
       if (own) errs[f.field] = own;
     }
   }
@@ -317,6 +542,10 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
     setName("");
     setUrl("");
     setToken("");
+    setKind("http");
+    setCommand("");
+    setVars([]);
+    setNetwork(false);
     create.reset();
     signIn.reset();
     onClose();
@@ -333,18 +562,26 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
         className="flex flex-col gap-3"
         onSubmit={(e) => {
           e.preventDefault();
-          create.mutate(
-            { name, url, token: token.trim() || null },
-            {
-              onSuccess: () => {
-                notify.saved(t("added"));
-                close();
-              },
-              onError: (err) => {
-                if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
-              },
+          const body = program
+            ? {
+                name,
+                command: command
+                  .split("\n")
+                  .map((a) => a.trim())
+                  .filter(Boolean),
+                env: toEnv(vars),
+                network,
+              }
+            : { name, url, token: token.trim() || null };
+          create.mutate(body, {
+            onSuccess: () => {
+              notify.saved(t("added"));
+              close();
             },
-          );
+            onError: (err) => {
+              if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+            },
+          });
         }}
       >
         <TextInput
@@ -354,25 +591,75 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
           error={errs.name}
           onChange={(e) => setName(e.currentTarget.value)}
         />
-        <TextInput
-          label={t("url")}
-          description={t("urlHint")}
-          required
-          type="url"
-          placeholder="https://"
-          value={url}
-          error={errs.url}
-          onChange={(e) => setUrl(e.currentTarget.value)}
-        />
-        <PasswordInput
-          label={t("token")}
-          description={t("tokenHint")}
-          autoComplete="off"
-          value={token}
-          error={errs.token}
-          onChange={(e) => setToken(e.currentTarget.value)}
-        />
-        {wantsSignIn && (
+        {programs && (
+          <SegmentedControl
+            aria-label={t("kind")}
+            value={kind}
+            onChange={(v) => {
+              setKind(v as "http" | "stdio");
+              create.reset();
+            }}
+            data={[
+              { value: "http", label: t("kindHttp") },
+              { value: "stdio", label: t("kindProgram") },
+            ]}
+          />
+        )}
+        {program ? (
+          <>
+            <Textarea
+              label={t("command")}
+              description={t("commandHint")}
+              required
+              autosize
+              minRows={2}
+              maxRows={8}
+              spellCheck={false}
+              className="font-mono"
+              value={command}
+              error={errs.command}
+              onChange={(e) => setCommand(e.currentTarget.value)}
+            />
+            <Variables vars={vars} onChange={setVars} />
+            {errs.env && (
+              <p className="m-0 text-xs text-red-600" role="alert">
+                {errs.env}
+              </p>
+            )}
+            {online && (
+              <Switch
+                color="accent"
+                label={t("network")}
+                description={t("networkHint")}
+                checked={network}
+                error={errs.network}
+                onChange={(e) => setNetwork(e.currentTarget.checked)}
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <TextInput
+              label={t("url")}
+              description={t("urlHint")}
+              required
+              type="url"
+              placeholder="https://"
+              value={url}
+              error={errs.url}
+              onChange={(e) => setUrl(e.currentTarget.value)}
+            />
+            <PasswordInput
+              label={t("token")}
+              description={t("tokenHint")}
+              autoComplete="off"
+              value={token}
+              error={errs.token}
+              onChange={(e) => setToken(e.currentTarget.value)}
+            />
+          </>
+        )}
+        {!program && wantsSignIn && (
           <div
             className="flex flex-col gap-2 rounded-lg border border-line p-3"
             role="region"

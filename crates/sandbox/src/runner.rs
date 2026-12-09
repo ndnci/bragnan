@@ -108,7 +108,7 @@ fn parse_subnet(s: &str) -> Option<(IpAddr, u8)> {
 }
 
 /// A run's own network and its egress proxy.
-struct RunNet {
+pub(crate) struct RunNet {
     id: String,
     name: String,
     proxy_url: String,
@@ -123,6 +123,23 @@ impl Settings {
     /// The container of a run without network.
     pub fn spec(&self) -> Value {
         self.spec_for(None)
+    }
+
+    /// A session's container: the same, running `command` with extra environment variables
+    /// (already checked) instead of the run entry point.
+    pub(crate) fn session_spec(
+        &self,
+        net: Option<&RunNet>,
+        command: &[String],
+        env: &[(String, String)],
+    ) -> Value {
+        let mut spec = self.spec_for(net);
+        spec["Entrypoint"] = json!(command);
+        spec["Cmd"] = Value::Null;
+        if let Some(list) = spec["Env"].as_array_mut() {
+            list.extend(env.iter().map(|(k, v)| json!(format!("{k}={v}"))));
+        }
+        spec
     }
 
     pub fn isolation(&self) -> &'static str {
@@ -292,7 +309,7 @@ fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
 
 /// Creates the run's internal network and starts its egress proxy on an address of that network
 /// the controller owns.
-async fn open_network(docker: &Docker, egress: &Egress, name: &str) -> Result<RunNet, RunError> {
+pub(crate) async fn open_network(docker: &Docker, egress: &Egress, name: &str) -> Result<RunNet, RunError> {
     let id = docker
         .create_network(
             name,
@@ -370,7 +387,7 @@ async fn open_network(docker: &Docker, egress: &Egress, name: &str) -> Result<Ru
 }
 
 /// Stops the proxy, removes the network (after the container) and returns what the run asked for.
-async fn close_network(docker: &Docker, n: RunNet) -> Vec<NetworkUse> {
+pub(crate) async fn close_network(docker: &Docker, n: RunNet) -> Vec<NetworkUse> {
     n.task.abort();
     let _ = n.task.await;
     if let Some(me) = &n.joined {

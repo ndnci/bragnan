@@ -1,0 +1,476 @@
+//! Sessions (C-003): a sandbox container that stays up while a program answers JSON-RPC messages
+//! on its standard streams, one per line. That is how MCP servers speak over stdio. The container
+//! is hardened like a run (ADR-0025), may get network through the egress proxy like a run
+//! (ADR-0026), and is removed when the session is closed, idle for two minutes, or fifteen minutes
+//! old.
+//!
+//! The controller writes each message to the program and, when an answer is expected, reads lines
+//! until the answer with that ID. Notifications from the program are dropped; requests from it
+//! are answered (`ping`) or refused (anything else: Bragnan offers servers no capabilities).
+
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{Arc, Mutex as StdMutex, PoisonError};
+use std::time::{Duration, Instant};
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::unix::{OwnedReadHalf, OwnedWriteHalf};
+use tokio::sync::{Mutex, OwnedSemaphorePermit, Semaphore, mpsc};
+use tokio::task::JoinHandle;
+
+use crate::RunError;
+use crate::docker::Docker;
+use crate::runner::{self, RunNet, Settings};
+
+/// Arguments of the command, how many and how long each.
+pub const MAX_ARGS: usize = 64;
+pub const MAX_ARG: usize = 4096;
+/// Environment variables given to the program.
+pub const MAX_ENV: usize = 64;
+pub const MAX_ENV_BYTES: usize = 64 * 1024;
+/// Longest message, either way.
+pub const MAX_LINE: usize = 4 * 1024 * 1024;
+/// A session unused for this long is closed.
+pub const IDLE: Duration = Duration::from_secs(120);
+/// A session is closed at this age, used or not.
+pub const MAX_LIFE: Duration = Duration::from_secs(15 * 60);
+/// Longest wait for one answer, in seconds.
+pub const MAX_WAIT: u32 = 300;
+const DEFAULT_WAIT: u32 = 60;
+/// Standard error kept, from the end, to explain a program that stopped.
+const STDERR_TAIL: usize = 4096;
+/// How long a new session waits for a free slot.
+const QUEUE_WAIT: Duration = Duration::from_secs(30);
+
+/// Start a program for a session.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SessionRequest {
+    /// The program and its arguments, run in the runtime image as `nobody`.
+    pub command: Vec<String>,
+    /// Extra environment variables (credentials the server needs, for example).
+    #[serde(default)]
+    pub env: BTreeMap<String, String>,
+    /// Reach the network through the egress proxy.
+    #[serde(default)]
+    pub network: bool,
+}
+
+/// One message to the program.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MessageRequest {
+    /// A JSON-RPC message (an object).
+    pub message: Value,
+    /// The ID of the request whose answer to wait for; absent for a notification.
+    #[serde(default)]
+    pub expect: Option<u64>,
+    /// Longest wait for the answer, in seconds (60 by default, at most 300).
+    #[serde(default)]
+    pub timeout_secs: Option<u32>,
+}
+
+/// What came back.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct MessageReply {
+    /// The answer, when one was expected and came.
+    pub reply: Option<Value>,
+    /// The program stopped (the session is over).
+    pub ended: bool,
+    /// The end of the program's standard error, when it stopped.
+    pub stderr: String,
+}
+
+/// Why a session could not be used.
+#[derive(Debug, thiserror::Error)]
+pub enum SessionError {
+    #[error(transparent)]
+    Run(#[from] RunError),
+    #[error("No such session.")]
+    NotFound,
+    #[error("The program did not answer in time.")]
+    Timeout,
+}
+
+/// Names a program may not be given: what the sandbox sets itself, and what changes how the
+/// loader or the interpreters start.
+fn reserved(name: &str) -> bool {
+    let upper = name.to_ascii_uppercase();
+    matches!(
+        upper.as_str(),
+        "PATH" | "HOME" | "LANG" | "NODE_OPTIONS" | "NODE_USE_ENV_PROXY" | "PYTHONPATH" | "PYTHONSTARTUP"
+    ) || upper.contains("PROXY")
+        || upper.starts_with("LD_")
+        || upper.starts_with("NPM_CONFIG_")
+        || upper.starts_with("BRAGNAN")
+}
+
+/// Checks a request; returns the environment as pairs.
+pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError> {
+    let invalid = |m: &str| RunError::Invalid(m.into());
+    if req.command.is_empty() || req.command[0].trim().is_empty() {
+        return Err(invalid("The command is empty."));
+    }
+    if req.command.len() > MAX_ARGS || req.command.iter().any(|a| a.len() > MAX_ARG || a.contains('\0')) {
+        return Err(invalid("The command is too long."));
+    }
+    if req.env.len() > MAX_ENV {
+        return Err(invalid("Too many environment variables."));
+    }
+    let mut total = 0;
+    let mut env = Vec::with_capacity(req.env.len());
+    for (k, v) in &req.env {
+        let name_ok = !k.is_empty()
+            && k.len() <= 128
+            && k.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+            && !k.as_bytes()[0].is_ascii_digit();
+        if !name_ok || reserved(k) {
+            return Err(RunError::Invalid(format!(
+                "The environment variable {k:.40} is not allowed."
+            )));
+        }
+        if v.contains('\0') {
+            return Err(invalid("An environment value contains a NUL byte."));
+        }
+        total += k.len() + v.len();
+        env.push((k.clone(), v.clone()));
+    }
+    if total > MAX_ENV_BYTES {
+        return Err(invalid("The environment is too large."));
+    }
+    Ok(env)
+}
+
+/// A session in progress.
+struct Live {
+    container: String,
+    net: Option<RunNet>,
+    writer: OwnedWriteHalf,
+    lines: mpsc::Receiver<Vec<u8>>,
+    stderr: Arc<StdMutex<Vec<u8>>>,
+    reader: JoinHandle<()>,
+    _permit: OwnedSemaphorePermit,
+}
+
+struct Entry {
+    live: Mutex<Option<Live>>,
+    started: Instant,
+    last_used: StdMutex<Instant>,
+}
+
+impl Entry {
+    fn touch(&self) {
+        *self.last_used.lock().unwrap_or_else(PoisonError::into_inner) = Instant::now();
+    }
+
+    fn expired(&self, now: Instant) -> bool {
+        let last = *self.last_used.lock().unwrap_or_else(PoisonError::into_inner);
+        now.duration_since(last) > IDLE || now.duration_since(self.started) > MAX_LIFE
+    }
+
+    /// Time left before the session reaches its age limit.
+    fn life_left(&self) -> Duration {
+        MAX_LIFE.saturating_sub(self.started.elapsed())
+    }
+}
+
+/// The sessions of one controller.
+#[derive(Default)]
+pub struct Sessions {
+    map: StdMutex<HashMap<String, Arc<Entry>>>,
+}
+
+impl Sessions {
+    fn get(&self, id: &str) -> Option<Arc<Entry>> {
+        self.map
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(id)
+            .cloned()
+    }
+
+    fn take(&self, id: &str) -> Option<Arc<Entry>> {
+        self.map.lock().unwrap_or_else(PoisonError::into_inner).remove(id)
+    }
+
+    pub fn count(&self) -> usize {
+        self.map.lock().unwrap_or_else(PoisonError::into_inner).len()
+    }
+
+    /// Starts the program; returns the session's ID.
+    pub async fn open(
+        &self,
+        docker: &Docker,
+        settings: &Settings,
+        slots: &Arc<Semaphore>,
+        req: &SessionRequest,
+    ) -> Result<String, RunError> {
+        let env = validate(req)?;
+        let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
+            .await
+            .map_err(|_| RunError::Busy)?
+            .map_err(|_| RunError::Busy)?;
+        let id = uuid::Uuid::new_v4().simple().to_string();
+        let name = format!("bragnan-sbx-{id}");
+        let net = match (req.network, &settings.egress) {
+            (false, _) => None,
+            (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
+            (true, Some(egress)) => Some(runner::open_network(docker, egress, &name).await?),
+        };
+        let started = start(docker, settings, &name, net.as_ref(), &req.command, &env).await;
+        let (container, stream) = match started {
+            Ok(s) => s,
+            Err((container, e)) => {
+                tracing::error!(error = %e, "sandbox session not started");
+                if let Some(c) = container {
+                    let _ = docker.remove(&c).await;
+                }
+                if let Some(n) = net {
+                    runner::close_network(docker, n).await;
+                }
+                return Err(RunError::Failed);
+            }
+        };
+        let (rd, writer) = stream.into_split();
+        let (tx, lines) = mpsc::channel(256);
+        let stderr = Arc::new(StdMutex::new(Vec::new()));
+        let reader = tokio::spawn(read(rd, tx, stderr.clone()));
+        let entry = Arc::new(Entry {
+            live: Mutex::new(Some(Live {
+                container,
+                net,
+                writer,
+                lines,
+                stderr,
+                reader,
+                _permit: permit,
+            })),
+            started: Instant::now(),
+            last_used: StdMutex::new(Instant::now()),
+        });
+        self.map
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(id.clone(), entry);
+        Ok(id)
+    }
+
+    /// Sends a message and, when asked, waits for the answer.
+    pub async fn message(&self, id: &str, req: &MessageRequest) -> Result<MessageReply, SessionError> {
+        if !req.message.is_object() {
+            return Err(RunError::Invalid("A message is a JSON object.".into()).into());
+        }
+        let mut line = serde_json::to_vec(&req.message).map_err(|_| RunError::Failed)?;
+        if line.len() > MAX_LINE {
+            return Err(RunError::Invalid("The message is too large.".into()).into());
+        }
+        line.push(b'\n');
+        let entry = self.get(id).ok_or(SessionError::NotFound)?;
+        entry.touch();
+        let mut guard = entry.live.lock().await;
+        let Some(live) = guard.as_mut() else {
+            return Err(SessionError::NotFound);
+        };
+        if live.writer.write_all(&line).await.is_err() {
+            return Ok(ended(live));
+        }
+        let Some(expect) = req.expect else {
+            return Ok(MessageReply::default());
+        };
+        let wait = Duration::from_secs(req.timeout_secs.unwrap_or(DEFAULT_WAIT).clamp(1, MAX_WAIT).into())
+            .min(entry.life_left());
+        let answer = tokio::time::timeout(wait, async {
+            loop {
+                let line = live.lines.recv().await?;
+                let Ok(msg) = serde_json::from_slice::<Value>(&line) else {
+                    continue;
+                };
+                let is_answer = msg.get("result").is_some() || msg.get("error").is_some();
+                if is_answer && msg["id"].as_u64() == Some(expect) {
+                    return Some(msg);
+                }
+                // A request from the program: answer it so that it does not wait for us.
+                if let (Some(method), Some(rid)) = (msg["method"].as_str(), msg.get("id")) {
+                    let response = if method == "ping" {
+                        json!({ "jsonrpc": "2.0", "id": rid, "result": {} })
+                    } else {
+                        json!({ "jsonrpc": "2.0", "id": rid, "error": { "code": -32601, "message": "Method not found" } })
+                    };
+                    let mut out = serde_json::to_vec(&response).unwrap_or_default();
+                    out.push(b'\n');
+                    let _ = live.writer.write_all(&out).await;
+                }
+            }
+        })
+        .await;
+        entry.touch();
+        match answer {
+            Ok(Some(reply)) => Ok(MessageReply {
+                reply: Some(reply),
+                ..MessageReply::default()
+            }),
+            Ok(None) => Ok(ended(live)),
+            Err(_) => Err(SessionError::Timeout),
+        }
+    }
+
+    /// Stops the program and removes its container and network.
+    pub async fn close(&self, docker: &Docker, id: &str) -> Result<(), SessionError> {
+        let entry = self.take(id).ok_or(SessionError::NotFound)?;
+        shut(docker, &entry).await;
+        Ok(())
+    }
+
+    /// Closes the sessions that are idle or too old.
+    pub async fn reap(&self, docker: &Docker) {
+        let now = Instant::now();
+        let expired: Vec<Arc<Entry>> = {
+            let mut map = self.map.lock().unwrap_or_else(PoisonError::into_inner);
+            let ids: Vec<String> = map
+                .iter()
+                .filter(|(_, e)| e.expired(now))
+                .map(|(id, _)| id.clone())
+                .collect();
+            ids.iter().filter_map(|id| map.remove(id)).collect()
+        };
+        for e in expired {
+            shut(docker, &e).await;
+        }
+    }
+}
+
+fn ended(live: &Live) -> MessageReply {
+    let tail = live.stderr.lock().unwrap_or_else(PoisonError::into_inner);
+    MessageReply {
+        reply: None,
+        ended: true,
+        stderr: String::from_utf8_lossy(&tail).into_owned(),
+    }
+}
+
+async fn shut(docker: &Docker, entry: &Entry) {
+    let Some(live) = entry.live.lock().await.take() else {
+        return;
+    };
+    live.reader.abort();
+    if let Err(e) = docker.remove(&live.container).await {
+        tracing::warn!(error = %e, "sandbox session container not removed (cleaned at restart)");
+    }
+    if let Some(n) = live.net {
+        runner::close_network(docker, n).await;
+    }
+}
+
+type Started = (String, tokio::net::UnixStream);
+
+async fn start(
+    docker: &Docker,
+    settings: &Settings,
+    name: &str,
+    net: Option<&RunNet>,
+    command: &[String],
+    env: &[(String, String)],
+) -> Result<Started, (Option<String>, crate::docker::DockerError)> {
+    let id = docker
+        .create(name, &settings.session_spec(net, command, env))
+        .await
+        .map_err(|e| (None, e))?;
+    let stream = docker.attach(&id).await.map_err(|e| (Some(id.clone()), e))?;
+    docker.start(&id).await.map_err(|e| (Some(id.clone()), e))?;
+    Ok((id, stream))
+}
+
+/// Splits the engine's multiplexed output: standard output into lines for the session, standard
+/// error into a short tail. Ends when the program does, or on a line longer than [`MAX_LINE`].
+async fn read(mut rd: OwnedReadHalf, tx: mpsc::Sender<Vec<u8>>, stderr: Arc<StdMutex<Vec<u8>>>) {
+    let mut pending: Vec<u8> = Vec::new();
+    let mut line: Vec<u8> = Vec::new();
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        let n = match rd.read(&mut buf).await {
+            Ok(0) | Err(_) => return,
+            Ok(n) => n,
+        };
+        pending.extend_from_slice(&buf[..n]);
+        while pending.len() >= 8 {
+            let len = u32::from_be_bytes([pending[4], pending[5], pending[6], pending[7]]) as usize;
+            if pending.len() < 8 + len {
+                break;
+            }
+            let kind = pending[0];
+            let payload: Vec<u8> = pending.drain(..8 + len).skip(8).collect();
+            match kind {
+                1 => {
+                    for b in payload {
+                        if b == b'\n' {
+                            let mut done = std::mem::take(&mut line);
+                            if done.last() == Some(&b'\r') {
+                                done.pop();
+                            }
+                            if !done.is_empty() && tx.send(done).await.is_err() {
+                                return;
+                            }
+                        } else {
+                            line.push(b);
+                            if line.len() > MAX_LINE {
+                                tracing::warn!(
+                                    "a sandbox session wrote a line that is too long; it is ended"
+                                );
+                                return;
+                            }
+                        }
+                    }
+                }
+                2 => {
+                    let mut tail = stderr.lock().unwrap_or_else(PoisonError::into_inner);
+                    tail.extend_from_slice(&payload);
+                    let extra = tail.len().saturating_sub(STDERR_TAIL);
+                    tail.drain(..extra);
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn req(command: &[&str], env: &[(&str, &str)]) -> SessionRequest {
+        SessionRequest {
+            command: command.iter().map(|s| (*s).to_owned()).collect(),
+            env: env
+                .iter()
+                .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+                .collect(),
+            network: false,
+        }
+    }
+
+    #[test]
+    fn commands_and_environment_are_checked() {
+        assert_eq!(
+            validate(&req(&["mcp-server", "--stdio"], &[("API_KEY", "x")]))
+                .map(|e| e.len())
+                .ok(),
+            Some(1)
+        );
+        for bad in [
+            req(&[], &[]),
+            req(&[" "], &[]),
+            req(&["a\0b"], &[]),
+            req(&["node"], &[("PATH", "/tmp")]),
+            req(&["node"], &[("https_proxy", "http://x")]),
+            req(&["node"], &[("LD_PRELOAD", "/tmp/x.so")]),
+            req(&["node"], &[("NODE_OPTIONS", "--require x")]),
+            req(&["node"], &[("npm_config_registry", "x")]),
+            req(&["node"], &[("BRAGNAN_SANDBOX_TOKEN", "x")]),
+            req(&["node"], &[("1ABC", "x")]),
+            req(&["node"], &[("A-B", "x")]),
+        ] {
+            assert!(validate(&bad).is_err(), "{bad:?}");
+        }
+        let long = "x".repeat(MAX_ARG + 1);
+        assert!(validate(&req(&["node", &long], &[])).is_err());
+    }
+}

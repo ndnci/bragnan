@@ -129,6 +129,7 @@ async fn serve() -> anyhow::Result<()> {
         mcp: Some(bragnan_agent::tools::mcp::McpAccess {
             private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
             oauth: oauth.clone(),
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
         }),
     })
     .register(bragnan_agent::approvals::ExpireApprovals);

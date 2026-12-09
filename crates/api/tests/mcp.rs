@@ -97,6 +97,11 @@ impl Instance {
 }
 
 async fn instance(private: String) -> Instance {
+    instance_with(private, None).await
+}
+
+/// With a code sandbox controller at `sandbox`, when given.
+async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-mcp-{}", uuid::Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -105,6 +110,10 @@ async fn instance(private: String) -> Instance {
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         "BRAGNAN_MCP_PRIVATE" => Some(private.clone()),
+        "BRAGNAN_SANDBOX_URL" => sandbox.clone(),
+        "BRAGNAN_SANDBOX_TOKEN" => sandbox
+            .as_ref()
+            .map(|_| bragnan_sandbox::testing::TOKEN.to_owned()),
         _ => None,
     })
     .expect("config");
@@ -507,4 +516,153 @@ async fn people_connect_review_and_remove_servers() {
     assert_eq!(s, StatusCode::NO_CONTENT);
     let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
     assert_eq!(list["servers"], json!([]));
+}
+
+#[tokio::test]
+async fn programs_are_added_checked_and_reconfigured() {
+    // Without a sandbox, programs cannot be added.
+    let i = instance(String::new()).await;
+    let (_, _, v) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    assert_eq!(v["programs"], false);
+    let program = json!({ "name": "Greeter", "command": testing::stdio_command() });
+    let (s, _, v) = call(&i.app, i.web("POST", "/api/v1/mcp/servers", program.clone())).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert!(v.to_string().contains("no_sandbox"), "{v}");
+
+    let (_, url, _) = bragnan_sandbox::testing::controller(256, None).await;
+    let i = instance_with(String::new(), Some(url)).await;
+    let (_, _, v) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    assert_eq!(v["programs"], true);
+    // The sandbox has no internet access here: programs cannot be given network.
+    assert_eq!(v["programs_online"], false);
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Online", "command": testing::stdio_command(), "network": true }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(v.to_string().contains("not_allowed"), "{v}");
+
+    // An address and a program at once, or a variable the sandbox reserves, are refused.
+    let (s, _, _) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Both", "url": "https://mcp.example.org/mcp", "command": ["node"] }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Proxy", "command": testing::stdio_command(), "env": { "HTTPS_PROXY": "http://evil.example" } }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    // A program that does not speak MCP is not added.
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Quiet", "command": ["node", "-e", "process.exit(0)"] }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/mcp/servers",
+            json!({ "name": "Greeter", "command": testing::stdio_command(),
+                    "env": { "GREETING": "Hola-sealed-value" } }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["transport"], "stdio");
+    assert_eq!(v["url"], Value::Null);
+    assert_eq!(v["env_names"], json!(["GREETING"]));
+    assert_eq!(v["network"], false);
+    assert_eq!(v["command"][0], "node");
+    // Values are never returned.
+    assert!(!v.to_string().contains("Hola-sealed-value"));
+    let tools: Vec<&str> = v["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| t["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(tools, vec!["greet", "count"]);
+    let id = v["id"].as_str().unwrap().to_owned();
+    let (_, _, list) = call(&i.app, i.web("GET", "/api/v1/mcp/servers", Value::Null)).await;
+    assert!(!list.to_string().contains("Hola-sealed-value"));
+
+    // Checked again with its sealed environment.
+    let (s, _, v) = call(
+        &i.app,
+        i.web("POST", &format!("/api/v1/mcp/servers/{id}/check"), Value::Null),
+    )
+    .await;
+    assert_eq!((s, v["status"].as_str()), (StatusCode::OK, Some("ok")), "{v}");
+
+    // A new environment replaces the old one once the program started with it; a token does not
+    // apply to a program.
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "PATCH",
+            &format!("/api/v1/mcp/servers/{id}"),
+            json!({ "env": { "GREETING": "Hi", "LANGUAGE_HINT": "en" } }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["env_names"], json!(["GREETING", "LANGUAGE_HINT"]));
+    let (s, _, _) = call(
+        &i.app,
+        i.web(
+            "PATCH",
+            &format!("/api/v1/mcp/servers/{id}"),
+            json!({ "env": { "LD_PRELOAD": "/work/x.so" } }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, _) = call(
+        &i.app,
+        i.web(
+            "PATCH",
+            &format!("/api/v1/mcp/servers/{id}"),
+            json!({ "token": "a-token" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, _, v) = call(
+        &i.app,
+        i.web(
+            "PATCH",
+            &format!("/api/v1/mcp/servers/{id}"),
+            json!({ "env": {} }),
+        ),
+    )
+    .await;
+    assert_eq!((s, v["env_names"].clone()), (StatusCode::OK, json!([])));
+    let raw: Option<Vec<u8>> = sqlx::query_scalar("SELECT ciphertext FROM mcp_servers")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(raw, None);
 }

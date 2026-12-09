@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_db::{Db, Scope};
-use bragnan_mcp::client::{CALL_TIMEOUT, Session, Target};
+use bragnan_mcp::client::{CALL_TIMEOUT, STDIO_CHECK_TIMEOUT, Session, StdioTarget, Target};
 use bragnan_mcp::servers::{self, Server};
 use bragnan_mcp::{ToolInfo, agent_tool_name, protocol};
 use bragnan_providers::BoxFuture;
@@ -44,7 +44,12 @@ fn def_for(server: &Server, t: &ToolInfo) -> ToolDef {
         parameters: t.input_schema.clone(),
         effect,
         risk,
-        timeout: CALL_TIMEOUT + Duration::from_secs(5),
+        // A program (stdio) is started for the call first.
+        timeout: if server.transport == "stdio" {
+            STDIO_CHECK_TIMEOUT + CALL_TIMEOUT
+        } else {
+            CALL_TIMEOUT + Duration::from_secs(5)
+        },
         internal: false,
         core: false,
     }
@@ -54,21 +59,63 @@ struct McpTool {
     def: ToolDef,
     server_id: Uuid,
     server_name: String,
-    url: String,
+    endpoint: Endpoint,
     tool: String,
     output_schema: Option<Value>,
     access: McpAccess,
 }
 
-/// What MCP tools need from the instance: the private origins servers may use, and OAuth sign-in.
+/// Where a server is.
+#[derive(Clone)]
+enum Endpoint {
+    Http(String),
+    /// A program started in the code sandbox for each call.
+    Stdio {
+        command: Vec<String>,
+        network: bool,
+    },
+}
+
+fn endpoint_of(server: &Server) -> Option<Endpoint> {
+    match (&server.url, &server.command) {
+        (Some(url), _) => Some(Endpoint::Http(url.clone())),
+        (None, Some(command)) => Some(Endpoint::Stdio {
+            command: command.clone(),
+            network: server.network,
+        }),
+        (None, None) => None,
+    }
+}
+
+/// What MCP tools need from the instance: the private origins servers may use, OAuth sign-in, and
+/// the code sandbox for servers that run as a program.
 #[derive(Clone, Debug, Default)]
 pub struct McpAccess {
     pub private_origins: Arc<Vec<String>>,
     pub oauth: bragnan_oauth::Clients,
+    pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
 }
 
 impl McpTool {
     async fn run(&self, ctx: &ToolCtx, args: Value) -> Result<Value, ToolError> {
+        let url = match &self.endpoint {
+            Endpoint::Http(url) => url,
+            Endpoint::Stdio { command, network } => {
+                let env = servers::environment(&ctx.db, &ctx.envelope, ctx.scope, self.server_id).await?;
+                let target = StdioTarget {
+                    sandbox: self.access.sandbox.as_ref(),
+                    command,
+                    env,
+                    network: *network,
+                };
+                let mut session = Session::open_stdio(target, CALL_TIMEOUT)
+                    .await
+                    .map_err(|f| ToolError::Failed(f.message()))?;
+                let result = session.call_tool(&self.tool, args).await;
+                session.close().await;
+                return result.map_err(|f| ToolError::Failed(f.message()));
+            }
+        };
         let token = servers::bearer(
             &ctx.db,
             &ctx.envelope,
@@ -78,7 +125,7 @@ impl McpTool {
         )
         .await?;
         let target = Target {
-            url: &self.url,
+            url,
             token: token.as_ref().map(|t| t.as_str()),
             private_origins: &self.access.private_origins,
         };
@@ -141,12 +188,19 @@ pub async fn registry_for(db: &Db, scope: Scope, base: &Registry, access: &McpAc
         }
     };
     for server in &servers {
+        let Some(endpoint) = endpoint_of(server) else {
+            continue;
+        };
+        if matches!(endpoint, Endpoint::Stdio { .. }) && access.sandbox.is_none() {
+            tracing::info!(server = %server.slug, "MCP program skipped: no code sandbox");
+            continue;
+        }
         for t in server.usable_tools() {
             let tool = Arc::new(McpTool {
                 def: def_for(server, t),
                 server_id: server.id,
                 server_name: server.name.clone(),
-                url: server.url.clone(),
+                endpoint: endpoint.clone(),
                 tool: t.name.clone(),
                 output_schema: t.output_schema.clone(),
                 access: access.clone(),
@@ -175,7 +229,11 @@ mod tests {
             id: Uuid::nil(),
             name: "Notes".into(),
             slug: "notes".into(),
-            url: "https://notes.example.org/mcp".into(),
+            transport: "http".into(),
+            url: Some("https://notes.example.org/mcp".into()),
+            command: None,
+            env_names: vec![],
+            network: false,
             has_token: false,
             enabled: true,
             server_name: None,

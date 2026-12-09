@@ -1,5 +1,11 @@
 //! The MCP servers a person connected (row-level security: their own only). The token is sealed in
 //! the row; the tools are the definitions the person accepted.
+//!
+//! A server is reached at an address (`http`) or is a program started in the code sandbox
+//! (`stdio`, ADR-0027). A program's environment is sealed where an address's token would be; only
+//! the variables' names stay in clear.
+
+use std::collections::BTreeMap;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -23,7 +29,16 @@ pub struct Server {
     pub id: Uuid,
     pub name: String,
     pub slug: String,
-    pub url: String,
+    /// `http` or `stdio`.
+    pub transport: String,
+    /// The address (`http`).
+    pub url: Option<String>,
+    /// The program and its arguments (`stdio`).
+    pub command: Option<Vec<String>>,
+    /// Names of the program's environment variables (their values are sealed).
+    pub env_names: Vec<String>,
+    /// The program may reach the network through the sandbox's egress proxy.
+    pub network: bool,
     pub has_token: bool,
     pub enabled: bool,
     pub server_name: Option<String>,
@@ -49,8 +64,9 @@ impl Server {
     }
 }
 
-const COLUMNS: &str = "id, name, slug, url, ciphertext IS NOT NULL AS has_token, enabled, server_name, \
-     server_version, protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at, \
+const COLUMNS: &str = "id, name, slug, transport, url, command, env_names, network, \
+     (transport = 'http' AND ciphertext IS NOT NULL) AS has_token, enabled, server_name, server_version, \
+     protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at, \
      oauth_connection_id";
 
 fn clean_name(name: &str) -> Result<String, Error> {
@@ -142,8 +158,10 @@ pub async fn create(
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
-    let host = bragnan_net::Url::parse(&row.url)
-        .ok()
+    let host = row
+        .url
+        .as_deref()
+        .and_then(|u| bragnan_net::Url::parse(u).ok())
         .and_then(|u| u.host_str().map(str::to_owned));
     audit(
         tx,
@@ -156,6 +174,126 @@ pub async fn create(
     )
     .await?;
     Ok(row)
+}
+
+/// A program to start in the code sandbox.
+pub struct NewStdio<'a> {
+    pub name: &'a str,
+    pub command: &'a [String],
+    pub env: &'a BTreeMap<String, String>,
+    pub network: bool,
+}
+
+/// Validates a program before it is started (the sandbox checks it again).
+pub fn validate_stdio(new: &NewStdio<'_>) -> Result<(), Error> {
+    clean_name(new.name)?;
+    check_program(new.command, new.env)
+}
+
+fn check_program(command: &[String], env: &BTreeMap<String, String>) -> Result<(), Error> {
+    let only_command = bragnan_sandbox::session::SessionRequest {
+        command: command.to_vec(),
+        env: BTreeMap::new(),
+        network: false,
+    };
+    bragnan_sandbox::session::validate(&only_command).map_err(|_| Error::field("command", "invalid"))?;
+    let with_env = bragnan_sandbox::session::SessionRequest {
+        env: env.clone(),
+        ..only_command
+    };
+    bragnan_sandbox::session::validate(&with_env).map_err(|_| Error::field("env", "invalid"))?;
+    Ok(())
+}
+
+fn seal_env(
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+    vars: &BTreeMap<String, String>,
+) -> Result<Option<Sealed>, Error> {
+    if vars.is_empty() {
+        return Ok(None);
+    }
+    let plain = Zeroizing::new(serde_json::to_vec(vars).map_err(|_| Error::new(ErrorKind::Internal, "env"))?);
+    Ok(Some(env.seal(scope.tenant_id, id, PURPOSE, &plain)?))
+}
+
+/// The program's name, for the audit log (never its arguments, which may hold secrets).
+fn program(command: &[String]) -> Option<String> {
+    command
+        .first()
+        .map(|p| p.rsplit('/').next().unwrap_or(p).chars().take(80).collect())
+}
+
+/// Saves a program that was just started and listed its tools (accepted by adding it).
+pub async fn create_stdio(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    new: NewStdio<'_>,
+    info: &ServerInfo,
+    tools: &[ToolInfo],
+) -> Result<Server, Error> {
+    let name = clean_name(new.name)?;
+    check_program(new.command, new.env)?;
+    let slug = next_slug(tx, &name).await?;
+    let id = Uuid::now_v7();
+    let sealed = seal_env(env, scope, id, new.env)?;
+    let names: Vec<&String> = new.env.keys().collect();
+    let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, transport, command, env_names, network,
+             key_version, wrapped_dek, ciphertext, server_name, server_version, protocol_version, tools,
+             tools_hash, status, checked_at)
+         VALUES ($1, $2, $3, $4, $5, 'stdio', $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, 'ok', now())
+         RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(new.command)
+    .bind(&names)
+    .bind(new.network)
+    .bind(sealed.as_ref().map(|s| s.key_version as i32))
+    .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+    .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+    .bind(&info.name)
+    .bind(&info.version)
+    .bind(&info.protocol_version)
+    .bind(Json(tools))
+    .bind(tools_hash(tools))
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.server.added",
+            id,
+            serde_json::json!({ "program": program(new.command), "network": new.network, "tools": tools.len() }),
+        ),
+    )
+    .await?;
+    Ok(row)
+}
+
+/// A program's environment, opened (never logged or returned by the API).
+pub async fn environment(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+) -> Result<BTreeMap<String, String>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let sealed = open_sealed(&mut tx, env, scope, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let Some(plain) = sealed else {
+        return Ok(BTreeMap::new());
+    };
+    serde_json::from_slice(&plain)
+        .map_err(|_| Error::new(ErrorKind::Internal, "The environment could not be decrypted."))
 }
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Server>, Error> {
@@ -201,6 +339,21 @@ pub async fn token(
     scope: Scope,
     id: Uuid,
 ) -> Result<Option<Zeroizing<String>>, Error> {
+    let Some(plain) = open_sealed(tx, env, scope, id).await? else {
+        return Ok(None);
+    };
+    let token = String::from_utf8(plain.to_vec())
+        .map_err(|_| Error::new(ErrorKind::Internal, "The token could not be decrypted."))?;
+    Ok(Some(Zeroizing::new(token)))
+}
+
+/// The sealed columns of a server, opened.
+async fn open_sealed(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+) -> Result<Option<Zeroizing<Vec<u8>>>, Error> {
     let row: Option<SealedColumns> =
         sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext FROM mcp_servers WHERE id = $1")
             .bind(id)
@@ -223,9 +376,7 @@ pub async fn token(
             ciphertext: ct,
         },
     )?;
-    let token = String::from_utf8(plain.to_vec())
-        .map_err(|_| Error::new(ErrorKind::Internal, "The token could not be decrypted."))?;
-    Ok(Some(Zeroizing::new(token)))
+    Ok(Some(Zeroizing::new(plain.to_vec())))
 }
 
 /// What to send as the bearer: an access token of the server's OAuth connection (renewed when
@@ -302,8 +453,10 @@ pub async fn create_for_sign_in(tx: &mut Tx, scope: Scope, name: &str, url: &str
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
-    let host = bragnan_net::Url::parse(&row.url)
-        .ok()
+    let host = row
+        .url
+        .as_deref()
+        .and_then(|u| bragnan_net::Url::parse(u).ok())
         .and_then(|u| u.host_str().map(str::to_owned));
     audit(
         tx,
@@ -353,6 +506,10 @@ pub struct Update {
     pub enabled: Option<bool>,
     /// `Some(None)` removes the token.
     pub token: Option<Option<String>>,
+    /// A program's whole environment, replaced (`stdio`).
+    pub env: Option<BTreeMap<String, String>>,
+    /// Whether a program may reach the network (`stdio`).
+    pub network: Option<bool>,
     pub disabled_tools: Option<Vec<String>>,
 }
 
@@ -367,14 +524,36 @@ pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Upda
     {
         return Err(Error::field("disabled_tools", "invalid"));
     }
+    let stdio = current.transport == "stdio";
+    if (stdio && u.token.is_some()) || (!stdio && (u.env.is_some() || u.network.is_some())) {
+        return Err(Error::field(if stdio { "token" } else { "env" }, "invalid"));
+    }
+    if let Some(vars) = &u.env {
+        check_program(current.command.as_deref().unwrap_or_default(), vars)?;
+        let sealed = seal_env(env, scope, id, vars)?;
+        let names: Vec<&String> = vars.keys().collect();
+        sqlx::query(
+            "UPDATE mcp_servers SET key_version = $2, wrapped_dek = $3, ciphertext = $4, env_names = $5 WHERE id = $1",
+        )
+        .bind(id)
+        .bind(sealed.as_ref().map(|s| s.key_version as i32))
+        .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+        .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+        .bind(&names)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
     sqlx::query(
         "UPDATE mcp_servers SET name = $2, enabled = coalesce($3, enabled),
-             disabled_tools = coalesce($4, disabled_tools), updated_at = now() WHERE id = $1",
+             disabled_tools = coalesce($4, disabled_tools), network = coalesce($5, network),
+             updated_at = now() WHERE id = $1",
     )
     .bind(id)
     .bind(&name)
     .bind(u.enabled)
     .bind(&u.disabled_tools)
+    .bind(u.network)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -397,14 +576,19 @@ pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Upda
         .await
         .map_err(db_err)?;
     }
-    if u.token.is_some() || u.enabled.is_some() {
+    if u.token.is_some() || u.enabled.is_some() || u.env.is_some() || u.network.is_some() {
         audit(
             tx,
             audit_entry(
                 scope,
                 "mcp.server.updated",
                 id,
-                serde_json::json!({ "token_changed": u.token.is_some(), "enabled": u.enabled }),
+                serde_json::json!({
+                    "token_changed": u.token.is_some(),
+                    "env_changed": u.env.is_some(),
+                    "network": u.network,
+                    "enabled": u.enabled,
+                }),
             ),
         )
         .await?;

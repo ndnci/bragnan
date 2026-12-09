@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 bragnan-core.workspace = true
+bragnan-sandbox.workspace = true
 bragnan-db.workspace = true
 bragnan-net.workspace = true
 bragnan-oauth.workspace = true

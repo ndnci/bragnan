@@ -50,6 +50,7 @@ sha2.workspace = true
 
 [dev-dependencies]
 bragnan-mcp = { workspace = true, features = ["testing"] }
+bragnan-sandbox = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
 wat.workspace = true
 bragnan-storage.workspace = true

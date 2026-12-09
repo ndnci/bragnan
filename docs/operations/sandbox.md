@@ -1,7 +1,8 @@
 # Code sandbox
 
 With the sandbox set up, the assistant can run short Python, Node.js and Bash programs to
-calculate, convert or analyse data and to check code (the **Run code** tool). Every run gets a
+calculate, convert or analyse data and to check code (the **Run code** tool), and people can add
+MCP servers that run as a program. Every run gets a
 fresh container without network, with only the data the assistant passes it, removed once the
 run ends. Design: ADR-0025.
 
@@ -142,6 +143,34 @@ USER 65534:65534
 Keep the entry point (`/usr/local/bin/bragnan-run`), `/usr/local/lib/bragnan/` and the `nobody`
 user. Without internet access, programs cannot install anything themselves.
 
+## MCP servers in the runtime image
+
+People can add MCP servers that run as a program (docs/operations/mcp.md, ADR-0027). Each check
+and each tool call starts the program in a sandbox container like a run (a **session**: same
+limits, same isolation, network only through the proxy), talks to it over its standard input and
+output, and removes the container after the answer. Sessions count against
+`BRAGNAN_SANDBOX_MAX_RUNS`, and are closed after two minutes without a message or fifteen minutes
+in all.
+
+Programs cannot install anything at start: `/work` is not executable and the image is read-only.
+Install the MCP servers you offer in your own runtime image, with pinned versions, and tell people
+the command to enter:
+
+```dockerfile
+FROM ghcr.io/OWNER/bragnan-sandbox-runtime:latest
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends npm python3-pip \
+    && npm install -g some-mcp-server@1.2.3 \
+    && pip install --break-system-packages --no-cache-dir other-mcp-server==4.5.6 \
+    && rm -rf /var/lib/apt/lists/* /root/.npm /root/.cache
+USER 65534:65534
+```
+
+Here the program would be `some-mcp-server` (or `other-mcp-server`), with its arguments on the
+following lines. Set `BRAGNAN_SANDBOX_IMAGE` to the new image and restart the controller. A
+server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its API's host in
+`BRAGNAN_SANDBOX_EGRESS_ALLOW`.
+
 ## Troubleshooting
 
 - **"The sandbox controller does not answer"**: `docker compose logs sandbox`. A wrong
@@ -150,6 +179,9 @@ user. Without internet access, programs cannot install anything themselves.
 - **"killed" results**: the program used more than `BRAGNAN_SANDBOX_MEMORY_MB`.
 - The controller removes its containers and run networks after every run and any leftovers
   (label `bragnan.sandbox=run`) when it starts.
+- **An MCP program "stopped before it answered"**: start it by hand from the image with the
+  same arguments (`docker run --rm -i <image> <program> <args…>`) and send it an
+  `initialize` line; its error output is never logged by Bragnan, since it may hold secrets.
 - **"This sandbox has no network access"**: `BRAGNAN_SANDBOX_INTERNET` is on for the worker but
   the controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 

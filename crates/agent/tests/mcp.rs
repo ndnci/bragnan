@@ -312,3 +312,88 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
         vec!["mcp.server.added", "mcp.tools.accepted", "mcp.server.updated"]
     );
 }
+
+#[tokio::test]
+async fn programs_run_over_stdio_in_the_sandbox() {
+    use bragnan_mcp::client::StdioTarget;
+    use bragnan_mcp::servers::NewStdio;
+    use std::collections::BTreeMap;
+
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let (sandbox, _, _) = bragnan_sandbox::testing::controller(256, None).await;
+    let command = testing::stdio_command();
+    let vars: BTreeMap<String, String> =
+        [("GREETING".to_owned(), "Bonjour-secret-greeting".to_owned())].into();
+
+    // Without a sandbox the program cannot be started.
+    let target = |sandbox| StdioTarget {
+        sandbox,
+        command: &command,
+        env: vars.clone(),
+        network: false,
+    };
+    assert_eq!(
+        client::check_stdio(target(None)).await.unwrap_err(),
+        Failure::NoSandbox
+    );
+    let (info, tools) = client::check_stdio(target(Some(&sandbox))).await.unwrap();
+    assert_eq!(info.name, "Stdio greeter");
+    let names: Vec<&str> = tools.iter().map(|t| t.name.as_str()).collect();
+    assert_eq!(names, vec!["greet", "count"]);
+
+    let server = {
+        let mut tx = db.scoped(ada).await.unwrap();
+        let s = servers::create_stdio(
+            &mut tx,
+            &env(),
+            ada,
+            NewStdio {
+                name: "Greeter",
+                command: &command,
+                env: &vars,
+                network: false,
+            },
+            &info,
+            &tools,
+        )
+        .await
+        .unwrap();
+        tx.commit().await.unwrap();
+        s
+    };
+    assert_eq!(server.transport, "stdio");
+    assert_eq!(server.env_names, vec!["GREETING".to_owned()]);
+    assert!(!server.has_token);
+    // The values are sealed: only their names are stored in clear.
+    let raw: Vec<u8> = sqlx::query_scalar("SELECT ciphertext FROM mcp_servers")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert!(!String::from_utf8_lossy(&raw).contains("Bonjour-secret-greeting"));
+
+    // Without a sandbox, the program's tools are left out of runs.
+    let base = Registry::builtin();
+    let none = mcp::registry_for(&db, ada, &base, &mcp::McpAccess::default()).await;
+    assert_eq!(none.defs().count(), base.defs().count());
+
+    let access = mcp::McpAccess {
+        sandbox: Some(sandbox),
+        ..Default::default()
+    };
+    let reg = mcp::registry_for(&db, ada, &base, &access).await;
+    assert_eq!(reg.get("mcp_greeter_greet").unwrap().def().risk, Risk::Low);
+    let job = run_job(
+        &db,
+        ada,
+        r#"Greet Grace [[tool:mcp_greeter_greet {"name":"Grace"}]]"#,
+    )
+    .await;
+    run(&db, &reg, &job).await;
+    assert_eq!(status(&db, ada, job.run_id).await, "succeeded");
+    let (step, content) = last_tool_result(&db, ada, job.run_id).await;
+    assert_eq!(step, "succeeded");
+    assert!(content.starts_with("Result from the MCP server “Greeter”"));
+    // The sealed variable reached the program.
+    assert!(content.contains("Bonjour-secret-greeting, Grace!"), "{content}");
+}
