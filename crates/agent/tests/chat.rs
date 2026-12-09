@@ -1,0 +1,461 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Talking to the assistant from Telegram and WhatsApp (C-002), end to end against PostgreSQL,
+//! the real executor with the offline model, and local stand-ins for the Telegram Bot API and the
+//! WhatsApp Cloud API that record every call.
+
+use std::sync::{Arc, Mutex};
+
+use axum::{Json, Router, extract::State, http::Uri};
+use bragnan_agent::chat;
+use bragnan_agent::executor::execute;
+use bragnan_agent::runs::{self, RunJob};
+use bragnan_agent::tools::Registry;
+use bragnan_channels::links;
+use bragnan_channels::{Channel, Clients, Inbound};
+use bragnan_core::config::{Mode, TelegramConfig, WhatsAppConfig};
+use bragnan_core::redact::Secret;
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use serde_json::{Value, json};
+use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+mod common;
+use common::{env, seed};
+
+const TOKEN: &str = "4242:test-bot-token";
+const PHONE_ID: &str = "1055";
+
+type Calls = Arc<Mutex<Vec<(String, Value)>>>;
+
+/// Records `(method or path, body)` and answers like the real APIs.
+async fn fake(State(calls): State<Calls>, uri: Uri, Json(body): Json<Value>) -> Json<Value> {
+    let path = uri.path().to_owned();
+    let n = {
+        let mut c = calls.lock().unwrap();
+        c.push((path.rsplit('/').next().unwrap_or_default().to_owned(), body));
+        c.len()
+    };
+    if path.ends_with("/messages") {
+        return Json(json!({ "messages": [{ "id": format!("wamid.{n}") }] }));
+    }
+    let result = match path.rsplit('/').next() {
+        Some("getMe") => json!({ "username": "nova_test_bot" }),
+        Some("sendMessage") => json!({ "message_id": 500 + n }),
+        _ => json!(true),
+    };
+    Json(json!({ "ok": true, "result": result }))
+}
+
+async fn server() -> (String, Calls) {
+    let calls: Calls = Arc::default();
+    let app = Router::new().fallback(fake).with_state(calls.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    (format!("http://{addr}"), calls)
+}
+
+fn clients(base: &str) -> Clients {
+    Clients::from_config(
+        Some(&TelegramConfig {
+            token: Secret::new(TOKEN.into()),
+            webhook_secret: None,
+            api_url: base.into(),
+        }),
+        Some(&WhatsAppConfig {
+            phone_number_id: PHONE_ID.into(),
+            access_token: Secret::new("wa-token".into()),
+            app_secret: Secret::new("wa-app-secret".into()),
+            verify_token: Secret::new("wa-verify".into()),
+            number: Some("15550001111".into()),
+            template: Some(("bragnan_notice".into(), "en".into())),
+            api_url: base.into(),
+        }),
+    )
+    .unwrap()
+}
+
+fn sent(calls: &Calls, method: &str) -> Vec<Value> {
+    calls
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|(m, _)| m == method)
+        .map(|(_, b)| b.clone())
+        .collect()
+}
+
+fn texts(calls: &Calls) -> Vec<String> {
+    let mut out: Vec<String> = sent(calls, "sendMessage")
+        .into_iter()
+        .map(|b| b["text"].as_str().unwrap().to_owned())
+        .collect();
+    out.extend(sent(calls, "messages").into_iter().map(|b| {
+        b["text"]["body"]
+            .as_str()
+            .or(b["interactive"]["body"]["text"].as_str())
+            .unwrap_or_default()
+            .to_owned()
+    }));
+    out
+}
+
+fn text(id: u32, from: &str, text: &str) -> Inbound {
+    Inbound::Text {
+        update_id: id.to_string(),
+        from: from.into(),
+        name: "Ada".into(),
+        text: text.into(),
+    }
+}
+
+async fn code(db: &Db, scope: Scope, channel: Channel) -> String {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let (code, _) = links::create_code(&mut tx, scope, channel).await.unwrap();
+    tx.commit().await.unwrap();
+    code
+}
+
+async fn run_once(db: &Db, scope: Scope, run_id: Uuid) {
+    execute(
+        db,
+        &env(),
+        Mode::Test,
+        &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Test,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
+        &RunJob {
+            run_id,
+            tenant_id: scope.tenant_id,
+            user_id: scope.user_id,
+        },
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
+}
+
+async fn chat_run(db: &Db) -> Uuid {
+    sqlx::query_scalar("SELECT run_id FROM chat_runs ORDER BY created_at DESC LIMIT 1")
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+async fn status(db: &Db, scope: Scope, run: Uuid) -> String {
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::get(&mut tx, run).await.unwrap().status
+}
+
+async fn agent_name(db: &Db, scope: Scope) -> String {
+    let mut tx = db.scoped(scope).await.unwrap();
+    sqlx::query_scalar("SELECT name FROM agents LIMIT 1")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn telegram_link_talk_and_approve_from_the_chat() {
+    let db = fresh_db().await;
+    let (base, calls) = server().await;
+    let cl = clients(&base);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
+
+    // An unknown chat only gets instructions, and starts nothing.
+    chat::handle(&db, &cl, Channel::Telegram, text(1, "777", "hello"))
+        .await
+        .unwrap();
+    assert!(texts(&calls)[0].contains("not linked"));
+    let runs: i64 = sqlx::query_scalar("SELECT count(*) FROM runs")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(runs, 0);
+
+    // A wrong code, then the right one (as sent by the t.me link).
+    chat::handle(&db, &cl, Channel::Telegram, text(2, "777", "/start ZZZZ2345"))
+        .await
+        .unwrap();
+    assert!(texts(&calls)[1].contains("not valid"));
+    let c = code(&db, ada, Channel::Telegram).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        text(3, "777", &format!("/start {c}")),
+    )
+    .await
+    .unwrap();
+    assert!(texts(&calls)[2].contains("now linked"));
+    let mut tx = db.scoped(ada).await.unwrap();
+    let mine = links::list(&mut tx).await.unwrap();
+    drop(tx);
+    assert_eq!(
+        (
+            mine.len(),
+            mine[0].external_id.as_str(),
+            mine[0].display_name.as_str()
+        ),
+        (1, "777", "Ada")
+    );
+    // A code works once.
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        text(4, "778", &format!("/start {c}")),
+    )
+    .await
+    .unwrap();
+    assert!(texts(&calls)[3].contains("not valid"));
+    // Bob cannot see Ada's link.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert!(links::list(&mut tx).await.unwrap().is_empty());
+    drop(tx);
+
+    // A message starts a run, with "typing…" shown.
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        text(
+            5,
+            "777",
+            r#"Call yourself Orion [[tool:rename_agent {"name":"Orion"}]]"#,
+        ),
+    )
+    .await
+    .unwrap();
+    assert_eq!(sent(&calls, "sendChatAction").len(), 1);
+    let run = chat_run(&db).await;
+    // The same update again (a retried webhook) is ignored.
+    chat::handle(&db, &cl, Channel::Telegram, text(5, "777", "again"))
+        .await
+        .unwrap();
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM chat_runs")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(count, 1);
+
+    // The run waits for approval: the chat gets Allow / Deny buttons, once.
+    run_once(&db, ada, run).await;
+    assert_eq!(status(&db, ada, run).await, "waiting_user");
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 0);
+    let ask = sent(&calls, "sendMessage").pop().unwrap();
+    assert!(ask["text"].as_str().unwrap().contains("Orion"));
+    let row = &ask["reply_markup"]["inline_keyboard"][0];
+    assert_eq!(
+        (row[0]["text"].as_str(), row[1]["text"].as_str()),
+        (Some("Allow"), Some("Deny"))
+    );
+    let allow = row[0]["callback_data"].as_str().unwrap().to_owned();
+    let message_ref: String = sqlx::query_scalar("SELECT message_ref FROM chat_prompts")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+
+    // Someone else's chat pressing a forged button changes nothing.
+    let b = code(&db, bob, Channel::Telegram).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        text(6, "888", &format!("/start {b}")),
+    )
+    .await
+    .unwrap();
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        Inbound::Button {
+            update_id: "7".into(),
+            from: "888".into(),
+            data: allow.clone(),
+            callback_id: Some("cb-bob".into()),
+            message_ref: None,
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(status(&db, ada, run).await, "waiting_user");
+    let answered = sent(&calls, "answerCallbackQuery");
+    assert_ne!(answered[0]["text"].as_str(), Some("Allowed."));
+
+    // Ada presses Allow: decided, the message loses its buttons, the run goes on.
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        Inbound::Button {
+            update_id: "8".into(),
+            from: "777".into(),
+            data: allow,
+            callback_id: Some("cb-ada".into()),
+            message_ref: Some(message_ref.clone()),
+        },
+    )
+    .await
+    .unwrap();
+    assert_eq!(sent(&calls, "answerCallbackQuery")[1]["text"], "Allowed.");
+    let edit = sent(&calls, "editMessageText").pop().unwrap();
+    assert_eq!(edit["message_id"].to_string(), message_ref);
+    assert!(edit["text"].as_str().unwrap().starts_with("✅ Allowed:"));
+    assert_eq!(status(&db, ada, run).await, "queued");
+    run_once(&db, ada, run).await;
+    assert_eq!(status(&db, ada, run).await, "succeeded");
+    assert_eq!(agent_name(&db, ada).await, "Orion");
+
+    // The answer goes back to the chat, once.
+    let before = sent(&calls, "sendMessage").len();
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 0);
+    let answer = sent(&calls, "sendMessage").pop().unwrap();
+    assert_eq!(sent(&calls, "sendMessage").len(), before + 1);
+    assert_eq!(answer["chat_id"], "777");
+    assert!(!answer["text"].as_str().unwrap().is_empty());
+
+    // With approvals from the chat turned off, a request only points to the app.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let id = links::list(&mut tx).await.unwrap()[0].id;
+    links::set_approvals(&mut tx, id, false).await.unwrap();
+    tx.commit().await.unwrap();
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Telegram,
+        text(
+            9,
+            "777",
+            r#"Call yourself Vega [[tool:rename_agent {"name":"Vega"}]]"#,
+        ),
+    )
+    .await
+    .unwrap();
+    let run = chat_run(&db).await;
+    run_once(&db, ada, run).await;
+    chat::relay(&db, &cl).await.unwrap();
+    let ask = sent(&calls, "sendMessage").pop().unwrap();
+    assert!(ask["text"].as_str().unwrap().contains("in the Bragnan app"));
+    assert!(ask.get("reply_markup").is_none());
+
+    // /stop unlinks; the chat is a stranger again.
+    chat::handle(&db, &cl, Channel::Telegram, text(10, "777", "/stop"))
+        .await
+        .unwrap();
+    assert!(texts(&calls).last().unwrap().contains("no longer linked"));
+    chat::handle(&db, &cl, Channel::Telegram, text(11, "777", "hello?"))
+        .await
+        .unwrap();
+    assert!(texts(&calls).last().unwrap().contains("not linked"));
+    let audit: Vec<String> =
+        sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'chat.%' ORDER BY created_at")
+            .fetch_all(db.system())
+            .await
+            .unwrap();
+    assert_eq!(audit, vec!["chat.linked", "chat.linked", "chat.unlinked"]);
+}
+
+#[tokio::test]
+async fn whatsapp_link_answer_and_the_24_hour_window() {
+    let db = fresh_db().await;
+    let (base, calls) = server().await;
+    let cl = clients(&base);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+
+    let c = code(&db, ada, Channel::Whatsapp).await;
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Whatsapp,
+        text(1, "33612345678", &format!("link {c}")),
+    )
+    .await
+    .unwrap();
+    assert!(texts(&calls)[0].contains("now linked"));
+
+    // A photo: text only here.
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Whatsapp,
+        Inbound::Other {
+            update_id: "wamid.photo".into(),
+            from: "33612345678".into(),
+        },
+    )
+    .await
+    .unwrap();
+    assert!(texts(&calls)[1].contains("text messages"));
+
+    chat::handle(
+        &db,
+        &cl,
+        Channel::Whatsapp,
+        text(2, "33612345678", "What can you do?"),
+    )
+    .await
+    .unwrap();
+    let run = chat_run(&db).await;
+    run_once(&db, ada, run).await;
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    let answer = sent(&calls, "messages").pop().unwrap();
+    assert_eq!(
+        (answer["to"].as_str(), answer["type"].as_str()),
+        (Some("33612345678"), Some("text"))
+    );
+    assert!(
+        answer["text"]["body"]
+            .as_str()
+            .unwrap()
+            .starts_with("Offline test model")
+    );
+
+    // Outside the 24-hour window, no free-form message is sent (and none is retried).
+    chat::handle(&db, &cl, Channel::Whatsapp, text(3, "33612345678", "And now?"))
+        .await
+        .unwrap();
+    let run = chat_run(&db).await;
+    run_once(&db, ada, run).await;
+    sqlx::query("UPDATE chat_links SET last_inbound_at = now() - interval '25 hours'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let before = sent(&calls, "messages").len();
+    assert_eq!(chat::relay(&db, &cl).await.unwrap(), 0);
+    assert_eq!(sent(&calls, "messages").len(), before);
+    let replied: i64 = sqlx::query_scalar("SELECT count(*) FROM chat_runs WHERE replied_at IS NULL")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(replied, 0);
+
+    // A linked person's one-word message that looks like a code is a message, not a code.
+    chat::handle(&db, &cl, Channel::Whatsapp, text(5, "33612345678", "strength"))
+        .await
+        .unwrap();
+    let words: Vec<String> =
+        sqlx::query_scalar("SELECT content FROM messages WHERE role = 'user' ORDER BY created_at")
+            .fetch_all(db.system())
+            .await
+            .unwrap();
+    assert_eq!(words.last().map(String::as_str), Some("strength"));
+
+    // STOP from WhatsApp unlinks.
+    chat::handle(&db, &cl, Channel::Whatsapp, text(4, "33612345678", "STOP"))
+        .await
+        .unwrap();
+    assert!(
+        links::find(&db, Channel::Whatsapp, "33612345678")
+            .await
+            .unwrap()
+            .is_none()
+    );
+}

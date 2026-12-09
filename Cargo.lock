@@ -471,6 +471,7 @@ dependencies = [
  "base64 0.22.1",
  "bragnan-apps",
  "bragnan-automations",
+ "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
  "bragnan-files",
@@ -514,6 +515,7 @@ dependencies = [
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",
+ "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
  "bragnan-files",
@@ -603,6 +605,26 @@ dependencies = [
  "utoipa",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-channels"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -801,6 +823,7 @@ dependencies = [
  "aws-lc-rs",
  "axum",
  "base64 0.22.1",
+ "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -932,6 +955,7 @@ dependencies = [
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",
+ "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
  "bragnan-files",

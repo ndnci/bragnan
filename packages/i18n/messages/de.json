@@ -171,7 +171,8 @@
       "instance": "Instanz",
       "locations": "Dateispeicher",
       "updates": "Updates",
-      "email": "E-Mail"
+      "email": "E-Mail",
+      "chats": "Chats"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -1016,7 +1017,10 @@
       "emailUnavailable": "E-Mail ist auf diesem Server nicht eingerichtet.",
       "kind": "Benachrichtigung",
       "pushShort": "Push",
-      "emailShort": "E-Mail"
+      "emailShort": "E-Mail",
+      "chat": "Chat-Apps",
+      "chatHint": "Deine verknüpften Telegram- und WhatsApp-Chats.",
+      "chatShort": "Chat"
     },
     "quiet": {
       "title": "Ruhezeiten",
@@ -2556,5 +2560,32 @@
         "not_authenticated": "Absender nicht authentifiziert"
       }
     }
+  },
+  "chats": {
+    "title": "Chat-Apps",
+    "intro": "Sprich mit deinem Assistenten über Telegram oder WhatsApp, mit denselben Berechtigungen wie in der App. Auch Benachrichtigungen können dich dort erreichen.",
+    "none": "Auf diesem Server ist keine Chat-App eingerichtet. Eine Administratorin oder ein Administrator kann einen Telegram-Bot oder eine WhatsApp-Nummer hinzufügen.",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "notLinked": "Nicht verknüpft",
+    "linked": "Verknüpft mit {name}, {date}",
+    "link": "Verknüpfen",
+    "newCode": "Neuer Code",
+    "remove": "Trennen",
+    "removeConfirm": "{channel} trennen? Du kannst es später wieder verknüpfen.",
+    "removed": "Chat getrennt.",
+    "approvals": "Freigabeanfragen hier beantworten",
+    "approvalsHint": "Schaltflächen Erlauben und Ablehnen unter jeder Anfrage. Wenn aus, verweisen Anfragen nur auf die App.",
+    "stopHint": "Du kannst auch /stop im Chat senden, um ihn zu trennen.",
+    "whatsappNote": "WhatsApp erlaubt deinem Assistenten nur, innerhalb von 24 Stunden nach deiner letzten Nachricht zu schreiben. Sende STOP zum Trennen.",
+    "codeLabel": "Verknüpfungscode",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "sendTelegram": "Sende /start {code} an @{bot} auf Telegram.",
+    "sendTelegramNoBot": "Sende /start {code} an den Bot dieses Servers auf Telegram.",
+    "sendWhatsapp": "Sende link {code} an +{number} auf WhatsApp.",
+    "sendWhatsappNoNumber": "Sende link {code} an die WhatsApp-Nummer dieses Servers.",
+    "expires": "Der Code funktioniert einmal, bis {time}.",
+    "open": "{channel} öffnen"
   }
 }

@@ -1,0 +1,67 @@
+# Chat apps: Telegram and WhatsApp
+
+People can talk to their assistant from Telegram or WhatsApp, answer its approval requests there
+and get notifications there. Each person links their own chat in Your account → Chats with a
+one-time code. Design: ADR-0022.
+
+Set the variables below in the environment of **both the API and the worker**. Prefer the `_FILE`
+form for secrets (a file mounted under `secrets/`).
+
+## Telegram
+
+1. In Telegram, talk to **@BotFather**, send `/newbot` and choose a name and a user name. BotFather
+   gives you a token like `123456789:AA…`.
+2. Set it:
+
+   | Variable | Meaning |
+   | --- | --- |
+   | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE` | File holding the token. Or `BRAGNAN_TELEGRAM_BOT_TOKEN`. |
+   | `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE` | Optional. Turns on webhook delivery (16 to 256 characters: letters, digits, `_`, `-`). Or `BRAGNAN_TELEGRAM_WEBHOOK_SECRET`. |
+   | `BRAGNAN_TELEGRAM_API_URL` | Optional. Bot API base URL; `https://api.telegram.org` by default. |
+
+3. Restart the worker and the API.
+
+**Polling or webhook.** Without a webhook secret, the worker asks Telegram for new messages (long
+polling). This needs no inbound connection, so it works on a home server behind NAT. With a
+secret, the worker registers `BRAGNAN_PUBLIC_URL/api/v1/channels/telegram/webhook` with Telegram
+and messages arrive there; the public URL must be reachable from the internet over HTTPS. Removing
+the secret switches back to polling at the next start.
+
+Only private chats are handled. Groups the bot is added to are ignored.
+
+## WhatsApp (Cloud API)
+
+WhatsApp needs a Meta business account and an app with the WhatsApp product.
+
+1. In Meta's developer dashboard, add WhatsApp to your app and a phone number. Note its **phone
+   number ID** (not the number itself).
+2. Create a **system user** access token with the `whatsapp_business_messaging` permission, and
+   copy the **app secret** (App settings → Basic).
+3. Choose a **verify token**, any random string.
+4. Set:
+
+   | Variable | Meaning |
+   | --- | --- |
+   | `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` | The phone number ID (digits). Turns WhatsApp on. |
+   | `BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE` | The access token. Or `BRAGNAN_WHATSAPP_ACCESS_TOKEN`. |
+   | `BRAGNAN_WHATSAPP_APP_SECRET_FILE` | The app secret, to check webhook signatures. Or `BRAGNAN_WHATSAPP_APP_SECRET`. |
+   | `BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE` | The verify token you chose. Or `BRAGNAN_WHATSAPP_VERIFY_TOKEN`. |
+   | `BRAGNAN_WHATSAPP_NUMBER` | Optional. The number people write to, digits with country code; used for `wa.me` links. |
+   | `BRAGNAN_WHATSAPP_TEMPLATE` | Optional. `name:language` of an approved template with one body parameter, for notifications outside the 24-hour window. |
+   | `BRAGNAN_WHATSAPP_API_URL` | Optional. Graph API base URL; `https://graph.facebook.com/v23.0` by default. |
+
+5. Restart the API, then in the dashboard set the webhook callback URL to
+   `BRAGNAN_PUBLIC_URL/api/v1/channels/whatsapp/webhook` with your verify token, and subscribe to
+   the `messages` field.
+
+**The 24-hour window.** WhatsApp lets a business send free-form messages only within 24 hours of
+the person's last message. Answers and approval requests are sent only within it: a run that
+ends later stays visible in the app. Notifications outside it use the template when one is set, and are skipped otherwise.
+
+## Checking
+
+- Your account → Chats shows the apps this instance has. *Link* makes a code and a link that opens
+  the chat with the code ready to send.
+- The worker logs a line when an app refuses a message (`chat answer not sent`, `chat
+  notification refused`: the bot was blocked, a template is missing). Tokens never appear in logs.
+- Notification outcomes for chats are in `notification_deliveries` with channel `chat`.

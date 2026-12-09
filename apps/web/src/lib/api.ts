@@ -2344,3 +2344,45 @@ export function useMailCommands(id: string | null) {
     queryFn: () => unwrap(api.GET("/api/v1/mail/accounts/{id}/commands", { params: { path: { id: id! } } })),
   });
 }
+
+// Telegram and WhatsApp (C-002)
+
+export type Chats = Schemas["Chats"];
+export type ChatLink = Schemas["ChatLink"];
+export type ChatCode = Schemas["ChatCode"];
+
+const chatsKey = ["chats"] as const;
+
+/** `waiting`: a link code is shown, so the link made from the chat appears without a reload. */
+export function useChats(waiting = false) {
+  return useQuery({
+    queryKey: chatsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/chats")),
+    refetchInterval: waiting ? 3000 : false,
+  });
+}
+
+function useChatsMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: chatsKey }) });
+}
+
+export function useCreateChatCode() {
+  return useChatsMutation((channel: "telegram" | "whatsapp") =>
+    unwrap(api.POST("/api/v1/chats/codes", { body: { channel } })),
+  );
+}
+
+export function useUpdateChatLink() {
+  return useChatsMutation((b: { id: string; approvals: boolean }) =>
+    unwrap(
+      api.PATCH("/api/v1/chats/{id}", { params: { path: { id: b.id } }, body: { approvals: b.approvals } }),
+    ),
+  );
+}
+
+export function useDeleteChatLink() {
+  return useChatsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/chats/{id}", { params: { path: { id } } })),
+  );
+}

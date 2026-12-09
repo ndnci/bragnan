@@ -2825,6 +2825,332 @@
         }
       }
     },
+    "/api/v1/channels/telegram/webhook": {
+      "post": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Called by Telegram with one update; requires the configured secret token.",
+        "operationId": "telegramWebhook",
+        "parameters": [
+          {
+            "name": "X-Telegram-Bot-Api-Secret-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "A Telegram Update",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/channels/whatsapp/webhook": {
+      "get": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Meta's webhook verification: echoes the challenge when the verify token matches.",
+        "operationId": "verifyWhatsAppWebhook",
+        "parameters": [
+          {
+            "name": "hub.mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "hub.verify_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "hub.challenge",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chats"
+        ],
+        "summary": "Called by Meta with messages; the body must be signed with the app secret.",
+        "operationId": "whatsAppWebhook",
+        "parameters": [
+          {
+            "name": "X-Hub-Signature-256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "A WhatsApp Business webhook notification",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats": {
+      "get": {
+        "tags": [
+          "chats"
+        ],
+        "operationId": "listChats",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Chats"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats/codes": {
+      "post": {
+        "tags": [
+          "chats"
+        ],
+        "operationId": "createChatCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewChatCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCode"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chats/{id}": {
+      "delete": {
+        "tags": [
+          "chats"
+        ],
+        "operationId": "deleteChatLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "chats"
+        ],
+        "operationId": "updateChatLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatLinkUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/conversations": {
       "get": {
         "tags": [
@@ -14019,9 +14345,14 @@
         "type": "object",
         "required": [
           "email",
-          "push"
+          "push",
+          "chat"
         ],
         "properties": {
+          "chat": {
+            "type": "boolean",
+            "description": "The instance has a Telegram bot or a WhatsApp number (the person may not have linked one)."
+          },
           "email": {
             "type": "boolean",
             "description": "The instance can send email (SMTP is configured)."
@@ -14029,6 +14360,109 @@
           "push": {
             "type": "boolean",
             "description": "Web Push can be used (always, given a browser that supports it)."
+          }
+        }
+      },
+      "ChatCode": {
+        "type": "object",
+        "required": [
+          "code",
+          "expires_at"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Send it from the chat (Telegram: `/start CODE`; WhatsApp: `link CODE`). Used once."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opens the chat with the code ready to send, when the bot name or number is known."
+          }
+        }
+      },
+      "ChatLink": {
+        "type": "object",
+        "required": [
+          "id",
+          "channel",
+          "display_name",
+          "approvals",
+          "created_at"
+        ],
+        "properties": {
+          "approvals": {
+            "type": "boolean",
+            "description": "Approval requests of runs started there come with Allow / Deny buttons."
+          },
+          "channel": {
+            "type": "string",
+            "description": "`telegram` or `whatsapp`."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The name the chat app gave (Telegram user name, WhatsApp profile name)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ChatLinkUpdate": {
+        "type": "object",
+        "required": [
+          "approvals"
+        ],
+        "properties": {
+          "approvals": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Chats": {
+        "type": "object",
+        "required": [
+          "links"
+        ],
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatLink"
+            }
+          },
+          "telegram": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TelegramInfo",
+                "description": "Present when this instance has a Telegram bot."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "whatsapp": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WhatsAppInfo",
+                "description": "Present when this instance has a WhatsApp number."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -17628,6 +18062,18 @@
           }
         }
       },
+      "NewChatCode": {
+        "type": "object",
+        "required": [
+          "channel"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "`telegram` or `whatsapp`."
+          }
+        }
+      },
       "NewDevicePairing": {
         "type": "object",
         "required": [
@@ -17929,6 +18375,12 @@
         "type": "object",
         "description": "Overrides for one kind; a missing value means \"on\".",
         "properties": {
+          "chat": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "email": {
             "type": [
               "boolean",
@@ -17953,6 +18405,10 @@
           "digest_hour"
         ],
         "properties": {
+          "chat_enabled": {
+            "type": "boolean",
+            "description": "Linked chats (Telegram, WhatsApp), when the person has any."
+          },
           "digest_enabled": {
             "type": "boolean",
             "description": "Normal notifications go to one email a day instead of one email each."
@@ -21230,6 +21686,18 @@
           }
         }
       },
+      "TelegramInfo": {
+        "type": "object",
+        "properties": {
+          "bot": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The bot's user name, when Telegram answered."
+          }
+        }
+      },
       "TestSent": {
         "type": "object",
         "properties": {
@@ -22455,6 +22923,18 @@
           }
         }
       },
+      "WhatsAppInfo": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The business number (digits), when the administrator gave it."
+          }
+        }
+      },
       "WorkspaceDto": {
         "type": "object",
         "required": [
@@ -22596,6 +23076,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "chats",
+      "description": "Telegram and WhatsApp: linking chats, and the webhooks those services call"
     },
     {
       "name": "mail",

@@ -94,6 +94,20 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/mail/accounts/{id}/test", post(routes::mail::test))
         .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
+        .route("/chats", get(routes::chats::list))
+        .route("/chats/codes", post(routes::chats::create_code))
+        .route(
+            "/chats/{id}",
+            axum::routing::patch(routes::chats::update).delete(routes::chats::delete),
+        )
+        .route(
+            "/channels/telegram/webhook",
+            post(routes::chats::telegram_webhook),
+        )
+        .route(
+            "/channels/whatsapp/webhook",
+            get(routes::chats::whatsapp_verify).post(routes::chats::whatsapp_webhook),
+        )
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),

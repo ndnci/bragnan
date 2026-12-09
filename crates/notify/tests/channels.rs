@@ -459,3 +459,113 @@ async fn birthdays_are_announced_once_on_the_day_and_a_week_before() {
         ]
     );
 }
+
+type ChatCalls = Arc<Mutex<Vec<(String, serde_json::Value)>>>;
+
+/// Stands in for the Telegram Bot API and the WhatsApp Cloud API.
+async fn chat_api(
+    State(calls): State<ChatCalls>,
+    uri: axum::http::Uri,
+    axum::Json(body): axum::Json<serde_json::Value>,
+) -> axum::Json<serde_json::Value> {
+    let last = uri.path().rsplit('/').next().unwrap_or_default().to_owned();
+    calls.lock().unwrap().push((last.clone(), body));
+    axum::Json(match last.as_str() {
+        "messages" => json!({ "messages": [{ "id": "wamid.1" }] }),
+        _ => json!({ "ok": true, "result": { "message_id": 7 } }),
+    })
+}
+
+async fn link_chat(db: &Db, scope: Scope, channel: &str, external_id: &str, last_inbound_hours: i64) {
+    sqlx::query(
+        "INSERT INTO chat_links (id, tenant_id, user_id, channel, external_id, display_name, last_inbound_at)
+         VALUES ($1, $2, $3, $4, $5, 'A', now() - make_interval(hours => $6::int))",
+    )
+    .bind(Uuid::now_v7())
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(channel)
+    .bind(external_id)
+    .bind(last_inbound_hours as i32)
+    .execute(db.system())
+    .await
+    .unwrap();
+}
+
+#[tokio::test]
+async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
+    use bragnan_core::config::{TelegramConfig, WhatsAppConfig};
+    use bragnan_core::redact::Secret;
+
+    let db = fresh_db().await;
+    let pool = db.system();
+    let calls: ChatCalls = Arc::default();
+    let app = Router::new().fallback(chat_api).with_state(calls.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let chats = bragnan_channels::Clients::from_config(
+        Some(&TelegramConfig {
+            token: Secret::new("4242:test-bot-token".into()),
+            webhook_secret: None,
+            api_url: base.clone(),
+        }),
+        Some(&WhatsAppConfig {
+            phone_number_id: "1055".into(),
+            access_token: Secret::new("wa-token".into()),
+            app_secret: Secret::new("wa-app-secret".into()),
+            verify_token: Secret::new("wa-verify".into()),
+            number: None,
+            template: Some(("bragnan_notice".into(), "en".into())),
+            api_url: base,
+        }),
+    )
+    .unwrap();
+    let ch = channels(Arc::new(Recorder::default()), "mailto:ops@example.test").with_chats(chats);
+    let a = user(&db, "en").await;
+    link_chat(&db, a, "telegram", "777", 0).await;
+    // Last wrote two days ago: outside WhatsApp's 24-hour window.
+    link_chat(&db, a, "whatsapp", "33612345678", 48).await;
+
+    let noon = datetime!(2027-07-01 10:00 UTC);
+    let n = note_at(&db, a, "Call mum", Priority::Normal, None, noon).await;
+    deliver::dispatch(pool, &ch, noon).await.unwrap();
+    assert_eq!(deliver::send_due(pool, &ch, noon).await.unwrap().sent, 1);
+    assert_eq!(statuses(&db, n).await, vec![("chat".into(), "sent".into(), None)]);
+    {
+        let c = calls.lock().unwrap();
+        assert_eq!(c.len(), 2);
+        let tg = &c.iter().find(|(m, _)| m == "sendMessage").unwrap().1;
+        assert_eq!(tg["chat_id"], "777");
+        let t = tg["text"].as_str().unwrap();
+        assert!(
+            t.starts_with("Call mum\n\nDue today\n\nhttps://b.example/?task="),
+            "{t}"
+        );
+        let wa = &c.iter().find(|(m, _)| m == "messages").unwrap().1;
+        assert_eq!(
+            (wa["type"].as_str(), wa["template"]["name"].as_str()),
+            (Some("template"), Some("bragnan_notice"))
+        );
+        assert_eq!(
+            wa["template"]["components"][0]["parameters"][0]["text"],
+            "Call mum"
+        );
+    }
+
+    // Turned off: the inbox only.
+    save(
+        &db,
+        a,
+        Settings {
+            chat_enabled: false,
+            ..Settings::default()
+        },
+    )
+    .await;
+    let n = note_at(&db, a, "Water the plants", Priority::Normal, None, noon).await;
+    deliver::dispatch(pool, &ch, noon).await.unwrap();
+    deliver::send_due(pool, &ch, noon).await.unwrap();
+    assert!(statuses(&db, n).await.is_empty());
+    assert_eq!(calls.lock().unwrap().len(), 2);
+}

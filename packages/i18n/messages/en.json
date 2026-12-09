@@ -171,7 +171,8 @@
       "instance": "Instance",
       "locations": "File storage",
       "updates": "Updates",
-      "email": "Email"
+      "email": "Email",
+      "chats": "Chats"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -1016,7 +1017,10 @@
       "emailUnavailable": "Email is not set up on this server.",
       "kind": "Notification",
       "pushShort": "Push",
-      "emailShort": "Email"
+      "emailShort": "Email",
+      "chat": "Chat apps",
+      "chatHint": "Your linked Telegram and WhatsApp chats.",
+      "chatShort": "Chat"
     },
     "quiet": {
       "title": "Quiet hours",
@@ -2556,5 +2560,32 @@
         "not_authenticated": "sender not authenticated"
       }
     }
+  },
+  "chats": {
+    "title": "Chat apps",
+    "intro": "Talk to your assistant from Telegram or WhatsApp, with the same permissions as in the app. Notifications can reach you there too.",
+    "none": "No chat app is set up on this server. An administrator can add a Telegram bot or a WhatsApp number.",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "notLinked": "Not linked",
+    "linked": "Linked to {name}, {date}",
+    "link": "Link",
+    "newCode": "New code",
+    "remove": "Unlink",
+    "removeConfirm": "Unlink {channel}? You can link it again later.",
+    "removed": "Chat unlinked.",
+    "approvals": "Answer approval requests here",
+    "approvalsHint": "Allow and Deny buttons under each request. When off, requests only point to the app.",
+    "stopHint": "You can also send /stop in the chat to unlink it.",
+    "whatsappNote": "WhatsApp only lets your assistant write within 24 hours of your last message there. Send STOP to unlink.",
+    "codeLabel": "Link code",
+    "copy": "Copy",
+    "copied": "Copied",
+    "sendTelegram": "Send /start {code} to @{bot} on Telegram.",
+    "sendTelegramNoBot": "Send /start {code} to this server's bot on Telegram.",
+    "sendWhatsapp": "Send link {code} to +{number} on WhatsApp.",
+    "sendWhatsappNoNumber": "Send link {code} to this server's WhatsApp number.",
+    "expires": "The code works once, until {time}.",
+    "open": "Open {channel}"
   }
 }

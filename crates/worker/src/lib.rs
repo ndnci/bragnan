@@ -1,6 +1,7 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
 pub mod automation_jobs;
+pub mod chat_jobs;
 pub mod file_jobs;
 pub mod mail_jobs;
 pub mod maintenance;

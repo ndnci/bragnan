@@ -38,6 +38,7 @@ export function NotificationsSettings() {
         key={JSON.stringify(view.data.settings)}
         initial={view.data.settings}
         emailAvailable={view.data.available.email}
+        chatAvailable={view.data.available.chat}
       />
     </div>
   );
@@ -190,12 +191,16 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
   );
 }
 
+type ChannelKey = "email" | "push" | "chat";
+
 function ChannelsForm({
   initial,
   emailAvailable,
+  chatAvailable,
 }: {
   initial: NotificationSettings;
   emailAvailable: boolean;
+  chatAvailable: boolean;
 }) {
   const t = useTranslations("notificationSettings");
   const tc = useTranslations("common");
@@ -205,14 +210,17 @@ function ChannelsForm({
   const [s, setS] = useState<NotificationSettings>(initial);
   const quiet = s.quiet_start != null && s.quiet_end != null;
   const set = (patch: Partial<NotificationSettings>) => setS((v) => ({ ...v, ...patch }));
-  const kindOn = (kind: string, channel: "email" | "push") => s.kinds?.[kind]?.[channel] !== false;
-  const setKind = (kind: string, channel: "email" | "push", on: boolean) =>
+  const columns: ChannelKey[] = chatAvailable ? ["push", "email", "chat"] : ["push", "email"];
+  const channelOn = { push: s.push_enabled, email: s.email_enabled, chat: s.chat_enabled ?? true };
+  const kindOn = (kind: string, channel: ChannelKey) => s.kinds?.[kind]?.[channel] !== false;
+  const setKind = (kind: string, channel: ChannelKey, on: boolean) =>
     setS((v) => {
       const kinds = { ...(v.kinds ?? {}) };
       const entry = { ...(kinds[kind] ?? {}) };
       if (on) delete entry[channel];
       else entry[channel] = false;
-      if (entry.email === undefined && entry.push === undefined) delete kinds[kind];
+      if (entry.email === undefined && entry.push === undefined && entry.chat === undefined)
+        delete kinds[kind];
       else kinds[kind] = entry;
       return { ...v, kinds };
     });
@@ -236,27 +244,39 @@ function ChannelsForm({
             checked={s.email_enabled}
             onChange={(e) => set({ email_enabled: e.currentTarget.checked })}
           />
+          {chatAvailable && (
+            <Switch
+              color="accent"
+              label={t("channels.chat")}
+              description={t("channels.chatHint")}
+              checked={channelOn.chat}
+              onChange={(e) => set({ chat_enabled: e.currentTarget.checked })}
+            />
+          )}
         </div>
         <Table verticalSpacing={6} horizontalSpacing="sm" className="text-sm">
           <Table.Thead>
             <Table.Tr>
               <Table.Th>{t("channels.kind")}</Table.Th>
-              <Table.Th className="w-24 text-center">{t("channels.pushShort")}</Table.Th>
-              <Table.Th className="w-24 text-center">{t("channels.emailShort")}</Table.Th>
+              {columns.map((c) => (
+                <Table.Th key={c} className="w-24 text-center">
+                  {t(`channels.${c}Short`)}
+                </Table.Th>
+              ))}
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
             {KINDS.map((k) => (
               <Table.Tr key={k}>
                 <Table.Td>{tk(k)}</Table.Td>
-                {(["push", "email"] as const).map((c) => (
+                {columns.map((c) => (
                   <Table.Td key={c}>
                     <div className="flex justify-center">
                       <Switch
                         size="xs"
                         color="accent"
                         aria-label={`${tk(k)} · ${t(`channels.${c}Short`)}`}
-                        disabled={c === "push" ? !s.push_enabled : !s.email_enabled}
+                        disabled={!channelOn[c]}
                         checked={kindOn(k, c)}
                         onChange={(e) => setKind(k, c, e.currentTarget.checked)}
                       />

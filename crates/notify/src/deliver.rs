@@ -35,6 +35,7 @@ const STALE_AFTER: Duration = Duration::hours(12);
 const GROUP_WINDOW: Duration = Duration::minutes(15);
 const MAX_PER_HOUR_EMAIL: i64 = 10;
 const MAX_PER_HOUR_PUSH: i64 = 30;
+const MAX_PER_HOUR_CHAT: i64 = 30;
 const MAX_ATTEMPTS: i32 = 4;
 const BATCH: i64 = 100;
 
@@ -48,6 +49,8 @@ pub struct Channels {
     pub push_contact: String,
     /// `PublicOnly` in production; tests send to a local server.
     pub push_policy: Policy,
+    /// Telegram and WhatsApp, when the instance has them.
+    pub chats: bragnan_channels::Clients,
     vapid: tokio::sync::OnceCell<Arc<Vapid>>,
 }
 
@@ -64,8 +67,15 @@ impl Channels {
             public_url,
             push_contact,
             push_policy: Policy::PublicOnly,
+            chats: bragnan_channels::Clients::default(),
             vapid: tokio::sync::OnceCell::new(),
         }
+    }
+
+    /// Also delivers to linked chats through these clients.
+    pub fn with_chats(mut self, chats: bragnan_channels::Clients) -> Self {
+        self.chats = chats;
+        self
     }
 
     async fn vapid(&self, pool: &PgPool) -> Result<Arc<Vapid>, Error> {
@@ -193,13 +203,16 @@ struct Pending {
     quiet_allow_urgent: bool,
     digest_enabled: bool,
     digest_hour: i16,
+    chat_enabled: bool,
+    has_chats: bool,
 }
 
 /// Coalesced settings columns (defaults when the user never saved settings).
 const SETTINGS_SQL: &str = "COALESCE(s.email_enabled, false) AS email_enabled,
     COALESCE(s.push_enabled, true) AS push_enabled, COALESCE(s.kinds, '{}'::jsonb) AS kinds,
     s.quiet_start, s.quiet_end, COALESCE(s.quiet_allow_urgent, true) AS quiet_allow_urgent,
-    COALESCE(s.digest_enabled, false) AS digest_enabled, COALESCE(s.digest_hour, 8::smallint) AS digest_hour";
+    COALESCE(s.digest_enabled, false) AS digest_enabled, COALESCE(s.digest_hour, 8::smallint) AS digest_hour,
+    COALESCE(s.chat_enabled, true) AS chat_enabled";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Plan {
@@ -219,7 +232,7 @@ fn plan(
     let calm = priority == Priority::Low || stale;
     match channel {
         Channel::Email if calm || (s.digest_enabled && !urgent) => s.digest_enabled.then_some(Plan::Digest),
-        Channel::Push if calm => None,
+        Channel::Push | Channel::Chat if calm => None,
         _ => {
             let quiet = match (s.quiet_start, s.quiet_end) {
                 (Some(a), Some(b)) if !(urgent && s.quiet_allow_urgent) => quiet_until(now, tz, a, b),
@@ -237,6 +250,7 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
         "SELECT n.id, n.tenant_id, n.user_id, n.kind, n.priority, n.created_at, u.timezone,
                 u.disabled_at IS NOT NULL AS disabled,
                 EXISTS (SELECT 1 FROM push_subscriptions p WHERE p.user_id = n.user_id) AS has_devices,
+                EXISTS (SELECT 1 FROM chat_links c WHERE c.user_id = n.user_id) AS has_chats,
                 {SETTINGS_SQL}
          FROM notifications n
          JOIN users u ON u.id = n.user_id
@@ -263,11 +277,13 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             r.quiet_allow_urgent,
             r.digest_enabled,
             r.digest_hour,
+            r.chat_enabled,
         ));
         let stale = now - r.created_at > STALE_AFTER;
         for (channel, available, name) in [
             (Channel::Push, r.has_devices, "push"),
             (Channel::Email, ch.mailer.is_some(), "email"),
+            (Channel::Chat, r.has_chats && ch.chats.any(), "chat"),
         ] {
             if !available || !s.wants(channel, &r.kind) {
                 continue;
@@ -330,6 +346,7 @@ struct Due {
     email_enabled: bool,
     push_enabled: bool,
     kinds: Value,
+    chat_enabled: bool,
 }
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -406,10 +423,10 @@ pub async fn send_due(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
     .map_err(db_err)?;
 
     for d in rows {
-        let channel = if d.channel == "email" {
-            Channel::Email
-        } else {
-            Channel::Push
+        let channel = match d.channel.as_str() {
+            "email" => Channel::Email,
+            "chat" => Channel::Chat,
+            _ => Channel::Push,
         };
         let result = deliver_one(pool, ch, &d, channel, now).await?;
         let (status, reason, next) = match result {
@@ -478,6 +495,7 @@ async fn deliver_one(
         true,
         false,
         8,
+        d.chat_enabled,
     ));
     if !s.wants(channel, &d.kind) {
         return Ok(Result_::Skipped("disabled"));
@@ -510,10 +528,10 @@ async fn deliver_one(
     .fetch_one(pool)
     .await
     .map_err(db_err)?;
-    let limit = if channel == Channel::Email {
-        MAX_PER_HOUR_EMAIL
-    } else {
-        MAX_PER_HOUR_PUSH
+    let limit = match channel {
+        Channel::Email => MAX_PER_HOUR_EMAIL,
+        Channel::Push => MAX_PER_HOUR_PUSH,
+        Channel::Chat => MAX_PER_HOUR_CHAT,
     };
     if sent_last_hour >= limit {
         return Ok(Result_::Skipped("rate_limited"));
@@ -545,7 +563,72 @@ async fn deliver_one(
             })
         }
         Channel::Push => push_to_devices(pool, ch, d, &url).await,
+        Channel::Chat => to_chats(pool, ch, d, &url).await,
     }
+}
+
+/// Sends to the person's linked chats. WhatsApp outside its 24-hour window gets the approved
+/// template when one is set up, otherwise nothing (the notification stays in the inbox).
+async fn to_chats(pool: &PgPool, ch: &Channels, d: &Due, url: &str) -> Result<Result_, Error> {
+    let links: Vec<(Uuid, Uuid, String, String, Option<OffsetDateTime>)> = sqlx::query_as(
+        "SELECT id, tenant_id, channel, external_id, last_inbound_at FROM chat_links WHERE user_id = $1",
+    )
+    .bind(d.user_id)
+    .fetch_all(pool)
+    .await
+    .map_err(db_err)?;
+    let mut text = d.title.clone();
+    if let Some(b) = &d.body {
+        text.push_str("\n\n");
+        text.push_str(b);
+    }
+    text.push_str("\n\n");
+    text.push_str(url);
+    let (mut sent, mut retry) = (0, None);
+    for (id, tenant_id, channel, external_id, last_inbound_at) in links {
+        let Some(channel) = bragnan_channels::Channel::parse(&channel) else {
+            continue;
+        };
+        let link = bragnan_channels::links::Link {
+            id,
+            tenant_id,
+            user_id: d.user_id,
+            channel,
+            external_id,
+            display_name: String::new(),
+            approvals: false,
+            last_inbound_at,
+            created_at: OffsetDateTime::UNIX_EPOCH,
+        };
+        let result = match (&ch.chats.whatsapp, channel) {
+            (Some(w), bragnan_channels::Channel::Whatsapp) if !link.in_window() => {
+                if !w.has_template() {
+                    continue;
+                }
+                w.send_template(&link.external_id, &d.title).await.map(Some)
+            }
+            _ if !ch.chats.has(channel) => continue,
+            _ => {
+                ch.chats
+                    .send(&link, &bragnan_channels::Outgoing::text(text.clone()))
+                    .await
+            }
+        };
+        match result {
+            Ok(_) => sent += 1,
+            Err(e) if matches!(e.kind, ErrorKind::Unavailable | ErrorKind::RateLimited) => {
+                retry = Some("unavailable")
+            }
+            Err(e) => {
+                tracing::info!(channel = channel.as_str(), error = %e.message, "chat notification refused")
+            }
+        }
+    }
+    Ok(match (sent, retry) {
+        (n, _) if n > 0 => Result_::Sent,
+        (_, Some(r)) => Result_::Retry(r),
+        _ => Result_::Skipped("unavailable"),
+    })
 }
 
 type Device = (Uuid, String, Vec<u8>, Vec<u8>, i32);

@@ -24,6 +24,8 @@ pub struct KindChannels {
     pub email: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub push: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chat: Option<bool>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -31,6 +33,9 @@ pub struct KindChannels {
 pub struct Settings {
     pub email_enabled: bool,
     pub push_enabled: bool,
+    /// Linked chats (Telegram, WhatsApp), when the person has any.
+    #[serde(default = "on")]
+    pub chat_enabled: bool,
     #[serde(default)]
     pub kinds: BTreeMap<String, KindChannels>,
     /// Quiet hours, minutes after local midnight in the profile time zone (both or neither).
@@ -44,11 +49,16 @@ pub struct Settings {
     pub digest_hour: i16,
 }
 
+fn on() -> bool {
+    true
+}
+
 impl Default for Settings {
     fn default() -> Self {
         Self {
             email_enabled: false,
             push_enabled: true,
+            chat_enabled: true,
             kinds: BTreeMap::new(),
             quiet_start: None,
             quiet_end: None,
@@ -63,6 +73,7 @@ impl Default for Settings {
 pub enum Channel {
     Email,
     Push,
+    Chat,
 }
 
 impl Settings {
@@ -72,6 +83,7 @@ impl Settings {
         match channel {
             Channel::Email => self.email_enabled && over.and_then(|k| k.email) != Some(false),
             Channel::Push => self.push_enabled && over.and_then(|k| k.push) != Some(false),
+            Channel::Chat => self.chat_enabled && over.and_then(|k| k.chat) != Some(false),
         }
     }
 
@@ -96,7 +108,7 @@ impl Settings {
     }
 }
 
-type Row = (
+pub(crate) type Row = (
     bool,
     bool,
     serde_json::Value,
@@ -105,6 +117,7 @@ type Row = (
     bool,
     bool,
     i16,
+    bool,
 );
 
 pub(crate) fn from_row(r: Row) -> Settings {
@@ -117,10 +130,11 @@ pub(crate) fn from_row(r: Row) -> Settings {
         quiet_allow_urgent: r.5,
         digest_enabled: r.6,
         digest_hour: r.7,
+        chat_enabled: r.8,
     }
 }
 
-pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour";
+pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled";
 
 /// The caller's settings (defaults when never saved).
 pub async fn get(tx: &mut Tx) -> Result<Settings, Error> {
@@ -139,18 +153,18 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     let kinds: BTreeMap<&String, &KindChannels> = s
         .kinds
         .iter()
-        .filter(|(_, v)| v.email.is_some() || v.push.is_some())
+        .filter(|(_, v)| v.email.is_some() || v.push.is_some() || v.chat.is_some())
         .collect();
     sqlx::query(
         "INSERT INTO notification_settings
             (user_id, tenant_id, email_enabled, push_enabled, kinds, quiet_start, quiet_end,
-             quiet_allow_urgent, digest_enabled, digest_hour)
-         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8)
+             quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled)
+         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9)
          ON CONFLICT (user_id) DO UPDATE SET
             email_enabled = EXCLUDED.email_enabled, push_enabled = EXCLUDED.push_enabled,
             kinds = EXCLUDED.kinds, quiet_start = EXCLUDED.quiet_start, quiet_end = EXCLUDED.quiet_end,
             quiet_allow_urgent = EXCLUDED.quiet_allow_urgent, digest_enabled = EXCLUDED.digest_enabled,
-            digest_hour = EXCLUDED.digest_hour, updated_at = now()",
+            digest_hour = EXCLUDED.digest_hour, chat_enabled = EXCLUDED.chat_enabled, updated_at = now()",
     )
     .bind(s.email_enabled)
     .bind(s.push_enabled)
@@ -160,6 +174,7 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     .bind(s.quiet_allow_urgent)
     .bind(s.digest_enabled)
     .bind(s.digest_hour)
+    .bind(s.chat_enabled)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -274,10 +289,13 @@ mod tests {
             KindChannels {
                 email: Some(false),
                 push: None,
+                chat: Some(false),
             },
         );
         assert!(!s.wants(Channel::Email, "task.reminder"));
         assert!(s.wants(Channel::Push, "task.reminder"));
+        assert!(!s.wants(Channel::Chat, "task.reminder"));
+        assert!(s.wants(Channel::Chat, "task.done"));
         s.push_enabled = false;
         assert!(!s.wants(Channel::Push, "task.assigned"));
     }

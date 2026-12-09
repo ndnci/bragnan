@@ -1,0 +1,29 @@
+[package]
+name = "bragnan-channels"
+description = "Chat apps: the Telegram Bot API and the WhatsApp Cloud API, chat links and update deduplication."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+sha2.workspace = true
+aws-lc-rs.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+axum.workspace = true

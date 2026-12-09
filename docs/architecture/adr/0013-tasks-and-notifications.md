@@ -96,8 +96,8 @@ retried background job must never notify twice.
   - A browser endpoint belongs to whoever subscribed last on it, so a shared computer never
     shows the previous person's notifications.
   - Signing out removes the browser's subscription.
-- Telegram and mobile push are channels of their connectors (C-002) and the mobile app (MO-001),
-  built on the same delivery table.
+- Linked chats (Telegram, WhatsApp) are the `chat` channel on the same delivery table (ADR-0022);
+  mobile push will be the mobile app's (MO-001).
 
 ### Birthdays
 - People the user asked to be reminded about (`remind_birthday`) produce a notification on the

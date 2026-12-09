@@ -38,6 +38,8 @@ pub struct AppState {
     pub metrics: Arc<crate::metrics::HttpMetrics>,
     /// The app sandbox, started on first use (checking packages administrators add).
     pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
+    /// Telegram and WhatsApp, when configured.
+    pub chats: bragnan_channels::Clients,
 }
 
 impl AppState {
@@ -60,6 +62,11 @@ impl AppState {
         Self {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
+            chats: bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
+                .unwrap_or_else(|e| {
+                    tracing::error!(error = %e, "chat apps unavailable");
+                    bragnan_channels::Clients::default()
+                }),
             tools: Registry::builtin().with_mail(bragnan_mail::Settings {
                 private_hosts: cfg.mail_private_hosts.clone(),
             }),

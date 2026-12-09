@@ -27,6 +27,8 @@ pub struct ChannelAvailability {
     pub email: bool,
     /// Web Push can be used (always, given a browser that supports it).
     pub push: bool,
+    /// The instance has a Telegram bot or a WhatsApp number (the person may not have linked one).
+    pub chat: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -52,6 +54,7 @@ pub async fn get_settings(
         available: ChannelAvailability {
             email: state.cfg.smtp.is_some(),
             push: true,
+            chat: state.chats.any(),
         },
         push_public_key: B64.encode(key),
     }))

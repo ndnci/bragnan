@@ -13,6 +13,7 @@ pub mod activity;
 pub mod approvals;
 pub mod attachments;
 pub mod budgets;
+pub mod chat;
 pub mod events;
 pub mod executor;
 pub mod hub;

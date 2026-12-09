@@ -1632,6 +1632,87 @@ test("email: add an account checked against its servers, a draft, a send after a
   await expect(steps).toContainText("1 message(s)", { timeout: 30_000 });
 });
 
+test("chats: link Telegram with a code, talk to the assistant and approve from the chat", async () => {
+  const telegram = `http://127.0.0.1:${process.env.TELEGRAM_PORT ?? "18091"}`;
+  const chatId = "4242001";
+  const control = (path: string, body: object) =>
+    fetch(`${telegram}/control/${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, ...body }),
+    });
+  type Sent = { method: string; message_id?: number; body: { text: string; reply_markup?: unknown } };
+  const sent = async (): Promise<Sent[]> =>
+    (await fetch(`${telegram}/control/sent?chat_id=${chatId}`)).json();
+  const lastText = async () => (await sent()).at(-1)?.body.text ?? "";
+
+  await openAccount("Your account");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Chats" }).click();
+  const card = dialog.getByRole("region", { name: "Chat apps" });
+  const row = card.getByRole("listitem").filter({ hasText: "Telegram" });
+  await expect(row).toContainText("Not linked");
+  // Only Telegram is set up on the test instance.
+  await expect(card.getByRole("listitem")).toHaveCount(1);
+  await row.getByRole("button", { name: "Link" }).click();
+  const code = (await row.getByLabel("Link code").textContent())?.trim() ?? "";
+  expect(code).toMatch(/^[A-Z2-9]{8}$/);
+  await expect(row).toContainText(`Send /start ${code} to @bragnan_e2e_bot on Telegram.`);
+  await expect(row.getByRole("link", { name: "Open Telegram" })).toHaveAttribute(
+    "href",
+    `https://t.me/bragnan_e2e_bot?start=${code}`,
+  );
+
+  // A stranger gets instructions; the code links the chat, and the page notices by itself.
+  await control("message", { text: "hello" });
+  await expect.poll(lastText, { timeout: 20_000 }).toContain("not linked");
+  await control("message", { text: `/start ${code}` });
+  await expect.poll(lastText, { timeout: 20_000 }).toContain("now linked");
+  await expect(row).toContainText("Linked to @ada_e2e", { timeout: 10_000 });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/chats.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A sensitive action asked from the chat: Allow / Deny buttons there.
+  await control("message", { text: 'Call yourself Lyra [[tool:rename_agent {"name":"Lyra"}]]' });
+  await expect.poll(lastText, { timeout: 30_000 }).toContain("Your assistant asks:");
+  const ask = (await sent()).at(-1)!;
+  expect(ask.body.text).toContain("Lyra");
+  const buttons = (ask.body.reply_markup as { inline_keyboard: { text: string; callback_data: string }[][] })
+    .inline_keyboard[0]!;
+  expect(buttons.map((b) => b.text)).toEqual(["Allow", "Deny"]);
+  await control("press", { data: buttons[0]!.callback_data, message_id: ask.message_id });
+  await expect
+    .poll(
+      async () =>
+        (await sent()).some((m) => m.method === "editMessageText" && m.body.text.startsWith("✅ Allowed:")),
+      {
+        timeout: 20_000,
+      },
+    )
+    .toBe(true);
+  // The run goes on and its answer comes back to the chat.
+  await expect
+    .poll(async () => (await sent()).filter((m) => m.method === "sendMessage").length, { timeout: 30_000 })
+    .toBeGreaterThan(3);
+
+  // Notifications can go to the chat; approvals from it can be turned off; then unlink.
+  await openAccount("Your account");
+  await dialog.getByRole("tab", { name: "Notifications" }).click();
+  await expect(dialog.getByRole("switch", { name: /^Chat apps/ })).toBeChecked();
+  await dialog.getByRole("tab", { name: "Chats" }).click();
+  const approvals = row.getByRole("switch", { name: /^Answer approval requests here/ });
+  await approvals.click({ force: true });
+  await expect(approvals).not.toBeChecked();
+  page.once("dialog", (d) => void d.accept());
+  await row.getByRole("button", { name: "Unlink" }).click();
+  await expect(row).toContainText("Not linked");
+  await expect.poll(lastText, { timeout: 10_000 }).toContain("no longer linked");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -1656,6 +1737,7 @@ test("settings: rename agent, switch theme and language", async () => {
     "Security",
     "Devices",
     "Notifications",
+    "Chats",
     "People",
   ]);
   await page.mouse.move(0, 0);

@@ -960,6 +960,89 @@ export interface paths {
         patch: operations["updateBudget"];
         trace?: never;
     };
+    "/api/v1/channels/telegram/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Called by Telegram with one update; requires the configured secret token. */
+        post: operations["telegramWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/channels/whatsapp/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Meta's webhook verification: echoes the challenge when the verify token matches. */
+        get: operations["verifyWhatsAppWebhook"];
+        put?: never;
+        /** Called by Meta with messages; the body must be signed with the app secret. */
+        post: operations["whatsAppWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listChats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createChatCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chats/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteChatLink"];
+        options?: never;
+        head?: never;
+        patch: operations["updateChatLink"];
+        trace?: never;
+    };
     "/api/v1/conversations": {
         parameters: {
             query?: never;
@@ -4281,10 +4364,40 @@ export interface components {
             requires_key: boolean;
         };
         ChannelAvailability: {
+            /** @description The instance has a Telegram bot or a WhatsApp number (the person may not have linked one). */
+            chat: boolean;
             /** @description The instance can send email (SMTP is configured). */
             email: boolean;
             /** @description Web Push can be used (always, given a browser that supports it). */
             push: boolean;
+        };
+        ChatCode: {
+            /** @description Send it from the chat (Telegram: `/start CODE`; WhatsApp: `link CODE`). Used once. */
+            code: string;
+            /** Format: date-time */
+            expires_at: string;
+            /** @description Opens the chat with the code ready to send, when the bot name or number is known. */
+            url?: string | null;
+        };
+        ChatLink: {
+            /** @description Approval requests of runs started there come with Allow / Deny buttons. */
+            approvals: boolean;
+            /** @description `telegram` or `whatsapp`. */
+            channel: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description The name the chat app gave (Telegram user name, WhatsApp profile name). */
+            display_name: string;
+            /** Format: uuid */
+            id: string;
+        };
+        ChatLinkUpdate: {
+            approvals: boolean;
+        };
+        Chats: {
+            links: components["schemas"]["ChatLink"][];
+            telegram?: components["schemas"]["TelegramInfo"] | null;
+            whatsapp?: components["schemas"]["WhatsAppInfo"] | null;
         };
         ChunkRef: {
             /** Format: int32 */
@@ -5401,6 +5514,10 @@ export interface components {
             /** Format: uuid */
             workspace_id?: string | null;
         };
+        NewChatCode: {
+            /** @description `telegram` or `whatsapp`. */
+            channel: string;
+        };
         NewDevicePairing: {
             /** @description One-time code (10 minutes), for typing by hand. */
             code: string;
@@ -5507,10 +5624,13 @@ export interface components {
         };
         /** @description Overrides for one kind; a missing value means "on". */
         NotificationKindChannels: {
+            chat?: boolean | null;
             email?: boolean | null;
             push?: boolean | null;
         };
         NotificationSettings: {
+            /** @description Linked chats (Telegram, WhatsApp), when the person has any. */
+            chat_enabled?: boolean;
             /** @description Normal notifications go to one email a day instead of one email each. */
             digest_enabled: boolean;
             /**
@@ -6521,6 +6641,10 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
+        TelegramInfo: {
+            /** @description The bot's user name, when Telegram answered. */
+            bot?: string | null;
+        };
         TestSent: {
             /**
              * Format: uuid
@@ -6913,6 +7037,10 @@ export interface components {
             secret: string;
             /** @description Where to POST, signed with the secret. */
             url: string;
+        };
+        WhatsAppInfo: {
+            /** @description The business number (digits), when the administrator gave it. */
+            number?: string | null;
         };
         WorkspaceDto: {
             /** Format: uuid */
@@ -9179,6 +9307,251 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    telegramWebhook: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Telegram-Bot-Api-Secret-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A Telegram Update */
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    verifyWhatsAppWebhook: {
+        parameters: {
+            query?: {
+                "hub.mode"?: string | null;
+                "hub.verify_token"?: string | null;
+                "hub.challenge"?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    whatsAppWebhook: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Hub-Signature-256": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A WhatsApp Business webhook notification */
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listChats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Chats"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createChatCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewChatCode"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatCode"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteChatLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateChatLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatLinkUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatLink"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

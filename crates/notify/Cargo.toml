@@ -14,6 +14,7 @@ workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-net.workspace = true
+bragnan-channels.workspace = true
 bragnan-vault.workspace = true
 aws-lc-rs.workspace = true
 base64.workspace = true

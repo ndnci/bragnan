@@ -40,16 +40,22 @@ async fn serve() -> anyhow::Result<()> {
         )),
         None => None,
     };
-    let channels = std::sync::Arc::new(bragnan_notify::deliver::Channels::new(
-        mailer,
-        envelope.clone(),
-        cfg.public_url.clone(),
-        cfg.push_contact.clone(),
-    ));
+    let chats = bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
+        .map_err(|e| anyhow::anyhow!(e.message))?;
+    let channels = std::sync::Arc::new(
+        bragnan_notify::deliver::Channels::new(
+            mailer,
+            envelope.clone(),
+            cfg.public_url.clone(),
+            cfg.push_contact.clone(),
+        )
+        .with_chats(chats.clone()),
+    );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
     let mail_settings = bragnan_mail::Settings {
         private_hosts: cfg.mail_private_hosts.clone(),
     };
+    let chat_db = db.clone();
     let queue = Queue::new(db);
     let embedders = bragnan_agent::memory::Embedders::new(
         envelope.clone(),
@@ -121,6 +127,12 @@ async fn serve() -> anyhow::Result<()> {
 
     let shutdown = CancellationToken::new();
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
+    let chat_loop = tokio::spawn(bragnan_worker::chat_jobs::run(
+        chat_db,
+        chats,
+        cfg.public_url.clone(),
+        shutdown.clone(),
+    ));
     let signal = {
         let shutdown = shutdown.clone();
         tokio::spawn(async move {
@@ -131,6 +143,7 @@ async fn serve() -> anyhow::Result<()> {
     worker.run(shutdown.clone()).await;
     shutdown.cancel();
     let _ = schedule.await;
+    let _ = chat_loop.await;
     signal.abort();
     Ok(())
 }

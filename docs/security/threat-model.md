@@ -1,6 +1,6 @@
 # Threat model
 
-Version 10 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 11 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -43,6 +43,8 @@ zero-knowledge.
 5. **Worker → document parsers.** Untrusted documents are parsed in a separate process with
    limits (`crates/memory/src/extract.rs`).
 6. **Core → sandbox, browser service and plugins.** Planned: X-003, BR-001, PL-002.
+7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
+   number; a chat acts for a person only once linked with a one-time code (ADR-0022).
 
 ## Threats and mitigations
 
@@ -85,6 +87,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   also rate limited per person). Public targets require HTTPS.
 - Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
   `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
+
+- Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
+  production (ADR-0022).
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 
@@ -235,6 +240,27 @@ results are only as good as its checks.
 DMARC failure, results from another server, a missing field, a message too old and a replayed
 Message-ID are all refused.
 
+### Forged chat messages
+
+Someone writes to the instance's bot or WhatsApp number pretending to be a person, or calls the
+chat webhooks directly.
+
+- A chat acts for a person only after that person sent, from the chat, a one-time code made in the
+  app (15 minutes, hashed, rate limited). An unlinked chat only receives instructions (ADR-0022).
+- The Telegram webhook requires the configured secret token; the WhatsApp webhook requires a valid
+  HMAC-SHA256 signature with the app secret. Both are compared in constant time. Without a secret,
+  Telegram updates are only fetched by the worker, and the webhook refuses every call.
+- A message from a linked chat has the person's permissions only. An approval button is decided in
+  the chat owner's scope, once; approvals from a chat can be turned off per chat. Replies are plain
+  text, so nothing in an answer is interpreted by the chat app.
+
+**Residual:** whoever controls a linked chat (an unlocked phone, a hijacked Telegram account) can
+act as the person within their permissions, and approve from the chat unless turned off.
+
+**Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
+used codes, a forged button from another person's chat, a missing or wrong secret token, a
+missing or wrong signature, and a retried update.
+
 ### Replay
 
 - Webhooks are signed, and a digest of each accepted signature is kept to refuse replays.
@@ -243,6 +269,8 @@ Message-ID are all refused.
 - External tool calls carry an idempotency key, and a call with an unknown outcome is never
   retried automatically (ADR-0009).
 - A command by email is recorded once per account and Message-ID; a second copy is never acted on.
+- A chat update is recorded once per app and update ID; retried webhooks and repeated polls are
+  handled once. A chat answer or approval request is claimed before it is sent.
 
 ### Browser escape
 

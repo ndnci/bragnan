@@ -11,9 +11,11 @@ DB="bragnan_e2e_$(date +%s)"
 API_PORT=18080
 WEB_PORT=13000
 IDP_PORT=18090
+TELEGRAM_PORT=18091
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
+telegram_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -21,6 +23,7 @@ cleanup() {
   [ -n "$web_pid" ] && kill -- "-$web_pid" 2>/dev/null || true
   [ -n "$worker_pid" ] && kill "$worker_pid" 2>/dev/null || true
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
+  [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -28,7 +31,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -40,6 +43,11 @@ PORT=$IDP_PORT CLIENT_ID=bragnan-e2e CLIENT_SECRET=e2e-secret node apps/web/e2e/
 idp_pid=$!
 export BRAGNAN_OIDC_ISSUER="http://127.0.0.1:$IDP_PORT" BRAGNAN_OIDC_CLIENT_ID=bragnan-e2e \
   BRAGNAN_OIDC_CLIENT_SECRET=e2e-secret BRAGNAN_OIDC_NAME="Test ID"
+# A test-only Telegram Bot API (apps/web/e2e/fake-telegram.mjs) for the chat apps story; the
+# worker asks it for updates (long polling), as with a bot behind NAT.
+PORT=$TELEGRAM_PORT TOKEN=4242:e2e-bot-token node apps/web/e2e/fake-telegram.mjs >"$LOG_DIR/telegram.log" 2>&1 &
+telegram_pid=$!
+export BRAGNAN_TELEGRAM_BOT_TOKEN=4242:e2e-bot-token BRAGNAN_TELEGRAM_API_URL="http://127.0.0.1:$TELEGRAM_PORT"
 # Uploaded files of this run stay with its logs, away from the development data.
 export BRAGNAN_STORAGE_DIR="$LOG_DIR/objects"
 # The development stack's test mail server (GreenMail) is on this machine: allowed without TLS.
@@ -97,7 +105,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

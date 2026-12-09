@@ -31,6 +31,7 @@ bragnan-files.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
 bragnan-mail.workspace = true
+bragnan-channels.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true

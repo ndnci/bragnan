@@ -1,0 +1,279 @@
+//! The Telegram Bot API (<https://core.telegram.org/bots/api>): updates by long polling or by
+//! webhook, plain-text messages (no Markdown or HTML, so nothing in a reply is interpreted) and
+//! inline buttons. Only private chats are handled; groups are ignored.
+
+use std::time::Duration;
+
+use bragnan_core::config::TelegramConfig;
+use bragnan_core::error::{Error, ErrorKind};
+use serde_json::{Value, json};
+use tokio::sync::OnceCell;
+
+use crate::{Api, Inbound, Outgoing, bounded, unavailable};
+
+/// How long one `getUpdates` call waits for news.
+pub const POLL_SECONDS: u64 = 25;
+
+pub struct Telegram {
+    api: Api,
+    token: String,
+    webhook_secret: Option<String>,
+    username: OnceCell<String>,
+}
+
+impl std::fmt::Debug for Telegram {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Telegram").finish_non_exhaustive()
+    }
+}
+
+impl Telegram {
+    pub fn new(cfg: &TelegramConfig) -> Result<Self, Error> {
+        Ok(Self {
+            api: Api::new(&cfg.api_url, Duration::from_secs(POLL_SECONDS + 15))?,
+            token: cfg.token.expose().clone(),
+            webhook_secret: cfg.webhook_secret.as_ref().map(|s| s.expose().clone()),
+            username: OnceCell::new(),
+        })
+    }
+
+    /// Updates arrive by webhook (a secret is configured) rather than by polling.
+    pub fn uses_webhook(&self) -> bool {
+        self.webhook_secret.is_some()
+    }
+
+    /// Whether a webhook call carries the configured secret (constant-time comparison).
+    pub fn webhook_allowed(&self, header: Option<&str>) -> bool {
+        match (&self.webhook_secret, header) {
+            (Some(secret), Some(given)) => {
+                aws_lc_rs::constant_time::verify_slices_are_equal(secret.as_bytes(), given.as_bytes()).is_ok()
+            }
+            _ => false,
+        }
+    }
+
+    async fn call(&self, method: &str, body: Value) -> Result<Value, Error> {
+        let client = self.api.client().await?;
+        // The token is part of the path: errors are never shown with their URL.
+        let res = client
+            .post(self.api.url(&format!("/bot{}/{method}", self.token)))
+            .json(&body)
+            .send()
+            .await
+            .map_err(|_| unavailable("Telegram"))?;
+        let status = res.status();
+        let v: Value = res.json().await.map_err(|_| unavailable("Telegram"))?;
+        if v["ok"].as_bool() == Some(true) {
+            return Ok(v["result"].clone());
+        }
+        let kind = match status.as_u16() {
+            // The person blocked the bot, or the chat is gone.
+            403 => ErrorKind::Forbidden,
+            400 => ErrorKind::BadRequest,
+            429 => ErrorKind::RateLimited,
+            _ => ErrorKind::Unavailable,
+        };
+        Err(Error::new(kind, format!("Telegram refused {method} ({status}).")))
+    }
+
+    /// The bot's user name, for `https://t.me/<name>?start=<code>` links.
+    pub async fn username(&self) -> Result<String, Error> {
+        self.username
+            .get_or_try_init(|| async {
+                let me = self.call("getMe", json!({})).await?;
+                me["username"]
+                    .as_str()
+                    .map(str::to_owned)
+                    .ok_or_else(|| unavailable("Telegram"))
+            })
+            .await
+            .cloned()
+    }
+
+    /// Waits up to [`POLL_SECONDS`] for updates after `offset`; returns them with the next offset.
+    pub async fn updates(&self, offset: i64) -> Result<(Vec<Inbound>, i64), Error> {
+        let result = self
+            .call(
+                "getUpdates",
+                json!({ "offset": offset, "timeout": POLL_SECONDS,
+                        "allowed_updates": ["message", "callback_query"] }),
+            )
+            .await?;
+        let mut next = offset;
+        let mut out = Vec::new();
+        for u in result.as_array().into_iter().flatten() {
+            if let Some(id) = u["update_id"].as_i64() {
+                next = next.max(id + 1);
+            }
+            if let Some(i) = parse_update(u) {
+                out.push(i);
+            }
+        }
+        Ok((out, next))
+    }
+
+    /// Points Telegram at this instance's webhook (or back to polling with `None`).
+    pub async fn set_webhook(&self, url: Option<&str>) -> Result<(), Error> {
+        match (url, &self.webhook_secret) {
+            (Some(url), Some(secret)) => self
+                .call(
+                    "setWebhook",
+                    json!({ "url": url, "secret_token": secret,
+                            "allowed_updates": ["message", "callback_query"] }),
+                )
+                .await
+                .map(|_| ()),
+            _ => self
+                .call("deleteWebhook", json!({ "drop_pending_updates": false }))
+                .await
+                .map(|_| ()),
+        }
+    }
+
+    pub async fn send(&self, chat_id: &str, out: &Outgoing) -> Result<String, Error> {
+        let mut body = json!({ "chat_id": chat_id, "text": bounded(&out.text),
+                               "link_preview_options": { "is_disabled": true } });
+        if !out.buttons.is_empty() {
+            let row: Vec<Value> = out
+                .buttons
+                .iter()
+                .map(|b| json!({ "text": b.label, "callback_data": b.data }))
+                .collect();
+            body["reply_markup"] = json!({ "inline_keyboard": [row] });
+        }
+        let m = self.call("sendMessage", body).await?;
+        Ok(m["message_id"]
+            .as_i64()
+            .map(|i| i.to_string())
+            .unwrap_or_default())
+    }
+
+    /// Shows "typing…" while the assistant works.
+    pub async fn typing(&self, chat_id: &str) {
+        let _ = self
+            .call(
+                "sendChatAction",
+                json!({ "chat_id": chat_id, "action": "typing" }),
+            )
+            .await;
+    }
+
+    /// Stops the spinner on a pressed button, with an optional short notice.
+    pub async fn answer_button(&self, callback_id: &str, notice: Option<&str>) {
+        let mut body = json!({ "callback_query_id": callback_id });
+        if let Some(n) = notice {
+            body["text"] = json!(n.chars().take(200).collect::<String>());
+        }
+        let _ = self.call("answerCallbackQuery", body).await;
+    }
+
+    /// Replaces a message's text, which also removes its buttons.
+    pub async fn settle(&self, chat_id: &str, message_id: &str, text: &str) -> Result<(), Error> {
+        let id: i64 = message_id
+            .parse()
+            .map_err(|_| Error::field("message_ref", "invalid"))?;
+        self.call(
+            "editMessageText",
+            json!({ "chat_id": chat_id, "message_id": id, "text": bounded(text) }),
+        )
+        .await
+        .map(|_| ())
+    }
+}
+
+/// One update from `getUpdates` or the webhook; `None` for what is not handled (groups, edits…).
+pub fn parse_update(u: &Value) -> Option<Inbound> {
+    let update_id = u["update_id"].as_i64()?.to_string();
+    if let Some(q) = u.get("callback_query") {
+        let chat = &q["message"]["chat"];
+        if chat["type"].as_str() != Some("private") {
+            return None;
+        }
+        return Some(Inbound::Button {
+            update_id,
+            from: chat["id"].as_i64()?.to_string(),
+            data: q["data"].as_str().unwrap_or_default().to_owned(),
+            callback_id: q["id"].as_str().map(str::to_owned),
+            message_ref: q["message"]["message_id"].as_i64().map(|i| i.to_string()),
+        });
+    }
+    let m = u.get("message")?;
+    if m["chat"]["type"].as_str() != Some("private") {
+        return None;
+    }
+    let from = m["chat"]["id"].as_i64()?.to_string();
+    match m["text"].as_str() {
+        Some(text) => {
+            let first = m["from"]["first_name"].as_str().unwrap_or_default();
+            let user = m["from"]["username"].as_str().map(|u| format!("@{u}"));
+            let name = user.unwrap_or_else(|| first.to_owned());
+            Some(Inbound::Text {
+                update_id,
+                from,
+                name: name.chars().take(120).collect(),
+                text: text.to_owned(),
+            })
+        }
+        None => Some(Inbound::Other { update_id, from }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn private_messages_and_buttons_are_read_groups_are_not() {
+        let text = json!({ "update_id": 7, "message": { "message_id": 1, "text": "/start ABCD",
+            "chat": { "id": 42, "type": "private" }, "from": { "id": 42, "first_name": "Ada", "username": "ada" } } });
+        assert_eq!(
+            parse_update(&text),
+            Some(Inbound::Text {
+                update_id: "7".into(),
+                from: "42".into(),
+                name: "@ada".into(),
+                text: "/start ABCD".into()
+            })
+        );
+        let button = json!({ "update_id": 8, "callback_query": { "id": "cb1", "data": "a:x:y",
+            "message": { "message_id": 5, "chat": { "id": 42, "type": "private" } } } });
+        assert_eq!(
+            parse_update(&button),
+            Some(Inbound::Button {
+                update_id: "8".into(),
+                from: "42".into(),
+                data: "a:x:y".into(),
+                callback_id: Some("cb1".into()),
+                message_ref: Some("5".into())
+            })
+        );
+        let group =
+            json!({ "update_id": 9, "message": { "text": "hi", "chat": { "id": -5, "type": "group" } } });
+        assert_eq!(parse_update(&group), None);
+        let photo =
+            json!({ "update_id": 10, "message": { "photo": [], "chat": { "id": 42, "type": "private" } } });
+        assert_eq!(
+            parse_update(&photo),
+            Some(Inbound::Other {
+                update_id: "10".into(),
+                from: "42".into()
+            })
+        );
+    }
+
+    #[test]
+    fn the_webhook_needs_the_secret() {
+        let cfg = |secret: Option<&str>| TelegramConfig {
+            token: bragnan_core::redact::Secret::new("1:a".into()),
+            webhook_secret: secret.map(|s| bragnan_core::redact::Secret::new(s.into())),
+            api_url: "https://api.telegram.org".into(),
+        };
+        let t = Telegram::new(&cfg(Some("s3cret-value-0123"))).unwrap_or_else(|e| panic!("{e}"));
+        assert!(t.webhook_allowed(Some("s3cret-value-0123")));
+        assert!(!t.webhook_allowed(Some("s3cret-value-0124")));
+        assert!(!t.webhook_allowed(None));
+        let polling = Telegram::new(&cfg(None)).unwrap_or_else(|e| panic!("{e}"));
+        assert!(!polling.uses_webhook());
+        assert!(!polling.webhook_allowed(Some("anything")));
+    }
+}

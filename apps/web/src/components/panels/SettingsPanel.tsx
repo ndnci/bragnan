@@ -26,6 +26,7 @@ import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
+import { ChatsSettings } from "./ChatsSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { PanelSkeleton } from "./ui";
@@ -35,6 +36,7 @@ const sections: Record<string, React.ComponentType> = {
   security: Security,
   sessions: Sessions,
   notifications: NotificationsSettings,
+  chats: ChatsSettings,
   people: PeopleSettings,
   agent: Agent,
   models: ModelsSettings,

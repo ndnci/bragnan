@@ -1,6 +1,7 @@
 # Notifications: email and Web Push
 
-The inbox always works. Email and Web Push are optional delivery channels; people choose in
+The inbox always works. Email, Web Push and linked chats (Telegram, WhatsApp: see
+[chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
 Your account → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
 ## Email (SMTP)

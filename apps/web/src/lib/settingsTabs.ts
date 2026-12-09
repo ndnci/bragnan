@@ -7,6 +7,7 @@ import {
   IconDatabase,
   IconDevices,
   IconLock,
+  IconMessageCircle,
   IconMail,
   IconRefresh,
   IconServer2,
@@ -48,6 +49,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
     search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing"],
   },
   { id: "notifications", panel: "account", icon: IconBell, search: ["notificationSettings"] },
+  { id: "chats", panel: "account", icon: IconMessageCircle, search: ["chats"] },
   { id: "people", panel: "account", icon: IconUsers, search: ["people"] },
 
   {

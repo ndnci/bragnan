@@ -68,7 +68,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 |---|---|---|---|---|---|
 | T-001 | Tasks | done | `crates/tasks` | `crates/tasks/tests/tasks_flow.rs`, `crates/agent/tests/tasks.rs`, E2E "tasks" | ADR-0013 |
 | T-002 | Automations | done | `crates/automations` | `crates/automations/tests/flow.rs`, E2E "automations" | ADR-0014, `docs/operations/automations.md` |
-| T-003 | Notifications and channels | done (Telegram: C-002, mobile push: MO-001) | `crates/notify` | `crates/notify/tests/channels.rs`, E2E "notifications" | ADR-0013, `docs/operations/notifications.md` |
+| T-003 | Notifications and channels | done (mobile push: MO-001) | `crates/notify` | `crates/notify/tests/channels.rs`, E2E "notifications" | ADR-0013, `docs/operations/notifications.md` |
 
 ## Vault, files, connectors
 
@@ -79,7 +79,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | V-004b | Live import from 1Password Connect and `bw serve` (read-only, admin-allowed private origins, same preview) | done | `crates/vault/src/live.rs`, `crates/vault/src/transfer.rs`, `apps/web/src/components/panels/vault/Transfer.tsx` | `crates/api/tests/vault_live.rs`, E2E "vault: import" | `docs/architecture/adr/0006-vault-envelope-encryption.md` |
 | S-001..005 | Object stores, files, uploads, share links, storage migration, sorting rules | done | `crates/storage`, `crates/files` | `crates/storage/tests/stores.rs`, `crates/files/tests/flow.rs`, `crates/files/tests/migration.rs`, `crates/files/tests/organize.rs`, E2E "files", "storage" | ADR-0015, `docs/operations/files.md` |
 | C-001 | Email: IMAP/SMTP accounts, search, read, drafts, approved sends, authenticated commands by email | partial (Gmail/Outlook OAuth: C-005) | `crates/mail`, `crates/agent/src/tools/mail.rs`, `crates/worker/src/mail_jobs.rs`, `crates/api/src/routes/mail.rs`, `apps/web/src/components/panels/MailSettings.tsx` | `crates/mail/tests/greenmail.rs`, `crates/agent/tests/mail.rs`, `crates/api/tests/mail.rs`, E2E "email" | ADR-0021 |
-| C-002 | Telegram, WhatsApp | planned | — | — | — |
+| C-002 | Telegram, WhatsApp: linking by one-time code, runs and approvals from the chat, notifications | done | `crates/channels`, `crates/agent/src/chat.rs`, `crates/worker/src/chat_jobs.rs`, `crates/api/src/routes/chats.rs`, `apps/web/src/components/panels/ChatsSettings.tsx` | `crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`, `crates/notify/tests/channels.rs`, E2E "chats" | ADR-0022, `docs/operations/chat-apps.md` |
 | C-003 | MCP client and server | planned | — | — | — |
 | C-005 | OAuth connection manager | planned | — | — | — |
 

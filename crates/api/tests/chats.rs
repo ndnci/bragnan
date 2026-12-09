@@ -1,0 +1,354 @@
+//! Telegram and WhatsApp (C-002) through the API: link codes and their chat links, the links
+//! people manage, and the webhooks, which need Telegram's secret token or Meta's signature. The
+//! chat APIs are local stand-ins that record what was sent.
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::{Arc, Mutex};
+
+use aws_lc_rs::hmac;
+use axum::{Router, body::Body, extract::State};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::testing::fresh_db;
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use http::{HeaderMap, Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+const PASSWORD: &str = "correct horse battery staple";
+const SECRET: &str = "telegram-webhook-secret-0123456789";
+const APP_SECRET: &str = "whatsapp-app-secret";
+
+type Who = (String, String);
+type Calls = Arc<Mutex<Vec<(String, Value)>>>;
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, Vec<u8>) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let status = res.status();
+    let headers = res.headers().clone();
+    let bytes = res.into_body().collect().await.expect("body").to_bytes();
+    (status, headers, bytes.to_vec())
+}
+
+fn cookies(headers: &HeaderMap) -> Who {
+    let get = |name: &str| {
+        headers
+            .get_all(header::SET_COOKIE)
+            .iter()
+            .find_map(|v| {
+                let pair = v.to_str().ok()?.split(';').next()?;
+                pair.strip_prefix(&format!("{name}="))
+                    .filter(|v| !v.is_empty())
+                    .map(str::to_owned)
+            })
+            .unwrap()
+    };
+    (get("bragnan_session"), get("bragnan_csrf"))
+}
+
+fn req(method: &str, uri: &str, who: &Who, body: Value) -> Request<Body> {
+    Request::builder()
+        .method(method)
+        .uri(uri)
+        .header(header::CONTENT_TYPE, "application/json")
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", who.0, who.1),
+        )
+        .header("x-csrf-token", &who.1)
+        .body(if body.is_null() {
+            Body::empty()
+        } else {
+            Body::from(body.to_string())
+        })
+        .unwrap()
+}
+
+async fn chat_api(
+    State(calls): State<Calls>,
+    uri: http::Uri,
+    axum::Json(body): axum::Json<Value>,
+) -> axum::Json<Value> {
+    let last = uri.path().rsplit('/').next().unwrap_or_default().to_owned();
+    calls.lock().unwrap().push((last.clone(), body));
+    axum::Json(match last.as_str() {
+        "messages" => json!({ "messages": [{ "id": "wamid.1" }] }),
+        "getMe" => json!({ "ok": true, "result": { "username": "nova_test_bot" } }),
+        _ => json!({ "ok": true, "result": { "message_id": 7 } }),
+    })
+}
+
+async fn instance(with_chats: bool) -> (Router, Who, Calls) {
+    let calls: Calls = Arc::default();
+    let app = Router::new().fallback(chat_api).with_state(calls.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+
+    let db = fresh_db().await;
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_TELEGRAM_BOT_TOKEN" if with_chats => Some("4242:test-bot-token".into()),
+        "BRAGNAN_TELEGRAM_WEBHOOK_SECRET" if with_chats => Some(SECRET.into()),
+        "BRAGNAN_TELEGRAM_API_URL" | "BRAGNAN_WHATSAPP_API_URL" if with_chats => Some(base.clone()),
+        "BRAGNAN_WHATSAPP_PHONE_NUMBER_ID" if with_chats => Some("1055".into()),
+        "BRAGNAN_WHATSAPP_ACCESS_TOKEN" if with_chats => Some("wa-token".into()),
+        "BRAGNAN_WHATSAPP_APP_SECRET" if with_chats => Some(APP_SECRET.into()),
+        "BRAGNAN_WHATSAPP_VERIFY_TOKEN" if with_chats => Some("wa-verify".into()),
+        "BRAGNAN_WHATSAPP_NUMBER" if with_chats => Some("15550001111".into()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let (_, h, _) = call(
+        &app,
+        Request::post("/api/v1/setup/bootstrap")
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(
+                json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
+                        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                .to_string(),
+            ))
+            .unwrap(),
+    )
+    .await;
+    (app, cookies(&h), calls)
+}
+
+fn json_of(body: &[u8]) -> Value {
+    serde_json::from_slice(body).unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(body)))
+}
+
+fn telegram(update: Value, secret: Option<&str>) -> Request<Body> {
+    let mut r =
+        Request::post("/api/v1/channels/telegram/webhook").header(header::CONTENT_TYPE, "application/json");
+    if let Some(s) = secret {
+        r = r.header("x-telegram-bot-api-secret-token", s);
+    }
+    r.body(Body::from(update.to_string())).unwrap()
+}
+
+fn telegram_text(update_id: i64, chat: i64, text: &str) -> Value {
+    json!({ "update_id": update_id, "message": { "message_id": update_id, "text": text,
+            "chat": { "id": chat, "type": "private" }, "from": { "id": chat, "first_name": "Ada", "username": "ada" } } })
+}
+
+fn whatsapp(payload: &Value, key: &str) -> Request<Body> {
+    let body = payload.to_string();
+    let tag = hmac::sign(
+        &hmac::Key::new(hmac::HMAC_SHA256, key.as_bytes()),
+        body.as_bytes(),
+    );
+    let hex: String = tag.as_ref().iter().map(|b| format!("{b:02x}")).collect();
+    Request::post("/api/v1/channels/whatsapp/webhook")
+        .header(header::CONTENT_TYPE, "application/json")
+        .header("x-hub-signature-256", format!("sha256={hex}"))
+        .body(Body::from(body))
+        .unwrap()
+}
+
+fn whatsapp_text(id: &str, from: &str, text: &str) -> Value {
+    json!({ "object": "whatsapp_business_account", "entry": [{ "id": "1", "changes": [{ "field": "messages",
+        "value": { "messaging_product": "whatsapp", "metadata": { "phone_number_id": "1055" },
+                   "contacts": [{ "wa_id": from, "profile": { "name": "Ada" } }],
+                   "messages": [{ "id": id, "from": from, "type": "text", "text": { "body": text } }] } }] }] })
+}
+
+async fn code(app: &Router, who: &Who, channel: &str) -> Value {
+    let (st, _, body) = call(
+        app,
+        req("POST", "/api/v1/chats/codes", who, json!({ "channel": channel })),
+    )
+    .await;
+    assert_eq!(st, StatusCode::CREATED, "{}", String::from_utf8_lossy(&body));
+    json_of(&body)
+}
+
+#[tokio::test]
+async fn telegram_codes_links_and_the_webhook_secret() {
+    let (app, who, calls) = instance(true).await;
+
+    let (st, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(st, StatusCode::OK);
+    let v = json_of(&body);
+    assert_eq!(v["telegram"]["bot"], "nova_test_bot");
+    assert_eq!(v["whatsapp"]["number"], "15550001111");
+    assert_eq!(v["links"], json!([]));
+
+    let c = code(&app, &who, "telegram").await;
+    let code = c["code"].as_str().unwrap().to_owned();
+    assert_eq!(c["url"], format!("https://t.me/nova_test_bot?start={code}"));
+    let (st, _, body) = call(
+        &app,
+        req(
+            "POST",
+            "/api/v1/chats/codes",
+            &who,
+            json!({ "channel": "signal" }),
+        ),
+    )
+    .await;
+    assert_eq!(st, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(json_of(&body)["fields"][0]["field"], "channel");
+    // Not signed in: no code.
+    let (st, _, _) = call(
+        &app,
+        Request::post("/api/v1/chats/codes")
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(json!({ "channel": "telegram" }).to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(st, StatusCode::UNAUTHORIZED);
+
+    // The webhook needs the secret token; without it nothing is linked.
+    let update = telegram_text(1, 777, &format!("/start {code}"));
+    for wrong in [None, Some("telegram-webhook-secret-wrong-wrong")] {
+        let (st, _, _) = call(&app, telegram(update.clone(), wrong)).await;
+        assert_eq!(st, StatusCode::UNAUTHORIZED);
+    }
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(json_of(&body)["links"], json!([]));
+    let (st, _, _) = call(&app, telegram(update, Some(SECRET))).await;
+    assert_eq!(st, StatusCode::OK);
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    let link = json_of(&body)["links"][0].clone();
+    assert_eq!(
+        (
+            link["channel"].as_str(),
+            link["display_name"].as_str(),
+            link["approvals"].as_bool()
+        ),
+        (Some("telegram"), Some("@ada"), Some(true))
+    );
+    let replies: Vec<String> = calls
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|(m, _)| m == "sendMessage")
+        .map(|(_, b)| b["text"].as_str().unwrap().to_owned())
+        .collect();
+    assert!(replies[0].contains("now linked"), "{replies:?}");
+
+    // Approvals from the chat can be turned off; the link can be removed (and the chat told).
+    let id = link["id"].as_str().unwrap();
+    let (st, _, body) = call(
+        &app,
+        req(
+            "PATCH",
+            &format!("/api/v1/chats/{id}"),
+            &who,
+            json!({ "approvals": false }),
+        ),
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(json_of(&body)["approvals"], false);
+    let (st, _, _) = call(
+        &app,
+        req("DELETE", &format!("/api/v1/chats/{id}"), &who, Value::Null),
+    )
+    .await;
+    assert_eq!(st, StatusCode::NO_CONTENT);
+    let (st, _, _) = call(
+        &app,
+        req("DELETE", &format!("/api/v1/chats/{id}"), &who, Value::Null),
+    )
+    .await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+    let last = calls.lock().unwrap().last().unwrap().1.clone();
+    assert_eq!(
+        (last["chat_id"].as_str(), last["text"].as_str()),
+        (Some("777"), Some("This chat is no longer linked to Bragnan."))
+    );
+}
+
+#[tokio::test]
+async fn whatsapp_verification_and_signed_webhooks() {
+    let (app, who, calls) = instance(true).await;
+    let verify = |token: &str| {
+        Request::get(format!(
+            "/api/v1/channels/whatsapp/webhook?hub.mode=subscribe&hub.verify_token={token}&hub.challenge=1158201444"
+        ))
+        .body(Body::empty())
+        .unwrap()
+    };
+    let (st, _, body) = call(&app, verify("wa-verify")).await;
+    assert_eq!((st, body.as_slice()), (StatusCode::OK, b"1158201444".as_slice()));
+    let (st, _, _) = call(&app, verify("guess")).await;
+    assert_eq!(st, StatusCode::FORBIDDEN);
+
+    let c = code(&app, &who, "whatsapp").await;
+    let code = c["code"].as_str().unwrap().to_owned();
+    assert_eq!(c["url"], format!("https://wa.me/15550001111?text=link%20{code}"));
+    let payload = whatsapp_text("wamid.in.1", "33612345678", &format!("link {code}"));
+    // Signed with another key, or not at all: refused, nothing linked.
+    let (st, _, _) = call(&app, whatsapp(&payload, "another-secret")).await;
+    assert_eq!(st, StatusCode::UNAUTHORIZED);
+    let mut unsigned = whatsapp(&payload, APP_SECRET);
+    unsigned.headers_mut().remove("x-hub-signature-256");
+    let (st, _, _) = call(&app, unsigned).await;
+    assert_eq!(st, StatusCode::UNAUTHORIZED);
+    assert!(calls.lock().unwrap().is_empty());
+
+    let (st, _, _) = call(&app, whatsapp(&payload, APP_SECRET)).await;
+    assert_eq!(st, StatusCode::OK);
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    let links = json_of(&body)["links"].clone();
+    assert_eq!(
+        (links[0]["channel"].as_str(), links[0]["display_name"].as_str()),
+        (Some("whatsapp"), Some("Ada"))
+    );
+    let messages = || -> Vec<Value> {
+        calls
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|(m, _)| m == "messages")
+            .map(|(_, b)| b.clone())
+            .collect()
+    };
+    let sent = messages().pop().unwrap();
+    assert_eq!(sent["to"], "33612345678");
+    assert!(sent["text"]["body"].as_str().unwrap().contains("now linked"));
+    // Meta retries: the same message is handled once.
+    let (st, _, _) = call(&app, whatsapp(&payload, APP_SECRET)).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(messages().len(), 1);
+}
+
+#[tokio::test]
+async fn without_chat_apps_there_is_nothing_to_link() {
+    let (app, who, _) = instance(false).await;
+    let (_, _, body) = call(&app, req("GET", "/api/v1/chats", &who, Value::Null)).await;
+    assert_eq!(
+        json_of(&body),
+        json!({ "telegram": null, "whatsapp": null, "links": [] })
+    );
+    let (st, _, _) = call(
+        &app,
+        req(
+            "POST",
+            "/api/v1/chats/codes",
+            &who,
+            json!({ "channel": "telegram" }),
+        ),
+    )
+    .await;
+    assert_eq!(st, StatusCode::UNPROCESSABLE_ENTITY);
+    let (st, _, _) = call(&app, telegram(telegram_text(1, 777, "hi"), Some(SECRET))).await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+    let (st, _, _) = call(&app, whatsapp(&whatsapp_text("w.1", "336", "hi"), APP_SECRET)).await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+}

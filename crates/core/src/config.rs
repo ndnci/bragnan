@@ -119,6 +119,42 @@ pub struct Config {
     /// Mail servers (`host:port`) on private networks that email accounts may use, also without
     /// TLS (`BRAGNAN_MAIL_PRIVATE_HOSTS`, comma-separated). Other servers must be public and use TLS.
     pub mail_private_hosts: Vec<String>,
+    /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
+    pub telegram: Option<TelegramConfig>,
+    /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
+    pub whatsapp: Option<WhatsAppConfig>,
+}
+
+/// The instance's Telegram bot (C-002, ADR-0022).
+#[derive(Debug, Clone)]
+pub struct TelegramConfig {
+    /// From BotFather (`BRAGNAN_TELEGRAM_BOT_TOKEN` or `_FILE`).
+    pub token: Secret<String>,
+    /// When set, Telegram calls `BRAGNAN_PUBLIC_URL/api/v1/channels/telegram/webhook` with this
+    /// secret; otherwise the worker asks Telegram for updates (long polling), which also works
+    /// behind NAT.
+    pub webhook_secret: Option<Secret<String>>,
+    /// Bot API base URL (`BRAGNAN_TELEGRAM_API_URL`, default `https://api.telegram.org`).
+    pub api_url: String,
+}
+
+/// WhatsApp Business through Meta's Cloud API (C-002, ADR-0022). Messages arrive by webhook only.
+#[derive(Debug, Clone)]
+pub struct WhatsAppConfig {
+    pub phone_number_id: String,
+    /// A system user access token (`BRAGNAN_WHATSAPP_ACCESS_TOKEN` or `_FILE`).
+    pub access_token: Secret<String>,
+    /// Signs webhook calls (`X-Hub-Signature-256`; `BRAGNAN_WHATSAPP_APP_SECRET` or `_FILE`).
+    pub app_secret: Secret<String>,
+    /// Answers Meta's webhook verification (`BRAGNAN_WHATSAPP_VERIFY_TOKEN`).
+    pub verify_token: Secret<String>,
+    /// The business number shown to people, digits only (`BRAGNAN_WHATSAPP_NUMBER`).
+    pub number: Option<String>,
+    /// Approved message template for notifications outside the 24-hour window, `name:language`
+    /// with one body parameter (`BRAGNAN_WHATSAPP_TEMPLATE`).
+    pub template: Option<(String, String)>,
+    /// Graph API base URL (`BRAGNAN_WHATSAPP_API_URL`, default `https://graph.facebook.com/v23.0`).
+    pub api_url: String,
 }
 
 /// Apps (§14, ADR-0018).
@@ -334,6 +370,8 @@ impl Config {
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
+        let telegram = telegram_from(&get, mode)?;
+        let whatsapp = whatsapp_from(&get, mode)?;
 
         Ok(Config {
             mode,
@@ -362,6 +400,8 @@ impl Config {
             apps,
             vault_import_private,
             mail_private_hosts,
+            telegram,
+            whatsapp,
         })
     }
 
@@ -593,6 +633,151 @@ fn secret_from(
     }
 }
 
+/// An API base URL: HTTPS, or plain HTTP on loopback outside production (tests). No trailing slash.
+fn api_url_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    default: &str,
+    mode: Mode,
+) -> Result<String, ConfigError> {
+    let url = get(key)
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| default.to_owned());
+    let ok = url.starts_with("https://") || (mode != Mode::Production && is_loopback_url(&url));
+    if !ok || url::Url::parse(&url).is_err() {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "must be an https:// URL".into(),
+        });
+    }
+    Ok(url)
+}
+
+fn telegram_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<TelegramConfig>, ConfigError> {
+    let Some(token) = secret_from(
+        get,
+        "BRAGNAN_TELEGRAM_BOT_TOKEN",
+        "BRAGNAN_TELEGRAM_BOT_TOKEN_FILE",
+    )?
+    else {
+        return Ok(None);
+    };
+    // BotFather tokens are `<bot id>:<secret>`; the token is put in request paths, so nothing else.
+    let valid = token.split_once(':').is_some_and(|(id, rest)| {
+        !id.is_empty()
+            && id.chars().all(|c| c.is_ascii_digit())
+            && !rest.is_empty()
+            && rest
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    });
+    if !valid {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_TELEGRAM_BOT_TOKEN",
+            reason: "not a bot token from BotFather".into(),
+        });
+    }
+    let webhook_secret = secret_from(
+        get,
+        "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
+        "BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE",
+    )?;
+    let bad_secret = |w: &str| {
+        !(16..=256).contains(&w.len())
+            || !w
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    };
+    if webhook_secret.as_deref().is_some_and(bad_secret) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_TELEGRAM_WEBHOOK_SECRET",
+            reason: "16 to 256 letters, digits, _ or -".into(),
+        });
+    }
+    Ok(Some(TelegramConfig {
+        token: Secret::new(token),
+        webhook_secret: webhook_secret.map(Secret::new),
+        api_url: api_url_from(get, "BRAGNAN_TELEGRAM_API_URL", "https://api.telegram.org", mode)?,
+    }))
+}
+
+fn whatsapp_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<WhatsAppConfig>, ConfigError> {
+    let Some(phone_number_id) = get("BRAGNAN_WHATSAPP_PHONE_NUMBER_ID")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    if !phone_number_id.chars().all(|c| c.is_ascii_digit()) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_WHATSAPP_PHONE_NUMBER_ID",
+            reason: "digits only".into(),
+        });
+    }
+    let required = |key: &'static str, file: &'static str| -> Result<Secret<String>, ConfigError> {
+        secret_from(get, key, file)?
+            .map(Secret::new)
+            .ok_or(ConfigError::Missing(key))
+    };
+    let access_token = required(
+        "BRAGNAN_WHATSAPP_ACCESS_TOKEN",
+        "BRAGNAN_WHATSAPP_ACCESS_TOKEN_FILE",
+    )?;
+    let app_secret = required("BRAGNAN_WHATSAPP_APP_SECRET", "BRAGNAN_WHATSAPP_APP_SECRET_FILE")?;
+    let verify_token = required(
+        "BRAGNAN_WHATSAPP_VERIFY_TOKEN",
+        "BRAGNAN_WHATSAPP_VERIFY_TOKEN_FILE",
+    )?;
+    let number = get("BRAGNAN_WHATSAPP_NUMBER")
+        .map(|v| v.chars().filter(char::is_ascii_digit).collect::<String>())
+        .filter(|v| !v.is_empty());
+    let template = match get("BRAGNAN_WHATSAPP_TEMPLATE")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+    {
+        None => None,
+        Some(v) => {
+            let (name, lang) = v.split_once(':').ok_or(ConfigError::Invalid {
+                key: "BRAGNAN_WHATSAPP_TEMPLATE",
+                reason: "expected name:language".into(),
+            })?;
+            let ok = |s: &str, extra: char| {
+                !s.is_empty()
+                    && s.chars()
+                        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == extra)
+            };
+            if !ok(name, '_') || !ok(&lang.to_ascii_lowercase(), '_') {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_WHATSAPP_TEMPLATE",
+                    reason: "expected name:language".into(),
+                });
+            }
+            Some((name.to_owned(), lang.to_owned()))
+        }
+    };
+    Ok(Some(WhatsAppConfig {
+        phone_number_id,
+        access_token,
+        app_secret,
+        verify_token,
+        number,
+        template,
+        api_url: api_url_from(
+            get,
+            "BRAGNAN_WHATSAPP_API_URL",
+            "https://graph.facebook.com/v23.0",
+            mode,
+        )?,
+    }))
+}
+
 fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<OidcConfig>, ConfigError> {
     let Some(issuer) = get("BRAGNAN_OIDC_ISSUER").filter(|v| !v.trim().is_empty()) else {
         return Ok(None);
@@ -784,6 +969,61 @@ mod tests {
         for bad in ["mail.lan", "mail.lan:0", "mail.lan:x", "::1:25", "a b:25", ":25"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn chat_channels_are_checked() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(c.telegram.is_none() && c.whatsapp.is_none());
+        let c = cfg(&[("BRAGNAN_TELEGRAM_BOT_TOKEN", "123456:AA-bc_DEF")]).unwrap_or_else(|e| panic!("{e}"));
+        let t = c.telegram.unwrap_or_else(|| panic!("telegram"));
+        assert_eq!(t.api_url, "https://api.telegram.org");
+        assert!(t.webhook_secret.is_none());
+        for bad in [
+            vec![("BRAGNAN_TELEGRAM_BOT_TOKEN", "no-colon")],
+            vec![("BRAGNAN_TELEGRAM_BOT_TOKEN", "12:a/b")],
+            vec![
+                ("BRAGNAN_TELEGRAM_BOT_TOKEN", "1:a"),
+                ("BRAGNAN_TELEGRAM_WEBHOOK_SECRET", "short"),
+            ],
+            vec![
+                ("BRAGNAN_TELEGRAM_BOT_TOKEN", "1:a"),
+                ("BRAGNAN_TELEGRAM_API_URL", "http://api.example"),
+            ],
+            vec![("BRAGNAN_WHATSAPP_PHONE_NUMBER_ID", "123")],
+            vec![
+                ("BRAGNAN_WHATSAPP_PHONE_NUMBER_ID", "123"),
+                ("BRAGNAN_WHATSAPP_ACCESS_TOKEN", "t"),
+                ("BRAGNAN_WHATSAPP_APP_SECRET", "s"),
+                ("BRAGNAN_WHATSAPP_VERIFY_TOKEN", "v"),
+                ("BRAGNAN_WHATSAPP_TEMPLATE", "Bad Name"),
+            ],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
+        let c = cfg(&[
+            ("BRAGNAN_WHATSAPP_PHONE_NUMBER_ID", "1055"),
+            ("BRAGNAN_WHATSAPP_ACCESS_TOKEN", "t"),
+            ("BRAGNAN_WHATSAPP_APP_SECRET", "s"),
+            ("BRAGNAN_WHATSAPP_VERIFY_TOKEN", "v"),
+            ("BRAGNAN_WHATSAPP_NUMBER", "+33 6 12 34 56 78"),
+            ("BRAGNAN_WHATSAPP_TEMPLATE", "bragnan_notice:en_US"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
+        assert_eq!(w.number.as_deref(), Some("33612345678"));
+        assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
     }
 
     #[test]
