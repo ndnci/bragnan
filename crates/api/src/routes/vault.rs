@@ -621,6 +621,8 @@ pub struct ImportPreviewDto {
     /// Entries left out (cards, identities, empty entries…).
     pub skipped: usize,
     pub items: Vec<ImportItemDto>,
+    /// Live imports: pass it back to the import, which is refused if the source changed.
+    pub snapshot: Option<String>,
 }
 
 /// Reads an export file and lists what would be imported (no passwords), with duplicates.
@@ -632,10 +634,19 @@ pub async fn import_preview(
     Json(req): Json<ImportFile>,
 ) -> ApiResult<Json<ImportPreviewDto>> {
     let parsed = read_file(&req)?;
+    Ok(Json(preview_of(&state, &ctx, &parsed, None).await?))
+}
+
+async fn preview_of(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    parsed: &bragnan_vault::transfer::Parsed,
+    snapshot: Option<String>,
+) -> Result<ImportPreviewDto, Error> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let existing = bragnan_vault::transfer::existing(&mut tx, &state.envelope, ctx.scope()).await?;
     commit(tx).await?;
-    let items = bragnan_vault::transfer::preview(&parsed, &existing)
+    let items = bragnan_vault::transfer::preview(parsed, &existing)
         .into_iter()
         .map(|p| ImportItemDto {
             index: p.index,
@@ -651,11 +662,12 @@ pub async fn import_preview(
             notes: p.notes.into_iter().map(str::to_owned).collect(),
         })
         .collect();
-    Ok(Json(ImportPreviewDto {
+    Ok(ImportPreviewDto {
         format: parsed.format.as_str().into(),
         skipped: parsed.skipped,
         items,
-    }))
+        snapshot,
+    })
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -684,15 +696,26 @@ pub async fn import(
     Json(req): Json<ImportRequest>,
 ) -> ApiResult<Json<ImportResultDto>> {
     let parsed = read_file(&req.file)?;
-    let chosen: std::collections::HashSet<usize> = req.indices.into_iter().collect();
+    let created = import_chosen(&state, &ctx, parsed, req.indices, req.workspace_id).await?;
+    Ok(Json(ImportResultDto { created }))
+}
+
+async fn import_chosen(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    parsed: bragnan_vault::transfer::Parsed,
+    indices: Vec<usize>,
+    workspace_id: Option<Uuid>,
+) -> Result<usize, Error> {
+    let chosen: std::collections::HashSet<usize> = indices.into_iter().collect();
     if chosen.is_empty() {
-        return Err(Error::field("indices", "required").into());
+        return Err(Error::field("indices", "required"));
     }
     if chosen.iter().any(|i| *i >= parsed.items.len()) {
-        return Err(Error::field("indices", "invalid").into());
+        return Err(Error::field("indices", "invalid"));
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let workspace_id = match req.workspace_id {
+    let workspace_id = match workspace_id {
         Some(w) => {
             writable_workspace(&mut tx, w).await?;
             w
@@ -709,6 +732,119 @@ pub async fn import(
     )
     .await?;
     commit(tx).await?;
+    Ok(created)
+}
+
+// ── Live import (V-004b) ────────────────────────────────────────────────────
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = VaultLiveSources)]
+pub struct LiveSourcesDto {
+    /// Private-network origins the administrator allows (`BRAGNAN_VAULT_IMPORT_PRIVATE`). Other
+    /// sources must be public HTTPS addresses.
+    pub private_origins: Vec<String>,
+}
+
+/// Which addresses a live import may read.
+#[utoipa::path(get, operation_id = "getVaultLiveSources", path = "/api/v1/vault/import/live", tag = "vault",
+    responses((status = 200, body = LiveSourcesDto), (status = 401, body = Problem)))]
+pub async fn live_sources(State(state): State<AppState>, Authed(_ctx): Authed) -> Json<LiveSourcesDto> {
+    Json(LiveSourcesDto {
+        private_origins: state.cfg.vault_import_private.clone(),
+    })
+}
+
+/// A running password manager to read from. Never stored; the token is wiped after the request.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = VaultLiveSource)]
+pub struct LiveSource {
+    /// `1password_connect` or `bitwarden_serve`.
+    pub source: String,
+    /// Base address, e.g. `http://127.0.0.1:8087` for `bw serve`.
+    pub url: String,
+    /// 1Password Connect token (required for that source).
+    pub token: Option<String>,
+}
+
+impl Drop for LiveSource {
+    fn drop(&mut self) {
+        use zeroize::Zeroize;
+        if let Some(t) = self.token.as_mut() {
+            t.zeroize();
+        }
+    }
+}
+
+async fn read_live(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    src: &LiveSource,
+) -> Result<bragnan_vault::transfer::Parsed, Error> {
+    // Each read reaches another server: limit them like sign-in attempts.
+    if !state.auth_limiter.check(&format!("vault-live|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    let source =
+        bragnan_vault::live::Source::parse(&src.source).ok_or_else(|| Error::field("source", "invalid"))?;
+    bragnan_vault::live::read(bragnan_vault::live::Target {
+        source,
+        url: &src.url,
+        token: src.token.as_deref(),
+        private_origins: &state.cfg.vault_import_private,
+    })
+    .await
+}
+
+/// Reads a running password manager and lists what would be imported (no passwords).
+#[utoipa::path(post, operation_id = "previewVaultLiveImport", path = "/api/v1/vault/import/live/preview", tag = "vault",
+    request_body = LiveSource,
+    responses((status = 200, body = ImportPreviewDto), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn live_preview(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<LiveSource>,
+) -> ApiResult<Json<ImportPreviewDto>> {
+    let parsed = read_live(&state, &ctx, &req).await?;
+    let snapshot = bragnan_vault::transfer::snapshot(&parsed);
+    Ok(Json(preview_of(&state, &ctx, &parsed, Some(snapshot)).await?))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = VaultLiveImportRequest)]
+pub struct LiveImportRequest {
+    #[serde(flatten)]
+    pub source: LiveSource,
+    /// Indexes from the preview to import.
+    pub indices: Vec<usize>,
+    /// The preview's snapshot.
+    pub snapshot: String,
+    /// Defaults to the personal workspace.
+    pub workspace_id: Option<Uuid>,
+}
+
+/// Reads the source again and imports the chosen entries, all or nothing. Refused when the
+/// source changed since the preview.
+#[utoipa::path(post, operation_id = "importVaultLive", path = "/api/v1/vault/import/live", tag = "vault",
+    request_body = LiveImportRequest,
+    responses((status = 200, body = ImportResultDto), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn live_import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<LiveImportRequest>,
+) -> ApiResult<Json<ImportResultDto>> {
+    let parsed = read_live(&state, &ctx, &req.source).await?;
+    if bragnan_vault::transfer::snapshot(&parsed) != req.snapshot {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "The password manager changed since the preview. Preview it again.",
+        )
+        .into());
+    }
+    let created = import_chosen(&state, &ctx, parsed, req.indices, req.workspace_id).await?;
     Ok(Json(ImportResultDto { created }))
 }
 

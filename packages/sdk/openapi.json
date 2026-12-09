@@ -11078,6 +11078,138 @@
         }
       }
     },
+    "/api/v1/vault/import/live": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Which addresses a live import may read.",
+        "operationId": "getVaultLiveSources",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultLiveSources"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Reads the source again and imports the chosen entries, all or nothing. Refused when the\nsource changed since the preview.",
+        "operationId": "importVaultLive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultLiveImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultImportResult"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/import/live/preview": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Reads a running password manager and lists what would be imported (no passwords).",
+        "operationId": "previewVaultLiveImport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultLiveSource"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultImportPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/import/preview": {
       "post": {
         "tags": [
@@ -21443,6 +21575,13 @@
             "type": "integer",
             "description": "Entries left out (cards, identities, empty entries…).",
             "minimum": 0
+          },
+          "snapshot": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Live imports: pass it back to the import, which is refused if the source changed."
           }
         }
       },
@@ -21628,6 +21767,82 @@
               "$ref": "#/components/schemas/VaultShare"
             },
             "description": "People it is shared with (owner only)."
+          }
+        }
+      },
+      "VaultLiveImportRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VaultLiveSource"
+          },
+          {
+            "type": "object",
+            "required": [
+              "indices",
+              "snapshot"
+            ],
+            "properties": {
+              "indices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Indexes from the preview to import."
+              },
+              "snapshot": {
+                "type": "string",
+                "description": "The preview's snapshot."
+              },
+              "workspace_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Defaults to the personal workspace."
+              }
+            }
+          }
+        ]
+      },
+      "VaultLiveSource": {
+        "type": "object",
+        "description": "A running password manager to read from. Never stored; the token is wiped after the request.",
+        "required": [
+          "source",
+          "url"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "`1password_connect` or `bitwarden_serve`."
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "1Password Connect token (required for that source)."
+          },
+          "url": {
+            "type": "string",
+            "description": "Base address, e.g. `http://127.0.0.1:8087` for `bw serve`."
+          }
+        }
+      },
+      "VaultLiveSources": {
+        "type": "object",
+        "required": [
+          "private_origins"
+        ],
+        "properties": {
+          "private_origins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Private-network origins the administrator allows (`BRAGNAN_VAULT_IMPORT_PRIVATE`). Other\nsources must be public HTTPS addresses."
           }
         }
       },

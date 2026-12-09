@@ -31,6 +31,12 @@ x-server-env: &server-env
   BRAGNAN_UPDATE_CHANNEL: ${BRAGNAN_UPDATE_CHANNEL:-stable}
   BRAGNAN_APP_PUBLISHER_KEYS: ${BRAGNAN_APP_PUBLISHER_KEYS:-}
   BRAGNAN_APPS_ALLOW_UNSIGNED: ${BRAGNAN_APPS_ALLOW_UNSIGNED:-false}
+  # App registries read by this instance, and the one it serves (key file under ./secrets).
+  BRAGNAN_APP_REGISTRIES: ${BRAGNAN_APP_REGISTRIES:-}
+  BRAGNAN_REGISTRY_KEY_FILE: ${BRAGNAN_REGISTRY_KEY_FILE:-}
+  BRAGNAN_REGISTRY_NAME: ${BRAGNAN_REGISTRY_NAME:-}
+  # Private-network password managers people may import from (1Password Connect, bw serve).
+  BRAGNAN_VAULT_IMPORT_PRIVATE: ${BRAGNAN_VAULT_IMPORT_PRIVATE:-}
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"

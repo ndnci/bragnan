@@ -182,6 +182,11 @@ pub fn router(state: AppState) -> Router {
                 .patch(routes::vault::update)
                 .delete(routes::vault::delete),
         )
+        .route(
+            "/vault/import/live",
+            get(routes::vault::live_sources).post(routes::vault::live_import),
+        )
+        .route("/vault/import/live/preview", post(routes::vault::live_preview))
         .route("/vault/export", post(routes::vault::export))
         .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
         .route("/vault/items/{id}/code", post(routes::vault::code))

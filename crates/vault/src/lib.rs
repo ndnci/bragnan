@@ -13,6 +13,7 @@ pub mod broker;
 pub mod crypto;
 pub mod items;
 pub mod keyring;
+pub mod live;
 pub mod rewrap;
 pub mod store;
 pub mod totp;

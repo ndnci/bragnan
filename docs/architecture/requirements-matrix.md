@@ -76,7 +76,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 |---|---|---|---|---|---|
 | V-001..003 | Envelope encryption, vault items, secret broker | done | `crates/vault` | `crates/vault/tests/vault_store.rs`, `crates/agent/tests/credentials.rs`, E2E "vault" | ADR-0006 |
 | V-004 | Import/export of password manager files | done | `crates/vault/src/transfer.rs` | unit tests, E2E "vault: import" | — |
-| V-004b | Live import from password manager APIs | planned | — | — | — |
+| V-004b | Live import from 1Password Connect and `bw serve` (read-only, admin-allowed private origins, same preview) | done | `crates/vault/src/live.rs`, `crates/vault/src/transfer.rs`, `apps/web/src/components/panels/vault/Transfer.tsx` | `crates/api/tests/vault_live.rs`, E2E "vault: import" | `docs/architecture/adr/0006-vault-envelope-encryption.md` |
 | S-001..005 | Object stores, files, uploads, share links, storage migration, sorting rules | done | `crates/storage`, `crates/files` | `crates/storage/tests/stores.rs`, `crates/files/tests/flow.rs`, `crates/files/tests/migration.rs`, `crates/files/tests/organize.rs`, E2E "files", "storage" | ADR-0015, `docs/operations/files.md` |
 | C-001 | Email (IMAP/SMTP, OAuth) | planned (outgoing notification mail only) | — | — | — |
 | C-002 | Telegram, WhatsApp | planned | — | — | — |

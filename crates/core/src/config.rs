@@ -112,6 +112,10 @@ pub struct Config {
     pub oidc: Option<OidcConfig>,
     /// Apps: where their data lives and which publishers are trusted.
     pub apps: AppsConfig,
+    /// Origins (`scheme://host:port`) on private networks that live vault imports may read, such
+    /// as a 1Password Connect server or `bw serve` (`BRAGNAN_VAULT_IMPORT_PRIVATE`, comma-separated).
+    /// Other sources must be public HTTPS addresses.
+    pub vault_import_private: Vec<String>,
 }
 
 /// Apps (§14, ADR-0018).
@@ -325,6 +329,7 @@ impl Config {
 
         let oidc = oidc_from(&get, mode)?;
         let apps = apps_from(&get, &storage_dir, mode)?;
+        let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
 
         Ok(Config {
             mode,
@@ -351,6 +356,7 @@ impl Config {
             files,
             oidc,
             apps,
+            vault_import_private,
         })
     }
 
@@ -627,6 +633,42 @@ fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
     }))
 }
 
+/// A comma-separated list of `http(s)://host[:port]` origins (no path, query or credentials),
+/// normalized like a browser origin (default ports dropped).
+fn origins_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+) -> Result<Vec<String>, ConfigError> {
+    let mut out: Vec<String> = Vec::new();
+    for raw in get(key).unwrap_or_default().split(',') {
+        let raw = raw.trim();
+        if raw.is_empty() {
+            continue;
+        }
+        let invalid = |reason: &str| ConfigError::Invalid {
+            key,
+            reason: format!("'{raw}': {reason}"),
+        };
+        let url = url::Url::parse(raw).map_err(|_| invalid("not a URL"))?;
+        if !matches!(url.scheme(), "http" | "https") || url.host_str().is_none() {
+            return Err(invalid("must be an http:// or https:// address"));
+        }
+        if !url.username().is_empty()
+            || url.password().is_some()
+            || url.path() != "/"
+            || url.query().is_some()
+            || url.fragment().is_some()
+        {
+            return Err(invalid("only scheme, host and port are allowed"));
+        }
+        let origin = url.origin().ascii_serialization();
+        if !out.contains(&origin) {
+            out.push(origin);
+        }
+    }
+    Ok(out)
+}
+
 fn is_loopback_url(url: &str) -> bool {
     let rest = url.trim_start_matches("http://");
     let host = rest.split(['/', ':']).next().unwrap_or_default();
@@ -662,6 +704,27 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn private_vault_import_origins_are_normalized() {
+        let cfg = |v: &str| {
+            Config::from_lookup(|k| match k {
+                "BRAGNAN_PUBLIC_URL" => Some("https://b.example.test".into()),
+                "DATABASE_URL" => Some("postgres://localhost/x".into()),
+                "BRAGNAN_VAULT_IMPORT_PRIVATE" => Some(v.into()),
+                _ => None,
+            })
+        };
+        let c = cfg("http://127.0.0.1:8087, HTTP://Connect.lan:80/,http://127.0.0.1:8087")
+            .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.vault_import_private,
+            vec!["http://127.0.0.1:8087", "http://connect.lan"]
+        );
+        for bad in ["ftp://x", "http://x/path", "http://u:p@x", "http://x/?q", "nope"] {
+            assert!(cfg(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]

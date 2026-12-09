@@ -3405,6 +3405,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/import/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Which addresses a live import may read. */
+        get: operations["getVaultLiveSources"];
+        put?: never;
+        /**
+         * Reads the source again and imports the chosen entries, all or nothing. Refused when the
+         *     source changed since the preview.
+         */
+        post: operations["importVaultLive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/import/live/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads a running password manager and lists what would be imported (no passwords). */
+        post: operations["previewVaultLiveImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/import/preview": {
         parameters: {
             query?: never;
@@ -6616,6 +6654,8 @@ export interface components {
             items: components["schemas"]["VaultImportItem"][];
             /** @description Entries left out (cards, identities, empty entries…). */
             skipped: number;
+            /** @description Live imports: pass it back to the import, which is refused if the source changed. */
+            snapshot?: string | null;
         };
         VaultImportRequest: components["schemas"]["VaultImportFile"] & {
             /** @description Indexes from the preview to import. */
@@ -6674,6 +6714,33 @@ export interface components {
             item: components["schemas"]["VaultItem"];
             /** @description People it is shared with (owner only). */
             shares: components["schemas"]["VaultShare"][];
+        };
+        VaultLiveImportRequest: components["schemas"]["VaultLiveSource"] & {
+            /** @description Indexes from the preview to import. */
+            indices: number[];
+            /** @description The preview's snapshot. */
+            snapshot: string;
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace.
+             */
+            workspace_id?: string | null;
+        };
+        /** @description A running password manager to read from. Never stored; the token is wiped after the request. */
+        VaultLiveSource: {
+            /** @description `1password_connect` or `bitwarden_serve`. */
+            source: string;
+            /** @description 1Password Connect token (required for that source). */
+            token?: string | null;
+            /** @description Base address, e.g. `http://127.0.0.1:8087` for `bw serve`. */
+            url: string;
+        };
+        VaultLiveSources: {
+            /**
+             * @description Private-network origins the administrator allows (`BRAGNAN_VAULT_IMPORT_PRIVATE`). Other
+             *     sources must be public HTTPS addresses.
+             */
+            private_origins: string[];
         };
         VaultMember: {
             display_name: string;
@@ -14934,6 +15001,119 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getVaultLiveSources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultLiveSources"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    importVaultLive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultLiveImportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportResult"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewVaultLiveImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultLiveSource"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultImportPreview"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -969,6 +969,18 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   await expect(dialog.getByText("Already in your vault")).toHaveCount(3);
   await expect(dialog.getByRole("button", { name: "Import 0 items" })).toBeDisabled();
 
+  // Live import: a private address the administrator did not allow is refused before any request.
+  const live = dialog.getByRole("region", { name: "Import from a running password manager" });
+  await expect(live.getByText("Only public HTTPS addresses can be read.", { exact: false })).toBeVisible();
+  await live.getByText("1Password Connect", { exact: true }).click();
+  await live.getByRole("textbox", { name: "Address" }).fill("http://10.255.255.1:8080");
+  await expect(live.getByRole("button", { name: "Read items" })).toBeDisabled();
+  await live.getByLabel("Connect token").fill("token-for-e2e");
+  await live.getByRole("button", { name: "Read items" }).click();
+  await expect(
+    live.getByText("This address is on a private network that is not allowed, or is not HTTPS."),
+  ).toBeVisible();
+
   const pw = dialog.getByLabel("Your account password");
   await pw.fill("not the password");
   await dialog.getByRole("button", { name: "Download export" }).click();

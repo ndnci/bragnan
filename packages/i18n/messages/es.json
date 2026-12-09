@@ -1749,9 +1749,38 @@
         "protonpass_json": "Proton Pass (JSON)",
         "protonpass_csv": "Proton Pass (CSV)",
         "lastpass_csv": "LastPass (CSV)",
-        "csv": "CSV (columnas de Bitwarden)"
+        "csv": "CSV (columnas de Bitwarden)",
+        "1password_connect": "1Password Connect",
+        "bitwarden_serve": "Bitwarden (bw serve)"
       },
-      "clearFile": "Quitar el archivo"
+      "clearFile": "Quitar el archivo",
+      "live": {
+        "title": "Importar desde un gestor de contraseñas en ejecución",
+        "help": "Lee tus elementos directamente de Bitwarden o 1Password, sin archivo de exportación. Bragnan solo lee: nada cambia en el otro gestor, y la dirección y el token no se guardan.",
+        "bitwarden": "Bitwarden (bw serve)",
+        "onepassword": "1Password Connect",
+        "bitwardenHelp": "Ejecuta `bw unlock` y luego `bw serve` en una máquina que Bragnan pueda alcanzar, e indica su dirección.",
+        "onepasswordHelp": "Indica la dirección de tu servidor 1Password Connect y un token de Connect con acceso de lectura a las bóvedas que quieres importar.",
+        "url": "Dirección",
+        "token": "Token de Connect",
+        "allowed": "Direcciones locales permitidas por tu administrador: {origins}. Las demás fuentes deben usar una dirección HTTPS pública.",
+        "publicOnly": "Solo se pueden leer direcciones HTTPS públicas. Para leer un servidor de tu red, un administrador puede permitirlo (BRAGNAN_VAULT_IMPORT_PRIVATE).",
+        "read": "Leer elementos",
+        "found": "{count, plural, one {# elemento encontrado} other {# elementos encontrados}}.",
+        "previewTable": "Elementos del gestor de contraseñas",
+        "changed": "El gestor de contraseñas cambió desde que lo leíste. Vuelve a leerlo antes de importar.",
+        "errors": {
+          "not_allowed": "Esta dirección está en una red privada no permitida o no usa HTTPS.",
+          "unreachable": "El gestor de contraseñas no respondió en esta dirección.",
+          "unauthorized": "El token fue rechazado.",
+          "locked": "La bóveda de Bitwarden está bloqueada. Ejecuta bw unlock y vuelve a intentarlo.",
+          "too_many": "Hay demasiados elementos para importar de una vez (5000 como máximo).",
+          "too_large": "La respuesta era demasiado grande.",
+          "unreadable": "No se pudo leer la respuesta. Comprueba que es el tipo de servidor correcto.",
+          "invalid": "Esta dirección no es válida.",
+          "token": "Se necesita un token de Connect."
+        }
+      }
     }
   },
   "security": {

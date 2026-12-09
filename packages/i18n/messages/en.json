@@ -1749,9 +1749,38 @@
         "protonpass_json": "Proton Pass (JSON)",
         "protonpass_csv": "Proton Pass (CSV)",
         "lastpass_csv": "LastPass (CSV)",
-        "csv": "CSV (Bitwarden columns)"
+        "csv": "CSV (Bitwarden columns)",
+        "1password_connect": "1Password Connect",
+        "bitwarden_serve": "Bitwarden (bw serve)"
       },
-      "clearFile": "Remove the file"
+      "clearFile": "Remove the file",
+      "live": {
+        "title": "Import from a running password manager",
+        "help": "Reads your items directly from Bitwarden or 1Password, without an export file. Bragnan only reads; nothing changes in the other manager, and the address and token are not kept.",
+        "bitwarden": "Bitwarden (bw serve)",
+        "onepassword": "1Password Connect",
+        "bitwardenHelp": "Run `bw unlock` then `bw serve` on a machine Bragnan can reach, and give its address.",
+        "onepasswordHelp": "Give the address of your 1Password Connect server and a Connect token with read access to the vaults to import.",
+        "url": "Address",
+        "token": "Connect token",
+        "allowed": "Local addresses your administrator allows: {origins}. Other sources must use a public HTTPS address.",
+        "publicOnly": "Only public HTTPS addresses can be read. To read a server on your network, an administrator can allow it (BRAGNAN_VAULT_IMPORT_PRIVATE).",
+        "read": "Read items",
+        "found": "{count, plural, one {# item} other {# items}} found.",
+        "previewTable": "Items in the password manager",
+        "changed": "The password manager changed since you read it. Read it again before importing.",
+        "errors": {
+          "not_allowed": "This address is on a private network that is not allowed, or is not HTTPS.",
+          "unreachable": "The password manager did not answer at this address.",
+          "unauthorized": "The token was refused.",
+          "locked": "The Bitwarden vault is locked. Run bw unlock, then try again.",
+          "too_many": "There are too many items to import at once (5,000 at most).",
+          "too_large": "The answer was too large.",
+          "unreadable": "The answer could not be read. Check that this is the right kind of server.",
+          "invalid": "This address is not valid.",
+          "token": "A Connect token is required."
+        }
+      }
     }
   },
   "security": {

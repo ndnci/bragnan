@@ -1,6 +1,6 @@
 # Threat model
 
-Version 8 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 9 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -80,8 +80,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   The checked addresses are pinned, so there is no second DNS lookup and no rebinding. Redirects
   are never followed automatically.
 - Cloud metadata addresses are always blocked. Loopback, private, link-local, CGNAT and ULA ranges
-  are blocked unless an administrator approves a specific local service (for example Ollama).
-  Public targets require HTTPS.
+  are blocked unless an administrator approves a specific local service (for example Ollama, or
+  a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports, which are
+  also rate limited per person). Public targets require HTTPS.
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 

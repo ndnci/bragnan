@@ -1,13 +1,28 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, FileInput, PasswordInput, Select, Table } from "@mantine/core";
-import { IconAlertTriangle, IconDownload, IconFileImport } from "@tabler/icons-react";
+import {
+  Alert,
+  Badge,
+  Button,
+  Checkbox,
+  FileInput,
+  PasswordInput,
+  SegmentedControl,
+  Select,
+  Table,
+  TextInput,
+} from "@mantine/core";
+import { IconAlertTriangle, IconDownload, IconFileImport, IconPlugConnected } from "@tabler/icons-react";
+import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   useExportVault,
   useImportVault,
+  useImportVaultLive,
   usePreviewVaultImport,
+  usePreviewVaultLiveImport,
+  useVaultLiveSources,
   type VaultExportFormat,
   type VaultImportPreview,
 } from "@/lib/api";
@@ -33,6 +48,8 @@ export function Transfer({ onDone }: { onDone: () => void }) {
   return (
     <div className="flex flex-col gap-6">
       <ImportSection onDone={onDone} />
+      <div className="border-t border-line" />
+      <LiveSection onDone={onDone} />
       <div className="border-t border-line" />
       <ExportSection />
       <p className="m-0 text-xs text-muted">{t("syncLater")}</p>
@@ -69,20 +86,11 @@ function ImportSection({ onDone }: { onDone: () => void }) {
         onSuccess: (p) => {
           setData(encoded);
           setResult(p);
-          setPicked(new Set(p.items.filter((i) => !i.duplicate_of && !i.repeated).map((i) => i.index)));
+          setPicked(newOnly(p));
         },
         onError: (e) => setError(fieldErrors(e, tc).file ?? errorMessage(e, tc)),
       },
     );
-  }
-
-  function toggle(index: number, on: boolean) {
-    setPicked((prev) => {
-      const next = new Set(prev);
-      if (on) next.add(index);
-      else next.delete(index);
-      return next;
-    });
   }
 
   function submit() {
@@ -103,7 +111,6 @@ function ImportSection({ onDone }: { onDone: () => void }) {
   }
 
   const items = result?.items ?? [];
-  const all = items.length > 0 && picked.size === items.length;
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="vault-import">
@@ -134,80 +141,7 @@ function ImportSection({ onDone }: { onDone: () => void }) {
             {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
           </p>
           {items.length > 0 && (
-            <div className="max-h-[360px] overflow-auto rounded-xl border border-line">
-              <Table highlightOnHover verticalSpacing={6} aria-label={t("previewTable")}>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th className="w-8">
-                      <Checkbox
-                        size="xs"
-                        aria-label={t("selectAll")}
-                        checked={all}
-                        indeterminate={picked.size > 0 && !all}
-                        onChange={(e) =>
-                          setPicked(e.currentTarget.checked ? new Set(items.map((i) => i.index)) : new Set())
-                        }
-                      />
-                    </Table.Th>
-                    <Table.Th>{t("name")}</Table.Th>
-                    <Table.Th>{t("details")}</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {items.map((i) => (
-                    <Table.Tr key={i.index}>
-                      <Table.Td>
-                        <Checkbox
-                          size="xs"
-                          aria-label={t("include", { name: i.name })}
-                          checked={picked.has(i.index)}
-                          onChange={(e) => toggle(i.index, e.currentTarget.checked)}
-                        />
-                      </Table.Td>
-                      <Table.Td>
-                        <span className="flex items-center gap-2">
-                          <span className="text-accent">
-                            <KindIcon kind={i.kind} />
-                          </span>
-                          <span className="flex min-w-0 flex-col">
-                            <span className="truncate text-sm text-ink">{i.name}</span>
-                            {(i.username || i.url) && (
-                              <span className="truncate text-xs text-muted">
-                                {[i.username, i.url].filter(Boolean).join(" · ")}
-                              </span>
-                            )}
-                          </span>
-                        </span>
-                      </Table.Td>
-                      <Table.Td>
-                        <span className="flex flex-wrap gap-1">
-                          {i.duplicate_of && (
-                            <Badge size="xs" color="yellow" variant="light">
-                              {t("duplicate")}
-                            </Badge>
-                          )}
-                          {i.repeated && (
-                            <Badge size="xs" color="yellow" variant="light">
-                              {t("repeated")}
-                            </Badge>
-                          )}
-                          {i.has_totp && (
-                            <Badge size="xs" variant="light">
-                              {t("hasCode")}
-                            </Badge>
-                          )}
-                          {i.notes.includes("totp_dropped") && (
-                            <Badge size="xs" color="red" variant="light">
-                              {t("codeDropped")}
-                            </Badge>
-                          )}
-                        </span>
-                      </Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
-            </div>
+            <PreviewTable items={items} picked={picked} setPicked={setPicked} label={t("previewTable")} />
           )}
           <div className="flex gap-2">
             <Button size="xs" onClick={submit} loading={run.isPending} disabled={picked.size === 0}>
@@ -220,6 +154,279 @@ function ImportSection({ onDone }: { onDone: () => void }) {
         </div>
       )}
     </section>
+  );
+}
+
+type LiveKind = "1password_connect" | "bitwarden_serve";
+const LIVE_ERRORS = new Set([
+  "not_allowed",
+  "unreachable",
+  "unauthorized",
+  "locked",
+  "too_many",
+  "too_large",
+  "unreadable",
+  "invalid",
+]);
+
+/** Reads a running password manager instead of a file (V-004b). Read-only; nothing is kept. */
+function LiveSection({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("vault.transfer");
+  const tl = useTranslations("vault.transfer.live");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const sources = useVaultLiveSources();
+  const preview = usePreviewVaultLiveImport();
+  const run = useImportVaultLive();
+  const [source, setSource] = useState<LiveKind>("bitwarden_serve");
+  const [url, setUrl] = useState("");
+  const [token, setToken] = useState("");
+  const [result, setResult] = useState<VaultImportPreview | null>(null);
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const [error, setError] = useState<string | null>(null);
+
+  function explain(e: unknown): string {
+    if (e instanceof ApiError) {
+      const field = e.fields.find((f) => f.field === "url" || f.field === "token");
+      if (field?.field === "token") return tl("errors.token");
+      if (field && LIVE_ERRORS.has(field.code)) return tl(`errors.${field.code}`);
+    }
+    return errorMessage(e, tc);
+  }
+
+  function reset() {
+    setResult(null);
+    setPicked(new Set());
+    setError(null);
+  }
+
+  function read(e: React.FormEvent) {
+    e.preventDefault();
+    reset();
+    preview.mutate(
+      { source, url: url.trim(), token: source === "1password_connect" ? token : null },
+      {
+        onSuccess: (p) => {
+          setResult(p);
+          setPicked(newOnly(p));
+        },
+        onError: (err) => setError(explain(err)),
+      },
+    );
+  }
+
+  function submit() {
+    if (!result?.snapshot) return;
+    run.mutate(
+      {
+        source,
+        url: url.trim(),
+        token: source === "1password_connect" ? token : null,
+        indices: [...picked].sort((a, b) => a - b),
+        snapshot: result.snapshot,
+      },
+      {
+        onSuccess: (r) => {
+          notify.saved(t("imported", { count: r.created }));
+          setToken("");
+          reset();
+          onDone();
+        },
+        onError: (err) => {
+          if (err instanceof ApiError && err.code === "conflict") {
+            reset();
+            setError(tl("changed"));
+          } else {
+            notify.error(err);
+          }
+        },
+      },
+    );
+  }
+
+  const origins = sources.data?.private_origins ?? [];
+  const items = result?.items ?? [];
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="vault-live">
+      <h3 id="vault-live" className="m-0 text-base font-semibold text-ink">
+        {tl("title")}
+      </h3>
+      <p className="m-0 text-sm text-muted">{tl("help")}</p>
+      <form className="flex flex-col gap-3" onSubmit={read}>
+        <SegmentedControl
+          size="xs"
+          className="self-start"
+          value={source}
+          onChange={(v) => {
+            setSource(v as LiveKind);
+            reset();
+          }}
+          data={[
+            { value: "bitwarden_serve", label: tl("bitwarden") },
+            { value: "1password_connect", label: tl("onepassword") },
+          ]}
+        />
+        <p className="m-0 text-xs text-muted">
+          {source === "bitwarden_serve" ? tl("bitwardenHelp") : tl("onepasswordHelp")}
+        </p>
+        <TextInput
+          size="xs"
+          label={tl("url")}
+          placeholder={source === "bitwarden_serve" ? "http://127.0.0.1:8087" : "https://connect.example.org"}
+          required
+          value={url}
+          onChange={(e) => setUrl(e.currentTarget.value)}
+          error={error}
+        />
+        {source === "1password_connect" && (
+          <PasswordInput
+            size="xs"
+            label={tl("token")}
+            autoComplete="off"
+            required
+            value={token}
+            onChange={(e) => setToken(e.currentTarget.value)}
+          />
+        )}
+        <p className="m-0 text-xs text-muted">
+          {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
+        </p>
+        <Button
+          size="xs"
+          type="submit"
+          className="self-start"
+          loading={preview.isPending}
+          disabled={!url.trim() || (source === "1password_connect" && !token)}
+          leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+        >
+          {tl("read")}
+        </Button>
+      </form>
+      {result && (
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-sm text-ink">
+            {tl("found", { count: items.length })}
+            {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
+          </p>
+          {items.length > 0 && (
+            <PreviewTable items={items} picked={picked} setPicked={setPicked} label={tl("previewTable")} />
+          )}
+          <div className="flex gap-2">
+            <Button size="xs" onClick={submit} loading={run.isPending} disabled={picked.size === 0}>
+              {t("importButton", { count: picked.size })}
+            </Button>
+            <Button size="xs" variant="default" onClick={reset}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Indexes of the items that are neither in the vault already nor repeated. */
+function newOnly(p: VaultImportPreview): Set<number> {
+  return new Set(p.items.filter((i) => !i.duplicate_of && !i.repeated).map((i) => i.index));
+}
+
+/** What an import would create, with a checkbox per item (never a secret). */
+function PreviewTable({
+  items,
+  picked,
+  setPicked,
+  label,
+}: {
+  items: VaultImportPreview["items"];
+  picked: Set<number>;
+  setPicked: (update: (prev: Set<number>) => Set<number>) => void;
+  label: string;
+}) {
+  const t = useTranslations("vault.transfer");
+  const all = items.length > 0 && picked.size === items.length;
+  function toggle(index: number, on: boolean) {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(index);
+      else next.delete(index);
+      return next;
+    });
+  }
+  return (
+    <div className="max-h-[360px] overflow-auto rounded-xl border border-line">
+      <Table highlightOnHover verticalSpacing={6} aria-label={label}>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th className="w-8">
+              <Checkbox
+                size="xs"
+                aria-label={t("selectAll")}
+                checked={all}
+                indeterminate={picked.size > 0 && !all}
+                onChange={(e) =>
+                  setPicked(() => (e.currentTarget.checked ? new Set(items.map((i) => i.index)) : new Set()))
+                }
+              />
+            </Table.Th>
+            <Table.Th>{t("name")}</Table.Th>
+            <Table.Th>{t("details")}</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {items.map((i) => (
+            <Table.Tr key={i.index}>
+              <Table.Td>
+                <Checkbox
+                  size="xs"
+                  aria-label={t("include", { name: i.name })}
+                  checked={picked.has(i.index)}
+                  onChange={(e) => toggle(i.index, e.currentTarget.checked)}
+                />
+              </Table.Td>
+              <Table.Td>
+                <span className="flex items-center gap-2">
+                  <span className="text-accent">
+                    <KindIcon kind={i.kind} />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate text-sm text-ink">{i.name}</span>
+                    {(i.username || i.url) && (
+                      <span className="truncate text-xs text-muted">
+                        {[i.username, i.url].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
+                  </span>
+                </span>
+              </Table.Td>
+              <Table.Td>
+                <span className="flex flex-wrap gap-1">
+                  {i.duplicate_of && (
+                    <Badge size="xs" color="yellow" variant="light">
+                      {t("duplicate")}
+                    </Badge>
+                  )}
+                  {i.repeated && (
+                    <Badge size="xs" color="yellow" variant="light">
+                      {t("repeated")}
+                    </Badge>
+                  )}
+                  {i.has_totp && (
+                    <Badge size="xs" variant="light">
+                      {t("hasCode")}
+                    </Badge>
+                  )}
+                  {i.notes.includes("totp_dropped") && (
+                    <Badge size="xs" color="red" variant="light">
+                      {t("codeDropped")}
+                    </Badge>
+                  )}
+                </span>
+              </Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </div>
   );
 }
 

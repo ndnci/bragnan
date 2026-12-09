@@ -41,6 +41,10 @@ pub enum Format {
     ProtonPassJson,
     ProtonPassCsv,
     LastPassCsv,
+    /// Read live from a 1Password Connect server (never a file).
+    OnePasswordConnect,
+    /// Read live from the Bitwarden CLI's `bw serve` (never a file).
+    BitwardenServe,
 }
 
 impl Format {
@@ -66,6 +70,8 @@ impl Format {
             Self::ProtonPassJson => "protonpass_json",
             Self::ProtonPassCsv => "protonpass_csv",
             Self::LastPassCsv => "lastpass_csv",
+            Self::OnePasswordConnect => "1password_connect",
+            Self::BitwardenServe => "bitwarden_serve",
         }
     }
 }
@@ -156,7 +162,9 @@ pub fn parse(bytes: &[u8], format: Option<Format>) -> Result<Parsed, Error> {
     match format {
         Some(Format::BitwardenJson) => return bitwarden_json(text.as_bytes()),
         Some(Format::ProtonPassJson) => return proton_json(text.as_bytes()),
-        Some(Format::OnePassword1pux) => return Err(bad("unknown_format")),
+        Some(Format::OnePassword1pux | Format::OnePasswordConnect | Format::BitwardenServe) => {
+            return Err(bad("unknown_format"));
+        }
         Some(f) => return csv_items(text, Some(f)),
         None => {}
     }
@@ -470,6 +478,138 @@ fn one_password_1pux(bytes: &[u8]) -> Result<Parsed, Error> {
         }
     }
     Ok(out)
+}
+
+// ── Live sources ────────────────────────────────────────────────────────────
+
+/// Items and folders as listed by `bw serve` (`GET /list/object/items` and `/list/object/folders`:
+/// `{"success": true, "data": {"data": [...]}}`). They have the shape of a Bitwarden JSON export.
+pub fn bitwarden_serve(items: &[u8], folders: &[u8]) -> Result<Parsed, Error> {
+    let list = |bytes: &[u8]| -> Result<Value, Error> {
+        let v: Value = serde_json::from_slice(bytes).map_err(|_| bad("unreadable"))?;
+        if v.get("success").and_then(Value::as_bool) != Some(true) {
+            return Err(bad("unreadable"));
+        }
+        v.get("data")
+            .and_then(|d| d.get("data"))
+            .filter(|d| d.is_array())
+            .cloned()
+            .ok_or_else(|| bad("unreadable"))
+    };
+    let doc = Zeroizing::new(
+        serde_json::to_vec(&json!({ "encrypted": false, "items": list(items)?, "folders": list(folders)? }))
+            .map_err(|_| bad("unreadable"))?,
+    );
+    let mut out = bitwarden_json(&doc)?;
+    out.format = Format::BitwardenServe;
+    Ok(out)
+}
+
+/// Full items read from 1Password Connect (`GET /v1/vaults/{vault}/items/{item}`), with the name of
+/// their vault. Logins, passwords, API credentials and secure notes are kept.
+pub fn one_password_connect(vaults: &[(String, Vec<Value>)]) -> Result<Parsed, Error> {
+    let mut out = Parsed {
+        format: Format::OnePasswordConnect,
+        items: Vec::new(),
+        skipped: 0,
+    };
+    for (vault, items) in vaults {
+        for item in items {
+            if s(item.get("state")).eq_ignore_ascii_case("archived") {
+                out.skipped += 1;
+                continue;
+            }
+            let fields: Vec<&Value> = item
+                .get("fields")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .collect();
+            let by_purpose = |p: &str| {
+                fields
+                    .iter()
+                    .find(|f| s(f.get("purpose")) == p)
+                    .map(|f| s(f.get("value")))
+                    .unwrap_or_default()
+            };
+            let by_id = |id: &str| {
+                fields
+                    .iter()
+                    .find(|f| s(f.get("id")) == id)
+                    .map(|f| s(f.get("value")))
+                    .unwrap_or_default()
+            };
+            let otp = fields
+                .iter()
+                .find(|f| s(f.get("type")) == "OTP")
+                .map(|f| s(f.get("value")))
+                .unwrap_or_default();
+            let urls: Vec<&Value> = item
+                .get("urls")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .collect();
+            let url = urls
+                .iter()
+                .find(|u| u.get("primary").and_then(Value::as_bool) == Some(true))
+                .or_else(|| urls.first())
+                .map(|u| s(u.get("href")))
+                .unwrap_or_default();
+            let name = s(item.get("title"));
+            let notes = by_purpose("NOTES");
+            let c = match s(item.get("category")).as_str() {
+                "LOGIN" => login(
+                    &name,
+                    &url,
+                    &by_purpose("USERNAME"),
+                    &by_purpose("PASSWORD"),
+                    &otp,
+                    &notes,
+                    vault,
+                ),
+                "PASSWORD" => login(&name, &url, "", &by_purpose("PASSWORD"), &otp, &notes, vault),
+                "API_CREDENTIAL" => login(
+                    &name,
+                    &url,
+                    &by_id("username"),
+                    &by_id("credential"),
+                    "",
+                    &notes,
+                    vault,
+                ),
+                "SECURE_NOTE" => note(&name, &notes, vault),
+                _ => None,
+            };
+            push(&mut out, c)?;
+        }
+    }
+    Ok(out)
+}
+
+/// Orders items so that a second read of an unchanged source gives the same indexes.
+pub fn sort_stable(parsed: &mut Parsed) {
+    parsed.items.sort_by_cached_key(|c| {
+        (
+            key_of(c.kind, &c.name, c.url.as_deref(), &c.fields),
+            c.name.clone(),
+            c.url.clone(),
+        )
+    });
+}
+
+/// A digest of what the preview showed (kinds, names, addresses, usernames; no secret), to refuse
+/// an import when the source changed in between.
+pub fn snapshot(parsed: &Parsed) -> String {
+    use sha2::Digest;
+    let mut h = sha2::Sha256::new();
+    for c in &parsed.items {
+        h.update(key_of(c.kind, &c.name, c.url.as_deref(), &c.fields).as_bytes());
+        h.update(c.name.as_bytes());
+        h.update(c.url.as_deref().unwrap_or_default().as_bytes());
+        h.update([0u8]);
+    }
+    h.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
 // ── CSV formats ─────────────────────────────────────────────────────────────

@@ -1749,9 +1749,38 @@
         "protonpass_json": "Proton Pass (JSON)",
         "protonpass_csv": "Proton Pass (CSV)",
         "lastpass_csv": "LastPass (CSV)",
-        "csv": "CSV (Bitwarden-Spalten)"
+        "csv": "CSV (Bitwarden-Spalten)",
+        "1password_connect": "1Password Connect",
+        "bitwarden_serve": "Bitwarden (bw serve)"
       },
-      "clearFile": "Datei entfernen"
+      "clearFile": "Datei entfernen",
+      "live": {
+        "title": "Aus einem laufenden Passwortmanager importieren",
+        "help": "Liest Ihre Einträge direkt aus Bitwarden oder 1Password, ohne Exportdatei. Bragnan liest nur: Im anderen Manager ändert sich nichts, und Adresse und Token werden nicht gespeichert.",
+        "bitwarden": "Bitwarden (bw serve)",
+        "onepassword": "1Password Connect",
+        "bitwardenHelp": "Führen Sie `bw unlock` und dann `bw serve` auf einem Rechner aus, den Bragnan erreicht, und geben Sie dessen Adresse an.",
+        "onepasswordHelp": "Geben Sie die Adresse Ihres 1Password-Connect-Servers und ein Connect-Token mit Lesezugriff auf die zu importierenden Tresore an.",
+        "url": "Adresse",
+        "token": "Connect-Token",
+        "allowed": "Von Ihrer Administration erlaubte lokale Adressen: {origins}. Andere Quellen müssen eine öffentliche HTTPS-Adresse verwenden.",
+        "publicOnly": "Nur öffentliche HTTPS-Adressen können gelesen werden. Um einen Server in Ihrem Netzwerk zu lesen, kann eine Administratorin oder ein Administrator ihn erlauben (BRAGNAN_VAULT_IMPORT_PRIVATE).",
+        "read": "Einträge lesen",
+        "found": "{count, plural, one {# Eintrag gefunden} other {# Einträge gefunden}}.",
+        "previewTable": "Einträge im Passwortmanager",
+        "changed": "Der Passwortmanager hat sich seit dem Lesen geändert. Lesen Sie ihn vor dem Import erneut.",
+        "errors": {
+          "not_allowed": "Diese Adresse liegt in einem nicht erlaubten privaten Netzwerk oder verwendet kein HTTPS.",
+          "unreachable": "Der Passwortmanager hat unter dieser Adresse nicht geantwortet.",
+          "unauthorized": "Das Token wurde abgelehnt.",
+          "locked": "Der Bitwarden-Tresor ist gesperrt. Führen Sie bw unlock aus und versuchen Sie es erneut.",
+          "too_many": "Es sind zu viele Einträge für einen Import (höchstens 5.000).",
+          "too_large": "Die Antwort war zu groß.",
+          "unreadable": "Die Antwort konnte nicht gelesen werden. Prüfen Sie, ob es die richtige Art von Server ist.",
+          "invalid": "Diese Adresse ist ungültig.",
+          "token": "Ein Connect-Token ist erforderlich."
+        }
+      }
     }
   },
   "security": {

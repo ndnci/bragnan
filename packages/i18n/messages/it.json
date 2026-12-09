@@ -1749,9 +1749,38 @@
         "protonpass_json": "Proton Pass (JSON)",
         "protonpass_csv": "Proton Pass (CSV)",
         "lastpass_csv": "LastPass (CSV)",
-        "csv": "CSV (colonne Bitwarden)"
+        "csv": "CSV (colonne Bitwarden)",
+        "1password_connect": "1Password Connect",
+        "bitwarden_serve": "Bitwarden (bw serve)"
       },
-      "clearFile": "Rimuovi il file"
+      "clearFile": "Rimuovi il file",
+      "live": {
+        "title": "Importa da un gestore di password in esecuzione",
+        "help": "Legge i tuoi elementi direttamente da Bitwarden o 1Password, senza file di esportazione. Bragnan legge soltanto: nell’altro gestore non cambia nulla, e indirizzo e token non vengono conservati.",
+        "bitwarden": "Bitwarden (bw serve)",
+        "onepassword": "1Password Connect",
+        "bitwardenHelp": "Esegui `bw unlock` e poi `bw serve` su una macchina raggiungibile da Bragnan, e indica il suo indirizzo.",
+        "onepasswordHelp": "Indica l’indirizzo del tuo server 1Password Connect e un token Connect con accesso in lettura alle casseforti da importare.",
+        "url": "Indirizzo",
+        "token": "Token Connect",
+        "allowed": "Indirizzi locali consentiti dal tuo amministratore: {origins}. Le altre fonti devono usare un indirizzo HTTPS pubblico.",
+        "publicOnly": "Si possono leggere solo indirizzi HTTPS pubblici. Per leggere un server della tua rete, un amministratore può consentirlo (BRAGNAN_VAULT_IMPORT_PRIVATE).",
+        "read": "Leggi gli elementi",
+        "found": "{count, plural, one {# elemento trovato} other {# elementi trovati}}.",
+        "previewTable": "Elementi nel gestore di password",
+        "changed": "Il gestore di password è cambiato dalla lettura. Rileggilo prima di importare.",
+        "errors": {
+          "not_allowed": "Questo indirizzo è in una rete privata non consentita o non usa HTTPS.",
+          "unreachable": "Il gestore di password non ha risposto a questo indirizzo.",
+          "unauthorized": "Il token è stato rifiutato.",
+          "locked": "La cassaforte Bitwarden è bloccata. Esegui bw unlock e riprova.",
+          "too_many": "Ci sono troppi elementi da importare in una volta (al massimo 5000).",
+          "too_large": "La risposta era troppo grande.",
+          "unreadable": "Non è stato possibile leggere la risposta. Verifica che sia il tipo di server giusto.",
+          "invalid": "Questo indirizzo non è valido.",
+          "token": "Serve un token Connect."
+        }
+      }
     }
   },
   "security": {

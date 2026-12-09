@@ -359,6 +359,29 @@ export function useImportVault() {
   );
 }
 
+/** Private-network addresses the administrator allows live imports to read. */
+export function useVaultLiveSources() {
+  return useQuery({
+    queryKey: ["vault", "live-sources"],
+    queryFn: () => unwrap(api.GET("/api/v1/vault/import/live")),
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** Reads a running password manager (1Password Connect, `bw serve`) and lists what it holds. */
+export function usePreviewVaultLiveImport() {
+  return useMutation({
+    mutationFn: (body: Schemas["VaultLiveSource"]) =>
+      unwrap(api.POST("/api/v1/vault/import/live/preview", { body })),
+  });
+}
+
+export function useImportVaultLive() {
+  return useVaultMutation((body: Schemas["VaultLiveImportRequest"]) =>
+    unwrap(api.POST("/api/v1/vault/import/live", { body })),
+  );
+}
+
 /** Downloads the person's own items as a plain (unencrypted) file. */
 export function useExportVault() {
   return useMutation({

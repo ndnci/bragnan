@@ -78,3 +78,21 @@ Status: Accepted · Date: 2026-12-04
   unencrypted. It needs the account password (rate limited per person), is audited as
   `vault.export`, and is sent with `Cache-Control: no-store`.
 - Imports are one-off copies. Live sync with other managers is not part of this decision.
+
+## Live import (V-004b)
+
+- A person can read items straight from a running password manager instead of a file:
+  **1Password Connect** (`/v1/vaults`, their items, then each item, eight at a time, with a Connect
+  token typed for this import) and **Bitwarden `bw serve`** (`/status`, which must say `unlocked`,
+  then `/list/object/items` and `/list/object/folders`, no token). Only GET requests are sent.
+- The same preview, duplicate detection, item limits and all-or-nothing import apply. Items are
+  sorted so that a second read gives the same indexes, and the preview returns a `snapshot` (a
+  digest of kinds, names, sites and usernames, no secret); the import reads the source again and
+  is refused with a conflict when the snapshot differs.
+- Every request goes through the egress guard. Sources must be public HTTPS addresses unless an
+  administrator lists their origin in `BRAGNAN_VAULT_IMPORT_PRIVATE` (for example
+  `http://127.0.0.1:8087` for `bw serve`); cloud metadata addresses stay blocked. Ids returned by
+  the source are checked before they are put in a path.
+- The token and the address are never stored or logged; the token and the responses are wiped
+  from memory once read. Reads are rate limited per person like sign-in attempts. The import is
+  audited as `vault.import` with the format `1password_connect` or `bitwarden_serve`.
