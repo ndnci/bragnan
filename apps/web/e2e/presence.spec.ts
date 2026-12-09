@@ -1539,8 +1539,12 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   await dialog
     .getByRole("textbox", { name: "Steps" })
     .fill("1. List open tasks.\n2. Ask what to carry over.");
+  // The export must come after the save, not race it.
+  const saved = page.waitForResponse(
+    (r) => r.request().method() === "PUT" && /\/api\/v1\/skills\/[^/]+$/.test(new URL(r.url()).pathname),
+  );
   await dialog.getByRole("button", { name: "Save" }).click();
-  await expect(dialog.getByText("Revision")).toBeVisible();
+  expect((await saved).ok()).toBe(true);
   const download = page.waitForEvent("download");
   await dialog.getByRole("link", { name: "Export SKILL.md" }).click();
   const file = await readFile((await (await download).path())!, "utf8");
