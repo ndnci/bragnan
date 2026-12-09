@@ -2101,6 +2101,14 @@
         "warning": "L'antivirus ne répond pas à son adresse. Les nouveaux fichiers sont marqués comme non analysés en attendant.",
         "off": "Aucun antivirus n'est configuré ; les nouveaux fichiers sont marqués comme non analysés. Renseignez BRAGNAN_CLAMAV_ADDR pour utiliser ClamAV."
       },
+      "code_sandbox": {
+        "title": "Bac à sable de code",
+        "ok": "Le code s'exécute dans un bac à sable gVisor, sans réseau.",
+        "container": "Le code s'exécute dans un conteneur verrouillé, sans gVisor. Installez gVisor (runsc) sur l'hôte du bac à sable pour une isolation plus forte.",
+        "engine": "Le contrôleur du bac à sable répond, mais pas son moteur de conteneurs. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
+        "unreachable": "Le contrôleur du bac à sable ne répond pas à son adresse. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
+        "off": "Aucun bac à sable de code n'est configuré ; l'assistant ne peut pas exécuter de code. Définissez BRAGNAN_SANDBOX_URL pour l'activer."
+      },
       "single_sign_on": {
         "title": "Authentification unique",
         "ok": "La connexion avec {name} est configurée.",

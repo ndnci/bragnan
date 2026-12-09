@@ -34,6 +34,7 @@ bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
+bragnan-sandbox.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true

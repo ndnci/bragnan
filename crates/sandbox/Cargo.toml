@@ -1,0 +1,37 @@
+[package]
+name = "bragnan-sandbox"
+description = "Code sandbox: a separate controller that runs untrusted code in hardened containers, and its client."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "bragnan-sandbox"
+path = "src/main.rs"
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-net.workspace = true
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

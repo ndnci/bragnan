@@ -25,6 +25,7 @@ bragnan-queue.workspace = true
 bragnan-vault.workspace = true
 bragnan-mail.workspace = true
 bragnan-oauth.workspace = true
+bragnan-sandbox.workspace = true
 bragnan-channels.workspace = true
 bragnan-agent.workspace = true
 bragnan-memory.workspace = true

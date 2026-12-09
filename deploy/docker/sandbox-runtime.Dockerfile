@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1
+# Bragnan sandbox runtime: what untrusted programs run in (ADR-0025). Python 3, Node.js and Bash,
+# nothing else of Bragnan. The controller starts it as `nobody`, read-only, without network or
+# capabilities. Add libraries by building your own image FROM this one and setting
+# BRAGNAN_SANDBOX_IMAGE.
+#   docker build -f deploy/docker/sandbox-runtime.Dockerfile -t bragnan-sandbox-runtime .
+
+ARG RUNTIME_IMAGE=debian:trixie-slim
+FROM ${RUNTIME_IMAGE}
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 nodejs bash coreutils tar \
+    && rm -rf /var/lib/apt/lists/*
+COPY deploy/docker/sandbox-run.sh /usr/local/bin/bragnan-run
+RUN chmod 0755 /usr/local/bin/bragnan-run
+USER 65534:65534
+WORKDIR /work
+CMD ["/usr/local/bin/bragnan-run"]

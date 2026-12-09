@@ -42,6 +42,7 @@ bragnan-mail = { path = "crates/mail" }
 bragnan-channels = { path = "crates/channels" }
 bragnan-mcp = { path = "crates/mcp" }
 bragnan-oauth = { path = "crates/oauth" }
+bragnan-sandbox = { path = "crates/sandbox" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
@@ -57,6 +58,12 @@ futures-util = "0.3"
 bytes = "1"
 async-stream = "0.3"
 futures-core = "0.3"
+# The sandbox controller talks to the Docker Engine over its Unix socket (HTTP/1.1).
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+# Files go in and out of sandbox containers as tar archives.
+tar = { version = "0.4", default-features = false }
 
 # Data
 serde = { version = "1.0", features = ["derive"] }

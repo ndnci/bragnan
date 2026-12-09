@@ -2101,6 +2101,14 @@
         "warning": "El antivirus no responde en su dirección. Los archivos nuevos se marcan como no analizados mientras tanto.",
         "off": "No hay antivirus configurado; los archivos nuevos se marcan como no analizados. Define BRAGNAN_CLAMAV_ADDR para usar ClamAV."
       },
+      "code_sandbox": {
+        "title": "Sandbox de código",
+        "ok": "El código se ejecuta en una sandbox gVisor, sin red.",
+        "container": "El código se ejecuta en un contenedor bloqueado sin gVisor. Instale gVisor (runsc) en el host de la sandbox para un aislamiento más fuerte.",
+        "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
+        "unreachable": "El controlador de la sandbox no responde en su dirección. No se puede ejecutar código hasta que responda.",
+        "off": "No hay ninguna sandbox de código configurada; el asistente no puede ejecutar código. Defina BRAGNAN_SANDBOX_URL para activarla."
+      },
       "single_sign_on": {
         "title": "Inicio de sesión único",
         "ok": "El inicio de sesión con {name} está configurado.",

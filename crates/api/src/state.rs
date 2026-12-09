@@ -69,10 +69,12 @@ impl AppState {
                     tracing::error!(error = %e, "chat apps unavailable");
                     bragnan_channels::Clients::default()
                 }),
-            tools: Registry::builtin().with_mail(bragnan_mail::Settings {
-                private_hosts: cfg.mail_private_hosts.clone(),
-                oauth: bragnan_oauth::Clients::from_config(&cfg),
-            }),
+            tools: Registry::builtin()
+                .with_mail(bragnan_mail::Settings {
+                    private_hosts: cfg.mail_private_hosts.clone(),
+                    oauth: bragnan_oauth::Clients::from_config(&cfg),
+                })
+                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg)),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),

@@ -89,7 +89,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 |---|---|---|---|---|---|
 | X-001 | Threat model | done | — | — | `docs/security/threat-model.md` |
 | X-002 | Egress guard (SSRF) | partial: guard in every client; no separate egress proxy | `crates/net` | unit tests | threat model |
-| X-003 | Code sandbox | planned | — | — | — |
+| X-003 | Code sandbox: separate controller (only process with the engine socket), one container per run with gVisor when available, non-root, read-only, no capabilities, seccomp, no network, limits; `run_code` tool | done | `crates/sandbox`, `crates/agent/src/tools/code.rs`, `deploy/docker/sandbox-runtime.Dockerfile`, `deploy/docker/sandbox-run.sh`, compose profile `sandbox` | `crates/sandbox/tests/docker.rs`, unit tests in `crates/sandbox`, `crates/agent/src/tools/code.rs` | ADR-0025, `docs/operations/sandbox.md`, threat model |
 | X-004 | Adversarial tests | done | — | `crates/agent/tests/adversarial.rs` | threat model |
 | X-005 | CSP, CSRF, rate limits, safe extraction | done | `apps/web/src/proxy.ts`, `crates/api/src/auth.rs` | E2E "pages carry a nonce-based Content-Security-Policy", `crates/api/tests/rate_limit.rs` | threat model |
 | X-006 | Supply chain checks | done (not yet run remotely) | `.github/workflows/security.yml`, `deny.toml` | — | — |

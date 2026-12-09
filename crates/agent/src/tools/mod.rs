@@ -13,6 +13,7 @@
 pub mod apps;
 pub mod automations;
 pub mod builtin;
+pub mod code;
 pub mod credentials;
 pub mod mail;
 pub mod mcp;
@@ -224,6 +225,16 @@ impl Registry {
         self
     }
 
+    /// Adds the code tool, which runs programs in the sandbox controller (X-003).
+    pub fn with_sandbox(mut self, client: Option<bragnan_sandbox::client::SandboxClient>) -> Self {
+        for t in client.into_iter().flat_map(code::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "code tool rejected");
+            }
+        }
+        self
+    }
+
     /// The built-in tools.
     pub fn builtin() -> Self {
         let mut r = Self::default();
@@ -325,6 +336,22 @@ mod tests {
                 ..
             })
         ));
+    }
+
+    #[test]
+    fn the_code_tool_registers_only_with_a_sandbox() {
+        assert_eq!(
+            Registry::builtin().with_sandbox(None).defs().count(),
+            Registry::builtin().defs().count()
+        );
+        let client = bragnan_sandbox::client::SandboxClient::new(
+            "http://127.0.0.1:8095",
+            bragnan_core::redact::Secret::new("x".repeat(32)),
+        )
+        .unwrap();
+        let r = Registry::builtin().with_sandbox(Some(client));
+        let def = r.get(code::RUN).map(|t| t.def().clone()).unwrap();
+        assert_eq!((def.risk, def.effect), (Risk::Low, Effect::Read));
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.

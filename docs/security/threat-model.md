@@ -1,6 +1,6 @@
 # Threat model
 
-Version 13 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 14 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -42,7 +42,9 @@ zero-knowledge.
 4. **Core → outside world.** Every outbound request passes the egress guard (`crates/net`).
 5. **Worker → document parsers.** Untrusted documents are parsed in a separate process with
    limits (`crates/memory/src/extract.rs`).
-6. **Core → sandbox, browser service and plugins.** Planned: X-003, BR-001, PL-002.
+6. **Core → code sandbox.** The worker and the API ask the sandbox controller to run code, with a
+   token; the controller is the only process that reaches the container engine, and programs run
+   in locked-down containers without network (ADR-0025). The browser service (BR-001) is planned.
 7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
    number; a chat acts for a person only once linked with a one-time code (ADR-0022).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
@@ -110,9 +112,20 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   limited. File names are cleaned against path traversal (`crates/files/src/names.rs`).
 - Apps run as WebAssembly in Wasmtime with an empty WASI and only the broker's capabilities
   (see Plugin supply chain); no native app code is ever loaded into the core.
-- **Planned (X-003):** code and shell tools will only run in an isolated sandbox: non-root,
-  read-only file system, dropped capabilities, seccomp, resource limits, gVisor when available.
-  Until then, no tool runs code.
+- Code the assistant writes runs only in the code sandbox (ADR-0025), and only when an
+  administrator set it up. A separate controller, reached with a token on the internal network,
+  is the one process with the container engine's socket; it takes a language, code, input files
+  and a time limit, never an image, command, mount or option. Each run gets a fresh container:
+  gVisor when the engine has it, user `nobody`, read-only root, every capability dropped,
+  `no-new-privileges`, the default seccomp and AppArmor profiles, no network, limits on memory
+  (no swap), CPU, processes, open files and the size of its `noexec` working directory, killed
+  at its time limit and always removed. Output is read from a tar stream with caps on every
+  part and reaches the model framed as data.
+- **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability
+  reachable from a locked-down container could let a program escape. The controller warns at
+  start and the health center shows it; `BRAGNAN_SANDBOX_RUNTIME=runsc` refuses to run without
+  gVisor. Whoever takes over the controller holds the engine socket, that is root on the host:
+  it is a small program with one narrow API, reachable only by the API and the worker.
 
 ### Data exfiltration
 
@@ -224,6 +237,8 @@ allows without approval.
 
 - Every API request counts against a per-address limit (`BRAGNAN_API_RATE_LIMIT`, 1200 a minute by
   default), on top of the stricter sign-in limits.
+- Code runs share a fixed number of slots (`BRAGNAN_SANDBOX_MAX_RUNS`) and each has a time limit
+  of at most 5 minutes and fixed memory, CPU and process limits, so a run cannot starve the host.
 
 **Residual:** limits are per process and per address. Behind a reverse proxy the real address is
 only known with `BRAGNAN_TRUST_PROXY_HEADERS=true` (the Compose deployment sets it); without it,

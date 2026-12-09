@@ -1,12 +1,14 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
-# Optional: Caddy in front with automatic HTTPS (`--profile tls`, needs BRAGNAN_DOMAIN).
+# Optional: Caddy in front with automatic HTTPS (`--profile tls`, needs BRAGNAN_DOMAIN), and the
+# code sandbox (`--profile sandbox`, docs/operations/sandbox.md).
 #
 # Layout of the deployment directory (the installer creates it):
 #   compose.yml, Caddyfile, initdb/      copies of deploy/compose
 #   .env                                 values below; mode 600, never committed
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
-#                                        Telegram and WhatsApp tokens, OAuth client secrets)
+#                                        Telegram and WhatsApp tokens, OAuth client secrets, the
+#                                        sandbox token)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -80,6 +82,10 @@ x-server-env: &server-env
   BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE: ${BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE:-}
   BRAGNAN_OAUTH_MICROSOFT_TENANT: ${BRAGNAN_OAUTH_MICROSOFT_TENANT:-common}
   BRAGNAN_OIDC_LINK_BY_EMAIL: ${BRAGNAN_OIDC_LINK_BY_EMAIL:-false}
+  # The code sandbox (docs/operations/sandbox.md): http://sandbox:8095 with `--profile sandbox`;
+  # the assistant cannot run code without it.
+  BRAGNAN_SANDBOX_URL: ${BRAGNAN_SANDBOX_URL:-}
+  BRAGNAN_SANDBOX_TOKEN_FILE: ${BRAGNAN_SANDBOX_TOKEN_FILE:-}
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -162,6 +168,43 @@ services:
       - "${BRAGNAN_HTTP_BIND:-127.0.0.1}:${BRAGNAN_HTTP_PORT:-3000}:3000"
     networks: [internal, edge]
     mem_limit: ${BRAGNAN_WEB_MEMORY:-512m}
+
+  # The code sandbox controller (ADR-0025). The only service that reaches the container engine,
+  # which it uses for one thing: a locked-down, network-less container per run. It is reached
+  # by the worker and the API on the internal network, with the token in secrets/sandbox.token.
+  # BRAGNAN_DOCKER_GID is the group owning the engine socket (`stat -c %g /var/run/docker.sock`).
+  sandbox:
+    profiles: [sandbox]
+    image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
+    command: ["bragnan-sandbox"]
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    environment:
+      BRAGNAN_SANDBOX_TOKEN_FILE: /run/secrets/bragnan/sandbox.token
+      BRAGNAN_SANDBOX_IMAGE: ${BRAGNAN_SANDBOX_IMAGE:-ghcr.io/OWNER/bragnan-sandbox-runtime:latest}
+      BRAGNAN_SANDBOX_BIND: 0.0.0.0:8095
+      BRAGNAN_SANDBOX_RUNTIME: ${BRAGNAN_SANDBOX_RUNTIME:-auto}
+      BRAGNAN_SANDBOX_MEMORY_MB: ${BRAGNAN_SANDBOX_MEMORY_MB:-512}
+      BRAGNAN_SANDBOX_CPUS: ${BRAGNAN_SANDBOX_CPUS:-1}
+      BRAGNAN_SANDBOX_PIDS: ${BRAGNAN_SANDBOX_PIDS:-128}
+      BRAGNAN_SANDBOX_WORK_MB: ${BRAGNAN_SANDBOX_WORK_MB:-256}
+      BRAGNAN_SANDBOX_MAX_RUNS: ${BRAGNAN_SANDBOX_MAX_RUNS:-2}
+      BRAGNAN_LOG_FORMAT: json
+      RUST_LOG: ${RUST_LOG:-info}
+    group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./secrets:/run/secrets/bragnan:ro
+    healthcheck:
+      test: ["CMD", "bragnan-sandbox", "check"]
+      interval: 15s
+      timeout: 5s
+      start_period: 120s
+      retries: 5
+    networks: [internal]
+    mem_limit: 256m
+    pids_limit: 128
 
   caddy:
     profiles: [tls]

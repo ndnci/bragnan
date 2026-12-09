@@ -2101,6 +2101,14 @@
         "warning": "The malware scanner does not answer at its address. New files are marked as not scanned until it does.",
         "off": "No malware scanner is set up; new files are marked as not scanned. Set BRAGNAN_CLAMAV_ADDR to use ClamAV."
       },
+      "code_sandbox": {
+        "title": "Code sandbox",
+        "ok": "Code runs in a gVisor sandbox, with no network.",
+        "container": "Code runs in a locked-down container without gVisor. Install gVisor (runsc) on the sandbox host for a stronger boundary.",
+        "engine": "The sandbox controller answers, but its container engine does not. Code cannot run until it does.",
+        "unreachable": "The sandbox controller does not answer at its address. Code cannot run until it does.",
+        "off": "No code sandbox is set up; the assistant cannot run code. Set BRAGNAN_SANDBOX_URL to enable it."
+      },
       "single_sign_on": {
         "title": "Single sign-on",
         "ok": "Sign-in with {name} is set up.",

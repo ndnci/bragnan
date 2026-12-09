@@ -85,6 +85,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         backups(),
         email(state),
         malware_scan(state).await,
+        code_sandbox(state).await,
         single_sign_on(state),
         updates(state).await,
     ];
@@ -382,6 +383,41 @@ async fn malware_scan(state: &AppState) -> Check {
         if reachable { Status::Ok } else { Status::Warning },
         json!({ "reachable": reachable }),
     )
+}
+
+/// The code sandbox (X-003): reachable, its engine answering, and whether runs get the stronger
+/// gVisor isolation or only a hardened container.
+async fn code_sandbox(state: &AppState) -> Check {
+    const ID: &str = "code_sandbox";
+    let Some(client) = bragnan_sandbox::client::SandboxClient::from_config(&state.cfg) else {
+        return check(ID, Category::Optional, Status::Off, json!({}));
+    };
+    match client.health().await {
+        Ok(h) if h.engine && h.isolation == "gvisor" => check(
+            ID,
+            Category::Optional,
+            Status::Ok,
+            json!({ "isolation": h.isolation }),
+        ),
+        Ok(h) if h.engine => check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "isolation": h.isolation }),
+        ),
+        Ok(_) => check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "reachable": true, "engine": false }),
+        ),
+        Err(_) => check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "reachable": false }),
+        ),
+    }
 }
 
 fn single_sign_on(state: &AppState) -> Check {

@@ -130,6 +130,19 @@ pub struct Config {
     /// in to their email there (C-005). Each is off until its client ID is set.
     pub oauth_google: Option<OAuthAppConfig>,
     pub oauth_microsoft: Option<OAuthAppConfig>,
+    /// The code sandbox controller (X-003, ADR-0025); code tools are off while
+    /// `BRAGNAN_SANDBOX_URL` is unset.
+    pub sandbox: Option<SandboxConfig>,
+}
+
+/// Where the worker asks for code runs. The controller is a separate service, usually on the
+/// internal network; plain HTTP is accepted for that reason.
+#[derive(Debug, Clone)]
+pub struct SandboxConfig {
+    /// Base URL of the controller (`BRAGNAN_SANDBOX_URL`, for example `http://sandbox:8095`).
+    pub url: String,
+    /// Shared with the controller (`BRAGNAN_SANDBOX_TOKEN` or `_FILE`, at least 32 characters).
+    pub token: Secret<String>,
 }
 
 /// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
@@ -396,6 +409,7 @@ impl Config {
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
+        let sandbox = sandbox_from(&get)?;
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -475,6 +489,7 @@ impl Config {
             oauth_microsoft,
             telegram,
             whatsapp,
+            sandbox,
         })
     }
 
@@ -725,6 +740,41 @@ fn api_url_from(
         });
     }
     Ok(url)
+}
+
+fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxConfig>, ConfigError> {
+    let Some(url) = get("BRAGNAN_SANDBOX_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    let ok = url::Url::parse(&url).is_ok_and(|u| {
+        matches!(u.scheme(), "http" | "https")
+            && u.host_str().is_some()
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.path() == "/"
+            && u.query().is_none()
+    });
+    if !ok {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_URL",
+            reason: "must be the controller's base URL, such as http://sandbox:8095".into(),
+        });
+    }
+    let token = secret_from(get, "BRAGNAN_SANDBOX_TOKEN", "BRAGNAN_SANDBOX_TOKEN_FILE")?
+        .ok_or(ConfigError::Missing("BRAGNAN_SANDBOX_TOKEN"))?;
+    if token.trim().len() < 32 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_TOKEN",
+            reason: "must be at least 32 characters".into(),
+        });
+    }
+    Ok(Some(SandboxConfig {
+        url,
+        token: Secret::new(token.trim().to_owned()),
+    }))
 }
 
 fn telegram_from(
@@ -1133,6 +1183,51 @@ mod tests {
         let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
         assert_eq!(w.number.as_deref(), Some("33612345678"));
         assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
+    }
+
+    #[test]
+    fn the_sandbox_needs_a_base_url_and_a_long_token() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let token = "0123456789abcdef0123456789abcdef";
+        assert!(cfg(&[]).unwrap_or_else(|e| panic!("{e}")).sandbox.is_none());
+        let c = cfg(&[
+            ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095/"),
+            ("BRAGNAN_SANDBOX_TOKEN", token),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.sandbox.map(|s| s.url).as_deref(), Some("http://sandbox:8095"));
+        assert!(cfg(&[("BRAGNAN_SANDBOX_URL", "http://sandbox:8095")]).is_err());
+        assert!(
+            cfg(&[
+                ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),
+                ("BRAGNAN_SANDBOX_TOKEN", "short")
+            ])
+            .is_err()
+        );
+        assert!(
+            cfg(&[
+                ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095/v1"),
+                ("BRAGNAN_SANDBOX_TOKEN", token)
+            ])
+            .is_err()
+        );
+        assert!(
+            cfg(&[
+                ("BRAGNAN_SANDBOX_URL", "ftp://sandbox"),
+                ("BRAGNAN_SANDBOX_TOKEN", token)
+            ])
+            .is_err()
+        );
     }
 
     #[test]

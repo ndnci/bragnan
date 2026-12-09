@@ -1,0 +1,370 @@
+//! A minimal Docker Engine API client over the Unix socket: only what the runner needs. Used by
+//! the controller only; the core and the agent never reach the engine.
+
+use std::path::PathBuf;
+use std::time::Duration;
+
+use bytes::Bytes;
+use http_body_util::{BodyExt, Full, Limited};
+use hyper::{Method, Request, StatusCode, header};
+use hyper_util::rt::TokioIo;
+use serde_json::Value;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::UnixStream;
+
+/// Largest answer read from the engine (JSON documents, not logs).
+const MAX_ANSWER: usize = 4 * 1024 * 1024;
+/// Engine calls other than waiting for a container.
+const CALL_TIMEOUT: Duration = Duration::from_secs(60);
+
+#[derive(Debug, thiserror::Error)]
+pub enum DockerError {
+    #[error("the container engine could not be reached: {0}")]
+    Unreachable(String),
+    #[error("the container engine answered {status}: {message}")]
+    Refused { status: u16, message: String },
+    #[error("the container engine answered something unexpected")]
+    Protocol,
+    #[error("the container engine did not answer in time")]
+    Timeout,
+}
+
+#[derive(Debug, Clone)]
+pub struct Docker {
+    socket: PathBuf,
+}
+
+impl Docker {
+    pub fn new(socket: impl Into<PathBuf>) -> Self {
+        Docker {
+            socket: socket.into(),
+        }
+    }
+
+    async fn connect(&self) -> Result<UnixStream, DockerError> {
+        UnixStream::connect(&self.socket)
+            .await
+            .map_err(|e| DockerError::Unreachable(e.to_string()))
+    }
+
+    /// One request on a fresh connection; returns the status and the body.
+    pub async fn request(
+        &self,
+        method: Method,
+        path: &str,
+        body: Option<&Value>,
+        timeout: Duration,
+    ) -> Result<(StatusCode, Bytes), DockerError> {
+        let call = async {
+            let stream = self.connect().await?;
+            let (mut sender, conn) = hyper::client::conn::http1::handshake(TokioIo::new(stream))
+                .await
+                .map_err(|e| DockerError::Unreachable(e.to_string()))?;
+            tokio::spawn(async move {
+                let _ = conn.await;
+            });
+            let payload = body.map(|b| b.to_string()).unwrap_or_default();
+            let req = Request::builder()
+                .method(method)
+                .uri(path)
+                .header(header::HOST, "docker")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Full::new(Bytes::from(payload)))
+                .map_err(|_| DockerError::Protocol)?;
+            let res = sender
+                .send_request(req)
+                .await
+                .map_err(|e| DockerError::Unreachable(e.to_string()))?;
+            let status = res.status();
+            let bytes = Limited::new(res.into_body(), MAX_ANSWER)
+                .collect()
+                .await
+                .map_err(|_| DockerError::Protocol)?
+                .to_bytes();
+            Ok((status, bytes))
+        };
+        tokio::time::timeout(timeout, call)
+            .await
+            .map_err(|_| DockerError::Timeout)?
+    }
+
+    /// A request whose success is a 2xx answer; returns its JSON (or `null`).
+    pub async fn call(&self, method: Method, path: &str, body: Option<&Value>) -> Result<Value, DockerError> {
+        self.call_within(method, path, body, CALL_TIMEOUT).await
+    }
+
+    async fn call_within(
+        &self,
+        method: Method,
+        path: &str,
+        body: Option<&Value>,
+        timeout: Duration,
+    ) -> Result<Value, DockerError> {
+        let (status, bytes) = self.request(method, path, body, timeout).await?;
+        let json: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+        if !status.is_success() {
+            return Err(DockerError::Refused {
+                status: status.as_u16(),
+                message: json
+                    .get("message")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .chars()
+                    .take(300)
+                    .collect(),
+            });
+        }
+        Ok(json)
+    }
+
+    pub async fn ping(&self) -> Result<(), DockerError> {
+        let (status, _) = self
+            .request(Method::GET, "/_ping", None, Duration::from_secs(5))
+            .await?;
+        if status.is_success() {
+            Ok(())
+        } else {
+            Err(DockerError::Protocol)
+        }
+    }
+
+    /// Whether the engine offers the gVisor runtime.
+    pub async fn has_runtime(&self, name: &str) -> Result<bool, DockerError> {
+        let info = self.call(Method::GET, "/info", None).await?;
+        Ok(info["Runtimes"].get(name).is_some())
+    }
+
+    pub async fn image_exists(&self, image: &str) -> Result<bool, DockerError> {
+        let (status, _) = self
+            .request(
+                Method::GET,
+                &format!("/images/{}/json", image_ref(image)?),
+                None,
+                CALL_TIMEOUT,
+            )
+            .await?;
+        Ok(status.is_success())
+    }
+
+    /// Pulls an image (`name:tag` or `name@digest`).
+    pub async fn pull(&self, image: &str) -> Result<(), DockerError> {
+        self.call_within(
+            Method::POST,
+            &format!("/images/create?fromImage={}", encode(image)),
+            None,
+            Duration::from_secs(900),
+        )
+        .await
+        .map(|_| ())
+    }
+
+    /// Creates a container; returns its ID.
+    pub async fn create(&self, name: &str, spec: &Value) -> Result<String, DockerError> {
+        let v = self
+            .call(
+                Method::POST,
+                &format!("/containers/create?name={}", encode(name)),
+                Some(spec),
+            )
+            .await?;
+        v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)
+    }
+
+    /// Attaches to a created container's standard streams (before it starts, so that nothing is
+    /// lost). The returned connection carries the multiplexed output and takes the input.
+    pub async fn attach(&self, id: &str) -> Result<UnixStream, DockerError> {
+        let mut s = self.connect().await?;
+        let req = format!(
+            "POST /containers/{}/attach?stream=1&stdin=1&stdout=1&stderr=1 HTTP/1.1\r\n\
+             Host: docker\r\nConnection: Upgrade\r\nUpgrade: tcp\r\nContent-Length: 0\r\n\r\n",
+            encode(id)
+        );
+        s.write_all(req.as_bytes())
+            .await
+            .map_err(|e| DockerError::Unreachable(e.to_string()))?;
+        // Read the answer's head byte by byte, so that nothing of the stream after it is taken.
+        let mut head = Vec::new();
+        while !head.ends_with(b"\r\n\r\n") {
+            if head.len() > 8192 {
+                return Err(DockerError::Protocol);
+            }
+            let b = tokio::time::timeout(CALL_TIMEOUT, s.read_u8())
+                .await
+                .map_err(|_| DockerError::Timeout)?
+                .map_err(|_| DockerError::Protocol)?;
+            head.push(b);
+        }
+        let status_line = head.split(|b| *b == b'\r').next().unwrap_or_default();
+        let ok = status_line
+            .split(|b| *b == b' ')
+            .nth(1)
+            .is_some_and(|code| code == b"101" || code == b"200");
+        if !ok {
+            return Err(DockerError::Refused {
+                status: 0,
+                message: String::from_utf8_lossy(status_line).into_owned(),
+            });
+        }
+        Ok(s)
+    }
+
+    pub async fn start(&self, id: &str) -> Result<(), DockerError> {
+        self.call(Method::POST, &format!("/containers/{}/start", encode(id)), None)
+            .await
+            .map(|_| ())
+    }
+
+    /// Waits for the container to stop; returns its exit status.
+    pub async fn wait(&self, id: &str, timeout: Duration) -> Result<i64, DockerError> {
+        let v = self
+            .call_within(
+                Method::POST,
+                &format!("/containers/{}/wait", encode(id)),
+                None,
+                timeout,
+            )
+            .await?;
+        v["StatusCode"].as_i64().ok_or(DockerError::Protocol)
+    }
+
+    pub async fn kill(&self, id: &str) -> Result<(), DockerError> {
+        self.call(Method::POST, &format!("/containers/{}/kill", encode(id)), None)
+            .await
+            .map(|_| ())
+    }
+
+    /// Removes a container, running or not, with its anonymous volumes.
+    pub async fn remove(&self, id: &str) -> Result<(), DockerError> {
+        self.call(
+            Method::DELETE,
+            &format!("/containers/{}?force=1&v=1", encode(id)),
+            None,
+        )
+        .await
+        .map(|_| ())
+    }
+
+    /// IDs of the containers (running or not) carrying a label.
+    pub async fn labeled(&self, label: &str) -> Result<Vec<String>, DockerError> {
+        let filters = serde_json::json!({ "label": [label] }).to_string();
+        let v = self
+            .call(
+                Method::GET,
+                &format!("/containers/json?all=1&filters={}", encode(&filters)),
+                None,
+            )
+            .await?;
+        Ok(v.as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|c| c["Id"].as_str().map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default())
+    }
+}
+
+/// Whether an image reference is plain: `registry/name:tag` or `name@sha256:…`.
+pub fn valid_image(image: &str) -> bool {
+    !image.is_empty()
+        && image.len() <= 255
+        && !image.starts_with(['-', '/', '.'])
+        && image
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-' | b'/' | b':' | b'@'))
+}
+
+/// An image reference as the engine expects it in a path.
+fn image_ref(image: &str) -> Result<&str, DockerError> {
+    if valid_image(image) {
+        Ok(image)
+    } else {
+        Err(DockerError::Protocol)
+    }
+}
+
+/// Percent-encodes a path segment or query value.
+fn encode(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// Splits the multiplexed stream of a container without a terminal: 8-byte headers (stream, 0, 0,
+/// 0, big-endian length) then the payload. Feeds stdout and stderr, each up to its cap; returns
+/// whether either was cut.
+#[derive(Debug, Default)]
+pub struct Demux {
+    pending: Vec<u8>,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+    pub overflow: bool,
+}
+
+impl Demux {
+    pub fn feed(&mut self, chunk: &[u8], stdout_cap: usize, stderr_cap: usize) {
+        self.pending.extend_from_slice(chunk);
+        loop {
+            if self.pending.len() < 8 {
+                return;
+            }
+            let len = u32::from_be_bytes([self.pending[4], self.pending[5], self.pending[6], self.pending[7]])
+                as usize;
+            if self.pending.len() < 8 + len {
+                return;
+            }
+            let kind = self.pending[0];
+            let payload: Vec<u8> = self.pending.drain(..8 + len).skip(8).collect();
+            let (buf, cap) = match kind {
+                1 => (&mut self.stdout, stdout_cap),
+                2 => (&mut self.stderr, stderr_cap),
+                _ => continue,
+            };
+            let room = cap.saturating_sub(buf.len());
+            if payload.len() > room {
+                self.overflow = true;
+            }
+            buf.extend_from_slice(&payload[..payload.len().min(room)]);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn frame(kind: u8, data: &[u8]) -> Vec<u8> {
+        let mut f = vec![kind, 0, 0, 0];
+        f.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        f.extend_from_slice(data);
+        f
+    }
+
+    #[test]
+    fn frames_are_split_across_chunks_and_capped() {
+        let mut all = frame(1, b"hello ");
+        all.extend(frame(2, b"warn"));
+        all.extend(frame(1, b"world"));
+        let mut d = Demux::default();
+        for chunk in all.chunks(3) {
+            d.feed(chunk, 8, 100);
+        }
+        assert_eq!(d.stdout, b"hello wo");
+        assert_eq!(d.stderr, b"warn");
+        assert!(d.overflow);
+    }
+
+    #[test]
+    fn names_are_encoded() {
+        assert_eq!(encode("bragnan/runtime:1.0"), "bragnan%2Fruntime%3A1.0");
+        assert_eq!(encode("{\"a\":1}"), "%7B%22a%22%3A1%7D");
+        assert!(valid_image("ghcr.io/example/runtime:1.2@sha256:abc"));
+        assert!(!valid_image("x y") && !valid_image("../x") && !valid_image("-x"));
+    }
+}

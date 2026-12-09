@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
-# Bragnan server image: the API (default command), the worker and the `bragnan` CLI.
+# Bragnan server image: the API (default command), the worker, the `bragnan` CLI and the code
+# sandbox controller (`bragnan-sandbox`, ADR-0025).
 #   docker build -f deploy/docker/server.Dockerfile -t bragnan-server .
 # Local embeddings (ONNX Runtime loaded at run time): --build-arg FEATURES=local-embeddings
 
@@ -18,8 +19,10 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     cargo build --release --locked -p bragnan-api; \
     cargo build --release --locked -p bragnan-worker $worker_features; \
     cargo build --release --locked -p bragnan-cli $cli_features; \
+    cargo build --release --locked -p bragnan-sandbox; \
     mkdir -p /out; \
-    cp target/release/bragnan-api target/release/bragnan-worker target/release/bragnan /out/
+    cp target/release/bragnan-api target/release/bragnan-worker target/release/bragnan \
+       target/release/bragnan-sandbox /out/
 
 FROM ${RUNTIME_IMAGE}
 RUN apt-get update \
