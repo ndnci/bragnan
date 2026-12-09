@@ -1791,6 +1791,86 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("oauth: an MCP server that asks for a sign-in is connected in the browser, then disconnected", async () => {
+  const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/mcp`;
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByRole("region", { name: "MCP servers" })
+    .getByRole("button", { name: "Add a server" })
+    .click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("textbox", { name: "Name" }).fill("Team notes");
+  await add.getByRole("textbox", { name: "Server address" }).fill(address);
+  await add.getByRole("button", { name: "Check and add" }).click();
+  // No token: the server asks for a sign-in, done at its own page.
+  const signIn = add.getByRole("region", { name: "Sign-in" });
+  await expect(signIn).toContainText("This server asks you to sign in.");
+  await signIn.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Team notes" })).toBeVisible();
+  await page.getByRole("button", { name: "Allow" }).click();
+
+  // Back in Bragnan, on the section that started it.
+  await expect(page.getByText("Signed in. The connection is ready.")).toBeVisible({ timeout: 30_000 });
+  expect(page.url()).not.toContain("#");
+  const servers = page.getByRole("dialog").getByRole("region", { name: "MCP servers" });
+  const row = servers.getByRole("listitem").filter({ hasText: "Team notes" }).first();
+  await expect(row).toContainText("Working");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await send("What is in the team notes? [[tool:mcp_teamnotes_list_notes {}]]");
+  await expect(page.getByTestId("run-steps")).toContainText("Team notes: List notes answered.", {
+    timeout: 30_000,
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // Your account lists the connection; disconnecting revokes it at the service.
+  await openAccount("Your account");
+  await page.getByRole("tab", { name: "Connected accounts" }).click();
+  const connections = page.getByRole("list", { name: "Connected accounts" });
+  const connection = connections.getByRole("listitem").filter({ hasText: "Team notes" });
+  await expect(connection).toContainText("Connected");
+  await expect(connection).toContainText("used by Team notes");
+  await expect(connection).toContainText("Permissions: notes");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "e2e/.results/connections.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  page.once("dialog", (d) => void d.accept());
+  await connection.getByRole("button", { name: "Disconnect" }).click();
+  await expect(page.getByText("Disconnected. The service revoked Bragnan's access.")).toBeVisible();
+  await expect(page.getByRole("dialog").getByText("No connected accounts.", { exact: false })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The server now needs a new sign-in.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const signedOut = page.getByRole("dialog").getByRole("listitem").filter({ hasText: "Team notes" }).first();
+  await expect(signedOut).toContainText("This server needs you to sign in.");
+  await signedOut.getByRole("button", { name: "Sign in again" }).click();
+  await page.getByRole("button", { name: "Allow" }).click();
+  await expect(page.getByText("Signed in. The connection is ready.")).toBeVisible({ timeout: 30_000 });
+  const again = page
+    .getByRole("dialog")
+    .getByRole("region", { name: "MCP servers" })
+    .getByRole("listitem")
+    .filter({ hasText: "Team notes" })
+    .first();
+  await expect(again).toContainText("Working");
+  page.once("dialog", (d) => void d.accept());
+  await page.getByRole("dialog").getByRole("button", { name: "Remove Team notes" }).click();
+  await expect(page.getByRole("dialog").getByRole("region", { name: "MCP servers" })).toContainText(
+    "No MCP server yet.",
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -1817,6 +1897,7 @@ test("settings: rename agent, switch theme and language", async () => {
     "Devices",
     "Notifications",
     "Chats",
+    "Connected accounts",
     "People",
   ]);
   await page.mouse.move(0, 0);
@@ -1853,7 +1934,8 @@ test("settings: rename agent, switch theme and language", async () => {
   await openAccount("Your account");
   await page.getByRole("combobox", { name: "Language" }).click();
   await page.getByRole("option", { name: "Français" }).click();
-  await page.getByRole("button", { name: "Fermer" }).click();
+  // A notification may still be shown with its own close button: close the panel itself.
+  await page.getByRole("dialog").getByRole("button", { name: "Fermer" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // The run result replaced the greeting; the interface itself is now in French.
   await expect(page.getByRole("button", { name: "Paramètres" }).first()).toBeVisible();

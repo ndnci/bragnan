@@ -136,6 +136,24 @@ export function Presence() {
     });
   }, [me.data, t]);
 
+  // Back from signing in at another service (email provider, MCP server): `#oauth=…&section=…`.
+  useEffect(() => {
+    if (!me.data) return;
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const outcome = params.get("oauth");
+    if (!outcome) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    const section = params.get("section");
+    useUi.getState().openSettings(section === "email" || section === "mcp" ? section : "connections");
+    const connected = outcome === "connected";
+    const key = `oauth.outcome.${outcome}`;
+    notifications.show({
+      message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
+      color: connected ? "accent" : "red",
+      closeButtonProps: { "aria-label": t("common.close") },
+    });
+  }, [me.data, t]);
+
   // Offline indicator.
   useEffect(() => {
     const sync = () => setPresence(navigator.onLine ? "idle" : "offline");

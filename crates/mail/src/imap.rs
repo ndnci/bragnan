@@ -10,6 +10,7 @@ use time::OffsetDateTime;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::TcpStream;
 use tokio_rustls::client::TlsStream;
+use zeroize::Zeroizing;
 
 use crate::parse::{self, Summary};
 use crate::{Credentials, MAX_MESSAGE, Security, Server, Settings, TIMEOUT, fail};
@@ -149,6 +150,25 @@ pub fn criteria(q: &Query) -> Result<String, Error> {
     })
 }
 
+/// The SASL XOAUTH2 initial response: `user=…^Aauth=Bearer …^A^A` (base64-encoded by the client).
+pub(crate) fn xoauth2_response(user: &str, token: &str) -> Zeroizing<String> {
+    Zeroizing::new(format!("user={user}\x01auth=Bearer {token}\x01\x01"))
+}
+
+/// Answers the server's first (empty) challenge with the token; a later challenge carries the
+/// server's error, answered with an empty line so that it can end the exchange with NO.
+struct XOAuth2 {
+    response: Option<Zeroizing<String>>,
+}
+
+impl async_imap::Authenticator for XOAuth2 {
+    type Response = Zeroizing<String>;
+
+    fn process(&mut self, _challenge: &[u8]) -> Self::Response {
+        self.response.take().unwrap_or_default()
+    }
+}
+
 impl Session {
     /// Connects and signs in.
     pub async fn open(server: &Server, creds: &Credentials, settings: &Settings) -> Result<Self, Error> {
@@ -172,8 +192,14 @@ impl Session {
             // The greeting; after STARTTLS there is none.
             timed(client.read_response()).await?;
         }
-        let login =
-            tokio::time::timeout(TIMEOUT, client.login(&creds.username, creds.password.as_str())).await;
+        let login = if creds.xoauth2 {
+            let auth = XOAuth2 {
+                response: Some(xoauth2_response(&creds.username, &creds.password)),
+            };
+            tokio::time::timeout(TIMEOUT, client.authenticate("XOAUTH2", auth)).await
+        } else {
+            tokio::time::timeout(TIMEOUT, client.login(&creds.username, creds.password.as_str())).await
+        };
         match login {
             Ok(Ok(inner)) => Ok(Self { inner }),
             Ok(Err(_)) => Err(fail("auth_failed")),

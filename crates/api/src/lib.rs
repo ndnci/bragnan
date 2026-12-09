@@ -92,6 +92,7 @@ pub fn router(state: AppState) -> Router {
             "/mail/accounts/{id}",
             axum::routing::patch(routes::mail::update).delete(routes::mail::delete),
         )
+        .route("/mail/accounts/oauth", post(routes::mail::start_oauth))
         .route("/mail/accounts/{id}/test", post(routes::mail::test))
         .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
         .route("/chats", get(routes::chats::list))
@@ -108,11 +109,21 @@ pub fn router(state: AppState) -> Router {
             "/channels/whatsapp/webhook",
             get(routes::chats::whatsapp_verify).post(routes::chats::whatsapp_webhook),
         )
+        .route("/oauth/providers", get(routes::oauth::providers))
+        .route("/oauth/connections", get(routes::oauth::list))
+        .route(
+            "/oauth/connections/{id}",
+            axum::routing::delete(routes::oauth::delete),
+        )
+        .route("/oauth/connections/{id}/check", post(routes::oauth::check))
+        .route("/oauth/callback", get(routes::oauth::callback))
         .route("/mcp/servers", get(routes::mcp::list).post(routes::mcp::create))
         .route(
             "/mcp/servers/{id}",
             axum::routing::patch(routes::mcp::update).delete(routes::mcp::delete),
         )
+        .route("/mcp/servers/sign-in", post(routes::mcp::sign_in))
+        .route("/mcp/servers/{id}/sign-in", post(routes::mcp::sign_in_again))
         .route("/mcp/servers/{id}/check", post(routes::mcp::check))
         .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
         .route(

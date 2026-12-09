@@ -173,7 +173,8 @@
       "updates": "Updates",
       "email": "Email",
       "chats": "Chats",
-      "mcp": "Other apps (MCP)"
+      "mcp": "Other apps (MCP)",
+      "connections": "Connected accounts"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -2533,7 +2534,8 @@
       "error": "Problem",
       "unchecked": "Not checked",
       "unknown": "The password changed and has not been checked yet.",
-      "failed": "The last check failed."
+      "failed": "The last check failed.",
+      "needsSignIn": "The connection to the provider was removed or refused. Sign in again."
     },
     "errors": {
       "auth_failed": "The server refused this user name and password.",
@@ -2562,6 +2564,21 @@
         "no_authentication_results": "not checked by the server",
         "not_authenticated": "sender not authenticated"
       }
+    },
+    "oauth": {
+      "title": "Sign in with your provider",
+      "intro": "Recommended: no password is stored, and you can withdraw access at any time.",
+      "with": {
+        "google": "Sign in with Google",
+        "microsoft": "Sign in with Microsoft"
+      },
+      "orPassword": "Or set up the account with a password (an app password at most providers):",
+      "via": {
+        "google": "Google sign-in",
+        "microsoft": "Microsoft sign-in"
+      },
+      "again": "Sign in again",
+      "noPassword": "This account signs in with its provider: there is no password to change here."
     }
   },
   "chats": {
@@ -2620,7 +2637,8 @@
     "status": {
       "ok": "Working",
       "review": "Needs review",
-      "error": "Problem"
+      "error": "Problem",
+      "signIn": "Waiting for sign-in"
     },
     "review": {
       "title": "The server changed its tools",
@@ -2637,13 +2655,68 @@
       "unsupported_version": "This server uses an MCP version Bragnan does not support.",
       "too_large": "The server answered with too much data.",
       "timeout": "The server took too long to answer.",
-      "refused": "The server reported an error."
+      "refused": "The server reported an error.",
+      "not_oauth": "This server asks for access but offers no sign-in Bragnan can use. Enter an access token instead.",
+      "no_pkce": "This server's sign-in is not secure enough (no PKCE).",
+      "no_registration": "This server does not let Bragnan register for sign-in. Enter an access token instead.",
+      "invalid_response": "The server's sign-in answered in an unexpected way."
     },
     "endpoint": {
       "title": "Use Bragnan from other apps",
       "intro": "Other apps that speak MCP can use your assistant's tools through this address.",
       "url": "MCP address",
       "rules": "Sign in with an API token from Your account → Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
+    },
+    "signIn": {
+      "title": "Sign-in",
+      "required": "This server asks you to sign in. You will go to its sign-in page and come back here.",
+      "button": "Sign in",
+      "again": "Sign in again",
+      "needed": "This server needs you to sign in."
+    }
+  },
+  "oauth": {
+    "title": "Connected accounts",
+    "intro": "Services you signed in to so that Bragnan can work there for you: email at Google or Microsoft, and MCP servers. Bragnan keeps their access encrypted and renews it by itself; disconnect one to withdraw it.",
+    "empty": "No connected accounts. Sign in with Google or Microsoft under Email, or add an MCP server that asks for a sign-in.",
+    "provider": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "mcp": "MCP server"
+    },
+    "status": {
+      "active": "Connected",
+      "needs_reconnect": "Sign in again",
+      "missing_scopes": "Missing permissions",
+      "unreachable": "Not reachable"
+    },
+    "usedBy": "used by {name}",
+    "lastUsed": "used {date}",
+    "scopes": "Permissions: {scopes}",
+    "help": {
+      "mail": "The service no longer accepts this connection. Use “Sign in again” on the email account.",
+      "mcp": "The server no longer accepts this connection. Use “Sign in again” on the server under Other apps (MCP)."
+    },
+    "check": "Check",
+    "checkOk": "The service still accepts this connection.",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect {account}? What uses it will need a new sign-in.",
+    "disconnected": "Disconnected. The service revoked Bragnan's access.",
+    "notRevoked": "Disconnected here. {provider} did not confirm: remove Bragnan's access in your account there as well.",
+    "outcome": {
+      "connected": "Signed in. The connection is ready.",
+      "failed": "The sign-in could not be completed. Try again.",
+      "denied": "The sign-in was cancelled.",
+      "expired": "This sign-in expired or was already used. Start again.",
+      "missing_scopes": "Some permissions were not granted. Sign in again and allow every permission asked.",
+      "not_configured": "Sign-in with this provider is not set up on this instance.",
+      "unreachable": "The service could not be reached. Try again later.",
+      "refused": "The service refused the sign-in.",
+      "invalid_response": "The service answered in an unexpected way.",
+      "not_allowed": "This address is not allowed from this server.",
+      "needs_reconnect": "The service no longer accepts this connection. Sign in again.",
+      "auth_failed": "Signed in, but the mail server refused the access. Check that IMAP is turned on for this account.",
+      "tls": "Signed in, but a secure connection to the mail server failed."
     }
   }
 }

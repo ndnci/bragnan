@@ -81,7 +81,7 @@ pub struct RunExecutor {
     /// Runs the tools of the user's installed apps; `None`: built-in tools only.
     pub apps: Option<std::sync::Arc<crate::tools::apps::AppHost>>,
     /// Private origins allowed for MCP servers; `None`: no MCP tools.
-    pub mcp: Option<std::sync::Arc<Vec<String>>>,
+    pub mcp: Option<crate::tools::mcp::McpAccess>,
 }
 
 impl Handler for RunExecutor {
@@ -109,7 +109,7 @@ impl Handler for RunExecutor {
                 None => tools,
             };
             let tools = match &mcp {
-                Some(private) => crate::tools::mcp::registry_for(ctx.db(), scope, &tools, private).await,
+                Some(access) => crate::tools::mcp::registry_for(ctx.db(), scope, &tools, access).await,
                 None => tools,
             };
             let last_attempt = job.attempts >= job.max_attempts;

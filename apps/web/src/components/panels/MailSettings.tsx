@@ -11,15 +11,18 @@ import {
   TagsInput,
   TextInput,
 } from "@mantine/core";
-import { IconMail } from "@tabler/icons-react";
+import { IconBrandGoogle, IconBrandWindows, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
+  goToSignIn,
   useCreateMailAccount,
   useDeleteMailAccount,
   useMailAccounts,
   useMailCommands,
+  useOAuthProviders,
+  useStartMailOAuth,
   useTestMailAccount,
   useUpdateMailAccount,
   type MailAccount,
@@ -122,7 +125,12 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
   const test = useTestMailAccount();
   const remove = useDeleteMailAccount();
   const serverError = useServerError();
+  const providers = useOAuthProviders();
+  const start = useStartMailOAuth();
   const ok = a.status === "ok";
+  const provider =
+    a.oauth_provider === "google" || a.oauth_provider === "microsoft" ? a.oauth_provider : null;
+  const needsSignIn = a.status === "needs_sign_in";
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <IconMail size={20} className="text-accent" aria-hidden="true" />
@@ -134,15 +142,34 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
         </small>
         {!ok && (
           <small className="block text-[11px] text-red-600">
-            {a.status === "unknown" ? t("status.unknown") : (serverError(a.status) ?? t("status.failed"))}
+            {needsSignIn
+              ? t("status.needsSignIn")
+              : a.status === "unknown"
+                ? t("status.unknown")
+                : (serverError(a.status) ?? t("status.failed"))}
           </small>
         )}
       </div>
       <Badge variant="light" color={ok ? "accent" : a.status === "unknown" ? "gray" : "red"}>
         {ok ? t("status.ok") : a.status === "unknown" ? t("status.unchecked") : t("status.error")}
       </Badge>
+      {provider && <Badge variant="outline">{t(`oauth.via.${provider}`)}</Badge>}
       {a.commands_enabled && <Badge variant="outline">{t("commands.on")}</Badge>}
       <div className="flex gap-2">
+        {provider && providers.data?.[provider] && (needsSignIn || a.status !== "ok") && (
+          <Button
+            size="xs"
+            loading={start.isPending}
+            onClick={() =>
+              start.mutate(
+                { provider, account_id: a.id },
+                { onSuccess: (r) => goToSignIn(r.url), onError: notify.error },
+              )
+            }
+          >
+            {t("oauth.again")}
+          </Button>
+        )}
         <Button
           size="xs"
           variant="default"
@@ -199,6 +226,8 @@ function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void 
   const tc = useTranslations("common");
   const create = useCreateMailAccount();
   const notify = useNotify();
+  const providers = useOAuthProviders();
+  const start = useStartMailOAuth();
   const [form, setForm] = useState<MailAccountInput>(blank);
   const [preset, setPreset] = useState("other");
   const errs = useMailErrors(create.error);
@@ -241,6 +270,41 @@ function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void 
           );
         }}
       >
+        {(providers.data?.google || providers.data?.microsoft) && (
+          <section className="flex flex-col gap-2" aria-labelledby="mail-oauth">
+            <h4 id="mail-oauth" className="m-0 text-[13px] font-semibold">
+              {t("oauth.title")}
+            </h4>
+            <p className="m-0 text-xs text-muted">{t("oauth.intro")}</p>
+            <div className="flex flex-wrap gap-2">
+              {(["google", "microsoft"] as const)
+                .filter((p) => providers.data?.[p])
+                .map((p) => (
+                  <Button
+                    key={p}
+                    variant="default"
+                    leftSection={
+                      p === "google" ? (
+                        <IconBrandGoogle size={16} aria-hidden="true" />
+                      ) : (
+                        <IconBrandWindows size={16} aria-hidden="true" />
+                      )
+                    }
+                    loading={start.isPending && start.variables?.provider === p}
+                    onClick={() =>
+                      start.mutate(
+                        { provider: p, label: form.label ?? "" },
+                        { onSuccess: (r) => goToSignIn(r.url), onError: notify.error },
+                      )
+                    }
+                  >
+                    {t(`oauth.with.${p}`)}
+                  </Button>
+                ))}
+            </div>
+            <p className="m-0 text-xs text-muted">{t("oauth.orPassword")}</p>
+          </section>
+        )}
         <Select
           label={t("provider")}
           value={preset}
@@ -435,14 +499,18 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
             onChange={(e) => setDisplayName(e.currentTarget.value)}
           />
         </div>
-        <PasswordInput
-          label={t("newPassword")}
-          description={t("newPasswordHint")}
-          autoComplete="new-password"
-          value={password}
-          error={errs.password ?? errs.imap ?? errs.smtp}
-          onChange={(e) => setPassword(e.currentTarget.value)}
-        />
+        {a.auth === "oauth" ? (
+          <p className="m-0 text-xs text-muted">{t("oauth.noPassword")}</p>
+        ) : (
+          <PasswordInput
+            label={t("newPassword")}
+            description={t("newPasswordHint")}
+            autoComplete="new-password"
+            value={password}
+            error={errs.password ?? errs.imap ?? errs.smtp}
+            onChange={(e) => setPassword(e.currentTarget.value)}
+          />
+        )}
         <section
           className="flex flex-col gap-3 rounded-xl border border-line p-3"
           aria-labelledby="mail-commands"

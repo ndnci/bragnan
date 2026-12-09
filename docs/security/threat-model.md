@@ -1,6 +1,6 @@
 # Threat model
 
-Version 12 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 13 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -47,6 +47,9 @@ zero-knowledge.
    number; a chat acts for a person only once linked with a one-time code (ADR-0022).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
    Bragnan's own MCP endpoint with an API token (ADR-0023).
+9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
+   server's authorization server with a code; Bragnan then holds tokens for that person's
+   accounts there (ADR-0024).
 
 ## Threats and mitigations
 
@@ -94,6 +97,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   production (ADR-0022).
 - MCP server addresses people add go through the same guard: public HTTPS only, unless an
   administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
+- Addresses an MCP server announces for its sign-in (metadata, authorization, token,
+  registration and revocation endpoints) are held to the same rule as the server (ADR-0024).
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 
@@ -289,11 +294,45 @@ is not MCP, changed definitions held for review, risks from hints, an error resu
 person's server, a read-only token, a foreign origin, a batch, an unsupported version and the
 kill switch.
 
+### Stolen or misused OAuth sign-ins
+
+An attacker makes someone's browser finish a sign-in the attacker started (login CSRF), replays
+or injects an authorization code, intercepts the redirect, or reads tokens from the database. A
+malicious MCP server announces an authorization server that is someone else's, or a token that
+is good elsewhere.
+
+- PKCE with `S256` on every sign-in; servers that do not announce it are refused. The state is
+  random, single use, expires in ten minutes and is stored only as a hash. The callback finds the
+  attempt under the session's row-level security, so a sign-in finishes only in the browser
+  session that started it; without a session nothing is consumed (ADR-0024).
+- The redirect URI is fixed (`BRAGNAN_PUBLIC_URL` + the callback path); the outcome comes back
+  in the URL fragment and never carries a token.
+- The protected resource metadata must name the server's own address, the authorization server
+  metadata must announce the issuer it was fetched for, and tokens are requested for that
+  resource only (RFC 8707). Bragnan registers as a public client per server.
+- Access and refresh tokens (and any client secret a server insists on) are sealed per person
+  and rewrapped with the other secrets. They never appear in logs, events, audit entries, API
+  answers or URLs. Refreshing locks the row and stores the rotated refresh token before the
+  access token is used; a refused refresh stops all use until the person signs in again.
+- Disconnecting deletes the tokens and asks the service to revoke them. API tokens cannot list,
+  check, remove or start connections.
+
+**Residual:** the ID token that names an email account is read without checking its signature;
+it comes over TLS straight from the token endpoint and decides nothing but the account's label.
+Microsoft offers no revocation endpoint; the person is told to remove access there.
+
+**Tested** (`crates/oauth/tests/flows.rs`, `crates/api/tests/oauth.rs`,
+`crates/mail/tests/greenmail.rs`): PKCE and resource checked by the fake server, a reused state,
+another person's state, a refusal, missing scopes, too many attempts, refresh with rotation, a
+revoked grant, renewal, revocation on removal, discovery that refuses servers without PKCE or
+registration or on a private network, the callback without a session, API tokens refused, and
+XOAUTH2 over IMAP and SMTP.
+
 ### Replay
 
 - Webhooks are signed, and a digest of each accepted signature is kept to refuse replays.
-- Invitations, pairing codes, sign-in attempts, passkey challenges, TOTP codes and recovery codes
-  all work only once.
+- Invitations, pairing codes, sign-in attempts, OAuth states and codes, passkey challenges, TOTP
+  codes and recovery codes all work only once.
 - External tool calls carry an idempotency key, and a call with an unknown outcome is never
   retried automatically (ADR-0009).
 - A command by email is recorded once per account and Message-ID; a second copy is never acted on.

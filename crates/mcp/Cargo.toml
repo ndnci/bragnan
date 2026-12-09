@@ -14,6 +14,7 @@ workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-net.workspace = true
+bragnan-oauth.workspace = true
 bragnan-vault.workspace = true
 jsonschema.workspace = true
 serde.workspace = true

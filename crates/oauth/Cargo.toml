@@ -1,0 +1,38 @@
+[package]
+name = "bragnan-oauth"
+description = "OAuth connections: sign-in at another service, sealed tokens, refresh with rotation, revocation, MCP discovery."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-vault.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+axum = { workspace = true, optional = true }
+
+[dev-dependencies]
+bragnan-oauth = { workspace = true, features = ["testing"] }
+
+[features]
+# A fake authorization server for other crates' tests.
+testing = ["dep:axum"]

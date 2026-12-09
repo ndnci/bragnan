@@ -121,8 +121,11 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let bob = seed(&db, Uuid::now_v7(), "bob@example.test", false).await;
     let fake = testing::start(TOKEN).await;
-    let private = Arc::new(vec![fake.origin.clone()]);
-    let server = add(&db, ada, &fake, &private).await;
+    let private = mcp::McpAccess {
+        private_origins: Arc::new(vec![fake.origin.clone()]),
+        ..Default::default()
+    };
+    let server = add(&db, ada, &fake, &private.private_origins).await;
     assert_eq!(server.slug, "notes");
     assert!(server.has_token);
     // The token is sealed in the row, never stored in clear.
@@ -226,7 +229,7 @@ async fn tools_run_with_policy_approvals_and_reviewed_definitions() {
     let (info, tools) = client::check(Target {
         url: &fake.url,
         token: Some(TOKEN),
-        private_origins: &private,
+        private_origins: &private.private_origins,
     })
     .await
     .unwrap();

@@ -6,7 +6,7 @@
 #   .env                                 values below; mode 600, never committed
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
-#                                        Telegram and WhatsApp tokens)
+#                                        Telegram and WhatsApp tokens, OAuth client secrets)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -73,6 +73,12 @@ x-server-env: &server-env
   BRAGNAN_OIDC_CLIENT_SECRET_FILE: ${BRAGNAN_OIDC_CLIENT_SECRET_FILE:-}
   BRAGNAN_OIDC_NAME: ${BRAGNAN_OIDC_NAME:-single sign-on}
   BRAGNAN_OIDC_SCOPES: ${BRAGNAN_OIDC_SCOPES:-openid email profile}
+  # Email sign-in with Google and Microsoft (docs/operations/oauth.md); off without a client ID.
+  BRAGNAN_OAUTH_GOOGLE_CLIENT_ID: ${BRAGNAN_OAUTH_GOOGLE_CLIENT_ID:-}
+  BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE: ${BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE:-}
+  BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID: ${BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID:-}
+  BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE: ${BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE:-}
+  BRAGNAN_OAUTH_MICROSOFT_TENANT: ${BRAGNAN_OAUTH_MICROSOFT_TENANT:-common}
   BRAGNAN_OIDC_LINK_BY_EMAIL: ${BRAGNAN_OIDC_LINK_BY_EMAIL:-false}
 
 # Container logs rotate: at most 5 files of 10 MB per service.

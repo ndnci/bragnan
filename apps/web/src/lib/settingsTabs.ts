@@ -6,6 +6,7 @@ import {
   IconCpu,
   IconDatabase,
   IconDevices,
+  IconLink,
   IconLock,
   IconMessageCircle,
   IconMail,
@@ -51,6 +52,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
   },
   { id: "notifications", panel: "account", icon: IconBell, search: ["notificationSettings"] },
   { id: "chats", panel: "account", icon: IconMessageCircle, search: ["chats"] },
+  { id: "connections", panel: "account", icon: IconLink, search: ["oauth"] },
   { id: "people", panel: "account", icon: IconUsers, search: ["people"] },
 
   {

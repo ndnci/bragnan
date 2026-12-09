@@ -1,7 +1,7 @@
 //! Email accounts of a person (RLS: their own only). The password is sealed in the row.
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -9,7 +9,7 @@ use uuid::Uuid;
 use zeroize::Zeroizing;
 
 use crate::imap::Folders;
-use crate::{Credentials, Security, Server, valid_host};
+use crate::{Credentials, Security, Server, Settings, valid_host};
 
 /// AAD purpose of the sealed password (also listed for key rotation).
 pub const PURPOSE: &str = "mail.password";
@@ -38,11 +38,17 @@ pub struct Account {
     pub authserv_id: Option<String>,
     pub commands_checked_at: Option<OffsetDateTime>,
     pub created_at: OffsetDateTime,
+    /// `password` or `oauth`.
+    pub auth: String,
+    pub oauth_connection_id: Option<Uuid>,
+    /// The provider of the OAuth connection (`google`, `microsoft`), while it exists.
+    pub oauth_provider: Option<String>,
 }
 
 const COLUMNS: &str = "id, label, address, display_name, imap_host, imap_port, imap_security, smtp_host, \
      smtp_port, smtp_security, username, drafts_folder, sent_folder, status, checked_at, commands_enabled, \
-     command_senders, authserv_id, commands_checked_at, created_at";
+     command_senders, authserv_id, commands_checked_at, created_at, auth, oauth_connection_id, \
+     (SELECT c.provider FROM oauth_connections c WHERE c.id = oauth_connection_id) AS oauth_provider";
 
 impl Account {
     pub fn imap(&self) -> Server {
@@ -70,7 +76,14 @@ pub struct NewAccount {
     pub imap: Server,
     pub smtp: Server,
     pub username: String,
-    pub password: Zeroizing<String>,
+    pub secret: NewSecret,
+}
+
+/// How a new account signs in.
+pub enum NewSecret {
+    Password(Zeroizing<String>),
+    /// With an OAuth connection of the same person (XOAUTH2).
+    OAuth(Uuid),
 }
 
 fn clean_address(field: &str, s: &str) -> Result<String, Error> {
@@ -117,7 +130,9 @@ pub fn validate(new: &NewAccount) -> Result<(String, String, Option<String>), Er
     if user.is_empty() || user.len() > 254 || user.contains(['\r', '\n']) {
         return Err(Error::field("username", "invalid"));
     }
-    if new.password.is_empty() || new.password.len() > 1024 {
+    if let NewSecret::Password(p) = &new.secret
+        && (p.is_empty() || p.len() > 1024)
+    {
         return Err(Error::field("password", "invalid"));
     }
     Ok((label, address, display_name))
@@ -139,12 +154,15 @@ pub async fn create(
         return Err(Error::field("address", "too_many"));
     }
     let id = Uuid::now_v7();
-    let sealed = env.seal(scope.tenant_id, id, PURPOSE, new.password.as_bytes())?;
+    let (sealed, connection) = match &new.secret {
+        NewSecret::Password(p) => (Some(env.seal(scope.tenant_id, id, PURPOSE, p.as_bytes())?), None),
+        NewSecret::OAuth(c) => (None, Some(*c)),
+    };
     let row: Account = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO mail_accounts (id, tenant_id, user_id, label, address, display_name, imap_host, imap_port,
              imap_security, smtp_host, smtp_port, smtp_security, username, key_version, wrapped_dek, ciphertext,
-             drafts_folder, sent_folder, status, checked_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, 'ok', now())
+             drafts_folder, sent_folder, status, checked_at, auth, oauth_connection_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, 'ok', now(), $19, $20)
          RETURNING {COLUMNS}"
     )))
     .bind(id)
@@ -160,11 +178,13 @@ pub async fn create(
     .bind(i32::from(new.smtp.port))
     .bind(new.smtp.security.as_str())
     .bind(new.username.trim())
-    .bind(sealed.key_version as i32)
-    .bind(&sealed.wrapped_dek)
-    .bind(&sealed.ciphertext)
+    .bind(sealed.as_ref().map(|s| s.key_version as i32))
+    .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+    .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
     .bind(&folders.drafts)
     .bind(&folders.sent)
+    .bind(if connection.is_some() { "oauth" } else { "password" })
+    .bind(connection)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -176,7 +196,9 @@ pub async fn create(
             actor_id: Some(scope.user_id),
             target_type: Some("mail_account"),
             target_id: Some(id.to_string()),
-            metadata: serde_json::json!({ "imap_host": row.imap_host, "smtp_host": row.smtp_host }),
+            metadata: serde_json::json!({
+                "imap_host": row.imap_host, "smtp_host": row.smtp_host, "auth": row.auth,
+            }),
             ..AuditEntry::new("mail.account.created", "success")
         },
     )
@@ -221,20 +243,39 @@ pub async fn pick(tx: &mut Tx, which: Option<&str>) -> Result<Account, Error> {
     })
 }
 
-/// Opens the password for a connection (never returned to the model or the interface).
+/// The sign-in for a connection: the password opened, or an OAuth access token (renewed when
+/// needed). Never returned to the model or the interface.
 pub async fn credentials(
-    tx: &mut Tx,
+    db: &Db,
     env: &Envelope,
+    settings: &Settings,
     scope: Scope,
     account: &Account,
 ) -> Result<Credentials, Error> {
-    let (v, dek, ct): (i32, Vec<u8>, Vec<u8>) =
+    if account.auth == "oauth" {
+        let connection = account
+            .oauth_connection_id
+            .ok_or_else(|| Error::from(bragnan_oauth::Failure::NeedsReconnect))?;
+        let token =
+            bragnan_oauth::connections::access_token(db, env, &settings.oauth, scope, connection).await?;
+        return Ok(Credentials {
+            username: account.username.clone(),
+            password: token,
+            xoauth2: true,
+        });
+    }
+    let mut tx = db.scoped(scope).await?;
+    let row: (Option<i32>, Option<Vec<u8>>, Option<Vec<u8>>) =
         sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext FROM mail_accounts WHERE id = $1")
             .bind(account.id)
-            .fetch_optional(&mut **tx)
+            .fetch_optional(&mut *tx)
             .await
             .map_err(db_err)?
             .ok_or_else(Error::not_found)?;
+    tx.commit().await.map_err(db_err)?;
+    let (Some(v), Some(dek), Some(ct)) = row else {
+        return Err(Error::field("password", "required"));
+    };
     let plain = env.open(
         scope.tenant_id,
         account.id,
@@ -252,7 +293,38 @@ pub async fn credentials(
     Ok(Credentials {
         username: account.username.clone(),
         password,
+        xoauth2: false,
     })
+}
+
+/// Signs an account in with an OAuth connection from now on (a new sign-in at the provider). The
+/// password, if any, is dropped.
+pub async fn use_oauth(tx: &mut Tx, scope: Scope, id: Uuid, connection: Uuid) -> Result<Account, Error> {
+    let row: Account = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE mail_accounts SET auth = 'oauth', oauth_connection_id = $2, key_version = NULL, wrapped_dek = NULL,
+             ciphertext = NULL, status = 'unknown', updated_at = now()
+         WHERE id = $1 RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(connection)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)?;
+    audit(
+        tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "user",
+            actor_id: Some(scope.user_id),
+            target_type: Some("mail_account"),
+            target_id: Some(id.to_string()),
+            metadata: serde_json::json!({ "auth": "oauth" }),
+            ..AuditEntry::new("mail.account.updated", "success")
+        },
+    )
+    .await?;
+    Ok(row)
 }
 
 /// What a person can change; `None` keeps the current value.
@@ -325,6 +397,9 @@ pub async fn update(
         ));
     }
     if let Some(p) = &up.password {
+        if current.auth == "oauth" {
+            return Err(Error::field("password", "oauth"));
+        }
         if p.is_empty() || p.len() > 1024 {
             return Err(Error::field("password", "invalid"));
         }

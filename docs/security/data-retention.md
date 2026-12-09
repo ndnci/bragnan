@@ -25,6 +25,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Chat link codes | One day after they expire | Only a hash of the code. |
 | Chat updates already handled | 7 days | App and update ID only, to handle retries once. |
 | MCP servers | Until the person removes them or is deleted | Name, address, the accepted and pending tool definitions, the last check's status; the token is sealed. Adding, changes and removal are audited. |
+| OAuth connections | Until the person disconnects them, removes what uses them or is deleted | Service, account name, endpoints, scopes asked and granted, status and times; access and refresh tokens are sealed. Adding, renewal and removal are audited; tokens are revoked at the service on removal when it offers revocation. |
+| OAuth sign-ins in progress | Ten minutes; deleted by the maintenance job once finished or expired | A hash of the state, what the sign-in is for, the sealed PKCE verifier. |
 | Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |

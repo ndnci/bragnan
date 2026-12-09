@@ -12,10 +12,12 @@ API_PORT=18080
 WEB_PORT=13000
 IDP_PORT=18090
 TELEGRAM_PORT=18091
+MCP_OAUTH_PORT=18092
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
 telegram_pid=""
+mcp_oauth_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -24,6 +26,7 @@ cleanup() {
   [ -n "$worker_pid" ] && kill "$worker_pid" 2>/dev/null || true
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
+  [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -31,7 +34,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -55,8 +58,11 @@ MAIL_API_PORT="${BRAGNAN_TEST_MAIL_API_PORT:-53080}"
 export BRAGNAN_MAIL_PRIVATE_HOSTS="127.0.0.1:${BRAGNAN_TEST_IMAP_PORT:-53143},127.0.0.1:${BRAGNAN_TEST_SMTP_PORT:-53025}"
 # The example apps are unsigned: allowed on this test instance only.
 export BRAGNAN_APPS_ALLOW_UNSIGNED=true
-# The MCP story connects Bragnan to its own MCP endpoint on the loopback.
-export BRAGNAN_MCP_PRIVATE="http://127.0.0.1:$API_PORT"
+# The MCP story connects Bragnan to its own MCP endpoint on the loopback, and to a test-only MCP
+# server that asks for a sign-in (apps/web/e2e/fake-mcp-oauth.mjs, with its authorization server).
+PORT=$MCP_OAUTH_PORT node apps/web/e2e/fake-mcp-oauth.mjs >"$LOG_DIR/mcp-oauth.log" 2>&1 &
+mcp_oauth_pid=$!
+export BRAGNAN_MCP_PRIVATE="http://127.0.0.1:$API_PORT,http://127.0.0.1:$MCP_OAUTH_PORT"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
@@ -107,7 +113,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

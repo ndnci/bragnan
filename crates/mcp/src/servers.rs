@@ -35,6 +35,8 @@ pub struct Server {
     pub status: String,
     pub checked_at: Option<OffsetDateTime>,
     pub created_at: OffsetDateTime,
+    /// Signs in with this OAuth connection instead of a fixed token (C-005).
+    pub oauth_connection_id: Option<Uuid>,
 }
 
 impl Server {
@@ -48,7 +50,8 @@ impl Server {
 }
 
 const COLUMNS: &str = "id, name, slug, url, ciphertext IS NOT NULL AS has_token, enabled, server_name, \
-     server_version, protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at";
+     server_version, protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at, \
+     oauth_connection_id";
 
 fn clean_name(name: &str) -> Result<String, Error> {
     let name = name.trim();
@@ -107,25 +110,7 @@ pub async fn create(
     tools: &[ToolInfo],
 ) -> Result<Server, Error> {
     let name = clean_name(new.name)?;
-    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM mcp_servers")
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    if count >= MAX_SERVERS {
-        return Err(Error::field("url", "too_many"));
-    }
-    let taken: Vec<String> = sqlx::query_scalar("SELECT slug FROM mcp_servers")
-        .fetch_all(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    let base = slug_of(&name);
-    let mut slug = base.clone();
-    let mut n = 2;
-    while taken.contains(&slug) {
-        let suffix = n.to_string();
-        slug = format!("{}{suffix}", &base[..base.len().min(16 - suffix.len())]);
-        n += 1;
-    }
+    let slug = next_slug(tx, &name).await?;
     let id = Uuid::now_v7();
     let sealed = match new.token {
         Some(t) => {
@@ -243,6 +228,123 @@ pub async fn token(
     Ok(Some(Zeroizing::new(token)))
 }
 
+/// What to send as the bearer: an access token of the server's OAuth connection (renewed when
+/// needed), else its fixed token, else nothing.
+pub async fn bearer(
+    db: &Db,
+    env: &Envelope,
+    oauth: &bragnan_oauth::Clients,
+    scope: Scope,
+    id: Uuid,
+) -> Result<Option<Zeroizing<String>>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let connection: Option<Option<Uuid>> =
+        sqlx::query_scalar("SELECT oauth_connection_id FROM mcp_servers WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let Some(connection) = connection else {
+        return Err(Error::not_found());
+    };
+    if let Some(c) = connection {
+        tx.commit().await.map_err(db_err)?;
+        return bragnan_oauth::connections::access_token(db, env, oauth, scope, c)
+            .await
+            .map(Some);
+    }
+    let t = token(&mut tx, env, scope, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(t)
+}
+
+/// A free slug for a new server's tools.
+async fn next_slug(tx: &mut Tx, name: &str) -> Result<String, Error> {
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM mcp_servers")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if count >= MAX_SERVERS {
+        return Err(Error::field("url", "too_many"));
+    }
+    let taken: Vec<String> = sqlx::query_scalar("SELECT slug FROM mcp_servers")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let base = slug_of(name);
+    let mut slug = base.clone();
+    let mut n = 2;
+    while taken.contains(&slug) {
+        let suffix = n.to_string();
+        slug = format!("{}{suffix}", &base[..base.len().min(16 - suffix.len())]);
+        n += 1;
+    }
+    Ok(slug)
+}
+
+/// Saves a server that asks for a sign-in, before it: no tools yet (status `sign_in`). Its tools
+/// are taken at the first check after the sign-in.
+pub async fn create_for_sign_in(tx: &mut Tx, scope: Scope, name: &str, url: &str) -> Result<Server, Error> {
+    let name = clean_name(name)?;
+    let slug = next_slug(tx, &name).await?;
+    let id = Uuid::now_v7();
+    let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, url, status)
+         VALUES ($1, $2, $3, $4, $5, $6, 'sign_in')
+         RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(url.trim())
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let host = bragnan_net::Url::parse(&row.url)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned));
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.server.added",
+            id,
+            serde_json::json!({ "host": host, "sign_in": true }),
+        ),
+    )
+    .await?;
+    Ok(row)
+}
+
+/// Signs the server in with an OAuth connection from now on; a fixed token is dropped.
+pub async fn use_oauth(tx: &mut Tx, scope: Scope, id: Uuid, connection: Uuid) -> Result<(), Error> {
+    let n = sqlx::query(
+        "UPDATE mcp_servers SET oauth_connection_id = $2, key_version = NULL, wrapped_dek = NULL, ciphertext = NULL,
+             updated_at = now() WHERE id = $1",
+    )
+    .bind(id)
+    .bind(connection)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.server.updated",
+            id,
+            serde_json::json!({ "oauth": true }),
+        ),
+    )
+    .await
+}
+
 /// What a person can change; `None` keeps the current value. The address cannot change: the tools
 /// were reviewed for that server.
 #[derive(Default)]
@@ -325,6 +427,24 @@ pub async fn record_check(
                 .await
                 .map_err(db_err)?
                 .ok_or_else(Error::not_found)?;
+            if current.is_empty() {
+                // The first list, after a sign-in: accepted by adding the server, as in `create`.
+                sqlx::query(
+                    "UPDATE mcp_servers SET server_name = $2, server_version = $3, protocol_version = $4,
+                         tools = $5, tools_hash = $6, pending_tools = NULL, status = 'ok', checked_at = now(),
+                         updated_at = now() WHERE id = $1",
+                )
+                .bind(id)
+                .bind(&info.name)
+                .bind(&info.version)
+                .bind(&info.protocol_version)
+                .bind(Json(tools))
+                .bind(tools_hash(tools))
+                .execute(&mut **tx)
+                .await
+                .map_err(db_err)?;
+                return get(tx, id).await;
+            }
             let changed = tools_hash(tools) != current;
             sqlx::query(
                 "UPDATE mcp_servers SET server_name = $2, server_version = $3, protocol_version = $4,

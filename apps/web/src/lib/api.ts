@@ -2433,3 +2433,73 @@ export function useDeleteMcpServer() {
     unwrap(api.DELETE("/api/v1/mcp/servers/{id}", { params: { path: { id } } })),
   );
 }
+
+/** Adds a server that asks for a sign-in; the browser then goes to its authorization server. */
+export function useMcpSignIn() {
+  return useMcpMutation((body: { name: string; url: string }) =>
+    unwrap(api.POST("/api/v1/mcp/servers/sign-in", { body })),
+  );
+}
+
+export function useMcpSignInAgain() {
+  return useMcpMutation((id: string) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/sign-in", { params: { path: { id } } })),
+  );
+}
+
+// OAuth connections (C-005): accounts at other services Bragnan signs in to for you.
+
+export type OAuthConnection = Schemas["OAuthConnection"];
+
+const oauthKey = ["oauth", "connections"] as const;
+
+/** Which providers the administrator set up for email sign-in. */
+export function useOAuthProviders() {
+  return useQuery({
+    queryKey: ["oauth", "providers"],
+    queryFn: () => unwrap(api.GET("/api/v1/oauth/providers")),
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useOAuthConnections() {
+  return useQuery({ queryKey: oauthKey, queryFn: () => unwrap(api.GET("/api/v1/oauth/connections")) });
+}
+
+/** What uses a connection changes with it: email accounts and MCP servers are reloaded too. */
+function useOAuthMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+      void qc.invalidateQueries({ queryKey: ["mail"] });
+      void qc.invalidateQueries({ queryKey: mcpKey });
+    },
+  });
+}
+
+export function useCheckOAuthConnection() {
+  return useOAuthMutation((id: string) =>
+    unwrap(api.POST("/api/v1/oauth/connections/{id}/check", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteOAuthConnection() {
+  return useOAuthMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/oauth/connections/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Starts an email sign-in at Google or Microsoft; the browser then goes there. */
+export function useStartMailOAuth() {
+  return useMutation({
+    mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
+      unwrap(api.POST("/api/v1/mail/accounts/oauth", { body: { label: "", ...body } })),
+  });
+}
+
+/** Leaves for a service's sign-in page (same tab: it comes back to the app). */
+export function goToSignIn(url: string) {
+  window.location.assign(url);
+}

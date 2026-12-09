@@ -36,6 +36,7 @@ fn servers() -> (Server, Server, Settings) {
         server(s),
         Settings {
             private_hosts: vec![format!("127.0.0.1:{i}"), format!("127.0.0.1:{s}")],
+            ..Default::default()
         },
     )
 }
@@ -60,6 +61,7 @@ async fn add(db: &bragnan_db::Db, scope: Scope, label: &str, address: &str, pass
     let creds = Credentials {
         username: address.into(),
         password: Zeroizing::new(password.into()),
+        xoauth2: false,
     };
     let folders = imap::test(&imap_server, &creds, &settings).await.unwrap();
     let mut tx = db.scoped(scope).await.unwrap();
@@ -74,7 +76,7 @@ async fn add(db: &bragnan_db::Db, scope: Scope, label: &str, address: &str, pass
             imap: imap_server,
             smtp: smtp_server,
             username: address.into(),
-            password: Zeroizing::new(password.into()),
+            secret: accounts::NewSecret::Password(Zeroizing::new(password.into())),
         },
         &folders,
     )

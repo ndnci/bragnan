@@ -6,11 +6,14 @@ import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
+  goToSignIn,
   useAcceptMcpTools,
   useCheckMcpServer,
   useCreateMcpServer,
   useDeleteMcpServer,
   useMcpServers,
+  useMcpSignIn,
+  useMcpSignInAgain,
   useUpdateMcpServer,
   type McpServer,
   type McpToolEntry,
@@ -29,6 +32,10 @@ const FAILURES = new Set([
   "too_large",
   "timeout",
   "refused",
+  "not_oauth",
+  "no_pkce",
+  "no_registration",
+  "invalid_response",
 ]);
 
 function useFailure() {
@@ -135,7 +142,11 @@ function ServerRow({ server: s }: { server: McpServer }) {
   const accept = useAcceptMcpTools();
   const update = useUpdateMcpServer();
   const remove = useDeleteMcpServer();
+  const signIn = useMcpSignInAgain();
   const [open, setOpen] = useState(false);
+  const waiting = s.status === "sign_in";
+  // Signed in through OAuth, or refused without a token: a sign-in is what it needs.
+  const signedOut = waiting || (s.status === "unauthorized" && (s.oauth || !s.has_token));
   const setTool = (name: string, on: boolean) => {
     const off = new Set(s.tools.filter((x) => !x.enabled).map((x) => x.name));
     if (on) off.delete(name);
@@ -150,6 +161,10 @@ function ServerRow({ server: s }: { server: McpServer }) {
     ) : s.status === "review" ? (
       <Badge size="sm" variant="dot" color="yellow">
         {t("status.review")}
+      </Badge>
+    ) : waiting ? (
+      <Badge size="sm" variant="dot" color="yellow">
+        {t("status.signIn")}
       </Badge>
     ) : (
       <Badge size="sm" variant="dot" color="red">
@@ -171,7 +186,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
           </small>
           {s.status !== "ok" && s.status !== "review" && (
             <small className="block text-[11px] text-red-600">
-              {failure(s.status) ?? t("errors.refused")}
+              {signedOut ? t("signIn.needed") : (failure(s.status) ?? t("errors.refused"))}
             </small>
           )}
         </div>
@@ -184,6 +199,17 @@ function ServerRow({ server: s }: { server: McpServer }) {
             update.mutate({ id: s.id, body: { enabled: e.currentTarget.checked } }, { onError: notify.error })
           }
         />
+        {signedOut && (
+          <Button
+            size="compact-sm"
+            loading={signIn.isPending}
+            onClick={() =>
+              signIn.mutate(s.id, { onSuccess: (r) => goToSignIn(r.url), onError: notify.error })
+            }
+          >
+            {t("signIn.again")}
+          </Button>
+        )}
         <Button
           size="compact-sm"
           variant="default"
@@ -267,14 +293,22 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
   const t = useTranslations("mcp");
   const tc = useTranslations();
   const create = useCreateMcpServer();
+  const signIn = useMcpSignIn();
   const notify = useNotify();
   const failure = useFailure();
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [token, setToken] = useState("");
-  const errs = fieldErrors(create.error, tc);
-  if (create.error instanceof ApiError) {
-    for (const f of create.error.fields) {
+  const err = signIn.error ?? create.error;
+  const errs = fieldErrors(err, tc);
+  let wantsSignIn = false;
+  if (err instanceof ApiError) {
+    for (const f of err.fields) {
+      if (f.field === "url" && f.code === "sign_in_required") {
+        wantsSignIn = true;
+        delete errs.url;
+        continue;
+      }
       const own = f.field === "url" || (f.field === "token" && f.code !== "invalid") ? failure(f.code) : null;
       if (own) errs[f.field] = own;
     }
@@ -284,6 +318,7 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
     setUrl("");
     setToken("");
     create.reset();
+    signIn.reset();
     onClose();
   };
   return (
@@ -337,6 +372,34 @@ function AddServer({ opened, onClose }: { opened: boolean; onClose: () => void }
           error={errs.token}
           onChange={(e) => setToken(e.currentTarget.value)}
         />
+        {wantsSignIn && (
+          <div
+            className="flex flex-col gap-2 rounded-lg border border-line p-3"
+            role="region"
+            aria-label={t("signIn.title")}
+          >
+            <p className="m-0 text-xs">{t("signIn.required")}</p>
+            <div>
+              <Button
+                size="compact-sm"
+                loading={signIn.isPending}
+                onClick={() =>
+                  signIn.mutate(
+                    { name, url },
+                    {
+                      onSuccess: (r) => goToSignIn(r.url),
+                      onError: (e) => {
+                        if (!(e instanceof ApiError) || !e.fields.length) notify.error(e);
+                      },
+                    },
+                  )
+                }
+              >
+                {t("signIn.button")}
+              </Button>
+            </div>
+          </div>
+        )}
         <p className="m-0 text-xs text-muted">{t("risks")}</p>
         <div className="flex justify-end gap-2">
           <Button variant="default" onClick={close}>

@@ -27,8 +27,15 @@ BRAGNAN_MCP_PRIVATE=http://127.0.0.1:8931,https://tools.lan
 
 Cloud metadata addresses stay blocked whatever this says.
 
-**Not yet:** servers started as a local program (the stdio transport) need the sandbox, and
-servers that require an OAuth sign-in need the OAuth connection manager. Both are planned.
+**Servers that ask for a sign-in.** When a server answers without a token by asking for one
+(OAuth 2.1), the form offers **Sign in**: the person signs in at the server's own page and comes
+back to Bragnan, which finds the server's authorization server, registers itself there and keeps
+the tokens encrypted, renewing them by itself (docs/operations/oauth.md, ADR-0024). The
+authorization server's addresses follow the same rule as the server: public `https`, or an origin
+listed in `BRAGNAN_MCP_PRIVATE`. A server that offers no sign-in Bragnan can use (no PKCE, no
+dynamic registration) takes an access token instead.
+
+**Not yet:** servers started as a local program (the stdio transport) need the sandbox (X-003).
 
 ## Using Bragnan from another app
 

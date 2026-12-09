@@ -1603,6 +1603,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/accounts/oauth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startMailOAuth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/accounts/{id}": {
         parameters: {
             query?: never;
@@ -1685,6 +1701,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mcp/servers/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signInMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mcp/servers/{id}": {
         parameters: {
             query?: never;
@@ -1727,6 +1759,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["checkMcpServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mcp/servers/{id}/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["signInMcpServerAgain"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2724,6 +2772,90 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteNotification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where services send the browser back. Always answers with a redirect into the web app; the
+         *     outcome travels in the URL fragment (`#oauth=<outcome>&section=<settings section>`).
+         */
+        get: operations["oauthCallback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOAuthConnections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/connections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteOAuthConnection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/connections/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkOAuthConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oauth/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOAuthProviders"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5351,6 +5483,8 @@ export interface components {
         };
         MailAccount: {
             address: string;
+            /** @description `password`, or `oauth` (signed in at the provider; see `oauth_provider`). */
+            auth: string;
             /** @description The receiving server's name in `Authentication-Results` (its authserv-id). */
             authserv_id?: string | null;
             /** Format: date-time */
@@ -5369,6 +5503,11 @@ export interface components {
             /** @description `tls`, `starttls` or `none`. */
             imap_security: string;
             label: string;
+            /**
+             * @description `google` or `microsoft` while the OAuth connection exists; `null` once it was removed
+             *     (status `needs_sign_in`).
+             */
+            oauth_provider?: string | null;
             sent_folder?: string | null;
             smtp_host: string;
             /** Format: int32 */
@@ -5427,6 +5566,17 @@ export interface components {
             status: string;
             subject: string;
         };
+        MailOAuthStart: {
+            /**
+             * Format: uuid
+             * @description Sign an existing account in again (or move it from a password to the provider).
+             */
+            account_id?: string | null;
+            /** @description A name for a new account (its address by default). */
+            label?: string;
+            /** @description `google` or `microsoft`. */
+            provider: string;
+        };
         MarkReadRequest: {
             /** @description Omit to mark everything read. */
             ids?: string[] | null;
@@ -5445,6 +5595,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            /** @description Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token. */
+            oauth: boolean;
             /** @description Different tools found by the last check, waiting for review. */
             pending_tools?: components["schemas"]["McpToolEntry"][] | null;
             protocol_version?: string | null;
@@ -5452,7 +5604,10 @@ export interface components {
             server_version?: string | null;
             /** @description Prefix of its tools for the agent: `mcp_<slug>_…`. */
             slug: string;
-            /** @description `ok`, `review` or the code of the last failure. */
+            /**
+             * @description `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+             *     (`unauthorized`: a new sign-in or token is needed).
+             */
             status: string;
             /** @description The tools accepted, with what the agent sees. */
             tools: components["schemas"]["McpToolEntry"][];
@@ -5477,6 +5632,16 @@ export interface components {
             /** @description Bragnan's own MCP endpoint, for other programs. */
             endpoint: string;
             servers: components["schemas"]["McpServer"][];
+        };
+        McpSignIn: {
+            server: components["schemas"]["McpServer"];
+            /** @description Where to send the browser. */
+            url: string;
+        };
+        McpSignInInput: {
+            name: string;
+            /** @description The server's Streamable HTTP endpoint. */
+            url: string;
         };
         McpToolEntry: {
             /** @description The agent's name for it. */
@@ -5798,6 +5963,51 @@ export interface components {
             /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
             push_public_key: string;
             settings: components["schemas"]["NotificationSettings"];
+        };
+        /** @description A connection as shown to its owner: never its tokens. */
+        OAuthConnection: {
+            /** Format: date-time */
+            access_expires_at?: string | null;
+            /** @description Who the person is at the service (an email address, or the MCP server's name). */
+            account: string;
+            /** Format: date-time */
+            created_at: string;
+            has_refresh_token: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description The authorization server (MCP). */
+            issuer?: string | null;
+            /** Format: date-time */
+            last_used_at?: string | null;
+            /** @description `google`, `microsoft` or `mcp`. */
+            provider: string;
+            /** @description `mail` or `mcp`. */
+            purpose: string;
+            /** Format: date-time */
+            refreshed_at?: string | null;
+            scopes_granted: string[];
+            scopes_requested: string[];
+            /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
+            status: string;
+            /** @description The email account or MCP server that uses it. */
+            used_by?: string | null;
+        };
+        OAuthProviders: {
+            /** @description Sign-in with Google is set up (email). */
+            google: boolean;
+            /** @description Sign-in with Microsoft is set up (email). */
+            microsoft: boolean;
+        };
+        OAuthRemoved: {
+            /**
+             * @description The service confirmed the tokens are revoked. False when it offers no revocation (revoke
+             *     Bragnan's access in your account there) or could not be reached.
+             */
+            revoked: boolean;
+        };
+        OAuthStart: {
+            /** @description Where to send the browser. */
+            url: string;
         };
         OidcLinkRequest: {
             /** @description The account password: linking adds a way to sign in. */
@@ -10989,6 +11199,54 @@ export interface operations {
             };
         };
     };
+    startMailOAuth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MailOAuthStart"];
+            };
+        };
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteMailAccount: {
         parameters: {
             query?: never;
@@ -11242,6 +11500,46 @@ export interface operations {
             };
         };
     };
+    signInMcpServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["McpSignInInput"];
+            };
+        };
+        responses: {
+            /** @description Saved without tools until the sign-in completes */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["McpSignIn"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteMcpServer: {
         parameters: {
             query?: never;
@@ -11367,6 +11665,52 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    signInMcpServerAgain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -13632,6 +13976,150 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    oauthCallback: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                code?: string | null;
+                /** @description Set by the service when the person cancelled or it refused. */
+                error?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Back into the web app */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listOAuthConnections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthConnection"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOAuthConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthRemoved"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkOAuthConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The connection, with the result in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthConnection"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listOAuthProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthProviders"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

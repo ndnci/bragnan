@@ -20,8 +20,9 @@ message cannot be taken back.
   the old one. A failure names the server (`imap` or `smtp`) and a stable code: `auth_failed`,
   `unreachable`, `tls`, `not_allowed`, `tls_required`, `protocol`. Checks are rate limited per
   person like sign-in attempts.
-- Gmail and Outlook sign-in through OAuth (XOAUTH2) comes with the OAuth connection manager
-  (C-005). Until then those accounts use an app password where the provider offers one.
+- Gmail and Outlook sign-in through OAuth (XOAUTH2) uses the OAuth connection manager (C-005,
+  ADR-0024) when the administrator registered an app there; otherwise those accounts use an app
+  password where the provider offers one.
 
 ### Network
 - Servers are resolved through the egress guard (`crates/net`) and the connection goes to the
@@ -62,8 +63,8 @@ message cannot be taken back.
   needs approval still waits for them.
 
 ## Consequences
-- Email works with any standards-compliant provider today; Gmail and Outlook OAuth arrive with
-  C-005 without changing the tools.
+- Email works with any standards-compliant provider; Gmail and Outlook can also sign in with
+  OAuth (ADR-0024) without changing the tools.
 - Commands depend on the receiving server's authentication results. A provider that writes none
   cannot be used for commands; the refusal reason says so.
 - Attachments are listed, not downloaded, and the agent cannot attach files yet.

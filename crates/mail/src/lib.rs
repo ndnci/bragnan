@@ -35,6 +35,8 @@ pub const MAX_MESSAGE: usize = 25 * 1024 * 1024;
 pub struct Settings {
     /// `host:port` pairs on private networks that accounts may use, lowercase.
     pub private_hosts: Vec<String>,
+    /// Sign-in with Google or Microsoft (XOAUTH2), when the administrator set it up (C-005).
+    pub oauth: bragnan_oauth::Clients,
 }
 
 impl Settings {
@@ -84,13 +86,37 @@ pub struct Server {
 /// Sign-in for both servers. Debug hides the password.
 pub struct Credentials {
     pub username: String,
+    /// The password, or with `xoauth2` an OAuth access token.
     pub password: Zeroizing<String>,
+    /// Sign in with SASL XOAUTH2 (Google, Microsoft) instead of a password.
+    pub xoauth2: bool,
+}
+
+/// Servers of the providers people sign in to with OAuth.
+pub fn oauth_servers(provider: bragnan_oauth::Provider) -> Option<(Server, Server)> {
+    let s = |host: &str, port: u16, security: Security| Server {
+        host: host.into(),
+        port,
+        security,
+    };
+    match provider {
+        bragnan_oauth::Provider::Google => Some((
+            s("imap.gmail.com", 993, Security::Tls),
+            s("smtp.gmail.com", 465, Security::Tls),
+        )),
+        bragnan_oauth::Provider::Microsoft => Some((
+            s("outlook.office365.com", 993, Security::Tls),
+            s("smtp.office365.com", 587, Security::StartTls),
+        )),
+        bragnan_oauth::Provider::Mcp => None,
+    }
 }
 
 impl std::fmt::Debug for Credentials {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Credentials")
             .field("username", &self.username)
+            .field("xoauth2", &self.xoauth2)
             .finish_non_exhaustive()
     }
 }
@@ -207,6 +233,7 @@ mod tests {
         assert_eq!(e.as_deref(), Some("not_allowed"));
         let allowed = Settings {
             private_hosts: vec!["127.0.0.1:3143".into()],
+            ..Default::default()
         };
         assert!(resolve(&local, &allowed).await.is_ok());
         for bad in ["imap.example.org/x", "a b", "", "user@host"] {

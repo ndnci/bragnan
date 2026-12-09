@@ -15,6 +15,7 @@ pub mod mcp;
 pub mod me;
 pub mod memory;
 pub mod notifications;
+pub mod oauth;
 pub mod oidc;
 pub mod pairing;
 pub mod passkeys;

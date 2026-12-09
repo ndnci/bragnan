@@ -1,7 +1,7 @@
 //! SMTP: sending through the account's server, connected to an address the egress guard checked.
 
 use bragnan_core::error::Error;
-use lettre::transport::smtp::authentication::Credentials as SmtpCredentials;
+use lettre::transport::smtp::authentication::{Credentials as SmtpCredentials, Mechanism};
 use lettre::transport::smtp::client::{Tls, TlsParameters};
 use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
 
@@ -37,6 +37,11 @@ async fn transport(
                 creds.username.clone(),
                 creds.password.as_str().to_owned(),
             ))
+            .authentication(if creds.xoauth2 {
+                vec![Mechanism::Xoauth2]
+            } else {
+                vec![Mechanism::Plain, Mechanism::Login]
+            })
             .build(),
     )
 }

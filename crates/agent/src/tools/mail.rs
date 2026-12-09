@@ -54,11 +54,11 @@ fn list_arg(args: &Value, key: &str) -> Vec<String> {
 }
 
 /// The account and its sign-in, read in the person's scope.
-async fn open(ctx: &ToolCtx, args: &Value) -> Result<(Account, Credentials), ToolError> {
+async fn open(ctx: &ToolCtx, settings: &Settings, args: &Value) -> Result<(Account, Credentials), ToolError> {
     let mut tx = ctx.db.scoped(ctx.scope).await?;
     let account = accounts::pick(&mut tx, str_arg(args, "account")).await?;
-    let creds = accounts::credentials(&mut tx, &ctx.envelope, ctx.scope, &account).await?;
     tx.commit().await.map_err(db_err)?;
+    let creds = accounts::credentials(&ctx.db, &ctx.envelope, settings, ctx.scope, &account).await?;
     Ok((account, creds))
 }
 
@@ -100,7 +100,7 @@ impl Tool for MailSearch {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let q = Query {
                 folder: str_arg(&args, "folder").map(str::to_owned),
                 from: str_arg(&args, "from").map(str::to_owned),
@@ -183,7 +183,7 @@ impl Tool for MailRead {
                 .and_then(|u| u32::try_from(u).ok())
                 .ok_or_else(|| ToolError::Invalid("uid must be a number from mail_search".into()))?;
             let folder = str_arg(&args, "folder").unwrap_or("INBOX").to_owned();
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
             let raw = s.fetch(&folder, uid).await;
             s.logout().await;
@@ -301,7 +301,7 @@ impl Tool for MailDraft {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let out = Outgoing {
                 key: Some(draft_key(&ctx)),
                 ..outgoing(&args)
@@ -341,7 +341,7 @@ impl Tool for MailDraft {
 
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let Some(folder) = account.drafts_folder.clone() else {
                 return Ok(None);
             };
@@ -401,7 +401,7 @@ impl Tool for MailSend {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let out = Outgoing {
                 message_id: Some(compose::stable_message_id(&ctx.idempotency_key, &account.address)),
                 ..outgoing(&args)
@@ -421,7 +421,7 @@ impl Tool for MailSend {
     /// what is sent through them). Not found: unknown, never sent again automatically.
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &args).await?;
+            let (account, creds) = open(&ctx, &self.0, &args).await?;
             let Some(folder) = account.sent_folder.clone() else {
                 return Ok(None);
             };

@@ -1,0 +1,91 @@
+# OAuth connections: email at Google and Microsoft, MCP servers
+
+People can let Bragnan work in another service by signing in there, instead of giving it a
+password: their email at Google or Microsoft, and MCP servers that ask for a sign-in. Design:
+ADR-0024.
+
+Each person sees their connections in **Your account → Connected accounts**: the service, the
+account, the permissions granted, what uses it, its state and when it was last used. **Check**
+asks the service whether it still accepts the connection; **Disconnect** removes it and asks the
+service to revoke Bragnan's access.
+
+## Email sign-in with Google or Microsoft
+
+Off until the administrator registers Bragnan as an app at the provider. Then **Settings → Email
+→ Add an account** shows "Sign in with Google" / "Sign in with Microsoft". The account is checked
+(IMAP and SMTP) before it is saved; no password is stored.
+
+The redirect URI to register is always:
+
+```
+<BRAGNAN_PUBLIC_URL>/api/v1/oauth/callback
+```
+
+Set the variables in the environment of **both the API and the worker** (the worker reads and
+sends the mail), then restart them.
+
+### Google
+
+1. In the Google Cloud console, create a project, then an OAuth client of type **Web
+   application** with the redirect URI above.
+2. On the consent screen, add the scope `https://mail.google.com/` (with `openid` and `email`).
+   This is a restricted scope: until Google verifies the app, only test users you list can sign
+   in, which suits a personal or family instance.
+3. Make sure IMAP is allowed for the accounts (Gmail settings, or the Workspace admin console).
+
+```
+BRAGNAN_OAUTH_GOOGLE_CLIENT_ID=1234-abc.apps.googleusercontent.com
+BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE=/run/secrets/bragnan/google-oauth-secret
+```
+
+### Microsoft (Outlook.com, Microsoft 365)
+
+1. In Microsoft Entra ID → App registrations, register an app with a **Web** redirect URI (above).
+   Choose who may sign in (your organisation only, or personal accounts too).
+2. Add the delegated permissions `IMAP.AccessAsUser.All`, `SMTP.Send`, `offline_access`, `openid`
+   and `email`, and create a client secret.
+3. For Microsoft 365, SMTP AUTH must be allowed for the mailboxes (Exchange admin center).
+
+```
+BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID=00000000-0000-0000-0000-000000000000
+BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE=/run/secrets/bragnan/microsoft-oauth-secret
+# Your tenant ID or domain; `common` (the default) accepts any account the app allows.
+BRAGNAN_OAUTH_MICROSOFT_TENANT=common
+```
+
+Microsoft offers no revocation endpoint: after **Disconnect**, people should also remove the app
+in their account's security settings. The page tells them.
+
+### Other settings
+
+`BRAGNAN_OAUTH_<PROVIDER>_AUTH_URL`, `_TOKEN_URL` and `_REVOKE_URL` replace the provider's
+endpoints (for example a test server). Outside production, an `http://` endpoint on the loopback
+is accepted. The client secret may be given directly (`_CLIENT_SECRET`) but a file is better.
+
+## MCP servers
+
+Nothing to configure. When a server asks for a sign-in, the person clicks **Sign in** in the
+form; Bragnan finds the server's authorization server, registers itself there and asks for a
+token for that server only. See docs/operations/mcp.md.
+
+## When something goes wrong
+
+The outcome of a sign-in is shown when the browser comes back:
+
+| Message | What to do |
+|---|---|
+| The sign-in was cancelled | The person refused at the service. Start again. |
+| This sign-in expired or was already used | More than 10 minutes passed, the page was reloaded, or the browser was signed in to Bragnan as someone else. Start again. |
+| Some permissions were not granted | The person unticked a permission. Sign in again and allow all of them. |
+| Signed in, but the mail server refused the access | IMAP (or SMTP AUTH) is turned off for the mailbox. |
+| Sign-in with this provider is not set up | The provider's client ID is not set. |
+
+A connection that the service stops accepting (password changed, access removed, refresh token
+expired) shows **Sign in again**; Bragnan stops using it until then. The email account or MCP
+server that uses it says so too, with a **Sign in again** button.
+
+## What is stored
+
+Tokens are encrypted with the person's tenant key and never shown, logged or put in a URL. An
+unfinished sign-in keeps only a hash of its state and the encrypted PKCE verifier, for ten
+minutes; the maintenance job deletes it after. See docs/security/data-retention.md.

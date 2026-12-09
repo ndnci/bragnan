@@ -98,7 +98,7 @@ pub async fn poll(
 ) -> Result<Outcome, Error> {
     let mut tx = db.scoped(scope).await?;
     let account = accounts::get(&mut tx, account_id).await?;
-    let creds = accounts::credentials(&mut tx, env, scope, &account).await?;
+    let creds = accounts::credentials(db, env, settings, scope, &account).await?;
     sqlx::query("UPDATE mail_accounts SET commands_checked_at = now() WHERE id = $1")
         .bind(account_id)
         .execute(&mut *tx)

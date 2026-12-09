@@ -42,6 +42,7 @@ fn mail() -> Mail {
         },
         settings: Settings {
             private_hosts: vec![format!("127.0.0.1:{i}"), format!("127.0.0.1:{s}")],
+            ..Default::default()
         },
     }
 }
@@ -65,6 +66,7 @@ fn creds(user: &str, password: &str) -> Credentials {
     Credentials {
         username: user.into(),
         password: Zeroizing::new(password.into()),
+        xoauth2: false,
     }
 }
 
@@ -256,7 +258,7 @@ async fn commands_by_email_need_a_listed_sender_authenticated_by_the_server() {
             imap: m.imap.clone(),
             smtp: m.smtp.clone(),
             username: agent.0.clone(),
-            password: Zeroizing::new(agent.1.clone()),
+            secret: accounts::NewSecret::Password(Zeroizing::new(agent.1.clone())),
         },
         &folders,
     )
@@ -377,4 +379,233 @@ async fn commands_by_email_need_a_listed_sender_authenticated_by_the_server() {
         .unwrap();
     assert!(again.accepted.is_empty() && again.refused.is_empty());
     assert_eq!(inbound::due(&db, 10).await.unwrap().len(), 1);
+}
+
+fn xoauth2(user: &str, token: &str) -> Credentials {
+    Credentials {
+        username: user.into(),
+        password: Zeroizing::new(token.into()),
+        xoauth2: true,
+    }
+}
+
+/// GreenMail takes a mailbox's password as its OAuth access token over SMTP. The fake
+/// authorization server hands out that password as the access token.
+#[tokio::test]
+async fn accounts_signed_in_with_oauth_send_with_xoauth2() {
+    use bragnan_oauth::{Provider, Purpose, flow, testing};
+    let m = mail();
+    let db = fresh_db().await;
+    let scope = seed(&db).await;
+    let env = bragnan_vault::Envelope::new(std::sync::Arc::new(bragnan_vault::Keyring::from_key(
+        1, [5u8; 32],
+    )));
+    let ada = mailbox("ada").await;
+    let bob = mailbox("bob").await;
+    let fake = testing::start(testing::Options {
+        email: ada.0.clone(),
+        fixed_access_token: Some(ada.1.clone()),
+        ..Default::default()
+    })
+    .await;
+    let settings = Settings {
+        oauth: bragnan_oauth::Clients {
+            google: Some(std::sync::Arc::new(fake.app())),
+            microsoft: None,
+            redirect_uri: "http://bragnan.invalid/api/v1/oauth/callback".into(),
+            private_origins: std::sync::Arc::new(vec![fake.issuer.clone()]),
+        },
+        ..m.settings.clone()
+    };
+
+    // The server refuses a wrong token.
+    assert!(
+        smtp::test(&m.smtp, &xoauth2(&ada.0, "not-the-token"), &settings)
+            .await
+            .is_err()
+    );
+
+    let start = flow::Start {
+        provider: Provider::Google,
+        purpose: Purpose::Mail,
+        target_id: None,
+        connection_id: None,
+        extra: serde_json::json!({}),
+        login_hint: Some(ada.0.clone()),
+    };
+    let url = flow::begin(&db, &env, &settings.oauth, scope, start, None)
+        .await
+        .unwrap();
+    let back = fake.consent(&url).await;
+    let done = flow::complete(
+        &db,
+        &env,
+        &settings.oauth,
+        scope,
+        &back["state"],
+        Some(&back["code"]),
+        None,
+    )
+    .await
+    .unwrap();
+    assert_eq!(done.account, ada.0);
+
+    // GreenMail's IMAP has no XOAUTH2: its folders are read with the password for this test.
+    let folders = imap::test(&m.imap, &creds(&ada.0, &ada.1), &m.settings)
+        .await
+        .unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    let account = accounts::create(
+        &mut tx,
+        &env,
+        scope,
+        accounts::NewAccount {
+            label: "Work".into(),
+            address: ada.0.clone(),
+            display_name: None,
+            imap: m.imap.clone(),
+            smtp: m.smtp.clone(),
+            username: ada.0.clone(),
+            secret: accounts::NewSecret::OAuth(done.connection_id),
+        },
+        &folders,
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(account.auth, "oauth");
+    assert_eq!(account.oauth_provider.as_deref(), Some("google"));
+    let sealed: Option<Vec<u8>> = sqlx::query_scalar("SELECT ciphertext FROM mail_accounts WHERE id = $1")
+        .bind(account.id)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert!(sealed.is_none(), "an OAuth account keeps no password");
+
+    let c = accounts::credentials(&db, &env, &settings, scope, &account)
+        .await
+        .unwrap();
+    assert!(c.xoauth2);
+    let message = compose::build(
+        &ada.0,
+        None,
+        &Outgoing {
+            to: vec![bob.0.clone()],
+            subject: "Signed in with OAuth".into(),
+            body: "Sent with XOAUTH2.".into(),
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    smtp::send(&m.smtp, &c, &settings, message).await.unwrap();
+    wait_for(
+        &m,
+        &bob,
+        &Query {
+            subject: Some("OAuth".into()),
+            ..Default::default()
+        },
+        1,
+    )
+    .await;
+
+    // Once the connection is gone, the account needs a new sign-in and has no credentials.
+    assert!(
+        bragnan_oauth::connections::remove(&db, &env, &settings.oauth, scope, done.connection_id)
+            .await
+            .unwrap()
+    );
+    let mut tx = db.scoped(scope).await.unwrap();
+    let after = accounts::get(&mut tx, account.id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(after.status, "needs_sign_in");
+    assert!(
+        accounts::credentials(&db, &env, &settings, scope, &after)
+            .await
+            .is_err()
+    );
+}
+
+/// A scripted IMAP server that only knows XOAUTH2, LIST and LOGOUT. Returns its address and the
+/// SASL responses it received.
+async fn xoauth2_imap(expected: String) -> (Server, std::sync::Arc<std::sync::Mutex<Vec<String>>>) {
+    use base64::Engine;
+    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = seen.clone();
+    tokio::spawn(async move {
+        loop {
+            let (stream, _) = listener.accept().await.unwrap();
+            let (r, mut w) = stream.into_split();
+            let mut lines = BufReader::new(r).lines();
+            let expected = expected.clone();
+            let log = log.clone();
+            tokio::spawn(async move {
+                w.write_all(b"* OK [CAPABILITY IMAP4rev1 AUTH=XOAUTH2] ready\r\n")
+                    .await
+                    .unwrap();
+                while let Ok(Some(line)) = lines.next_line().await {
+                    let (tag, command) = line.split_once(' ').unwrap_or((&line, ""));
+                    let tag = tag.to_owned();
+                    let reply = if command.eq_ignore_ascii_case("AUTHENTICATE XOAUTH2") {
+                        w.write_all(b"+ \r\n").await.unwrap();
+                        let answer = lines.next_line().await.unwrap().unwrap_or_default();
+                        let decoded = base64::engine::general_purpose::STANDARD
+                            .decode(answer.trim())
+                            .map(|b| String::from_utf8_lossy(&b).into_owned())
+                            .unwrap_or_default();
+                        log.lock().unwrap().push(decoded.clone());
+                        if decoded == expected {
+                            format!("{tag} OK authenticated\r\n")
+                        } else {
+                            // The error challenge, answered by an empty line.
+                            w.write_all(b"+ eyJzdGF0dXMiOiI0MDEifQ==\r\n").await.unwrap();
+                            let _ = lines.next_line().await;
+                            format!("{tag} NO [AUTHENTICATIONFAILED] invalid credentials\r\n")
+                        }
+                    } else if command.starts_with("LIST") {
+                        format!("* LIST (\\HasNoChildren) \"/\" \"INBOX\"\r\n{tag} OK LIST done\r\n")
+                    } else if command.eq_ignore_ascii_case("LOGOUT") {
+                        w.write_all(format!("* BYE\r\n{tag} OK\r\n").as_bytes())
+                            .await
+                            .unwrap();
+                        break;
+                    } else {
+                        format!("{tag} BAD unknown\r\n")
+                    };
+                    w.write_all(reply.as_bytes()).await.unwrap();
+                }
+            });
+        }
+    });
+    (
+        Server {
+            host: "127.0.0.1".into(),
+            port,
+            security: Security::None,
+        },
+        seen,
+    )
+}
+
+#[tokio::test]
+async fn imap_signs_in_with_xoauth2() {
+    let expected = "user=ada@example.test\x01auth=Bearer at-123\x01\x01".to_owned();
+    let (server, seen) = xoauth2_imap(expected.clone()).await;
+    let settings = Settings {
+        private_hosts: vec![format!("127.0.0.1:{}", server.port)],
+        ..Default::default()
+    };
+    let folders = imap::test(&server, &xoauth2("ada@example.test", "at-123"), &settings)
+        .await
+        .unwrap();
+    assert!(folders.all.iter().any(|f| f == "INBOX"));
+
+    let refused = imap::test(&server, &xoauth2("ada@example.test", "expired"), &settings).await;
+    assert!(refused.is_err());
+    let seen = seen.lock().unwrap().clone();
+    assert_eq!(seen.len(), 2);
+    assert_eq!(seen[0], expected);
 }

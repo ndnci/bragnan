@@ -1,6 +1,6 @@
 //! Maintenance: purge expired/revoked sessions, used/expired bootstrap tokens, finished jobs past
 //! their retention period, budget holds left behind by interrupted runs and messages written in
-//! private mode after a day, and old notifications. Rolls up old model usage into daily totals. Idempotent by construction (pure deletes by age).
+//! private mode after a day, old notifications and finished or abandoned OAuth sign-ins. Rolls up old model usage into daily totals. Idempotent by construction (pure deletes by age).
 
 use bragnan_db::sqlx;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
@@ -92,6 +92,13 @@ impl Handler for Purge {
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?
             .rows_affected();
+            // Sign-ins at another service that were finished or abandoned (C-005).
+            let oauth_attempts =
+                sqlx::query("DELETE FROM oauth_attempts WHERE consumed_at IS NOT NULL OR expires_at < now()")
+                    .execute(pool)
+                    .await
+                    .map_err(|e| JobError::Retryable(e.to_string()))?
+                    .rows_affected();
             // Statistics: old calls become daily totals; budgets and statistics read both.
             let usage_rolled_up = bragnan_agent::stats::rollup(ctx.db(), usage_detail_days)
                 .await
@@ -105,6 +112,7 @@ impl Handler for Purge {
                 holds,
                 ephemeral,
                 notifications,
+                oauth_attempts,
                 "maintenance purge done"
             );
             Ok(())

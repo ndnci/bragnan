@@ -5054,6 +5054,63 @@
         }
       }
     },
+    "/api/v1/mail/accounts/oauth": {
+      "post": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "startMailOAuth",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailOAuthStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/mail/accounts/{id}": {
       "delete": {
         "tags": [
@@ -5349,6 +5406,54 @@
         }
       }
     },
+    "/api/v1/mcp/servers/sign-in": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "signInMcpServer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpSignInInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Saved without tools until the sign-in completes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpSignIn"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/mcp/servers/{id}": {
       "delete": {
         "tags": [
@@ -5512,6 +5617,64 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers/{id}/sign-in": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "signInMcpServerAgain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -8538,6 +8701,203 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/callback": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "Where services send the browser back. Always answers with a redirect into the web app; the\noutcome travels in the URL fragment (`#oauth=<outcome>&section=<settings section>`).",
+        "operationId": "oauthCallback",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set by the service when the person cancelled or it refused.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/connections": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "operationId": "listOAuthConnections",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OAuthConnection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/connections/{id}": {
+      "delete": {
+        "tags": [
+          "oauth"
+        ],
+        "operationId": "deleteOAuthConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthRemoved"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/connections/{id}/check": {
+      "post": {
+        "tags": [
+          "oauth"
+        ],
+        "operationId": "checkOAuthConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The connection, with the result in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthConnection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/providers": {
+      "get": {
+        "tags": [
+          "oauth"
+        ],
+        "operationId": "listOAuthProviders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthProviders"
+                }
+              }
+            }
+          },
+          "401": {
             "content": {
               "application/json": {
                 "schema": {
@@ -17585,11 +17945,16 @@
           "username",
           "status",
           "commands_enabled",
-          "command_senders"
+          "command_senders",
+          "auth"
         ],
         "properties": {
           "address": {
             "type": "string"
+          },
+          "auth": {
+            "type": "string",
+            "description": "`password`, or `oauth` (signed in at the provider; see `oauth_provider`)."
           },
           "authserv_id": {
             "type": [
@@ -17650,6 +18015,13 @@
           },
           "label": {
             "type": "string"
+          },
+          "oauth_provider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`google` or `microsoft` while the OAuth connection exists; `null` once it was removed\n(status `needs_sign_in`)."
           },
           "sent_folder": {
             "type": [
@@ -17826,6 +18198,30 @@
           }
         }
       },
+      "MailOAuthStart": {
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "properties": {
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Sign an existing account in again (or move it from a password to the provider)."
+          },
+          "label": {
+            "type": "string",
+            "description": "A name for a new account (its address by default)."
+          },
+          "provider": {
+            "type": "string",
+            "description": "`google` or `microsoft`."
+          }
+        }
+      },
       "MarkReadRequest": {
         "type": "object",
         "properties": {
@@ -17866,6 +18262,7 @@
           "enabled",
           "tools",
           "status",
+          "oauth",
           "created_at"
         ],
         "properties": {
@@ -17892,6 +18289,10 @@
           },
           "name": {
             "type": "string"
+          },
+          "oauth": {
+            "type": "boolean",
+            "description": "Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token."
           },
           "pending_tools": {
             "type": [
@@ -17927,7 +18328,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `review` or the code of the last failure."
+            "description": "`ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure\n(`unauthorized`: a new sign-in or token is needed)."
           },
           "tools": {
             "type": "array",
@@ -18014,6 +18415,38 @@
             "items": {
               "$ref": "#/components/schemas/McpServer"
             }
+          }
+        }
+      },
+      "McpSignIn": {
+        "type": "object",
+        "required": [
+          "server",
+          "url"
+        ],
+        "properties": {
+          "server": {
+            "$ref": "#/components/schemas/McpServer"
+          },
+          "url": {
+            "type": "string",
+            "description": "Where to send the browser."
+          }
+        }
+      },
+      "McpSignInInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "The server's Streamable HTTP endpoint."
           }
         }
       },
@@ -18961,6 +19394,138 @@
           },
           "settings": {
             "$ref": "#/components/schemas/NotificationSettings"
+          }
+        }
+      },
+      "OAuthConnection": {
+        "type": "object",
+        "description": "A connection as shown to its owner: never its tokens.",
+        "required": [
+          "id",
+          "provider",
+          "purpose",
+          "account",
+          "scopes_requested",
+          "scopes_granted",
+          "status",
+          "has_refresh_token",
+          "created_at"
+        ],
+        "properties": {
+          "access_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "account": {
+            "type": "string",
+            "description": "Who the person is at the service (an email address, or the MCP server's name)."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "has_refresh_token": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The authorization server (MCP)."
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "provider": {
+            "type": "string",
+            "description": "`google`, `microsoft` or `mcp`."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "`mail` or `mcp`."
+          },
+          "refreshed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "scopes_granted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scopes_requested": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`active`, `needs_reconnect`, `missing_scopes` or `unreachable`."
+          },
+          "used_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email account or MCP server that uses it."
+          }
+        }
+      },
+      "OAuthProviders": {
+        "type": "object",
+        "required": [
+          "google",
+          "microsoft"
+        ],
+        "properties": {
+          "google": {
+            "type": "boolean",
+            "description": "Sign-in with Google is set up (email)."
+          },
+          "microsoft": {
+            "type": "boolean",
+            "description": "Sign-in with Microsoft is set up (email)."
+          }
+        }
+      },
+      "OAuthRemoved": {
+        "type": "object",
+        "required": [
+          "revoked"
+        ],
+        "properties": {
+          "revoked": {
+            "type": "boolean",
+            "description": "The service confirmed the tokens are revoked. False when it offers no revocation (revoke\nBragnan's access in your account there) or could not be reached."
+          }
+        }
+      },
+      "OAuthStart": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the browser."
           }
         }
       },
@@ -23574,6 +24139,10 @@
     {
       "name": "mcp",
       "description": "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"
+    },
+    {
+      "name": "oauth",
+      "description": "Connected accounts: sign-ins at other services (email, MCP servers), their state and removal"
     },
     {
       "name": "mail",

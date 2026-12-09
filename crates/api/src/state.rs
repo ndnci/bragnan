@@ -40,6 +40,8 @@ pub struct AppState {
     pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
     /// Telegram and WhatsApp, when configured.
     pub chats: bragnan_channels::Clients,
+    /// OAuth sign-in for email and MCP servers (C-005).
+    pub oauth: bragnan_oauth::Clients,
 }
 
 impl AppState {
@@ -69,7 +71,9 @@ impl AppState {
                 }),
             tools: Registry::builtin().with_mail(bragnan_mail::Settings {
                 private_hosts: cfg.mail_private_hosts.clone(),
+                oauth: bragnan_oauth::Clients::from_config(&cfg),
             }),
+            oauth: bragnan_oauth::Clients::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),
                 cfg.mode,

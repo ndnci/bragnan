@@ -88,9 +88,10 @@ limits.
 | `crates/notify` | Inbox and delivery channels |
 | `crates/storage`, `crates/files` | Object stores; folders, versions, trash, quotas, scans, share links, migrations, sorting rules |
 | `crates/apps` | App manifest, packages, WebAssembly runtime, catalogue, registries |
-| `crates/mail` | IMAP and SMTP accounts, message parsing, authenticated commands by email |
+| `crates/mail` | IMAP and SMTP accounts (password or XOAUTH2), message parsing, authenticated commands by email |
 | `crates/channels` | Telegram and WhatsApp APIs, chat links |
 | `crates/mcp` | MCP client (Streamable HTTP), tool validation, connected servers |
+| `crates/oauth` | OAuth connections: sign-in at email providers and MCP servers (discovery, registration, PKCE), sealed tokens, refresh with rotation, revocation |
 | `crates/evals` | Reproducible retrieval and memory evaluations |
 | `crates/api`, `crates/worker`, `crates/cli` | The three binaries |
 | `apps/web` | Next.js client, Playwright end-to-end tests (`apps/web/e2e`) |

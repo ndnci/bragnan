@@ -18,9 +18,14 @@ use axum::{
 };
 use serde_json::{Value, json};
 
+/// Decides whether a bearer token is accepted (an OAuth authorization server's tokens).
+pub type Accepts = Arc<dyn Fn(&str) -> bool + Send + Sync>;
+
 #[derive(Default)]
 struct Shared {
     token: String,
+    /// With OAuth: the check, and the protected resource metadata announced on 401.
+    oauth: Option<(Accepts, String)>,
     changed: bool,
     calls: Vec<(String, Value)>,
     sessions: Vec<String>,
@@ -74,8 +79,23 @@ fn json_reply(status: StatusCode, v: &Value) -> Response {
 async fn handle(State(shared): State<Arc<Mutex<Shared>>>, headers: HeaderMap, body: String) -> Response {
     let mut s = shared.lock().unwrap();
     let auth = headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok());
-    if auth != Some(&format!("Bearer {}", s.token)) {
-        return json_reply(StatusCode::UNAUTHORIZED, &json!({ "error": "unauthorized" }));
+    let accepted = match &s.oauth {
+        Some((accepts, _)) => auth
+            .and_then(|a| a.strip_prefix("Bearer "))
+            .is_some_and(|t| accepts(t)),
+        None => auth == Some(&format!("Bearer {}", s.token)),
+    };
+    if !accepted {
+        let mut r = json_reply(StatusCode::UNAUTHORIZED, &json!({ "error": "unauthorized" }));
+        if let Some((_, metadata)) = &s.oauth {
+            r.headers_mut().insert(
+                header::WWW_AUTHENTICATE,
+                format!("Bearer resource_metadata=\"{metadata}\"")
+                    .parse()
+                    .unwrap(),
+            );
+        }
+        return r;
     }
     let msg: Value = serde_json::from_str(&body).unwrap();
     let method = msg["method"].as_str().unwrap_or_default();
@@ -149,10 +169,25 @@ async fn handle(State(shared): State<Arc<Mutex<Shared>>>, headers: HeaderMap, bo
 
 /// Starts the server on a free loopback port; it requires `Authorization: Bearer <token>`.
 pub async fn start(token: &str) -> FakeServer {
-    let shared = Arc::new(Mutex::new(Shared {
+    serve(Shared {
         token: token.to_owned(),
         ..Shared::default()
-    }));
+    })
+    .await
+}
+
+/// A server that accepts the tokens `accepts` approves, and announces where its protected resource
+/// metadata is (`resource_metadata`) when a request has none.
+pub async fn start_oauth(accepts: Accepts, resource_metadata: &str) -> FakeServer {
+    serve(Shared {
+        oauth: Some((accepts, resource_metadata.to_owned())),
+        ..Shared::default()
+    })
+    .await
+}
+
+async fn serve(shared: Shared) -> FakeServer {
+    let shared = Arc::new(Mutex::new(shared));
     let app = Router::new()
         .route("/mcp", post(handle).delete(|| async { StatusCode::OK }))
         .with_state(shared.clone());

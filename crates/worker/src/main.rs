@@ -52,8 +52,10 @@ async fn serve() -> anyhow::Result<()> {
         .with_chats(chats.clone()),
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
+    let oauth = bragnan_oauth::Clients::from_config(&cfg);
     let mail_settings = bragnan_mail::Settings {
         private_hosts: cfg.mail_private_hosts.clone(),
+        oauth: oauth.clone(),
     };
     let chat_db = db.clone();
     let queue = Queue::new(db);
@@ -122,7 +124,10 @@ async fn serve() -> anyhow::Result<()> {
             ),
             data_dir: cfg.apps.data_dir.clone(),
         })),
-        mcp: Some(std::sync::Arc::new(cfg.mcp_private.clone())),
+        mcp: Some(bragnan_agent::tools::mcp::McpAccess {
+            private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+            oauth: oauth.clone(),
+        }),
     })
     .register(bragnan_agent::approvals::ExpireApprovals);
 

@@ -173,7 +173,8 @@
       "updates": "Mises à jour",
       "email": "Email",
       "chats": "Messageries",
-      "mcp": "Autres applications (MCP)"
+      "mcp": "Autres applications (MCP)",
+      "connections": "Comptes connectés"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -2533,7 +2534,8 @@
       "error": "Problème",
       "unchecked": "Non vérifié",
       "unknown": "Le mot de passe a changé et n'a pas encore été vérifié.",
-      "failed": "La dernière vérification a échoué."
+      "failed": "La dernière vérification a échoué.",
+      "needsSignIn": "La connexion au fournisseur a été retirée ou refusée. Reconnectez-vous."
     },
     "errors": {
       "auth_failed": "Le serveur a refusé ce nom d'utilisateur et ce mot de passe.",
@@ -2562,6 +2564,21 @@
         "no_authentication_results": "non vérifié par le serveur",
         "not_authenticated": "expéditeur non authentifié"
       }
+    },
+    "oauth": {
+      "title": "Se connecter avec votre fournisseur",
+      "intro": "Recommandé : aucun mot de passe n'est conservé, et vous pouvez retirer l'accès à tout moment.",
+      "with": {
+        "google": "Se connecter avec Google",
+        "microsoft": "Se connecter avec Microsoft"
+      },
+      "orPassword": "Ou configurez le compte avec un mot de passe (un mot de passe d'application chez la plupart des fournisseurs) :",
+      "via": {
+        "google": "Connexion Google",
+        "microsoft": "Connexion Microsoft"
+      },
+      "again": "Se reconnecter",
+      "noPassword": "Ce compte se connecte via son fournisseur : il n'y a pas de mot de passe à changer ici."
     }
   },
   "chats": {
@@ -2620,7 +2637,8 @@
     "status": {
       "ok": "Fonctionne",
       "review": "À vérifier",
-      "error": "Problème"
+      "error": "Problème",
+      "signIn": "En attente de connexion"
     },
     "review": {
       "title": "Le serveur a changé ses outils",
@@ -2637,13 +2655,68 @@
       "unsupported_version": "Ce serveur utilise une version de MCP que Bragnan ne prend pas en charge.",
       "too_large": "Le serveur a renvoyé trop de données.",
       "timeout": "Le serveur a mis trop de temps à répondre.",
-      "refused": "Le serveur a signalé une erreur."
+      "refused": "Le serveur a signalé une erreur.",
+      "not_oauth": "Ce serveur demande un accès mais ne propose aucune connexion utilisable par Bragnan. Saisissez plutôt un jeton d'accès.",
+      "no_pkce": "La connexion de ce serveur n'est pas assez sûre (pas de PKCE).",
+      "no_registration": "Ce serveur ne permet pas à Bragnan de s'inscrire pour la connexion. Saisissez plutôt un jeton d'accès.",
+      "invalid_response": "La connexion du serveur a répondu de façon inattendue."
     },
     "endpoint": {
       "title": "Utiliser Bragnan depuis d'autres applications",
       "intro": "Les applications qui parlent MCP peuvent utiliser les outils de votre assistant via cette adresse.",
       "url": "Adresse MCP",
       "rules": "Connectez-vous avec un jeton d'API créé dans Votre compte → Appareils ; un jeton en lecture seule ne propose que les outils qui lisent. Seuls les outils autorisés sans demande sont proposés, et chaque appel apparaît dans Activité."
+    },
+    "signIn": {
+      "title": "Connexion",
+      "required": "Ce serveur vous demande de vous connecter. Vous irez sur sa page de connexion puis reviendrez ici.",
+      "button": "Se connecter",
+      "again": "Se reconnecter",
+      "needed": "Ce serveur demande que vous vous connectiez."
+    }
+  },
+  "oauth": {
+    "title": "Comptes connectés",
+    "intro": "Les services auxquels vous vous êtes connecté pour que Bragnan y travaille pour vous : la messagerie chez Google ou Microsoft, et les serveurs MCP. Bragnan garde leur accès chiffré et le renouvelle seul ; déconnectez-en un pour le retirer.",
+    "empty": "Aucun compte connecté. Connectez-vous avec Google ou Microsoft dans E-mail, ou ajoutez un serveur MCP qui demande une connexion.",
+    "provider": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "mcp": "Serveur MCP"
+    },
+    "status": {
+      "active": "Connecté",
+      "needs_reconnect": "À reconnecter",
+      "missing_scopes": "Autorisations manquantes",
+      "unreachable": "Injoignable"
+    },
+    "usedBy": "utilisé par {name}",
+    "lastUsed": "utilisé {date}",
+    "scopes": "Autorisations : {scopes}",
+    "help": {
+      "mail": "Le service n'accepte plus cette connexion. Utilisez « Se reconnecter » sur le compte e-mail.",
+      "mcp": "Le serveur n'accepte plus cette connexion. Utilisez « Se reconnecter » sur le serveur dans Autres applications (MCP)."
+    },
+    "check": "Vérifier",
+    "checkOk": "Le service accepte toujours cette connexion.",
+    "disconnect": "Déconnecter",
+    "disconnectConfirm": "Déconnecter {account} ? Ce qui l'utilise devra se reconnecter.",
+    "disconnected": "Déconnecté. Le service a révoqué l'accès de Bragnan.",
+    "notRevoked": "Déconnecté ici. {provider} n'a pas confirmé : retirez aussi l'accès de Bragnan dans votre compte chez eux.",
+    "outcome": {
+      "connected": "Connecté. La connexion est prête.",
+      "failed": "La connexion n'a pas pu aboutir. Réessayez.",
+      "denied": "La connexion a été annulée.",
+      "expired": "Cette connexion a expiré ou a déjà servi. Recommencez.",
+      "missing_scopes": "Certaines autorisations n'ont pas été accordées. Reconnectez-vous et acceptez toutes les autorisations demandées.",
+      "not_configured": "La connexion avec ce fournisseur n'est pas configurée sur cette instance.",
+      "unreachable": "Le service est injoignable. Réessayez plus tard.",
+      "refused": "Le service a refusé la connexion.",
+      "invalid_response": "Le service a répondu de façon inattendue.",
+      "not_allowed": "Cette adresse n'est pas autorisée depuis ce serveur.",
+      "needs_reconnect": "Le service n'accepte plus cette connexion. Reconnectez-vous.",
+      "auth_failed": "Connecté, mais le serveur de messagerie a refusé l'accès. Vérifiez qu'IMAP est activé pour ce compte.",
+      "tls": "Connecté, mais la connexion sécurisée au serveur de messagerie a échoué."
     }
   }
 }

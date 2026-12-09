@@ -9,7 +9,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use bragnan_db::{Db, Scope, db_err};
+use bragnan_db::{Db, Scope};
 use bragnan_mcp::client::{CALL_TIMEOUT, Session, Target};
 use bragnan_mcp::servers::{self, Server};
 use bragnan_mcp::{ToolInfo, agent_tool_name, protocol};
@@ -57,21 +57,30 @@ struct McpTool {
     url: String,
     tool: String,
     output_schema: Option<Value>,
-    private_origins: Arc<Vec<String>>,
+    access: McpAccess,
+}
+
+/// What MCP tools need from the instance: the private origins servers may use, and OAuth sign-in.
+#[derive(Clone, Debug, Default)]
+pub struct McpAccess {
+    pub private_origins: Arc<Vec<String>>,
+    pub oauth: bragnan_oauth::Clients,
 }
 
 impl McpTool {
     async fn run(&self, ctx: &ToolCtx, args: Value) -> Result<Value, ToolError> {
-        let token = {
-            let mut tx = ctx.db.scoped(ctx.scope).await?;
-            let t = servers::token(&mut tx, &ctx.envelope, ctx.scope, self.server_id).await?;
-            tx.commit().await.map_err(db_err)?;
-            t
-        };
+        let token = servers::bearer(
+            &ctx.db,
+            &ctx.envelope,
+            &self.access.oauth,
+            ctx.scope,
+            self.server_id,
+        )
+        .await?;
         let target = Target {
             url: &self.url,
             token: token.as_ref().map(|t| t.as_str()),
-            private_origins: &self.private_origins,
+            private_origins: &self.access.private_origins,
         };
         let mut session = Session::open(target, CALL_TIMEOUT)
             .await
@@ -122,12 +131,7 @@ impl Tool for McpTool {
 
 /// The run's tools: `base` plus those of the person's enabled MCP servers. A server whose tools
 /// cannot be listed is skipped (and logged); it never stops the run. No server is contacted here.
-pub async fn registry_for(
-    db: &Db,
-    scope: Scope,
-    base: &Registry,
-    private_origins: &Arc<Vec<String>>,
-) -> Registry {
+pub async fn registry_for(db: &Db, scope: Scope, base: &Registry, access: &McpAccess) -> Registry {
     let mut registry = base.clone();
     let servers = match servers::usable(db, scope).await {
         Ok(s) => s,
@@ -145,7 +149,7 @@ pub async fn registry_for(
                 url: server.url.clone(),
                 tool: t.name.clone(),
                 output_schema: t.output_schema.clone(),
-                private_origins: private_origins.clone(),
+                access: access.clone(),
             });
             if let Err(e) = registry.register(tool) {
                 tracing::info!(server = %server.slug, error = %e, "MCP tool skipped");
@@ -183,6 +187,7 @@ mod tests {
             status: "ok".into(),
             checked_at: None,
             created_at: time::OffsetDateTime::UNIX_EPOCH,
+            oauth_connection_id: None,
         }
     }
 

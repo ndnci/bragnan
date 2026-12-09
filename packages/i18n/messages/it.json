@@ -173,7 +173,8 @@
       "updates": "Aggiornamenti",
       "email": "Email",
       "chats": "Chat",
-      "mcp": "Altre app (MCP)"
+      "mcp": "Altre app (MCP)",
+      "connections": "Account collegati"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -2533,7 +2534,8 @@
       "error": "Problema",
       "unchecked": "Non verificato",
       "unknown": "La password è cambiata e non è ancora stata verificata.",
-      "failed": "L'ultima verifica non è riuscita."
+      "failed": "L'ultima verifica non è riuscita.",
+      "needsSignIn": "Il collegamento al fornitore è stato rimosso o rifiutato. Accedi di nuovo."
     },
     "errors": {
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
@@ -2562,6 +2564,21 @@
         "no_authentication_results": "non verificato dal server",
         "not_authenticated": "mittente non autenticato"
       }
+    },
+    "oauth": {
+      "title": "Accedi con il tuo fornitore",
+      "intro": "Consigliato: nessuna password viene conservata e puoi revocare l'accesso in qualsiasi momento.",
+      "with": {
+        "google": "Accedi con Google",
+        "microsoft": "Accedi con Microsoft"
+      },
+      "orPassword": "Oppure configura l'account con una password (una password per le app presso la maggior parte dei fornitori):",
+      "via": {
+        "google": "Accesso Google",
+        "microsoft": "Accesso Microsoft"
+      },
+      "again": "Accedi di nuovo",
+      "noPassword": "Questo account accede tramite il suo fornitore: qui non c'è nessuna password da cambiare."
     }
   },
   "chats": {
@@ -2620,7 +2637,8 @@
     "status": {
       "ok": "Funziona",
       "review": "Da verificare",
-      "error": "Problema"
+      "error": "Problema",
+      "signIn": "In attesa di accesso"
     },
     "review": {
       "title": "Il server ha cambiato i suoi strumenti",
@@ -2637,13 +2655,68 @@
       "unsupported_version": "Questo server usa una versione di MCP che Bragnan non supporta.",
       "too_large": "Il server ha risposto con troppi dati.",
       "timeout": "Il server ha impiegato troppo a rispondere.",
-      "refused": "Il server ha segnalato un errore."
+      "refused": "Il server ha segnalato un errore.",
+      "not_oauth": "Questo server chiede l'accesso ma non offre un accesso utilizzabile da Bragnan. Inserisci invece un token di accesso.",
+      "no_pkce": "L'accesso di questo server non è abbastanza sicuro (niente PKCE).",
+      "no_registration": "Questo server non permette a Bragnan di registrarsi per l'accesso. Inserisci invece un token di accesso.",
+      "invalid_response": "L'accesso del server ha risposto in modo inatteso."
     },
     "endpoint": {
       "title": "Usare Bragnan da altre app",
       "intro": "Le app che parlano MCP possono usare gli strumenti del tuo assistente tramite questo indirizzo.",
       "url": "Indirizzo MCP",
       "rules": "Accedi con un token API creato in Il tuo account → Dispositivi; un token di sola lettura offre solo strumenti che leggono. Sono offerti solo gli strumenti consentiti senza chiedere, e ogni chiamata compare in Attività."
+    },
+    "signIn": {
+      "title": "Accesso",
+      "required": "Questo server ti chiede di accedere. Andrai alla sua pagina di accesso e poi tornerai qui.",
+      "button": "Accedi",
+      "again": "Accedi di nuovo",
+      "needed": "Questo server richiede che tu acceda."
+    }
+  },
+  "oauth": {
+    "title": "Account collegati",
+    "intro": "I servizi a cui hai effettuato l'accesso perché Bragnan lavori lì per te: la posta su Google o Microsoft e i server MCP. Bragnan conserva il loro accesso cifrato e lo rinnova da solo; scollegane uno per revocarlo.",
+    "empty": "Nessun account collegato. Accedi con Google o Microsoft in Email, oppure aggiungi un server MCP che chiede l'accesso.",
+    "provider": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "mcp": "Server MCP"
+    },
+    "status": {
+      "active": "Collegato",
+      "needs_reconnect": "Accedi di nuovo",
+      "missing_scopes": "Permessi mancanti",
+      "unreachable": "Non raggiungibile"
+    },
+    "usedBy": "usato da {name}",
+    "lastUsed": "usato {date}",
+    "scopes": "Permessi: {scopes}",
+    "help": {
+      "mail": "Il servizio non accetta più questo collegamento. Usa «Accedi di nuovo» sull'account email.",
+      "mcp": "Il server non accetta più questo collegamento. Usa «Accedi di nuovo» sul server in Altre app (MCP)."
+    },
+    "check": "Verifica",
+    "checkOk": "Il servizio accetta ancora questo collegamento.",
+    "disconnect": "Scollega",
+    "disconnectConfirm": "Scollegare {account}? Ciò che lo usa dovrà accedere di nuovo.",
+    "disconnected": "Scollegato. Il servizio ha revocato l'accesso di Bragnan.",
+    "notRevoked": "Scollegato qui. {provider} non ha confermato: rimuovi l'accesso di Bragnan anche nel tuo account presso di loro.",
+    "outcome": {
+      "connected": "Accesso effettuato. Il collegamento è pronto.",
+      "failed": "Non è stato possibile completare l'accesso. Riprova.",
+      "denied": "L'accesso è stato annullato.",
+      "expired": "Questo accesso è scaduto o è già stato usato. Ricomincia.",
+      "missing_scopes": "Alcuni permessi non sono stati concessi. Accedi di nuovo e consenti tutti i permessi richiesti.",
+      "not_configured": "L'accesso con questo fornitore non è configurato su questa istanza.",
+      "unreachable": "Il servizio non è raggiungibile. Riprova più tardi.",
+      "refused": "Il servizio ha rifiutato l'accesso.",
+      "invalid_response": "Il servizio ha risposto in modo inatteso.",
+      "not_allowed": "Questo indirizzo non è consentito da questo server.",
+      "needs_reconnect": "Il servizio non accetta più questo collegamento. Accedi di nuovo.",
+      "auth_failed": "Accesso effettuato, ma il server di posta ha rifiutato l'accesso. Verifica che IMAP sia attivo per questo account.",
+      "tls": "Accesso effettuato, ma la connessione sicura al server di posta non è riuscita."
     }
   }
 }

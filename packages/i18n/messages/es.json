@@ -173,7 +173,8 @@
       "updates": "Actualizaciones",
       "email": "Correo",
       "chats": "Chats",
-      "mcp": "Otras apps (MCP)"
+      "mcp": "Otras apps (MCP)",
+      "connections": "Cuentas conectadas"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -2533,7 +2534,8 @@
       "error": "Problema",
       "unchecked": "Sin comprobar",
       "unknown": "La contraseña cambió y aún no se ha comprobado.",
-      "failed": "La última comprobación falló."
+      "failed": "La última comprobación falló.",
+      "needsSignIn": "La conexión con el proveedor se retiró o fue rechazada. Vuelve a iniciar sesión."
     },
     "errors": {
       "auth_failed": "El servidor rechazó este nombre de usuario y contraseña.",
@@ -2562,6 +2564,21 @@
         "no_authentication_results": "no comprobado por el servidor",
         "not_authenticated": "remitente no autenticado"
       }
+    },
+    "oauth": {
+      "title": "Iniciar sesión con tu proveedor",
+      "intro": "Recomendado: no se guarda ninguna contraseña y puedes retirar el acceso en cualquier momento.",
+      "with": {
+        "google": "Iniciar sesión con Google",
+        "microsoft": "Iniciar sesión con Microsoft"
+      },
+      "orPassword": "O configura la cuenta con una contraseña (una contraseña de aplicación en la mayoría de proveedores):",
+      "via": {
+        "google": "Inicio de sesión de Google",
+        "microsoft": "Inicio de sesión de Microsoft"
+      },
+      "again": "Volver a iniciar sesión",
+      "noPassword": "Esta cuenta inicia sesión con su proveedor: aquí no hay contraseña que cambiar."
     }
   },
   "chats": {
@@ -2620,7 +2637,8 @@
     "status": {
       "ok": "Funciona",
       "review": "Requiere revisión",
-      "error": "Problema"
+      "error": "Problema",
+      "signIn": "Esperando inicio de sesión"
     },
     "review": {
       "title": "El servidor cambió sus herramientas",
@@ -2637,13 +2655,68 @@
       "unsupported_version": "Este servidor usa una versión de MCP que Bragnan no admite.",
       "too_large": "El servidor respondió con demasiados datos.",
       "timeout": "El servidor tardó demasiado en responder.",
-      "refused": "El servidor informó de un error."
+      "refused": "El servidor informó de un error.",
+      "not_oauth": "Este servidor pide acceso pero no ofrece un inicio de sesión que Bragnan pueda usar. Introduce un token de acceso.",
+      "no_pkce": "El inicio de sesión de este servidor no es lo bastante seguro (sin PKCE).",
+      "no_registration": "Este servidor no deja que Bragnan se registre para iniciar sesión. Introduce un token de acceso.",
+      "invalid_response": "El inicio de sesión del servidor respondió de forma inesperada."
     },
     "endpoint": {
       "title": "Usar Bragnan desde otras apps",
       "intro": "Las apps que hablan MCP pueden usar las herramientas de tu asistente a través de esta dirección.",
       "url": "Dirección MCP",
       "rules": "Inicia sesión con un token de API de Tu cuenta → Dispositivos; un token de solo lectura solo ofrece herramientas que leen. Solo se ofrecen las herramientas permitidas sin preguntar, y cada llamada aparece en Actividad."
+    },
+    "signIn": {
+      "title": "Inicio de sesión",
+      "required": "Este servidor te pide iniciar sesión. Irás a su página de inicio de sesión y volverás aquí.",
+      "button": "Iniciar sesión",
+      "again": "Volver a iniciar sesión",
+      "needed": "Este servidor necesita que inicies sesión."
+    }
+  },
+  "oauth": {
+    "title": "Cuentas conectadas",
+    "intro": "Servicios en los que iniciaste sesión para que Bragnan trabaje allí por ti: el correo en Google o Microsoft y los servidores MCP. Bragnan guarda su acceso cifrado y lo renueva por sí mismo; desconecta uno para retirarlo.",
+    "empty": "No hay cuentas conectadas. Inicia sesión con Google o Microsoft en Correo, o añade un servidor MCP que pida iniciar sesión.",
+    "provider": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "mcp": "Servidor MCP"
+    },
+    "status": {
+      "active": "Conectada",
+      "needs_reconnect": "Volver a iniciar sesión",
+      "missing_scopes": "Faltan permisos",
+      "unreachable": "No disponible"
+    },
+    "usedBy": "usada por {name}",
+    "lastUsed": "usada {date}",
+    "scopes": "Permisos: {scopes}",
+    "help": {
+      "mail": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la cuenta de correo.",
+      "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras aplicaciones (MCP)."
+    },
+    "check": "Comprobar",
+    "checkOk": "El servicio sigue aceptando esta conexión.",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "¿Desconectar {account}? Lo que la usa tendrá que volver a iniciar sesión.",
+    "disconnected": "Desconectada. El servicio revocó el acceso de Bragnan.",
+    "notRevoked": "Desconectada aquí. {provider} no lo confirmó: retira también el acceso de Bragnan en tu cuenta allí.",
+    "outcome": {
+      "connected": "Sesión iniciada. La conexión está lista.",
+      "failed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+      "denied": "Se canceló el inicio de sesión.",
+      "expired": "Este inicio de sesión caducó o ya se usó. Empieza de nuevo.",
+      "missing_scopes": "No se concedieron algunos permisos. Vuelve a iniciar sesión y acepta todos los permisos pedidos.",
+      "not_configured": "El inicio de sesión con este proveedor no está configurado en esta instancia.",
+      "unreachable": "No se pudo contactar con el servicio. Inténtalo más tarde.",
+      "refused": "El servicio rechazó el inicio de sesión.",
+      "invalid_response": "El servicio respondió de forma inesperada.",
+      "not_allowed": "Esta dirección no está permitida desde este servidor.",
+      "needs_reconnect": "El servicio ya no acepta esta conexión. Vuelve a iniciar sesión.",
+      "auth_failed": "Sesión iniciada, pero el servidor de correo rechazó el acceso. Comprueba que IMAP esté activado en esta cuenta.",
+      "tls": "Sesión iniciada, pero falló la conexión segura con el servidor de correo."
     }
   }
 }

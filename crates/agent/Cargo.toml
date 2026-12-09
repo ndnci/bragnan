@@ -20,6 +20,7 @@ bragnan-apps.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
+bragnan-oauth.workspace = true
 bragnan-notify.workspace = true
 bragnan-db.workspace = true
 bragnan-queue.workspace = true

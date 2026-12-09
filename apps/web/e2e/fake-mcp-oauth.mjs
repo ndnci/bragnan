@@ -1,0 +1,211 @@
+// Test-only MCP server protected by OAuth, with its own authorization server, for the end-to-end
+// run (scripts/e2e.sh starts it on 127.0.0.1:$PORT). It implements just enough for Bragnan's
+// sign-in: protected resource metadata (RFC 9728), authorization server metadata (RFC 8414),
+// dynamic client registration of public clients (RFC 7591), the authorization code flow with PKCE
+// and the resource indicator (RFC 8707), refresh with rotation and revocation (RFC 7009). Its
+// consent page asks for nothing but a click. The MCP side answers initialize, tools/list and one
+// read-only tool. Never use it outside tests.
+import { createHash, randomBytes } from "node:crypto";
+import { createServer } from "node:http";
+
+const port = Number(process.env.PORT ?? 18092);
+const base = `http://127.0.0.1:${port}`;
+const resource = `${base}/mcp`;
+const clients = new Set();
+const codes = new Map();
+const access = new Set();
+const refresh = new Map();
+const sessions = new Set();
+
+const token = (prefix) => `${prefix}${randomBytes(18).toString("base64url")}`;
+const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+async function readText(req) {
+  let data = "";
+  for await (const chunk of req) data += chunk;
+  return data;
+}
+
+function json(res, status, value, headers = {}) {
+  res.writeHead(status, { "content-type": "application/json", ...headers });
+  res.end(JSON.stringify(value));
+}
+
+function issue(res, client) {
+  const at = token("at_");
+  const rt = token("rt_");
+  access.add(at);
+  refresh.set(rt, client);
+  return json(res, 200, {
+    access_token: at,
+    token_type: "Bearer",
+    expires_in: 3600,
+    refresh_token: rt,
+    scope: "notes",
+  });
+}
+
+function mcp(res, msg, session) {
+  const id = msg.id;
+  if (msg.method === "initialize") {
+    const s = token("s_");
+    sessions.add(s);
+    return json(
+      res,
+      200,
+      {
+        jsonrpc: "2.0",
+        id,
+        result: {
+          protocolVersion: "2025-06-18",
+          capabilities: { tools: {} },
+          serverInfo: { name: "Team notes", version: "1.0.0" },
+        },
+      },
+      { "mcp-session-id": s },
+    );
+  }
+  if (!sessions.has(session ?? "")) return json(res, 404, { error: "no session" });
+  if (msg.method === "notifications/initialized") {
+    res.writeHead(202);
+    return res.end();
+  }
+  if (msg.method === "tools/list") {
+    return json(res, 200, {
+      jsonrpc: "2.0",
+      id,
+      result: {
+        tools: [
+          {
+            name: "list_notes",
+            title: "List notes",
+            description: "Lists the team's notes.",
+            inputSchema: { type: "object", properties: {} },
+            annotations: { readOnlyHint: true },
+          },
+        ],
+      },
+    });
+  }
+  if (msg.method === "tools/call") {
+    return json(res, 200, {
+      jsonrpc: "2.0",
+      id,
+      result: { content: [{ type: "text", text: "Team notes: ship the release on Friday." }] },
+    });
+  }
+  return json(res, 200, { jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
+}
+
+createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", base);
+  if (url.pathname === "/mcp") {
+    if (req.method === "DELETE") {
+      res.writeHead(200);
+      return res.end();
+    }
+    const auth = req.headers.authorization ?? "";
+    if (!auth.startsWith("Bearer ") || !access.has(auth.slice(7))) {
+      return json(
+        res,
+        401,
+        { error: "unauthorized" },
+        {
+          "www-authenticate": `Bearer resource_metadata="${base}/.well-known/oauth-protected-resource/mcp"`,
+        },
+      );
+    }
+    const session = req.headers["mcp-session-id"];
+    return mcp(res, JSON.parse(await readText(req)), Array.isArray(session) ? session[0] : session);
+  }
+  if (url.pathname === "/.well-known/oauth-protected-resource/mcp") {
+    return json(res, 200, { resource, authorization_servers: [base], scopes_supported: ["notes"] });
+  }
+  if (url.pathname === "/.well-known/oauth-authorization-server") {
+    return json(res, 200, {
+      issuer: base,
+      authorization_endpoint: `${base}/authorize`,
+      token_endpoint: `${base}/token`,
+      registration_endpoint: `${base}/register`,
+      revocation_endpoint: `${base}/revoke`,
+      response_types_supported: ["code"],
+      code_challenge_methods_supported: ["S256"],
+    });
+  }
+  if (url.pathname === "/register" && req.method === "POST") {
+    const body = JSON.parse(await readText(req));
+    if (body.token_endpoint_auth_method !== "none")
+      return json(res, 400, { error: "invalid_client_metadata" });
+    const id = token("client_");
+    clients.add(id);
+    return json(res, 201, { client_id: id, token_endpoint_auth_method: "none" });
+  }
+  if (url.pathname === "/authorize" && req.method === "GET") {
+    const q = url.searchParams;
+    if (
+      !clients.has(q.get("client_id") ?? "") ||
+      q.get("code_challenge_method") !== "S256" ||
+      q.get("resource") !== resource
+    ) {
+      return json(res, 400, { error: "invalid_request" });
+    }
+    const hidden = ["client_id", "redirect_uri", "state", "code_challenge"]
+      .map((k) => `<input type="hidden" name="${k}" value="${escape(q.get(k) ?? "")}">`)
+      .join("");
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return res.end(`<!doctype html><html lang="en"><title>Team notes</title>
+<main><h1>Team notes</h1><p>Bragnan asks to read your notes.</p>
+<form method="post" action="/authorize">${hidden}<button>Allow</button></form></main></html>`);
+  }
+  if (url.pathname === "/authorize" && req.method === "POST") {
+    const f = new URLSearchParams(await readText(req));
+    const code = token("code_");
+    codes.set(code, {
+      client: f.get("client_id"),
+      redirect: f.get("redirect_uri"),
+      challenge: f.get("code_challenge"),
+    });
+    const back = new URL(f.get("redirect_uri") ?? "");
+    back.searchParams.set("code", code);
+    back.searchParams.set("state", f.get("state") ?? "");
+    res.writeHead(303, { location: back.toString() });
+    return res.end();
+  }
+  if (url.pathname === "/token" && req.method === "POST") {
+    const f = new URLSearchParams(await readText(req));
+    const client = f.get("client_id") ?? "";
+    if (!clients.has(client)) return json(res, 401, { error: "invalid_client" });
+    if (f.get("resource") !== resource) return json(res, 400, { error: "invalid_target" });
+    if (f.get("grant_type") === "authorization_code") {
+      const grant = codes.get(f.get("code") ?? "");
+      codes.delete(f.get("code") ?? "");
+      const verifier = f.get("code_verifier") ?? "";
+      if (
+        !grant ||
+        grant.client !== client ||
+        grant.redirect !== f.get("redirect_uri") ||
+        createHash("sha256").update(verifier).digest("base64url") !== grant.challenge
+      ) {
+        return json(res, 400, { error: "invalid_grant" });
+      }
+      return issue(res, client);
+    }
+    if (f.get("grant_type") === "refresh_token") {
+      const rt = f.get("refresh_token") ?? "";
+      if (refresh.get(rt) !== client) return json(res, 400, { error: "invalid_grant" });
+      refresh.delete(rt);
+      return issue(res, client);
+    }
+    return json(res, 400, { error: "unsupported_grant_type" });
+  }
+  if (url.pathname === "/revoke" && req.method === "POST") {
+    const f = new URLSearchParams(await readText(req));
+    const t = f.get("token") ?? "";
+    refresh.delete(t);
+    access.delete(t);
+    res.writeHead(200);
+    return res.end();
+  }
+  res.writeHead(404);
+  res.end();
+}).listen(port, "127.0.0.1");

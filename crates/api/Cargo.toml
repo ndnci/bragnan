@@ -33,6 +33,7 @@ bragnan-vault.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
+bragnan-oauth.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
@@ -57,6 +58,7 @@ anyhow.workspace = true
 
 [dev-dependencies]
 bragnan-mcp = { workspace = true, features = ["testing"] }
+bragnan-oauth = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
 wat.workspace = true
 http-body-util = "0.1"

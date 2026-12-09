@@ -126,6 +126,26 @@ pub struct Config {
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
     pub whatsapp: Option<WhatsAppConfig>,
+    /// OAuth apps the administrator registered at Google and Microsoft, so that people can sign
+    /// in to their email there (C-005). Each is off until its client ID is set.
+    pub oauth_google: Option<OAuthAppConfig>,
+    pub oauth_microsoft: Option<OAuthAppConfig>,
+}
+
+/// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
+/// code flow with PKCE. Redirect URI to register: `BRAGNAN_PUBLIC_URL/api/v1/oauth/callback`.
+#[derive(Debug, Clone)]
+pub struct OAuthAppConfig {
+    /// `BRAGNAN_OAUTH_<PROVIDER>_CLIENT_ID`.
+    pub client_id: String,
+    /// `BRAGNAN_OAUTH_<PROVIDER>_CLIENT_SECRET` or `_FILE`.
+    pub client_secret: Secret<String>,
+    /// The provider's endpoints; the defaults are the provider's own, overridable for tests and
+    /// proxies (`BRAGNAN_OAUTH_<PROVIDER>_AUTH_URL`, `_TOKEN_URL`, `_REVOKE_URL`). HTTPS, or HTTP on
+    /// loopback outside production.
+    pub auth_url: String,
+    pub token_url: String,
+    pub revoke_url: Option<String>,
 }
 
 /// The instance's Telegram bot (C-002, ADR-0022).
@@ -376,6 +396,52 @@ impl Config {
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
+        let oauth_google = oauth_app_from(
+            &get,
+            mode,
+            OAuthKeys {
+                client_id: "BRAGNAN_OAUTH_GOOGLE_CLIENT_ID",
+                secret: "BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET",
+                secret_file: "BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET_FILE",
+                auth: "BRAGNAN_OAUTH_GOOGLE_AUTH_URL",
+                token: "BRAGNAN_OAUTH_GOOGLE_TOKEN_URL",
+                revoke: "BRAGNAN_OAUTH_GOOGLE_REVOKE_URL",
+            },
+            (
+                "https://accounts.google.com/o/oauth2/v2/auth".into(),
+                "https://oauth2.googleapis.com/token".into(),
+                Some("https://oauth2.googleapis.com/revoke".into()),
+            ),
+        )?;
+        // Microsoft: `common` lets work, school and personal accounts sign in.
+        let ms_tenant = get("BRAGNAN_OAUTH_MICROSOFT_TENANT")
+            .map(|v| v.trim().to_owned())
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| "common".into());
+        if !ms_tenant
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '.')
+        {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_OAUTH_MICROSOFT_TENANT",
+                reason: "a tenant ID, a domain, common, organizations or consumers".into(),
+            });
+        }
+        let ms_base = format!("https://login.microsoftonline.com/{ms_tenant}/oauth2/v2.0");
+        let oauth_microsoft = oauth_app_from(
+            &get,
+            mode,
+            OAuthKeys {
+                client_id: "BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID",
+                secret: "BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET",
+                secret_file: "BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE",
+                auth: "BRAGNAN_OAUTH_MICROSOFT_AUTH_URL",
+                token: "BRAGNAN_OAUTH_MICROSOFT_TOKEN_URL",
+                revoke: "BRAGNAN_OAUTH_MICROSOFT_REVOKE_URL",
+            },
+            // Microsoft has no revocation endpoint: people revoke in their account settings.
+            (format!("{ms_base}/authorize"), format!("{ms_base}/token"), None),
+        )?;
 
         Ok(Config {
             mode,
@@ -405,6 +471,8 @@ impl Config {
             vault_import_private,
             mail_private_hosts,
             mcp_private,
+            oauth_google,
+            oauth_microsoft,
             telegram,
             whatsapp,
         })
@@ -783,6 +851,42 @@ fn whatsapp_from(
     }))
 }
 
+struct OAuthKeys {
+    client_id: &'static str,
+    secret: &'static str,
+    secret_file: &'static str,
+    auth: &'static str,
+    token: &'static str,
+    revoke: &'static str,
+}
+
+fn oauth_app_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+    keys: OAuthKeys,
+    defaults: (String, String, Option<String>),
+) -> Result<Option<OAuthAppConfig>, ConfigError> {
+    let Some(client_id) = get(keys.client_id)
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    let client_secret =
+        secret_from(get, keys.secret, keys.secret_file)?.ok_or(ConfigError::Missing(keys.secret))?;
+    let revoke_url = match get(keys.revoke).filter(|v| !v.trim().is_empty()) {
+        Some(_) => Some(api_url_from(get, keys.revoke, "", mode)?),
+        None => defaults.2,
+    };
+    Ok(Some(OAuthAppConfig {
+        client_id,
+        client_secret: Secret::new(client_secret),
+        auth_url: api_url_from(get, keys.auth, &defaults.0, mode)?,
+        token_url: api_url_from(get, keys.token, &defaults.1, mode)?,
+        revoke_url,
+    }))
+}
+
 fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option<OidcConfig>, ConfigError> {
     let Some(issuer) = get("BRAGNAN_OIDC_ISSUER").filter(|v| !v.trim().is_empty()) else {
         return Ok(None);
@@ -1029,6 +1133,58 @@ mod tests {
         let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
         assert_eq!(w.number.as_deref(), Some("33612345678"));
         assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
+    }
+
+    #[test]
+    fn oauth_apps_are_checked() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert!(c.oauth_google.is_none() && c.oauth_microsoft.is_none());
+        let c = cfg(&[
+            ("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", "g-id"),
+            ("BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET", "g-secret"),
+            ("BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID", "m-id"),
+            ("BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET", "m-secret"),
+            ("BRAGNAN_OAUTH_MICROSOFT_TENANT", "contoso.onmicrosoft.com"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let g = c.oauth_google.unwrap_or_else(|| panic!("google"));
+        assert_eq!(g.token_url, "https://oauth2.googleapis.com/token");
+        assert_eq!(
+            g.revoke_url.as_deref(),
+            Some("https://oauth2.googleapis.com/revoke")
+        );
+        let m = c.oauth_microsoft.unwrap_or_else(|| panic!("microsoft"));
+        assert_eq!(
+            m.auth_url,
+            "https://login.microsoftonline.com/contoso.onmicrosoft.com/oauth2/v2.0/authorize"
+        );
+        assert!(m.revoke_url.is_none());
+        for bad in [
+            vec![("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", "g-id")],
+            vec![
+                ("BRAGNAN_OAUTH_GOOGLE_CLIENT_ID", "g-id"),
+                ("BRAGNAN_OAUTH_GOOGLE_CLIENT_SECRET", "s"),
+                ("BRAGNAN_OAUTH_GOOGLE_TOKEN_URL", "http://tokens.example"),
+            ],
+            vec![
+                ("BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID", "m-id"),
+                ("BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET", "s"),
+                ("BRAGNAN_OAUTH_MICROSOFT_TENANT", "a/b"),
+            ],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
     }
 
     #[test]

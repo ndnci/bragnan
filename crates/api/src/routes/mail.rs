@@ -10,7 +10,7 @@ use axum::{
 };
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{db_err, sqlx};
-use bragnan_mail::accounts::{self, Account, NewAccount, Update};
+use bragnan_mail::accounts::{self, Account, NewAccount, NewSecret, Update};
 use bragnan_mail::{Credentials, Security, Server, imap, smtp};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
@@ -54,6 +54,11 @@ pub struct MailAccountDto {
     #[serde(with = "time::serde::rfc3339::option")]
     #[schema(value_type = Option<String>, format = DateTime)]
     pub commands_checked_at: Option<OffsetDateTime>,
+    /// `password`, or `oauth` (signed in at the provider; see `oauth_provider`).
+    pub auth: String,
+    /// `google` or `microsoft` while the OAuth connection exists; `null` once it was removed
+    /// (status `needs_sign_in`).
+    pub oauth_provider: Option<String>,
 }
 
 fn dto(a: Account) -> MailAccountDto {
@@ -77,12 +82,15 @@ fn dto(a: Account) -> MailAccountDto {
         command_senders: a.command_senders,
         authserv_id: a.authserv_id,
         commands_checked_at: a.commands_checked_at,
+        auth: a.auth,
+        oauth_provider: a.oauth_provider,
     }
 }
 
 fn settings(state: &AppState) -> bragnan_mail::Settings {
     bragnan_mail::Settings {
         private_hosts: state.cfg.mail_private_hosts.clone(),
+        oauth: state.oauth.clone(),
     }
 }
 
@@ -195,13 +203,14 @@ pub async fn create(
             security: security("smtp_security", &body.smtp_security)?,
         },
         username: body.username.trim().to_owned(),
-        password: Zeroizing::new(body.password.clone()),
+        secret: NewSecret::Password(Zeroizing::new(body.password.clone())),
     };
     accounts::validate(&new)?;
     limit(&state, &ctx)?;
     let creds = Credentials {
         username: new.username.clone(),
-        password: new.password.clone(),
+        password: Zeroizing::new(body.password.clone()),
+        xoauth2: false,
     };
     let folders = check(&state, &new.imap, &new.smtp, &creds).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -252,10 +261,14 @@ pub async fn update(
         let mut tx = state.db.scoped(scope).await?;
         let account = accounts::get(&mut tx, id).await?;
         tx.commit().await.map_err(db_err)?;
+        if account.auth == "oauth" {
+            return Err(Error::field("password", "oauth").into());
+        }
         limit(&state, &ctx)?;
         let creds = Credentials {
             username: account.username.clone(),
             password: p.clone(),
+            xoauth2: false,
         };
         folders = Some(check(&state, &account.imap(), &account.smtp(), &creds).await?);
     }
@@ -301,11 +314,22 @@ pub async fn test(
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
     let account = accounts::get(&mut tx, id).await?;
-    let creds = accounts::credentials(&mut tx, &state.envelope, scope, &account).await?;
     tx.commit().await.map_err(db_err)?;
     limit(&state, &ctx)?;
-    let result = check(&state, &account.imap(), &account.smtp(), &creds).await;
-    drop(creds);
+    let result =
+        match accounts::credentials(&state.db, &state.envelope, &settings(&state), scope, &account).await {
+            Ok(creds) => check(&state, &account.imap(), &account.smtp(), &creds).await,
+            // The OAuth connection is gone or refused: a new sign-in is needed.
+            Err(e) if account.auth == "oauth" && e.kind == ErrorKind::Conflict => {
+                Err(Error::field("server", "needs_sign_in"))
+            }
+            Err(e) if account.auth == "oauth" && e.kind == ErrorKind::Validation => Err(e),
+            Err(e) if account.auth == "oauth" => {
+                tracing::info!(error = %e.message, "oauth mail account could not get a token");
+                Err(Error::field("server", "needs_sign_in"))
+            }
+            Err(e) => return Err(e.into()),
+        };
     let mut tx = state.db.scoped(scope).await?;
     match &result {
         Ok(f) => accounts::set_status(&mut tx, id, "ok", Some(f)).await?,
@@ -393,4 +417,155 @@ pub async fn commands(
             )
             .collect(),
     ))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = MailOAuthStart)]
+pub struct OAuthStartBody {
+    /// `google` or `microsoft`.
+    pub provider: String,
+    /// A name for a new account (its address by default).
+    #[serde(default)]
+    pub label: String,
+    /// Sign an existing account in again (or move it from a password to the provider).
+    pub account_id: Option<Uuid>,
+}
+
+#[utoipa::path(post, operation_id = "startMailOAuth", path = "/api/v1/mail/accounts/oauth", tag = "mail",
+    request_body = OAuthStartBody,
+    responses((status = 201, body = crate::routes::oauth::StartDto, description = "Where to send the browser"),
+        (status = 404, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn start_oauth(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<OAuthStartBody>,
+) -> ApiResult<(StatusCode, Json<crate::routes::oauth::StartDto>)> {
+    let provider = bragnan_oauth::Provider::parse(&body.provider)
+        .filter(|p| *p != bragnan_oauth::Provider::Mcp)
+        .ok_or_else(|| Error::field("provider", "invalid"))?;
+    if state.oauth.app(provider).is_none() {
+        return Err(Error::field("provider", "not_configured").into());
+    }
+    let label = body.label.trim();
+    if label.chars().count() > 80 {
+        return Err(Error::field("label", "too_long").into());
+    }
+    crate::routes::oauth::limit(&state, ctx.user_id)?;
+    let scope = ctx.scope();
+    let (connection_id, login_hint) = match body.account_id {
+        Some(id) => {
+            let mut tx = state.db.scoped(scope).await?;
+            let a = accounts::get(&mut tx, id).await?;
+            tx.commit().await.map_err(db_err)?;
+            let same = a.oauth_provider.as_deref() == Some(provider.as_str());
+            (a.oauth_connection_id.filter(|_| same), Some(a.address))
+        }
+        None => (None, None),
+    };
+    let url = bragnan_oauth::flow::begin(
+        &state.db,
+        &state.envelope,
+        &state.oauth,
+        scope,
+        bragnan_oauth::flow::Start {
+            provider,
+            purpose: bragnan_oauth::Purpose::Mail,
+            target_id: body.account_id,
+            connection_id,
+            extra: serde_json::json!({ "label": label }),
+            login_hint,
+        },
+        None,
+    )
+    .await?;
+    Ok(crate::routes::oauth::started(url))
+}
+
+/// After a sign-in at Google or Microsoft: checks both servers with the new token, then creates
+/// the account (or signs the existing one in with it). On failure the connection is dropped.
+pub(crate) async fn finish_oauth(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    c: &bragnan_oauth::flow::Completed,
+) -> Result<(), String> {
+    let Some((imap_server, smtp_server)) = bragnan_mail::oauth_servers(c.provider) else {
+        return Err("invalid_response".into());
+    };
+    let token = match bragnan_oauth::connections::access_token(
+        &state.db,
+        &state.envelope,
+        &state.oauth,
+        scope,
+        c.connection_id,
+    )
+    .await
+    {
+        Ok(t) => t,
+        Err(_) => return Err("refused".into()),
+    };
+    let creds = Credentials {
+        username: c.account.clone(),
+        password: token,
+        xoauth2: true,
+    };
+    let checked = check(state, &imap_server, &smtp_server, &creds).await;
+    drop(creds);
+    let code_of = |e: &Error| {
+        e.fields
+            .first()
+            .map(|f| f.code.clone())
+            .unwrap_or_else(|| "protocol".into())
+    };
+    let outcome: Result<(), Error> = async {
+        let mut tx = state.db.scoped(scope).await?;
+        // The account signed in again, or one with the same address.
+        let existing = match c.target_id {
+            Some(id) => Some(accounts::get(&mut tx, id).await?),
+            None => accounts::list(&mut tx)
+                .await?
+                .into_iter()
+                .find(|a| a.address == c.account),
+        };
+        match (existing, &checked) {
+            (Some(a), _) => {
+                let old = a.oauth_connection_id.filter(|o| *o != c.connection_id);
+                accounts::use_oauth(&mut tx, scope, a.id, c.connection_id).await?;
+                match &checked {
+                    Ok(f) => accounts::set_status(&mut tx, a.id, "ok", Some(f)).await?,
+                    Err(e) => accounts::set_status(&mut tx, a.id, &code_of(e), None).await?,
+                }
+                tx.commit().await.map_err(db_err)?;
+                if let Some(old) = old {
+                    crate::routes::oauth::drop_connection(state, scope, old).await;
+                }
+            }
+            (None, Ok(folders)) => {
+                let label = c.extra["label"].as_str().unwrap_or_default().to_owned();
+                let new = NewAccount {
+                    label,
+                    address: c.account.clone(),
+                    display_name: None,
+                    imap: imap_server.clone(),
+                    smtp: smtp_server.clone(),
+                    username: c.account.clone(),
+                    secret: NewSecret::OAuth(c.connection_id),
+                };
+                accounts::create(&mut tx, &state.envelope, scope, new, folders).await?;
+                tx.commit().await.map_err(db_err)?;
+            }
+            (None, Err(e)) => return Err(Error::field("server", &code_of(e))),
+        }
+        Ok(())
+    }
+    .await;
+    match (outcome, checked) {
+        (Ok(()), Ok(_)) => Ok(()),
+        (Ok(()), Err(e)) => Err(code_of(&e)),
+        (Err(e), _) => {
+            if c.target_id.is_none() {
+                crate::routes::oauth::drop_connection(state, scope, c.connection_id).await;
+            }
+            Err(code_of(&e))
+        }
+    }
 }

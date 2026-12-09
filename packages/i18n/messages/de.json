@@ -173,7 +173,8 @@
       "updates": "Updates",
       "email": "E-Mail",
       "chats": "Chats",
-      "mcp": "Andere Apps (MCP)"
+      "mcp": "Andere Apps (MCP)",
+      "connections": "Verbundene Konten"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -2533,7 +2534,8 @@
       "error": "Problem",
       "unchecked": "Nicht geprüft",
       "unknown": "Das Passwort wurde geändert und noch nicht geprüft.",
-      "failed": "Die letzte Prüfung ist fehlgeschlagen."
+      "failed": "Die letzte Prüfung ist fehlgeschlagen.",
+      "needsSignIn": "Die Verbindung zum Anbieter wurde entfernt oder abgelehnt. Melden Sie sich erneut an."
     },
     "errors": {
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
@@ -2562,6 +2564,21 @@
         "no_authentication_results": "vom Server nicht geprüft",
         "not_authenticated": "Absender nicht authentifiziert"
       }
+    },
+    "oauth": {
+      "title": "Mit Ihrem Anbieter anmelden",
+      "intro": "Empfohlen: Es wird kein Passwort gespeichert, und Sie können den Zugang jederzeit entziehen.",
+      "with": {
+        "google": "Mit Google anmelden",
+        "microsoft": "Mit Microsoft anmelden"
+      },
+      "orPassword": "Oder richten Sie das Konto mit einem Passwort ein (bei den meisten Anbietern ein App-Passwort):",
+      "via": {
+        "google": "Google-Anmeldung",
+        "microsoft": "Microsoft-Anmeldung"
+      },
+      "again": "Erneut anmelden",
+      "noPassword": "Dieses Konto meldet sich über seinen Anbieter an: Hier gibt es kein Passwort zu ändern."
     }
   },
   "chats": {
@@ -2620,7 +2637,8 @@
     "status": {
       "ok": "Funktioniert",
       "review": "Prüfung nötig",
-      "error": "Problem"
+      "error": "Problem",
+      "signIn": "Wartet auf Anmeldung"
     },
     "review": {
       "title": "Der Server hat seine Werkzeuge geändert",
@@ -2637,13 +2655,68 @@
       "unsupported_version": "Dieser Server nutzt eine MCP-Version, die Bragnan nicht unterstützt.",
       "too_large": "Der Server hat zu viele Daten gesendet.",
       "timeout": "Der Server hat zu lange gebraucht.",
-      "refused": "Der Server hat einen Fehler gemeldet."
+      "refused": "Der Server hat einen Fehler gemeldet.",
+      "not_oauth": "Dieser Server verlangt Zugang, bietet aber keine Anmeldung, die Bragnan nutzen kann. Geben Sie stattdessen ein Zugriffstoken ein.",
+      "no_pkce": "Die Anmeldung dieses Servers ist nicht sicher genug (kein PKCE).",
+      "no_registration": "Dieser Server lässt Bragnan sich nicht für die Anmeldung registrieren. Geben Sie stattdessen ein Zugriffstoken ein.",
+      "invalid_response": "Die Anmeldung des Servers hat unerwartet geantwortet."
     },
     "endpoint": {
       "title": "Bragnan aus anderen Apps nutzen",
       "intro": "Apps, die MCP sprechen, können die Werkzeuge deines Assistenten über diese Adresse nutzen.",
       "url": "MCP-Adresse",
       "rules": "Melde dich mit einem API-Token aus Dein Konto → Geräte an; ein Nur-Lese-Token bietet nur lesende Werkzeuge an. Nur Werkzeuge, die ohne Nachfrage erlaubt sind, werden angeboten, und jeder Aufruf erscheint unter Aktivität."
+    },
+    "signIn": {
+      "title": "Anmeldung",
+      "required": "Dieser Server verlangt eine Anmeldung. Sie gelangen zu seiner Anmeldeseite und kehren dann hierher zurück.",
+      "button": "Anmelden",
+      "again": "Erneut anmelden",
+      "needed": "Dieser Server verlangt, dass Sie sich anmelden."
+    }
+  },
+  "oauth": {
+    "title": "Verbundene Konten",
+    "intro": "Dienste, bei denen Sie sich angemeldet haben, damit Bragnan dort für Sie arbeiten kann: E-Mail bei Google oder Microsoft und MCP-Server. Bragnan speichert den Zugang verschlüsselt und erneuert ihn selbst; trennen Sie eine Verbindung, um ihn zu entziehen.",
+    "empty": "Keine verbundenen Konten. Melden Sie sich unter E-Mail mit Google oder Microsoft an oder fügen Sie einen MCP-Server hinzu, der eine Anmeldung verlangt.",
+    "provider": {
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "mcp": "MCP-Server"
+    },
+    "status": {
+      "active": "Verbunden",
+      "needs_reconnect": "Neu anmelden",
+      "missing_scopes": "Fehlende Berechtigungen",
+      "unreachable": "Nicht erreichbar"
+    },
+    "usedBy": "verwendet von {name}",
+    "lastUsed": "verwendet {date}",
+    "scopes": "Berechtigungen: {scopes}",
+    "help": {
+      "mail": "Der Dienst akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim E-Mail-Konto.",
+      "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Verwenden Sie „Erneut anmelden“ beim Server unter Andere Apps (MCP)."
+    },
+    "check": "Prüfen",
+    "checkOk": "Der Dienst akzeptiert diese Verbindung weiterhin.",
+    "disconnect": "Trennen",
+    "disconnectConfirm": "{account} trennen? Was sie verwendet, muss sich neu anmelden.",
+    "disconnected": "Getrennt. Der Dienst hat den Zugang von Bragnan widerrufen.",
+    "notRevoked": "Hier getrennt. {provider} hat es nicht bestätigt: Entfernen Sie den Zugang von Bragnan auch in Ihrem Konto dort.",
+    "outcome": {
+      "connected": "Angemeldet. Die Verbindung ist bereit.",
+      "failed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.",
+      "denied": "Die Anmeldung wurde abgebrochen.",
+      "expired": "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie neu.",
+      "missing_scopes": "Einige Berechtigungen wurden nicht erteilt. Melden Sie sich erneut an und erlauben Sie alle angefragten Berechtigungen.",
+      "not_configured": "Die Anmeldung bei diesem Anbieter ist auf dieser Instanz nicht eingerichtet.",
+      "unreachable": "Der Dienst war nicht erreichbar. Versuchen Sie es später erneut.",
+      "refused": "Der Dienst hat die Anmeldung abgelehnt.",
+      "invalid_response": "Der Dienst hat unerwartet geantwortet.",
+      "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
+      "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melden Sie sich erneut an.",
+      "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfen Sie, ob IMAP für dieses Konto aktiviert ist.",
+      "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen."
     }
   }
 }

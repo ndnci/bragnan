@@ -58,8 +58,11 @@ pub struct McpServerDto {
     pub tools: Vec<McpToolDto>,
     /// Different tools found by the last check, waiting for review.
     pub pending_tools: Option<Vec<McpToolDto>>,
-    /// `ok`, `review` or the code of the last failure.
+    /// `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
+    /// (`unauthorized`: a new sign-in or token is needed).
     pub status: String,
+    /// Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token.
+    pub oauth: bool,
     #[serde(with = "time::serde::rfc3339::option")]
     #[schema(value_type = Option<String>, format = DateTime)]
     pub checked_at: Option<OffsetDateTime>,
@@ -110,6 +113,7 @@ fn dto(s: Server) -> McpServerDto {
         server_version: s.server_version,
         protocol_version: s.protocol_version,
         status: s.status,
+        oauth: s.oauth_connection_id.is_some(),
         checked_at: s.checked_at,
         created_at: s.created_at,
     }
@@ -172,13 +176,25 @@ pub async fn create(
     };
     servers::validate(&new)?;
     limit(&state, &ctx)?;
-    let (info, tools) = client::check(Target {
+    let checked = client::check(Target {
         url: &body.url,
         token,
         private_origins: &state.cfg.mcp_private,
     })
-    .await
-    .map_err(client::Failure::into_error)?;
+    .await;
+    let (info, tools) = match checked {
+        Ok(found) => found,
+        // Without a token, a server that announces OAuth asks the person to sign in instead.
+        Err(client::Failure::Unauthorized)
+            if token.is_none()
+                && bragnan_oauth::discovery::discover(&state.oauth, &body.url)
+                    .await
+                    .is_ok() =>
+        {
+            return Err(Error::field("url", "sign_in_required").into());
+        }
+        Err(f) => return Err(f.into_error().into()),
+    };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let server = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
     tx.commit().await.map_err(db_err)?;
@@ -216,6 +232,9 @@ pub async fn update(
         let mut tx = state.db.scoped(ctx.scope()).await?;
         let current = servers::get(&mut tx, id).await?;
         tx.commit().await.map_err(db_err)?;
+        if current.oauth_connection_id.is_some() {
+            return Err(Error::field("token", "oauth").into());
+        }
         client::check(Target {
             url: &current.url,
             token: Some(t),
@@ -252,23 +271,168 @@ pub async fn check(
 ) -> ApiResult<Json<McpServerDto>> {
     limit(&state, &ctx)?;
     let scope = ctx.scope();
+    Ok(Json(dto(run_check(&state, scope, id).await?)))
+}
+
+/// Checks a server with its current sign-in and records what it found.
+async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Result<Server, Error> {
     let mut tx = state.db.scoped(scope).await?;
     let current = servers::get(&mut tx, id).await?;
-    let token = servers::token(&mut tx, &state.envelope, scope, id).await?;
     tx.commit().await.map_err(db_err)?;
-    let outcome = client::check(Target {
-        url: &current.url,
-        token: token.as_ref().map(|t| t.as_str()),
-        private_origins: &state.cfg.mcp_private,
-    })
-    .await;
+    let outcome = match servers::bearer(&state.db, &state.envelope, &state.oauth, scope, id).await {
+        Ok(token) => {
+            client::check(Target {
+                url: &current.url,
+                token: token.as_ref().map(|t| t.as_str()),
+                private_origins: &state.cfg.mcp_private,
+            })
+            .await
+        }
+        // The OAuth connection was refused or removed: a new sign-in is needed.
+        Err(e) if e.kind == ErrorKind::Conflict || e.kind == ErrorKind::Unavailable => {
+            Err(client::Failure::Unauthorized)
+        }
+        Err(e) => return Err(e),
+    };
     let mut tx = state.db.scoped(scope).await?;
     let server = match &outcome {
         Ok((info, tools)) => servers::record_check(&mut tx, id, Ok((info, tools))).await?,
         Err(f) => servers::record_check(&mut tx, id, Err(f)).await?,
     };
     tx.commit().await.map_err(db_err)?;
-    Ok(Json(dto(server)))
+    Ok(server)
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpSignIn)]
+pub struct SignInDto {
+    pub server: McpServerDto,
+    /// Where to send the browser.
+    pub url: String,
+}
+
+/// Discovers the server's authorization server, registers Bragnan there and starts a sign-in.
+async fn begin_sign_in(state: &AppState, scope: bragnan_db::Scope, server: &Server) -> Result<String, Error> {
+    let found = bragnan_oauth::discovery::discover(&state.oauth, &server.url)
+        .await
+        .map_err(|f| f.into_field("url"))?;
+    let client = bragnan_oauth::discovery::register(&state.oauth, &found)
+        .await
+        .map_err(|f| f.into_field("url"))?;
+    bragnan_oauth::flow::begin(
+        &state.db,
+        &state.envelope,
+        &state.oauth,
+        scope,
+        bragnan_oauth::flow::Start {
+            provider: bragnan_oauth::Provider::Mcp,
+            purpose: bragnan_oauth::Purpose::Mcp,
+            target_id: Some(server.id),
+            connection_id: server.oauth_connection_id,
+            extra: json!({}),
+            login_hint: None,
+        },
+        Some(bragnan_oauth::flow::McpSignIn {
+            server: found,
+            client,
+            name: server.name.clone(),
+        }),
+    )
+    .await
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = McpSignInInput)]
+pub struct SignInBody {
+    pub name: String,
+    /// The server's Streamable HTTP endpoint.
+    pub url: String,
+}
+
+#[utoipa::path(post, operation_id = "signInMcpServer", path = "/api/v1/mcp/servers/sign-in", tag = "mcp",
+    request_body = SignInBody,
+    responses((status = 201, body = SignInDto, description = "Saved without tools until the sign-in completes"),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn sign_in(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<SignInBody>,
+) -> ApiResult<(StatusCode, Json<SignInDto>)> {
+    servers::validate(&New {
+        name: &body.name,
+        url: &body.url,
+        token: None,
+    })?;
+    limit(&state, &ctx)?;
+    let scope = ctx.scope();
+    // Checked before anything is saved: the server must announce how to sign in.
+    bragnan_oauth::discovery::discover(&state.oauth, &body.url)
+        .await
+        .map_err(|f| f.into_field("url"))?;
+    let mut tx = state.db.scoped(scope).await?;
+    let server = servers::create_for_sign_in(&mut tx, scope, &body.name, &body.url).await?;
+    tx.commit().await.map_err(db_err)?;
+    match begin_sign_in(&state, scope, &server).await {
+        Ok(url) => Ok((
+            StatusCode::CREATED,
+            Json(SignInDto {
+                server: dto(server),
+                url,
+            }),
+        )),
+        Err(e) => {
+            let mut tx = state.db.scoped(scope).await?;
+            servers::delete(&mut tx, scope, server.id).await?;
+            tx.commit().await.map_err(db_err)?;
+            Err(e.into())
+        }
+    }
+}
+
+#[utoipa::path(post, operation_id = "signInMcpServerAgain", path = "/api/v1/mcp/servers/{id}/sign-in", tag = "mcp",
+    params(("id" = Uuid, Path)),
+    responses((status = 201, body = crate::routes::oauth::StartDto, description = "Where to send the browser"),
+        (status = 404, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn sign_in_again(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<crate::routes::oauth::StartDto>)> {
+    limit(&state, &ctx)?;
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let server = servers::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let url = begin_sign_in(&state, scope, &server).await?;
+    Ok(crate::routes::oauth::started(url))
+}
+
+/// After the sign-in at an MCP server's authorization server: the server uses the connection
+/// from now on, and is checked with it (its first tools are taken then).
+pub(crate) async fn finish_sign_in(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    c: &bragnan_oauth::flow::Completed,
+) -> Result<(), String> {
+    let Some(id) = c.target_id else {
+        return Err("expired".into());
+    };
+    let linked: Result<(), Error> = async {
+        let mut tx = state.db.scoped(scope).await?;
+        servers::use_oauth(&mut tx, scope, id, c.connection_id).await?;
+        tx.commit().await.map_err(db_err)
+    }
+    .await;
+    if linked.is_err() {
+        // The server was removed meanwhile.
+        crate::routes::oauth::drop_connection(state, scope, c.connection_id).await;
+        return Err("expired".into());
+    }
+    match run_check(state, scope, id).await {
+        Ok(s) if s.status == "ok" || s.status == "review" => Ok(()),
+        Ok(s) => Err(s.status),
+        Err(_) => Err("unreachable".into()),
+    }
 }
 
 #[utoipa::path(post, operation_id = "acceptMcpTools", path = "/api/v1/mcp/servers/{id}/accept", tag = "mcp",
@@ -293,8 +457,13 @@ pub async fn delete(
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    let connection = servers::get(&mut tx, id).await?.oauth_connection_id;
     servers::delete(&mut tx, ctx.scope(), id).await?;
     tx.commit().await.map_err(db_err)?;
+    // Its sign-in is of no use any more: revoked at the service when it can.
+    if let Some(c) = connection {
+        crate::routes::oauth::drop_connection(&state, ctx.scope(), c).await;
+    }
     Ok(StatusCode::NO_CONTENT)
 }
 
