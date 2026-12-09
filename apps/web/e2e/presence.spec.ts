@@ -1553,6 +1553,85 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("email: add an account checked against its servers, a draft, a send after approval, commands", async () => {
+  // A fresh mailbox on the development stack's test mail server.
+  const address = `e2e-${Date.now()}@example.test`;
+  const mailPassword = `pw-${Math.random().toString(36).slice(2)}`;
+  const created = await fetch(`http://127.0.0.1:${process.env.MAIL_API_PORT ?? "53080"}/api/user`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: address, login: address, password: mailPassword }),
+  });
+  expect(created.ok).toBe(true);
+
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Email" }).click();
+  const panel = page.getByRole("tabpanel", { name: "Email" });
+  await expect(panel.getByText("No email account yet.")).toBeVisible();
+  await panel.getByRole("button", { name: "Add an account" }).click();
+  const form = page.getByRole("dialog", { name: "Add an account" });
+  await form.getByLabel("Email address").fill(address);
+  await form.getByLabel("Password or app password").fill("not-the-password");
+  const incoming = form.getByRole("group", { name: "Incoming mail (IMAP)" });
+  await incoming.getByLabel("Server").fill("127.0.0.1");
+  await incoming.getByLabel("Port").fill(process.env.MAIL_IMAP_PORT ?? "53143");
+  await incoming.getByRole("combobox", { name: "Security" }).click();
+  await page.getByRole("option", { name: "None (local network)" }).click();
+  const outgoing = form.getByRole("group", { name: "Outgoing mail (SMTP)" });
+  await outgoing.getByLabel("Server").fill("127.0.0.1");
+  await outgoing.getByLabel("Port").fill(process.env.MAIL_SMTP_PORT ?? "53025");
+  await outgoing.getByRole("combobox", { name: "Security" }).click();
+  await page.getByRole("option", { name: "None (local network)" }).click();
+  await form.getByLabel("Name in Bragnan").fill("Work");
+  // Both servers are checked first: a wrong password names the server that refused it.
+  await form.getByRole("button", { name: "Check and add" }).click();
+  await expect(form.getByText("The server refused this user name and password.")).toBeVisible();
+  await form.getByLabel("Password or app password").fill(mailPassword);
+  await form.getByRole("button", { name: "Check and add" }).click();
+  await expect(form).toHaveCount(0);
+  const row = panel.getByRole("listitem").filter({ hasText: address });
+  await expect(row).toContainText("Working");
+  await page.screenshot({ path: "e2e/.results/email-accounts.png" });
+
+  // Commands by email need allowed senders and the mail server's name.
+  await row.getByRole("button", { name: "Edit" }).click();
+  const edit = page.getByRole("dialog", { name: address });
+  await edit.getByRole("switch", { name: "Accept commands by email" }).click({ force: true });
+  await edit.getByRole("button", { name: "Save" }).click();
+  await expect(edit.getByText("This field is required.").first()).toBeVisible();
+  await edit.getByRole("combobox", { name: "Allowed senders" }).fill("me@example.org");
+  await edit.getByRole("combobox", { name: "Allowed senders" }).press("Enter");
+  await edit.getByLabel("Your mail server's name").fill("mx.example.test");
+  await edit.getByRole("button", { name: "Save" }).click();
+  await expect(edit).toHaveCount(0);
+  await expect(row).toContainText("Commands on");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // A draft is only stored in the mailbox; sending waits for the person.
+  await send(
+    `Write an email draft for me to review. [[tool:mail_draft {"account":"Work","to":["${address}"],"subject":"Draft from e2e","body":"Kept for review."}]]`,
+  );
+  const steps = page.getByTestId("run-steps");
+  await expect(steps).toContainText("Saved an email draft", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await send(
+    `Send an email to myself. [[tool:mail_send {"account":"Work","to":["${address}"],"subject":"Hello from e2e","body":"Sent after approval."}]]`,
+  );
+  const card = page.getByTestId("approval-card");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await expect(card).toContainText("Send an email");
+  await expect(card).toContainText(address);
+  await card.getByRole("button", { name: "Allow" }).click();
+  await expect(steps).toContainText("Sent the email", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // The message arrived: the agent finds it.
+  await send(
+    'Did I get an email saying hello? [[tool:mail_search {"account":"Work","subject":"Hello from e2e"}]]',
+  );
+  await expect(steps).toContainText("1 message(s)", { timeout: 30_000 });
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -1568,6 +1647,7 @@ test("settings: rename agent, switch theme and language", async () => {
     "Usage & budgets",
     "Permissions",
     "Storage",
+    "Email",
   ]);
   await page.keyboard.press("Escape");
   await openAccount("Your account");

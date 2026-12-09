@@ -33,6 +33,14 @@ jobs:
           --shm-size=256m
           --health-cmd "pg_isready -U postgres"
           --health-interval 5s --health-timeout 3s --health-retries 30
+      # IMAP and SMTP test server for the email tests (same image as compose.dev.yml).
+      mail:
+        image: greenmail/standalone:2.1.3
+        env:
+          GREENMAIL_OPTS: >-
+            -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0
+            -Dgreenmail.api.hostname=0.0.0.0
+        ports: ["53025:3025", "53143:3143", "53080:8080"]
     env:
       TEST_DATABASE_URL: postgres://bragnan_owner:ci-owner@localhost:5432/bragnan
     steps:

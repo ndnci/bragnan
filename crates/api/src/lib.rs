@@ -85,6 +85,16 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/skills/{id}/export", get(routes::skills::export))
         .route(
+            "/mail/accounts",
+            get(routes::mail::list).post(routes::mail::create),
+        )
+        .route(
+            "/mail/accounts/{id}",
+            axum::routing::patch(routes::mail::update).delete(routes::mail::delete),
+        )
+        .route("/mail/accounts/{id}/test", post(routes::mail::test))
+        .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
+        .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),
         )

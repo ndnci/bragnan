@@ -2295,3 +2295,52 @@ export function useImportSkill() {
     ),
   );
 }
+
+// Email accounts (C-001)
+
+export type MailAccount = Schemas["MailAccount"];
+export type MailAccountInput = Schemas["MailAccountInput"];
+export type MailAccountUpdate = Schemas["MailAccountUpdate"];
+export type MailCommand = Schemas["MailCommand"];
+
+const mailKey = ["mail", "accounts"] as const;
+
+export function useMailAccounts() {
+  return useQuery({ queryKey: mailKey, queryFn: () => unwrap(api.GET("/api/v1/mail/accounts")) });
+}
+
+function useMailMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: ["mail"] }) });
+}
+
+/** Checks both servers, then saves the account. */
+export function useCreateMailAccount() {
+  return useMailMutation((body: MailAccountInput) => unwrap(api.POST("/api/v1/mail/accounts", { body })));
+}
+
+export function useUpdateMailAccount() {
+  return useMailMutation((b: { id: string; body: MailAccountUpdate }) =>
+    unwrap(api.PATCH("/api/v1/mail/accounts/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useTestMailAccount() {
+  return useMailMutation((id: string) =>
+    unwrap(api.POST("/api/v1/mail/accounts/{id}/test", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteMailAccount() {
+  return useMailMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/mail/accounts/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useMailCommands(id: string | null) {
+  return useQuery({
+    queryKey: ["mail", "commands", id],
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/mail/accounts/{id}/commands", { params: { path: { id: id! } } })),
+  });
+}

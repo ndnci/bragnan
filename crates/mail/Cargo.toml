@@ -1,0 +1,36 @@
+[package]
+name = "bragnan-mail"
+description = "Email accounts over IMAP and SMTP: search, read, drafts, sending, and authenticated commands by email."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-vault.workspace = true
+async-imap = { version = "0.12", default-features = false, features = ["runtime-tokio"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"] }
+rustls-platform-verifier = "0.7"
+lettre.workspace = true
+mail-parser = "1.0"
+futures-util.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+time.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+
+[dev-dependencies]
+bragnan-db = { workspace = true }
+reqwest.workspace = true

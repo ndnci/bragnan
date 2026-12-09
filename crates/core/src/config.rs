@@ -116,6 +116,9 @@ pub struct Config {
     /// as a 1Password Connect server or `bw serve` (`BRAGNAN_VAULT_IMPORT_PRIVATE`, comma-separated).
     /// Other sources must be public HTTPS addresses.
     pub vault_import_private: Vec<String>,
+    /// Mail servers (`host:port`) on private networks that email accounts may use, also without
+    /// TLS (`BRAGNAN_MAIL_PRIVATE_HOSTS`, comma-separated). Other servers must be public and use TLS.
+    pub mail_private_hosts: Vec<String>,
 }
 
 /// Apps (§14, ADR-0018).
@@ -330,6 +333,7 @@ impl Config {
         let oidc = oidc_from(&get, mode)?;
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
+        let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
 
         Ok(Config {
             mode,
@@ -357,6 +361,7 @@ impl Config {
             oidc,
             apps,
             vault_import_private,
+            mail_private_hosts,
         })
     }
 
@@ -669,6 +674,40 @@ fn origins_from(
     Ok(out)
 }
 
+/// A comma-separated list of `host:port` pairs, lowercased (IPv6 hosts in brackets).
+fn host_ports_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+) -> Result<Vec<String>, ConfigError> {
+    let mut out: Vec<String> = Vec::new();
+    for raw in get(key).unwrap_or_default().split(',') {
+        let raw = raw.trim();
+        if raw.is_empty() {
+            continue;
+        }
+        let invalid = || ConfigError::Invalid {
+            key,
+            reason: format!("'{raw}': expected host:port"),
+        };
+        let (host, port) = raw.rsplit_once(':').ok_or_else(invalid)?;
+        let port: u16 = port.parse().map_err(|_| invalid())?;
+        let bare = host.trim_start_matches('[').trim_end_matches(']');
+        let ok_host = !bare.is_empty()
+            && (bare.parse::<std::net::IpAddr>().is_ok()
+                || bare
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')));
+        if port == 0 || !ok_host || (bare.contains(':') && !host.starts_with('[')) {
+            return Err(invalid());
+        }
+        let pair = format!("{}:{port}", host.to_ascii_lowercase());
+        if !out.contains(&pair) {
+            out.push(pair);
+        }
+    }
+    Ok(out)
+}
+
 fn is_loopback_url(url: &str) -> bool {
     let rest = url.trim_start_matches("http://");
     let host = rest.split(['/', ':']).next().unwrap_or_default();
@@ -723,6 +762,26 @@ mod tests {
             vec!["http://127.0.0.1:8087", "http://connect.lan"]
         );
         for bad in ["ftp://x", "http://x/path", "http://u:p@x", "http://x/?q", "nope"] {
+            assert!(cfg(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn private_mail_hosts_are_checked() {
+        let cfg = |v: &str| {
+            Config::from_lookup(|k| match k {
+                "BRAGNAN_PUBLIC_URL" => Some("https://b.example.test".into()),
+                "DATABASE_URL" => Some("postgres://localhost/x".into()),
+                "BRAGNAN_MAIL_PRIVATE_HOSTS" => Some(v.into()),
+                _ => None,
+            })
+        };
+        let c = cfg("Mail.LAN:143, 127.0.0.1:3025,[::1]:993,mail.lan:143").unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.mail_private_hosts,
+            vec!["mail.lan:143", "127.0.0.1:3025", "[::1]:993"]
+        );
+        for bad in ["mail.lan", "mail.lan:0", "mail.lan:x", "::1:25", "a b:25", ":25"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
     }

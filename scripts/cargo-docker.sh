@@ -17,6 +17,7 @@ exec docker run --rm -i "${TTY_FLAGS[@]}" "${NAME_FLAGS[@]}" \
   -e DATABASE_URL -e TEST_DATABASE_URL -e RUST_LOG -e RUST_BACKTRACE \
   -e BRAGNAN_MODE -e BRAGNAN_PUBLIC_URL -e BRAGNAN_BIND_ADDR -e BRAGNAN_MASTER_KEY_FILE -e BRAGNAN_LOG_FORMAT \
   -e BRAGNAN_OIDC_ISSUER -e BRAGNAN_OIDC_CLIENT_ID -e BRAGNAN_OIDC_CLIENT_SECRET -e BRAGNAN_OIDC_NAME \
+  -e BRAGNAN_MAIL_PRIVATE_HOSTS \
   -v bragnan-cargo-home:/cargo \
   -v bragnan-rustup-home:/usr/local/rustup \
   -v "$ROOT":/work -w /work \

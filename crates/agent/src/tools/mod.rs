@@ -14,6 +14,7 @@ pub mod apps;
 pub mod automations;
 pub mod builtin;
 pub mod credentials;
+pub mod mail;
 pub mod memory;
 pub mod skills;
 pub mod tasks;
@@ -212,6 +213,16 @@ impl Registry {
         self.tools.values().map(|t| t.def())
     }
 
+    /// Adds the email tools, which need the instance's mail settings.
+    pub fn with_mail(mut self, settings: bragnan_mail::Settings) -> Self {
+        for t in mail::all(settings) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "email tool rejected");
+            }
+        }
+        self
+    }
+
     /// The built-in tools.
     pub fn builtin() -> Self {
         let mut r = Self::default();
@@ -295,6 +306,39 @@ mod tests {
                 + credentials::all().len()
                 + skills::all().len()
         );
+    }
+
+    #[test]
+    fn mail_tools_register_cleanly() {
+        let r = Registry::builtin().with_mail(bragnan_mail::Settings::default());
+        assert_eq!(
+            r.defs().count(),
+            Registry::builtin().defs().count() + mail::all(Default::default()).len()
+        );
+        let send = r.get(mail::SEND).map(|t| t.def().clone());
+        assert!(matches!(
+            send,
+            Some(ToolDef {
+                risk: Risk::Critical,
+                effect: Effect::External,
+                ..
+            })
+        ));
+    }
+
+    /// Without an embedder only shared words count: asking for an email must offer the email tools.
+    #[tokio::test]
+    async fn email_requests_offer_the_email_tools() {
+        use crate::toolset::{MAX_OFFERED, VectorCache, select};
+        let r = Registry::builtin().with_mail(bragnan_mail::Settings::default());
+        for (request, tool) in [
+            ("Send an email to Bob about lunch on Thursday", mail::SEND),
+            ("Write a draft reply to the email from my landlord", mail::DRAFT),
+            ("Did I get an email from the bank this week?", mail::SEARCH),
+        ] {
+            let offered = select(&r, request, None, &VectorCache::default(), MAX_OFFERED).await;
+            assert!(offered.contains(tool), "{request}: {offered:?}");
+        }
     }
 
     #[test]

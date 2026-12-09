@@ -1,6 +1,6 @@
 # Threat model
 
-Version 9 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 10 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -83,6 +83,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   are blocked unless an administrator approves a specific local service (for example Ollama, or
   a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports, which are
   also rate limited per person). Public targets require HTTPS.
+- Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
+  `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 
@@ -215,6 +217,24 @@ all clients share one limit. The client address is the rightmost public entry of
 `X-Forwarded-For`, so entries a client adds itself are ignored; on a LAN where every address is
 private, a local client can still choose its own.
 
+### Spoofed email commands
+
+Someone sends the assistant's mailbox a message with the person's address in `From`.
+
+- Commands by email are off until the person lists allowed senders and the one server whose
+  `Authentication-Results` they trust. A message is accepted only when that server's topmost
+  result reports DMARC pass for the sender's domain, or a DKIM pass aligned with it; results
+  added by anyone else are ignored (ADR-0021).
+- An accepted message has the person's permissions only: critical actions still wait for them.
+  Every message looked at is recorded with the reason it was accepted or refused.
+
+**Residual:** a stolen mailbox of a listed sender can send commands; the trusted server's
+results are only as good as its checks.
+
+**Tested** (`crates/mail/src/auth.rs`, `crates/mail/src/inbound.rs`, `crates/mail/tests/greenmail.rs`): unknown senders, a
+DMARC failure, results from another server, a missing field, a message too old and a replayed
+Message-ID are all refused.
+
 ### Replay
 
 - Webhooks are signed, and a digest of each accepted signature is kept to refuse replays.
@@ -222,6 +242,7 @@ private, a local client can still choose its own.
   all work only once.
 - External tool calls carry an idempotency key, and a call with an unknown outcome is never
   retried automatically (ADR-0009).
+- A command by email is recorded once per account and Message-ID; a second copy is never acted on.
 
 ### Browser escape
 

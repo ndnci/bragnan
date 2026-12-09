@@ -1504,6 +1504,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMailAccounts"];
+        put?: never;
+        post: operations["createMailAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteMailAccount"];
+        options?: never;
+        head?: never;
+        patch: operations["updateMailAccount"];
+        trace?: never;
+    };
+    "/api/v1/mail/accounts/{id}/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The latest messages looked at as commands (kept 90 days). */
+        get: operations["listMailCommands"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mail/accounts/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["testMailAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -5083,6 +5148,84 @@ export interface components {
             status: string;
             /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
             token?: string | null;
+        };
+        MailAccount: {
+            address: string;
+            /** @description The receiving server's name in `Authentication-Results` (its authserv-id). */
+            authserv_id?: string | null;
+            /** Format: date-time */
+            checked_at?: string | null;
+            command_senders: string[];
+            /** Format: date-time */
+            commands_checked_at?: string | null;
+            commands_enabled: boolean;
+            display_name?: string | null;
+            drafts_folder?: string | null;
+            /** Format: uuid */
+            id: string;
+            imap_host: string;
+            /** Format: int32 */
+            imap_port: number;
+            /** @description `tls`, `starttls` or `none`. */
+            imap_security: string;
+            label: string;
+            sent_folder?: string | null;
+            smtp_host: string;
+            /** Format: int32 */
+            smtp_port: number;
+            smtp_security: string;
+            /**
+             * @description `ok`, `unknown` (password changed, not checked yet) or the code of the last failure
+             *     (`auth_failed`, `unreachable`, `tls`, `not_allowed`, `tls_required`, `protocol`).
+             */
+            status: string;
+            username: string;
+        };
+        MailAccountInput: {
+            address: string;
+            display_name?: string | null;
+            imap_host: string;
+            /** Format: int32 */
+            imap_port: number;
+            /** @description `tls`, `starttls` or `none` (only for servers the administrator allowed). */
+            imap_security: string;
+            label?: string;
+            /** @description The password or an app password. Write-only. */
+            password: string;
+            smtp_host: string;
+            /** Format: int32 */
+            smtp_port: number;
+            smtp_security: string;
+            /** @description Usually the address. */
+            username: string;
+        };
+        MailAccountUpdate: {
+            /** @description Empty to remove. */
+            authserv_id?: string | null;
+            command_senders?: string[] | null;
+            commands_enabled?: boolean | null;
+            /** @description Empty to remove. */
+            display_name?: string | null;
+            label?: string | null;
+            /** @description A new password; both servers are checked with it before it is saved. Write-only. */
+            password?: string | null;
+        };
+        MailCommand: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Why a message was refused: `unknown_sender`, `too_old`, `unreadable`,
+             *     `no_authentication_results` or `not_authenticated`.
+             */
+            reason?: string | null;
+            /** Format: date-time */
+            received_at: string;
+            /** Format: uuid */
+            run_id?: string | null;
+            sender: string;
+            /** @description `accepted` or `refused`. */
+            status: string;
+            subject: string;
         };
         MarkReadRequest: {
             /** @description Omit to mark everything read. */
@@ -10258,6 +10401,215 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMailAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailAccount"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createMailAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MailAccountInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailAccount"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteMailAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateMailAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MailAccountUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailAccount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMailCommands: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailCommand"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testMailAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account with the result of the check in `status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MailAccount"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

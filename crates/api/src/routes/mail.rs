@@ -1,0 +1,396 @@
+//! Email accounts (C-001): the person's mailboxes, reached over IMAP and SMTP with a password or an
+//! app password. Both servers are checked before an account is saved; the password is sealed and
+//! never returned. Commands by email are off until the person lists the senders allowed to send
+//! them and the server whose authentication results are trusted.
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
+use bragnan_core::{Error, ErrorKind};
+use bragnan_db::{db_err, sqlx};
+use bragnan_mail::accounts::{self, Account, NewAccount, Update};
+use bragnan_mail::{Credentials, Security, Server, imap, smtp};
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use utoipa::ToSchema;
+use uuid::Uuid;
+use zeroize::Zeroizing;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = MailAccount)]
+pub struct MailAccountDto {
+    pub id: Uuid,
+    pub label: String,
+    pub address: String,
+    pub display_name: Option<String>,
+    pub imap_host: String,
+    pub imap_port: i32,
+    /// `tls`, `starttls` or `none`.
+    pub imap_security: String,
+    pub smtp_host: String,
+    pub smtp_port: i32,
+    pub smtp_security: String,
+    pub username: String,
+    pub drafts_folder: Option<String>,
+    pub sent_folder: Option<String>,
+    /// `ok`, `unknown` (password changed, not checked yet) or the code of the last failure
+    /// (`auth_failed`, `unreachable`, `tls`, `not_allowed`, `tls_required`, `protocol`).
+    pub status: String,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub checked_at: Option<OffsetDateTime>,
+    pub commands_enabled: bool,
+    pub command_senders: Vec<String>,
+    /// The receiving server's name in `Authentication-Results` (its authserv-id).
+    pub authserv_id: Option<String>,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub commands_checked_at: Option<OffsetDateTime>,
+}
+
+fn dto(a: Account) -> MailAccountDto {
+    MailAccountDto {
+        id: a.id,
+        label: a.label,
+        address: a.address,
+        display_name: a.display_name,
+        imap_host: a.imap_host,
+        imap_port: a.imap_port,
+        imap_security: a.imap_security,
+        smtp_host: a.smtp_host,
+        smtp_port: a.smtp_port,
+        smtp_security: a.smtp_security,
+        username: a.username,
+        drafts_folder: a.drafts_folder,
+        sent_folder: a.sent_folder,
+        status: a.status,
+        checked_at: a.checked_at,
+        commands_enabled: a.commands_enabled,
+        command_senders: a.command_senders,
+        authserv_id: a.authserv_id,
+        commands_checked_at: a.commands_checked_at,
+    }
+}
+
+fn settings(state: &AppState) -> bragnan_mail::Settings {
+    bragnan_mail::Settings {
+        private_hosts: state.cfg.mail_private_hosts.clone(),
+    }
+}
+
+/// Each check reaches another server with a password: limited like sign-in attempts.
+fn limit(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
+    if !state.auth_limiter.check(&format!("mail|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    Ok(())
+}
+
+/// A connection failure names the server that failed (`imap` or `smtp`) instead of `server`, and
+/// is answered as a problem with what the person typed (422), like any other field.
+fn on(which: &'static str, mut e: Error) -> Error {
+    let mut named = false;
+    for f in &mut e.fields {
+        if f.field == "server" {
+            f.field = which.into();
+            named = true;
+        }
+    }
+    if named {
+        e.kind = ErrorKind::Validation;
+    }
+    e
+}
+
+/// Checks both servers; returns the folders found on the IMAP one.
+async fn check(
+    state: &AppState,
+    imap_server: &Server,
+    smtp_server: &Server,
+    creds: &Credentials,
+) -> Result<imap::Folders, Error> {
+    let s = settings(state);
+    let folders = imap::test(imap_server, creds, &s)
+        .await
+        .map_err(|e| on("imap", e))?;
+    smtp::test(smtp_server, creds, &s)
+        .await
+        .map_err(|e| on("smtp", e))?;
+    Ok(folders)
+}
+
+#[utoipa::path(get, operation_id = "listMailAccounts", path = "/api/v1/mail/accounts", tag = "mail",
+    responses((status = 200, body = [MailAccountDto]), (status = 401, body = Problem)))]
+pub async fn list(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<MailAccountDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = accounts::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all.into_iter().map(dto).collect()))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = MailAccountInput)]
+pub struct MailAccountBody {
+    #[serde(default)]
+    pub label: String,
+    pub address: String,
+    pub display_name: Option<String>,
+    pub imap_host: String,
+    pub imap_port: u16,
+    /// `tls`, `starttls` or `none` (only for servers the administrator allowed).
+    pub imap_security: String,
+    pub smtp_host: String,
+    pub smtp_port: u16,
+    pub smtp_security: String,
+    /// Usually the address.
+    pub username: String,
+    /// The password or an app password. Write-only.
+    pub password: String,
+}
+
+impl Drop for MailAccountBody {
+    fn drop(&mut self) {
+        zeroize::Zeroize::zeroize(&mut self.password);
+    }
+}
+
+fn security(field: &'static str, s: &str) -> Result<Security, Error> {
+    Security::parse(s).ok_or_else(|| Error::field(field, "invalid"))
+}
+
+#[utoipa::path(post, operation_id = "createMailAccount", path = "/api/v1/mail/accounts", tag = "mail",
+    request_body = MailAccountBody,
+    responses((status = 201, body = MailAccountDto), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<MailAccountBody>,
+) -> ApiResult<(StatusCode, Json<MailAccountDto>)> {
+    let new = NewAccount {
+        label: body.label.clone(),
+        address: body.address.clone(),
+        display_name: body.display_name.clone(),
+        imap: Server {
+            host: body.imap_host.trim().to_ascii_lowercase(),
+            port: body.imap_port,
+            security: security("imap_security", &body.imap_security)?,
+        },
+        smtp: Server {
+            host: body.smtp_host.trim().to_ascii_lowercase(),
+            port: body.smtp_port,
+            security: security("smtp_security", &body.smtp_security)?,
+        },
+        username: body.username.trim().to_owned(),
+        password: Zeroizing::new(body.password.clone()),
+    };
+    accounts::validate(&new)?;
+    limit(&state, &ctx)?;
+    let creds = Credentials {
+        username: new.username.clone(),
+        password: new.password.clone(),
+    };
+    let folders = check(&state, &new.imap, &new.smtp, &creds).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let account = accounts::create(&mut tx, &state.envelope, ctx.scope(), new, &folders).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(account))))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = MailAccountUpdate)]
+pub struct MailAccountPatch {
+    pub label: Option<String>,
+    /// Empty to remove.
+    pub display_name: Option<String>,
+    /// A new password; both servers are checked with it before it is saved. Write-only.
+    pub password: Option<String>,
+    pub commands_enabled: Option<bool>,
+    pub command_senders: Option<Vec<String>>,
+    /// Empty to remove.
+    pub authserv_id: Option<String>,
+}
+
+impl Drop for MailAccountPatch {
+    fn drop(&mut self) {
+        if let Some(p) = &mut self.password {
+            zeroize::Zeroize::zeroize(p);
+        }
+    }
+}
+
+#[utoipa::path(patch, operation_id = "updateMailAccount", path = "/api/v1/mail/accounts/{id}", tag = "mail",
+    params(("id" = Uuid, Path)), request_body = MailAccountPatch,
+    responses((status = 200, body = MailAccountDto), (status = 404, body = Problem), (status = 422, body = Problem),
+        (status = 429, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<MailAccountPatch>,
+) -> ApiResult<Json<MailAccountDto>> {
+    let scope = ctx.scope();
+    let password = body.password.clone().map(Zeroizing::new);
+    let mut folders = None;
+    if let Some(p) = &password {
+        if p.is_empty() || p.len() > 1024 {
+            return Err(Error::field("password", "invalid").into());
+        }
+        let mut tx = state.db.scoped(scope).await?;
+        let account = accounts::get(&mut tx, id).await?;
+        tx.commit().await.map_err(db_err)?;
+        limit(&state, &ctx)?;
+        let creds = Credentials {
+            username: account.username.clone(),
+            password: p.clone(),
+        };
+        folders = Some(check(&state, &account.imap(), &account.smtp(), &creds).await?);
+    }
+    let mut tx = state.db.scoped(scope).await?;
+    let mut account = accounts::update(
+        &mut tx,
+        &state.envelope,
+        scope,
+        id,
+        Update {
+            label: body.label.clone(),
+            display_name: body
+                .display_name
+                .clone()
+                .map(|d| Some(d).filter(|d| !d.trim().is_empty())),
+            password,
+            commands_enabled: body.commands_enabled,
+            command_senders: body.command_senders.clone(),
+            authserv_id: body
+                .authserv_id
+                .clone()
+                .map(|a| Some(a).filter(|a| !a.trim().is_empty())),
+        },
+    )
+    .await?;
+    if let Some(f) = &folders {
+        accounts::set_status(&mut tx, id, "ok", Some(f)).await?;
+        account = accounts::get(&mut tx, id).await?;
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(account)))
+}
+
+#[utoipa::path(post, operation_id = "testMailAccount", path = "/api/v1/mail/accounts/{id}/test", tag = "mail",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = MailAccountDto, description = "The account with the result of the check in `status`"),
+        (status = 404, body = Problem), (status = 429, body = Problem)))]
+pub async fn test(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<MailAccountDto>> {
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let account = accounts::get(&mut tx, id).await?;
+    let creds = accounts::credentials(&mut tx, &state.envelope, scope, &account).await?;
+    tx.commit().await.map_err(db_err)?;
+    limit(&state, &ctx)?;
+    let result = check(&state, &account.imap(), &account.smtp(), &creds).await;
+    drop(creds);
+    let mut tx = state.db.scoped(scope).await?;
+    match &result {
+        Ok(f) => accounts::set_status(&mut tx, id, "ok", Some(f)).await?,
+        Err(e) => {
+            let code = e.fields.first().map(|f| f.code.as_str()).unwrap_or("protocol");
+            accounts::set_status(&mut tx, id, code, None).await?;
+        }
+    }
+    let account = accounts::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(account)))
+}
+
+#[utoipa::path(delete, operation_id = "deleteMailAccount", path = "/api/v1/mail/accounts/{id}", tag = "mail",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    accounts::delete(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = MailCommand)]
+pub struct MailCommandDto {
+    pub id: Uuid,
+    pub sender: String,
+    pub subject: String,
+    /// `accepted` or `refused`.
+    pub status: String,
+    /// Why a message was refused: `unknown_sender`, `too_old`, `unreadable`,
+    /// `no_authentication_results` or `not_authenticated`.
+    pub reason: Option<String>,
+    pub run_id: Option<Uuid>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub received_at: OffsetDateTime,
+}
+
+/// The latest messages looked at as commands (kept 90 days).
+#[utoipa::path(get, operation_id = "listMailCommands", path = "/api/v1/mail/accounts/{id}/commands", tag = "mail",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = [MailCommandDto]), (status = 404, body = Problem)))]
+pub async fn commands(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<MailCommandDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    accounts::get(&mut tx, id).await?;
+    type Row = (
+        Uuid,
+        String,
+        String,
+        String,
+        Option<String>,
+        Option<Uuid>,
+        OffsetDateTime,
+    );
+    let rows: Vec<Row> = sqlx::query_as(
+        "SELECT id, sender, subject, status, reason, run_id, received_at FROM mail_commands
+         WHERE account_id = $1 ORDER BY received_at DESC LIMIT 50",
+    )
+    .bind(id)
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(
+        rows.into_iter()
+            .map(
+                |(id, sender, subject, status, reason, run_id, received_at)| MailCommandDto {
+                    id,
+                    sender,
+                    subject,
+                    status,
+                    reason,
+                    run_id,
+                    received_at,
+                },
+            )
+            .collect(),
+    ))
+}

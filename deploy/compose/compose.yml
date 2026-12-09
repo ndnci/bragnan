@@ -37,6 +37,8 @@ x-server-env: &server-env
   BRAGNAN_REGISTRY_NAME: ${BRAGNAN_REGISTRY_NAME:-}
   # Private-network password managers people may import from (1Password Connect, bw serve).
   BRAGNAN_VAULT_IMPORT_PRIVATE: ${BRAGNAN_VAULT_IMPORT_PRIVATE:-}
+  # Private-network mail servers people may add (host:port).
+  BRAGNAN_MAIL_PRIVATE_HOSTS: ${BRAGNAN_MAIL_PRIVATE_HOSTS:-}
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"

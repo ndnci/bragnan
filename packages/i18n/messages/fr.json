@@ -170,7 +170,8 @@
       "people": "Personnes",
       "instance": "Instance",
       "locations": "Stockage des fichiers",
-      "updates": "Mises à jour"
+      "updates": "Mises à jour",
+      "email": "Email"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -2483,6 +2484,77 @@
       "add": "Ajouter au catalogue",
       "added": "{name} ajoutée au catalogue.",
       "noPermissions": "Aucune autorisation"
+    }
+  },
+  "mail": {
+    "title": "Comptes email",
+    "intro": "Les boîtes dans lesquelles votre assistant peut chercher, lire et écrire des brouillons. Il n'envoie un message qu'après votre accord.",
+    "add": "Ajouter un compte",
+    "empty": "Aucun compte email pour l'instant.",
+    "checked": "vérifié {date}",
+    "test": "Tester",
+    "testOk": "Les deux serveurs ont répondu et accepté le mot de passe.",
+    "edit": "Modifier",
+    "delete": "Retirer",
+    "deleteConfirm": "Retirer {address} ? La boîte elle-même n'est pas modifiée.",
+    "added": "Compte ajouté.",
+    "provider": "Fournisseur",
+    "otherProvider": "Autre fournisseur",
+    "appPassword": "Utilisez un mot de passe d'application créé dans les réglages de sécurité de votre compte, pas votre mot de passe habituel.",
+    "address": "Adresse email",
+    "displayName": "Nom affiché aux destinataires",
+    "username": "Nom d'utilisateur",
+    "usernameHint": "En général, l'adresse email.",
+    "password": "Mot de passe ou mot de passe d'application",
+    "incoming": "Courrier entrant (IMAP)",
+    "outgoing": "Courrier sortant (SMTP)",
+    "host": "Serveur",
+    "port": "Port",
+    "securityLabel": "Sécurité",
+    "security": {
+      "tls": "TLS",
+      "starttls": "STARTTLS",
+      "none": "Aucune (réseau local)"
+    },
+    "label": "Nom dans Bragnan",
+    "labelHint": "Pour dire « depuis mon compte pro ». L'adresse par défaut.",
+    "checkAndAdd": "Vérifier et ajouter",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordHint": "Laissez vide pour garder l'actuel. Les deux serveurs sont d'abord vérifiés avec le nouveau.",
+    "status": {
+      "ok": "Fonctionne",
+      "error": "Problème",
+      "unchecked": "Non vérifié",
+      "unknown": "Le mot de passe a changé et n'a pas encore été vérifié.",
+      "failed": "La dernière vérification a échoué."
+    },
+    "errors": {
+      "auth_failed": "Le serveur a refusé ce nom d'utilisateur et ce mot de passe.",
+      "unreachable": "Le serveur n'a pas répondu à cette adresse et ce port.",
+      "tls": "Impossible d'établir une connexion sécurisée avec ce serveur.",
+      "not_allowed": "Ce serveur est sur un réseau privé que votre administrateur n'a pas autorisé.",
+      "tls_required": "Ce serveur doit être joint en TLS ou STARTTLS. Votre administrateur peut autoriser sans cela un serveur de votre réseau (BRAGNAN_MAIL_PRIVATE_HOSTS).",
+      "protocol": "Le serveur a répondu de façon inattendue."
+    },
+    "commands": {
+      "title": "Commandes par email",
+      "help": "Les messages que vous envoyez à cette boîte depuis les adresses ci-dessous deviennent des demandes à votre assistant. Le champ De seul ne prouve rien : un message n'est accepté que si votre serveur de messagerie confirme qu'il vient bien de cette adresse (DMARC ou DKIM aligné dans son Authentication-Results).",
+      "on": "Commandes actives",
+      "enable": "Accepter les commandes par email",
+      "senders": "Expéditeurs autorisés",
+      "sendersHint": "Jusqu'à 10 adresses. Appuyez sur Entrée après chacune.",
+      "authserv": "Nom de votre serveur de messagerie",
+      "authservHint": "Le nom que votre fournisseur écrit au début de l'en-tête Authentication-Results des messages que vous recevez.",
+      "recent": "Messages récents",
+      "accepted": "Accepté",
+      "refused": "Refusé",
+      "reasons": {
+        "unknown_sender": "expéditeur non autorisé",
+        "too_old": "trop ancien",
+        "unreadable": "illisible",
+        "no_authentication_results": "non vérifié par le serveur",
+        "not_authenticated": "expéditeur non authentifié"
+      }
     }
   }
 }

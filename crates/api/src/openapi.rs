@@ -60,6 +60,12 @@ use crate::{error, routes};
         routes::skills::delete,
         routes::skills::import,
         routes::skills::export,
+        routes::mail::list,
+        routes::mail::create,
+        routes::mail::update,
+        routes::mail::test,
+        routes::mail::delete,
+        routes::mail::commands,
         routes::stats::get_stats,
         routes::stats::export_stats,
         routes::api_tokens::create,
@@ -313,6 +319,7 @@ use crate::{error, routes};
         (name = "apps", description = "The app catalogue, installed apps, their secrets and data, and blocks"),
         (name = "registry", description = "App registries: the signed index this instance serves, submissions and review, and the registries it reads"),
         (name = "skills", description = "Procedures the agent follows: written, proposed by the agent or imported, reviewed"),
+        (name = "mail", description = "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"),
     )
 )]
 pub struct ApiDoc;

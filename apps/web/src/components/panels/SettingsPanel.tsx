@@ -25,6 +25,7 @@ import { ApiTokens } from "./ApiTokens";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
+import { MailSettings } from "./MailSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { PanelSkeleton } from "./ui";
@@ -40,6 +41,7 @@ const sections: Record<string, React.ComponentType> = {
   budgets: BudgetsSettings,
   permissions: PermissionsSettings,
   storage: StorageSettings,
+  email: MailSettings,
   instance: InstanceSettings,
   memory: EmbeddingsSettings,
   locations: StorageLocations,

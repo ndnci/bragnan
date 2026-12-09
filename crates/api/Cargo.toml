@@ -30,6 +30,7 @@ bragnan-automations.workspace = true
 bragnan-files.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
+bragnan-mail.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
@@ -53,6 +54,7 @@ dotenvy.workspace = true
 anyhow.workspace = true
 
 [dev-dependencies]
+reqwest.workspace = true
 wat.workspace = true
 http-body-util = "0.1"
 aws-lc-rs.workspace = true

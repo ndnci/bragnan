@@ -47,6 +47,9 @@ async fn serve() -> anyhow::Result<()> {
         cfg.push_contact.clone(),
     ));
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
+    let mail_settings = bragnan_mail::Settings {
+        private_hosts: cfg.mail_private_hosts.clone(),
+    };
     let queue = Queue::new(db);
     let embedders = bragnan_agent::memory::Embedders::new(
         envelope.clone(),
@@ -76,6 +79,10 @@ async fn serve() -> anyhow::Result<()> {
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)
     .register(bragnan_worker::automation_jobs::Tick)
+    .register(bragnan_worker::mail_jobs::Commands {
+        envelope: envelope.clone(),
+        settings: mail_settings.clone(),
+    })
     .register(bragnan_worker::file_jobs::Scan {
         stores: stores.clone(),
         clamd: cfg.files.clamav_addr.clone(),
@@ -100,7 +107,7 @@ async fn serve() -> anyhow::Result<()> {
     .register(bragnan_agent::executor::RunExecutor {
         envelope,
         mode: cfg.mode,
-        tools: bragnan_agent::tools::Registry::builtin(),
+        tools: bragnan_agent::tools::Registry::builtin().with_mail(mail_settings.clone()),
         embedders,
         files: Some(stores.clone()),
         apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

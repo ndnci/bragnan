@@ -170,7 +170,8 @@
       "people": "Personen",
       "instance": "Instanz",
       "locations": "Dateispeicher",
-      "updates": "Updates"
+      "updates": "Updates",
+      "email": "E-Mail"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -2483,6 +2484,77 @@
       "add": "Zum Katalog hinzufügen",
       "added": "{name} wurde zum Katalog hinzugefügt.",
       "noPermissions": "Keine Berechtigungen"
+    }
+  },
+  "mail": {
+    "title": "E-Mail-Konten",
+    "intro": "Postfächer, in denen dein Assistent suchen, lesen und Entwürfe schreiben kann. Eine Nachricht sendet er erst nach deiner Zustimmung.",
+    "add": "Konto hinzufügen",
+    "empty": "Noch kein E-Mail-Konto.",
+    "checked": "geprüft {date}",
+    "test": "Testen",
+    "testOk": "Beide Server haben geantwortet und das Passwort akzeptiert.",
+    "edit": "Bearbeiten",
+    "delete": "Entfernen",
+    "deleteConfirm": "{address} entfernen? Das Postfach selbst wird nicht verändert.",
+    "added": "Konto hinzugefügt.",
+    "provider": "Anbieter",
+    "otherProvider": "Anderer Anbieter",
+    "appPassword": "Verwende ein App-Passwort aus den Sicherheitseinstellungen deines Kontos, nicht dein übliches Passwort.",
+    "address": "E-Mail-Adresse",
+    "displayName": "Name für Empfänger",
+    "username": "Benutzername",
+    "usernameHint": "Meist die E-Mail-Adresse.",
+    "password": "Passwort oder App-Passwort",
+    "incoming": "Eingehende E-Mails (IMAP)",
+    "outgoing": "Ausgehende E-Mails (SMTP)",
+    "host": "Server",
+    "port": "Port",
+    "securityLabel": "Sicherheit",
+    "security": {
+      "tls": "TLS",
+      "starttls": "STARTTLS",
+      "none": "Keine (lokales Netz)"
+    },
+    "label": "Name in Bragnan",
+    "labelHint": "Damit du „von meinem Arbeitskonto“ sagen kannst. Standardmäßig die Adresse.",
+    "checkAndAdd": "Prüfen und hinzufügen",
+    "newPassword": "Neues Passwort",
+    "newPasswordHint": "Leer lassen, um das aktuelle zu behalten. Beide Server werden zuerst mit dem neuen geprüft.",
+    "status": {
+      "ok": "Funktioniert",
+      "error": "Problem",
+      "unchecked": "Nicht geprüft",
+      "unknown": "Das Passwort wurde geändert und noch nicht geprüft.",
+      "failed": "Die letzte Prüfung ist fehlgeschlagen."
+    },
+    "errors": {
+      "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
+      "unreachable": "Der Server hat unter dieser Adresse und diesem Port nicht geantwortet.",
+      "tls": "Es konnte keine sichere Verbindung zu diesem Server aufgebaut werden.",
+      "not_allowed": "Dieser Server liegt in einem privaten Netz, das dein Administrator nicht erlaubt hat.",
+      "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden. Dein Administrator kann einen Server in deinem Netz ohne erlauben (BRAGNAN_MAIL_PRIVATE_HOSTS).",
+      "protocol": "Der Server hat unerwartet geantwortet."
+    },
+    "commands": {
+      "title": "Befehle per E-Mail",
+      "help": "Nachrichten, die du von den Adressen unten an dieses Postfach sendest, werden zu Aufträgen an deinen Assistenten. Die Absenderzeile allein beweist nichts: Eine Nachricht wird nur angenommen, wenn dein Mailserver bestätigt, dass sie wirklich von dieser Adresse stammt (DMARC oder ausgerichtetes DKIM in seinem Authentication-Results).",
+      "on": "Befehle an",
+      "enable": "Befehle per E-Mail annehmen",
+      "senders": "Erlaubte Absender",
+      "sendersHint": "Bis zu 10 Adressen. Nach jeder Enter drücken.",
+      "authserv": "Name deines Mailservers",
+      "authservHint": "Der Name, den dein Anbieter an den Anfang des Authentication-Results-Headers empfangener Nachrichten schreibt.",
+      "recent": "Letzte Nachrichten",
+      "accepted": "Angenommen",
+      "refused": "Abgelehnt",
+      "reasons": {
+        "unknown_sender": "Absender nicht erlaubt",
+        "too_old": "zu alt",
+        "unreadable": "unlesbar",
+        "no_authentication_results": "vom Server nicht geprüft",
+        "not_authenticated": "Absender nicht authentifiziert"
+      }
     }
   }
 }

@@ -38,6 +38,7 @@ bragnan-notify = { path = "crates/notify" }
 bragnan-automations = { path = "crates/automations" }
 bragnan-tasks = { path = "crates/tasks" }
 bragnan-apps = { path = "crates/apps" }
+bragnan-mail = { path = "crates/mail" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }

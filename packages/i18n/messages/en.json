@@ -170,7 +170,8 @@
       "people": "People",
       "instance": "Instance",
       "locations": "File storage",
-      "updates": "Updates"
+      "updates": "Updates",
+      "email": "Email"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -2483,6 +2484,77 @@
       "add": "Add to catalogue",
       "added": "{name} added to the catalogue.",
       "noPermissions": "No permissions"
+    }
+  },
+  "mail": {
+    "title": "Email accounts",
+    "intro": "Mailboxes your assistant can search, read and write drafts in. It sends a message only after you approve it.",
+    "add": "Add an account",
+    "empty": "No email account yet.",
+    "checked": "checked {date}",
+    "test": "Test",
+    "testOk": "Both servers answered and accepted the password.",
+    "edit": "Edit",
+    "delete": "Remove",
+    "deleteConfirm": "Remove {address}? The mailbox itself is not changed.",
+    "added": "Account added.",
+    "provider": "Provider",
+    "otherProvider": "Another provider",
+    "appPassword": "Use an app password created in your account's security settings, not your usual password.",
+    "address": "Email address",
+    "displayName": "Name shown to recipients",
+    "username": "User name",
+    "usernameHint": "Usually the email address.",
+    "password": "Password or app password",
+    "incoming": "Incoming mail (IMAP)",
+    "outgoing": "Outgoing mail (SMTP)",
+    "host": "Server",
+    "port": "Port",
+    "securityLabel": "Security",
+    "security": {
+      "tls": "TLS",
+      "starttls": "STARTTLS",
+      "none": "None (local network)"
+    },
+    "label": "Name in Bragnan",
+    "labelHint": "Lets you say “from my work account”. The address by default.",
+    "checkAndAdd": "Check and add",
+    "newPassword": "New password",
+    "newPasswordHint": "Leave empty to keep the current one. Both servers are checked with the new one first.",
+    "status": {
+      "ok": "Working",
+      "error": "Problem",
+      "unchecked": "Not checked",
+      "unknown": "The password changed and has not been checked yet.",
+      "failed": "The last check failed."
+    },
+    "errors": {
+      "auth_failed": "The server refused this user name and password.",
+      "unreachable": "The server did not answer at this address and port.",
+      "tls": "A secure connection to this server could not be set up.",
+      "not_allowed": "This server is on a private network that your administrator has not allowed.",
+      "tls_required": "This server must be reached with TLS or STARTTLS. Your administrator can allow a server on your network without it (BRAGNAN_MAIL_PRIVATE_HOSTS).",
+      "protocol": "The server answered in an unexpected way."
+    },
+    "commands": {
+      "title": "Commands by email",
+      "help": "Messages you send to this mailbox from the addresses below become requests to your assistant. The From line alone proves nothing, so a message is only accepted when your mail server confirms it really comes from that address (DMARC or aligned DKIM in its Authentication-Results).",
+      "on": "Commands on",
+      "enable": "Accept commands by email",
+      "senders": "Allowed senders",
+      "sendersHint": "Up to 10 addresses. Press Enter after each one.",
+      "authserv": "Your mail server's name",
+      "authservHint": "The name your provider writes at the start of the Authentication-Results header of messages you receive.",
+      "recent": "Recent messages",
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "reasons": {
+        "unknown_sender": "sender not allowed",
+        "too_old": "too old",
+        "unreadable": "unreadable",
+        "no_authentication_results": "not checked by the server",
+        "not_authenticated": "sender not authenticated"
+      }
     }
   }
 }

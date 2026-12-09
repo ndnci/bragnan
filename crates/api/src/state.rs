@@ -60,7 +60,9 @@ impl AppState {
         Self {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
-            tools: Registry::builtin(),
+            tools: Registry::builtin().with_mail(bragnan_mail::Settings {
+                private_hosts: cfg.mail_private_hosts.clone(),
+            }),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),
                 cfg.mode,

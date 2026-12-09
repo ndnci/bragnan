@@ -4652,6 +4652,270 @@
         }
       }
     },
+    "/api/v1/mail/accounts": {
+      "get": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "listMailAccounts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MailAccount"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "createMailAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailAccountInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailAccount"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mail/accounts/{id}": {
+      "delete": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "deleteMailAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "updateMailAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailAccountUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mail/accounts/{id}/commands": {
+      "get": {
+        "tags": [
+          "mail"
+        ],
+        "summary": "The latest messages looked at as commands (kept 90 days).",
+        "operationId": "listMailCommands",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MailCommand"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mail/accounts/{id}/test": {
+      "post": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "testMailAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account with the result of the check in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me": {
       "get": {
         "tags": [
@@ -16582,6 +16846,262 @@
           }
         }
       },
+      "MailAccount": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "address",
+          "imap_host",
+          "imap_port",
+          "imap_security",
+          "smtp_host",
+          "smtp_port",
+          "smtp_security",
+          "username",
+          "status",
+          "commands_enabled",
+          "command_senders"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "authserv_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The receiving server's name in `Authentication-Results` (its authserv-id)."
+          },
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "command_senders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commands_checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "commands_enabled": {
+            "type": "boolean"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drafts_folder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "imap_host": {
+            "type": "string"
+          },
+          "imap_port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imap_security": {
+            "type": "string",
+            "description": "`tls`, `starttls` or `none`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "sent_folder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "smtp_host": {
+            "type": "string"
+          },
+          "smtp_port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "smtp_security": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, `unknown` (password changed, not checked yet) or the code of the last failure\n(`auth_failed`, `unreachable`, `tls`, `not_allowed`, `tls_required`, `protocol`)."
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "MailAccountInput": {
+        "type": "object",
+        "required": [
+          "address",
+          "imap_host",
+          "imap_port",
+          "imap_security",
+          "smtp_host",
+          "smtp_port",
+          "smtp_security",
+          "username",
+          "password"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imap_host": {
+            "type": "string"
+          },
+          "imap_port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "imap_security": {
+            "type": "string",
+            "description": "`tls`, `starttls` or `none` (only for servers the administrator allowed)."
+          },
+          "label": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password or an app password. Write-only."
+          },
+          "smtp_host": {
+            "type": "string"
+          },
+          "smtp_port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "smtp_security": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "description": "Usually the address."
+          }
+        }
+      },
+      "MailAccountUpdate": {
+        "type": "object",
+        "properties": {
+          "authserv_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty to remove."
+          },
+          "command_senders": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "commands_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty to remove."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A new password; both servers are checked with it before it is saved. Write-only."
+          }
+        }
+      },
+      "MailCommand": {
+        "type": "object",
+        "required": [
+          "id",
+          "sender",
+          "subject",
+          "status",
+          "received_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why a message was refused: `unknown_sender`, `too_old`, `unreadable`,\n`no_authentication_results` or `not_authenticated`."
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`accepted` or `refused`."
+          },
+          "subject": {
+            "type": "string"
+          }
+        }
+      },
       "MarkReadRequest": {
         "type": "object",
         "properties": {
@@ -22076,6 +22596,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "mail",
+      "description": "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"
     }
   ]
 }

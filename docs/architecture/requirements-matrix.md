@@ -78,7 +78,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | V-004 | Import/export of password manager files | done | `crates/vault/src/transfer.rs` | unit tests, E2E "vault: import" | — |
 | V-004b | Live import from 1Password Connect and `bw serve` (read-only, admin-allowed private origins, same preview) | done | `crates/vault/src/live.rs`, `crates/vault/src/transfer.rs`, `apps/web/src/components/panels/vault/Transfer.tsx` | `crates/api/tests/vault_live.rs`, E2E "vault: import" | `docs/architecture/adr/0006-vault-envelope-encryption.md` |
 | S-001..005 | Object stores, files, uploads, share links, storage migration, sorting rules | done | `crates/storage`, `crates/files` | `crates/storage/tests/stores.rs`, `crates/files/tests/flow.rs`, `crates/files/tests/migration.rs`, `crates/files/tests/organize.rs`, E2E "files", "storage" | ADR-0015, `docs/operations/files.md` |
-| C-001 | Email (IMAP/SMTP, OAuth) | planned (outgoing notification mail only) | — | — | — |
+| C-001 | Email: IMAP/SMTP accounts, search, read, drafts, approved sends, authenticated commands by email | partial (Gmail/Outlook OAuth: C-005) | `crates/mail`, `crates/agent/src/tools/mail.rs`, `crates/worker/src/mail_jobs.rs`, `crates/api/src/routes/mail.rs`, `apps/web/src/components/panels/MailSettings.tsx` | `crates/mail/tests/greenmail.rs`, `crates/agent/tests/mail.rs`, `crates/api/tests/mail.rs`, E2E "email" | ADR-0021 |
 | C-002 | Telegram, WhatsApp | planned | — | — | — |
 | C-003 | MCP client and server | planned | — | — | — |
 | C-005 | OAuth connection manager | planned | — | — | — |
