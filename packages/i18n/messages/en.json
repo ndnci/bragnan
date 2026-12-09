@@ -832,7 +832,8 @@
     "view": "View",
     "views": {
       "list": "List",
-      "board": "Board"
+      "board": "Board",
+      "calendar": "Calendar"
     },
     "places": {
       "all": "All tasks",
@@ -984,6 +985,15 @@
         "label_ids": "labels",
         "accepted": "accepted"
       }
+    },
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "This month",
+      "more": "{count, plural, one {# more} other {# more}}",
+      "less": "Show less",
+      "automation": "{count, plural, one {Automation: {name} at {time}} other {Automation: {name} at {time} and # times that day}}",
+      "truncated": "Some automations run too often to list every run here: their history shows them all."
     }
   },
   "inbox": {

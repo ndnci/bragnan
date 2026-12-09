@@ -239,6 +239,7 @@ use crate::{error, routes};
         routes::automations::list,
         routes::automations::create,
         routes::automations::preview,
+        routes::automations::calendar,
         routes::automations::get,
         routes::automations::update,
         routes::automations::delete,

@@ -605,6 +605,74 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Automation>, Error> {
     .map_err(db_err)
 }
 
+/// A planned run, for the calendar.
+#[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
+#[schema(as = AutomationOccurrence)]
+pub struct Occurrence {
+    pub automation_id: Uuid,
+    pub name: String,
+    #[serde(with = "time::serde::rfc3339")]
+    pub at: OffsetDateTime,
+}
+
+/// The longest period the calendar asks for (a month grid with its edges).
+pub const CALENDAR_MAX_DAYS: i64 = 62;
+/// Occurrences listed for one automation in a period: an every-minute schedule stays readable.
+pub const CALENDAR_PER_AUTOMATION: usize = 100;
+
+/// Planned runs of the caller's active automations between `from` and `to`, from `now` on
+/// (past runs are in each automation's history). `true` when an automation had more than
+/// [`CALENDAR_PER_AUTOMATION`] in the period.
+pub async fn occurrences(
+    tx: &mut Tx,
+    from: OffsetDateTime,
+    to: OffsetDateTime,
+    now: OffsetDateTime,
+) -> Result<(Vec<Occurrence>, bool), Error> {
+    if to <= from || to - from > time::Duration::days(CALENDAR_MAX_DAYS) {
+        return Err(Error::field("to", "out_of_range"));
+    }
+    let start = from.max(now);
+    let mut out = Vec::new();
+    let mut truncated = false;
+    for a in list(tx).await? {
+        if a.status != Status::Active {
+            continue;
+        }
+        let times: Vec<OffsetDateTime> = match a.trigger {
+            Trigger::Once => a.run_at.filter(|t| *t >= start && *t < to).into_iter().collect(),
+            Trigger::Schedule => {
+                let (Some(kind), Some(expr)) = (a.schedule_kind.as_deref(), a.schedule.as_deref()) else {
+                    continue;
+                };
+                let Ok(s) = Schedule::parse(kind, expr, &a.timezone, to_jiff(a.starts_at)) else {
+                    continue;
+                };
+                let after = start.max(a.starts_at) - time::Duration::seconds(1);
+                let mut times: Vec<OffsetDateTime> = s
+                    .after(to_jiff(after), CALENDAR_PER_AUTOMATION + 1)
+                    .into_iter()
+                    .map(from_jiff)
+                    .take_while(|t| *t < to && a.ends_at.is_none_or(|e| *t <= e))
+                    .collect();
+                if times.len() > CALENDAR_PER_AUTOMATION {
+                    times.truncate(CALENDAR_PER_AUTOMATION);
+                    truncated = true;
+                }
+                times
+            }
+            _ => continue,
+        };
+        out.extend(times.into_iter().map(|at| Occurrence {
+            automation_id: a.id,
+            name: a.name.clone(),
+            at,
+        }));
+    }
+    out.sort_by_key(|o| o.at);
+    Ok((out, truncated))
+}
+
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Automation, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM automations a WHERE a.id = $1 AND a.user_id = app_user()"

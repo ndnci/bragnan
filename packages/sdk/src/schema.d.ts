@@ -800,6 +800,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["automationCalendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/preview": {
         parameters: {
             query?: never;
@@ -4430,6 +4446,12 @@ export interface components {
         };
         /** @enum {string} */
         AutomationAction: "agent_run" | "create_task" | "notify";
+        /** @description Planned runs in a period, for the calendar. */
+        AutomationCalendar: {
+            occurrences: components["schemas"]["AutomationOccurrence"][];
+            /** @description An automation runs more often than the calendar lists in this period. */
+            truncated: boolean;
+        };
         /** @enum {string} */
         AutomationCatchUp: "skip" | "latest" | "all";
         /** @enum {string} */
@@ -4471,6 +4493,14 @@ export interface components {
              * @description Defaults to the owner's personal workspace.
              */
             workspace_id?: string | null;
+        };
+        /** @description A planned run, for the calendar. */
+        AutomationOccurrence: {
+            /** Format: date-time */
+            at: string;
+            /** Format: uuid */
+            automation_id: string;
+            name: string;
         };
         /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
         AutomationPreview: {
@@ -9291,6 +9321,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Automation"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    automationCalendar: {
+        parameters: {
+            query: {
+                /** @description RFC 3339. */
+                from: string;
+                /** @description RFC 3339; at most 62 days after `from`. */
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationCalendar"];
                 };
             };
             422: {

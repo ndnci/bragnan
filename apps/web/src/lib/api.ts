@@ -1205,6 +1205,7 @@ export type TaskQuery = {
   q?: string;
   sort?: "position" | "due" | "priority" | "updated";
   due_before?: string;
+  due_after?: string;
 };
 
 export function useTasks(q: TaskQuery) {
@@ -1501,6 +1502,14 @@ export function useAutomations() {
     queryKey: automationKeys.all,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: 30_000,
+  });
+}
+
+/** Planned runs of active automations between two instants (at most 62 days apart). */
+export function useAutomationCalendar(from: string, to: string) {
+  return useQuery({
+    queryKey: [...automationKeys.all, "calendar", from, to],
+    queryFn: () => unwrap(api.GET("/api/v1/automations/calendar", { params: { query: { from, to } } })),
   });
 }
 

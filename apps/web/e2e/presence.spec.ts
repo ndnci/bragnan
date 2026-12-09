@@ -504,6 +504,34 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(dialog.getByRole("region", { name: "In progress" })).toContainText("Book the train");
   await page.screenshot({ path: "e2e/.results/tasks-board.png" });
 
+  // Calendar: tasks on their due day; a task opens from there.
+  const now = new Date();
+  const mid = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-15`;
+  await dialog.getByRole("textbox", { name: "New task" }).fill("Pay the rent");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await dialog.getByText("List", { exact: true }).click();
+  await dialog.getByRole("button", { name: /^Pay the rent/ }).click();
+  const rent = dialog.getByRole("region", { name: "Pay the rent" });
+  await rent.getByLabel("Due date").fill(mid);
+  await rent.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
+  await rent.getByRole("button", { name: "Close" }).click();
+  await dialog.getByText("Calendar", { exact: true }).click();
+  const calendar = dialog.getByRole("table");
+  const day15 = calendar.getByRole("list", { name: new RegExp(`\\b15\\b`) });
+  await expect(day15.getByRole("button", { name: "Pay the rent" })).toBeVisible();
+  await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/tasks-calendar.png" });
+  await day15.getByRole("button", { name: "Pay the rent" }).click();
+  await expect(dialog.getByRole("region", { name: "Pay the rent" })).toBeVisible();
+  await dialog.getByRole("region", { name: "Pay the rent" }).getByRole("button", { name: "Close" }).click();
+  await dialog.getByRole("button", { name: "Next month" }).click();
+  await expect(day15.getByRole("button", { name: "Pay the rent" })).toHaveCount(0);
+  await dialog.getByRole("button", { name: "This month" }).click();
+  await expect(day15.getByRole("button", { name: "Pay the rent" })).toBeVisible();
+  await dialog.getByText("List", { exact: true }).click();
+
   // Lists and labels.
   await dialog.getByRole("button", { name: "Lists and labels" }).click();
   const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
@@ -635,6 +663,24 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(dialog.locator("code").filter({ hasText: /\/api\/v1\/hooks\// })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/automations-webhook.png", fullPage: true });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The tasks calendar shows planned runs; next month has its Mondays and Thursdays.
+  await openMenuItem("Tasks");
+  const tasks = page.getByRole("dialog");
+  await tasks.getByText("Calendar", { exact: true }).click();
+  await tasks.getByRole("button", { name: "Next month" }).click();
+  const planned = tasks
+    .getByRole("table")
+    .getByRole("button", { name: /^Automation: Weekly review at 09:00/ });
+  await expect(planned.first()).toBeVisible();
+  expect(await planned.count()).toBeGreaterThanOrEqual(8);
+  await expect(
+    tasks.getByRole("table").getByRole("button", { name: /Water the plants|Inbound orders/ }),
+  ).toHaveCount(0);
+  await planned.first().click();
+  await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

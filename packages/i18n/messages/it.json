@@ -832,7 +832,8 @@
     "view": "Vista",
     "views": {
       "list": "Elenco",
-      "board": "Bacheca"
+      "board": "Bacheca",
+      "calendar": "Calendario"
     },
     "places": {
       "all": "Tutte le attività",
@@ -984,6 +985,15 @@
         "label_ids": "etichette",
         "accepted": "accettata"
       }
+    },
+    "calendar": {
+      "previous": "Mese precedente",
+      "next": "Mese successivo",
+      "today": "Questo mese",
+      "more": "{count, plural, one {altri #} other {altri #}}",
+      "less": "Mostra meno",
+      "automation": "{count, plural, one {Automazione: {name} alle {time}} other {Automazione: {name} alle {time}, # volte quel giorno}}",
+      "truncated": "Alcune automazioni vengono eseguite troppo spesso per elencare ogni esecuzione qui: la loro cronologia le mostra tutte."
     }
   },
   "inbox": {

@@ -58,6 +58,46 @@ pub async fn preview(
     Ok(Json(p))
 }
 
+#[derive(Deserialize, IntoParams)]
+pub struct CalendarQuery {
+    /// RFC 3339.
+    pub from: String,
+    /// RFC 3339; at most 62 days after `from`.
+    pub to: String,
+}
+
+/// Planned runs in a period, for the calendar.
+#[derive(Serialize, ToSchema)]
+#[schema(as = AutomationCalendar)]
+pub struct CalendarDto {
+    pub occurrences: Vec<automations::Occurrence>,
+    /// An automation runs more often than the calendar lists in this period.
+    pub truncated: bool,
+}
+
+fn rfc3339(field: &'static str, v: &str) -> Result<OffsetDateTime, Error> {
+    OffsetDateTime::parse(v, &time::format_description::well_known::Rfc3339)
+        .map_err(|_| Error::field(field, "invalid"))
+}
+
+#[utoipa::path(get, operation_id = "automationCalendar", path = "/api/v1/automations/calendar", tag = "automations",
+    params(CalendarQuery), responses((status = 200, body = CalendarDto), (status = 422, body = Problem)))]
+pub async fn calendar(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<CalendarQuery>,
+) -> ApiResult<Json<CalendarDto>> {
+    let (from, to) = (rfc3339("from", &q.from)?, rfc3339("to", &q.to)?);
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let (occurrences, truncated) =
+        automations::occurrences(&mut tx, from, to, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(CalendarDto {
+        occurrences,
+        truncated,
+    }))
+}
+
 #[utoipa::path(get, operation_id = "getAutomation", path = "/api/v1/automations/{id}", tag = "automations",
     params(("id" = Uuid, Path)), responses((status = 200, body = Automation), (status = 404, body = Problem)))]
 pub async fn get(

@@ -1,23 +1,26 @@
 "use client";
 
 import { Button, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
-import { IconLayoutKanban, IconList, IconPlus, IconSearch } from "@tabler/icons-react";
+import { IconCalendarMonth, IconLayoutKanban, IconList, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateTask, useTaskLists, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { Board } from "./tasks/Board";
+import { Calendar } from "./tasks/Calendar";
 import { ListsManager } from "./tasks/ListsManager";
 import { Proposals } from "./tasks/Proposals";
 import { TaskEditor } from "./tasks/TaskEditor";
 import { TaskRows } from "./tasks/TaskRows";
 import { useNotify, ListSkeleton } from "./ui";
 
-/** Tasks (T-001): inbox, lists and projects, list and board views, proposals from the agent. */
+type View = "list" | "board" | "calendar";
+
+/** Tasks (T-001): inbox, lists and projects, list, board and calendar views, agent proposals. */
 export default function TasksPanel() {
   const t = useTranslations("tasks");
   const [place, setPlace] = useState<string>("all");
-  const [view, setView] = useState<"list" | "board">("list");
+  const [view, setView] = useState<View>("list");
   const [q, setQ] = useState("");
   const [showDone, setShowDone] = useState(false);
   const [managing, setManaging] = useState(false);
@@ -70,7 +73,7 @@ export default function TasksPanel() {
         <SegmentedControl
           size="xs"
           value={view}
-          onChange={(v) => setView(v as "list" | "board")}
+          onChange={(v) => setView(v as View)}
           aria-label={t("view")}
           data={[
             {
@@ -91,6 +94,15 @@ export default function TasksPanel() {
                 </span>
               ),
             },
+            {
+              value: "calendar",
+              label: (
+                <span className="inline-flex items-center gap-1">
+                  <IconCalendarMonth size={14} aria-hidden="true" />
+                  {t("views.calendar")}
+                </span>
+              ),
+            },
           ]}
         />
         <Button size="compact-sm" variant="default" mb={2} onClick={() => setManaging((m) => !m)}>
@@ -103,7 +115,9 @@ export default function TasksPanel() {
       {selected && <TaskEditor id={selected} onClose={() => setSelected(null)} onOpen={setSelected} />}
       <QuickAdd listId={currentList} />
 
-      {!tasks.data ? (
+      {view === "calendar" ? (
+        <Calendar base={{ ...base, q: q.trim() || undefined }} onOpen={setSelected} />
+      ) : !tasks.data ? (
         <ListSkeleton />
       ) : view === "board" ? (
         <Board tasks={tasks.data} onOpen={setSelected} />

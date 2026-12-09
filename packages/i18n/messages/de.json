@@ -832,7 +832,8 @@
     "view": "Ansicht",
     "views": {
       "list": "Liste",
-      "board": "Board"
+      "board": "Board",
+      "calendar": "Kalender"
     },
     "places": {
       "all": "Alle Aufgaben",
@@ -984,6 +985,15 @@
         "label_ids": "Labels",
         "accepted": "angenommen"
       }
+    },
+    "calendar": {
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "today": "Dieser Monat",
+      "more": "{count, plural, one {# weitere} other {# weitere}}",
+      "less": "Weniger anzeigen",
+      "automation": "{count, plural, one {Automatisierung: {name} um {time}} other {Automatisierung: {name} um {time}, # Mal an diesem Tag}}",
+      "truncated": "Manche Automatisierungen laufen zu oft, um hier jeden Lauf aufzulisten: Ihr Verlauf zeigt alle."
     }
   },
   "inbox": {

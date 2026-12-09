@@ -371,6 +371,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::automations::list).post(routes::automations::create),
         )
         .route("/automations/preview", post(routes::automations::preview))
+        .route("/automations/calendar", get(routes::automations::calendar))
         .route(
             "/automations/{id}",
             get(routes::automations::get)

@@ -2190,6 +2190,54 @@
         }
       }
     },
+    "/api/v1/automations/calendar": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "automationCalendar",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "RFC 3339.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "RFC 3339; at most 62 days after `from`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationCalendar"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/preview": {
       "post": {
         "tags": [
@@ -14501,6 +14549,26 @@
           "notify"
         ]
       },
+      "AutomationCalendar": {
+        "type": "object",
+        "description": "Planned runs in a period, for the calendar.",
+        "required": [
+          "occurrences",
+          "truncated"
+        ],
+        "properties": {
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutomationOccurrence"
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "An automation runs more often than the calendar lists in this period."
+          }
+        }
+      },
       "AutomationCatchUp": {
         "type": "string",
         "enum": [
@@ -14630,6 +14698,28 @@
             ],
             "format": "uuid",
             "description": "Defaults to the owner's personal workspace."
+          }
+        }
+      },
+      "AutomationOccurrence": {
+        "type": "object",
+        "description": "A planned run, for the calendar.",
+        "required": [
+          "automation_id",
+          "name",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

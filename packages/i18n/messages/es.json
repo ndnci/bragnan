@@ -832,7 +832,8 @@
     "view": "Vista",
     "views": {
       "list": "Lista",
-      "board": "Tablero"
+      "board": "Tablero",
+      "calendar": "Calendario"
     },
     "places": {
       "all": "Todas las tareas",
@@ -984,6 +985,15 @@
         "label_ids": "etiquetas",
         "accepted": "aceptada"
       }
+    },
+    "calendar": {
+      "previous": "Mes anterior",
+      "next": "Mes siguiente",
+      "today": "Este mes",
+      "more": "{count, plural, one {# más} other {# más}}",
+      "less": "Mostrar menos",
+      "automation": "{count, plural, one {Automatización: {name} a las {time}} other {Automatización: {name} a las {time}, # veces ese día}}",
+      "truncated": "Algunas automatizaciones se ejecutan demasiado a menudo para listar cada ejecución aquí: su historial las muestra todas."
     }
   },
   "inbox": {

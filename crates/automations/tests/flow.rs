@@ -456,3 +456,71 @@ async fn agent_runs_budget_concurrency_events_and_webhooks() {
     assert!(dup.is_err());
     let _ = Duration::ZERO;
 }
+
+#[tokio::test]
+async fn calendar_lists_planned_runs_in_a_period() {
+    let db = fresh_db().await;
+    let (ada, _) = seed(&db, "ada-calendar@example.test").await;
+    let (byron, _) = seed(&db, "byron-calendar@example.test").await;
+    let now = datetime!(2027-05-10 12:00 UTC);
+    let notify = || json!({"title": "Hello"});
+
+    // Mondays at 09:00 in Paris (07:00 UTC in summer).
+    let mut weekly = def("Weekly plan", Trigger::Schedule, Action::Notify, notify());
+    weekly.schedule_kind = Some("cron".into());
+    weekly.schedule = Some("0 9 * * 1".into());
+    let weekly = create(&db, ada, &weekly, now).await;
+    // Once, later this month.
+    let mut once = def("Passport", Trigger::Once, Action::Notify, notify());
+    once.run_at = Some("2027-05-20T15:00:00Z".into());
+    create(&db, ada, &once, now).await;
+    // Every minute: listed up to the cap.
+    let mut busy = def("Busy", Trigger::Schedule, Action::Notify, notify());
+    busy.schedule_kind = Some("cron".into());
+    busy.schedule = Some("* * * * *".into());
+    let busy = create(&db, ada, &busy, now).await;
+    // Someone else's automation never shows.
+    let mut other = def("Not yours", Trigger::Schedule, Action::Notify, notify());
+    other.schedule_kind = Some("cron".into());
+    other.schedule = Some("0 9 * * *".into());
+    create(&db, byron, &other, now).await;
+
+    let (from, to) = (datetime!(2027-05-01 00:00 UTC), datetime!(2027-06-01 00:00 UTC));
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (all, truncated) = automations::occurrences(&mut tx, from, to, now).await.unwrap();
+    assert!(truncated);
+    let of = |id: Uuid| {
+        all.iter()
+            .filter(|o| o.automation_id == id)
+            .map(|o| o.at)
+            .collect::<Vec<_>>()
+    };
+    // Only from now on: the Mondays after May 10, 2027.
+    assert_eq!(
+        of(weekly.id),
+        vec![
+            datetime!(2027-05-17 07:00 UTC),
+            datetime!(2027-05-24 07:00 UTC),
+            datetime!(2027-05-31 07:00 UTC)
+        ]
+    );
+    assert_eq!(of(busy.id).len(), automations::CALENDAR_PER_AUTOMATION);
+    assert!(
+        all.iter()
+            .any(|o| o.name == "Passport" && o.at == datetime!(2027-05-20 15:00 UTC))
+    );
+    assert!(all.iter().all(|o| o.name != "Not yours"));
+    assert!(all.windows(2).all(|w| w[0].at <= w[1].at));
+
+    // Paused automations have no planned runs; a period is at most 62 days.
+    automations::set_paused(&mut tx, busy.id, true, now)
+        .await
+        .unwrap();
+    let (all, truncated) = automations::occurrences(&mut tx, from, to, now).await.unwrap();
+    assert!(!truncated);
+    assert_eq!(all.len(), 4);
+    let err = automations::occurrences(&mut tx, from, from + Duration::days(90), now)
+        .await
+        .unwrap_err();
+    assert!(format!("{err:?}").contains("out_of_range"));
+}

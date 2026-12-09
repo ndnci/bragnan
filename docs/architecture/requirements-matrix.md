@@ -104,7 +104,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | W-006 | Setup, login, setup assistant (simple or advanced, reopened from Settings, a model recommendation from the server's memory; the voice step waits for VO-001), guide | done | `apps/web/src/app`, `apps/web/src/components/Onboarding.tsx`, `crates/api/src/routes/setup.rs` | E2E "first run", "setup assistant", "presence screen", "people" | — |
 | W-007 | Activity | done | `apps/web/src/components/panels/ActivityPanel.tsx` | `crates/agent/tests/activity.rs`, E2E "activity" | ADR-0016 |
 | W-008..009 | Memory and graph, vault | done | `apps/web/src/components/panels` | E2E "memory", "vault" | — |
-| W-010 | Tasks and automations | partial: no calendar view | `apps/web/src/components/panels` | E2E "tasks", "automations" | — |
+| W-010 | Tasks (list, board, calendar with the planned runs of automations) and automations | done | `apps/web/src/components/panels`, `crates/automations/src/lib.rs` | `crates/automations/tests/flow.rs`, `apps/web/src/lib/calendar.test.ts`, E2E "tasks", "automations" | — |
 | W-011..014 | Files, stats, apps, health | done | `apps/web/src/components/panels` | E2E "files", "stats", "apps", "health" | `docs/operations/statistics.md`, `docs/operations/health.md` |
 | W-015 | Settings | partial: voice settings wait for VO-001 | `apps/web/src/lib/settingsTabs.ts` | E2E "settings" | — |
 | W-016 | Notifications and approvals, with a badge on the sphere for actions waiting for an answer | done | `apps/web/src/components/Inbox.tsx`, `apps/web/src/components/Presence.tsx` | E2E "notifications", "tools" | — |
