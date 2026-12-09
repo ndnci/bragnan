@@ -1,0 +1,145 @@
+# Requirements matrix
+
+Each requirement of the specification has an ID; this page says where it is implemented, how it
+is tested and where it is documented. Status: **done** (implemented with passing tests),
+**partial** (what is missing is stated), **planned** (not started).
+
+`scripts/check-requirements-matrix.sh` (run by `make lint`) fails when a path quoted here does not
+exist. Update a row in the same commit as the change. E2E stories are in
+`apps/web/e2e/presence.spec.ts` and named here by their title.
+
+## Foundation
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| F-001..003 | Repository rules, local agent state, AGENTS.md | done | `AGENTS.md`, `.gitignore` | — | `AGENTS.md` |
+| F-004 | Architecture overview and ADRs | done | — | — | `docs/architecture/overview.md`, `docs/architecture/adr/README.md` |
+| F-005 | This matrix | done | `scripts/check-requirements-matrix.sh` | `make lint` | this page |
+| F-006 | Licence, notice, trademarks, security policy, contributing, code of conduct | done | `LICENSE`, `NOTICE`, `TRADEMARKS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | — | — |
+| F-007 | Rust toolchain and workspace | done | `rust-toolchain.toml`, `Cargo.toml` | CI | — |
+| F-008 | pnpm workspace, strict TypeScript, Prettier, ESLint | partial: no turbo pipeline yet | `pnpm-workspace.yaml`, `apps/web/eslint.config.mjs` | CI | — |
+| F-009 | Makefile with every required target | done | `Makefile`, `make/build.mk` | — | `AGENTS.md` |
+| F-010 | Dev and production Compose | done | `deploy/compose` | local smoke run | `docs/operations/docker-compose.md` |
+| F-011 | CI (Rust, JS, E2E, images) | done (not yet run remotely) | `.github/workflows/ci.yml` | — | — |
+| F-012 | Build cleanup | done | `scripts/prune-build.sh` | — | `AGENTS.md` |
+
+## Backend core and identity
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| B-001 | Config, errors (problem+json), ids, telemetry | done | `crates/core` | unit tests | — |
+| B-002..004 | Pool, migrations, tenant transactions, RLS with a non-bypass role | done | `crates/db`, `crates/db/migrations` | `crates/db/tests/rls_isolation.rs` | ADR-0003 |
+| B-005 | Durable job queue (leases, retries, dead-letter, outbox) | done | `crates/queue` | `crates/queue/tests/queue.rs` | ADR-0002 |
+| B-006 | HTTP server, OpenAPI, request ids, security headers, rate limits | done | `crates/api/src/lib.rs`, `crates/api/src/openapi.rs` | `crates/api/tests/http_flow.rs`, `crates/api/tests/rate_limit.rs` | — |
+| B-007 | Bootstrap token, Argon2id, sessions, CSRF, audit | done | `crates/identity` | `crates/identity/tests/identity_flow.rs`, E2E "first run" | ADR-0017 |
+| B-008 | Two-step sign-in (TOTP, recovery codes) | done | `crates/identity/src/mfa.rs` | `crates/identity/tests/two_factor.rs`, E2E "security" | ADR-0017 |
+| B-009 | OIDC sign-in | done | `crates/identity/src/oidc.rs` | `crates/identity/tests/oidc_tokens.rs`, `crates/api/tests/oidc.rs`, E2E "single sign-on" | ADR-0017 |
+| B-010 | Passkeys (WebAuthn) | done | `crates/identity/src/passkeys.rs` | `crates/api/tests/passkeys.rs`, E2E "passkeys" | ADR-0017 |
+| B-011 | Device tokens with rotating refresh and reuse detection | done | `crates/identity/src/session.rs` | `crates/identity/tests/device_tokens.rs` | ADR-0017 |
+| B-012 | Workspaces, roles, invitations | done | `crates/identity/src/invitations.rs` | E2E "people" | — |
+| B-013 | Pairing, signed discovery, instance identity | done | `crates/identity/src/pairing.rs`, `packages/sdk/src` | `crates/api/tests/http_flow.rs`, E2E "devices" | — |
+| B-014 | Worker binary, scheduler, graceful shutdown | done | `crates/worker` | `crates/worker/tests/updates.rs` | — |
+| B-015 | Admin CLI | partial: backup, restore, update, agent and task commands missing | `crates/cli` | — | — |
+| C-004 | Signed webhooks, API tokens | done | `crates/automations/src/webhook.rs`, `crates/api/src/routes/api_tokens.rs` | `crates/api/tests/api_tokens.rs`, E2E "API tokens" | ADR-0014 |
+
+## Agent, providers, budgets
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| A-001..002 | Typed run protocol, event store, SSE with resume | done | `crates/agent/src/runs.rs`, `crates/api/src/routes/runs.rs` | `crates/agent/tests/runs.rs`, E2E "agent run" | ADR-0005 |
+| A-003..006 | Tools, policy (deny by default), approvals, kill switch, bounded loop, checkpoints | done | `crates/agent/src/executor.rs`, `crates/agent/src/tools` | `crates/agent/tests/executor.rs`, `crates/agent/tests/adversarial.rs`, E2E "tools" | ADR-0009 |
+| P-001..002 | Provider trait and adapters | done | `crates/providers` | `crates/providers/tests/adapters.rs`, E2E "models" | — |
+| P-003..006 | Catalogue, prices, profiles, usage, budgets | done | `crates/agent/src/usage.rs` | `crates/agent/tests/billing.rs`, E2E "budgets" | ADR-0010 |
+| P-007 | Fake provider only in test/demo | done | `crates/providers` | unit tests | ADR-0007 |
+| P-008 | Encrypted provider keys, connectivity test | done | `crates/api/src/routes/providers.rs` | E2E "models" | — |
+
+## Memory and evaluation
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| M-001..008 | Schema, context router, ingestion, embeddings, hybrid retrieval, versions, forgetting, private mode, export | done | `crates/memory` | `crates/memory/tests/memory_flow.rs`, `crates/agent/tests/memory.rs`, E2E "memory" | ADR-0011, `docs/operations/local-embeddings.md` |
+| M-009 | People | done | `crates/memory` | E2E "memory" | — |
+| M-010 | Cost-aware calls | done | `crates/agent/src/executor.rs` | `crates/evals/tests/evaluate.rs` | ADR-0012 |
+| E-001 | Reproducible evaluations | done | `crates/evals` | `crates/evals/tests/evaluate.rs` | `docs/operations/evaluation.md` |
+
+## Tasks, automations, notifications
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| T-001 | Tasks | done | `crates/tasks` | `crates/tasks/tests/tasks_flow.rs`, `crates/agent/tests/tasks.rs`, E2E "tasks" | ADR-0013 |
+| T-002 | Automations | done | `crates/automations` | `crates/automations/tests/flow.rs`, E2E "automations" | ADR-0014, `docs/operations/automations.md` |
+| T-003 | Notifications and channels | done (Telegram: C-002, mobile push: MO-001) | `crates/notify` | `crates/notify/tests/channels.rs`, E2E "notifications" | ADR-0013, `docs/operations/notifications.md` |
+
+## Vault, files, connectors
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| V-001..003 | Envelope encryption, vault items, secret broker | done | `crates/vault` | `crates/vault/tests/vault_store.rs`, `crates/agent/tests/credentials.rs`, E2E "vault" | ADR-0006 |
+| V-004 | Import/export of password manager files | done | `crates/vault/src/transfer.rs` | unit tests, E2E "vault: import" | — |
+| V-004b | Live import from password manager APIs | planned | — | — | — |
+| S-001..005 | Object stores, files, uploads, share links, storage migration, sorting rules | done | `crates/storage`, `crates/files` | `crates/storage/tests/stores.rs`, `crates/files/tests/flow.rs`, `crates/files/tests/migration.rs`, `crates/files/tests/organize.rs`, E2E "files", "storage" | ADR-0015, `docs/operations/files.md` |
+| C-001 | Email (IMAP/SMTP, OAuth) | planned (outgoing notification mail only) | — | — | — |
+| C-002 | Telegram, WhatsApp | planned | — | — | — |
+| C-003 | MCP client and server | planned | — | — | — |
+| C-005 | OAuth connection manager | planned | — | — | — |
+
+## Security
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| X-001 | Threat model | done | — | — | `docs/security/threat-model.md` |
+| X-002 | Egress guard (SSRF) | partial: guard in every client; no separate egress proxy | `crates/net` | unit tests | threat model |
+| X-003 | Code sandbox | planned | — | — | — |
+| X-004 | Adversarial tests | done | — | `crates/agent/tests/adversarial.rs` | threat model |
+| X-005 | CSP, CSRF, rate limits, safe extraction | done | `apps/web/src/proxy.ts`, `crates/api/src/auth.rs` | E2E "pages carry a nonce-based Content-Security-Policy", `crates/api/tests/rate_limit.rs` | threat model |
+| X-006 | Supply chain checks | done (not yet run remotely) | `.github/workflows/security.yml`, `deny.toml` | — | — |
+
+## Web client
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| W-001..003 | App shell, i18n x5, themes, sphere, orbital menu | done | `apps/web/src`, `packages/i18n/messages` | `packages/i18n/src/catalogs.test.ts`, E2E "presence screen", "orbital menu" | ADR-0004 |
+| W-004 | Composer | partial: no microphone (VO-001), no history browser | `apps/web/src/components` | E2E "composer" | — |
+| W-005 | Result surfaces, global search | partial: search done; result cards per kind incomplete | `apps/web/src/components/Search.tsx` | E2E "search" | — |
+| W-006 | Setup, login, onboarding, guide | partial: no advanced onboarding wizard | `apps/web/src/app` | E2E "first run", "presence screen" | — |
+| W-007 | Activity | done | `apps/web/src/components/panels/ActivityPanel.tsx` | `crates/agent/tests/activity.rs`, E2E "activity" | ADR-0016 |
+| W-008..009 | Memory and graph, vault | done | `apps/web/src/components/panels` | E2E "memory", "vault" | — |
+| W-010 | Tasks and automations | partial: no calendar view | `apps/web/src/components/panels` | E2E "tasks", "automations" | — |
+| W-011..014 | Files, stats, apps, health | done | `apps/web/src/components/panels` | E2E "files", "stats", "apps", "health" | `docs/operations/statistics.md`, `docs/operations/health.md` |
+| W-015 | Settings | partial: voice settings wait for VO-001 | `apps/web/src/lib/settingsTabs.ts` | E2E "settings" | — |
+| W-016 | Notifications and approvals | partial: no approval badge on the sphere | `apps/web/src/components` | E2E "notifications", "tools" | — |
+| W-017 | PWA | done | `apps/web/public` | — | — |
+| W-018 | E2E and accessibility tests | done | `apps/web/e2e`, `scripts/e2e.sh` | E2E "accessibility" | — |
+
+## Browser, voice, apps
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| BR-001..003 | Browser service, live view, recordings | planned | — | — | — |
+| VO-001 | Voice | planned (provider transcription and speech exist in `crates/providers`) | — | — | — |
+| PL-001..005 | App manifest, signed packages, sandbox, installs, SDK, interface bridge | done | `crates/apps`, `sdk/rust`, `sdk/js`, `examples/apps` | `crates/apps/src/runtime_tests.rs`, `crates/api/tests/apps.rs`, `crates/agent/tests/apps.rs`, E2E "apps" | ADR-0018, `docs/apps/README.md` |
+| PL-006 | Registries and submissions; skills | done | `crates/apps/src/registry.rs`, `crates/apps/src/publish.rs`, `crates/apps/src/sources.rs`, `crates/agent/src/skills.rs` | `crates/api/tests/registry.rs`, `crates/api/tests/skills.rs`, `crates/agent/tests/skills.rs`, E2E "registry", "skills" | ADR-0019, ADR-0020, `docs/apps/registry.md` |
+| PL-007 | Apps written by the agent | planned | — | — | — |
+
+## Clients
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| SDK-001 | TypeScript SDK from OpenAPI | done | `packages/sdk` | `crates/api/src/openapi.rs` (unique operation ids) | — |
+| MO-001 | Mobile app | planned | — | — | — |
+| EX-001 | Browser extension | planned | — | — | — |
+
+## Health, updates, operations, release
+
+| ID | Requirement | Status | Code | Tests | Docs |
+|---|---|---|---|---|---|
+| H-001 | Health center | done | `crates/api/src/health_center.rs` | `crates/api/tests/health.rs`, E2E "health" | `docs/operations/health.md` |
+| H-002 | Metrics, logs, diagnostics | done | `crates/api/src/metrics.rs` | `crates/api/tests/metrics.rs` | `docs/operations/health.md` |
+| H-003 | Signed update checks | done | `crates/worker/src/updates.rs` | `crates/worker/tests/updates.rs`, `crates/api/tests/updates.rs`, E2E "updates" | `docs/operations/updates.md` |
+| H-004 | Statistics | done | `crates/api/src/routes/stats.rs` | `crates/api/tests/stats.rs`, E2E "stats" | `docs/operations/statistics.md` |
+| D-001 | Installer | planned | — | — | — |
+| D-002 | Encrypted backup and restore | partial: no tested backup/restore command | — | — | — |
+| D-003 | Coolify, Dokploy, OpenShip templates | planned | — | — | — |
+| D-004 | Multi-arch images | done | `deploy/docker` | local build | — |
+| D-005 | Cloud contracts and contract tests | planned | — | — | ADR-0008 |
+| DOC-001..005 | Docs site, website, README, release workflow, resource measurements | planned | — | — | — |

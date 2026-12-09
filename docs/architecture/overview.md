@@ -1,0 +1,99 @@
+# Architecture overview
+
+Bragnan is a modular monolith in Rust with background workers, PostgreSQL as the only primary
+database, and a Next.js web client. Decisions are recorded in [ADRs](adr/README.md); what each
+requirement maps to is in the [requirements matrix](requirements-matrix.md); threats and
+mitigations in the [threat model](../security/threat-model.md).
+
+## Processes
+
+```text
+             browser / PWA            CLI, scripts, devices (API tokens, device tokens)
+                  │                                   │
+                  ▼                                   │
+        apps/web (Next.js) ── /api/* ──┐              │
+                                        ▼              ▼
+                              bragnan-api (Axum) ◄────────── other instances (registry index, discovery)
+                                │        │
+                     SQL (RLS)  │        │ LISTEN/NOTIFY (live run events)
+                                ▼        │
+                           PostgreSQL ◄──┘
+                         (+ pgvector)
+                                ▲
+                                │ jobs (SKIP LOCKED leases), outbox, schedules
+                        bragnan-worker ──► model providers, mail, Web Push, object stores,
+                                           app hosts (all through the egress guard)
+```
+
+- **bragnan-api** serves the REST API under `/api/v1` (OpenAPI at `/api/openapi.json`), Server-Sent
+  Events for live runs, the signed discovery document (`/.well-known/bragnan`), the public app
+  registry index when enabled, and optionally Prometheus metrics on a separate listener.
+- **bragnan-worker** runs durable jobs: agent runs, memory ingestion and embeddings, file purges and
+  storage migrations, notification delivery, automations, update checks, maintenance and
+  statistics roll-ups. A crash never loses a job: leases expire and the job is retried.
+- **apps/web** renders the "presence" interface (sphere, orbital menu, panels). `/` is rendered on
+  the server with prefetched data; everything else talks to the API through `/api/*`.
+- **bragnan** (CLI) administers an instance: setup, status, apps, release signing, evaluations.
+
+Nothing in the core or the agent gets a host shell or the Docker socket. Third-party code runs as
+WebAssembly in the app sandbox (ADR-0018).
+
+## Data and isolation
+
+- Every tenant row carries `tenant_id` (and a workspace or user where relevant). The API and worker
+  connect as a role that cannot bypass row-level security and set the identity per transaction
+  (`SET LOCAL`). A few named, audited system paths use the owner role (ADR-0003).
+- Secrets use envelope encryption (XChaCha20-Poly1305 data keys wrapped by a master key kept outside
+  the database); they never reach logs, events, prompts, URLs or embeddings (ADR-0006).
+- Files are stored on local disk or S3-compatible stores; PostgreSQL keeps metadata, versions and
+  the trash, and bytes are only deleted by a purge job (ADR-0015).
+- App packages and their signatures live in PostgreSQL (so backups include them); each app's own
+  data is a locked-down SQLite file per user (ADR-0018).
+
+## Agent
+
+A run is a typed sequence of steps and events (ADR-0005). The executor calls a model through the
+provider layer with a stable system prompt and per-call context (ADR-0012), offers a
+subset of tools, and sends every tool call through the policy engine: deny by default, sensitive
+actions wait for the person's approval, grants are bounded, and a kill switch stops everything
+(ADR-0009). Budgets are reserved before each model call and settled after (ADR-0010). Memory is
+retrieved by hybrid search (full text + vectors, RRF, MMR) through the context router (ADR-0011).
+Apps add tools to the same registry under the same policy; skills add reviewed procedures, never
+code (ADR-0019).
+
+## Outbound calls
+
+Every outbound request (providers, webhooks, update checks, registries, app hosts, OIDC) goes
+through `bragnan-net`: URL validation, DNS resolution then address checks (metadata, link-local
+and private ranges blocked unless allowed), no redirects to blocked addresses, timeouts and size
+limits.
+
+## Code map
+
+| Path | What it holds |
+|---|---|
+| `crates/core` | Configuration, error model, identifiers, redaction, telemetry |
+| `crates/db` | Pool, migrations (`crates/db/migrations`), tenant-scoped transactions, audit |
+| `crates/queue` | Durable job queue, outbox, worker runtime |
+| `crates/identity` | Users, bootstrap, passwords, sessions, two-step sign-in, passkeys, OIDC, device tokens, pairing, workspaces, invitations, API tokens |
+| `crates/vault` | Envelope encryption, keyring, vault items, TOTP, import/export, secret broker |
+| `crates/net` | Egress guard and hardened HTTP clients |
+| `crates/providers` | Model provider adapters, catalogue, prices |
+| `crates/agent` | Run protocol, executor, tools, policy, approvals, budgets, activity, skills |
+| `crates/memory` | Context router, memory items, ingestion, embeddings, retrieval, people |
+| `crates/tasks` | Tasks, lists, projects, dependencies, reminders |
+| `crates/automations` | Schedules, events, webhooks, runs |
+| `crates/notify` | Inbox and delivery channels |
+| `crates/storage`, `crates/files` | Object stores; folders, versions, trash, quotas, scans, share links, migrations, sorting rules |
+| `crates/apps` | App manifest, packages, WebAssembly runtime, catalogue, registries |
+| `crates/evals` | Reproducible retrieval and memory evaluations |
+| `crates/api`, `crates/worker`, `crates/cli` | The three binaries |
+| `apps/web` | Next.js client, Playwright end-to-end tests (`apps/web/e2e`) |
+| `packages/sdk`, `packages/i18n` | TypeScript SDK generated from OpenAPI; EN/FR/IT/ES/DE catalogues |
+| `sdk/rust`, `sdk/js`, `examples/apps` | App SDKs and example apps |
+| `deploy` | Compose files and Dockerfiles |
+
+The hosted commercial service is outside this repository; ADR-0008 sets the boundary.
+
+Planned (see the matrix): `apps/mobile` (Expo), `apps/extension` (WXT), `apps/docs` (VitePress),
+`services/browser` (Playwright browser service), the code sandbox controller, and the installer.

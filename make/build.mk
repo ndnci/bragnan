@@ -20,9 +20,10 @@ fmt-check: ## Verify formatting without changing files
 	@$(CARGO) fmt --all -- --check
 	@if [ -f pnpm-lock.yaml ]; then pnpm exec prettier --check --log-level warn .; fi
 
-lint: ## Clippy (deny warnings) + ESLint
+lint: ## Clippy (deny warnings) + ESLint + requirements matrix paths
 	@$(CARGO) clippy --workspace --all-targets --locked -- -D warnings
 	@if [ -f pnpm-lock.yaml ]; then pnpm -r lint; fi
+	@scripts/check-requirements-matrix.sh
 
 .PHONY: apps-examples
 apps-examples: ## Build and package the example apps (examples/apps/dist)

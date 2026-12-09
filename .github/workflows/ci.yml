@@ -94,6 +94,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec prettier --check --log-level warn .
       - run: pnpm -r lint
+      - name: Every path in the requirements matrix exists
+        run: scripts/check-requirements-matrix.sh
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - name: The generated SDK types match the OpenAPI document
