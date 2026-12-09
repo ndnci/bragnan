@@ -2288,7 +2288,8 @@
     },
     "tabs": {
       "apps": "App",
-      "skills": "Skill"
+      "skills": "Skill",
+      "publish": "Pubblica"
     }
   },
   "skills": {
@@ -2344,5 +2345,115 @@
       "url": "Link"
     },
     "originVersion": "Revisione"
+  },
+  "registry": {
+    "title": "Registro di app",
+    "intro": "Questa istanza serve un registro: chiunque invia app firmate, gli amministratori le esaminano e solo le versioni approvate entrano nell'indice firmato che leggono le altre istanze.",
+    "counts": "{published, plural, =0 {Ancora nulla di pubblicato} one {# versione pubblicata} other {# versioni pubblicate}} · indice {serial}",
+    "pendingCount": "{n, plural, one {# in attesa di revisione} other {# in attesa di revisione}}",
+    "configure": "Le altre istanze leggono questo registro con:",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "back": "Tutti gli invii",
+    "gone": "Questo invio non esiste o non puoi vederlo.",
+    "off": {
+      "title": "Pubblicare un'app",
+      "intro": "Questa istanza non serve un registro di app.",
+      "submitElsewhere": "Per pubblicare un'app, invia il suo pacchetto firmato a un'istanza che serve un registro, dalla sua pagina Pubblica o dal tuo computer:",
+      "serve": "Gli amministratori possono servire un registro da questa istanza impostando BRAGNAN_REGISTRY_KEY (una chiave creata con `bragnan app keygen`) e BRAGNAN_REGISTRY_NAME."
+    },
+    "submit": {
+      "title": "Invia un'app",
+      "intro": "Un pacchetto .bragnan firmato con screenshot, una licenza e un link all'autore o al progetto. I controlli automatici partono subito; poi la esamina un amministratore.",
+      "choose": "Scegli un pacchetto",
+      "none": "Nessun pacchetto scelto",
+      "notes": "Note per i revisori",
+      "notesHint": "Cosa è cambiato, come provarla, perché le servono i suoi permessi.",
+      "send": "Invia per la revisione",
+      "sent": "Inviata: ora attende la revisione.",
+      "checksFailed": "I controlli automatici non sono passati: guarda cosa correggere."
+    },
+    "mine": {
+      "title": "I tuoi invii",
+      "intro": "Lo stato della revisione e le risposte dei revisori.",
+      "empty": "Non hai ancora inviato nulla."
+    },
+    "review": {
+      "title": "Revisione",
+      "intro": "Invii in attesa di una decisione e versioni pubblicate che puoi ritirare.",
+      "empty": "Niente da esaminare."
+    },
+    "status": {
+      "pending": "In attesa di revisione",
+      "published": "Pubblicata",
+      "rejected": "Non pubblicata",
+      "withdrawn": "Ritirata dall'autore",
+      "unpublished": "Rimossa dal registro"
+    },
+    "reasonTitle": "Motivo",
+    "notesTitle": "Note dell'autore",
+    "approve": "Pubblica",
+    "reject": "Rifiuta",
+    "unpublish": "Ritira dalla pubblicazione",
+    "withdraw": "Ritira",
+    "publishedToast": "{name} è pubblicata.",
+    "checks": {
+      "title": "Controlli automatici",
+      "intro": "Eseguiti all'invio e di nuovo prima della pubblicazione. Un avviso richiede l'attenzione di un revisore; un errore blocca la pubblicazione.",
+      "pass": "OK",
+      "warn": "Da verificare",
+      "fail": "Non superato",
+      "codes": {
+        "signature": "Firma dell'editore",
+        "publishable": "Screenshot e link",
+        "license": "Licenza",
+        "module": "Modulo WebAssembly",
+        "version": "Versione",
+        "publisher": "Stesso editore di prima",
+        "permissions": "Permessi",
+        "blocked": "Blocchi su questa istanza",
+        "size": "Dimensione"
+      }
+    },
+    "permissionsTitle": "Cosa può fare",
+    "permissionsSince": "Le novità rispetto a {version} sono segnalate.",
+    "permissionsFirst": "Prima versione in questo registro: tutti i permessi sono nuovi.",
+    "newBadge": "Nuovo",
+    "tools": "Strumenti: {list}",
+    "noPermissions": "Nessun permesso.",
+    "screenshots": "Screenshot",
+    "screenshotAlt": "Screenshot di {name} ({path})",
+    "files": {
+      "title": "File",
+      "intro": "Tutto il contenuto del pacchetto (impronta {checksum}…). I documenti si aprono come testo."
+    },
+    "rejectTitle": "Rifiuta questo invio",
+    "unpublishTitle": "Rimuovi dal registro",
+    "rejectBody": "L'autore vede il tuo motivo e può inviare un pacchetto corretto.",
+    "unpublishBody": "Esce subito dall'indice. Le istanze che l'hanno già aggiunta la conservano finché i loro amministratori non la bloccano.",
+    "reason": "Motivo",
+    "reasonHint": "Qualcosa su cui l'autore possa intervenire.",
+    "sources": {
+      "title": "Registri",
+      "intro": "I registri di app che questa istanza legge. Aggiornane uno per vedere le sue app approvate, poi aggiungi una versione al catalogo.",
+      "none": "Nessun registro configurato. Gli amministratori li elencano in BRAGNAN_APP_REGISTRIES come <URL>|<chiave pubblica>.",
+      "readAt": "letto il {date}",
+      "notRead": "non ancora letto",
+      "refresh": "Aggiorna",
+      "refreshed": "Registro letto.",
+      "errors": {
+        "unreachable": "Il registro non è raggiungibile.",
+        "too_large": "Il registro ha inviato più del previsto.",
+        "bad_signature": "La firma dell'indice non corrisponde alla chiave configurata: nulla è stato modificato.",
+        "invalid_index": "L'indice del registro non è valido.",
+        "stale_index": "Il registro ha inviato un indice più vecchio dell'ultimo letto: è stato rifiutato."
+      },
+      "empty": "Questo registro non elenca app.",
+      "appsOf": "App di {name}",
+      "inCatalogue": "Nel catalogo",
+      "add": "Aggiungi al catalogo",
+      "added": "{name} aggiunta al catalogo.",
+      "noPermissions": "Nessun permesso"
+    }
   }
 }

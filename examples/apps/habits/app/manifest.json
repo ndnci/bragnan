@@ -3,27 +3,52 @@
   "id": "org.bragnan.examples.habits",
   "version": "1.0.0",
   "api": "^1",
-  "name": { "en": "Habits", "fr": "Habitudes", "de": "Gewohnheiten", "es": "Hábitos", "it": "Abitudini" },
+  "name": {
+    "en": "Habits",
+    "fr": "Habitudes",
+    "de": "Gewohnheiten",
+    "es": "Hábitos",
+    "it": "Abitudini"
+  },
   "description": {
     "en": "Check habits off day by day and keep your streaks. Your data stays in the app's own storage.",
     "fr": "Cochez vos habitudes jour après jour et gardez vos séries. Vos données restent dans le stockage de l'app."
   },
-  "author": { "name": "Bragnan examples" },
+  "author": {
+    "name": "Bragnan examples"
+  },
   "license": "Apache-2.0",
   "icon": "icon.svg",
-  "permissions": { "storage": { "max_mb": 5 } },
-  "limits": { "memory_mb": 32, "timeout_ms": 5000, "fuel": 500000000 },
+  "permissions": {
+    "storage": {
+      "max_mb": 5
+    }
+  },
+  "limits": {
+    "memory_mb": 32,
+    "timeout_ms": 5000,
+    "fuel": 500000000
+  },
   "module": "app.wasm",
   "tools": [
     {
       "name": "log_habit",
-      "title": { "en": "Check off a habit", "fr": "Cocher une habitude" },
+      "title": {
+        "en": "Check off a habit",
+        "fr": "Cocher une habitude"
+      },
       "description": "Marks a habit as done for a day (today by default). Creates the habit the first time.",
       "parameters": {
         "type": "object",
         "properties": {
-          "habit": { "type": "string", "description": "The habit, e.g. \"Read 20 minutes\"" },
-          "date": { "type": "string", "description": "YYYY-MM-DD, when not today" }
+          "habit": {
+            "type": "string",
+            "description": "The habit, e.g. \"Read 20 minutes\""
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, when not today"
+          }
         },
         "required": ["habit"],
         "additionalProperties": false
@@ -32,18 +57,32 @@
     },
     {
       "name": "habit_summary",
-      "title": { "en": "Habit streaks", "fr": "Séries d'habitudes" },
+      "title": {
+        "en": "Habit streaks",
+        "fr": "Séries d'habitudes"
+      },
       "description": "Lists the user's habits with their current streak, total check-ins and the last seven days.",
-      "parameters": { "type": "object", "properties": {}, "additionalProperties": false },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
       "effect": "read"
     },
     {
       "name": "remove_habit",
-      "title": { "en": "Remove a habit", "fr": "Supprimer une habitude" },
+      "title": {
+        "en": "Remove a habit",
+        "fr": "Supprimer une habitude"
+      },
       "description": "Deletes a habit and its history. Only when the user asks for it.",
       "parameters": {
         "type": "object",
-        "properties": { "habit": { "type": "string" } },
+        "properties": {
+          "habit": {
+            "type": "string"
+          }
+        },
         "required": ["habit"],
         "additionalProperties": false
       },
@@ -51,6 +90,9 @@
       "risk": "sensitive"
     }
   ],
-  "ui": { "entry": "ui/index.html" },
-  "migrations": ["migrations/0001_habits.sql"]
+  "ui": {
+    "entry": "ui/index.html"
+  },
+  "migrations": ["migrations/0001_habits.sql"],
+  "screenshots": ["screenshots/habits.png"]
 }

@@ -90,6 +90,34 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/apps/{app_id}/data", get(routes::apps::export_data))
         .route("/apps/files/{checksum}/{*path}", get(routes::apps::file))
+        .route("/registry", get(routes::registry::info))
+        .route("/registry/index.json", get(routes::registry::index))
+        .route("/registry/index.json.sig", get(routes::registry::index_signature))
+        .route("/registry/packages/{file}", get(routes::registry::package))
+        .route("/registry/submissions", get(routes::registry::list))
+        .route("/registry/submissions/{id}", get(routes::registry::detail))
+        .route(
+            "/registry/submissions/{id}/files/{*path}",
+            get(routes::registry::file),
+        )
+        .route(
+            "/registry/submissions/{id}/withdraw",
+            post(routes::registry::withdraw),
+        )
+        .route(
+            "/registry/submissions/{id}/review",
+            post(routes::registry::review),
+        )
+        .route(
+            "/registry/submissions/{id}/unpublish",
+            post(routes::registry::unpublish),
+        )
+        .route("/admin/apps/registries", get(routes::registry::sources_list))
+        .route(
+            "/admin/apps/registries/refresh",
+            post(routes::registry::sources_refresh),
+        )
+        .route("/admin/apps/registries/add", post(routes::registry::sources_add))
         .route(
             "/admin/apps/packages/{checksum}",
             axum::routing::delete(routes::apps::remove_package),
@@ -492,6 +520,7 @@ pub fn router(state: AppState) -> Router {
     // App packages (up to 50 MB).
     let packages = Router::new()
         .route("/admin/apps/packages", post(routes::apps::add_package))
+        .route("/registry/submissions", post(routes::registry::submit))
         .layer(axum::extract::DefaultBodyLimit::max(
             bragnan_apps::package::MAX_PACKAGE_BYTES + 1024,
         ))

@@ -32,6 +32,17 @@ async fn main() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     let state = AppState::new(cfg, db, envelope);
+    if let Some(r) = &state.cfg.apps.registry {
+        let signer = bragnan_apps::publish::Signer {
+            name: r.name.clone(),
+            key: r.signing_key.expose().clone(),
+        };
+        bragnan_apps::publish::prepare(&state.db, &signer)
+            .await
+            .map_err(|e| anyhow::anyhow!(e.message))
+            .context("cannot sign the app registry index (check BRAGNAN_REGISTRY_KEY)")?;
+        tracing::info!(name = %r.name, "serving an app registry at /api/v1/registry/");
+    }
     if state.cfg.metrics_enabled {
         let addr = state.cfg.metrics_addr;
         let metrics = tokio::net::TcpListener::bind(addr)

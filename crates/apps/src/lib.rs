@@ -5,7 +5,10 @@
 pub mod catalog;
 pub mod manifest;
 pub mod package;
+pub mod publish;
+pub mod registry;
 pub mod runtime;
+pub mod sources;
 pub mod store;
 
 #[derive(Debug, thiserror::Error)]

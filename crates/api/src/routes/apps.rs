@@ -51,6 +51,8 @@ pub struct VersionDto {
     pub trusted: bool,
     /// `upload` or `registry`.
     pub source: String,
+    /// The registry (base URL) this version was added from.
+    pub registry: Option<String>,
     pub size: i64,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
@@ -151,7 +153,7 @@ pub struct AppsDto {
     pub blocks: Vec<BlockDto>,
 }
 
-fn effect(e: Effect) -> &'static str {
+pub(crate) fn effect(e: Effect) -> &'static str {
     match e {
         Effect::Read => "read",
         Effect::Write => "write",
@@ -159,7 +161,7 @@ fn effect(e: Effect) -> &'static str {
     }
 }
 
-fn risk(r: Risk) -> &'static str {
+pub(crate) fn risk(r: Risk) -> &'static str {
     match r {
         Risk::Low => "low",
         Risk::Sensitive => "sensitive",
@@ -167,7 +169,7 @@ fn risk(r: Risk) -> &'static str {
     }
 }
 
-fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> VersionDto {
+pub(crate) fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> VersionDto {
     let m = &p.manifest;
     VersionDto {
         checksum: p.checksum.clone(),
@@ -176,6 +178,7 @@ fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>) -> Versio
         signer: p.signer.clone(),
         trusted: p.trusted,
         source: p.source.clone(),
+        registry: p.registry.clone(),
         size: p.size,
         added_at: p.added_at,
         permissions: m.permission_list(),
@@ -749,7 +752,15 @@ pub async fn add_package(
         allow_unsigned: state.cfg.apps.allow_unsigned,
     };
     let runtime = state.app_runtime()?;
-    let p = catalog::add_package(&state.db, ctx.scope(), &runtime, &trust, &body, "upload").await?;
+    let p = catalog::add_package(
+        &state.db,
+        ctx.scope(),
+        &runtime,
+        &trust,
+        &body,
+        catalog::Source::Upload,
+    )
+    .await?;
     Ok((StatusCode::CREATED, Json(version_dto(&p, None))))
 }
 

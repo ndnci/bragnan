@@ -19,6 +19,16 @@ pub struct Texts {
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// `{app}`, `{version}`: to reviewers, a submission waits.
+    pub submission_title: &'static str,
+    pub submission_body: &'static str,
+    /// `{app}`, `{version}`: to the submitter.
+    pub published_title: &'static str,
+    pub published_body: &'static str,
+    /// `{app}`, `{version}`: to the submitter; the body is the reviewer's reason.
+    pub rejected_title: &'static str,
+    /// `{app}`, `{version}`: to the submitter; the body is the reason.
+    pub unpublished_title: &'static str,
 }
 
 static EN: Texts = Texts {
@@ -33,6 +43,12 @@ static EN: Texts = Texts {
     test_body: "Notifications reach you here.",
     update_title: "Bragnan {version} is available",
     update_body: "Read what is new in Administration, Updates. Nothing is installed until you update.",
+    submission_title: "{app} {version} waits for review",
+    submission_body: "Review it in Apps, Publish: the checks, permissions and files are listed there.",
+    published_title: "{app} {version} is published",
+    published_body: "Your app is in the registry index. Instances reading this registry can now add it.",
+    rejected_title: "{app} {version} was not published",
+    unpublished_title: "{app} {version} was removed from the registry",
 };
 
 static FR: Texts = Texts {
@@ -47,6 +63,12 @@ static FR: Texts = Texts {
     test_body: "Les notifications vous parviennent ici.",
     update_title: "Bragnan {version} est disponible",
     update_body: "Découvrez les nouveautés dans Administration, Mises à jour. Rien n'est installé tant que vous ne mettez pas à jour.",
+    submission_title: "{app} {version} attend une revue",
+    submission_body: "Examinez-la dans Apps, Publier : les vérifications, autorisations et fichiers y sont listés.",
+    published_title: "{app} {version} est publiée",
+    published_body: "Votre app figure dans l'index du registre. Les instances qui lisent ce registre peuvent maintenant l'ajouter.",
+    rejected_title: "{app} {version} n'a pas été publiée",
+    unpublished_title: "{app} {version} a été retirée du registre",
 };
 
 static DE: Texts = Texts {
@@ -61,6 +83,12 @@ static DE: Texts = Texts {
     test_body: "Benachrichtigungen erreichen Sie hier.",
     update_title: "Bragnan {version} ist verfügbar",
     update_body: "Lesen Sie die Neuerungen unter Administration, Updates. Nichts wird installiert, bevor Sie aktualisieren.",
+    submission_title: "{app} {version} wartet auf Prüfung",
+    submission_body: "Prüfen Sie sie unter Apps, Veröffentlichen: Prüfungen, Berechtigungen und Dateien sind dort aufgeführt.",
+    published_title: "{app} {version} ist veröffentlicht",
+    published_body: "Ihre App steht im Index der Registry. Instanzen, die diese Registry lesen, können sie jetzt hinzufügen.",
+    rejected_title: "{app} {version} wurde nicht veröffentlicht",
+    unpublished_title: "{app} {version} wurde aus der Registry entfernt",
 };
 
 static ES: Texts = Texts {
@@ -75,6 +103,12 @@ static ES: Texts = Texts {
     test_body: "Las notificaciones te llegan aquí.",
     update_title: "Bragnan {version} está disponible",
     update_body: "Consulta las novedades en Administración, Actualizaciones. No se instala nada hasta que actualices.",
+    submission_title: "{app} {version} espera revisión",
+    submission_body: "Revísala en Apps, Publicar: allí se listan las comprobaciones, los permisos y los archivos.",
+    published_title: "{app} {version} está publicada",
+    published_body: "Tu app está en el índice del registro. Las instancias que leen este registro ya pueden añadirla.",
+    rejected_title: "{app} {version} no se ha publicado",
+    unpublished_title: "{app} {version} se ha retirado del registro",
 };
 
 static IT: Texts = Texts {
@@ -89,6 +123,12 @@ static IT: Texts = Texts {
     test_body: "Le notifiche ti arrivano qui.",
     update_title: "Bragnan {version} è disponibile",
     update_body: "Leggi le novità in Amministrazione, Aggiornamenti. Nulla viene installato finché non aggiorni.",
+    submission_title: "{app} {version} attende la revisione",
+    submission_body: "Esaminala in App, Pubblica: lì trovi i controlli, i permessi e i file.",
+    published_title: "{app} {version} è pubblicata",
+    published_body: "La tua app è nell'indice del registro. Le istanze che leggono questo registro ora possono aggiungerla.",
+    rejected_title: "{app} {version} non è stata pubblicata",
+    unpublished_title: "{app} {version} è stata rimossa dal registro",
 };
 
 pub fn texts(locale: &str) -> &'static Texts {
@@ -133,6 +173,14 @@ mod tests {
             assert_eq!(holes(t.birthday_soon), holes(EN.birthday_soon));
             assert_eq!(holes(t.birthday_age), holes(EN.birthday_age));
             assert_eq!(holes(t.update_title), holes(EN.update_title));
+            for (a, b) in [
+                (t.submission_title, EN.submission_title),
+                (t.published_title, EN.published_title),
+                (t.rejected_title, EN.rejected_title),
+                (t.unpublished_title, EN.unpublished_title),
+            ] {
+                assert_eq!(holes(a), holes(b));
+            }
         }
         assert_eq!(
             fill(EN.birthday_age, &[("name", "Ada"), ("age", "36")]),

@@ -156,7 +156,7 @@ async fn an_installed_app_tool_runs_in_the_sandbox() {
         publisher_keys: vec![],
         allow_unsigned: true,
     };
-    let pkg = catalog::add_package(&db, scope, &runtime, &trust, &package(), "upload")
+    let pkg = catalog::add_package(&db, scope, &runtime, &trust, &package(), catalog::Source::Upload)
         .await
         .unwrap();
     let data = AppDb::new(

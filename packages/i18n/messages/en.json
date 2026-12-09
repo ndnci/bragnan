@@ -2288,7 +2288,8 @@
     },
     "tabs": {
       "apps": "Apps",
-      "skills": "Skills"
+      "skills": "Skills",
+      "publish": "Publish"
     }
   },
   "skills": {
@@ -2344,5 +2345,115 @@
       "url": "Link"
     },
     "originVersion": "Revision"
+  },
+  "registry": {
+    "title": "App registry",
+    "intro": "This instance serves a registry: people submit signed apps, administrators review them, and only approved versions enter the signed index other instances read.",
+    "counts": "{published, plural, =0 {Nothing published yet} one {# version published} other {# versions published}} · index {serial}",
+    "pendingCount": "{n, plural, one {# waiting for review} other {# waiting for review}}",
+    "configure": "Other instances read this registry with:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "back": "All submissions",
+    "gone": "This submission does not exist or is not yours to see.",
+    "off": {
+      "title": "Publish an app",
+      "intro": "This instance does not serve an app registry.",
+      "submitElsewhere": "To publish an app, submit its signed package to an instance that serves a registry, from its Publish page or from your computer:",
+      "serve": "Administrators can serve a registry from this instance by setting BRAGNAN_REGISTRY_KEY (a key from `bragnan app keygen`) and BRAGNAN_REGISTRY_NAME."
+    },
+    "submit": {
+      "title": "Submit an app",
+      "intro": "A signed .bragnan package with screenshots, a licence and a link to its author or project. Automatic checks run at once; an administrator then reviews it.",
+      "choose": "Choose a package",
+      "none": "No package chosen",
+      "notes": "Notes for the reviewers",
+      "notesHint": "What changed, how to try it, why it needs its permissions.",
+      "send": "Submit for review",
+      "sent": "Submitted: it now waits for review.",
+      "checksFailed": "The automatic checks failed: see what to fix."
+    },
+    "mine": {
+      "title": "Your submissions",
+      "intro": "Their review status and the reviewers' answers.",
+      "empty": "You have not submitted anything yet."
+    },
+    "review": {
+      "title": "Review",
+      "intro": "Submissions waiting for a decision, and published versions you can remove.",
+      "empty": "Nothing to review."
+    },
+    "status": {
+      "pending": "Waiting for review",
+      "published": "Published",
+      "rejected": "Not published",
+      "withdrawn": "Withdrawn",
+      "unpublished": "Removed"
+    },
+    "reasonTitle": "Reason",
+    "notesTitle": "Notes from the submitter",
+    "approve": "Publish",
+    "reject": "Reject",
+    "unpublish": "Unpublish",
+    "withdraw": "Withdraw",
+    "publishedToast": "{name} is published.",
+    "checks": {
+      "title": "Automatic checks",
+      "intro": "Run when it was submitted, and again before publishing. A warning needs a reviewer's attention; a failure blocks publication.",
+      "pass": "OK",
+      "warn": "Check",
+      "fail": "Failed",
+      "codes": {
+        "signature": "Publisher signature",
+        "publishable": "Screenshots and links",
+        "license": "Licence",
+        "module": "WebAssembly module",
+        "version": "Version",
+        "publisher": "Same publisher as before",
+        "permissions": "Permissions",
+        "blocked": "Blocks on this instance",
+        "size": "Size"
+      }
+    },
+    "permissionsTitle": "What it may do",
+    "permissionsSince": "New since {version} is marked.",
+    "permissionsFirst": "First version in this registry: every permission is new.",
+    "newBadge": "New",
+    "tools": "Tools: {list}",
+    "noPermissions": "No permissions.",
+    "screenshots": "Screenshots",
+    "screenshotAlt": "Screenshot of {name} ({path})",
+    "files": {
+      "title": "Files",
+      "intro": "Everything in the package (checksum {checksum}…). Documents open as text."
+    },
+    "rejectTitle": "Reject this submission",
+    "unpublishTitle": "Remove from the registry",
+    "rejectBody": "The submitter sees your reason and can submit a corrected package.",
+    "unpublishBody": "It leaves the index at once. Instances that already added it keep it until their administrators block it.",
+    "reason": "Reason",
+    "reasonHint": "Something the submitter can act on.",
+    "sources": {
+      "title": "Registries",
+      "intro": "App registries this instance reads. Refresh one to see its reviewed apps, then add a version to the catalogue.",
+      "none": "No registry is configured. Administrators list them in BRAGNAN_APP_REGISTRIES as <URL>|<public key>.",
+      "readAt": "read {date}",
+      "notRead": "not read yet",
+      "refresh": "Refresh",
+      "refreshed": "Registry read.",
+      "errors": {
+        "unreachable": "The registry could not be reached.",
+        "too_large": "The registry sent more than expected.",
+        "bad_signature": "The index signature does not match the configured key: nothing was changed.",
+        "invalid_index": "The registry index is invalid.",
+        "stale_index": "The registry sent an older index than the last one read: it was refused."
+      },
+      "empty": "This registry lists no apps.",
+      "appsOf": "Apps in {name}",
+      "inCatalogue": "In the catalogue",
+      "add": "Add to catalogue",
+      "added": "{name} added to the catalogue.",
+      "noPermissions": "No permissions"
+    }
   }
 }

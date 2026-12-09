@@ -16,6 +16,7 @@ pub mod oidc;
 pub mod pairing;
 pub mod passkeys;
 pub mod providers;
+pub mod registry;
 pub mod runs;
 pub mod setup;
 pub mod skills;

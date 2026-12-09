@@ -1,6 +1,6 @@
 # Threat model
 
-Version 7 · 2026-12-06. Update this page whenever a change adds an entry point, a trust boundary
+Version 8 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -152,11 +152,23 @@ changed; it does not say the app is safe.
   a publisher for everyone at once. Every change is audited.
 - **Interface**: app files are served with `nosniff` and a sandbox CSP; an app's HTML gets an
   opaque origin with no network access (`connect-src 'none'`).
+- **Registries** (ADR-0020): an index is used only if its Ed25519 signature verifies with the key
+  the administrator configured, before any parsing; its serial may never go down (no replay of an
+  index that still lists a removed version); a downloaded package must match the listed checksum,
+  size, version and publisher key. Fetches go through the egress guard with size limits. Nothing
+  is added without an administrator, and local blocks still win. A served registry publishes only
+  what an administrator approved after automatic checks (signature, module, publisher continuity
+  so an app id cannot be taken over, newer version, blocks); submitters cannot change their rows
+  except to withdraw. The registry signing key stays in a file or the environment, never in the
+  database or the API.
 - Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`, and CI actions by commit. CI
   checks Rust advisories, licenses and sources (`cargo-deny`), npm advisories, leaked secrets
   (gitleaks) and the images (Trivy), and produces an SBOM (Syft), on every change and weekly.
 
-**Residual:** an installed app can send what its tools receive, and the secrets' effects, to the
+**Residual:** a compromised registry key lets its holder list any package for the instances that
+trust it (each still shows permissions to people and honours local blocks); rotate the key and
+tell administrators to replace it.
+An installed app can send what its tools receive, and the secrets' effects, to the
 hosts it declared; review the permissions before accepting them. A WebAssembly or Wasmtime flaw
 would be a sandbox escape: keep Bragnan updated.
 

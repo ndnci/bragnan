@@ -2288,7 +2288,8 @@
     },
     "tabs": {
       "apps": "Apps",
-      "skills": "Skills"
+      "skills": "Skills",
+      "publish": "Veröffentlichen"
     }
   },
   "skills": {
@@ -2344,5 +2345,115 @@
       "url": "Link"
     },
     "originVersion": "Revision"
+  },
+  "registry": {
+    "title": "App-Registry",
+    "intro": "Diese Instanz betreibt eine Registry: Personen reichen signierte Apps ein, Administratoren prüfen sie, und nur freigegebene Versionen kommen in den signierten Index, den andere Instanzen lesen.",
+    "counts": "{published, plural, =0 {Noch nichts veröffentlicht} one {# Version veröffentlicht} other {# Versionen veröffentlicht}} · Index {serial}",
+    "pendingCount": "{n, plural, one {# wartet auf Prüfung} other {# warten auf Prüfung}}",
+    "configure": "Andere Instanzen lesen diese Registry mit:",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "back": "Alle Einreichungen",
+    "gone": "Diese Einreichung gibt es nicht, oder Sie dürfen sie nicht sehen.",
+    "off": {
+      "title": "Eine App veröffentlichen",
+      "intro": "Diese Instanz betreibt keine App-Registry.",
+      "submitElsewhere": "Um eine App zu veröffentlichen, reichen Sie ihr signiertes Paket bei einer Instanz mit Registry ein, über deren Seite Veröffentlichen oder von Ihrem Computer:",
+      "serve": "Administratoren können auf dieser Instanz eine Registry betreiben, indem sie BRAGNAN_REGISTRY_KEY (ein Schlüssel von `bragnan app keygen`) und BRAGNAN_REGISTRY_NAME setzen."
+    },
+    "submit": {
+      "title": "Eine App einreichen",
+      "intro": "Ein signiertes .bragnan-Paket mit Screenshots, einer Lizenz und einem Link zum Autor oder Projekt. Automatische Prüfungen laufen sofort; danach prüft ein Administrator.",
+      "choose": "Paket wählen",
+      "none": "Kein Paket gewählt",
+      "notes": "Hinweise für die Prüfer",
+      "notesHint": "Was sich geändert hat, wie man sie ausprobiert, wozu sie ihre Berechtigungen braucht.",
+      "send": "Zur Prüfung einreichen",
+      "sent": "Eingereicht: sie wartet jetzt auf Prüfung.",
+      "checksFailed": "Die automatischen Prüfungen sind fehlgeschlagen: sehen Sie, was zu beheben ist."
+    },
+    "mine": {
+      "title": "Ihre Einreichungen",
+      "intro": "Ihr Prüfstatus und die Antworten der Prüfer.",
+      "empty": "Sie haben noch nichts eingereicht."
+    },
+    "review": {
+      "title": "Prüfung",
+      "intro": "Einreichungen, die auf eine Entscheidung warten, und veröffentlichte Versionen, die Sie entfernen können.",
+      "empty": "Nichts zu prüfen."
+    },
+    "status": {
+      "pending": "Wartet auf Prüfung",
+      "published": "Veröffentlicht",
+      "rejected": "Nicht veröffentlicht",
+      "withdrawn": "Zurückgezogen",
+      "unpublished": "Entfernt"
+    },
+    "reasonTitle": "Grund",
+    "notesTitle": "Hinweise der einreichenden Person",
+    "approve": "Veröffentlichen",
+    "reject": "Ablehnen",
+    "unpublish": "Zurückziehen",
+    "withdraw": "Zurückziehen",
+    "publishedToast": "{name} ist veröffentlicht.",
+    "checks": {
+      "title": "Automatische Prüfungen",
+      "intro": "Beim Einreichen und erneut vor dem Veröffentlichen. Eine Warnung braucht die Aufmerksamkeit eines Prüfers; ein Fehler verhindert die Veröffentlichung.",
+      "pass": "OK",
+      "warn": "Prüfen",
+      "fail": "Fehlgeschlagen",
+      "codes": {
+        "signature": "Signatur des Herausgebers",
+        "publishable": "Screenshots und Links",
+        "license": "Lizenz",
+        "module": "WebAssembly-Modul",
+        "version": "Version",
+        "publisher": "Derselbe Herausgeber wie zuvor",
+        "permissions": "Berechtigungen",
+        "blocked": "Sperren auf dieser Instanz",
+        "size": "Größe"
+      }
+    },
+    "permissionsTitle": "Was sie darf",
+    "permissionsSince": "Neues seit {version} ist markiert.",
+    "permissionsFirst": "Erste Version in dieser Registry: alle Berechtigungen sind neu.",
+    "newBadge": "Neu",
+    "tools": "Werkzeuge: {list}",
+    "noPermissions": "Keine Berechtigungen.",
+    "screenshots": "Screenshots",
+    "screenshotAlt": "Screenshot von {name} ({path})",
+    "files": {
+      "title": "Dateien",
+      "intro": "Alles im Paket (Prüfsumme {checksum}…). Dokumente öffnen sich als Text."
+    },
+    "rejectTitle": "Diese Einreichung ablehnen",
+    "unpublishTitle": "Aus der Registry entfernen",
+    "rejectBody": "Die einreichende Person sieht Ihren Grund und kann ein korrigiertes Paket einreichen.",
+    "unpublishBody": "Sie verlässt den Index sofort. Instanzen, die sie schon hinzugefügt haben, behalten sie, bis ihre Administratoren sie sperren.",
+    "reason": "Grund",
+    "reasonHint": "Etwas, worauf die einreichende Person reagieren kann.",
+    "sources": {
+      "title": "Registries",
+      "intro": "App-Registries, die diese Instanz liest. Aktualisieren Sie eine, um ihre geprüften Apps zu sehen, und fügen Sie dann eine Version zum Katalog hinzu.",
+      "none": "Keine Registry konfiguriert. Administratoren tragen sie in BRAGNAN_APP_REGISTRIES als <URL>|<öffentlicher Schlüssel> ein.",
+      "readAt": "gelesen {date}",
+      "notRead": "noch nicht gelesen",
+      "refresh": "Aktualisieren",
+      "refreshed": "Registry gelesen.",
+      "errors": {
+        "unreachable": "Die Registry ist nicht erreichbar.",
+        "too_large": "Die Registry hat mehr als erwartet gesendet.",
+        "bad_signature": "Die Signatur des Index passt nicht zum konfigurierten Schlüssel: nichts wurde geändert.",
+        "invalid_index": "Der Index der Registry ist ungültig.",
+        "stale_index": "Die Registry hat einen älteren Index als den zuletzt gelesenen gesendet: er wurde abgelehnt."
+      },
+      "empty": "Diese Registry listet keine Apps.",
+      "appsOf": "Apps in {name}",
+      "inCatalogue": "Im Katalog",
+      "add": "Zum Katalog hinzufügen",
+      "added": "{name} wurde zum Katalog hinzugefügt.",
+      "noPermissions": "Keine Berechtigungen"
+    }
   }
 }

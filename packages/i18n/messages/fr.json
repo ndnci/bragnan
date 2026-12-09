@@ -2288,7 +2288,8 @@
     },
     "tabs": {
       "apps": "Apps",
-      "skills": "Skills"
+      "skills": "Skills",
+      "publish": "Publier"
     }
   },
   "skills": {
@@ -2344,5 +2345,115 @@
       "url": "Lien"
     },
     "originVersion": "Révision"
+  },
+  "registry": {
+    "title": "Registre d'apps",
+    "intro": "Cette instance sert un registre : chacun soumet des apps signées, les administrateurs les examinent, et seules les versions validées entrent dans l'index signé que lisent les autres instances.",
+    "counts": "{published, plural, =0 {Rien de publié pour l'instant} one {# version publiée} other {# versions publiées}} · index {serial}",
+    "pendingCount": "{n, plural, one {# en attente de revue} other {# en attente de revue}}",
+    "configure": "Les autres instances lisent ce registre avec :",
+    "copy": "Copier",
+    "copied": "Copié",
+    "back": "Toutes les soumissions",
+    "gone": "Cette soumission n'existe pas ou ne vous est pas visible.",
+    "off": {
+      "title": "Publier une app",
+      "intro": "Cette instance ne sert pas de registre d'apps.",
+      "submitElsewhere": "Pour publier une app, soumettez son paquet signé à une instance qui sert un registre, depuis sa page Publier ou depuis votre ordinateur :",
+      "serve": "Les administrateurs peuvent servir un registre depuis cette instance en définissant BRAGNAN_REGISTRY_KEY (une clé créée par `bragnan app keygen`) et BRAGNAN_REGISTRY_NAME."
+    },
+    "submit": {
+      "title": "Soumettre une app",
+      "intro": "Un paquet .bragnan signé avec des captures d'écran, une licence et un lien vers son auteur ou son projet. Les vérifications automatiques ont lieu tout de suite ; un administrateur l'examine ensuite.",
+      "choose": "Choisir un paquet",
+      "none": "Aucun paquet choisi",
+      "notes": "Notes pour les relecteurs",
+      "notesHint": "Ce qui a changé, comment l'essayer, pourquoi elle a besoin de ses autorisations.",
+      "send": "Soumettre pour revue",
+      "sent": "Soumise : elle attend maintenant une revue.",
+      "checksFailed": "Les vérifications automatiques ont échoué : voyez ce qu'il faut corriger."
+    },
+    "mine": {
+      "title": "Vos soumissions",
+      "intro": "Leur état de revue et les réponses des relecteurs.",
+      "empty": "Vous n'avez encore rien soumis."
+    },
+    "review": {
+      "title": "Revue",
+      "intro": "Les soumissions qui attendent une décision, et les versions publiées que vous pouvez retirer.",
+      "empty": "Rien à examiner."
+    },
+    "status": {
+      "pending": "En attente de revue",
+      "published": "Publiée",
+      "rejected": "Non publiée",
+      "withdrawn": "Retirée par son auteur",
+      "unpublished": "Retirée du registre"
+    },
+    "reasonTitle": "Motif",
+    "notesTitle": "Notes de l'auteur",
+    "approve": "Publier",
+    "reject": "Refuser",
+    "unpublish": "Dépublier",
+    "withdraw": "Retirer",
+    "publishedToast": "{name} est publiée.",
+    "checks": {
+      "title": "Vérifications automatiques",
+      "intro": "Faites à la soumission, puis de nouveau avant publication. Un avertissement demande l'attention d'un relecteur ; un échec empêche la publication.",
+      "pass": "OK",
+      "warn": "À vérifier",
+      "fail": "Échec",
+      "codes": {
+        "signature": "Signature de l'éditeur",
+        "publishable": "Captures et liens",
+        "license": "Licence",
+        "module": "Module WebAssembly",
+        "version": "Version",
+        "publisher": "Même éditeur qu'avant",
+        "permissions": "Autorisations",
+        "blocked": "Blocages sur cette instance",
+        "size": "Taille"
+      }
+    },
+    "permissionsTitle": "Ce qu'elle peut faire",
+    "permissionsSince": "Ce qui est nouveau depuis {version} est signalé.",
+    "permissionsFirst": "Première version dans ce registre : toutes les autorisations sont nouvelles.",
+    "newBadge": "Nouveau",
+    "tools": "Outils : {list}",
+    "noPermissions": "Aucune autorisation.",
+    "screenshots": "Captures d'écran",
+    "screenshotAlt": "Capture d'écran de {name} ({path})",
+    "files": {
+      "title": "Fichiers",
+      "intro": "Tout le contenu du paquet (empreinte {checksum}…). Les documents s'ouvrent en texte."
+    },
+    "rejectTitle": "Refuser cette soumission",
+    "unpublishTitle": "Retirer du registre",
+    "rejectBody": "L'auteur voit votre motif et peut soumettre un paquet corrigé.",
+    "unpublishBody": "Elle quitte l'index tout de suite. Les instances qui l'ont déjà ajoutée la gardent jusqu'à ce que leurs administrateurs la bloquent.",
+    "reason": "Motif",
+    "reasonHint": "Quelque chose sur quoi l'auteur peut agir.",
+    "sources": {
+      "title": "Registres",
+      "intro": "Les registres d'apps que lit cette instance. Actualisez-en un pour voir ses apps validées, puis ajoutez une version au catalogue.",
+      "none": "Aucun registre n'est configuré. Les administrateurs les listent dans BRAGNAN_APP_REGISTRIES sous la forme <URL>|<clé publique>.",
+      "readAt": "lu le {date}",
+      "notRead": "pas encore lu",
+      "refresh": "Actualiser",
+      "refreshed": "Registre lu.",
+      "errors": {
+        "unreachable": "Le registre est injoignable.",
+        "too_large": "Le registre a envoyé plus que prévu.",
+        "bad_signature": "La signature de l'index ne correspond pas à la clé configurée : rien n'a été modifié.",
+        "invalid_index": "L'index du registre n'est pas valide.",
+        "stale_index": "Le registre a envoyé un index plus ancien que le dernier lu : il a été refusé."
+      },
+      "empty": "Ce registre ne liste aucune app.",
+      "appsOf": "Apps de {name}",
+      "inCatalogue": "Dans le catalogue",
+      "add": "Ajouter au catalogue",
+      "added": "{name} ajoutée au catalogue.",
+      "noPermissions": "Aucune autorisation"
+    }
   }
 }

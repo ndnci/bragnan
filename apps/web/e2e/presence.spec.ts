@@ -1429,12 +1429,73 @@ test("apps: add a package, review its permissions, install it and use its interf
   await confirm.getByRole("button", { name: "Allow", exact: true }).click();
   await expect(app.getByText("Stretch")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/apps.png" });
+  // The example app's own screenshot (examples/apps/habits/app/screenshots) comes from here.
+  await page.locator('iframe[title="Habits"]').screenshot({ path: "e2e/.results/habits-app.png" });
   await page.request.delete("/api/v1/tools/app_habits_log_habit/policy", {
     headers: { "x-csrf-token": csrf },
   });
 
   await dialog.getByRole("button", { name: "Back to Habits" }).click();
   await expect(dialog.getByRole("switch", { name: "Enabled" })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("registry: submit an app, review and publish it, then add it to the catalogue from the registry", async () => {
+  const pkg = process.env.REGISTRY_PACKAGE;
+  test.skip(!pkg, "example apps were not built (no wasm32 toolchain)");
+  await openMenuItem("Apps");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Publish", { exact: true }).click();
+  await expect(dialog.getByRole("heading", { name: "E2E apps" })).toBeVisible();
+  await expect(dialog.getByText("You have not submitted anything yet.")).toBeVisible();
+
+  // Submit a signed package with notes for the reviewers.
+  const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Choose a package" }).click();
+  await (await chooser).setFiles(pkg!);
+  await dialog.getByLabel("Notes for the reviewers").fill("Adds a link to the project page.");
+  await dialog.getByRole("button", { name: "Submit for review" }).click();
+
+  // Its review page: automatic checks, permissions, the real screenshot, the files.
+  await expect(dialog.getByRole("heading", { name: "Habits 1.1.0" })).toBeVisible();
+  await expect(dialog.getByText("Waiting for review")).toBeVisible();
+  const checks = dialog.getByRole("list", { name: "Automatic checks" });
+  await expect(checks).toContainText("Publisher signature");
+  await expect(checks).toContainText("The WebAssembly module compiles");
+  await expect(dialog.getByText("Adds a link to the project page.")).toBeVisible();
+  await expect(dialog.getByRole("img", { name: /Screenshot of Habits/ })).toBeVisible();
+  await expect(dialog.getByRole("list", { name: "Files" })).toContainText("manifest.json");
+
+  // Reviewers publish it: it enters the signed index.
+  await dialog.getByRole("button", { name: "Publish", exact: true }).click();
+  await expect(dialog.getByText("Published", { exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "All submissions" }).click();
+  await expect(dialog.getByRole("list", { name: "Your submissions" })).toContainText("Habits 1.1.0");
+  const index = await page.request.get("/api/v1/registry/index.json");
+  expect(index.ok()).toBe(true);
+  const signed = (await index.json()) as { apps: { versions: { version: string }[] }[] };
+  expect(signed.apps[0]?.versions[0]?.version).toBe("1.1.0");
+
+  // The instance reads its registry, verifies it and adds the new version to the catalogue.
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Apps$/ })
+    .click();
+  // Named by its URL until its signed index was read, then by the name inside it.
+  const registries = dialog.getByRole("region", { name: "Registries" });
+  await expect(registries.getByRole("region", { name: /\/api\/v1\/registry\/$/ })).toContainText(
+    "not read yet",
+  );
+  await registries.getByRole("button", { name: "Refresh" }).click();
+  const registry = registries.getByRole("region", { name: "E2E apps" });
+  const listed = registry.getByRole("list", { name: "Apps in E2E apps" });
+  await expect(listed).toContainText("Habits 1.1.0");
+  await listed.getByRole("button", { name: "Add to catalogue" }).click();
+  await expect(listed.getByText("In the catalogue")).toBeVisible();
+  // People who installed Habits are offered the update.
+  const installed = dialog.getByRole("list", { name: "Your apps" });
+  await expect(installed.getByRole("button", { name: /Habits/ })).toContainText("Update");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

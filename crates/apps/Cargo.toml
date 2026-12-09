@@ -14,6 +14,7 @@ workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-vault.workspace = true
+bragnan-notify.workspace = true
 time.workspace = true
 uuid.workspace = true
 aws-lc-rs.workspace = true

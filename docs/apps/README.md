@@ -116,7 +116,7 @@ bragnan app package app --out my-app.bragnan --key publisher.key
 
 Admins trust a publisher by adding its public key to `BRAGNAN_APP_PUBLISHER_KEYS`. Publishing
 to a registry also needs `bragnan app validate app --publish` to pass (a screenshot and a
-homepage or author link).
+homepage or author link). See [Registries](registry.md) to publish an app to many instances.
 
 ## Install
 

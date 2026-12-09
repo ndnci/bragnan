@@ -44,6 +44,34 @@ pub enum AppAction {
     },
     /// List the catalogue: apps, versions, signatures, installs and blocks
     List,
+    /// Submit a signed package to an instance that serves a registry, for review
+    Submit {
+        package: PathBuf,
+        /// The registry instance, e.g. https://apps.example.org
+        #[arg(long)]
+        registry: String,
+        /// A file holding an API token (`bgk_…`, full access) of your account on that instance
+        #[arg(long)]
+        token_file: PathBuf,
+        /// What changed and how to try it, for the reviewers
+        #[arg(long, default_value = "")]
+        notes: String,
+    },
+    /// Build or update a static registry folder (index.json, its signature, packages/) that any
+    /// web server can host. Remove a version by deleting its file from packages/ and running again.
+    RegistryBuild {
+        /// The registry folder (created if missing)
+        #[arg(long)]
+        dir: PathBuf,
+        /// Registry private key from `bragnan app keygen`
+        #[arg(long)]
+        key: PathBuf,
+        /// Name shown to administrators browsing the registry
+        #[arg(long)]
+        name: String,
+        /// Signed packages to add
+        packages: Vec<PathBuf>,
+    },
     /// Emergency disable: stop an app (every version) for everyone at once
     Block {
         app_id: String,
@@ -148,9 +176,16 @@ pub async fn run(
                 publisher_keys: cfg.apps.publisher_keys.clone(),
                 allow_unsigned: cfg.apps.allow_unsigned,
             };
-            let p = catalog::add_package(&db, scope, &Runtime::new()?, &trust, &bytes, "upload")
-                .await
-                .map_err(|e| anyhow::anyhow!(e.message))?;
+            let p = catalog::add_package(
+                &db,
+                scope,
+                &Runtime::new()?,
+                &trust,
+                &bytes,
+                catalog::Source::Upload,
+            )
+            .await
+            .map_err(|e| anyhow::anyhow!(e.message))?;
             println!(
                 "Added {} {} ({}).",
                 p.app_id,
@@ -196,6 +231,18 @@ pub async fn run(
                 println!("{app_id} {version}  {trust}  {installs} installs{state}");
             }
         }
+        AppAction::Submit {
+            package: path,
+            registry,
+            token_file,
+            notes,
+        } => submit(&path, &registry, &token_file, &notes).await?,
+        AppAction::RegistryBuild {
+            dir,
+            key,
+            name,
+            packages,
+        } => registry_build(&dir, &key, &name, &packages)?,
         AppAction::Block {
             app_id,
             reason,
@@ -209,5 +256,153 @@ pub async fn run(
             println!("{app_id} is blocked for everyone; its tools stop at the next call.");
         }
     }
+    Ok(())
+}
+
+async fn submit(path: &Path, registry: &str, token_file: &Path, notes: &str) -> anyhow::Result<()> {
+    let bytes = std::fs::read(path).with_context(|| format!("cannot read {}", path.display()))?;
+    let pkg = package::read(&bytes)?;
+    if pkg.signer.is_none() {
+        bail!("the package is not signed; build it with `bragnan app package --key`");
+    }
+    pkg.manifest.check_publishable()?;
+    let token = std::fs::read_to_string(token_file)
+        .with_context(|| format!("cannot read {}", token_file.display()))?;
+    let token = token.trim();
+    let base = registry.trim_end_matches('/');
+    let local = ["http://localhost", "http://127.0.0.1", "http://[::1]"]
+        .iter()
+        .any(|p| base.starts_with(p));
+    if !base.starts_with("https://") && !local {
+        bail!("the registry must be an https:// address");
+    }
+    let mut url = url::Url::parse(&format!("{base}/api/v1/registry/submissions"))?;
+    url.query_pairs_mut().append_pair("notes", notes);
+    let res = reqwest::Client::new()
+        .post(url)
+        .bearer_auth(token)
+        .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
+        .body(bytes)
+        .send()
+        .await
+        .context("the registry could not be reached")?;
+    let status = res.status();
+    let body: serde_json::Value = res.json().await.unwrap_or_default();
+    if !status.is_success() {
+        let msg = body["detail"]
+            .as_str()
+            .or(body["title"].as_str())
+            .unwrap_or("refused");
+        bail!("the registry refused the submission ({status}): {msg}");
+    }
+    println!(
+        "{} {}: {}",
+        pkg.manifest.id,
+        pkg.manifest.version,
+        body["status"].as_str().unwrap_or("submitted")
+    );
+    for c in body["checks"].as_array().into_iter().flatten() {
+        println!(
+            "  [{}] {}: {}",
+            c["status"].as_str().unwrap_or_default(),
+            c["code"].as_str().unwrap_or_default(),
+            c["detail"].as_str().unwrap_or_default()
+        );
+    }
+    if let Some(reason) = body["reason"].as_str() {
+        println!("{reason}");
+    }
+    Ok(())
+}
+
+fn registry_build(dir: &Path, key: &Path, name: &str, add: &[PathBuf]) -> anyhow::Result<()> {
+    use bragnan_apps::registry;
+    let key = std::fs::read_to_string(key).with_context(|| format!("cannot read {}", key.display()))?;
+    let packages_dir = dir.join("packages");
+    std::fs::create_dir_all(&packages_dir)?;
+    let runtime = Runtime::new()?;
+    let check = |bytes: &[u8]| -> anyhow::Result<package::Package> {
+        let pkg = package::read(bytes)?;
+        if pkg.signer.is_none() {
+            bail!("{} {} is not signed", pkg.manifest.id, pkg.manifest.version);
+        }
+        pkg.manifest.check_publishable()?;
+        if pkg.manifest.module.is_some() {
+            runtime.load(&pkg)?;
+        }
+        Ok(pkg)
+    };
+    for path in add {
+        let bytes = std::fs::read(path).with_context(|| format!("cannot read {}", path.display()))?;
+        let pkg = check(&bytes).with_context(|| format!("{} cannot be published", path.display()))?;
+        let target = dir.join(registry::package_path(&pkg.checksum));
+        std::fs::write(&target, &bytes).with_context(|| format!("cannot write {}", target.display()))?;
+        println!("Added {} {}", pkg.manifest.id, pkg.manifest.version);
+    }
+    // The previous index keeps publication dates and gives the next serial. It is our own file,
+    // but it is still verified so a tampered folder is noticed.
+    let public = registry::public_key(&key)?;
+    let previous = match (
+        std::fs::read(dir.join(registry::INDEX_FILE)),
+        std::fs::read(dir.join(registry::SIGNATURE_FILE)),
+    ) {
+        (Ok(body), Ok(sig)) => Some(
+            registry::verify(&body, &sig, &public, None)
+                .map_err(|e| anyhow::anyhow!("the existing index does not verify with this key: {e}"))?,
+        ),
+        _ => None,
+    };
+    let now = time::OffsetDateTime::now_utc()
+        .replace_nanosecond(0)?
+        .format(&time::format_description::well_known::Rfc3339)?;
+    let mut entries = Vec::new();
+    let mut files: Vec<_> = std::fs::read_dir(&packages_dir)?.filter_map(Result::ok).collect();
+    files.sort_by_key(|e| e.file_name());
+    for f in files {
+        let fname = f.file_name().to_string_lossy().to_string();
+        if !fname.ends_with(".bragnan") {
+            continue;
+        }
+        let bytes = std::fs::read(f.path())?;
+        let pkg = check(&bytes).with_context(|| format!("packages/{fname} cannot be published"))?;
+        if fname != format!("{}.bragnan", pkg.checksum) {
+            bail!(
+                "packages/{fname} must be named after its checksum ({}.bragnan)",
+                pkg.checksum
+            );
+        }
+        let published_at = previous
+            .as_ref()
+            .and_then(|i| registry::find(i, &pkg.checksum))
+            .map(|(_, v)| v.published_at.clone())
+            .unwrap_or_else(|| now.clone());
+        let signer = pkg.signer.clone().unwrap_or_default();
+        entries.push((pkg, bytes.len() as u64, signer, published_at));
+    }
+    let mut ids = std::collections::BTreeMap::new();
+    for (pkg, _, signer, _) in &entries {
+        if let Some(other) = ids.insert(pkg.manifest.id.clone(), signer.clone())
+            && other != *signer
+        {
+            bail!("{} is signed by two different publisher keys", pkg.manifest.id);
+        }
+    }
+    let serial = previous.as_ref().map_or(1, |i| i.serial + 1);
+    let published = entries
+        .iter()
+        .map(|(pkg, size, signer, at)| registry::Published {
+            manifest: &pkg.manifest,
+            entry: registry::version_entry(&pkg.manifest, &pkg.checksum, signer, *size, at),
+        })
+        .collect();
+    let index = registry::build_index(name, serial, &now, published);
+    let (body, sig) = registry::sign(&index, &key)?;
+    std::fs::write(dir.join(registry::INDEX_FILE), body)?;
+    std::fs::write(dir.join(registry::SIGNATURE_FILE), sig)?;
+    println!(
+        "Index {serial}: {} app(s), {} version(s).\nInstances read it with BRAGNAN_APP_REGISTRIES=<URL of this folder>/|{public}",
+        index.apps.len(),
+        entries.len()
+    );
     Ok(())
 }

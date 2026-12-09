@@ -25,6 +25,15 @@ use crate::{
 
 pub const SECRET_PURPOSE: &str = "app.secret";
 
+/// Where a package comes from.
+#[derive(Debug, Clone, Copy)]
+pub enum Source<'a> {
+    /// Uploaded by an administrator (or added with the CLI).
+    Upload,
+    /// Downloaded from a configured registry (its base URL) and checked against its signed index.
+    Registry(&'a str),
+}
+
 /// Trust settings for adding packages.
 #[derive(Debug, Clone, Default)]
 pub struct Trust {
@@ -55,6 +64,8 @@ pub struct PackageInfo {
     pub signer: Option<String>,
     pub trusted: bool,
     pub source: String,
+    /// The registry (base URL) it came from, for `source == "registry"`.
+    pub registry: Option<String>,
     pub size: i64,
     pub added_at: OffsetDateTime,
     /// Why this version may not run, when blocked.
@@ -81,13 +92,14 @@ type PackageRow = (
     Option<String>,
     bool,
     String,
+    Option<String>,
     i64,
     OffsetDateTime,
     Option<String>,
 );
 
 fn package_info(r: PackageRow) -> Result<PackageInfo, Error> {
-    let (checksum, app_id, version, manifest, signer, trusted, source, size, added_at, blocked) = r;
+    let (checksum, app_id, version, manifest, signer, trusted, source, registry, size, added_at, blocked) = r;
     Ok(PackageInfo {
         checksum,
         app_id,
@@ -96,13 +108,14 @@ fn package_info(r: PackageRow) -> Result<PackageInfo, Error> {
         signer,
         trusted,
         source,
+        registry,
         size,
         added_at,
         blocked,
     })
 }
 
-const PACKAGE_COLUMNS: &str = "checksum, app_id, version, manifest, signer, trusted, source, size, added_at, \
+const PACKAGE_COLUMNS: &str = "checksum, app_id, version, manifest, signer, trusted, source, registry, size, added_at, \
      app_block_reason(checksum)";
 
 /// Every package of the catalogue, newest version first per app.
@@ -155,20 +168,26 @@ pub async fn package_bytes(db: &Db, checksum: &str) -> Result<Package, Error> {
 }
 
 /// Adds a package to the catalogue (administrators). Returns the existing entry when the same
-/// content was already added.
+/// content was already added. A package from a configured registry is trusted because that
+/// registry's signed index lists this exact content (the caller checked it).
 pub async fn add_package(
     db: &Db,
     scope: Scope,
     runtime: &Runtime,
     trust: &Trust,
     bytes: &[u8],
-    source: &str,
+    source: Source<'_>,
 ) -> Result<PackageInfo, Error> {
     let pkg = package::read(bytes)?;
-    let trusted = pkg
-        .signer
-        .as_ref()
-        .is_some_and(|k| trust.publisher_keys.contains(k));
+    let (source, registry) = match source {
+        Source::Upload => ("upload", None),
+        Source::Registry(url) => ("registry", Some(url)),
+    };
+    let trusted = registry.is_some()
+        || pkg
+            .signer
+            .as_ref()
+            .is_some_and(|k| trust.publisher_keys.contains(k));
     if !trusted && !trust.allow_unsigned {
         return Err(Error::new(
             ErrorKind::Forbidden,
@@ -218,8 +237,8 @@ pub async fn add_package(
         ));
     }
     sqlx::query(
-        "INSERT INTO app_packages (checksum, app_id, version, manifest, signer, trusted, source, bytes, size, added_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+        "INSERT INTO app_packages (checksum, app_id, version, manifest, signer, trusted, source, registry, bytes, size, added_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
     )
     .bind(&pkg.checksum)
     .bind(&m.id)
@@ -228,6 +247,7 @@ pub async fn add_package(
     .bind(&pkg.signer)
     .bind(trusted)
     .bind(source)
+    .bind(registry)
     .bind(bytes)
     .bind(bytes.len() as i64)
     .bind(scope.user_id)
@@ -242,7 +262,7 @@ pub async fn add_package(
             actor_id: Some(scope.user_id),
             target_type: Some("app_package"),
             target_id: Some(pkg.checksum.clone()),
-            metadata: json!({"app_id": m.id, "version": m.version, "signed": pkg.signer.is_some(), "trusted": trusted}),
+            metadata: json!({"app_id": m.id, "version": m.version, "signed": pkg.signer.is_some(), "trusted": trusted, "registry": registry}),
             ..AuditEntry::new("app.package_added", "success")
         },
     )
@@ -845,7 +865,7 @@ pub async fn unblock(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error> {
 pub async fn runnable(db: &Db, scope: Scope) -> Result<Vec<PackageInfo>, Error> {
     let mut tx = db.scoped(scope).await?;
     let rows: Vec<PackageRow> = sqlx::query_as(
-        "SELECT p.checksum, p.app_id, p.version, p.manifest, p.signer, p.trusted, p.source, p.size, p.added_at,
+        "SELECT p.checksum, p.app_id, p.version, p.manifest, p.signer, p.trusted, p.source, p.registry, p.size, p.added_at,
                 NULL::text
          FROM app_installs i JOIN app_packages p ON p.checksum = i.checksum
          WHERE i.enabled AND app_block_reason(p.checksum) IS NULL

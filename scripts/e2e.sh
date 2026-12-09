@@ -45,8 +45,25 @@ export BRAGNAN_STORAGE_DIR="$LOG_DIR/objects"
 # The example apps are unsigned: allowed on this test instance only.
 export BRAGNAN_APPS_ALLOW_UNSIGNED=true
 APP_PACKAGE=""
+REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
   scripts/build-example-apps.sh >"$LOG_DIR/apps.log" 2>&1 && APP_PACKAGE=/work/examples/apps/dist/habits.bragnan
+  # This instance serves an app registry and reads it too (PL-006): a signed Habits 1.1.0 is
+  # submitted, reviewed, published, then added to the catalogue from the registry.
+  if [ -n "$APP_PACKAGE" ]; then
+    bragnan_cli() { "$(host_cargo)" run -q -p bragnan-cli --bin bragnan -- "$@"; }
+    mkdir -p "$LOG_DIR/keys"
+    bragnan_cli app keygen --out "$LOG_DIR/keys/publisher.key" >/dev/null
+    registry_public="$(bragnan_cli app keygen --out "$LOG_DIR/keys/registry.key" | tail -n 1)"
+    rm -rf "$LOG_DIR/habits-next" && cp -r examples/apps/habits/app "$LOG_DIR/habits-next"
+    node -e 'const f=process.argv[1],m=JSON.parse(require("fs").readFileSync(f));m.version="1.1.0";m.homepage="https://example.org/habits";require("fs").writeFileSync(f,JSON.stringify(m,null,2))' \
+      "$LOG_DIR/habits-next/manifest.json"
+    bragnan_cli app package "$LOG_DIR/habits-next" --key "$LOG_DIR/keys/publisher.key" \
+      --out examples/apps/dist/habits-next.bragnan >>"$LOG_DIR/apps.log"
+    REGISTRY_PACKAGE=/work/examples/apps/dist/habits-next.bragnan
+    export BRAGNAN_REGISTRY_KEY_FILE="$LOG_DIR/keys/registry.key" BRAGNAN_REGISTRY_NAME="E2E apps"
+    export BRAGNAN_APP_REGISTRIES="http://127.0.0.1:$API_PORT/api/v1/registry/|$registry_public"
+  fi
 fi
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
@@ -77,7 +94,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e CI=1 \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
   node node_modules/@playwright/test/cli.js test "$@"

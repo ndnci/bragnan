@@ -125,6 +125,31 @@ pub struct AppsConfig {
     /// Let administrators add packages that are unsigned or signed by an unknown key
     /// (`BRAGNAN_APPS_ALLOW_UNSIGNED`, default off; for developing apps).
     pub allow_unsigned: bool,
+    /// App registries administrators can browse and add packages from (`BRAGNAN_APP_REGISTRIES`:
+    /// comma-separated `<base URL>|<Ed25519 public key in base64>`). None by default: no
+    /// registry is assumed to exist.
+    pub registries: Vec<RegistrySource>,
+    /// This instance serves its own registry (submissions, review, a signed index) when
+    /// `BRAGNAN_REGISTRY_KEY` or `BRAGNAN_REGISTRY_KEY_FILE` holds a signing key.
+    pub registry: Option<RegistryServe>,
+}
+
+/// A registry an instance reads (ADR-0020).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegistrySource {
+    /// Base URL ending with `/`: the index is `<url>index.json`, its signature `<url>index.json.sig`.
+    pub url: String,
+    /// The registry's Ed25519 public key (base64, 32 bytes).
+    pub public_key: String,
+}
+
+/// The registry this instance serves (ADR-0020).
+#[derive(Debug, Clone)]
+pub struct RegistryServe {
+    /// Shown in the index and to people browsing it (`BRAGNAN_REGISTRY_NAME`).
+    pub name: String,
+    /// Ed25519 private key, PKCS#8 in base64, as written by `bragnan app keygen`.
+    pub signing_key: Secret<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -299,7 +324,7 @@ impl Config {
         };
 
         let oidc = oidc_from(&get, mode)?;
-        let apps = apps_from(&get, &storage_dir)?;
+        let apps = apps_from(&get, &storage_dir, mode)?;
 
         Ok(Config {
             mode,
@@ -392,6 +417,7 @@ fn updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<UpdateCo
 fn apps_from(
     get: &impl Fn(&str) -> Option<String>,
     storage_dir: &std::path::Path,
+    mode: Mode,
 ) -> Result<AppsConfig, ConfigError> {
     use base64::Engine as _;
     let data_dir = get("BRAGNAN_APPS_DIR")
@@ -417,10 +443,75 @@ fn apps_from(
         }
         publisher_keys.push(k.to_owned());
     }
+    let mut registries: Vec<RegistrySource> = Vec::new();
+    for entry in get("BRAGNAN_APP_REGISTRIES")
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|e| !e.is_empty())
+    {
+        let invalid = |reason: &str| ConfigError::Invalid {
+            key: "BRAGNAN_APP_REGISTRIES",
+            reason: reason.into(),
+        };
+        let (url, key) = entry
+            .split_once('|')
+            .ok_or_else(|| invalid("expected <base URL>|<public key> entries, separated by commas"))?;
+        let (url, key) = (url.trim(), key.trim());
+        let https = url.starts_with("https://");
+        let local = url.starts_with("http://") && is_loopback_url(url);
+        if !(https || (local && mode != Mode::Production)) || url.contains(['?', '#']) {
+            return Err(invalid("a registry URL must be an https:// base URL"));
+        }
+        let key_ok = base64::engine::general_purpose::STANDARD
+            .decode(key)
+            .is_ok_and(|b| b.len() == 32);
+        if !key_ok {
+            return Err(invalid(
+                "a registry key must be a 32-byte Ed25519 public key in base64",
+            ));
+        }
+        let url = if url.ends_with('/') {
+            url.to_owned()
+        } else {
+            format!("{url}/")
+        };
+        if registries.iter().any(|r| r.url == url) {
+            return Err(invalid("a registry is listed twice"));
+        }
+        registries.push(RegistrySource {
+            url,
+            public_key: key.to_owned(),
+        });
+    }
+    let registry = secret_from(get, "BRAGNAN_REGISTRY_KEY", "BRAGNAN_REGISTRY_KEY_FILE")?
+        .map(|k| k.trim().to_owned())
+        .filter(|k| !k.is_empty())
+        .map(|k| {
+            let ok = base64::engine::general_purpose::STANDARD
+                .decode(&k)
+                .is_ok_and(|b| (40..=128).contains(&b.len()));
+            if !ok {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_REGISTRY_KEY",
+                    reason: "expected a private key written by `bragnan app keygen`".into(),
+                });
+            }
+            Ok(RegistryServe {
+                name: get("BRAGNAN_REGISTRY_NAME")
+                    .map(|v| v.trim().chars().take(80).collect::<String>())
+                    .filter(|v| !v.is_empty())
+                    .unwrap_or_else(|| "Community apps".to_owned()),
+                signing_key: Secret::new(k),
+            })
+        })
+        .transpose()?;
     Ok(AppsConfig {
         data_dir,
         publisher_keys,
         allow_unsigned: parse_or(get, "BRAGNAN_APPS_ALLOW_UNSIGNED", false)?,
+        registries,
+        registry,
     })
 }
 
@@ -571,6 +662,54 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn app_registries_are_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+            ("DATABASE_URL", "postgres://x"),
+        ];
+        let with = |extra: &[(&str, &str)]| cfg(&[&base[..], extra].concat());
+        let none = with(&[]).expect("valid").apps;
+        assert!(none.registries.is_empty() && none.registry.is_none());
+        let key = "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=";
+        let a = with(&[
+            ("BRAGNAN_MODE", "development"),
+            (
+                "BRAGNAN_APP_REGISTRIES",
+                &format!("https://apps.example/reg|{key}, http://127.0.0.1:9/r/|{key}"),
+            ),
+        ])
+        .expect("valid")
+        .apps;
+        assert_eq!(a.registries[0].url, "https://apps.example/reg/");
+        assert_eq!(a.registries[1].url, "http://127.0.0.1:9/r/");
+        for bad in [
+            format!("http://apps.example/|{key}"),
+            format!("https://apps.example/?x=1|{key}"),
+            "https://apps.example/|short".to_owned(),
+            "https://apps.example/".to_owned(),
+            format!("https://a.example/|{key},https://a.example|{key}"),
+        ] {
+            assert!(with(&[("BRAGNAN_APP_REGISTRIES", &bad)]).is_err(), "{bad}");
+        }
+        // Plain http is for a local registry outside production only.
+        assert!(with(&[("BRAGNAN_APP_REGISTRIES", &format!("http://localhost/|{key}"))]).is_err());
+        // Only the shape is checked here; the key itself is parsed when the index is signed.
+        let pkcs8 = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, [7u8; 85]);
+        let pkcs8 = pkcs8.as_str();
+        let r = with(&[
+            ("BRAGNAN_REGISTRY_KEY", pkcs8),
+            ("BRAGNAN_REGISTRY_NAME", "Club apps"),
+        ])
+        .expect("valid")
+        .apps
+        .registry
+        .expect("serving");
+        assert_eq!(r.name, "Club apps");
+        assert!(!format!("{r:?}").contains(pkcs8));
+        assert!(with(&[("BRAGNAN_REGISTRY_KEY", "nope")]).is_err());
     }
 
     #[test]
