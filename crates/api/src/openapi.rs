@@ -39,6 +39,13 @@ use crate::{error, routes};
         routes::apps::remove_package,
         routes::apps::block,
         routes::apps::unblock,
+        routes::skills::list,
+        routes::skills::create,
+        routes::skills::update,
+        routes::skills::set_status,
+        routes::skills::delete,
+        routes::skills::import,
+        routes::skills::export,
         routes::stats::get_stats,
         routes::stats::export_stats,
         routes::api_tokens::create,
@@ -287,6 +294,7 @@ use crate::{error, routes};
         (name = "automations", description = "Scheduled, event and webhook automations, their runs and history"),
         (name = "files", description = "Folders, files and versions, the trash, share links and storage backends"),
         (name = "apps", description = "The app catalogue, installed apps, their secrets and data, and blocks"),
+        (name = "skills", description = "Procedures the agent follows: written, proposed by the agent or imported, reviewed"),
     )
 )]
 pub struct ApiDoc;

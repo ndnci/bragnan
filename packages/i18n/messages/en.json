@@ -2285,6 +2285,64 @@
       "reason": "Reason",
       "reasonHint": "Shown to the people who installed it.",
       "block": "Block"
+    },
+    "tabs": {
+      "apps": "Apps",
+      "skills": "Skills"
     }
+  },
+  "skills": {
+    "title": "Your skills",
+    "intro": "Procedures your agent follows when they fit: written as steps, with no code. They never give it more permissions.",
+    "empty": "No skill yet. Write one, import a SKILL.md file, or ask your agent to remember how you do something.",
+    "new": "New skill",
+    "import": "Import a file",
+    "imported": "{name} imported: review it before your agent can use it.",
+    "reviewTitle": "Waiting for your review",
+    "reviewIntro": "Your agent can use these only after you approve them.",
+    "status": {
+      "review": "To review",
+      "disabled": "Off"
+    },
+    "source": {
+      "user": "Written by you",
+      "agent": "Proposed by your agent",
+      "import": "Imported"
+    },
+    "back": "All skills",
+    "reviewAlertTitle": "Review this skill",
+    "reviewAlertAgent": "Your agent proposed it. Read the steps, change them if needed, then approve it.",
+    "reviewAlertImport": "It comes from a file. Check the steps and where it comes from before approving it.",
+    "approve": "Approve",
+    "approved": "Approved: your agent can use it.",
+    "reject": "Delete",
+    "unknownTools": "It mentions tools this instance does not have: {tools}. Those steps will not work.",
+    "newTitle": "New skill",
+    "editorIntro": "Name it, say when it applies, then write the steps. Never put passwords or keys in a skill.",
+    "fields": {
+      "name": "Name",
+      "nameHint": "lowercase-with-hyphens, e.g. weekly-review",
+      "description": "When to use it",
+      "descriptionHint": "One sentence: your agent reads it to decide.",
+      "tools": "Tools it uses",
+      "toolsHint": "Optional, e.g. list_tasks. Your permissions still apply.",
+      "instructions": "Steps",
+      "instructionsHint": "Markdown. Up to 20,000 characters.",
+      "active": "Active",
+      "activeHint": "When off, your agent does not see it."
+    },
+    "create": "Create",
+    "export": "Export SKILL.md",
+    "delete": "Delete",
+    "originTitle": "Where it comes from",
+    "originSource": "Source",
+    "origin": {
+      "file": "File",
+      "author": "Author",
+      "license": "License",
+      "version": "Version in the file",
+      "url": "Link"
+    },
+    "originVersion": "Revision"
   }
 }

@@ -18,6 +18,7 @@ pub mod passkeys;
 pub mod providers;
 pub mod runs;
 pub mod setup;
+pub mod skills;
 pub mod stats;
 pub mod tasks;
 pub mod two_factor;

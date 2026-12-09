@@ -1439,6 +1439,47 @@ test("apps: add a package, review its permissions, install it and use its interf
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("skills: import a SKILL.md, review where it comes from, approve, edit and export it", async () => {
+  await openMenuItem("Apps");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Skills", { exact: true }).click();
+  await expect(dialog.getByText("No skill yet.", { exact: false })).toBeVisible();
+  const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Import a file" }).click();
+  await (
+    await chooser
+  ).setFiles({
+    name: "weekly.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from(
+      "---\nname: weekly-review\ndescription: Friday review of the week\ntools: [list_tasks, launch_rockets]\nauthor: Ada\n---\n\n1. List open tasks.\n",
+    ),
+  });
+  // Opened for review: nothing is usable before approval.
+  await expect(dialog.getByText("Review this skill")).toBeVisible();
+  await expect(dialog.getByText(/does not have: launch_rockets/)).toBeVisible();
+  await expect(dialog.getByText("weekly.md")).toBeVisible();
+  await dialog.getByRole("button", { name: "Approve" }).click();
+  await expect(dialog.getByText("Review this skill")).toHaveCount(0);
+  await expect(dialog.getByRole("switch", { name: "Active" })).toBeChecked();
+
+  await dialog
+    .getByRole("textbox", { name: "Steps" })
+    .fill("1. List open tasks.\n2. Ask what to carry over.");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByText("Revision")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await dialog.getByRole("link", { name: "Export SKILL.md" }).click();
+  const file = await readFile((await (await download).path())!, "utf8");
+  expect(file).toContain("name: weekly-review");
+  expect(file).toContain("2. Ask what to carry over.");
+
+  await dialog.getByRole("button", { name: "All skills" }).click();
+  await expect(dialog.getByRole("list", { name: "Your skills" })).toContainText("weekly-review");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

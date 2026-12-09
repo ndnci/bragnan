@@ -73,6 +73,17 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/version", post(routes::apps::switch_version))
         .route("/apps/{app_id}/rollback", post(routes::apps::rollback))
         .route("/apps/{app_id}/call", post(routes::apps::call))
+        .route("/skills", get(routes::skills::list).post(routes::skills::create))
+        .route("/skills/import", post(routes::skills::import))
+        .route(
+            "/skills/{id}",
+            axum::routing::put(routes::skills::update).delete(routes::skills::delete),
+        )
+        .route(
+            "/skills/{id}/status",
+            axum::routing::put(routes::skills::set_status),
+        )
+        .route("/skills/{id}/export", get(routes::skills::export))
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),

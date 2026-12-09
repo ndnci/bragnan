@@ -2285,6 +2285,64 @@
       "reason": "Motivo",
       "reasonHint": "Se muestra a quienes la instalaron.",
       "block": "Bloquear"
+    },
+    "tabs": {
+      "apps": "Apps",
+      "skills": "Skills"
     }
+  },
+  "skills": {
+    "title": "Tus skills",
+    "intro": "Procedimientos que tu agente sigue cuando encajan: pasos escritos, sin código. Nunca le dan más permisos.",
+    "empty": "Todavía no hay skills. Escribe uno, importa un archivo SKILL.md o pide a tu agente que recuerde cómo haces algo.",
+    "new": "Nuevo skill",
+    "import": "Importar un archivo",
+    "imported": "{name} importado: revísalo antes de que tu agente pueda usarlo.",
+    "reviewTitle": "Pendientes de tu revisión",
+    "reviewIntro": "Tu agente solo puede usarlos cuando los apruebes.",
+    "status": {
+      "review": "Por revisar",
+      "disabled": "Desactivado"
+    },
+    "source": {
+      "user": "Escrito por ti",
+      "agent": "Propuesto por tu agente",
+      "import": "Importado"
+    },
+    "back": "Todos los skills",
+    "reviewAlertTitle": "Revisa este skill",
+    "reviewAlertAgent": "Lo propuso tu agente. Lee los pasos, cámbialos si hace falta y apruébalo.",
+    "reviewAlertImport": "Viene de un archivo. Comprueba los pasos y su procedencia antes de aprobarlo.",
+    "approve": "Aprobar",
+    "approved": "Aprobado: tu agente puede usarlo.",
+    "reject": "Eliminar",
+    "unknownTools": "Menciona herramientas que esta instancia no tiene: {tools}. Esos pasos no funcionarán.",
+    "newTitle": "Nuevo skill",
+    "editorIntro": "Ponle nombre, di cuándo se aplica y escribe los pasos. Nunca pongas contraseñas ni claves en un skill.",
+    "fields": {
+      "name": "Nombre",
+      "nameHint": "minusculas-con-guiones, p. ej. revision-semanal",
+      "description": "Cuándo usarlo",
+      "descriptionHint": "Una frase: tu agente la lee para decidir.",
+      "tools": "Herramientas que usa",
+      "toolsHint": "Opcional, p. ej. list_tasks. Tus permisos siguen aplicándose.",
+      "instructions": "Pasos",
+      "instructionsHint": "Markdown. Hasta 20.000 caracteres.",
+      "active": "Activo",
+      "activeHint": "Desactivado, tu agente no lo ve."
+    },
+    "create": "Crear",
+    "export": "Exportar SKILL.md",
+    "delete": "Eliminar",
+    "originTitle": "Procedencia",
+    "originSource": "Origen",
+    "origin": {
+      "file": "Archivo",
+      "author": "Autor",
+      "license": "Licencia",
+      "version": "Versión en el archivo",
+      "url": "Enlace"
+    },
+    "originVersion": "Revisión"
   }
 }

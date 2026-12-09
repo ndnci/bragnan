@@ -1,17 +1,39 @@
 "use client";
 
-import { Badge } from "@mantine/core";
+import { Badge, SegmentedControl } from "@mantine/core";
 import { IconPuzzle } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 import { appFileUrl, useApps, type App } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { AppAdmin } from "./apps/AppAdmin";
 import { AppDetails } from "./apps/AppDetails";
+import { SkillsView } from "./apps/SkillsView";
 import { appName, localized } from "./apps/text";
 import { Card, Empty, PanelSkeleton } from "./ui";
 
-/** Apps (W-013): the person's installed apps, the instance catalogue, and its administration. */
+/** Apps and skills: what extends the agent, with code (apps) or without (skills). */
 export default function AppsPanel() {
+  const t = useTranslations("apps");
+  const [view, setView] = useState<"apps" | "skills">("apps");
+  return (
+    <div className="flex flex-col gap-4">
+      <SegmentedControl
+        value={view}
+        onChange={(v) => setView(v as "apps" | "skills")}
+        data={[
+          { value: "apps", label: t("tabs.apps") },
+          { value: "skills", label: t("tabs.skills") },
+        ]}
+        className="self-start"
+      />
+      {view === "apps" ? <Apps /> : <SkillsView />}
+    </div>
+  );
+}
+
+/** Apps (W-013): the person's installed apps, the instance catalogue, and its administration. */
+function Apps() {
   const t = useTranslations("apps");
   const apps = useApps();
   const focus = useUi((s) => s.focusApp);

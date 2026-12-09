@@ -2285,6 +2285,64 @@
       "reason": "Grund",
       "reasonHint": "Wird den Personen angezeigt, die sie installiert haben.",
       "block": "Sperren"
+    },
+    "tabs": {
+      "apps": "Apps",
+      "skills": "Skills"
     }
+  },
+  "skills": {
+    "title": "Deine Skills",
+    "intro": "Abläufe, denen dein Agent folgt, wenn sie passen: Schritte als Text, ohne Code. Sie geben ihm nie mehr Berechtigungen.",
+    "empty": "Noch kein Skill. Schreibe einen, importiere eine SKILL.md-Datei oder bitte deinen Agenten, sich zu merken, wie du etwas machst.",
+    "new": "Neuer Skill",
+    "import": "Datei importieren",
+    "imported": "{name} importiert: prüfe ihn, bevor dein Agent ihn nutzen kann.",
+    "reviewTitle": "Wartet auf deine Prüfung",
+    "reviewIntro": "Dein Agent kann sie erst nach deiner Freigabe nutzen.",
+    "status": {
+      "review": "Zu prüfen",
+      "disabled": "Aus"
+    },
+    "source": {
+      "user": "Von dir geschrieben",
+      "agent": "Von deinem Agenten vorgeschlagen",
+      "import": "Importiert"
+    },
+    "back": "Alle Skills",
+    "reviewAlertTitle": "Diesen Skill prüfen",
+    "reviewAlertAgent": "Dein Agent hat ihn vorgeschlagen. Lies die Schritte, ändere sie bei Bedarf und gib ihn dann frei.",
+    "reviewAlertImport": "Er stammt aus einer Datei. Prüfe die Schritte und die Herkunft, bevor du ihn freigibst.",
+    "approve": "Freigeben",
+    "approved": "Freigegeben: dein Agent kann ihn nutzen.",
+    "reject": "Löschen",
+    "unknownTools": "Er nennt Werkzeuge, die diese Instanz nicht hat: {tools}. Diese Schritte funktionieren nicht.",
+    "newTitle": "Neuer Skill",
+    "editorIntro": "Gib ihm einen Namen, sag, wann er gilt, und schreibe die Schritte. Nie Passwörter oder Schlüssel in einen Skill schreiben.",
+    "fields": {
+      "name": "Name",
+      "nameHint": "kleinbuchstaben-mit-bindestrichen, z. B. wochenrueckblick",
+      "description": "Wann er gilt",
+      "descriptionHint": "Ein Satz: dein Agent liest ihn, um zu entscheiden.",
+      "tools": "Genutzte Werkzeuge",
+      "toolsHint": "Optional, z. B. list_tasks. Deine Berechtigungen gelten weiter.",
+      "instructions": "Schritte",
+      "instructionsHint": "Markdown. Bis zu 20.000 Zeichen.",
+      "active": "Aktiv",
+      "activeHint": "Ausgeschaltet sieht dein Agent ihn nicht."
+    },
+    "create": "Erstellen",
+    "export": "Als SKILL.md exportieren",
+    "delete": "Löschen",
+    "originTitle": "Herkunft",
+    "originSource": "Quelle",
+    "origin": {
+      "file": "Datei",
+      "author": "Autor",
+      "license": "Lizenz",
+      "version": "Version in der Datei",
+      "url": "Link"
+    },
+    "originVersion": "Revision"
   }
 }

@@ -1,0 +1,277 @@
+//! Skills (§14, ADR-0019): the person's procedures for the agent. Written here they are active at
+//! once; imported files and the agent's proposals wait for the person's review.
+
+use axum::{
+    Json,
+    body::Bytes,
+    extract::{Path, Query, State},
+    http::{HeaderValue, StatusCode, header},
+    response::IntoResponse,
+};
+use bragnan_agent::skills::{self, Draft, Skill, Status};
+use bragnan_core::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, audit, db_err};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use time::OffsetDateTime;
+use utoipa::{IntoParams, ToSchema};
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = Skill)]
+pub struct SkillDto {
+    pub id: Uuid,
+    pub name: String,
+    pub description: String,
+    pub instructions: String,
+    pub tools: Vec<String>,
+    /// Tools named by the skill that this instance does not have (shown during review).
+    pub unknown_tools: Vec<String>,
+    /// `user`, `agent` or `import`.
+    pub source: String,
+    /// Provenance: file name, sha256, author, url, license, version (imports); run id (agent).
+    #[schema(value_type = Object)]
+    pub origin: Value,
+    /// `active`, `review` (waiting for the person) or `disabled`.
+    pub status: String,
+    pub version: i32,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub updated_at: OffsetDateTime,
+}
+
+fn dto(s: Skill, known: &[String]) -> SkillDto {
+    SkillDto {
+        unknown_tools: s.tools.iter().filter(|t| !known.contains(t)).cloned().collect(),
+        id: s.id,
+        name: s.name,
+        description: s.description,
+        instructions: s.instructions,
+        tools: s.tools,
+        source: s.source,
+        origin: s.origin,
+        status: s.status.as_str().into(),
+        version: s.version,
+        updated_at: s.updated_at,
+    }
+}
+
+/// Every tool name the person could have: built-in plus their apps' tools.
+async fn known_tools(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+) -> Result<Vec<String>, Error> {
+    let mut names: Vec<String> = state.tools.defs().map(|d| d.name.to_string()).collect();
+    names.extend(
+        bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope())
+            .await?
+            .into_iter()
+            .map(|d| d.name.to_string()),
+    );
+    Ok(names)
+}
+
+#[utoipa::path(get, operation_id = "listSkills", path = "/api/v1/skills", tag = "skills",
+    responses((status = 200, body = [SkillDto]), (status = 401, body = Problem)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<SkillDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = skills::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let known = known_tools(&state, &ctx).await?;
+    Ok(Json(all.into_iter().map(|s| dto(s, &known)).collect()))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = SkillInput)]
+pub struct SkillBody {
+    pub name: String,
+    pub description: String,
+    pub instructions: String,
+    #[serde(default)]
+    pub tools: Vec<String>,
+}
+
+impl From<SkillBody> for Draft {
+    fn from(b: SkillBody) -> Self {
+        Draft {
+            name: b.name,
+            description: b.description,
+            instructions: b.instructions,
+            tools: b.tools,
+        }
+    }
+}
+
+fn no_secrets(text: &str) -> Result<(), Error> {
+    if bragnan_core::redact::looks_like_secret(text) {
+        return Err(Error::field("instructions", "secret"));
+    }
+    Ok(())
+}
+
+#[utoipa::path(post, operation_id = "createSkill", path = "/api/v1/skills", tag = "skills",
+    request_body = SkillBody,
+    responses((status = 201, body = SkillDto), (status = 422, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<SkillBody>,
+) -> ApiResult<(StatusCode, Json<SkillDto>)> {
+    no_secrets(&body.instructions)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = skills::create(&mut tx, ctx.scope(), body.into(), "user", json!({})).await?;
+    tx.commit().await.map_err(db_err)?;
+    let known = known_tools(&state, &ctx).await?;
+    Ok((StatusCode::CREATED, Json(dto(s, &known))))
+}
+
+#[utoipa::path(put, operation_id = "updateSkill", path = "/api/v1/skills/{id}", tag = "skills",
+    params(("id" = Uuid, Path)), request_body = SkillBody,
+    responses((status = 200, body = SkillDto), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<SkillBody>,
+) -> ApiResult<Json<SkillDto>> {
+    no_secrets(&body.instructions)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = skills::update(&mut tx, id, body.into()).await?;
+    tx.commit().await.map_err(db_err)?;
+    let known = known_tools(&state, &ctx).await?;
+    Ok(Json(dto(s, &known)))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SkillStatusBody {
+    /// `active` (approve, or turn back on) or `disabled`.
+    pub status: String,
+}
+
+#[utoipa::path(put, operation_id = "setSkillStatus", path = "/api/v1/skills/{id}/status", tag = "skills",
+    params(("id" = Uuid, Path)), request_body = SkillStatusBody,
+    responses((status = 200, body = SkillDto), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_status(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<SkillStatusBody>,
+) -> ApiResult<Json<SkillDto>> {
+    let status = match body.status.as_str() {
+        "active" => Status::Active,
+        "disabled" => Status::Disabled,
+        _ => return Err(Error::field("status", "invalid").into()),
+    };
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let before = skills::get(&mut tx, id).await?;
+    let s = skills::set_status(&mut tx, id, status).await?;
+    if before.status == Status::Review && status == Status::Active {
+        audit(
+            &mut tx,
+            AuditEntry {
+                tenant_id: Some(scope.tenant_id),
+                actor_type: "user",
+                actor_id: Some(scope.user_id),
+                target_type: Some("skill"),
+                target_id: Some(id.to_string()),
+                metadata: json!({"name": s.name, "source": s.source, "tools": s.tools}),
+                ..AuditEntry::new("skill.approved", "success")
+            },
+        )
+        .await?;
+    }
+    tx.commit().await.map_err(db_err)?;
+    let known = known_tools(&state, &ctx).await?;
+    Ok(Json(dto(s, &known)))
+}
+
+#[utoipa::path(delete, operation_id = "deleteSkill", path = "/api/v1/skills/{id}", tag = "skills",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    skills::delete(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct ImportQuery {
+    /// The file's name, kept as provenance.
+    pub file_name: Option<String>,
+}
+
+/// Imports a `SKILL.md` file. It waits for the person's review before the agent may use it.
+#[utoipa::path(post, operation_id = "importSkill", path = "/api/v1/skills/import", tag = "skills",
+    params(ImportQuery),
+    request_body(content = String, content_type = "text/markdown"),
+    responses((status = 201, body = SkillDto), (status = 409, body = Problem), (status = 413, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn import(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<ImportQuery>,
+    body: Bytes,
+) -> ApiResult<(StatusCode, Json<SkillDto>)> {
+    if body.len() > skills::MAX_FILE_BYTES {
+        return Err(Error::new(ErrorKind::PayloadTooLarge, "A skill file is at most 64 KB.").into());
+    }
+    let text = std::str::from_utf8(&body)
+        .map_err(|_| Error::new(ErrorKind::Validation, "A skill file is UTF-8 text."))?;
+    let mut parsed = skills::parse(text)?;
+    no_secrets(&parsed.draft.instructions)?;
+    if let Some(name) = q.file_name {
+        parsed.origin["file"] = Value::String(name.chars().take(200).collect());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = skills::create(&mut tx, ctx.scope(), parsed.draft, "import", parsed.origin)
+        .await
+        .map_err(|e| match e.fields.first() {
+            Some(f) if f.code == "taken" => Error::new(
+                ErrorKind::Conflict,
+                "You already have a skill with this name: rename or delete it first.",
+            ),
+            _ => e,
+        })?;
+    tx.commit().await.map_err(db_err)?;
+    let known = known_tools(&state, &ctx).await?;
+    Ok((StatusCode::CREATED, Json(dto(s, &known))))
+}
+
+#[utoipa::path(get, operation_id = "exportSkill", path = "/api/v1/skills/{id}/export", tag = "skills",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, description = "The skill as a SKILL.md file", content_type = "text/markdown"),
+              (status = 404, body = Problem)))]
+pub async fn export(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = skills::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let disposition = format!("attachment; filename=\"{}.md\"", s.name);
+    Ok((
+        [
+            (
+                header::CONTENT_TYPE,
+                HeaderValue::from_static("text/markdown; charset=utf-8"),
+            ),
+            (
+                header::CONTENT_DISPOSITION,
+                HeaderValue::from_str(&disposition).map_err(|_| Error::new(ErrorKind::Internal, "name"))?,
+            ),
+        ],
+        skills::export(&s),
+    ))
+}

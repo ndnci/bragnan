@@ -2108,3 +2108,57 @@ export function useUnblockApp() {
 export function appFileUrl(checksum: string, path: string) {
   return `/api/v1/apps/files/${checksum}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
+
+// ---- Skills (PL-006)
+
+export type Skill = Schemas["Skill"];
+export type SkillInput = Schemas["SkillInput"];
+
+const skillsKey = ["skills"] as const;
+
+export function useSkills() {
+  return useQuery({ queryKey: skillsKey, queryFn: () => unwrap(api.GET("/api/v1/skills")) });
+}
+
+function useSkillsMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: skillsKey }) });
+}
+
+export function useCreateSkill() {
+  return useSkillsMutation((body: SkillInput) => unwrap(api.POST("/api/v1/skills", { body })));
+}
+
+export function useUpdateSkill() {
+  return useSkillsMutation((b: { id: string; body: SkillInput }) =>
+    unwrap(api.PUT("/api/v1/skills/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useSetSkillStatus() {
+  return useSkillsMutation((b: { id: string; status: "active" | "disabled" }) =>
+    unwrap(
+      api.PUT("/api/v1/skills/{id}/status", { params: { path: { id: b.id } }, body: { status: b.status } }),
+    ),
+  );
+}
+
+export function useDeleteSkill() {
+  return useSkillsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/skills/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** Imports a SKILL.md file; it waits for review. */
+export function useImportSkill() {
+  return useSkillsMutation(async (file: File) =>
+    unwrap(
+      api.POST("/api/v1/skills/import", {
+        params: { query: { file_name: file.name } },
+        body: (await file.text()) as never,
+        bodySerializer: (b: unknown) => b as BodyInit,
+        headers: { "content-type": "text/markdown" },
+      }),
+    ),
+  );
+}

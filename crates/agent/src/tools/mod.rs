@@ -15,6 +15,7 @@ pub mod automations;
 pub mod builtin;
 pub mod credentials;
 pub mod memory;
+pub mod skills;
 pub mod tasks;
 
 use std::collections::BTreeMap;
@@ -220,6 +221,7 @@ impl Registry {
             .chain(tasks::all())
             .chain(automations::all())
             .chain(credentials::all())
+            .chain(skills::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -291,6 +293,7 @@ mod tests {
                 + tasks::all().len()
                 + automations::all().len()
                 + credentials::all().len()
+                + skills::all().len()
         );
     }
 

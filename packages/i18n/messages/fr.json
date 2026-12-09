@@ -2285,6 +2285,64 @@
       "reason": "Raison",
       "reasonHint": "Affichée aux personnes qui l’ont installée.",
       "block": "Bloquer"
+    },
+    "tabs": {
+      "apps": "Apps",
+      "skills": "Skills"
     }
+  },
+  "skills": {
+    "title": "Vos skills",
+    "intro": "Des procédures que votre agent suit quand elles s’appliquent : des étapes écrites, sans code. Elles ne lui donnent jamais plus de permissions.",
+    "empty": "Aucun skill pour l’instant. Écrivez-en un, importez un fichier SKILL.md, ou demandez à votre agent de retenir comment vous faites quelque chose.",
+    "new": "Nouveau skill",
+    "import": "Importer un fichier",
+    "imported": "{name} importé : vérifiez-le avant que votre agent puisse l’utiliser.",
+    "reviewTitle": "À vérifier",
+    "reviewIntro": "Votre agent ne peut les utiliser qu’après votre approbation.",
+    "status": {
+      "review": "À vérifier",
+      "disabled": "Désactivé"
+    },
+    "source": {
+      "user": "Écrit par vous",
+      "agent": "Proposé par votre agent",
+      "import": "Importé"
+    },
+    "back": "Tous les skills",
+    "reviewAlertTitle": "Vérifiez ce skill",
+    "reviewAlertAgent": "Votre agent l’a proposé. Lisez les étapes, modifiez-les si besoin, puis approuvez-le.",
+    "reviewAlertImport": "Il vient d’un fichier. Vérifiez les étapes et sa provenance avant de l’approuver.",
+    "approve": "Approuver",
+    "approved": "Approuvé : votre agent peut l’utiliser.",
+    "reject": "Supprimer",
+    "unknownTools": "Il mentionne des outils absents de cette instance : {tools}. Ces étapes ne fonctionneront pas.",
+    "newTitle": "Nouveau skill",
+    "editorIntro": "Nommez-le, dites quand il s’applique, puis écrivez les étapes. Ne mettez jamais de mot de passe ni de clé dans un skill.",
+    "fields": {
+      "name": "Nom",
+      "nameHint": "en-minuscules-avec-tirets, ex. revue-hebdo",
+      "description": "Quand l’utiliser",
+      "descriptionHint": "Une phrase : votre agent la lit pour décider.",
+      "tools": "Outils utilisés",
+      "toolsHint": "Facultatif, ex. list_tasks. Vos permissions s’appliquent toujours.",
+      "instructions": "Étapes",
+      "instructionsHint": "Markdown. Jusqu’à 20 000 caractères.",
+      "active": "Actif",
+      "activeHint": "Désactivé, votre agent ne le voit pas."
+    },
+    "create": "Créer",
+    "export": "Exporter en SKILL.md",
+    "delete": "Supprimer",
+    "originTitle": "Provenance",
+    "originSource": "Source",
+    "origin": {
+      "file": "Fichier",
+      "author": "Auteur",
+      "license": "Licence",
+      "version": "Version du fichier",
+      "url": "Lien"
+    },
+    "originVersion": "Révision"
   }
 }
