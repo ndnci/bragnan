@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::{
-    auth::{ClientMeta, limit_key, session_cookies},
+    auth::{Authed, ClientMeta, limit_key, session_cookies},
     error::{ApiResult, Problem},
     routes::me::MeDto,
     state::AppState,
@@ -87,4 +87,64 @@ pub async fn bootstrap(
     .await?;
     tracing::info!(user = %out.user_id, "instance bootstrapped");
     Ok((StatusCode::CREATED, jar, Json(me.into())))
+}
+
+/// How well this server could run models locally, for the setup assistant's recommendation.
+#[derive(Serialize, ToSchema)]
+pub struct HardwareDto {
+    /// `comfortable` (mid-size models), `small` (small models, slowly without a GPU) or `unlikely`.
+    pub local_models: String,
+    /// The machine's memory in MiB; administrators only.
+    pub memory_total_mb: Option<u64>,
+    /// Processor threads; administrators only.
+    pub cpu_threads: Option<usize>,
+}
+
+/// Memory needed to run small (about 8 billion parameters, quantized) and mid-size models.
+const SMALL_MODELS_MB: u64 = 15 * 1024;
+const MID_MODELS_MB: u64 = 30 * 1024;
+
+/// What local models this much memory allows.
+pub fn local_models(memory_total_mb: u64) -> &'static str {
+    if memory_total_mb >= MID_MODELS_MB {
+        "comfortable"
+    } else if memory_total_mb >= SMALL_MODELS_MB {
+        "small"
+    } else {
+        "unlikely"
+    }
+}
+
+/// The machine's memory, not the container's limit: a local model server runs beside Bragnan.
+#[utoipa::path(get, path = "/api/v1/setup/hardware", tag = "setup",
+    responses((status = 200, body = HardwareDto), (status = 401, body = Problem)))]
+pub async fn hardware(Authed(ctx): Authed) -> Json<HardwareDto> {
+    let (memory, threads) = tokio::task::spawn_blocking(|| {
+        let threads = std::thread::available_parallelism().map_or(1, usize::from);
+        let memory = sysinfo::System::new().map_or(0, |mut sys| {
+            sys.refresh_memory();
+            sys.total_memory() / (1024 * 1024)
+        });
+        (memory, threads)
+    })
+    .await
+    .unwrap_or((0, 1));
+    let admin = ctx.is_instance_admin;
+    Json(HardwareDto {
+        local_models: local_models(memory).into(),
+        memory_total_mb: admin.then_some(memory),
+        cpu_threads: admin.then_some(threads),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::local_models;
+
+    #[test]
+    fn memory_decides_which_local_models_fit() {
+        assert_eq!(local_models(8 * 1024), "unlikely");
+        assert_eq!(local_models(16 * 1024), "small");
+        assert_eq!(local_models(64 * 1024), "comfortable");
+    }
 }

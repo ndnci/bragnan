@@ -33,7 +33,8 @@
       "offline": "Hors ligne — reconnexion",
       "error": "Un problème est survenu",
       "success": "Terminé"
-    }
+    },
+    "approvals": "{count, plural, one {# action attend votre réponse} other {# actions attendent votre réponse}}"
   },
   "menu": {
     "open": "Ouvrir le menu",
@@ -2785,6 +2786,42 @@
       "needs_reconnect": "Le service n'accepte plus cette connexion. Reconnectez-vous.",
       "auth_failed": "Connecté, mais le serveur de messagerie a refusé l'accès. Vérifiez qu'IMAP est activé pour ce compte.",
       "tls": "Connecté, mais la connexion sécurisée au serveur de messagerie a échoué."
+    }
+  },
+  "onboarding": {
+    "title": "Configurer votre assistant",
+    "intro": "Quelques choix pour commencer. Tout reste modifiable dans les Paramètres, et rien ne vous abonne à un service payant.",
+    "mode": {
+      "label": "Mode de configuration",
+      "simple": "Simple",
+      "advanced": "Avancé",
+      "hint": {
+        "simple": "L'essentiel, avec un choix de modèles recommandé.",
+        "advanced": "Aussi la mémoire, les limites, les permissions, les intégrations, le stockage et le réseau."
+      }
+    },
+    "progress": "Étape {at} sur {total}",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "later": "Plus tard",
+    "reopen": "Vous pouvez rouvrir cet assistant depuis Paramètres, Agent.",
+    "open": "Lancer l'assistant de configuration",
+    "recommend": {
+      "comfortable": {
+        "title": "Des modèles locaux tiennent sur ce serveur",
+        "body": "Avec Ollama sur cette machine, des modèles de taille moyenne tournent en privé, sans coût à l'usage. Un service hébergé reste plus rapide et plus capable pour les tâches difficiles : vous pouvez ajouter les deux et choisir qui fait quoi en mode Avancé."
+      },
+      "small": {
+        "title": "De petits modèles locaux tiennent sur ce serveur",
+        "body": "Ollama sur cette machine peut faire tourner de petits modèles en privé, sans coût à l'usage, lentement sans carte graphique. Pour un usage quotidien, un service hébergé (une clé d'API, payée à l'usage chez le fournisseur) donne de meilleures réponses."
+      },
+      "unlikely": {
+        "title": "Un service hébergé est recommandé",
+        "body": "Ce serveur a trop peu de mémoire pour des modèles locaux. Ajoutez un service hébergé avec une clé d'API (payée à l'usage chez le fournisseur), ou un serveur de modèles sur une autre machine."
+      },
+      "machine": "Ce serveur : {memory} Go de mémoire, {threads} fils d'exécution.",
+      "cost": "Ajouter un fournisseur liste seulement ses modèles, sans aucun coût. Rien n'est facturé tant que votre assistant n'utilise pas un modèle payant."
     }
   }
 }

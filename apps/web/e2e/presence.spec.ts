@@ -55,10 +55,41 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
   expect(again).not.toBe(csp);
 });
 
+test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
+  const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
+  await expect(wizard).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
+  await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 5 · Agent" })).toBeVisible();
+  await expect(wizard.getByRole("textbox", { name: "Agent name" })).toHaveValue("Nova");
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 5 · Models" })).toBeVisible();
+  // The recommendation comes from this server's memory, shown to administrators.
+  await expect(
+    wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
+  ).toContainText(/This server: \d+ GB of memory, \d+ processor threads\./);
+  await page.screenshot({ path: "e2e/.results/setup-assistant.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  // Advanced mode adds memory, limits, permissions, integrations, storage and network; the step stays.
+  await wizard.getByText("Advanced", { exact: true }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 14 · Models" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 14 · Memory search" })).toBeVisible();
+  await wizard.getByText("Simple", { exact: true }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
+  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 5 · Security" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Finish" }).click();
+  await expect(wizard).toHaveCount(0);
+});
+
 test("presence screen: sphere, status, composer, guide", async () => {
   await expect(page.getByRole("status").filter({ hasText: "Here when you need me" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Message your agent" })).toBeVisible();
-  // The guide starts on first visit and opens the orbital menu.
+  // The guide starts once the setup assistant closes and opens the orbital menu.
   await expect(page.getByRole("dialog", { name: "Meet your agent" })).toBeVisible();
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Next" }).click();
@@ -140,12 +171,21 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(card).toContainText("Allow: Change the agent's name?");
   await expect(card).toContainText('"name":"Vega"');
   await expect(page.getByText("Waiting for your confirmation")).toBeVisible();
+  // The sphere shows what waits for an answer; its badge opens the inbox, where it can be answered too.
+  const badge = page.getByRole("button", { name: "1 action waiting for your answer" });
+  await expect(badge).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/approval.png" });
+  await badge.click();
+  const waiting = page.getByRole("list", { name: "Waiting for your answer" });
+  await expect(waiting).toContainText("Allow: Change the agent's name?");
+  await page.keyboard.press("Escape");
+  await expect(waiting).toHaveCount(0);
   await card.getByText("Always", { exact: true }).click();
   await expect(card.getByRole("radio", { name: "Always" })).toBeChecked();
   await card.getByRole("button", { name: "Allow" }).click();
   await expect(card).toHaveCount(0);
+  await expect(badge).toHaveCount(0);
   const steps = page.getByTestId("run-steps");
   await expect(steps).toContainText("Renamed the agent to Vega.", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
@@ -1311,6 +1351,13 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await other.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
   await other.screenshot({ path: "e2e/.results/invite.png" });
   await other.getByRole("button", { name: "Create my account" }).click();
+  // A member gets the setup assistant too, without the instance's sections; it can wait.
+  const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
+  await wizard.getByText("Advanced", { exact: true }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 11 · Profile" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Later" }).click();
+  await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
   await other.context().close();
 

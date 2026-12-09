@@ -79,6 +79,12 @@ interface UiState {
   setMemoryQuery: (q: null) => void;
   openSubmission: (id: string) => void;
   setFocusSubmission: (id: string | null) => void;
+  /** The notification inbox in the header (opened from the sphere's approval badge too). */
+  inboxOpen: boolean;
+  setInboxOpen: (open: boolean) => void;
+  /** The setup assistant (first visit, or reopened from Settings → Agent). */
+  onboardingOpen: boolean;
+  setOnboardingOpen: (open: boolean) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -96,6 +102,8 @@ export const useUi = create<UiState>((set) => ({
   focusSubmission: null,
   focusRequest: null,
   memoryQuery: null,
+  inboxOpen: false,
+  onboardingOpen: false,
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   // Opened from the menu: no focused person or preselected tab.
@@ -138,6 +146,8 @@ export const useUi = create<UiState>((set) => ({
   openMemorySearch: (memoryQuery) =>
     set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
+  setInboxOpen: (inboxOpen) => set({ inboxOpen }),
+  setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */

@@ -17,6 +17,7 @@ use crate::{error, routes};
         routes::health::readiness,
         routes::setup::status,
         routes::setup::bootstrap,
+        routes::setup::hardware,
         routes::auth::login,
         routes::auth::second_factor,
         routes::auth::refresh,

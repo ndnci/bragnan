@@ -33,7 +33,8 @@
       "offline": "Offline — riconnessione",
       "error": "Qualcosa è andato storto",
       "success": "Fatto"
-    }
+    },
+    "approvals": "{count, plural, one {# azione attende la tua risposta} other {# azioni attendono la tua risposta}}"
   },
   "menu": {
     "open": "Apri il menu",
@@ -2785,6 +2786,42 @@
       "needs_reconnect": "Il servizio non accetta più questo collegamento. Accedi di nuovo.",
       "auth_failed": "Accesso effettuato, ma il server di posta ha rifiutato l'accesso. Verifica che IMAP sia attivo per questo account.",
       "tls": "Accesso effettuato, ma la connessione sicura al server di posta non è riuscita."
+    }
+  },
+  "onboarding": {
+    "title": "Configura il tuo assistente",
+    "intro": "Poche scelte per iniziare. Tutto resta modificabile nelle Impostazioni e nulla ti abbona a un servizio a pagamento.",
+    "mode": {
+      "label": "Modalità di configurazione",
+      "simple": "Semplice",
+      "advanced": "Avanzata",
+      "hint": {
+        "simple": "L'essenziale, con una scelta di modelli consigliata.",
+        "advanced": "Anche memoria, limiti, permessi, integrazioni, archiviazione e rete."
+      }
+    },
+    "progress": "Passo {at} di {total}",
+    "back": "Indietro",
+    "next": "Avanti",
+    "finish": "Fine",
+    "later": "Più tardi",
+    "reopen": "Puoi riaprire questo assistente da Impostazioni, Agente.",
+    "open": "Avvia l'assistente di configurazione",
+    "recommend": {
+      "comfortable": {
+        "title": "I modelli locali stanno su questo server",
+        "body": "Con Ollama su questa macchina, i modelli di media dimensione funzionano in privato senza costi per uso. Un servizio ospitato resta più veloce e capace per i compiti difficili: puoi aggiungerli entrambi e scegliere chi fa cosa nella modalità Avanzata."
+      },
+      "small": {
+        "title": "Piccoli modelli locali stanno su questo server",
+        "body": "Ollama su questa macchina può eseguire piccoli modelli in privato senza costi per uso, lentamente senza scheda grafica. Per l'uso quotidiano, un servizio ospitato (una chiave API, pagata a consumo al fornitore) dà risposte migliori."
+      },
+      "unlikely": {
+        "title": "Si consiglia un servizio ospitato",
+        "body": "Questo server ha troppa poca memoria per i modelli locali. Aggiungi un servizio ospitato con una chiave API (pagata a consumo al fornitore) o un server di modelli su un'altra macchina."
+      },
+      "machine": "Questo server: {memory} GB di memoria, {threads} thread del processore.",
+      "cost": "Aggiungere un fornitore ne elenca solo i modelli, senza alcun costo. Nulla viene addebitato finché il tuo assistente non usa un modello a pagamento."
     }
   }
 }

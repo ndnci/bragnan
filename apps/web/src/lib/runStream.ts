@@ -1,6 +1,8 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
 
 export type RunPhase =
@@ -130,6 +132,7 @@ export function useRunStream(runId: string): RunView {
     routing: null,
   });
   const setPresence = useUi((s) => s.setPresence);
+  const qc = useQueryClient();
 
   useEffect(() => {
     const source = new EventSource(`/api/v1/runs/${runId}/events/stream`, { withCredentials: true });
@@ -230,10 +233,13 @@ export function useRunStream(runId: string): RunView {
         status: "pending",
       };
       setPresence("waitingConfirmation");
+      // The sphere's badge and the inbox count pending approvals.
+      void qc.invalidateQueries({ queryKey: inboxKeys.count });
       setView((v) => (v.approvals.some((x) => x.id === a.id) ? v : { ...v, approvals: [...v.approvals, a] }));
     });
     source.addEventListener("approval.resolved", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as { approval_id?: string; status?: string };
+      void qc.invalidateQueries({ queryKey: inboxKeys.count });
       setView((v) => ({
         ...v,
         approvals: v.approvals.map((a) =>
@@ -384,7 +390,7 @@ export function useRunStream(runId: string): RunView {
       source.close();
       if (settle) clearTimeout(settle);
     };
-  }, [runId, setPresence]);
+  }, [runId, setPresence, qc]);
 
   return view;
 }

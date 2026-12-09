@@ -195,6 +195,7 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
+        .route("/setup/hardware", get(routes::setup::hardware))
         .route("/me/two-factor", get(routes::two_factor::get_status))
         .route("/me/two-factor/setup", post(routes::two_factor::setup))
         .route("/me/two-factor/confirm", post(routes::two_factor::confirm))

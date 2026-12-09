@@ -33,7 +33,8 @@
       "offline": "Offline — reconnecting",
       "error": "Something went wrong",
       "success": "Done"
-    }
+    },
+    "approvals": "{count, plural, one {# action waiting for your answer} other {# actions waiting for your answer}}"
   },
   "menu": {
     "open": "Open menu",
@@ -2785,6 +2786,42 @@
       "needs_reconnect": "The service no longer accepts this connection. Sign in again.",
       "auth_failed": "Signed in, but the mail server refused the access. Check that IMAP is turned on for this account.",
       "tls": "Signed in, but a secure connection to the mail server failed."
+    }
+  },
+  "onboarding": {
+    "title": "Set up your assistant",
+    "intro": "A few choices to get started. Everything here stays editable in Settings, and nothing subscribes you to a paid service.",
+    "mode": {
+      "label": "Setup mode",
+      "simple": "Simple",
+      "advanced": "Advanced",
+      "hint": {
+        "simple": "The essentials, with a recommended choice for models.",
+        "advanced": "Also memory, limits, permissions, integrations, storage and network."
+      }
+    },
+    "progress": "Step {at} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "later": "Later",
+    "reopen": "You can open this assistant again from Settings, Agent.",
+    "open": "Run the setup assistant",
+    "recommend": {
+      "comfortable": {
+        "title": "Local models fit on this server",
+        "body": "With Ollama on this machine, mid-size models run privately with no cost per use. A hosted service is still faster and more capable for hard tasks: you can add both and choose which handles what in Advanced mode."
+      },
+      "small": {
+        "title": "Small local models fit on this server",
+        "body": "Ollama on this machine can run small models privately with no cost per use, slowly without a graphics card. For everyday use, a hosted service (an API key, paid per use at the provider) gives better answers."
+      },
+      "unlikely": {
+        "title": "A hosted service is recommended",
+        "body": "This server has too little memory for local models. Add a hosted service with an API key (paid per use at the provider), or a model server running on another machine."
+      },
+      "machine": "This server: {memory} GB of memory, {threads} processor threads.",
+      "cost": "Adding a provider only lists its models, which costs nothing. Nothing is charged until your assistant uses a paid model."
     }
   }
 }

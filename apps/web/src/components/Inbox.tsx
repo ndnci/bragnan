@@ -4,7 +4,6 @@ import { ActionIcon, Badge, Button, Indicator, Popover, Tooltip } from "@mantine
 import { IconBell, IconChecks, IconShieldQuestion, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { ListSkeleton } from "./panels/ui";
-import { useState } from "react";
 import {
   useDecideApproval,
   useDeleteNotification,
@@ -19,7 +18,8 @@ import { openSubject, useUi } from "@/lib/store";
 export function Inbox() {
   const t = useTranslations("inbox");
   const format = useFormatter();
-  const [open, setOpen] = useState(false);
+  const open = useUi((s) => s.inboxOpen);
+  const setOpen = useUi((s) => s.setInboxOpen);
   const count = useInboxCount();
   const inbox = useInbox(open);
   const markRead = useMarkRead();
@@ -28,7 +28,17 @@ export function Inbox() {
   const label = unread > 0 ? t("labelCount", { count: unread }) : t("label");
 
   return (
-    <Popover opened={open} onChange={setOpen} width={360} position="bottom-end" shadow="md" radius="lg">
+    <Popover
+      opened={open}
+      onChange={setOpen}
+      width={360}
+      position="bottom-end"
+      shadow="md"
+      radius="lg"
+      // Opened from the sphere's badge too: focus moves in, so Escape closes it from the keyboard.
+      trapFocus
+      returnFocus
+    >
       <Popover.Target>
         <Tooltip label={label} disabled={open}>
           <Indicator
@@ -44,7 +54,7 @@ export function Inbox() {
               radius={13}
               aria-label={label}
               aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen(!open)}
             >
               <IconBell size={20} stroke={1.6} />
             </ActionIcon>

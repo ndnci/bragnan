@@ -10570,6 +10570,35 @@
         }
       }
     },
+    "/api/v1/setup/hardware": {
+      "get": {
+        "tags": [
+          "setup"
+        ],
+        "summary": "The machine's memory, not the container's limit: a local model server runs beside Bragnan.",
+        "operationId": "hardware",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setup/status": {
       "get": {
         "tags": [
@@ -17403,6 +17432,36 @@
           "halted": {
             "type": "boolean",
             "description": "True stops the agent at once (and every active request); false turns it back on."
+          }
+        }
+      },
+      "HardwareDto": {
+        "type": "object",
+        "description": "How well this server could run models locally, for the setup assistant's recommendation.",
+        "required": [
+          "local_models"
+        ],
+        "properties": {
+          "cpu_threads": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Processor threads; administrators only.",
+            "minimum": 0
+          },
+          "local_models": {
+            "type": "string",
+            "description": "`comfortable` (mid-size models), `small` (small models, slowly without a GPU) or `unlikely`."
+          },
+          "memory_total_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The machine's memory in MiB; administrators only.",
+            "minimum": 0
           }
         }
       },

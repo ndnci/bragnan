@@ -33,7 +33,8 @@ import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { PanelSkeleton } from "./ui";
 
-const sections: Record<string, React.ComponentType> = {
+/** Every section by id; the setup assistant shows them step by step. */
+export const sections: Record<string, React.ComponentType> = {
   general: General,
   security: Security,
   sessions: Sessions,
@@ -233,6 +234,8 @@ function AgentForm({ initialName }: { initialName: string }) {
   const update = useUpdateMe();
   const setGuideStep = useUi((s) => s.setGuideStep);
   const closePanel = useUi((s) => s.closePanel);
+  const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
+  const onboarding = useUi((s) => s.onboardingOpen);
   const [name, setName] = useState(initialName);
   const errs = fieldErrors(update.error, t);
   return (
@@ -269,15 +272,29 @@ function AgentForm({ initialName }: { initialName: string }) {
         >
           {t("common.save")}
         </Button>
-        <Button
-          variant="default"
-          onClick={() => {
-            closePanel();
-            setGuideStep(0);
-          }}
-        >
-          {t("settings.replayGuide")}
-        </Button>
+        {/* Not from inside the assistant itself, where this section is a step. */}
+        {!onboarding && (
+          <Button
+            variant="default"
+            onClick={() => {
+              closePanel();
+              setGuideStep(0);
+            }}
+          >
+            {t("settings.replayGuide")}
+          </Button>
+        )}
+        {!onboarding && (
+          <Button
+            variant="default"
+            onClick={() => {
+              closePanel();
+              setOnboardingOpen(true);
+            }}
+          >
+            {t("onboarding.open")}
+          </Button>
+        )}
       </div>
     </section>
   );

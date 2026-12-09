@@ -1,9 +1,10 @@
 "use client";
 
-import { Loader, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
+import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -11,6 +12,7 @@ import {
   uploadFile,
   useAgentReady,
   useCancelRun,
+  useInboxCount,
   useMe,
   useSetupStatus,
   useStartRun,
@@ -27,6 +29,9 @@ import { PanelHost } from "./panels/PanelHost";
 import { RadialMenu } from "./RadialMenu";
 import { RunResult } from "./RunResult";
 import { Sphere } from "./sphere/Sphere";
+
+// Loaded on a first visit, or when reopened from Settings.
+const Onboarding = dynamic(() => import("./Onboarding"));
 
 const dotColor: Record<string, string> = {
   waitingConfirmation: "var(--warn)",
@@ -46,7 +51,12 @@ export function Presence() {
   const setPresence = useUi((s) => s.setPresence);
   const menuOpen = useUi((s) => s.menuOpen);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
-  const setGuideStep = useUi((s) => s.setGuideStep);
+  const setInboxOpen = useUi((s) => s.setInboxOpen);
+  const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
+  const onboardingOpen = useUi((s) => s.onboardingOpen);
+  const offered = useRef(false);
+  const inboxCount = useInboxCount();
+  const waiting = inboxCount.data?.pending_approvals ?? 0;
   const { setColorScheme } = useMantineColorScheme();
   const scheme = useComputedColorScheme("dark");
   const { ref: area, width } = useElementSize();
@@ -138,14 +148,12 @@ export function Presence() {
       setLocaleCookie(user.locale);
       router.refresh();
     }
-    let seen = false;
-    try {
-      seen = localStorage.getItem("bragnan.guide.done") === "1";
-    } catch {
-      seen = false;
+    // First visit: the setup assistant, then the guide (started when the assistant closes).
+    if (!user.onboarding_done && !offered.current) {
+      offered.current = true;
+      setOnboardingOpen(true);
     }
-    if (!seen && !user.onboarding_done) setGuideStep(0);
-  }, [me.data, locale, router, setColorScheme, setGuideStep]);
+  }, [me.data, locale, router, setColorScheme, setOnboardingOpen]);
 
   // Back from linking an account at the sign-in provider (the outcome is in the URL fragment).
   useEffect(() => {
@@ -235,17 +243,36 @@ export function Presence() {
               : "-mt-4 w-[min(510px,92vw)] max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
           }`}
         >
-          <button
-            ref={orbButton}
-            type="button"
-            aria-label={menuOpen ? t("menu.close") : t("menu.open")}
-            aria-expanded={menuOpen}
-            aria-haspopup="menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="relative z-[2] grid aspect-square w-[61%] place-items-center rounded-full p-0 drop-shadow-[0_0_32px_#8e73eb30] transition-transform duration-400 hover:scale-[1.025]"
-          >
-            <Sphere state={presence} theme={scheme === "light" ? "light" : "dark"} />
-          </button>
+          <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
+            <button
+              ref={orbButton}
+              type="button"
+              aria-label={menuOpen ? t("menu.close") : t("menu.open")}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="relative grid aspect-square w-full place-items-center rounded-full p-0 drop-shadow-[0_0_32px_#8e73eb30] transition-transform duration-400 hover:scale-[1.025]"
+            >
+              <Sphere state={presence} theme={scheme === "light" ? "light" : "dark"} />
+            </button>
+            {waiting > 0 && !menuOpen && (
+              // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
+              <Tooltip label={t("presence.approvals", { count: waiting })}>
+                <button
+                  type="button"
+                  data-testid="sphere-approvals"
+                  aria-label={t("presence.approvals", { count: waiting })}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setInboxOpen(true);
+                  }}
+                  className="absolute right-[8%] top-[8%] z-[3] grid h-7 min-w-7 place-items-center rounded-full bg-[var(--warn)] px-2 text-[13px] font-semibold text-[var(--bg)] shadow-[0_0_14px_var(--warn)] transition-transform hover:scale-110"
+                >
+                  {waiting > 99 ? "99+" : waiting}
+                </button>
+              </Tooltip>
+            )}
+          </div>
           <RadialMenu areaSize={width} orbButton={orbButton} />
         </div>
         <div
@@ -313,6 +340,7 @@ export function Presence() {
         }
       />
       <PanelHost />
+      {onboardingOpen && <Onboarding />}
       <Guide />
     </>
   );

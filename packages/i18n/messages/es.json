@@ -33,7 +33,8 @@
       "offline": "Sin conexión — reconectando",
       "error": "Algo salió mal",
       "success": "Hecho"
-    }
+    },
+    "approvals": "{count, plural, one {# acción espera tu respuesta} other {# acciones esperan tu respuesta}}"
   },
   "menu": {
     "open": "Abrir menú",
@@ -2785,6 +2786,42 @@
       "needs_reconnect": "El servicio ya no acepta esta conexión. Vuelve a iniciar sesión.",
       "auth_failed": "Sesión iniciada, pero el servidor de correo rechazó el acceso. Comprueba que IMAP esté activado en esta cuenta.",
       "tls": "Sesión iniciada, pero falló la conexión segura con el servidor de correo."
+    }
+  },
+  "onboarding": {
+    "title": "Configura tu asistente",
+    "intro": "Unas pocas elecciones para empezar. Todo sigue editable en Ajustes y nada te suscribe a un servicio de pago.",
+    "mode": {
+      "label": "Modo de configuración",
+      "simple": "Sencillo",
+      "advanced": "Avanzado",
+      "hint": {
+        "simple": "Lo esencial, con una elección de modelos recomendada.",
+        "advanced": "También memoria, límites, permisos, integraciones, almacenamiento y red."
+      }
+    },
+    "progress": "Paso {at} de {total}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "later": "Más tarde",
+    "reopen": "Puedes volver a abrir este asistente desde Ajustes, Agente.",
+    "open": "Abrir el asistente de configuración",
+    "recommend": {
+      "comfortable": {
+        "title": "Los modelos locales caben en este servidor",
+        "body": "Con Ollama en esta máquina, los modelos medianos funcionan en privado sin coste por uso. Un servicio alojado sigue siendo más rápido y capaz para tareas difíciles: puedes añadir ambos y elegir quién hace qué en el modo Avanzado."
+      },
+      "small": {
+        "title": "Los modelos locales pequeños caben en este servidor",
+        "body": "Ollama en esta máquina puede ejecutar modelos pequeños en privado sin coste por uso, lentamente sin tarjeta gráfica. Para el día a día, un servicio alojado (una clave de API, pagada por uso al proveedor) da mejores respuestas."
+      },
+      "unlikely": {
+        "title": "Se recomienda un servicio alojado",
+        "body": "Este servidor tiene muy poca memoria para modelos locales. Añade un servicio alojado con una clave de API (pagada por uso al proveedor) o un servidor de modelos en otra máquina."
+      },
+      "machine": "Este servidor: {memory} GB de memoria, {threads} hilos de procesador.",
+      "cost": "Añadir un proveedor solo lista sus modelos y no cuesta nada. No se cobra nada hasta que tu asistente usa un modelo de pago."
     }
   }
 }

@@ -33,7 +33,8 @@
       "offline": "Offline — verbinde neu",
       "error": "Etwas ist schiefgelaufen",
       "success": "Erledigt"
-    }
+    },
+    "approvals": "{count, plural, one {# Aktion wartet auf deine Antwort} other {# Aktionen warten auf deine Antwort}}"
   },
   "menu": {
     "open": "Menü öffnen",
@@ -2785,6 +2786,42 @@
       "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melden Sie sich erneut an.",
       "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfen Sie, ob IMAP für dieses Konto aktiviert ist.",
       "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen."
+    }
+  },
+  "onboarding": {
+    "title": "Richte deinen Assistenten ein",
+    "intro": "Ein paar Entscheidungen für den Anfang. Alles bleibt in den Einstellungen änderbar, und nichts schließt ein kostenpflichtiges Abo ab.",
+    "mode": {
+      "label": "Einrichtungsmodus",
+      "simple": "Einfach",
+      "advanced": "Erweitert",
+      "hint": {
+        "simple": "Das Wesentliche, mit einer empfohlenen Modellwahl.",
+        "advanced": "Außerdem Gedächtnis, Limits, Berechtigungen, Integrationen, Speicher und Netzwerk."
+      }
+    },
+    "progress": "Schritt {at} von {total}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "later": "Später",
+    "reopen": "Du kannst diesen Assistenten unter Einstellungen, Agent erneut öffnen.",
+    "open": "Einrichtungsassistent starten",
+    "recommend": {
+      "comfortable": {
+        "title": "Lokale Modelle passen auf diesen Server",
+        "body": "Mit Ollama auf diesem Rechner laufen mittelgroße Modelle privat und ohne Kosten pro Nutzung. Ein gehosteter Dienst ist für schwierige Aufgaben trotzdem schneller und fähiger: Du kannst beides hinzufügen und im erweiterten Modus festlegen, wer was übernimmt."
+      },
+      "small": {
+        "title": "Kleine lokale Modelle passen auf diesen Server",
+        "body": "Ollama auf diesem Rechner kann kleine Modelle privat und ohne Kosten pro Nutzung ausführen, ohne Grafikkarte langsam. Für den Alltag liefert ein gehosteter Dienst (ein API-Schlüssel, nutzungsabhängig beim Anbieter bezahlt) bessere Antworten."
+      },
+      "unlikely": {
+        "title": "Ein gehosteter Dienst wird empfohlen",
+        "body": "Dieser Server hat zu wenig Arbeitsspeicher für lokale Modelle. Füge einen gehosteten Dienst mit API-Schlüssel hinzu (nutzungsabhängig beim Anbieter bezahlt) oder einen Modellserver auf einem anderen Rechner."
+      },
+      "machine": "Dieser Server: {memory} GB Arbeitsspeicher, {threads} Prozessor-Threads.",
+      "cost": "Einen Anbieter hinzuzufügen listet nur seine Modelle auf und kostet nichts. Berechnet wird erst, wenn dein Assistent ein kostenpflichtiges Modell nutzt."
     }
   }
 }

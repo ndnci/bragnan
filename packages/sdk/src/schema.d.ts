@@ -3346,6 +3346,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/setup/hardware": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The machine's memory, not the container's limit: a local model server runs beside Bragnan. */
+        get: operations["hardware"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/setup/status": {
         parameters: {
             query?: never;
@@ -5322,6 +5339,18 @@ export interface components {
         HaltRequest: {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
+        };
+        /** @description How well this server could run models locally, for the setup assistant's recommendation. */
+        HardwareDto: {
+            /** @description Processor threads; administrators only. */
+            cpu_threads?: number | null;
+            /** @description `comfortable` (mid-size models), `small` (small models, slowly without a GPU) or `unlikely`. */
+            local_models: string;
+            /**
+             * Format: int64
+             * @description The machine's memory in MiB; administrators only.
+             */
+            memory_total_mb?: number | null;
         };
         /** @enum {string} */
         HealthCategory: "required" | "recommended" | "optional";
@@ -15435,6 +15464,33 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    hardware: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HardwareDto"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -7,6 +7,15 @@ import { useUi } from "@/lib/store";
 
 const steps = ["sphere", "composer", "settings"] as const;
 
+/** Whether the guide was finished or dismissed on this device. */
+export function guideDone(): boolean {
+  try {
+    return localStorage.getItem("bragnan.guide.done") === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** Interactive guide, distinct from setup; replayable from the header or Settings. */
 export function Guide() {
   const t = useTranslations("guide");

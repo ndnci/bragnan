@@ -1377,6 +1377,15 @@ export function useDeleteTaskLabel() {
 
 // ── Notifications (T-003) ────────────────────────────────────────────────────
 
+/** How well this server could run local models (the setup assistant's recommendation). */
+export function useHardware() {
+  return useQuery({
+    queryKey: ["setup", "hardware"],
+    queryFn: () => unwrap(api.GET("/api/v1/setup/hardware")),
+    staleTime: Infinity,
+  });
+}
+
 export function useInboxCount() {
   return useQuery({
     queryKey: inboxKeys.count,
