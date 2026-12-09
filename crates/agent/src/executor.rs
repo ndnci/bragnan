@@ -80,6 +80,8 @@ pub struct RunExecutor {
     pub files: Option<std::sync::Arc<bragnan_files::Stores>>,
     /// Runs the tools of the user's installed apps; `None`: built-in tools only.
     pub apps: Option<std::sync::Arc<crate::tools::apps::AppHost>>,
+    /// Private origins allowed for MCP servers; `None`: no MCP tools.
+    pub mcp: Option<std::sync::Arc<Vec<String>>>,
 }
 
 impl Handler for RunExecutor {
@@ -94,6 +96,7 @@ impl Handler for RunExecutor {
         let embedders = self.embedders.clone();
         let files = self.files.clone();
         let apps = self.apps.clone();
+        let mcp = self.mcp.clone();
         Box::pin(async move {
             let payload: RunJob = serde_json::from_value(job.payload.clone())
                 .map_err(|e| JobError::Permanent(format!("invalid run job payload: {e}")))?;
@@ -103,6 +106,10 @@ impl Handler for RunExecutor {
             };
             let tools = match &apps {
                 Some(host) => crate::tools::apps::registry_for(ctx.db(), scope, &tools, host).await,
+                None => tools,
+            };
+            let tools = match &mcp {
+                Some(private) => crate::tools::mcp::registry_for(ctx.db(), scope, &tools, private).await,
                 None => tools,
             };
             let last_attempt = job.attempts >= job.max_attempts;

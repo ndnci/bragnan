@@ -27,3 +27,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0020](0020-app-registries.md) | App registries: a signed index with a serial, reviewed submissions, any number of registries | Accepted |
 | [0021](0021-email.md) | Email: IMAP and SMTP accounts, approved sends, authenticated commands by email | Accepted |
 | [0022](0022-chat-apps.md) | Chat apps: Telegram and WhatsApp, linked by one-time code, approvals and notifications | Accepted |
+| [0023](0023-mcp.md) | MCP: a client with reviewed tool definitions and a server offering only what is allowed without asking | Accepted |

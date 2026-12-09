@@ -1,0 +1,550 @@
+//! MCP (C-003, ADR-0023).
+//!
+//! - `/mcp/servers`: the MCP servers a person connects their assistant to. A server is checked
+//!   (initialize, then its tools) before it is saved; its token is sealed and never returned. A
+//!   later check that finds different tools keeps them for review: they are used once accepted.
+//! - `/mcp`: Bragnan's own MCP endpoint (Streamable HTTP, JSON responses). Other programs use the
+//!   person's tools with an API token in the `Authorization` header; cookies are not accepted. See
+//!   `bragnan_agent::mcp_server` for which tools are offered.
+
+use axum::{
+    Json,
+    body::Bytes,
+    extract::{FromRequestParts, Path, State},
+    http::{HeaderMap, StatusCode, header, request::Parts},
+    response::{IntoResponse, Response},
+};
+use bragnan_agent::mcp_server::{self, Access};
+use bragnan_core::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, audit, db_err};
+use bragnan_identity::api_tokens;
+use bragnan_identity::session::AuthContext;
+use bragnan_mcp::client::{self, Target};
+use bragnan_mcp::protocol;
+use bragnan_mcp::servers::{self, New, Server, Update};
+use bragnan_mcp::{PROTOCOL_VERSIONS, ToolInfo};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use time::OffsetDateTime;
+use utoipa::ToSchema;
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    routes::memory::present,
+    state::AppState,
+};
+
+/// Path of Bragnan's MCP endpoint.
+pub const ENDPOINT: &str = "/api/v1/mcp";
+/// Largest JSON-RPC message accepted.
+const MAX_MESSAGE: usize = 1024 * 1024;
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpServer)]
+pub struct McpServerDto {
+    pub id: Uuid,
+    pub name: String,
+    /// Prefix of its tools for the agent: `mcp_<slug>_…`.
+    pub slug: String,
+    pub url: String,
+    pub has_token: bool,
+    pub enabled: bool,
+    pub server_name: Option<String>,
+    pub server_version: Option<String>,
+    pub protocol_version: Option<String>,
+    /// The tools accepted, with what the agent sees.
+    pub tools: Vec<McpToolDto>,
+    /// Different tools found by the last check, waiting for review.
+    pub pending_tools: Option<Vec<McpToolDto>>,
+    /// `ok`, `review` or the code of the last failure.
+    pub status: String,
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub checked_at: Option<OffsetDateTime>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub created_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpToolEntry)]
+pub struct McpToolDto {
+    pub name: String,
+    pub title: Option<String>,
+    pub description: String,
+    pub read_only: bool,
+    pub destructive: bool,
+    /// The agent's name for it.
+    pub agent_name: String,
+    pub enabled: bool,
+}
+
+fn tool_dto(s: &Server, t: &ToolInfo) -> McpToolDto {
+    McpToolDto {
+        name: t.name.clone(),
+        title: t.title.clone(),
+        description: t.description.clone(),
+        read_only: t.read_only,
+        destructive: t.destructive,
+        agent_name: bragnan_mcp::agent_tool_name(&s.slug, &t.name),
+        enabled: !s.disabled_tools.contains(&t.name),
+    }
+}
+
+fn dto(s: Server) -> McpServerDto {
+    McpServerDto {
+        tools: s.tools.0.iter().map(|t| tool_dto(&s, t)).collect(),
+        pending_tools: s
+            .pending_tools
+            .as_ref()
+            .map(|p| p.0.iter().map(|t| tool_dto(&s, t)).collect()),
+        id: s.id,
+        name: s.name,
+        slug: s.slug,
+        url: s.url,
+        has_token: s.has_token,
+        enabled: s.enabled,
+        server_name: s.server_name,
+        server_version: s.server_version,
+        protocol_version: s.protocol_version,
+        status: s.status,
+        checked_at: s.checked_at,
+        created_at: s.created_at,
+    }
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = McpServers)]
+pub struct McpServersDto {
+    pub servers: Vec<McpServerDto>,
+    /// Bragnan's own MCP endpoint, for other programs.
+    pub endpoint: String,
+}
+
+/// Each check reaches another server: limited like sign-in attempts.
+fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
+    if !state.auth_limiter.check(&format!("mcp|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    Ok(())
+}
+
+#[utoipa::path(get, operation_id = "listMcpServers", path = "/api/v1/mcp/servers", tag = "mcp",
+    responses((status = 200, body = McpServersDto), (status = 401, body = Problem)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<McpServersDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = servers::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(McpServersDto {
+        servers: all.into_iter().map(dto).collect(),
+        endpoint: format!("{}{ENDPOINT}", state.cfg.public_url.trim_end_matches('/')),
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = McpServerInput)]
+pub struct NewServer {
+    pub name: String,
+    /// The server's Streamable HTTP endpoint (`https://…`; private addresses only when allowed).
+    pub url: String,
+    /// Sent as `Authorization: Bearer …`.
+    pub token: Option<String>,
+}
+
+#[utoipa::path(post, operation_id = "createMcpServer", path = "/api/v1/mcp/servers", tag = "mcp",
+    request_body = NewServer,
+    responses((status = 201, body = McpServerDto), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(body): Json<NewServer>,
+) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
+    let token = body.token.as_deref().map(str::trim).filter(|t| !t.is_empty());
+    let new = New {
+        name: &body.name,
+        url: &body.url,
+        token,
+    };
+    servers::validate(&new)?;
+    limit(&state, &ctx)?;
+    let (info, tools) = client::check(Target {
+        url: &body.url,
+        token,
+        private_origins: &state.cfg.mcp_private,
+    })
+    .await
+    .map_err(client::Failure::into_error)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let server = servers::create(&mut tx, &state.envelope, ctx.scope(), new, &info, &tools).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(dto(server))))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = McpServerUpdate)]
+pub struct ServerPatch {
+    pub name: Option<String>,
+    pub enabled: Option<bool>,
+    /// A new token; `null` removes it. Checked against the server before it is kept.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<String>)]
+    pub token: Option<Option<String>>,
+    /// Tools (server names) the agent must not use.
+    pub disabled_tools: Option<Vec<String>>,
+}
+
+#[utoipa::path(patch, operation_id = "updateMcpServer", path = "/api/v1/mcp/servers/{id}", tag = "mcp",
+    params(("id" = Uuid, Path)), request_body = ServerPatch,
+    responses((status = 200, body = McpServerDto), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<ServerPatch>,
+) -> ApiResult<Json<McpServerDto>> {
+    let token = body
+        .token
+        .map(|t| t.map(|t| t.trim().to_owned()).filter(|t| !t.is_empty()));
+    // A new token must work before it replaces the old one.
+    if let Some(Some(t)) = &token {
+        limit(&state, &ctx)?;
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let current = servers::get(&mut tx, id).await?;
+        tx.commit().await.map_err(db_err)?;
+        client::check(Target {
+            url: &current.url,
+            token: Some(t),
+            private_origins: &state.cfg.mcp_private,
+        })
+        .await
+        .map_err(|f| Error::field("token", f.code()))?;
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let server = servers::update(
+        &mut tx,
+        &state.envelope,
+        ctx.scope(),
+        id,
+        Update {
+            name: body.name,
+            enabled: body.enabled,
+            token,
+            disabled_tools: body.disabled_tools,
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(server)))
+}
+
+#[utoipa::path(post, operation_id = "checkMcpServer", path = "/api/v1/mcp/servers/{id}/check", tag = "mcp",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = McpServerDto), (status = 404, body = Problem), (status = 429, body = Problem)))]
+pub async fn check(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<McpServerDto>> {
+    limit(&state, &ctx)?;
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let current = servers::get(&mut tx, id).await?;
+    let token = servers::token(&mut tx, &state.envelope, scope, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let outcome = client::check(Target {
+        url: &current.url,
+        token: token.as_ref().map(|t| t.as_str()),
+        private_origins: &state.cfg.mcp_private,
+    })
+    .await;
+    let mut tx = state.db.scoped(scope).await?;
+    let server = match &outcome {
+        Ok((info, tools)) => servers::record_check(&mut tx, id, Ok((info, tools))).await?,
+        Err(f) => servers::record_check(&mut tx, id, Err(f)).await?,
+    };
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(server)))
+}
+
+#[utoipa::path(post, operation_id = "acceptMcpTools", path = "/api/v1/mcp/servers/{id}/accept", tag = "mcp",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = McpServerDto), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn accept(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<McpServerDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let server = servers::accept(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(server)))
+}
+
+#[utoipa::path(delete, operation_id = "deleteMcpServer", path = "/api/v1/mcp/servers/{id}", tag = "mcp",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    servers::delete(&mut tx, ctx.scope(), id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+// ── Bragnan's MCP endpoint ─────────────────────────────────────────────────────────────────────
+
+/// A program calling the MCP endpoint: an API token (read-only or full) or a device's bearer
+/// session. Cookies are not accepted, so a web page cannot use the endpoint on someone's behalf.
+pub struct Caller(pub AuthContext, pub Access);
+
+impl FromRequestParts<AppState> for Caller {
+    type Rejection = Response;
+
+    async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
+        let unauthenticated = || {
+            (
+                StatusCode::UNAUTHORIZED,
+                [(header::WWW_AUTHENTICATE, "Bearer")],
+                Json(json!({ "error": "An API token is required (Authorization: Bearer bgk_…)." })),
+            )
+                .into_response()
+        };
+        let Some(bearer) = parts
+            .headers
+            .get(header::AUTHORIZATION)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.strip_prefix("Bearer "))
+            .map(str::trim)
+        else {
+            return Err(unauthenticated());
+        };
+        let found = if bearer.starts_with(api_tokens::PREFIX) {
+            api_tokens::authenticate(&state.db, bearer).await.map(|r| {
+                r.map(|(ctx, access)| {
+                    let a = match access {
+                        api_tokens::Access::Read => Access::Read,
+                        api_tokens::Access::Full => Access::Full,
+                    };
+                    (ctx, a)
+                })
+            })
+        } else {
+            bragnan_identity::session::authenticate(&state.db, bearer)
+                .await
+                .map(|r| r.map(|ctx| (ctx, Access::Full)))
+        };
+        match found {
+            Ok(Some((ctx, access))) => Ok(Caller(ctx, access)),
+            Ok(None) => Err(unauthenticated()),
+            Err(e) => Err(crate::error::ApiError::from(e).into_response()),
+        }
+    }
+}
+
+fn rpc(status: StatusCode, body: Value) -> Response {
+    (status, Json(body)).into_response()
+}
+
+/// Requests from other web pages are refused (DNS rebinding): an `Origin`, when sent, must be
+/// this instance's.
+fn origin_allowed(state: &AppState, headers: &HeaderMap) -> bool {
+    let Some(origin) = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()) else {
+        return true;
+    };
+    url::Url::parse(&state.cfg.public_url)
+        .map(|u| u.origin().ascii_serialization() == origin)
+        .unwrap_or(false)
+}
+
+/// Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions).
+#[utoipa::path(post, operation_id = "mcpEndpoint", path = "/api/v1/mcp", tag = "mcp",
+    request_body(content = Object, description = "A JSON-RPC 2.0 message (MCP)"),
+    responses((status = 200, description = "A JSON-RPC response"), (status = 202, description = "A notification was received"),
+              (status = 401, description = "An API token is required"), (status = 403, description = "Origin refused")))]
+pub async fn endpoint(
+    State(state): State<AppState>,
+    Caller(ctx, access): Caller,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Response {
+    if !origin_allowed(&state, &headers) {
+        return rpc(
+            StatusCode::FORBIDDEN,
+            json!({ "error": "This origin is not allowed." }),
+        );
+    }
+    if let Some(v) = headers.get("mcp-protocol-version").and_then(|v| v.to_str().ok())
+        && !PROTOCOL_VERSIONS.contains(&v)
+    {
+        return rpc(
+            StatusCode::BAD_REQUEST,
+            json!({ "error": "Unsupported MCP protocol version." }),
+        );
+    }
+    if body.len() > MAX_MESSAGE {
+        return rpc(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            protocol::error(&Value::Null, -32600, "The message is too large."),
+        );
+    }
+    let Ok(msg) = serde_json::from_slice::<Value>(&body) else {
+        return rpc(
+            StatusCode::BAD_REQUEST,
+            protocol::error(&Value::Null, -32700, "Parse error"),
+        );
+    };
+    if msg.is_array() {
+        return rpc(
+            StatusCode::BAD_REQUEST,
+            protocol::error(&Value::Null, -32600, "Batches are not supported."),
+        );
+    }
+    let Some(id) = msg.get("id").filter(|i| i.is_string() || i.is_number()).cloned() else {
+        // Notifications and responses need no answer.
+        return StatusCode::ACCEPTED.into_response();
+    };
+    let Some(method) = msg["method"].as_str() else {
+        return rpc(
+            StatusCode::BAD_REQUEST,
+            protocol::error(&id, -32600, "Invalid request"),
+        );
+    };
+    let params = msg.get("params").cloned().unwrap_or_else(|| json!({}));
+    let scope = ctx.scope();
+    let reply = match method {
+        "initialize" => {
+            let asked = params["protocolVersion"].as_str().unwrap_or_default();
+            let version = if PROTOCOL_VERSIONS.contains(&asked) {
+                asked
+            } else {
+                PROTOCOL_VERSIONS[0]
+            };
+            protocol::result(
+                &id,
+                json!({
+                    "protocolVersion": version,
+                    "capabilities": { "tools": { "listChanged": false } },
+                    "serverInfo": { "name": "Bragnan", "version": env!("CARGO_PKG_VERSION") },
+                    "instructions": "Tools of the person's Bragnan assistant. Only tools they allow \
+                                     without asking are listed; every call appears in their Activity."
+                }),
+            )
+        }
+        "ping" => protocol::result(&id, json!({})),
+        "tools/list" => match registry(&state, scope).await {
+            Ok(reg) => match mcp_server::tools(&state.db, scope, &reg, access).await {
+                Ok(defs) => {
+                    let tools: Vec<Value> = defs
+                        .iter()
+                        .map(|d| {
+                            let read = d.effect == bragnan_agent::tools::Effect::Read;
+                            json!({
+                                "name": d.name, "title": d.title, "description": d.description,
+                                "inputSchema": d.parameters,
+                                "annotations": { "title": d.title, "readOnlyHint": read,
+                                                 "destructiveHint": false,
+                                                 "openWorldHint": d.effect == bragnan_agent::tools::Effect::External }
+                            })
+                        })
+                        .collect();
+                    protocol::result(&id, json!({ "tools": tools }))
+                }
+                Err(e) => internal(&id, &e),
+            },
+            Err(e) => internal(&id, &e),
+        },
+        "tools/call" => {
+            let Some(name) = params["name"].as_str() else {
+                return rpc(
+                    StatusCode::OK,
+                    protocol::error(&id, -32602, "A tool name is required."),
+                );
+            };
+            let args = match params.get("arguments") {
+                None | Some(Value::Null) => json!({}),
+                Some(a) => a.clone(),
+            };
+            let reg = match registry(&state, scope).await {
+                Ok(r) => r,
+                Err(e) => return rpc(StatusCode::OK, internal(&id, &e)),
+            };
+            let embedder = state.embedders.for_search(&state.db, scope).await;
+            match mcp_server::call(
+                &state.db,
+                &state.envelope,
+                embedder,
+                &reg,
+                scope,
+                access,
+                name,
+                args,
+            )
+            .await
+            {
+                Ok(r) => {
+                    let _ = record(&state, &ctx, name, &r).await;
+                    protocol::result(
+                        &id,
+                        json!({ "content": [{ "type": "text", "text": r.text }], "isError": r.is_error }),
+                    )
+                }
+                Err(e) if e.kind == ErrorKind::NotFound => protocol::error(&id, -32602, &e.message),
+                Err(e) => internal(&id, &e),
+            }
+        }
+        _ => protocol::error(&id, -32601, "Method not found"),
+    };
+    rpc(StatusCode::OK, reply)
+}
+
+fn internal(id: &Value, e: &Error) -> Value {
+    tracing::warn!(error = %e, "MCP request failed");
+    protocol::error(id, -32603, "Internal error")
+}
+
+/// The person's tools: built-in, email and their apps' (never another MCP server's).
+async fn registry(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+) -> Result<bragnan_agent::tools::Registry, Error> {
+    let host = std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
+        runtime: state.app_runtime()?,
+        data_dir: state.cfg.apps.data_dir.clone(),
+    });
+    Ok(bragnan_agent::tools::apps::registry_for(&state.db, scope, &state.tools, &host).await)
+}
+
+async fn record(
+    state: &AppState,
+    ctx: &AuthContext,
+    tool: &str,
+    r: &mcp_server::CallResult,
+) -> Result<(), Error> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            target_type: Some("tool"),
+            target_id: Some(tool.to_owned()),
+            metadata: json!({ "run_id": r.run_id, "via": "mcp" }),
+            ..AuditEntry::new("mcp.tool.called", if r.is_error { "failure" } else { "success" })
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// GET (a server-to-client stream) and DELETE (sessions) are not offered.
+pub async fn not_allowed() -> Response {
+    (StatusCode::METHOD_NOT_ALLOWED, [(header::ALLOW, "POST")]).into_response()
+}

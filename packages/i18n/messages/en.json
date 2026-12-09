@@ -172,7 +172,8 @@
       "locations": "File storage",
       "updates": "Updates",
       "email": "Email",
-      "chats": "Chats"
+      "chats": "Chats",
+      "mcp": "Other apps (MCP)"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -1558,7 +1559,9 @@
     "trigger": {
       "user": "Asked by you",
       "automation": "Automation",
-      "system": "System"
+      "system": "System",
+      "channel": "Chat app",
+      "mcp": "Another app (MCP)"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -2587,5 +2590,60 @@
     "sendWhatsappNoNumber": "Send link {code} to this server's WhatsApp number.",
     "expires": "The code works once, until {time}.",
     "open": "Open {channel}"
+  },
+  "mcp": {
+    "title": "MCP servers",
+    "intro": "Connect tools from other apps that speak the Model Context Protocol. Your assistant can use them like its own, under the same permissions.",
+    "add": "Add a server",
+    "empty": "No MCP server yet.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "name": "Name",
+    "url": "Server address",
+    "urlHint": "The Streamable HTTP endpoint the app gives you, for example https://example.org/mcp.",
+    "token": "Access token (optional)",
+    "tokenHint": "Sent as a bearer token. It is stored encrypted and never shown again.",
+    "risks": "Tools that only read run on their own. Tools that change things ask you first; tools that may delete always ask.",
+    "checkAndAdd": "Check and add",
+    "added": "Server added",
+    "enabled": "In use",
+    "check": "Check",
+    "checked": "checked {date}",
+    "remove": "Remove {name}",
+    "removeConfirm": "Remove {name}? Your assistant will stop using its tools.",
+    "tools": "{count, plural, =0 {No tools} one {# tool} other {# tools}}",
+    "toolsOf": "Tools of {name}",
+    "useTool": "Use {name}",
+    "readOnly": "Read only",
+    "changes": "Makes changes",
+    "destructive": "May delete",
+    "status": {
+      "ok": "Working",
+      "review": "Needs review",
+      "error": "Problem"
+    },
+    "review": {
+      "title": "The server changed its tools",
+      "intro": "Your assistant keeps using the tools you accepted until you review these new definitions.",
+      "accept": "Accept changes",
+      "accepted": "Changes accepted"
+    },
+    "errors": {
+      "invalid": "Enter an https:// address without a query string.",
+      "not_allowed": "This address is not allowed from this server.",
+      "unreachable": "The server could not be reached.",
+      "unauthorized": "The server refused the token.",
+      "not_mcp": "This address does not answer like an MCP server.",
+      "unsupported_version": "This server uses an MCP version Bragnan does not support.",
+      "too_large": "The server answered with too much data.",
+      "timeout": "The server took too long to answer.",
+      "refused": "The server reported an error."
+    },
+    "endpoint": {
+      "title": "Use Bragnan from other apps",
+      "intro": "Other apps that speak MCP can use your assistant's tools through this address.",
+      "url": "MCP address",
+      "rules": "Sign in with an API token from Your account → Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
+    }
   }
 }

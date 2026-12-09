@@ -55,6 +55,8 @@ MAIL_API_PORT="${BRAGNAN_TEST_MAIL_API_PORT:-53080}"
 export BRAGNAN_MAIL_PRIVATE_HOSTS="127.0.0.1:${BRAGNAN_TEST_IMAP_PORT:-53143},127.0.0.1:${BRAGNAN_TEST_SMTP_PORT:-53025}"
 # The example apps are unsigned: allowed on this test instance only.
 export BRAGNAN_APPS_ALLOW_UNSIGNED=true
+# The MCP story connects Bragnan to its own MCP endpoint on the loopback.
+export BRAGNAN_MCP_PRIVATE="http://127.0.0.1:$API_PORT"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
@@ -105,7 +107,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

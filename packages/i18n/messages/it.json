@@ -172,7 +172,8 @@
       "locations": "Archiviazione dei file",
       "updates": "Aggiornamenti",
       "email": "Email",
-      "chats": "Chat"
+      "chats": "Chat",
+      "mcp": "Altre app (MCP)"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -1558,7 +1559,9 @@
     "trigger": {
       "user": "Chiesta da te",
       "automation": "Automazione",
-      "system": "Sistema"
+      "system": "Sistema",
+      "channel": "App di chat",
+      "mcp": "Altra app (MCP)"
     },
     "steps": "{count, plural, one {# passo} other {# passi}}",
     "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
@@ -2587,5 +2590,60 @@
     "sendWhatsappNoNumber": "Invia link {code} al numero WhatsApp di questo server.",
     "expires": "Il codice funziona una volta, fino alle {time}.",
     "open": "Apri {channel}"
+  },
+  "mcp": {
+    "title": "Server MCP",
+    "intro": "Collega gli strumenti di altre app che parlano il Model Context Protocol. Il tuo assistente può usarli come i propri, con gli stessi permessi.",
+    "add": "Aggiungi un server",
+    "empty": "Nessun server MCP per ora.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "name": "Nome",
+    "url": "Indirizzo del server",
+    "urlHint": "L'indirizzo Streamable HTTP fornito dall'app, ad esempio https://example.org/mcp.",
+    "token": "Token di accesso (facoltativo)",
+    "tokenHint": "Inviato come token bearer. Viene salvato cifrato e non viene più mostrato.",
+    "risks": "Gli strumenti che leggono soltanto vengono eseguiti da soli. Quelli che modificano chiedono prima; quelli che possono eliminare chiedono sempre.",
+    "checkAndAdd": "Verifica e aggiungi",
+    "added": "Server aggiunto",
+    "enabled": "In uso",
+    "check": "Verifica",
+    "checked": "verificato {date}",
+    "remove": "Rimuovi {name}",
+    "removeConfirm": "Rimuovere {name}? Il tuo assistente smetterà di usare i suoi strumenti.",
+    "tools": "{count, plural, =0 {Nessuno strumento} one {# strumento} other {# strumenti}}",
+    "toolsOf": "Strumenti di {name}",
+    "useTool": "Usa {name}",
+    "readOnly": "Solo lettura",
+    "changes": "Modifica",
+    "destructive": "Può eliminare",
+    "status": {
+      "ok": "Funziona",
+      "review": "Da verificare",
+      "error": "Problema"
+    },
+    "review": {
+      "title": "Il server ha cambiato i suoi strumenti",
+      "intro": "Il tuo assistente continua a usare gli strumenti accettati finché non verifichi queste nuove definizioni.",
+      "accept": "Accetta le modifiche",
+      "accepted": "Modifiche accettate"
+    },
+    "errors": {
+      "invalid": "Inserisci un indirizzo https:// senza parametri.",
+      "not_allowed": "Questo indirizzo non è consentito da questo server.",
+      "unreachable": "Il server non è raggiungibile.",
+      "unauthorized": "Il server ha rifiutato il token.",
+      "not_mcp": "Questo indirizzo non risponde come un server MCP.",
+      "unsupported_version": "Questo server usa una versione di MCP che Bragnan non supporta.",
+      "too_large": "Il server ha risposto con troppi dati.",
+      "timeout": "Il server ha impiegato troppo a rispondere.",
+      "refused": "Il server ha segnalato un errore."
+    },
+    "endpoint": {
+      "title": "Usare Bragnan da altre app",
+      "intro": "Le app che parlano MCP possono usare gli strumenti del tuo assistente tramite questo indirizzo.",
+      "url": "Indirizzo MCP",
+      "rules": "Accedi con un token API creato in Il tuo account → Dispositivi; un token di sola lettura offre solo strumenti che leggono. Sono offerti solo gli strumenti consentiti senza chiedere, e ogni chiamata compare in Attività."
+    }
   }
 }

@@ -5242,6 +5242,296 @@
         }
       }
     },
+    "/api/v1/mcp": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Bragnan's MCP endpoint (JSON-RPC over Streamable HTTP; JSON responses, no sessions).",
+        "operationId": "mcpEndpoint",
+        "requestBody": {
+          "description": "A JSON-RPC 2.0 message (MCP)",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A JSON-RPC response"
+          },
+          "202": {
+            "description": "A notification was received"
+          },
+          "401": {
+            "description": "An API token is required"
+          },
+          "403": {
+            "description": "Origin refused"
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "listMcpServers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServers"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "createMcpServer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpServerInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServer"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers/{id}": {
+      "delete": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "deleteMcpServer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "updateMcpServer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpServerUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers/{id}/accept": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "acceptMcpTools",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/servers/{id}/check": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "operationId": "checkMcpServer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpServer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me": {
       "get": {
         "tags": [
@@ -12738,7 +13028,7 @@
           },
           "title": {
             "type": "string",
-            "description": "The request (start of the message), or the automation's name."
+            "description": "The request (start of the message), the automation's name, or the first step's title (a\ncall from another app has no message)."
           },
           "tokens": {
             "type": "integer",
@@ -12746,7 +13036,7 @@
           },
           "trigger": {
             "type": "string",
-            "description": "`user`, `automation` or `system` (helpers)."
+            "description": "`user`, `automation`, `channel` (a chat app or email), `mcp` (another app) or `system`\n(helpers)."
           }
         }
       },
@@ -17562,6 +17852,206 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          }
+        }
+      },
+      "McpServer": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "url",
+          "has_token",
+          "enabled",
+          "tools",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "has_token": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pending_tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/McpToolEntry"
+            },
+            "description": "Different tools found by the last check, waiting for review."
+          },
+          "protocol_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "server_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "server_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "description": "Prefix of its tools for the agent: `mcp_<slug>_…`."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, `review` or the code of the last failure."
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpToolEntry"
+            },
+            "description": "The tools accepted, with what the agent sees."
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "McpServerInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Sent as `Authorization: Bearer …`."
+          },
+          "url": {
+            "type": "string",
+            "description": "The server's Streamable HTTP endpoint (`https://…`; private addresses only when allowed)."
+          }
+        }
+      },
+      "McpServerUpdate": {
+        "type": "object",
+        "properties": {
+          "disabled_tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Tools (server names) the agent must not use."
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A new token; `null` removes it. Checked against the server before it is kept."
+          }
+        }
+      },
+      "McpServers": {
+        "type": "object",
+        "required": [
+          "servers",
+          "endpoint"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "Bragnan's own MCP endpoint, for other programs."
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpServer"
+            }
+          }
+        }
+      },
+      "McpToolEntry": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "read_only",
+          "destructive",
+          "agent_name",
+          "enabled"
+        ],
+        "properties": {
+          "agent_name": {
+            "type": "string",
+            "description": "The agent's name for it."
+          },
+          "description": {
+            "type": "string"
+          },
+          "destructive": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "read_only": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -23080,6 +23570,10 @@
     {
       "name": "chats",
       "description": "Telegram and WhatsApp: linking chats, and the webhooks those services call"
+    },
+    {
+      "name": "mcp",
+      "description": "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"
     },
     {
       "name": "mail",

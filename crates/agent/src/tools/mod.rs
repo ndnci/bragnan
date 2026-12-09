@@ -15,6 +15,7 @@ pub mod automations;
 pub mod builtin;
 pub mod credentials;
 pub mod mail;
+pub mod mcp;
 pub mod memory;
 pub mod skills;
 pub mod tasks;

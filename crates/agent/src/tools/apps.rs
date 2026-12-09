@@ -29,7 +29,7 @@ pub struct AppHost {
 
 /// Tool definitions hold `&'static str`: app texts are interned once per distinct string, so a
 /// long-running worker keeps one copy per app version it has seen.
-fn intern(s: &str) -> &'static str {
+pub(crate) fn intern(s: &str) -> &'static str {
     static POOL: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
     let pool = POOL.get_or_init(|| Mutex::new(HashSet::new()));
     let Ok(mut set) = pool.lock() else {

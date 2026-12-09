@@ -40,6 +40,8 @@ x-server-env: &server-env
   BRAGNAN_VAULT_IMPORT_PRIVATE: ${BRAGNAN_VAULT_IMPORT_PRIVATE:-}
   # Private-network mail servers people may add (host:port).
   BRAGNAN_MAIL_PRIVATE_HOSTS: ${BRAGNAN_MAIL_PRIVATE_HOSTS:-}
+  # Private-network MCP servers people may add (scheme://host:port).
+  BRAGNAN_MCP_PRIVATE: ${BRAGNAN_MCP_PRIVATE:-}
   RUST_LOG: ${RUST_LOG:-info}
   # The web app (and Caddy, when used) forward the client address.
   BRAGNAN_TRUST_PROXY_HEADERS: "true"

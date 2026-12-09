@@ -119,6 +119,9 @@ pub struct Config {
     /// Mail servers (`host:port`) on private networks that email accounts may use, also without
     /// TLS (`BRAGNAN_MAIL_PRIVATE_HOSTS`, comma-separated). Other servers must be public and use TLS.
     pub mail_private_hosts: Vec<String>,
+    /// Origins (`scheme://host:port`) on private networks that MCP servers people add may use,
+    /// also over HTTP (`BRAGNAN_MCP_PRIVATE`, comma-separated). Other servers must be public HTTPS.
+    pub mcp_private: Vec<String>,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -370,6 +373,7 @@ impl Config {
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
+        let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
 
@@ -400,6 +404,7 @@ impl Config {
             apps,
             vault_import_private,
             mail_private_hosts,
+            mcp_private,
             telegram,
             whatsapp,
         })

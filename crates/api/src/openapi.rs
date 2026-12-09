@@ -73,6 +73,13 @@ use crate::{error, routes};
         routes::chats::telegram_webhook,
         routes::chats::whatsapp_verify,
         routes::chats::whatsapp_webhook,
+        routes::mcp::list,
+        routes::mcp::create,
+        routes::mcp::update,
+        routes::mcp::check,
+        routes::mcp::accept,
+        routes::mcp::delete,
+        routes::mcp::endpoint,
         routes::stats::get_stats,
         routes::stats::export_stats,
         routes::api_tokens::create,
@@ -327,6 +334,7 @@ use crate::{error, routes};
         (name = "registry", description = "App registries: the signed index this instance serves, submissions and review, and the registries it reads"),
         (name = "skills", description = "Procedures the agent follows: written, proposed by the agent or imported, reviewed"),
         (name = "chats", description = "Telegram and WhatsApp: linking chats, and the webhooks those services call"),
+        (name = "mcp", description = "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"),
         (name = "mail", description = "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"),
     )
 )]

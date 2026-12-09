@@ -1,0 +1,399 @@
+//! The MCP servers a person connected (row-level security: their own only). The token is sealed in
+//! the row; the tools are the definitions the person accepted.
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_vault::{Envelope, Sealed};
+use serde::Serialize;
+use sqlx::types::Json;
+use time::OffsetDateTime;
+use uuid::Uuid;
+use zeroize::Zeroizing;
+
+use crate::client::{Failure, ServerInfo};
+use crate::{ToolInfo, slug_of, tools_hash};
+
+/// AAD purpose of the sealed token (also listed for key rotation).
+pub const PURPOSE: &str = "mcp.token";
+/// Servers one person can connect.
+pub const MAX_SERVERS: i64 = 20;
+
+#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+pub struct Server {
+    pub id: Uuid,
+    pub name: String,
+    pub slug: String,
+    pub url: String,
+    pub has_token: bool,
+    pub enabled: bool,
+    pub server_name: Option<String>,
+    pub server_version: Option<String>,
+    pub protocol_version: Option<String>,
+    pub tools: Json<Vec<ToolInfo>>,
+    pub disabled_tools: Vec<String>,
+    pub pending_tools: Option<Json<Vec<ToolInfo>>>,
+    pub status: String,
+    pub checked_at: Option<OffsetDateTime>,
+    pub created_at: OffsetDateTime,
+}
+
+impl Server {
+    /// The accepted tools the person did not turn off.
+    pub fn usable_tools(&self) -> impl Iterator<Item = &ToolInfo> {
+        self.tools
+            .0
+            .iter()
+            .filter(|t| !self.disabled_tools.contains(&t.name))
+    }
+}
+
+const COLUMNS: &str = "id, name, slug, url, ciphertext IS NOT NULL AS has_token, enabled, server_name, \
+     server_version, protocol_version, tools, disabled_tools, pending_tools, status, checked_at, created_at";
+
+fn clean_name(name: &str) -> Result<String, Error> {
+    let name = name.trim();
+    if name.is_empty() || name.chars().count() > 80 || name.chars().any(char::is_control) {
+        return Err(Error::field("name", "invalid"));
+    }
+    Ok(name.to_owned())
+}
+
+fn check_token(token: &str) -> Result<(), Error> {
+    if token.is_empty() || token.len() > 4096 || token.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(Error::field("token", "invalid"));
+    }
+    Ok(())
+}
+
+fn audit_entry(
+    scope: Scope,
+    action: &'static str,
+    id: Uuid,
+    metadata: serde_json::Value,
+) -> AuditEntry<'static> {
+    AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some("mcp_server"),
+        target_id: Some(id.to_string()),
+        metadata,
+        ..AuditEntry::new(action, "success")
+    }
+}
+
+pub struct New<'a> {
+    pub name: &'a str,
+    pub url: &'a str,
+    pub token: Option<&'a str>,
+}
+
+/// Validates what a person typed before the server is contacted.
+pub fn validate(new: &New<'_>) -> Result<(), Error> {
+    clean_name(new.name)?;
+    if let Some(t) = new.token {
+        check_token(t)?;
+    }
+    Ok(())
+}
+
+/// Saves a server that was just checked, with the tools it listed (accepted by adding it).
+pub async fn create(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    new: New<'_>,
+    info: &ServerInfo,
+    tools: &[ToolInfo],
+) -> Result<Server, Error> {
+    let name = clean_name(new.name)?;
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM mcp_servers")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if count >= MAX_SERVERS {
+        return Err(Error::field("url", "too_many"));
+    }
+    let taken: Vec<String> = sqlx::query_scalar("SELECT slug FROM mcp_servers")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let base = slug_of(&name);
+    let mut slug = base.clone();
+    let mut n = 2;
+    while taken.contains(&slug) {
+        let suffix = n.to_string();
+        slug = format!("{}{suffix}", &base[..base.len().min(16 - suffix.len())]);
+        n += 1;
+    }
+    let id = Uuid::now_v7();
+    let sealed = match new.token {
+        Some(t) => {
+            check_token(t)?;
+            Some(env.seal(scope.tenant_id, id, PURPOSE, t.as_bytes())?)
+        }
+        None => None,
+    };
+    let row: Server = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO mcp_servers (id, tenant_id, user_id, name, slug, url, key_version, wrapped_dek, ciphertext,
+             server_name, server_version, protocol_version, tools, tools_hash, status, checked_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'ok', now())
+         RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(&name)
+    .bind(&slug)
+    .bind(new.url.trim())
+    .bind(sealed.as_ref().map(|s| s.key_version as i32))
+    .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+    .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+    .bind(&info.name)
+    .bind(&info.version)
+    .bind(&info.protocol_version)
+    .bind(Json(tools))
+    .bind(tools_hash(tools))
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let host = bragnan_net::Url::parse(&row.url)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_owned));
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.server.added",
+            id,
+            serde_json::json!({ "host": host, "tools": tools.len() }),
+        ),
+    )
+    .await?;
+    Ok(row)
+}
+
+pub async fn list(tx: &mut Tx) -> Result<Vec<Server>, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM mcp_servers ORDER BY created_at"
+    )))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Server, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM mcp_servers WHERE id = $1"
+    )))
+    .bind(id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)
+}
+
+/// The person's enabled servers.
+pub async fn usable(db: &Db, scope: Scope) -> Result<Vec<Server>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let rows = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM mcp_servers WHERE enabled ORDER BY created_at"
+    )))
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(rows)
+}
+
+/// `key_version, wrapped_dek, ciphertext`, all null without a token.
+type SealedColumns = (Option<i32>, Option<Vec<u8>>, Option<Vec<u8>>);
+
+/// The server's token, opened (never logged or returned by the API).
+pub async fn token(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    id: Uuid,
+) -> Result<Option<Zeroizing<String>>, Error> {
+    let row: Option<SealedColumns> =
+        sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext FROM mcp_servers WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let Some(row) = row else {
+        return Err(Error::not_found());
+    };
+    let (Some(v), Some(dek), Some(ct)) = row else {
+        return Ok(None);
+    };
+    let plain = env.open(
+        scope.tenant_id,
+        id,
+        PURPOSE,
+        &Sealed {
+            key_version: v as u32,
+            wrapped_dek: dek,
+            ciphertext: ct,
+        },
+    )?;
+    let token = String::from_utf8(plain.to_vec())
+        .map_err(|_| Error::new(ErrorKind::Internal, "The token could not be decrypted."))?;
+    Ok(Some(Zeroizing::new(token)))
+}
+
+/// What a person can change; `None` keeps the current value. The address cannot change: the tools
+/// were reviewed for that server.
+#[derive(Default)]
+pub struct Update {
+    pub name: Option<String>,
+    pub enabled: Option<bool>,
+    /// `Some(None)` removes the token.
+    pub token: Option<Option<String>>,
+    pub disabled_tools: Option<Vec<String>>,
+}
+
+pub async fn update(tx: &mut Tx, env: &Envelope, scope: Scope, id: Uuid, u: Update) -> Result<Server, Error> {
+    let current = get(tx, id).await?;
+    let name = match &u.name {
+        Some(n) => clean_name(n)?,
+        None => current.name.clone(),
+    };
+    if let Some(d) = &u.disabled_tools
+        && (d.len() > 500 || d.iter().any(|n| n.is_empty() || n.len() > 128))
+    {
+        return Err(Error::field("disabled_tools", "invalid"));
+    }
+    sqlx::query(
+        "UPDATE mcp_servers SET name = $2, enabled = coalesce($3, enabled),
+             disabled_tools = coalesce($4, disabled_tools), updated_at = now() WHERE id = $1",
+    )
+    .bind(id)
+    .bind(&name)
+    .bind(u.enabled)
+    .bind(&u.disabled_tools)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if let Some(token) = &u.token {
+        let sealed = match token {
+            Some(t) => {
+                check_token(t)?;
+                Some(env.seal(scope.tenant_id, id, PURPOSE, t.as_bytes())?)
+            }
+            None => None,
+        };
+        sqlx::query(
+            "UPDATE mcp_servers SET key_version = $2, wrapped_dek = $3, ciphertext = $4 WHERE id = $1",
+        )
+        .bind(id)
+        .bind(sealed.as_ref().map(|s| s.key_version as i32))
+        .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+        .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
+    if u.token.is_some() || u.enabled.is_some() {
+        audit(
+            tx,
+            audit_entry(
+                scope,
+                "mcp.server.updated",
+                id,
+                serde_json::json!({ "token_changed": u.token.is_some(), "enabled": u.enabled }),
+            ),
+        )
+        .await?;
+    }
+    get(tx, id).await
+}
+
+/// Records a check. Tools that differ from the accepted ones wait for the person's review; until
+/// then the accepted definitions stay in use.
+pub async fn record_check(
+    tx: &mut Tx,
+    id: Uuid,
+    outcome: Result<(&ServerInfo, &[ToolInfo]), &Failure>,
+) -> Result<Server, Error> {
+    match outcome {
+        Ok((info, tools)) => {
+            let current: String = sqlx::query_scalar("SELECT tools_hash FROM mcp_servers WHERE id = $1")
+                .bind(id)
+                .fetch_optional(&mut **tx)
+                .await
+                .map_err(db_err)?
+                .ok_or_else(Error::not_found)?;
+            let changed = tools_hash(tools) != current;
+            sqlx::query(
+                "UPDATE mcp_servers SET server_name = $2, server_version = $3, protocol_version = $4,
+                     pending_tools = $5, status = $6, checked_at = now(), updated_at = now() WHERE id = $1",
+            )
+            .bind(id)
+            .bind(&info.name)
+            .bind(&info.version)
+            .bind(&info.protocol_version)
+            .bind(changed.then_some(Json(tools)))
+            .bind(if changed { "review" } else { "ok" })
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+        }
+        Err(f) => {
+            sqlx::query("UPDATE mcp_servers SET status = $2, checked_at = now() WHERE id = $1")
+                .bind(id)
+                .bind(f.code())
+                .execute(&mut **tx)
+                .await
+                .map_err(db_err)?;
+        }
+    }
+    get(tx, id).await
+}
+
+/// Accepts the tool definitions found by the last check.
+pub async fn accept(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<Server, Error> {
+    let server = get(tx, id).await?;
+    let Some(pending) = server.pending_tools else {
+        return Err(Error::new(ErrorKind::Conflict, "There is nothing to review."));
+    };
+    sqlx::query(
+        "UPDATE mcp_servers SET tools = $2, tools_hash = $3, pending_tools = NULL, status = 'ok',
+             updated_at = now() WHERE id = $1",
+    )
+    .bind(id)
+    .bind(&pending)
+    .bind(tools_hash(&pending.0))
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        audit_entry(
+            scope,
+            "mcp.tools.accepted",
+            id,
+            serde_json::json!({ "tools": pending.0.len() }),
+        ),
+    )
+    .await?;
+    get(tx, id).await
+}
+
+pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let n = sqlx::query("DELETE FROM mcp_servers WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        audit_entry(scope, "mcp.server.deleted", id, serde_json::json!({})),
+    )
+    .await
+}

@@ -9,6 +9,7 @@ import {
   IconLock,
   IconMessageCircle,
   IconMail,
+  IconPlugConnected,
   IconRefresh,
   IconServer2,
   IconShieldLock,
@@ -68,6 +69,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
   { id: "permissions", panel: "settings", icon: IconShieldLock, search: ["settings.permissions"] },
   { id: "storage", panel: "settings", icon: IconDatabase, search: ["files.usage"] },
   { id: "email", panel: "settings", icon: IconMail, search: ["mail"] },
+  { id: "mcp", panel: "settings", icon: IconPlugConnected, search: ["mcp"] },
 
   { id: "instance", panel: "admin", icon: IconServer2, search: ["settings.permissions.instanceTitle"] },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },

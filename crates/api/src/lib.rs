@@ -108,6 +108,19 @@ pub fn router(state: AppState) -> Router {
             "/channels/whatsapp/webhook",
             get(routes::chats::whatsapp_verify).post(routes::chats::whatsapp_webhook),
         )
+        .route("/mcp/servers", get(routes::mcp::list).post(routes::mcp::create))
+        .route(
+            "/mcp/servers/{id}",
+            axum::routing::patch(routes::mcp::update).delete(routes::mcp::delete),
+        )
+        .route("/mcp/servers/{id}/check", post(routes::mcp::check))
+        .route("/mcp/servers/{id}/accept", post(routes::mcp::accept))
+        .route(
+            "/mcp",
+            post(routes::mcp::endpoint)
+                .get(routes::mcp::not_allowed)
+                .delete(routes::mcp::not_allowed),
+        )
         .route(
             "/apps/{app_id}/secrets/{name}",
             axum::routing::put(routes::apps::set_secret).delete(routes::apps::clear_secret),

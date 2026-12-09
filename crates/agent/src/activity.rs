@@ -18,9 +18,11 @@ pub struct RunSummary {
     pub parent_run_id: Option<Uuid>,
     /// `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`.
     pub status: String,
-    /// The request (start of the message), or the automation's name.
+    /// The request (start of the message), the automation's name, or the first step's title (a
+    /// call from another app has no message).
     pub title: String,
-    /// `user`, `automation` or `system` (helpers).
+    /// `user`, `automation`, `channel` (a chat app or email), `mcp` (another app) or `system`
+    /// (helpers).
     pub trigger: String,
     pub automation_id: Option<Uuid>,
     pub conversation_id: Uuid,
@@ -46,7 +48,8 @@ pub struct RunSummary {
 }
 
 const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
-    coalesce(nullif(left(m.content, 160), ''), a.name, '') AS title,
+    coalesce(nullif(left(m.content, 160), ''), a.name,
+        (SELECT left(s.title, 160) FROM run_steps s WHERE s.run_id = r.id ORDER BY s.created_at, s.id LIMIT 1), '') AS title,
     r.trigger, r.automation_id, r.conversation_id, r.model,
     (SELECT coalesce(sum(x.tokens_in + x.tokens_out), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS tokens,
     (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = r.id OR x.parent_run_id = r.id) AS cost_micros,

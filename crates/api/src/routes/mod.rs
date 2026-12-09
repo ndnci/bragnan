@@ -11,6 +11,7 @@ pub mod health;
 pub mod health_center;
 pub mod invitations;
 pub mod mail;
+pub mod mcp;
 pub mod me;
 pub mod memory;
 pub mod notifications;

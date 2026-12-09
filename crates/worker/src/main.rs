@@ -122,6 +122,7 @@ async fn serve() -> anyhow::Result<()> {
             ),
             data_dir: cfg.apps.data_dir.clone(),
         })),
+        mcp: Some(std::sync::Arc::new(cfg.mcp_private.clone())),
     })
     .register(bragnan_agent::approvals::ExpireApprovals);
 

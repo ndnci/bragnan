@@ -172,7 +172,8 @@
       "locations": "Stockage des fichiers",
       "updates": "Mises à jour",
       "email": "Email",
-      "chats": "Messageries"
+      "chats": "Messageries",
+      "mcp": "Autres applications (MCP)"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -1558,7 +1559,9 @@
     "trigger": {
       "user": "Demandée par vous",
       "automation": "Automatisation",
-      "system": "Système"
+      "system": "Système",
+      "channel": "Messagerie",
+      "mcp": "Autre application (MCP)"
     },
     "steps": "{count, plural, one {# étape} other {# étapes}}",
     "helpers": "{count, plural, one {# assistant} other {# assistants}}",
@@ -2587,5 +2590,60 @@
     "sendWhatsappNoNumber": "Envoyez link {code} au numéro WhatsApp de ce serveur.",
     "expires": "Le code fonctionne une fois, jusqu'à {time}.",
     "open": "Ouvrir {channel}"
+  },
+  "mcp": {
+    "title": "Serveurs MCP",
+    "intro": "Connectez les outils d'autres applications qui parlent le Model Context Protocol. Votre assistant peut les utiliser comme les siens, avec les mêmes autorisations.",
+    "add": "Ajouter un serveur",
+    "empty": "Aucun serveur MCP pour l'instant.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "name": "Nom",
+    "url": "Adresse du serveur",
+    "urlHint": "L'adresse Streamable HTTP fournie par l'application, par exemple https://example.org/mcp.",
+    "token": "Jeton d'accès (facultatif)",
+    "tokenHint": "Envoyé comme jeton bearer. Il est stocké chiffré et n'est plus jamais affiché.",
+    "risks": "Les outils qui ne font que lire s'exécutent seuls. Ceux qui modifient vous demandent d'abord ; ceux qui peuvent supprimer demandent toujours.",
+    "checkAndAdd": "Vérifier et ajouter",
+    "added": "Serveur ajouté",
+    "enabled": "Utilisé",
+    "check": "Vérifier",
+    "checked": "vérifié {date}",
+    "remove": "Retirer {name}",
+    "removeConfirm": "Retirer {name} ? Votre assistant n'utilisera plus ses outils.",
+    "tools": "{count, plural, =0 {Aucun outil} one {# outil} other {# outils}}",
+    "toolsOf": "Outils de {name}",
+    "useTool": "Utiliser {name}",
+    "readOnly": "Lecture seule",
+    "changes": "Modifie",
+    "destructive": "Peut supprimer",
+    "status": {
+      "ok": "Fonctionne",
+      "review": "À vérifier",
+      "error": "Problème"
+    },
+    "review": {
+      "title": "Le serveur a changé ses outils",
+      "intro": "Votre assistant garde les outils acceptés tant que vous n'avez pas vérifié ces nouvelles définitions.",
+      "accept": "Accepter les changements",
+      "accepted": "Changements acceptés"
+    },
+    "errors": {
+      "invalid": "Saisissez une adresse https:// sans paramètres.",
+      "not_allowed": "Cette adresse n'est pas autorisée depuis ce serveur.",
+      "unreachable": "Le serveur est injoignable.",
+      "unauthorized": "Le serveur a refusé le jeton.",
+      "not_mcp": "Cette adresse ne répond pas comme un serveur MCP.",
+      "unsupported_version": "Ce serveur utilise une version de MCP que Bragnan ne prend pas en charge.",
+      "too_large": "Le serveur a renvoyé trop de données.",
+      "timeout": "Le serveur a mis trop de temps à répondre.",
+      "refused": "Le serveur a signalé une erreur."
+    },
+    "endpoint": {
+      "title": "Utiliser Bragnan depuis d'autres applications",
+      "intro": "Les applications qui parlent MCP peuvent utiliser les outils de votre assistant via cette adresse.",
+      "url": "Adresse MCP",
+      "rules": "Connectez-vous avec un jeton d'API créé dans Votre compte → Appareils ; un jeton en lecture seule ne propose que les outils qui lisent. Seuls les outils autorisés sans demande sont proposés, et chaque appel apparaît dans Activité."
+    }
   }
 }

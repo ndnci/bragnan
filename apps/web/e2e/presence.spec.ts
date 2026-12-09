@@ -1713,6 +1713,84 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses one", async () => {
+  // A token that may change things, for the connection.
+  await openAccount("Your account");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Devices" }).click();
+  await dialog.getByRole("button", { name: "Create an API token" }).click();
+  const form = dialog.getByRole("form", { name: "Create an API token" });
+  await form.getByRole("textbox", { name: "Name" }).fill("MCP loopback");
+  await form.getByText("Read and change", { exact: true }).click();
+  await form.getByRole("textbox", { name: "Your Bragnan password" }).fill(password);
+  await form.getByRole("button", { name: "Create token" }).click();
+  const token = (await dialog.getByTestId("api-token").textContent()) ?? "";
+  expect(token).toMatch(/^bgk_/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  const servers = dialog.getByRole("region", { name: "MCP servers" });
+  await expect(servers).toContainText("No MCP server yet.");
+  // Bragnan's own address for other apps.
+  await expect(dialog.getByRole("region", { name: "Use Bragnan from other apps" })).toContainText(
+    "/api/v1/mcp",
+  );
+
+  await servers.getByRole("button", { name: "Add a server" }).click();
+  const add = page.getByRole("dialog", { name: "Add a server" });
+  await add.getByRole("textbox", { name: "Name" }).fill("Myself");
+  // The address is checked before it is saved: a wrong token is refused.
+  await add
+    .getByRole("textbox", { name: "Server address" })
+    .fill(`http://127.0.0.1:${process.env.API_PORT ?? "18080"}/api/v1/mcp`);
+  await add.getByLabel("Access token (optional)").fill("bgk_wrong");
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(add).toContainText("The server refused the token.");
+  await add.getByLabel("Access token (optional)").fill(token);
+  await add.getByRole("button", { name: "Check and add" }).click();
+  await expect(add).toHaveCount(0);
+
+  const row = servers.getByRole("listitem").filter({ hasText: "Myself" }).first();
+  await expect(row).toContainText("Working");
+  await row.getByRole("button", { name: /^\d+ tools$/ }).click();
+  const tools = row.getByRole("list", { name: "Tools of Myself" });
+  await expect(tools).toContainText("List tasks");
+  await expect(tools.getByRole("listitem").filter({ hasText: "List tasks" })).toContainText("Read only");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/mcp.png" });
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The assistant uses a tool of the server: a reading one runs without asking.
+  await send("Which tasks do I have in the other app? [[tool:mcp_myself_list_tasks {}]]");
+  await expect(page.getByTestId("run-steps")).toContainText("Myself: List tasks answered.", {
+    timeout: 30_000,
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // The call it made is in Activity, as a request from another app.
+  await openMenuItem("Activity");
+  const runs = dialog.getByRole("list", { name: "Runs" });
+  await runs.getByRole("button").filter({ hasText: "List tasks" }).first().click();
+  await expect(dialog.getByText("Another app (MCP)").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Removed: the assistant no longer has its tools.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await dialog.getByRole("button", { name: "Remove Myself" }).click();
+  await expect(dialog.getByRole("region", { name: "MCP servers" })).toContainText("No MCP server yet.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -1729,6 +1807,7 @@ test("settings: rename agent, switch theme and language", async () => {
     "Permissions",
     "Storage",
     "Email",
+    "Other apps (MCP)",
   ]);
   await page.keyboard.press("Escape");
   await openAccount("Your account");

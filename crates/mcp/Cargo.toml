@@ -1,0 +1,34 @@
+[package]
+name = "bragnan-mcp"
+description = "Model Context Protocol: a Streamable HTTP client and the servers people connect, with reviewed tools."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-vault.workspace = true
+jsonschema.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+axum = { workspace = true, optional = true }
+
+[features]
+# A fake MCP server for other crates' tests.
+testing = ["dep:axum"]

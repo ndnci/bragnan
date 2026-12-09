@@ -19,6 +19,7 @@ bragnan-core.workspace = true
 bragnan-apps.workspace = true
 bragnan-mail.workspace = true
 bragnan-channels.workspace = true
+bragnan-mcp.workspace = true
 bragnan-notify.workspace = true
 bragnan-db.workspace = true
 bragnan-queue.workspace = true
@@ -46,6 +47,7 @@ jiff.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
+bragnan-mcp = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
 wat.workspace = true
 bragnan-storage.workspace = true

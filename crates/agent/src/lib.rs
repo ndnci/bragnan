@@ -17,6 +17,7 @@ pub mod chat;
 pub mod events;
 pub mod executor;
 pub mod hub;
+pub mod mcp_server;
 pub mod memory;
 pub mod policy;
 pub mod protocol;

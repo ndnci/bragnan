@@ -24,6 +24,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Linked chats (Telegram, WhatsApp) | Until the person unlinks (in the app or with `/stop`) or is deleted | The chat ID, the name the app shows and the time of the last message; no message content. Linking and unlinking are audited. |
 | Chat link codes | One day after they expire | Only a hash of the code. |
 | Chat updates already handled | 7 days | App and update ID only, to handle retries once. |
+| MCP servers | Until the person removes them or is deleted | Name, address, the accepted and pending tool definitions, the last check's status; the token is sealed. Adding, changes and removal are audited. |
 | Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |

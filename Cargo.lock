@@ -476,6 +476,7 @@ dependencies = [
  "bragnan-db",
  "bragnan-files",
  "bragnan-mail",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",
@@ -521,6 +522,7 @@ dependencies = [
  "bragnan-files",
  "bragnan-identity",
  "bragnan-mail",
+ "bragnan-mcp",
  "bragnan-memory",
  "bragnan-notify",
  "bragnan-providers",
@@ -777,6 +779,28 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "tracing",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "bragnan-mcp"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "bragnan-vault",
+ "jsonschema",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
  "uuid",
  "zeroize",
 ]

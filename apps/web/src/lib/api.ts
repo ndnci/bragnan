@@ -2386,3 +2386,50 @@ export function useDeleteChatLink() {
     unwrap(api.DELETE("/api/v1/chats/{id}", { params: { path: { id } } })),
   );
 }
+
+// MCP servers (C-003)
+
+export type McpServers = Schemas["McpServers"];
+export type McpServer = Schemas["McpServer"];
+export type McpToolEntry = Schemas["McpToolEntry"];
+export type McpServerInput = Schemas["McpServerInput"];
+export type McpServerUpdate = Schemas["McpServerUpdate"];
+
+const mcpKey = ["mcp", "servers"] as const;
+
+export function useMcpServers() {
+  return useQuery({ queryKey: mcpKey, queryFn: () => unwrap(api.GET("/api/v1/mcp/servers")) });
+}
+
+function useMcpMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: mcpKey }) });
+}
+
+export function useCreateMcpServer() {
+  return useMcpMutation((body: McpServerInput) => unwrap(api.POST("/api/v1/mcp/servers", { body })));
+}
+
+export function useUpdateMcpServer() {
+  return useMcpMutation((b: { id: string; body: McpServerUpdate }) =>
+    unwrap(api.PATCH("/api/v1/mcp/servers/{id}", { params: { path: { id: b.id } }, body: b.body })),
+  );
+}
+
+export function useCheckMcpServer() {
+  return useMcpMutation((id: string) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/check", { params: { path: { id } } })),
+  );
+}
+
+export function useAcceptMcpTools() {
+  return useMcpMutation((id: string) =>
+    unwrap(api.POST("/api/v1/mcp/servers/{id}/accept", { params: { path: { id } } })),
+  );
+}
+
+export function useDeleteMcpServer() {
+  return useMcpMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/mcp/servers/{id}", { params: { path: { id } } })),
+  );
+}

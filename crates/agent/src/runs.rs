@@ -527,6 +527,71 @@ pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Messag
     Ok(message)
 }
 
+/// A run for one tool call made by another program through Bragnan's MCP endpoint (ADR-0023):
+/// already running, with no message. These runs share one archived conversation, so the person's
+/// chat is untouched; Activity lists them like any other run.
+pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let (agent_id, workspace_id): (Uuid, Uuid) =
+        sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
+            .bind(scope.user_id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(|| Error::new(ErrorKind::Conflict, "Your agent has not been set up yet."))?;
+    let existing: Option<Uuid> = sqlx::query_scalar(
+        "SELECT conversation_id FROM runs WHERE user_id = $1 AND trigger = 'mcp' ORDER BY created_at DESC LIMIT 1",
+    )
+    .bind(scope.user_id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let conversation_id = match existing {
+        Some(id) => id,
+        None => {
+            let id = new_id();
+            sqlx::query(
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, archived_at)
+                 VALUES ($1, $2, $3, $4, $5, 'Other apps (MCP)', now())",
+            )
+            .bind(id)
+            .bind(scope.tenant_id)
+            .bind(workspace_id)
+            .bind(scope.user_id)
+            .bind(agent_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+            id
+        }
+    };
+    let id = new_id();
+    let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status, started_at)
+         VALUES ($1, $2, $3, $4, $5, $6, 'mcp', 'running', now()) RETURNING {RUN_COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(workspace_id)
+    .bind(scope.user_id)
+    .bind(agent_id)
+    .bind(conversation_id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::RunStatus,
+        json!({ "status": "running", "trigger": "mcp" }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
 /// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper.
 pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;

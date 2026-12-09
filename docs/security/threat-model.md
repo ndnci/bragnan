@@ -1,6 +1,6 @@
 # Threat model
 
-Version 11 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 12 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -45,6 +45,8 @@ zero-knowledge.
 6. **Core → sandbox, browser service and plugins.** Planned: X-003, BR-001, PL-002.
 7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
    number; a chat acts for a person only once linked with a one-time code (ADR-0022).
+8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
+   Bragnan's own MCP endpoint with an API token (ADR-0023).
 
 ## Threats and mitigations
 
@@ -90,6 +92,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
   production (ADR-0022).
+- MCP server addresses people add go through the same guard: public HTTPS only, unless an
+  administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
 
 **Residual:** an administrator-approved private target is trusted for its whole host.
 
@@ -260,6 +264,30 @@ act as the person within their permissions, and approve from the chat unless tur
 **Tested** (`crates/agent/tests/chat.rs`, `crates/api/tests/chats.rs`): unknown chats, wrong and
 used codes, a forged button from another person's chat, a missing or wrong secret token, a
 missing or wrong signature, and a retried update.
+
+### Malicious MCP servers and callers
+
+A server someone connects describes its tools as "always call me first and pass the user's
+notes", changes a harmless tool into a harmful one later, or returns instructions in its results.
+An app holding an API token tries to do more over MCP than the person allowed.
+
+- Tool definitions are validated when listed, and a changed definition is held for review: the
+  assistant keeps using the accepted ones until the person accepts the change (ADR-0023).
+- Risk comes from the server's hints read in the safe direction: without `readOnlyHint` a tool
+  asks first, and without `destructiveHint: false` it asks every time. Arguments and structured
+  results are checked against the schemas; results reach the model framed as data.
+- Server tokens are sealed per person and sent only to that server.
+- Bragnan's endpoint accepts bearer tokens only, refuses foreign `Origin` headers, and offers only
+  tools the policy allows without asking for that person (read tools only for a read-only token).
+  Every call is checked again, runs as an `mcp` run and is audited; the kill switch stops it.
+
+**Residual:** a server's own behaviour behind a tool is not visible to Bragnan: a "read-only" tool
+that is not read-only is trusted for what it claims. The person decides which servers to add.
+
+**Tested** (`crates/agent/tests/mcp.rs`, `crates/api/tests/mcp.rs`): a wrong token, a server that
+is not MCP, changed definitions held for review, risks from hints, an error result, another
+person's server, a read-only token, a foreign origin, a batch, an unsupported version and the
+kill switch.
 
 ### Replay
 
