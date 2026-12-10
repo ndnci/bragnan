@@ -12,6 +12,7 @@
 
 pub mod apps;
 pub mod automations;
+pub mod browser;
 pub mod builtin;
 pub mod code;
 pub mod credentials;
@@ -250,6 +251,16 @@ impl Registry {
         for t in client.into_iter().flat_map(code::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "code tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the browser tools, when the sandbox offers browser sessions (BR-001).
+    pub fn with_browser(mut self, access: Option<browser::BrowserAccess>) -> Self {
+        for t in access.into_iter().flat_map(browser::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "browser tool rejected");
             }
         }
         self

@@ -88,6 +88,9 @@ x-server-env: &server-env
   BRAGNAN_SANDBOX_TOKEN_FILE: ${BRAGNAN_SANDBOX_TOKEN_FILE:-}
   # Also offer runs with internet access (the sandbox service's BRAGNAN_SANDBOX_EGRESS_* say where).
   BRAGNAN_SANDBOX_INTERNET: ${BRAGNAN_SANDBOX_INTERNET:-false}
+  # Also offer the browser tools (ADR-0028); needs BRAGNAN_SANDBOX_INTERNET and the sandbox
+  # service's BRAGNAN_SANDBOX_BROWSER_IMAGE.
+  BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -196,6 +199,10 @@ services:
       BRAGNAN_SANDBOX_MAX_RUNS: ${BRAGNAN_SANDBOX_MAX_RUNS:-2}
       BRAGNAN_SANDBOX_EGRESS_ALLOW: ${BRAGNAN_SANDBOX_EGRESS_ALLOW:-}
       BRAGNAN_SANDBOX_EGRESS_PRIVATE: ${BRAGNAN_SANDBOX_EGRESS_PRIVATE:-}
+      # Browser sessions (ADR-0028): empty means none. The image is large (Chromium); it is
+      # pulled when the controller starts.
+      BRAGNAN_SANDBOX_BROWSER_IMAGE: ${BRAGNAN_SANDBOX_BROWSER_IMAGE:-}
+      BRAGNAN_SANDBOX_BROWSER_MEMORY_MB: ${BRAGNAN_SANDBOX_BROWSER_MEMORY_MB:-1536}
       BRAGNAN_LOG_FORMAT: json
       RUST_LOG: ${RUST_LOG:-info}
     group_add: ["${BRAGNAN_DOCKER_GID:-999}"]

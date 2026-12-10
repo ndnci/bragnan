@@ -263,6 +263,7 @@ async fn sessions_answer_json_rpc_until_closed(c: &SandboxClient) {
         command: vec!["node".into(), "-e".into(), ECHO_SERVER.into()],
         env: [("GREETING".to_owned(), "from env".to_owned())].into(),
         network: false,
+        browser: false,
     };
     let s = c.open_session(&req).await.unwrap();
     let init = s

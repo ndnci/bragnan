@@ -146,6 +146,10 @@ pub struct SandboxConfig {
     /// Offer runs with internet access (`BRAGNAN_SANDBOX_INTERNET`, default off); the controller
     /// must allow some destinations (`BRAGNAN_SANDBOX_EGRESS_ALLOW`).
     pub internet: bool,
+    /// Offer the browser tools (`BRAGNAN_SANDBOX_BROWSER`, default off, ADR-0028): the controller
+    /// needs `BRAGNAN_SANDBOX_BROWSER_IMAGE`, and pages are reached through its egress proxy, so
+    /// `BRAGNAN_SANDBOX_INTERNET` must be on too.
+    pub browser: bool,
 }
 
 /// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
@@ -774,10 +778,19 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
             reason: "must be at least 32 characters".into(),
         });
     }
+    let internet = parse_or(get, "BRAGNAN_SANDBOX_INTERNET", false)?;
+    let browser = parse_or(get, "BRAGNAN_SANDBOX_BROWSER", false)?;
+    if browser && !internet {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_SANDBOX_BROWSER",
+            reason: "needs BRAGNAN_SANDBOX_INTERNET=true: the browser reaches pages through the sandbox's egress proxy".into(),
+        });
+    }
     Ok(Some(SandboxConfig {
         url,
         token: Secret::new(token.trim().to_owned()),
-        internet: parse_or(get, "BRAGNAN_SANDBOX_INTERNET", false)?,
+        internet,
+        browser,
     }))
 }
 
@@ -1217,7 +1230,24 @@ mod tests {
             ("BRAGNAN_SANDBOX_INTERNET", "true"),
         ])
         .unwrap_or_else(|e| panic!("{e}"));
-        assert!(online.sandbox.is_some_and(|s| s.internet));
+        assert!(online.sandbox.as_ref().is_some_and(|s| s.internet && !s.browser));
+        // The browser reaches pages through the egress proxy: it needs internet access.
+        let browsing = cfg(&[
+            ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),
+            ("BRAGNAN_SANDBOX_TOKEN", token),
+            ("BRAGNAN_SANDBOX_INTERNET", "true"),
+            ("BRAGNAN_SANDBOX_BROWSER", "true"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(browsing.sandbox.is_some_and(|s| s.browser));
+        assert!(
+            cfg(&[
+                ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),
+                ("BRAGNAN_SANDBOX_TOKEN", token),
+                ("BRAGNAN_SANDBOX_BROWSER", "true"),
+            ])
+            .is_err()
+        );
         assert!(cfg(&[("BRAGNAN_SANDBOX_URL", "http://sandbox:8095")]).is_err());
         assert!(
             cfg(&[

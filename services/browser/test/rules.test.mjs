@@ -1,0 +1,61 @@
+// @ts-check
+import { describe, expect, it } from "vitest";
+import { bounded, checkKey, checkTarget, checkUrl, fileName, redact } from "../src/rules.mjs";
+
+describe("rules", () => {
+  it("opens http and https addresses only, without credentials", () => {
+    expect(checkUrl("https://example.org/a?b=1")).toBe("https://example.org/a?b=1");
+    expect(checkUrl("http://example.org")).toBe("http://example.org/");
+    for (const bad of [
+      "file:///etc/passwd",
+      "javascript:alert(1)",
+      "data:text/html,x",
+      "chrome://settings",
+      "https://u:p@example.org",
+      "",
+      "not a url",
+    ]) {
+      expect(() => checkUrl(bad), bad).toThrow();
+    }
+  });
+
+  it("targets an element by role and name, or by text", () => {
+    expect(checkTarget({ role: "button", name: "Send" })).toMatchObject({
+      role: "button",
+      name: "Send",
+      exact: false,
+    });
+    expect(checkTarget({ text: "Next", nth: 1, exact: true })).toMatchObject({
+      text: "Next",
+      nth: 1,
+      exact: true,
+    });
+    expect(() => checkTarget({})).toThrow();
+    expect(() => checkTarget({ role: "button", text: "x" })).toThrow();
+    expect(() => checkTarget({ role: "Button[0]" })).toThrow();
+    expect(() => checkTarget({ text: "x", nth: -1 })).toThrow();
+    expect(() => checkTarget({ text: "x".repeat(501) })).toThrow();
+  });
+
+  it("accepts plain keys and combinations", () => {
+    for (const k of ["Enter", "Tab", "a", "Control+a", "Shift+Tab", "ArrowDown", "F5"])
+      expect(checkKey(k)).toBe(k);
+    for (const k of ["", "Enter Enter", "Control+Alt+Shift+Meta+a", "<script>"])
+      expect(() => checkKey(k)).toThrow();
+  });
+
+  it("hides what password fields hold, longest first", () => {
+    expect(redact('textbox "Password": hunter22\ntext: hunter2', ["hunter2", "hunter22"])).toBe(
+      'textbox "Password": [hidden]\ntext: [hidden]',
+    );
+    expect(redact("nothing", [""])).toBe("nothing");
+  });
+
+  it("cuts long text and keeps file names plain", () => {
+    expect(bounded("abcdef", 4)).toEqual({ text: "abcd", truncated: true });
+    expect(bounded("abc", 4)).toEqual({ text: "abc", truncated: false });
+    expect(fileName("../../etc/passwd")).toBe("passwd");
+    expect(fileName("a\u0000b.pdf")).toBe("ab.pdf");
+    expect(fileName("..")).toBe("download");
+  });
+});

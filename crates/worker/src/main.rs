@@ -117,7 +117,11 @@ async fn serve() -> anyhow::Result<()> {
         mode: cfg.mode,
         tools: bragnan_agent::tools::Registry::builtin()
             .with_mail(mail_settings.clone())
-            .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg)),
+            .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
+            .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
+                &cfg,
+                stores.clone(),
+            )),
         embedders,
         files: Some(stores.clone()),
         apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

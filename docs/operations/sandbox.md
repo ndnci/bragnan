@@ -73,6 +73,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_URL` | — | The controller's base URL. Empty: no sandbox. |
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Also offer **Run code with internet access** (see below). |
+| `BRAGNAN_SANDBOX_BROWSER` | `false` | Offer the browser tools (see [The browser](#the-browser)); needs `BRAGNAN_SANDBOX_INTERNET`. |
 
 The controller (`bragnan-sandbox`):
 
@@ -91,6 +92,8 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_EGRESS_ALLOW` | — | Hosts runs with internet access may reach (see below). Empty: none. |
 | `BRAGNAN_SANDBOX_EGRESS_PRIVATE` | — | Private `host:port` destinations they may reach as well. |
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
+| `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)). Empty: no browser. |
+| `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | `1536` | Memory of each browser, no swap. |
 
 Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time limit of 1 to 300
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
@@ -126,6 +129,36 @@ the proxy has to listen on each run network's gateway, which is an address of th
 could then reach every host service listening on all addresses. The controller refuses to start
 with egress rules in that case unless `BRAGNAN_SANDBOX_PROXY_ON_HOST=true`; firewall those
 services from Docker's bridge networks first.
+
+## The browser
+
+The assistant can open web pages, read them, click, type and keep screenshots and downloads in
+Files (design: ADR-0028). The browser is a Chromium started by the controller in a container
+locked down like a run, and it reaches pages through the same egress proxy as code with internet
+access, so the same allowlist applies to every page and to everything a page loads.
+
+```
+# The sandbox service
+BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest
+BRAGNAN_SANDBOX_EGRESS_ALLOW=*
+# The worker and the API
+BRAGNAN_SANDBOX_INTERNET=true
+BRAGNAN_SANDBOX_BROWSER=true
+```
+
+- The image is large (about 2.5 GB); the controller pulls it when it starts. Build it yourself
+  with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
+- A browser lasts while a request uses it: it closes after five idle minutes, at thirty minutes,
+  or when the assistant is done. Each person has at most two at once, and each takes one of the
+  controller's run slots (`BRAGNAN_SANDBOX_MAX_RUNS`).
+- Opening a page and clicking or typing ask for your approval, like other tools that send data
+  out, unless you allowed them in Settings → Permissions. Reading the page, screenshots and
+  downloads do not.
+- Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
+  type passwords; sites that need a sign-in, a CAPTCHA or block automated browsers are left to
+  you.
+- With `*` in the allowlist a page can reach any public host. List sites instead to keep the
+  assistant to them.
 
 ## Libraries
 
@@ -184,6 +217,12 @@ server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its
   `initialize` line; its error output is never logged by Bragnan, since it may hold secrets.
 - **"This sandbox has no network access"**: `BRAGNAN_SANDBOX_INTERNET` is on for the worker but
   the controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
+- **"This sandbox has no browser"** (or the health center says so): `BRAGNAN_SANDBOX_BROWSER` is
+  on for the worker but the controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
+- **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
+  loads resources from other hosts that are not. Try the image by hand: `printf
+  '{"jsonrpc":"2.0","id":1,"method":"read"}\n' | docker run --rm -i --network none
+  <browser image>` answers with an empty page.
 
 ## Outside Docker Compose
 

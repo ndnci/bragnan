@@ -499,6 +499,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "url",
  "utoipa",
  "uuid",
  "wat",

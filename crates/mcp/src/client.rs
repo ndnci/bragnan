@@ -272,6 +272,7 @@ impl Session {
             command: t.command.to_vec(),
             env: t.env,
             network: t.network,
+            browser: false,
         };
         let session = sandbox
             .open_session(&req)

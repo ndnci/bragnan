@@ -2149,7 +2149,8 @@
         "container": "Il codice viene eseguito in un container isolato senza gVisor. Installa gVisor (runsc) sull'host della sandbox per un isolamento più forte.",
         "engine": "Il controller della sandbox risponde, ma il suo motore di container no. Nessun codice può essere eseguito finché non risponde.",
         "unreachable": "Il controller della sandbox non risponde al suo indirizzo. Nessun codice può essere eseguito finché non risponde.",
-        "off": "Nessuna sandbox del codice configurata; l'assistente non può eseguire codice. Imposta BRAGNAN_SANDBOX_URL per attivarla."
+        "off": "Nessuna sandbox del codice configurata; l'assistente non può eseguire codice. Imposta BRAGNAN_SANDBOX_URL per attivarla.",
+        "browser": "Gli strumenti del browser sono attivi, ma il controller della sandbox non ha un browser: imposta BRAGNAN_SANDBOX_BROWSER_IMAGE nel servizio sandbox."
       },
       "single_sign_on": {
         "title": "Accesso unico",

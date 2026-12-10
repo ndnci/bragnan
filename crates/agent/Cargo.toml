@@ -32,6 +32,8 @@ bragnan-tasks.workspace = true
 bragnan-automations.workspace = true
 bragnan-net.workspace = true
 bragnan-files.workspace = true
+bragnan-storage.workspace = true
+url.workspace = true
 base64.workspace = true
 utoipa.workspace = true
 futures-util.workspace = true
@@ -53,6 +55,5 @@ bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
 wat.workspace = true
-bragnan-storage.workspace = true
 tokio.workspace = true
 axum.workspace = true

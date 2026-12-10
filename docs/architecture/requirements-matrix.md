@@ -115,7 +115,8 @@ exist. Update a row in the same commit as the change. E2E stories are in
 
 | ID | Requirement | Status | Code | Tests | Docs |
 |---|---|---|---|---|---|
-| BR-001..003 | Browser service, live view, recordings | planned | — | — | — |
+| BR-001 | Browser service: Chromium through Playwright as a sandbox session (lazy start, idle and age limits, per-run ephemeral context, per-person limit, memory and process quotas), accessibility tree and text reading, actions by role and name, screenshots and downloads to Files through the malware scan | done | `services/browser`, `deploy/docker/sandbox-browser.Dockerfile`, `crates/sandbox/src/session.rs`, `crates/agent/src/tools/browser.rs` | `crates/sandbox/tests/browser.rs`, `crates/agent/tests/browser.rs`, `services/browser/test/rules.test.mjs` | ADR-0028, `docs/operations/sandbox.md` |
+| BR-002..003 | Live view and takeover, recordings | planned | — | — | — |
 | VO-001 | Voice | planned (provider transcription and speech exist in `crates/providers`) | — | — | — |
 | PL-001..005 | App manifest, signed packages, sandbox, installs, SDK, interface bridge | done | `crates/apps`, `sdk/rust`, `sdk/js`, `examples/apps` | `crates/apps/src/runtime_tests.rs`, `crates/api/tests/apps.rs`, `crates/agent/tests/apps.rs`, E2E "apps" | ADR-0018, `docs/apps/README.md` |
 | PL-006 | Registries and submissions; skills | done | `crates/apps/src/registry.rs`, `crates/apps/src/publish.rs`, `crates/apps/src/sources.rs`, `crates/agent/src/skills.rs` | `crates/api/tests/registry.rs`, `crates/api/tests/skills.rs`, `crates/agent/tests/skills.rs`, E2E "registry", "skills" | ADR-0019, ADR-0020, `docs/apps/registry.md` |

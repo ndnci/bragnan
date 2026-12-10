@@ -2149,7 +2149,8 @@
         "container": "Code läuft in einem abgeschotteten Container ohne gVisor. Installieren Sie gVisor (runsc) auf dem Sandbox-Host für eine stärkere Isolation.",
         "engine": "Der Sandbox-Controller antwortet, seine Container-Engine aber nicht. Bis dahin kann kein Code laufen.",
         "unreachable": "Der Sandbox-Controller antwortet nicht unter seiner Adresse. Bis dahin kann kein Code laufen.",
-        "off": "Keine Code-Sandbox eingerichtet; der Assistent kann keinen Code ausführen. Setzen Sie BRAGNAN_SANDBOX_URL, um sie zu aktivieren."
+        "off": "Keine Code-Sandbox eingerichtet; der Assistent kann keinen Code ausführen. Setzen Sie BRAGNAN_SANDBOX_URL, um sie zu aktivieren.",
+        "browser": "Die Browser-Werkzeuge sind an, aber der Sandbox-Controller hat keinen Browser: Setze BRAGNAN_SANDBOX_BROWSER_IMAGE beim Sandbox-Dienst."
       },
       "single_sign_on": {
         "title": "Single Sign-on",

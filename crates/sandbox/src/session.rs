@@ -4,6 +4,10 @@
 //! (ADR-0026), and is removed when the session is closed, idle for two minutes, or fifteen minutes
 //! old.
 //!
+//! A browser session (ADR-0028) is the same with the browser image and its driver: more memory,
+//! processes and shared memory for Chromium, no command or variables from the caller, and five
+//! idle minutes in thirty at most, since an agent reads and thinks between two clicks.
+//!
 //! The controller writes each message to the program and, when an answer is expected, reads lines
 //! until the answer with that ID. Notifications from the program are dropped; requests from it
 //! are answered (`ping`) or refused (anything else: Bragnan offers servers no capabilities).
@@ -35,6 +39,9 @@ pub const MAX_LINE: usize = 4 * 1024 * 1024;
 pub const IDLE: Duration = Duration::from_secs(120);
 /// A session is closed at this age, used or not.
 pub const MAX_LIFE: Duration = Duration::from_secs(15 * 60);
+/// The same for a browser session.
+pub const BROWSER_IDLE: Duration = Duration::from_secs(5 * 60);
+pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
@@ -54,6 +61,9 @@ pub struct SessionRequest {
     /// Reach the network through the egress proxy.
     #[serde(default)]
     pub network: bool,
+    /// Start the browser driver (ADR-0028) instead of a command: `command` and `env` stay empty.
+    #[serde(default)]
+    pub browser: bool,
 }
 
 /// One message to the program.
@@ -107,6 +117,13 @@ fn reserved(name: &str) -> bool {
 /// Checks a request; returns the environment as pairs.
 pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError> {
     let invalid = |m: &str| RunError::Invalid(m.into());
+    if req.browser {
+        return if req.command.is_empty() && req.env.is_empty() {
+            Ok(Vec::new())
+        } else {
+            Err(invalid("A browser session takes no command or variables."))
+        };
+    }
     if req.command.is_empty() || req.command[0].trim().is_empty() {
         return Err(invalid("The command is empty."));
     }
@@ -155,6 +172,8 @@ struct Entry {
     live: Mutex<Option<Live>>,
     started: Instant,
     last_used: StdMutex<Instant>,
+    idle: Duration,
+    max_life: Duration,
 }
 
 impl Entry {
@@ -164,12 +183,12 @@ impl Entry {
 
     fn expired(&self, now: Instant) -> bool {
         let last = *self.last_used.lock().unwrap_or_else(PoisonError::into_inner);
-        now.duration_since(last) > IDLE || now.duration_since(self.started) > MAX_LIFE
+        now.duration_since(last) > self.idle || now.duration_since(self.started) > self.max_life
     }
 
     /// Time left before the session reaches its age limit.
     fn life_left(&self) -> Duration {
-        MAX_LIFE.saturating_sub(self.started.elapsed())
+        self.max_life.saturating_sub(self.started.elapsed())
     }
 }
 
@@ -205,6 +224,9 @@ impl Sessions {
         req: &SessionRequest,
     ) -> Result<String, RunError> {
         let env = validate(req)?;
+        if req.browser && settings.browser.is_none() {
+            return Err(RunError::Invalid("This sandbox has no browser.".into()));
+        }
         let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
@@ -216,7 +238,12 @@ impl Sessions {
             (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
             (true, Some(egress)) => Some(runner::open_network(docker, egress, &name).await?),
         };
-        let started = start(docker, settings, &name, net.as_ref(), &req.command, &env).await;
+        let spec = if req.browser {
+            settings.browser_spec(net.as_ref())
+        } else {
+            settings.session_spec(net.as_ref(), &req.command, &env)
+        };
+        let started = start(docker, &name, &spec).await;
         let (container, stream) = match started {
             Ok(s) => s,
             Err((container, e)) => {
@@ -246,6 +273,8 @@ impl Sessions {
             })),
             started: Instant::now(),
             last_used: StdMutex::new(Instant::now()),
+            idle: if req.browser { BROWSER_IDLE } else { IDLE },
+            max_life: if req.browser { BROWSER_MAX_LIFE } else { MAX_LIFE },
         });
         self.map
             .lock()
@@ -364,16 +393,10 @@ type Started = (String, tokio::net::UnixStream);
 
 async fn start(
     docker: &Docker,
-    settings: &Settings,
     name: &str,
-    net: Option<&RunNet>,
-    command: &[String],
-    env: &[(String, String)],
+    spec: &Value,
 ) -> Result<Started, (Option<String>, crate::docker::DockerError)> {
-    let id = docker
-        .create(name, &settings.session_spec(net, command, env))
-        .await
-        .map_err(|e| (None, e))?;
+    let id = docker.create(name, spec).await.map_err(|e| (None, e))?;
     let stream = docker.attach(&id).await.map_err(|e| (Some(id.clone()), e))?;
     docker.start(&id).await.map_err(|e| (Some(id.clone()), e))?;
     Ok((id, stream))
@@ -444,6 +467,7 @@ mod tests {
                 .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
                 .collect(),
             network: false,
+            browser: false,
         }
     }
 

@@ -17,6 +17,7 @@ pub struct SandboxClient {
     url: Url,
     token: Secret<String>,
     internet: bool,
+    browser: bool,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -36,6 +37,9 @@ pub struct Health {
     /// Whether runs may ask for network.
     #[serde(default)]
     pub network: bool,
+    /// Whether browser sessions are offered (ADR-0028).
+    #[serde(default)]
+    pub browser: bool,
 }
 
 impl SandboxClient {
@@ -43,7 +47,7 @@ impl SandboxClient {
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let sb = cfg.sandbox.as_ref()?;
         match Self::new(&sb.url, sb.token.clone()) {
-            Ok(c) => Some(c.with_internet(sb.internet)),
+            Ok(c) => Some(c.with_internet(sb.internet).with_browser(sb.browser)),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
                 None
@@ -58,7 +62,18 @@ impl SandboxClient {
             url,
             token,
             internet: false,
+            browser: false,
         })
+    }
+
+    /// Whether browser sessions are offered (ADR-0028).
+    pub fn with_browser(mut self, browser: bool) -> Self {
+        self.browser = browser;
+        self
+    }
+
+    pub fn browser(&self) -> bool {
+        self.browser
     }
 
     /// Whether runs with internet access are offered (the controller decides where they go).

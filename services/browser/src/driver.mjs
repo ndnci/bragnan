@@ -1,0 +1,288 @@
+// @ts-check
+// The browser driver (ADR-0028), started by the sandbox controller as a session: one Chromium,
+// one ephemeral context, driven with JSON-RPC 2.0, one message per line on standard input and
+// output. It runs as `nobody` in a read-only container without capabilities; its only way out is
+// the session's egress proxy, when the session has network at all. Nothing is kept: the profile
+// lives in /tmp and goes with the container.
+//
+// It does not hide that it is automated, and it does not try to get past CAPTCHAs or other
+// protections: a page that blocks it is reported as it is.
+
+import { createInterface } from "node:readline";
+import { chromium } from "playwright-core";
+import {
+  MAX_BYTES,
+  MAX_FILL,
+  MAX_TABS,
+  bounded,
+  checkKey,
+  checkTarget,
+  checkUrl,
+  fileName,
+  redact,
+  refusal,
+} from "./rules.mjs";
+
+const ACTION_TIMEOUT = 10_000;
+const NAVIGATION_TIMEOUT = 30_000;
+
+/** @typedef {import("playwright-core").Page} Page */
+/** @typedef {{ name: string, size: number, data?: string, refused?: string }} Download */
+
+const proxy = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
+const browser = await chromium.launch({
+  // The container is the sandbox: no capabilities, so Chromium's own sandbox cannot start.
+  chromiumSandbox: false,
+  args: ["--disable-gpu", "--no-first-run", "--disable-background-networking", "--disable-sync"],
+  // Every destination goes through the proxy, the loopback too (Chromium skips the proxy for it
+  // otherwise, and the container's own loopback has nothing to offer).
+  ...(proxy ? { proxy: { server: proxy, bypass: "<-loopback>" } } : {}),
+});
+const context = await browser.newContext({
+  acceptDownloads: true,
+  viewport: { width: 1280, height: 800 },
+  serviceWorkers: "block",
+  locale: process.env.BROWSER_LOCALE || "en-US",
+});
+context.setDefaultTimeout(ACTION_TIMEOUT);
+context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
+
+/** @type {Page[]} */
+const tabs = [];
+/** @type {Page | null} */
+let current = null;
+/** @type {Download[]} */
+const downloads = [];
+
+/** @param {Page} page */
+function track(page) {
+  if (tabs.length >= MAX_TABS) {
+    void page.close();
+    return;
+  }
+  tabs.push(page);
+  current = page;
+  page.on("close", () => {
+    const i = tabs.indexOf(page);
+    if (i >= 0) tabs.splice(i, 1);
+    if (current === page) current = tabs.at(-1) ?? null;
+  });
+  page.on("download", (d) => {
+    void (async () => {
+      const name = fileName(d.suggestedFilename());
+      try {
+        const path = await d.path();
+        const { readFile, stat } = await import("node:fs/promises");
+        const size = (await stat(path)).size;
+        if (size > MAX_BYTES) {
+          downloads.push({ name, size, refused: "too_large" });
+        } else {
+          downloads.push({ name, size, data: (await readFile(path)).toString("base64") });
+        }
+        await d.delete();
+      } catch {
+        downloads.push({ name, size: 0, refused: "failed" });
+      }
+    })();
+  });
+}
+context.on("page", track);
+
+async function page() {
+  if (!current) {
+    await context.newPage(); // tracked by the "page" event
+  }
+  return /** @type {Page} */ (current);
+}
+
+/** What password fields hold, so it never comes back. @param {Page} p */
+async function secrets(p) {
+  try {
+    return await p.$$eval("input[type=password]", (els) =>
+      els.map((e) => /** @type {HTMLInputElement} */ (e).value).filter((v) => v.length > 0),
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** @param {Page} p */
+async function where(p) {
+  let title = "";
+  try {
+    title = await p.title();
+  } catch {
+    title = "";
+  }
+  return { url: p.url(), title, tab: tabs.indexOf(p), tabs: tabs.length };
+}
+
+/** @param {Page} p */
+async function settle(p) {
+  try {
+    await p.waitForLoadState("domcontentloaded", { timeout: 5_000 });
+  } catch {
+    // Still loading: the next read shows what is there.
+  }
+}
+
+/** @param {Page} p @param {Record<string, unknown>} params */
+function locate(p, params) {
+  const t = checkTarget(params);
+  const all = t.role
+    ? p.getByRole(/** @type {any} */ (t.role), t.name ? { name: t.name, exact: t.exact } : {})
+    : p.getByText(/** @type {string} */ (t.text), { exact: t.exact });
+  return { all, nth: t.nth };
+}
+
+/** One element, or a refusal that says how many match. @param {Page} p @param {Record<string, unknown>} params */
+async function one(p, params) {
+  const { all, nth } = locate(p, params);
+  const count = await all.count();
+  if (count === 0) throw refusal("No element matches.", "not_found");
+  if (nth !== undefined) {
+    if (nth >= count) throw refusal(`Only ${count} elements match.`, "not_found");
+    return all.nth(nth);
+  }
+  if (count > 1) throw refusal(`${count} elements match: give nth (from 0).`, "ambiguous");
+  return all;
+}
+
+/** @type {Record<string, (params: Record<string, unknown>) => Promise<unknown>>} */
+const methods = {
+  async open(params) {
+    const url = checkUrl(params.url);
+    const p = params.new_tab === true ? await context.newPage() : await page();
+    const response = await p.goto(url, { waitUntil: "domcontentloaded" });
+    return { ...(await where(p)), status: response?.status() ?? null };
+  },
+  async read(params) {
+    const p = await page();
+    const mode = params.mode === "text" ? "text" : "aria";
+    const raw =
+      mode === "text" ? await p.locator("body").innerText() : await p.locator("body").ariaSnapshot();
+    const { text, truncated } = bounded(redact(raw, await secrets(p)));
+    return { ...(await where(p)), mode, content: text, truncated };
+  },
+  async click(params) {
+    const p = await page();
+    await (await one(p, params)).click();
+    await settle(p);
+    return where(/** @type {Page} */ (current ?? p));
+  },
+  async fill(params) {
+    const p = await page();
+    const value = params.value;
+    if (typeof value !== "string" || value.length > MAX_FILL) {
+      throw refusal(`The value is text of at most ${MAX_FILL} characters.`, "invalid_value");
+    }
+    const field = await one(p, params);
+    await field.fill(value);
+    if (params.submit === true) {
+      await field.press("Enter");
+      await settle(p);
+    }
+    return where(/** @type {Page} */ (current ?? p));
+  },
+  async select(params) {
+    const p = await page();
+    const value = params.value;
+    if (typeof value !== "string" || value.length === 0 || value.length > 500) {
+      throw refusal("The option is text of 1 to 500 characters.", "invalid_value");
+    }
+    await (await one(p, params)).selectOption({ label: value });
+    return where(p);
+  },
+  async press(params) {
+    const p = await page();
+    await p.keyboard.press(checkKey(params.key));
+    await settle(p);
+    return where(/** @type {Page} */ (current ?? p));
+  },
+  async back() {
+    const p = await page();
+    await p.goBack({ waitUntil: "domcontentloaded" });
+    return where(p);
+  },
+  async tabs() {
+    return {
+      current: current ? tabs.indexOf(current) : null,
+      tabs: await Promise.all(tabs.map(async (t, i) => ({ index: i, ...(await where(t)) }))),
+    };
+  },
+  async tab(params) {
+    const i = params.index;
+    if (!Number.isInteger(i) || /** @type {number} */ (i) < 0 || /** @type {number} */ (i) >= tabs.length) {
+      throw refusal("No such tab.", "not_found");
+    }
+    current = /** @type {Page} */ (tabs[/** @type {number} */ (i)]);
+    await current.bringToFront();
+    return where(current);
+  },
+  async screenshot(params) {
+    const p = await page();
+    const fullPage = params.full_page === true;
+    let data = await p.screenshot({ fullPage, type: "png" });
+    let type = "image/png";
+    if (data.length > MAX_BYTES) {
+      data = await p.screenshot({ fullPage, type: "jpeg", quality: 60 });
+      type = "image/jpeg";
+    }
+    if (data.length > MAX_BYTES) throw refusal("The page is too large to capture whole.", "too_large");
+    return { ...(await where(p)), type, data: data.toString("base64") };
+  },
+  async downloads() {
+    return { downloads: downloads.splice(0) };
+  },
+};
+
+/** @param {unknown} m */
+function send(m) {
+  process.stdout.write(JSON.stringify(m) + "\n");
+}
+
+let queue = Promise.resolve();
+const lines = createInterface({ input: process.stdin });
+lines.on("line", (line) => {
+  // One message at a time, in order: a click finishes before the next read starts.
+  queue = queue.then(() => handle(line));
+});
+lines.on("close", () => {
+  void queue.then(() => browser.close()).finally(() => process.exit(0));
+});
+
+/** @param {string} line */
+async function handle(line) {
+  /** @type {{ id?: unknown, method?: unknown, params?: unknown }} */
+  let m;
+  try {
+    m = JSON.parse(line);
+  } catch {
+    return;
+  }
+  const id = m.id;
+  if (m.method === "ping") return send({ jsonrpc: "2.0", id, result: {} });
+  if (m.method === "close") {
+    if (id !== undefined) send({ jsonrpc: "2.0", id, result: {} });
+    await browser.close();
+    process.exit(0);
+  }
+  const fn = typeof m.method === "string" ? methods[m.method] : undefined;
+  if (!fn) {
+    if (id !== undefined) send({ jsonrpc: "2.0", id, error: { code: -32601, message: "Unknown method." } });
+    return;
+  }
+  const params =
+    m.params && typeof m.params === "object" ? /** @type {Record<string, unknown>} */ (m.params) : {};
+  try {
+    send({ jsonrpc: "2.0", id, result: await fn(params) });
+  } catch (e) {
+    const err = /** @type {Error & { code?: string }} */ (e);
+    // Playwright's messages name selectors and call logs, never page content or typed values.
+    const reason = err.code ?? (err.name === "TimeoutError" ? "timeout" : "failed");
+    const message = err.code ? err.message : (err.message ?? "").split("\n")[0]?.slice(0, 300);
+    send({ jsonrpc: "2.0", id, error: { code: -32000, message, data: { reason } } });
+  }
+}
+
+process.stderr.write("browser ready\n");

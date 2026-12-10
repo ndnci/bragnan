@@ -2149,7 +2149,8 @@
         "container": "El código se ejecuta en un contenedor bloqueado sin gVisor. Instale gVisor (runsc) en el host de la sandbox para un aislamiento más fuerte.",
         "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
         "unreachable": "El controlador de la sandbox no responde en su dirección. No se puede ejecutar código hasta que responda.",
-        "off": "No hay ninguna sandbox de código configurada; el asistente no puede ejecutar código. Defina BRAGNAN_SANDBOX_URL para activarla."
+        "off": "No hay ninguna sandbox de código configurada; el asistente no puede ejecutar código. Defina BRAGNAN_SANDBOX_URL para activarla.",
+        "browser": "Las herramientas de navegador están activadas, pero el controlador del sandbox no tiene navegador: define BRAGNAN_SANDBOX_BROWSER_IMAGE en el servicio sandbox."
       },
       "single_sign_on": {
         "title": "Inicio de sesión único",

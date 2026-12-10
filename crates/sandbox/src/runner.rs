@@ -36,7 +36,22 @@ pub struct Settings {
     pub work_bytes: i64,
     /// Network for runs that ask for it, through the egress proxy; `None`: never.
     pub egress: Option<Egress>,
+    /// Browser sessions (ADR-0028); `None`: not offered.
+    pub browser: Option<Browser>,
 }
+
+/// The browser image and what Chromium needs beyond a run.
+#[derive(Debug, Clone)]
+pub struct Browser {
+    pub image: String,
+    pub memory_bytes: i64,
+}
+
+/// Processes and threads Chromium starts, open files it keeps, and its shared memory.
+const BROWSER_PIDS: i64 = 512;
+const BROWSER_FILES: i64 = 4096;
+const BROWSER_SHM: i64 = 256 << 20;
+const BROWSER_TMP: i64 = 256 << 20;
 
 /// How runs with network reach it (ADR-0026).
 #[derive(Debug, Clone)]
@@ -139,6 +154,31 @@ impl Settings {
         if let Some(list) = spec["Env"].as_array_mut() {
             list.extend(env.iter().map(|(k, v)| json!(format!("{k}={v}"))));
         }
+        spec
+    }
+
+    /// A browser session: the browser image and its driver, hardened like a run, with room for
+    /// Chromium (memory, processes, open files, shared memory, a larger `/tmp` for its profile).
+    pub(crate) fn browser_spec(&self, net: Option<&RunNet>) -> Value {
+        let mut spec = self.spec_for(net);
+        let Some(b) = &self.browser else {
+            return spec;
+        };
+        spec["Image"] = json!(b.image);
+        spec["Entrypoint"] = Value::Null;
+        spec["Cmd"] = Value::Null;
+        spec["WorkingDir"] = json!("/tmp");
+        spec["Labels"] = json!({ "bragnan.sandbox": "run", "bragnan.sandbox.kind": "browser" });
+        let host = &mut spec["HostConfig"];
+        host["Memory"] = json!(b.memory_bytes);
+        host["MemorySwap"] = json!(b.memory_bytes);
+        host["PidsLimit"] = json!(self.pids.max(BROWSER_PIDS));
+        host["ShmSize"] = json!(BROWSER_SHM);
+        host["Ulimits"] = json!([
+            { "Name": "nofile", "Soft": BROWSER_FILES, "Hard": BROWSER_FILES },
+            { "Name": "core", "Soft": 0, "Hard": 0 }
+        ]);
+        host["Tmpfs"]["/tmp"] = json!(format!("rw,nosuid,nodev,noexec,size={BROWSER_TMP},mode=1777"));
         spec
     }
 
@@ -507,6 +547,7 @@ mod tests {
             pids: 128,
             work_bytes: 256 << 20,
             egress: None,
+            browser: None,
         };
         let spec = s.spec();
         let h = &spec["HostConfig"];
@@ -524,6 +565,29 @@ mod tests {
         assert!(plain.spec()["HostConfig"].get("Dns").is_none());
         assert!(plain.spec()["HostConfig"].get("Runtime").is_none());
         assert_eq!(plain.isolation(), "container");
+
+        // A browser session: its image and room for Chromium, locked down the same way.
+        let with_browser = Settings {
+            browser: Some(Browser {
+                image: "browser:test".into(),
+                memory_bytes: 1536 << 20,
+            }),
+            ..plain
+        };
+        let spec = with_browser.browser_spec(None);
+        let h = &spec["HostConfig"];
+        assert_eq!(spec["Image"], "browser:test");
+        assert_eq!(spec["Entrypoint"], Value::Null);
+        assert_eq!(spec["User"], USER);
+        assert_eq!(h["Memory"], json!(1536_i64 << 20));
+        assert_eq!(h["MemorySwap"], h["Memory"]);
+        assert_eq!(h["ReadonlyRootfs"], true);
+        assert_eq!(h["CapDrop"], json!(["ALL"]));
+        assert_eq!(h["NetworkMode"], "none");
+        assert_eq!(h["PidsLimit"], json!(BROWSER_PIDS));
+        assert_eq!(h["ShmSize"], json!(BROWSER_SHM));
+        assert!(h["Tmpfs"]["/tmp"].as_str().unwrap_or_default().contains("noexec"));
+        assert_eq!(spec["Labels"]["bragnan.sandbox"], "run");
     }
 
     #[test]

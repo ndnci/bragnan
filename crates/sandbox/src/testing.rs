@@ -11,7 +11,7 @@ use zeroize::Zeroizing;
 
 use crate::client::SandboxClient;
 use crate::docker::Docker;
-use crate::runner::{Egress, Settings};
+use crate::runner::{Browser, Egress, Settings};
 use crate::server::{Controller, router};
 
 /// The token of test controllers.
@@ -48,11 +48,58 @@ pub async fn ensure_image(docker: &Docker, image: &str) {
     assert!(status.success(), "building the sandbox runtime image failed");
 }
 
+/// The browser image tests use (`BRAGNAN_TEST_SANDBOX_BROWSER_IMAGE`, else a local build).
+pub fn browser_image() -> String {
+    std::env::var("BRAGNAN_TEST_SANDBOX_BROWSER_IMAGE")
+        .unwrap_or_else(|_| "bragnan-sandbox-browser:dev".into())
+}
+
+/// Builds the browser image when it is missing (the first build downloads Playwright's image).
+pub async fn ensure_browser_image(docker: &Docker, image: &str) {
+    if docker.image_exists(image).await.unwrap() {
+        return;
+    }
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
+    let status = std::process::Command::new("docker")
+        .args([
+            "build",
+            "-q",
+            "-f",
+            "deploy/docker/sandbox-browser.Dockerfile",
+            "-t",
+            image,
+            ".",
+        ])
+        .current_dir(root)
+        .status()
+        .expect("docker build");
+    assert!(status.success(), "building the sandbox browser image failed");
+}
+
 /// A running controller: its client, its base URL, and the engine.
 pub async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClient, String, Docker) {
+    controller_with(memory_mb, egress, false).await
+}
+
+/// The same, with browser sessions when `browser` is true.
+pub async fn controller_with(
+    memory_mb: i64,
+    egress: Option<Egress>,
+    browser: bool,
+) -> (SandboxClient, String, Docker) {
     let docker = Docker::new("/var/run/docker.sock");
     let image = image();
     ensure_image(&docker, &image).await;
+    let browser = if browser {
+        let image = browser_image();
+        ensure_browser_image(&docker, &image).await;
+        Some(Browser {
+            image,
+            memory_bytes: 1536 << 20,
+        })
+    } else {
+        None
+    };
     let gvisor = docker.has_runtime("runsc").await.unwrap();
     let settings = Settings {
         image,
@@ -62,6 +109,7 @@ pub async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClien
         pids: 64,
         work_bytes: 32 << 20,
         egress,
+        browser,
     };
     let c = Arc::new(Controller::new(
         docker.clone(),

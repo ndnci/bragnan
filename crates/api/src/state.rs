@@ -63,6 +63,7 @@ impl AppState {
     }
 
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
+        let files = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
         Self {
             queue: Queue::new(db.clone()),
             hub: EventHub::spawn(db.system().clone(), CancellationToken::new()),
@@ -76,7 +77,11 @@ impl AppState {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: bragnan_oauth::Clients::from_config(&cfg),
                 })
-                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg)),
+                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
+                .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
+                    &cfg,
+                    files.clone(),
+                )),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
@@ -84,7 +89,7 @@ impl AppState {
                 cfg.mode,
                 cfg.storage_dir.join("models").join("embeddings"),
             ),
-            files: bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone()),
+            files,
             url_signer: Arc::new(tokio::sync::OnceCell::new()),
             oidc: cfg.oidc.clone().map(|o| {
                 Arc::new(bragnan_identity::oidc::Provider::new(

@@ -1,6 +1,6 @@
 # Threat model
 
-Version 16 · 2026-12-09. Update this page whenever a change adds an entry point, a trust boundary
+Version 17 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -44,7 +44,8 @@ zero-knowledge.
    limits (`crates/memory/src/extract.rs`).
 6. **Core → code sandbox.** The worker and the API ask the sandbox controller to run code, with a
    token; the controller is the only process that reaches the container engine, and programs run
-   in locked-down containers without network (ADR-0025). The browser service (BR-001) is planned.
+   in locked-down containers without network (ADR-0025). Web pages are rendered by a Chromium
+   in such a container too, reaching the network only through the egress proxy (ADR-0028).
 7. **Chat apps → API and worker.** Telegram and WhatsApp deliver what anyone writes to the bot or
    number; a chat acts for a person only once linked with a one-time code (ADR-0022).
 8. **MCP servers ↔ assistant.** Tools of servers people connect reach the model; other apps call
@@ -139,6 +140,16 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   arguments, never an image, mount or option, and refuses environment variables it sets itself
   (`PATH`, `HOME`, proxies, `LD_*`, `NODE_OPTIONS`, …). Programs cannot install anything at
   start: what runs is what the administrator put in the runtime image.
+- The browser (BR-001, ADR-0028) is a sandbox session of the browser image: Chromium with one
+  ephemeral profile, as `nobody`, read-only, without capabilities, with more memory, processes
+  and shared memory than a run but the same isolation, closed after five idle minutes or thirty
+  minutes. The controller starts its own driver and takes no command or variables for it. Every
+  page and resource goes through the session's egress proxy (the loopback too), so the
+  allowlist and the SSRF guard apply to every request a page makes. Only http and https
+  addresses open; what password fields hold never comes back to the model; page content reaches
+  the model framed as data; opening a page and acting on it are external, sensitive tools;
+  downloads go to Files through the malware scan and are not opened. The driver does not hide
+  automation or get past CAPTCHAs and access restrictions.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.

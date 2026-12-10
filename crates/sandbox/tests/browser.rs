@@ -1,0 +1,177 @@
+//! A browser session against the real container engine (ADR-0028): Chromium in the browser
+//! image, locked down like a run, reaching a page on this host only through the egress proxy.
+//! Needs Docker; builds the browser image when it is missing (a large first download).
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::Arc;
+use std::time::Duration;
+
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use bragnan_core::error::ErrorKind;
+use bragnan_sandbox::client::SandboxSession;
+use bragnan_sandbox::runner::{Egress, LABEL};
+use bragnan_sandbox::session::SessionRequest;
+use bragnan_sandbox::testing::controller_with;
+use serde_json::{Value, json};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+const PAGE: &str = r#"<!doctype html><html><head><title>Orders</title></head><body>
+<h1>Your orders</h1>
+<label>Email <input name="email"></label>
+<label>Password <input type="password" name="password"></label>
+<button onclick="document.querySelector('h1').textContent = 'Signed in as ' + document.querySelector('[name=email]').value">Sign in</button>
+<a href="/report.csv">Get the report</a>
+</body></html>"#;
+
+/// A small site on this host's loopback: a page and a file to download.
+async fn origin() -> u16 {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        loop {
+            let (mut s, _) = listener.accept().await.unwrap();
+            tokio::spawn(async move {
+                let mut buf = vec![0u8; 8192];
+                let n = s.read(&mut buf).await.unwrap_or(0);
+                let head = String::from_utf8_lossy(&buf[..n]);
+                let path = head.split_whitespace().nth(1).unwrap_or("/").to_owned();
+                let response = if path.starts_with("/report.csv") {
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/csv\r\nContent-Disposition: attachment; filename=\"report.csv\"\r\nContent-Length: 8\r\nConnection: close\r\n\r\nid,total".to_owned()
+                } else {
+                    format!(
+                        "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{PAGE}",
+                        PAGE.len()
+                    )
+                };
+                let _ = s.write_all(response.as_bytes()).await;
+            });
+        }
+    });
+    port
+}
+
+async fn call(s: &SandboxSession, id: u64, method: &str, params: Value) -> Value {
+    let reply = s
+        .exchange(
+            &json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params }),
+            Some(id),
+            Duration::from_secs(60),
+        )
+        .await
+        .unwrap();
+    assert!(!reply.ended, "{method}: the driver stopped: {}", reply.stderr);
+    reply.reply.unwrap()
+}
+
+#[tokio::test]
+async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
+    let port = origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let (c, _, docker) = controller_with(
+        128,
+        Some(Egress {
+            rules: Arc::new(rules),
+            container: None,
+            subnets: Default::default(),
+        }),
+        true,
+    )
+    .await;
+    assert!(c.health().await.unwrap().browser);
+
+    // A browser session takes no command or variables of its own.
+    let bad = SessionRequest {
+        command: vec!["sh".into()],
+        env: Default::default(),
+        network: true,
+        browser: true,
+    };
+    assert_eq!(
+        c.open_session(&bad).await.err().unwrap().kind,
+        ErrorKind::Validation
+    );
+
+    let s = c
+        .open_session(&SessionRequest {
+            command: Vec::new(),
+            env: Default::default(),
+            network: true,
+            browser: true,
+        })
+        .await
+        .unwrap();
+    let base = format!("http://localhost:{port}");
+    let opened = call(&s, 1, "open", json!({ "url": format!("{base}/") })).await;
+    assert_eq!(opened["result"]["title"], "Orders", "{opened}");
+    assert_eq!(opened["result"]["status"], 200);
+
+    let tree = call(&s, 2, "read", json!({ "mode": "aria" })).await;
+    let content = tree["result"]["content"].as_str().unwrap();
+    assert!(content.contains("heading \"Your orders\""), "{content}");
+    assert!(content.contains("button \"Sign in\""), "{content}");
+
+    // Typing and clicking; what a password field holds never comes back.
+    call(
+        &s,
+        3,
+        "fill",
+        json!({ "role": "textbox", "name": "Email", "value": "ada@example.test" }),
+    )
+    .await;
+    call(
+        &s,
+        4,
+        "fill",
+        json!({ "role": "textbox", "name": "Password", "value": "correct-horse-battery" }),
+    )
+    .await;
+    call(&s, 5, "click", json!({ "role": "button", "name": "Sign in" })).await;
+    let text = call(&s, 6, "read", json!({ "mode": "text" })).await;
+    let text = text["result"]["content"].as_str().unwrap();
+    assert!(text.contains("Signed in as ada@example.test"), "{text}");
+    let tree = call(&s, 7, "read", json!({})).await.to_string();
+    assert!(!tree.contains("correct-horse-battery"), "{tree}");
+
+    // Ambiguous and unknown targets are refused with a reason.
+    let missing = call(&s, 8, "click", json!({ "role": "button", "name": "Pay now" })).await;
+    assert_eq!(missing["error"]["data"]["reason"], "not_found");
+
+    // A download comes back as data, for the quarantine.
+    call(
+        &s,
+        9,
+        "click",
+        json!({ "role": "link", "name": "Get the report" }),
+    )
+    .await;
+    let mut file = Value::Null;
+    for i in 0..20 {
+        let d = call(&s, 10 + i, "downloads", json!({})).await;
+        if let Some(first) = d["result"]["downloads"].get(0) {
+            file = first.clone();
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(250)).await;
+    }
+    assert_eq!(file["name"], "report.csv", "{file}");
+    assert_eq!(
+        STANDARD.decode(file["data"].as_str().unwrap()).unwrap(),
+        b"id,total"
+    );
+
+    let shot = call(&s, 40, "screenshot", json!({})).await;
+    let png = STANDARD.decode(shot["result"]["data"].as_str().unwrap()).unwrap();
+    assert!(png.starts_with(b"\x89PNG"), "not a PNG");
+
+    // Only http(s), and only where the proxy allows.
+    let file_url = call(&s, 41, "open", json!({ "url": "file:///etc/passwd" })).await;
+    assert_eq!(file_url["error"]["data"]["reason"], "invalid_url");
+    let elsewhere = call(&s, 42, "open", json!({ "url": "https://example.com/" })).await;
+    assert!(elsewhere.get("error").is_some(), "{elsewhere}");
+
+    s.close().await;
+    assert!(docker.labeled(LABEL).await.unwrap().is_empty());
+    assert!(docker.labeled_networks(LABEL).await.unwrap().is_empty());
+}

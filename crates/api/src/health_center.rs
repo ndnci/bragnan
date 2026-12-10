@@ -385,14 +385,21 @@ async fn malware_scan(state: &AppState) -> Check {
     )
 }
 
-/// The code sandbox (X-003): reachable, its engine answering, and whether runs get the stronger
-/// gVisor isolation or only a hardened container.
+/// The code sandbox (X-003): reachable, its engine answering, whether runs get the stronger
+/// gVisor isolation or only a hardened container, and its browser when the browser tools are on.
 async fn code_sandbox(state: &AppState) -> Check {
     const ID: &str = "code_sandbox";
     let Some(client) = bragnan_sandbox::client::SandboxClient::from_config(&state.cfg) else {
         return check(ID, Category::Optional, Status::Off, json!({}));
     };
     match client.health().await {
+        // Browser tools turned on, but the controller has no browser image (ADR-0028).
+        Ok(h) if h.engine && client.browser() && !h.browser => check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "isolation": h.isolation, "network": h.network, "browser_missing": true }),
+        ),
         Ok(h) if h.engine && h.isolation == "gvisor" => check(
             ID,
             Category::Optional,
