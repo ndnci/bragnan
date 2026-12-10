@@ -7,7 +7,9 @@
 
 ARG RUNTIME_IMAGE=debian:trixie-slim
 FROM ${RUNTIME_IMAGE}
+# upgrade: the Debian security fixes published since the base image was built.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends python3 nodejs bash coreutils tar ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY deploy/docker/sandbox-run.sh /usr/local/bin/bragnan-run

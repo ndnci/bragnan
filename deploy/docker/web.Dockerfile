@@ -18,6 +18,12 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
 RUN BRAGNAN_API_URL="$BRAGNAN_API_URL" pnpm --filter @bragnan/web build
 
 FROM ${NODE_IMAGE}
+# upgrade: the Debian security fixes published since the base image was built. The server runs
+# with node alone: npm, npx and corepack (and the packages they carry) are removed.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 # Read at run time too: the first render loads the signed-in person from the API.
 ARG BRAGNAN_API_URL=http://api:8080
 ENV BRAGNAN_API_URL=$BRAGNAN_API_URL \

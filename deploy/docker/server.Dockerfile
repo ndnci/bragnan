@@ -25,7 +25,9 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
        target/release/bragnan-sandbox /out/
 
 FROM ${RUNTIME_IMAGE}
+# upgrade: the Debian security fixes published since the base image was built.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates tini \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan --create-home bragnan

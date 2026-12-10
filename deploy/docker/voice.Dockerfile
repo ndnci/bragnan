@@ -51,9 +51,13 @@ RUN set -eu; \
     rm piper.tar.gz
 
 FROM ${NODE_IMAGE}
+# upgrade: the Debian security fixes published since the base image was built. The service runs
+# with node alone: npm, npx and corepack (and the packages they carry) are removed.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ffmpeg libgomp1 tini \
     && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg \
     && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan-voice --create-home bragnan-voice
 COPY --from=whisper /out/ /opt/whisper/
 COPY --from=piper /out/piper/ /opt/piper/
