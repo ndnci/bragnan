@@ -2,10 +2,11 @@
 
 | File | Use |
 | --- | --- |
-| `logo.png` | The Bragnan logo on transparency (1254 px). The source of every app icon. |
+| `logo.png` | The Bragnan logo on transparency, with room around it (1254 px). |
+| `logo-trim.png` | The same logo trimmed to its glow (846 × 773 px). The source of every app icon. |
 | `cover.jpg` | Logo, name and tagline on the dark background, for READMEs, release notes and link previews. |
 
-`node scripts/brand-assets.mjs` makes the sized files the apps use from `logo.png`:
+`node scripts/brand-assets.mjs` makes the sized files the apps use from `logo-trim.png`:
 
 - **Web.** The favicon and the Apple touch icon (`apps/web/src/app/icon.png`, `apple-icon.png`),
   the header mark (`apps/web/public/logo.png`), and the PWA and notification icons

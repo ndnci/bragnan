@@ -11,9 +11,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fromWeb = createRequire(join(root, "apps/web/package.json"));
 const sharp = createRequire(fromWeb.resolve("next/package.json"))("sharp");
 
-const SOURCE = join(root, "docs/assets/brand/logo.png");
-// The mark sits in a 1254 px square with room for its glow; keep a square around it.
-const CROP = { left: 160, top: 147, width: 940, height: 940 };
+const SOURCE = join(root, "docs/assets/brand/logo-trim.png");
+// Room around the trimmed mark for its glow, as a share of its longest side.
+const MARGIN = 0.05;
 // Dark navy with violet corners, as on the cover.
 const BACKGROUND = (size) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
@@ -26,7 +26,19 @@ const BACKGROUND = (size) =>
   <rect width="100%" height="100%" fill="url(#b)" opacity="0.7"/>
 </svg>`);
 
-const mark = () => sharp(SOURCE).extract(CROP);
+/** The trimmed mark centred on a transparent square, with a little room for the glow. */
+async function square() {
+  const { width, height } = await sharp(SOURCE).metadata();
+  const side = Math.round(Math.max(width, height) * (1 + 2 * MARGIN));
+  const x = Math.floor((side - width) / 2);
+  const y = Math.floor((side - height) / 2);
+  return sharp(SOURCE)
+    .extend({ left: x, right: side - width - x, top: y, bottom: side - height - y, background: "#0000" })
+    .png()
+    .toBuffer();
+}
+const SQUARE = await square();
+const mark = () => sharp(SQUARE);
 
 function out(path) {
   const file = join(root, path);
