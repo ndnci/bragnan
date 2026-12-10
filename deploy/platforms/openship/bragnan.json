@@ -1,0 +1,147 @@
+{
+  "$schema": "https://openship.io/app.schema.json",
+  "available": false,
+  "id": "bragnan",
+  "name": "Bragnan",
+  "description": "Your own intelligence: a private assistant with memory, files, tasks, mail, voice and apps, on your server with the language models you choose.",
+  "kind": "template",
+  "logo": "bragnan",
+  "category": "ai",
+  "tags": ["ai", "assistant", "agent", "self-hosted"],
+  "framework": "docker-compose",
+  "minEngine": "0.9.2",
+  "minResources": {
+    "memoryMb": 2048,
+    "cpuCores": 2
+  },
+  "services": [
+    {
+      "name": "postgres",
+      "image": "pgvector/pgvector:0.8.1-pg17",
+      "environment": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_DB": "postgres"
+      },
+      "secretEnv": ["POSTGRES_PASSWORD", "BRAGNAN_DB_OWNER_PASSWORD"],
+      "volumes": ["bragnan_pgdata:/var/lib/postgresql/data", "bragnan_secrets:/secrets"],
+      "entrypointArgv": [
+        "sh",
+        "-c",
+        "set -e\numask 077\nif [ ! -s /secrets/master.key ]; then\n  printenv BRAGNAN_MASTER_KEY | grep . > /secrets/master.key || head -c 32 /dev/urandom | base64 > /secrets/master.key\nfi\nchown 10001:10001 /secrets/master.key\nchmod 600 /secrets/master.key\numask 022\ncat > /docker-entrypoint-initdb.d/01-bragnan.sql <<'SQL'\n\\set ON_ERROR_STOP on\n\\getenv owner_pw BRAGNAN_DB_OWNER_PASSWORD\nCREATE ROLE bragnan_owner LOGIN CREATEDB PASSWORD :'owner_pw';\nCREATE ROLE bragnan_app NOLOGIN NOBYPASSRLS;\nGRANT bragnan_app TO bragnan_owner;\n\\connect template1\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE EXTENSION IF NOT EXISTS pgcrypto;\nCREATE EXTENSION IF NOT EXISTS citext;\n\\connect postgres\nCREATE DATABASE bragnan OWNER bragnan_owner;\n\\connect bragnan\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE EXTENSION IF NOT EXISTS pgcrypto;\nCREATE EXTENSION IF NOT EXISTS citext;\nALTER SCHEMA public OWNER TO bragnan_owner;\nSQL\nexec docker-entrypoint.sh postgres\n"
+      ],
+      "healthcheck": {
+        "test": "pg_isready -h 127.0.0.1 -U postgres -d bragnan",
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 30
+      },
+      "restart": "unless-stopped"
+    },
+    {
+      "name": "api",
+      "image": "@IMAGE_PREFIX@/bragnan-server:@VERSION@",
+      "environment": {
+        "BRAGNAN_MODE": "production",
+        "BRAGNAN_PUBLIC_URL": "{{publicUrl:web}}",
+        "DATABASE_URL": "postgres://bragnan_owner:{{config:BRAGNAN_DB_OWNER_PASSWORD}}@postgres:5432/bragnan",
+        "BRAGNAN_MASTER_KEY_FILE": "/run/secrets/bragnan/master.key",
+        "BRAGNAN_STORAGE_DIR": "/var/lib/bragnan",
+        "BRAGNAN_LOG_FORMAT": "json",
+        "BRAGNAN_BIND_ADDR": "0.0.0.0:8080",
+        "BRAGNAN_TRUST_PROXY_HEADERS": "true"
+      },
+      "secretEnv": ["DATABASE_URL"],
+      "volumes": ["bragnan_objects:/var/lib/bragnan", "bragnan_secrets:/run/secrets/bragnan:ro"],
+      "dependsOn": ["postgres"],
+      "healthcheck": {
+        "test": ["CMD", "bragnan", "status", "--url", "http://127.0.0.1:8080"],
+        "interval": "15s",
+        "timeout": "3s",
+        "startPeriod": "30s",
+        "retries": 5
+      },
+      "restart": "unless-stopped"
+    },
+    {
+      "name": "worker",
+      "image": "@IMAGE_PREFIX@/bragnan-server:@VERSION@",
+      "commandArgv": ["bragnan-worker"],
+      "environment": {
+        "BRAGNAN_MODE": "production",
+        "BRAGNAN_PUBLIC_URL": "{{publicUrl:web}}",
+        "DATABASE_URL": "postgres://bragnan_owner:{{config:BRAGNAN_DB_OWNER_PASSWORD}}@postgres:5432/bragnan",
+        "BRAGNAN_MASTER_KEY_FILE": "/run/secrets/bragnan/master.key",
+        "BRAGNAN_STORAGE_DIR": "/var/lib/bragnan",
+        "BRAGNAN_LOG_FORMAT": "json"
+      },
+      "secretEnv": ["DATABASE_URL"],
+      "volumes": ["bragnan_objects:/var/lib/bragnan", "bragnan_secrets:/run/secrets/bragnan:ro"],
+      "dependsOn": ["api"],
+      "healthcheck": {
+        "disable": true
+      },
+      "restart": "unless-stopped"
+    },
+    {
+      "name": "web",
+      "image": "@IMAGE_PREFIX@/bragnan-web:@VERSION@",
+      "exposed": true,
+      "exposedPort": 3000,
+      "dependsOn": ["api"],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+        ],
+        "interval": "15s",
+        "timeout": "3s",
+        "startPeriod": "20s",
+        "retries": 5
+      },
+      "restart": "unless-stopped"
+    }
+  ],
+  "configFields": [
+    {
+      "key": "POSTGRES_PASSWORD",
+      "service": "postgres",
+      "label": "Database superuser password",
+      "generate": "secret",
+      "secret": true
+    },
+    {
+      "key": "BRAGNAN_DB_OWNER_PASSWORD",
+      "service": "postgres",
+      "label": "Database password of Bragnan",
+      "generate": "secret",
+      "secret": true
+    }
+  ],
+  "endpoints": [
+    {
+      "service": "web",
+      "port": 3000,
+      "label": "Bragnan",
+      "kind": "http",
+      "required": true,
+      "scope": "public"
+    }
+  ],
+  "connection": {
+    "title": "Create the first administrator",
+    "guide": {
+      "intro": "Open the one-time setup link printed in the logs of the api service (your address followed by /setup#token=) to create the first administrator. For a new link, run `bragnan admin bootstrap-token` in the api service."
+    },
+    "outputs": [
+      {
+        "id": "app",
+        "label": "Bragnan",
+        "source": "publicUrl:web",
+        "kind": "url",
+        "recommended": true
+      }
+    ]
+  }
+}

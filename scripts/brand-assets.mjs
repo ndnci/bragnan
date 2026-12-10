@@ -103,4 +103,9 @@ await silhouette("apps/mobile/assets/notification-icon.png", 96);
 // Browser extension: toolbar and store icons (WXT picks up public/icon/<size>.png).
 for (const size of [16, 32, 48, 96, 128]) await transparent(`apps/extension/public/icon/${size}.png`, size);
 
+// Deployment platform catalogues (Coolify, Dokploy, OpenShip).
+await opaque("deploy/platforms/coolify/bragnan.png", 512, 0.86);
+await opaque("deploy/platforms/dokploy/bragnan/bragnan.png", 512, 0.86);
+await opaque("deploy/platforms/openship/bragnan.png", 512, 0.86);
+
 console.log("brand assets written");

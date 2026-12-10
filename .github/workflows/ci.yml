@@ -165,7 +165,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
   install:
-    name: Installer (install, back up, restore, update, uninstall)
+    name: Installer and platform templates
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -187,5 +187,7 @@ jobs:
           load: true
           tags: bragnan-web:dev
           cache-from: type=gha,scope=web
-      - run: sudo apt-get install -y --no-install-recommends age
+      - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
       - run: scripts/test-install.sh
+      - name: Coolify, Dokploy and OpenShip templates
+        run: scripts/test-platform-templates.py

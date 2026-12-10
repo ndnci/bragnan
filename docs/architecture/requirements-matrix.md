@@ -141,7 +141,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | H-004 | Statistics | done | `crates/api/src/routes/stats.rs` | `crates/api/tests/stats.rs`, E2E "stats" | `docs/operations/statistics.md` |
 | D-001 | Installer | done (preflight, dry run, coexistence, idempotent, checksums; update and uninstall separate) | `deploy/install/install.sh` | `scripts/test-install.sh` (CI job `install`) | `docs/operations/install.md` |
 | D-002 | Encrypted backup and restore | done (age; retention; restore keeps the replaced data aside) | `deploy/install/install.sh` | `scripts/test-install.sh` (CI job `install`) | `docs/operations/install.md` |
-| D-003 | Coolify, Dokploy, OpenShip templates | planned | — | — | — |
+| D-003 | Coolify, Dokploy, OpenShip templates | done locally; external validation not done (see the doc) | `deploy/platforms` | `scripts/test-platform-templates.py` (CI job `install`) | `docs/operations/platforms.md` |
 | D-004 | Multi-arch images | done | `deploy/docker` | local build | — |
 | D-005 | Cloud contracts and contract tests | planned | — | — | ADR-0008 |
 | DOC-001..005 | Docs site, website, README, release workflow, resource measurements | planned | — | — | — |

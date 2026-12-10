@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Deploys each platform template (deploy/platforms) on this machine's Docker and checks it works.
+
+The platforms themselves are not available here, so this does what each one documents it does
+with the template, then runs the result with Docker Compose:
+
+  coolify   fills the magic variables (SERVICE_URL_*, SERVICE_PASSWORD_*, SERVICE_REALBASE64_32_*)
+  dokploy   evaluates template.toml (${domain}, ${password:N}, ${base64:N}) into the environment,
+            and checks meta.json the way the templates repository's validator does
+  openship  turns the catalogue file into services (configFields, {{config:…}}, {{publicUrl:…}},
+            entrypointArgv, commandArgv), after checking it against the published JSON schema
+            when it can be downloaded (skipped offline)
+
+For each it starts the stack with local images (make docker-build), waits for the health checks,
+creates the first administrator through the setup link, restarts the server to check the vault key
+and the data persist, signs in, and removes everything it created.
+
+  scripts/test-platform-templates.py [coolify] [dokploy] [openship]
+  SERVER_IMAGE, WEB_IMAGE, TAG: the images (default bragnan-server:dev, bragnan-web:dev)
+"""
+
+import base64
+import json
+import os
+import re
+import secrets
+import shutil
+import socket
+import string
+import subprocess
+import sys
+import tempfile
+import time
+import tomllib
+import urllib.request
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+PLATFORMS = ROOT / "deploy" / "platforms"
+SERVER = f"{os.environ.get('SERVER_IMAGE', 'bragnan-server')}:{os.environ.get('TAG', 'dev')}"
+WEB = f"{os.environ.get('WEB_IMAGE', 'bragnan-web')}:{os.environ.get('TAG', 'dev')}"
+OPENSHIP_SCHEMA = "https://openship.io/app.schema.json"
+
+
+def ok(msg):
+    print(f"  \033[32m✓\033[0m {msg}", flush=True)
+
+
+def fail(msg):
+    raise SystemExit(f"\033[31mFAILED:\033[0m {msg}")
+
+
+def alnum(n):
+    return "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(n))
+
+
+def images(text):
+    return text.replace("@IMAGE_PREFIX@/bragnan-server:@VERSION@", SERVER).replace(
+        "@IMAGE_PREFIX@/bragnan-web:@VERSION@", WEB
+    )
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def check_metadata(name, text):
+    """Placeholders the release fills in, and nothing that names a real deployment."""
+    for placeholder in re.findall(r"@[A-Z_]+@", text):
+        if placeholder not in ("@IMAGE_PREFIX@", "@VERSION@", "@REPOSITORY_URL@"):
+            fail(f"{name}: unknown placeholder {placeholder}")
+    if re.search(r"(?i)password\s*[:=]\s*['\"]?[A-Za-z0-9]{12,}", text):
+        fail(f"{name}: a password is written in the template")
+
+
+# --- Coolify -------------------------------------------------------------------------------
+
+
+def render_coolify(url, work):
+    src = PLATFORMS / "coolify" / "bragnan.yaml"
+    text = src.read_text()
+    check_metadata("coolify", text)
+    header = dict(re.findall(r"^# (\w+): (.+)$", text, re.M))
+    for field in ("documentation", "slogan", "category", "tags", "logo", "port"):
+        if field not in header:
+            fail(f"coolify: header field {field} is missing")
+    if header["port"] != "3000":
+        fail("coolify: the port header must be the web app's (3000)")
+    if not (PLATFORMS / "coolify" / Path(header["logo"]).name).is_file():
+        fail("coolify: the logo file is missing")
+    doc = yaml.safe_load(text)
+    for name, svc in doc["services"].items():
+        for forbidden in ("ports", "container_name", "networks"):
+            if forbidden in svc:
+                fail(f"coolify: service {name} sets {forbidden}")
+    key = base64.b64encode(secrets.token_bytes(32)).decode()
+    env = {
+        "SERVICE_URL_WEB": url,
+        "SERVICE_FQDN_WEB": url.split("://", 1)[1],
+        "SERVICE_PASSWORD_DBOWNER": alnum(32),
+        "SERVICE_PASSWORD_POSTGRES": alnum(32),
+        "SERVICE_REALBASE64_32_MASTERKEY": key,
+    }
+    used = set(re.findall(r"\$\{?(SERVICE_[A-Z0-9_]+)", text))
+    missing = {u for u in used if u not in env and u != "SERVICE_URL_WEB_3000"}
+    if missing:
+        fail(f"coolify: magic variables this test does not fill: {sorted(missing)}")
+    (work / "compose.yml").write_text(images(text))
+    return env, key
+
+
+# --- Dokploy -------------------------------------------------------------------------------
+
+
+def dokploy_helper(expr, variables, domain):
+    name, _, arg = expr.partition(":")
+    if name == "domain":
+        return domain
+    if name == "password":
+        return alnum(int(arg or 32))
+    if name == "base64":
+        return base64.b64encode(secrets.token_bytes(int(arg or 32))).decode()
+    if name == "hash":
+        return secrets.token_hex(int(arg or 8))[: int(arg or 8)]
+    if name in variables:
+        return variables[name]
+    fail(f"dokploy: unknown helper ${{{expr}}}")
+
+
+def dokploy_eval(value, variables, domain):
+    return re.sub(r"\$\{([^}]+)\}", lambda m: dokploy_helper(m.group(1), variables, domain), value)
+
+
+def render_dokploy(url, work):
+    folder = PLATFORMS / "dokploy" / "bragnan"
+    meta = json.loads((folder / "meta.json").read_text())
+    for field in ("id", "name", "version", "description", "links", "logo", "tags"):
+        if not meta.get(field):
+            fail(f"dokploy: meta.json needs {field}")
+    if meta["id"] != folder.name:
+        fail("dokploy: meta.json id must be the folder name")
+    if set(meta["links"]) < {"github", "website", "docs"}:
+        fail("dokploy: links needs github, website and docs")
+    if not (folder / meta["logo"]).is_file():
+        fail("dokploy: the logo file is missing")
+    compose_text = (folder / "docker-compose.yml").read_text()
+    check_metadata("dokploy", compose_text + (folder / "template.toml").read_text())
+    doc = yaml.safe_load(compose_text)
+    for name, svc in doc["services"].items():
+        for forbidden in ("ports", "container_name", "networks"):
+            if forbidden in svc:
+                fail(f"dokploy: service {name} sets {forbidden}")
+    template = tomllib.loads((folder / "template.toml").read_text())
+    domain = url.split("://", 1)[1]
+    variables = {}
+    for k, v in template.get("variables", {}).items():
+        variables[k] = dokploy_eval(v, variables, domain)
+    for d in template["config"]["domains"]:
+        if d["serviceName"] not in doc["services"]:
+            fail(f"dokploy: domain for unknown service {d['serviceName']}")
+    env = {k: dokploy_eval(str(v), variables, domain) for k, v in template["config"]["env"].items()}
+    # The template asks for https (the domain gets a certificate in Dokploy); here the web app is
+    # reached on loopback over http, which production mode allows.
+    if env["BRAGNAN_PUBLIC_URL"] != f"https://{domain}":
+        fail("dokploy: BRAGNAN_PUBLIC_URL must be https on the domain")
+    env["BRAGNAN_PUBLIC_URL"] = url
+    used = set(re.findall(r"\$\{([A-Z0-9_]+)\}", compose_text))  # without a :- default
+    missing = used - set(env)
+    if missing:
+        fail(f"dokploy: the compose file uses variables template.toml does not set: {sorted(missing)}")
+    (work / "compose.yml").write_text(images(compose_text))
+    return env, env["BRAGNAN_MASTER_KEY"]
+
+
+# --- OpenShip ------------------------------------------------------------------------------
+
+
+def render_openship(url, work):
+    app = json.loads((PLATFORMS / "openship" / "bragnan.json").read_text())
+    check_metadata("openship", json.dumps(app))
+    try:
+        import jsonschema  # noqa: PLC0415
+
+        req = urllib.request.Request(OPENSHIP_SCHEMA, headers={"User-Agent": "template-check/1"})
+        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
+            schema = json.load(r)
+        errors = list(jsonschema.Draft7Validator(schema).iter_errors(app))
+        if errors:
+            fail("openship: " + "; ".join(f"{list(e.path)}: {e.message[:120]}" for e in errors))
+        ok("openship: valid against the published schema")
+    except (ImportError, OSError) as e:
+        print(f"  ! openship: schema check skipped ({e.__class__.__name__})")
+    config = {f["key"]: alnum(32) for f in app.get("configFields", [])}
+
+    def fill(value):
+        value = re.sub(r"\{\{config:([A-Z0-9_]+)\}\}", lambda m: config[m.group(1)], value)
+        return re.sub(r"\{\{publicUrl:[a-z0-9-]+(:\d+)?\}\}", url, value)
+
+    services, volumes = {}, {}
+    for svc in app["services"]:
+        env = {k: fill(v) for k, v in svc.get("environment", {}).items()}
+        for f in app.get("configFields", []):
+            if f["service"] == svc["name"]:
+                env[f["key"]] = config[f["key"]]
+        for key in svc.get("secretEnv", []):
+            if key not in env:
+                fail(f"openship: {svc['name']} declares secret {key} that nothing sets")
+        out = {"image": images(svc["image"]), "environment": env}
+        if "entrypointArgv" in svc:
+            out["entrypoint"] = svc["entrypointArgv"]
+        if "commandArgv" in svc:
+            out["command"] = svc["commandArgv"]
+        if svc.get("volumes"):
+            out["volumes"] = svc["volumes"]
+            for v in svc["volumes"]:
+                source = v.split(":", 1)[0]
+                if not source.startswith(("/", ".")):
+                    volumes[source] = None
+        if svc.get("dependsOn"):
+            out["depends_on"] = svc["dependsOn"]
+        if "restart" in svc:
+            out["restart"] = svc["restart"]
+        hc = svc.get("healthcheck")
+        if hc:
+            if hc.get("disable"):
+                out["healthcheck"] = {"disable": True}
+            else:
+                test = hc["test"] if isinstance(hc["test"], list) else ["CMD-SHELL", hc["test"]]
+                out["healthcheck"] = {"test": test}
+                for a, b in (("interval", "interval"), ("timeout", "timeout"), ("retries", "retries"), ("startPeriod", "start_period")):
+                    if a in hc:
+                        out["healthcheck"][b] = hc[a]
+        services[svc["name"]] = out
+    exposed = [s["name"] for s in app["services"] if s.get("exposed")]
+    if exposed != ["web"]:
+        fail(f"openship: only the web app is exposed, not {exposed}")
+    doc = {"services": services, "volumes": volumes}
+    # $ is literal in the catalogue file; Compose would read it as a variable.
+    (work / "compose.yml").write_text(yaml.safe_dump(doc, sort_keys=False).replace("$", "$$"))
+    return {}, None
+
+
+# --- Running -------------------------------------------------------------------------------
+
+
+def run(project, work, *args, check=True, capture=False, stdin=None):
+    cmd = ["docker", "compose", "-p", project, "--project-directory", str(work), "-f", "compose.yml", "-f", "local.yml", *args]
+    return subprocess.run(cmd, check=check, text=True, capture_output=capture, input=stdin, cwd=work)
+
+
+def wait_healthy(project, work, timeout=300):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        ids = run(project, work, "ps", "-aq", capture=True).stdout.split()
+        if ids:
+            out = subprocess.run(
+                ["docker", "inspect", "--format", "{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}", *ids],
+                text=True, capture_output=True, check=True,
+            ).stdout.split("\n")
+            states = [line.split() for line in out if line.strip()]
+            if all(s[1] == "running" and s[2] in ("healthy", "none") for s in states):
+                return
+        time.sleep(3)
+    run(project, work, "ps", "-a", check=False)
+    run(project, work, "logs", "--tail", "40", check=False)
+    fail("the services did not become healthy")
+
+
+def http(url, data=None, origin=None):
+    req = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None)
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    if origin:
+        req.add_header("Origin", origin)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (loopback test URL)
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+
+
+def deploy(name, render):
+    print(f"\n\033[1m{name}\033[0m", flush=True)
+    port = free_port()
+    url = f"http://127.0.0.1:{port}"
+    project = f"bragnan-tpl-{name}-{os.getpid()}"
+    work = Path(tempfile.mkdtemp(prefix=f"bragnan-{name}-"))
+    try:
+        env, key = render(url, work)
+        (work / ".env").write_text("".join(f"{k}={v}\n" for k, v in env.items()))
+        os.chmod(work / ".env", 0o600)
+        (work / "local.yml").write_text(f'services:\n  web:\n    ports: ["127.0.0.1:{port}:3000"]\n')
+        run(project, work, "config", "--quiet")
+        ok(f"{name}: docker compose accepts it")
+        run(project, work, "up", "-d", "--quiet-pull")
+        wait_healthy(project, work)
+        ok(f"{name}: every service is running and healthy")
+        if http(f"{url}/login") != 200:
+            fail(f"{name}: the web app does not answer")
+        link = run(project, work, "exec", "-T", "api", "bragnan", "admin", "bootstrap-token", capture=True).stdout
+        token = re.search(r"/setup#token=([A-Za-z0-9_-]+)", link)
+        if not token or f"{url}/setup#token=" not in link:
+            fail(f"{name}: no setup link for {url}")
+        password = "correct horse battery staple 42"
+        status = http(
+            f"{url}/api/v1/setup/bootstrap",
+            {"token": token.group(1), "email": "admin@example.org", "password": password, "display_name": "Ada",
+             "agent_name": "Bragnan", "locale": "en", "timezone": "UTC"},
+            origin=url,
+        )
+        if status != 201:
+            fail(f"{name}: creating the administrator answered {status}")
+        ok(f"{name}: the first administrator is created through the setup link")
+        stored = run(project, work, "exec", "-T", "api", "cat", "/run/secrets/bragnan/master.key", capture=True).stdout.strip()
+        if key is not None and stored != key:
+            fail(f"{name}: the vault key is not the one the platform generated")
+        mode = run(project, work, "exec", "-T", "api", "stat", "-c", "%u %a", "/run/secrets/bragnan/master.key", capture=True).stdout.strip()
+        if mode != "10001 600":
+            fail(f"{name}: the vault key is {mode}, not owned by the server with mode 600")
+        ok(f"{name}: the vault key is in place ({'from the platform' if key else 'generated on first start'}), mode 600")
+        run(project, work, "restart", "postgres", "api", "worker")
+        wait_healthy(project, work)
+        after = run(project, work, "exec", "-T", "api", "cat", "/run/secrets/bragnan/master.key", capture=True).stdout.strip()
+        if after != stored:
+            fail(f"{name}: the vault key changed after a restart")
+        if http(f"{url}/api/v1/auth/login", {"email": "admin@example.org", "password": password}, origin=url) != 200:
+            fail(f"{name}: signing in after a restart failed")
+        ok(f"{name}: after a restart the key and the account are still there")
+    finally:
+        run(project, work, "down", "-v", "--remove-orphans", check=False, capture=True)
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def main():
+    for image in (SERVER, WEB):
+        if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode != 0:
+            fail(f"image {image} is missing: run make docker-build first")
+    chosen = sys.argv[1:] or ["coolify", "dokploy", "openship"]
+    renders = {"coolify": render_coolify, "dokploy": render_dokploy, "openship": render_openship}
+    for name in chosen:
+        if name not in renders:
+            fail(f"unknown platform {name}")
+        deploy(name, renders[name])
+    print()
+    ok("platform templates passed")
+
+
+if __name__ == "__main__":
+    main()

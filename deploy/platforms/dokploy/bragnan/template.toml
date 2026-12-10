@@ -1,0 +1,27 @@
+[variables]
+main_domain = "${domain}"
+
+[config]
+mounts = []
+
+[[config.domains]]
+serviceName = "web"
+port = 3_000
+host = "${main_domain}"
+
+[config.env]
+BRAGNAN_PUBLIC_URL = "https://${main_domain}"
+POSTGRES_SUPERUSER_PASSWORD = "${password:32}"
+BRAGNAN_DB_OWNER_PASSWORD = "${password:32}"
+BRAGNAN_MASTER_KEY = "${base64:32}"
+BRAGNAN_MAX_UPLOAD_MB = "512"
+BRAGNAN_STORAGE_QUOTA_MB = "10240"
+BRAGNAN_SMTP_HOST = ""
+BRAGNAN_SMTP_PORT = ""
+BRAGNAN_SMTP_SECURITY = "starttls"
+BRAGNAN_SMTP_USERNAME = ""
+BRAGNAN_SMTP_PASSWORD = ""
+BRAGNAN_SMTP_FROM = ""
+BRAGNAN_OIDC_ISSUER = ""
+BRAGNAN_OIDC_CLIENT_ID = ""
+BRAGNAN_OIDC_CLIENT_SECRET = ""
