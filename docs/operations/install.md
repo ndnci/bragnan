@@ -17,7 +17,7 @@ covers the installer, and that page covers what runs.
 ## Download, check, read, run
 
 Each release publishes `install.sh`, the deployment files `bragnan-deploy-<version>.tar.gz` and
-`SHA256SUMS`. Check before you run:
+`SHA256SUMS`, with the platform templates and the browser extension. Check before you run:
 
 ```sh
 v=<version>
@@ -29,6 +29,11 @@ chmod +x install.sh
 ./install.sh check              # changes nothing
 ./install.sh install --domain bragnan.example.org
 ```
+
+`SHA256SUMS` is signed with Sigstore by the release workflow, and every file has a build
+provenance attestation: the release notes give the `cosign verify-blob` and
+`gh attestation verify` commands that prove the files were built by this repository's workflow
+from the release tag. The images are signed too (`cosign verify`).
 
 The installer downloads the deployment files of its own release and checks them against
 `SHA256SUMS`; a mismatch stops it before anything changes. Offline, give it the tarball:

@@ -1,5 +1,6 @@
 # Multi-architecture images (amd64, arm64) published to GitHub Container Registry for version
-# tags, or by hand. Each image gets SBOM and provenance attestations from BuildKit.
+# tags, or by hand. Each image gets SBOM and provenance attestations from BuildKit, and is signed
+# with Sigstore (keyless, this workflow's identity): `cosign verify` checks it.
 name: Images
 
 on:
@@ -17,6 +18,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     strategy:
       matrix:
         image: [server, web, sandbox-runtime, sandbox-browser, sandbox-build, voice]
@@ -38,7 +40,8 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-') }}
             type=sha
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: deploy/docker/${{ matrix.image }}.Dockerfile
@@ -50,3 +53,9 @@ jobs:
           provenance: mode=max
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign the image (by digest, which every tag points to)
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/bragnan-${{ matrix.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: cosign sign --yes "${IMAGE,,}@${DIGEST}"

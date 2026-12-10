@@ -1,4 +1,4 @@
-.PHONY: test test-unit test-integration test-e2e test-js test-install test-templates
+.PHONY: test test-unit test-integration test-e2e test-js test-install test-templates test-release
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
@@ -19,3 +19,6 @@ test-install: ## The installer end to end: install, back up, restore, update, un
 
 test-templates: ## Deploy the Coolify, Dokploy and OpenShip templates locally (needs `make docker-build`)
 	@scripts/test-platform-templates.py
+
+test-release: ## The release tooling: files, notes and version bumps in a throwaway clone (publishes nothing)
+	@scripts/test-release.sh

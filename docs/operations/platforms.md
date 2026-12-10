@@ -11,7 +11,9 @@ and the web app. The platform puts its proxy and certificate in front of the web
 | [OpenShip](https://openship.io) | `openship/bragnan.json`, `openship/bragnan.png` | an app of the OpenShip catalogue (`app.schema.json`) |
 
 The release fills in `@IMAGE_PREFIX@`, `@VERSION@` and `@REPOSITORY_URL@`, so the images are
-pinned to the release. Take the templates from a release, not from the main branch.
+pinned to the release. Take the templates from a release, not from the main branch: each release
+attaches `bragnan-coolify-<version>.yaml`, `bragnan-dokploy-<version>.tar.gz` and
+`bragnan-openship-<version>.json`, listed in its signed `SHA256SUMS`.
 
 ## What is different from the installer
 

@@ -49,3 +49,28 @@ French, under `fr/`); write other pages in English.
 The screenshots in `docs/public/screenshots/` (README and this site) are real screens of a fresh
 demo instance with fictional data, in light and dark. After a visible change to those screens,
 take them again with `make screenshots` and commit the pictures.
+
+## Releasing
+
+Versions follow [Semantic Versioning](https://semver.org): the HTTP API, the run events and the
+other formats in [Protocols and versions](reference/protocols.md) only change incompatibly in a
+new major version (`feat!:` or a `BREAKING CHANGE:` footer in the commit). A maintainer releases
+in three steps, and nothing is published before the last one:
+
+1. `make release-prepare VERSION=1.2.0` sets the version in the Rust workspace, the JavaScript
+   packages, the phone app and the OpenAPI document, and turns the changelog's **Unreleased**
+   section into the version's section. It commits, tags and pushes nothing; it prints the
+   commands to run once the changes are reviewed (commit, annotated tag `v1.2.0`, push).
+2. The tag starts two workflows. **Images** builds the container images for amd64 and arm64 and
+   signs them. **Release** builds the release files with `scripts/release-assets.sh` (the
+   installer and the templates with the version and addresses filled in, the deployment bundle,
+   the browser extension), lists them in `SHA256SUMS`, signs that list with Sigstore, attests
+   every file's provenance, and opens a **draft** release with notes from
+   `scripts/release-notes.sh`: the changelog section, the commits by kind, and how to install
+   and check the files.
+3. Read the draft and publish it. Publishing also publishes this documentation site.
+
+`make test-release` checks all of this locally without publishing anything: the release files
+(complete, filled, reproducible), the notes, and the version bumps in a throwaway clone. CI runs
+it on every change.
+
