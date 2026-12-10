@@ -6,7 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-The first version, not yet released.
+Nothing yet.
+
+## 0.1.0 — 2026-12-10
 
 ### Assistant
 - Runs streamed as typed steps and events over SSE, with a bounded agent loop, deny-by-default

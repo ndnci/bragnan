@@ -31,9 +31,6 @@ on one Linux server with Docker, keeps your data in your PostgreSQL and your vol
 to the model providers you connect: hosted ones with your own keys, or Ollama on your own
 hardware. Nothing reports home.
 
-> **Status:** the first version is being finished and has not been released yet. The installer
-> and the images below are published with the first release.
-
 ## Quick start
 
 On a Linux server with Docker and the Compose plugin (2.20 or newer):
