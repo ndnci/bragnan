@@ -8,6 +8,7 @@ import { appFileUrl, useApps, type App } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { AppAdmin } from "./apps/AppAdmin";
 import { AppDetails } from "./apps/AppDetails";
+import { DraftsView } from "./apps/DraftsView";
 import { PublishView } from "./apps/PublishView";
 import { RegistriesCard } from "./apps/RegistriesCard";
 import { SkillsView } from "./apps/SkillsView";
@@ -15,17 +16,24 @@ import { appName, localized } from "./apps/text";
 import { Card, Empty, PanelSkeleton } from "./ui";
 
 /** Apps and skills: what extends the agent, with code (apps) or without (skills). */
-type View = "apps" | "skills" | "publish";
+type View = "apps" | "drafts" | "skills" | "publish";
 
 export default function AppsPanel() {
   const t = useTranslations("apps");
   const focusSubmission = useUi((s) => s.focusSubmission);
-  const [view, setView] = useState<View>(focusSubmission ? "publish" : "apps");
-  // A notification about a submission opens Publish (adjusted while rendering, not in an effect).
+  const focusDraft = useUi((s) => s.focusDraft);
+  const [view, setView] = useState<View>(focusSubmission ? "publish" : focusDraft ? "drafts" : "apps");
+  // A notification about a submission opens Publish, one about a draft opens Drafts (adjusted
+  // while rendering, not in an effect).
   const [seen, setSeen] = useState(focusSubmission);
   if (focusSubmission !== seen) {
     setSeen(focusSubmission);
     if (focusSubmission) setView("publish");
+  }
+  const [seenDraft, setSeenDraft] = useState(focusDraft);
+  if (focusDraft !== seenDraft) {
+    setSeenDraft(focusDraft);
+    if (focusDraft) setView("drafts");
   }
   return (
     <div className="flex flex-col gap-4">
@@ -34,12 +42,21 @@ export default function AppsPanel() {
         onChange={(v) => setView(v as View)}
         data={[
           { value: "apps", label: t("tabs.apps") },
+          { value: "drafts", label: t("tabs.drafts") },
           { value: "skills", label: t("tabs.skills") },
           { value: "publish", label: t("tabs.publish") },
         ]}
         className="self-start"
       />
-      {view === "apps" ? <Apps /> : view === "skills" ? <SkillsView /> : <PublishView />}
+      {view === "apps" ? (
+        <Apps />
+      ) : view === "drafts" ? (
+        <DraftsView />
+      ) : view === "skills" ? (
+        <SkillsView />
+      ) : (
+        <PublishView />
+      )}
     </div>
   );
 }

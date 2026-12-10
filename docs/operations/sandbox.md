@@ -74,6 +74,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Also offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Offer the browser tools (see [The browser](#the-browser)); needs `BRAGNAN_SANDBOX_INTERNET`. |
+| `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Let the assistant write apps (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 
 The controller (`bragnan-sandbox`):
 
@@ -94,6 +95,10 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
 | `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)). Empty: no browser. |
 | `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | `1536` | Memory of each browser, no swap. |
+| `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)). Empty: no app builds. |
+| `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | `2048` | Memory of each app build, no swap. |
+| `BRAGNAN_SANDBOX_BUILD_CPUS` | `2` | CPUs of each app build. |
+| `BRAGNAN_SANDBOX_BUILD_WORK_MB` | `1024` | Size of an app build's working directory (sources, cache copy, output). |
 
 Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time limit of 1 to 300
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
@@ -173,6 +178,33 @@ BRAGNAN_SANDBOX_BROWSER=true
 - With `*` in the allowlist a page can reach any public host. List sites instead to keep the
   assistant to them.
 
+
+## App builds
+
+The assistant can write an app on request (design: ADR-0032; the format: `docs/apps`). Its Rust
+code is compiled to WebAssembly and its tests are run by the controller in a dedicated image, then
+the interface is rendered by the browser with sample data for the screenshots.
+
+```
+# The sandbox service
+BRAGNAN_SANDBOX_BUILD_IMAGE=ghcr.io/OWNER/bragnan-sandbox-build:latest
+BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # for screenshots
+# The worker
+BRAGNAN_SANDBOX_APP_BUILDS=true
+```
+
+- The image (about 1.2 GB) holds the Rust toolchain, the app SDK and its few dependencies,
+  vendored, and a warm build cache. Builds never have network access: an app can only use the
+  SDK, `serde` and `serde_json`, with a fixed `Cargo.toml` and no build script. Build the image
+  yourself with `docker build -f deploy/docker/sandbox-build.Dockerfile -t bragnan-sandbox-build .`.
+- A build runs `cargo test`, then `cargo build --release` for `wasm32-unknown-unknown`, in a
+  container locked down like a run, with the limits above and four minutes at most. It takes one
+  of the controller's run slots.
+- Without the browser image, builds still compile and test apps but take no screenshots, and
+  publishing (which needs one) is not possible until they do.
+- People see the drafts in **Apps → Drafts**. Installing one is for its author alone; publishing
+  needs a registry served by this instance (`BRAGNAN_REGISTRY_KEY`, see `docs/apps/registry.md`).
+
 ## Libraries
 
 The runtime image has only the Python and Node.js standard libraries. To offer more, build your
@@ -232,6 +264,9 @@ server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its
   the controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 - **"This sandbox has no browser"** (or the health center says so): `BRAGNAN_SANDBOX_BROWSER` is
   on for the worker but the controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
+- **"This sandbox does not build apps"**: `BRAGNAN_SANDBOX_APP_BUILDS` is on for the worker but
+  the controller has no `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
+  `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
   loads resources from other hosts that are not. Try the image by hand: `printf
   '{"jsonrpc":"2.0","id":1,"method":"read"}\n' | docker run --rm -i --network none

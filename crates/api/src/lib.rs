@@ -65,6 +65,18 @@ pub fn router(state: AppState) -> Router {
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
         .route("/apps", get(routes::apps::list))
+        .route("/apps/drafts", get(routes::app_drafts::list))
+        .route(
+            "/apps/drafts/{id}",
+            get(routes::app_drafts::detail).delete(routes::app_drafts::remove),
+        )
+        .route("/apps/drafts/{id}/install", post(routes::app_drafts::install))
+        .route("/apps/drafts/{id}/submit", post(routes::app_drafts::submit))
+        .route("/apps/drafts/{id}/package", get(routes::app_drafts::download))
+        .route(
+            "/apps/drafts/{id}/screenshots/{name}",
+            get(routes::app_drafts::screenshot),
+        )
         .route("/apps/install", post(routes::apps::install))
         .route(
             "/apps/{app_id}",

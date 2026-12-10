@@ -2176,6 +2176,77 @@ export function appFileUrl(checksum: string, path: string) {
   return `/api/v1/apps/files/${checksum}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
+// ---- Apps written by the assistant (PL-007, ADR-0032)
+
+export type AppDrafts = Schemas["AppDrafts"];
+export type AppDraft = Schemas["AppDraft"];
+export type AppDraftDetail = Schemas["AppDraftDetail"];
+
+const draftsKey = ["app-drafts"] as const;
+
+export function useAppDrafts() {
+  return useQuery({ queryKey: draftsKey, queryFn: () => unwrap(api.GET("/api/v1/apps/drafts")) });
+}
+
+export function useAppDraft(id: string | null) {
+  return useQuery({
+    queryKey: [...draftsKey, id],
+    queryFn: () => unwrap(api.GET("/api/v1/apps/drafts/{id}", { params: { path: { id: id ?? "" } } })),
+    enabled: !!id,
+  });
+}
+
+function useDraftsMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: draftsKey });
+      void qc.invalidateQueries({ queryKey: appsKey });
+      void qc.invalidateQueries({ queryKey: ["registry"] });
+      void qc.invalidateQueries({ queryKey: ["tools"] });
+    },
+  });
+}
+
+export function useInstallAppDraft() {
+  return useDraftsMutation((b: { id: string; accepted_permissions: string[] }) =>
+    unwrap(
+      api.POST("/api/v1/apps/drafts/{id}/install", {
+        params: { path: { id: b.id } },
+        body: { accepted_permissions: b.accepted_permissions },
+      }),
+    ),
+  );
+}
+
+export function useSubmitAppDraft() {
+  return useDraftsMutation((b: { id: string; notes: string }) =>
+    unwrap(
+      api.POST("/api/v1/apps/drafts/{id}/submit", {
+        params: { path: { id: b.id } },
+        body: { notes: b.notes, confirm: true },
+      }),
+    ),
+  );
+}
+
+export function useDeleteAppDraft() {
+  return useDraftsMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/apps/drafts/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** A screenshot of a draft's last build (a path inside its package, `screenshots/<name>.png`). */
+export function draftScreenshotUrl(id: string, path: string) {
+  return `/api/v1/apps/drafts/${id}/screenshots/${encodeURIComponent(path.replace(/^screenshots\//, ""))}`;
+}
+
+/** The draft's last build, signed with the person's publisher key, to publish elsewhere. */
+export function draftPackageUrl(id: string) {
+  return `/api/v1/apps/drafts/${id}/package`;
+}
+
 // ---- App registries (PL-006, ADR-0020)
 
 export type RegistryInfo = Schemas["RegistryInfo"];

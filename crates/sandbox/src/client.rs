@@ -18,6 +18,7 @@ pub struct SandboxClient {
     token: Secret<String>,
     internet: bool,
     browser: bool,
+    builds: bool,
 }
 
 impl std::fmt::Debug for SandboxClient {
@@ -40,6 +41,9 @@ pub struct Health {
     /// Whether browser sessions are offered (ADR-0028).
     #[serde(default)]
     pub browser: bool,
+    /// Whether app builds are offered (ADR-0032).
+    #[serde(default)]
+    pub builds: bool,
 }
 
 impl SandboxClient {
@@ -47,7 +51,11 @@ impl SandboxClient {
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let sb = cfg.sandbox.as_ref()?;
         match Self::new(&sb.url, sb.token.clone()) {
-            Ok(c) => Some(c.with_internet(sb.internet).with_browser(sb.browser)),
+            Ok(c) => Some(
+                c.with_internet(sb.internet)
+                    .with_browser(sb.browser)
+                    .with_builds(sb.app_builds),
+            ),
             Err(e) => {
                 tracing::error!(error = %e.message, "code sandbox unavailable");
                 None
@@ -63,7 +71,18 @@ impl SandboxClient {
             token,
             internet: false,
             browser: false,
+            builds: false,
         })
+    }
+
+    /// Whether the app writing tools are offered (ADR-0032).
+    pub fn with_builds(mut self, builds: bool) -> Self {
+        self.builds = builds;
+        self
+    }
+
+    pub fn builds(&self) -> bool {
+        self.builds
     }
 
     /// Whether browser sessions are offered (ADR-0028).

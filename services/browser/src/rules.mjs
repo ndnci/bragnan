@@ -175,3 +175,121 @@ export function checkInput(p) {
       throw refusal("kind is click, move, wheel, key or text.", "invalid_input");
   }
 }
+
+/** The origin app previews are served from, inside the browser only: nothing is fetched. */
+export const PREVIEW_ORIGIN = "https://app.preview";
+/** Files of one preview: how many, and their total size once decoded. */
+const PREVIEW_FILES = 100;
+const PREVIEW_BYTES = 2_000_000;
+
+const CONTENT_TYPES = /** @type {Record<string, string>} */ ({
+  html: "text/html; charset=utf-8",
+  js: "text/javascript; charset=utf-8",
+  mjs: "text/javascript; charset=utf-8",
+  css: "text/css; charset=utf-8",
+  json: "application/json",
+  svg: "image/svg+xml",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  woff2: "font/woff2",
+  txt: "text/plain; charset=utf-8",
+  md: "text/plain; charset=utf-8",
+});
+
+/** @param {string} path */
+export function contentType(path) {
+  const ext = path.split(".").pop()?.toLowerCase() ?? "";
+  return CONTENT_TYPES[ext] ?? "application/octet-stream";
+}
+
+/**
+ * @typedef {{ files: Map<string, Buffer>, entry: string, appId: string, calls: Record<string, unknown>,
+ *   theme: "light" | "dark", locale: string, width: number, height: number }} Preview
+ */
+
+/**
+ * An app preview to render (ADR-0032): the app's interface files (base64), its entry page, the
+ * sample output of each tool, and the size and look of the capture.
+ * @param {Record<string, unknown>} p
+ * @returns {Preview}
+ */
+export function checkPreview(p) {
+  const bad = (/** @type {string} */ m) => refusal(m, "invalid_preview");
+  if (!p.files || typeof p.files !== "object" || Array.isArray(p.files)) throw bad("files is required.");
+  const entries = Object.entries(/** @type {Record<string, unknown>} */ (p.files));
+  if (entries.length === 0 || entries.length > PREVIEW_FILES) throw bad("Between 1 and 100 files.");
+  const files = new Map();
+  let total = 0;
+  for (const [path, data] of entries) {
+    if (
+      !/^[A-Za-z0-9_][A-Za-z0-9_./-]{0,199}$/.test(path) ||
+      path.split("/").some((s) => s === ".." || s === "")
+    ) {
+      throw bad(`Invalid file path: ${path.slice(0, 100)}`);
+    }
+    if (typeof data !== "string") throw bad(`${path}: base64 content expected.`);
+    const buf = Buffer.from(data, "base64");
+    total += buf.length;
+    if (total > PREVIEW_BYTES) throw bad("The files are larger than 2 MB.");
+    files.set(path, buf);
+  }
+  const entry = typeof p.entry === "string" ? p.entry : "";
+  if (!files.has(entry) || !entry.endsWith(".html")) throw bad("entry must be one of the HTML files.");
+  const appId = typeof p.app_id === "string" && p.app_id.length <= 100 ? p.app_id : "app";
+  const calls = p.calls && typeof p.calls === "object" && !Array.isArray(p.calls) ? p.calls : {};
+  const theme = p.theme === "dark" ? "dark" : "light";
+  const locale = typeof p.locale === "string" && /^[a-z]{2}(-[A-Z]{2})?$/.test(p.locale) ? p.locale : "en";
+  const size = (
+    /** @type {unknown} */ v,
+    /** @type {number} */ min,
+    /** @type {number} */ max,
+    /** @type {number} */ d,
+  ) => (typeof v === "number" && Number.isInteger(v) ? Math.min(max, Math.max(min, v)) : d);
+  return {
+    files,
+    entry,
+    appId,
+    calls: /** @type {Record<string, unknown>} */ (calls),
+    theme,
+    locale,
+    width: size(p.width, 320, 1600, 800),
+    height: size(p.height, 240, 1200, 600),
+  };
+}
+
+/**
+ * The page that hosts a preview: the app's interface in a sandboxed frame, as Bragnan shows it, and
+ * a bridge (host API 1) that answers each tool call with its sample output.
+ * @param {Preview} v
+ */
+export function previewHost(v) {
+  // JSON inside a script element: "<" is escaped so no value can close the element.
+  const data = JSON.stringify({ app_id: v.appId, calls: v.calls, theme: v.theme, locale: v.locale }).replace(
+    /</g,
+    "\\u003c",
+  );
+  const bg = v.theme === "dark" ? "#1a1b1e" : "#ffffff";
+  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:${bg}}iframe{border:0;width:100%;height:100%;display:block}</style></head><body>
+<iframe id="app" sandbox="allow-scripts" src="${PREVIEW_ORIGIN}/${v.entry}"></iframe>
+<script>
+const d = ${data};
+const f = document.getElementById("app");
+const post = (m) => f.contentWindow.postMessage(Object.assign({ bragnan: 1 }, m), "*");
+window.addEventListener("message", (e) => {
+  if (e.source !== f.contentWindow) return;
+  const m = e.data;
+  if (!m || m.bragnan !== 1) return;
+  if (m.type === "ready") post({ type: "context", app_id: d.app_id, locale: d.locale, theme: d.theme });
+  if (m.type === "call" && typeof m.id === "string") {
+    if (Object.prototype.hasOwnProperty.call(d.calls, m.tool)) {
+      // As from Bragnan: the content is text, JSON values as JSON text.
+      const c = d.calls[m.tool];
+      post({ id: m.id, ok: { content: typeof c === "string" ? c : JSON.stringify(c), summary: "" } });
+    }
+    else post({ id: m.id, error: "No sample output for this tool." });
+  }
+});
+</script></body></html>`;
+}

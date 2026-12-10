@@ -22,7 +22,8 @@ export function PermissionReview({
 }: {
   opened: boolean;
   title: string;
-  version: AppVersion;
+  /** Gives tool titles; absent for a draft, whose tools are named as they are. */
+  version?: AppVersion;
   permissions: string[];
   confirmLabel: string;
   busy: boolean;

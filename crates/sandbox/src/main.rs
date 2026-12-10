@@ -21,6 +21,9 @@
 //!   them. In a container (Docker Compose), run networks have no gateway and this is not needed.
 //! - `BRAGNAN_SANDBOX_BROWSER_IMAGE`: the browser image (ADR-0028); browser sessions are offered
 //!   only when it is set. `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (1536).
+//! - `BRAGNAN_SANDBOX_BUILD_IMAGE`: the app build image (ADR-0032); app builds are offered only
+//!   when it is set. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` (2048), `BRAGNAN_SANDBOX_BUILD_CPUS` (2),
+//!   `BRAGNAN_SANDBOX_BUILD_WORK_MB` (1024).
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
 //!
 //! `bragnan-sandbox check` asks the running controller on the bind address whether it is healthy
@@ -29,7 +32,7 @@
 use std::sync::Arc;
 
 use bragnan_sandbox::docker::{Docker, valid_image};
-use bragnan_sandbox::runner::{self, Browser, Egress, Settings};
+use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
 use zeroize::Zeroizing;
 
@@ -141,6 +144,30 @@ async fn start() -> Result<(), String> {
             })
         }
     };
+    let builds = match var("BRAGNAN_SANDBOX_BUILD_IMAGE") {
+        None => None,
+        Some(image) => {
+            if !valid_image(&image) {
+                return Err("BRAGNAN_SANDBOX_BUILD_IMAGE is not a valid image reference".into());
+            }
+            if !docker.image_exists(&image).await.map_err(|e| e.to_string())? {
+                tracing::info!(%image, "pulling the app build image");
+                docker
+                    .pull(&image)
+                    .await
+                    .map_err(|e| format!("pulling {image}: {e}"))?;
+            }
+            let memory_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_MEMORY_MB", 2048, 768, 16384)?;
+            let cpus: f64 = number("BRAGNAN_SANDBOX_BUILD_CPUS", 2.0, 0.5, 16.0)?;
+            let work_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_WORK_MB", 1024, 512, 8192)?;
+            Some(Builds {
+                image,
+                memory_bytes: memory_mb << 20,
+                nano_cpus: (cpus * 1e9) as i64,
+                work_bytes: work_mb << 20,
+            })
+        }
+    };
     let me = own_container(&docker).await;
     runner::clean_leftovers(&docker, me.as_deref()).await;
     if !rules.is_empty() && me.is_none() && var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() != Some("true") {
@@ -175,6 +202,7 @@ async fn start() -> Result<(), String> {
         work_bytes: work_mb << 20,
         egress,
         browser,
+        builds,
     };
     tracing::info!(isolation = settings.isolation(), %bind, max_runs, "sandbox controller ready");
     let controller = Arc::new(Controller::new(docker, settings, token, max_runs));

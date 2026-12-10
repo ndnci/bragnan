@@ -10,6 +10,7 @@
 //! - [`toolset`] and [`tiering`]: which tools and which model a request gets (ADR-0012).
 
 pub mod activity;
+pub mod app_build;
 pub mod approvals;
 pub mod attachments;
 pub mod browser_recording;

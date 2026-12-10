@@ -2311,7 +2311,8 @@
       "update": "Actualización",
       "verified": "Editor verificado",
       "unknownPublisher": "Editor desconocido",
-      "unsigned": "Sin firmar"
+      "unsigned": "Sin firmar",
+      "draft": "Tu borrador"
     },
     "details": {
       "back": "Todas las apps",
@@ -2403,6 +2404,7 @@
     },
     "tabs": {
       "apps": "Apps",
+      "drafts": "Borradores",
       "skills": "Skills",
       "publish": "Publicar"
     }
@@ -2965,5 +2967,63 @@
       "benchFast": "{factor} s de trabajo por segundo de habla: lo bastante rápido para seguir el ritmo.",
       "benchSlow": "{factor} s de trabajo por segundo de habla: más lento que hablar."
     }
+  },
+  "drafts": {
+    "title": "Apps que escribió tu asistente",
+    "intro": "Pide una app a tu asistente: escribe el código, lo prueba en el entorno aislado y hace capturas. Tú decides si la instalas para ti o la publicas.",
+    "empty": "Aún no hay borradores. Pídele a tu asistente, por ejemplo: «Hazme una app para seguir mis lecturas».",
+    "noBuilds": "Tu administrador no ha activado la compilación de apps en esta instancia, así que tu asistente aún no puede probar apps.",
+    "untitled": "App sin título",
+    "line": "{id} · revisión {revision} · {when}",
+    "detailLine": "{id} {version} · revisión {revision}",
+    "status": {
+      "built": "Compilada y probada",
+      "failed": "La compilación falló",
+      "notBuilt": "Sin compilar"
+    },
+    "gone": "Este borrador ya no existe.",
+    "back": "Todos los borradores",
+    "summaryIntro": "Privado hasta que lo instales o lo publiques.",
+    "manifestProblem": "El manifiesto aún no es válido",
+    "askBuild": "Pide a tu asistente que compile y pruebe los últimos cambios antes de instalarla.",
+    "install": "Instalarla para mí",
+    "publish": "Publicar…",
+    "download": "Descargar firmada",
+    "delete": "Eliminar",
+    "installed": "{name} está instalada para ti.",
+    "reviewTitle": "¿Instalar {name}?",
+    "secrets": {
+      "title": "Parece un secreto",
+      "body": "Estas líneas parecen una clave o una contraseña, así que esta app no se puede publicar: {lines}. Pide a tu asistente que las quite; una app pide sus claves al instalarse."
+    },
+    "submitted": "Enviada al registro: sigue su revisión en Publicar.",
+    "deleteTitle": "¿Eliminar {name}?",
+    "deleteBody": "Se eliminan el borrador y sus compilaciones. Si la instalaste, la app sigue instalada.",
+    "build": {
+      "title": "Última compilación",
+      "intro": "Compilada y probada en el entorno aislado {when}.",
+      "tests": "Pruebas",
+      "log": "Mensajes del compilador",
+      "screenshot": "Captura {name}",
+      "failedHint": "Tu asistente lee este informe y puede corregir la app: pídele que lo intente de nuevo.",
+      "failedAt": {
+        "manifest": "El manifiesto no es válido",
+        "compile": "El código no compila",
+        "tests": "Fallaron pruebas",
+        "module": "No se pudo construir el módulo",
+        "package": "No se pudo crear el paquete",
+        "done": "Falló"
+      }
+    },
+    "files": {
+      "title": "Archivos",
+      "intro": "Todo lo que compone la app. Léelo antes de instalarla o publicarla.",
+      "empty": "Aún no hay archivos."
+    },
+    "publishTitle": "¿Publicar {name}?",
+    "publishIntro": "La app se firma con tu clave de editor y se envía al registro de esta instancia. Sus administradores la revisan antes de que otros puedan instalarla.",
+    "notes": "Notas para la revisión",
+    "notesHint": "Qué hace la app y cómo probarla.",
+    "reviewed": "He leído sus {files} archivos: no contienen secretos ni nada privado, y quiero publicarla."
   }
 }

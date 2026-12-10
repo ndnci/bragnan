@@ -1,6 +1,7 @@
 pub mod activity;
 pub mod agent;
 pub mod api_tokens;
+pub mod app_drafts;
 pub mod apps;
 pub mod auth;
 pub mod automations;

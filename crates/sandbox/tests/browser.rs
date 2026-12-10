@@ -172,6 +172,51 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
     assert!(elsewhere.get("error").is_some(), "{elsewhere}");
 
     s.close().await;
+
+    // An app preview (ADR-0032): offline, its tools answered by sample outputs.
+    let offline = c
+        .open_session(&SessionRequest {
+            command: Vec::new(),
+            env: Default::default(),
+            network: false,
+            browser: true,
+        })
+        .await
+        .unwrap();
+    let page = r#"<!doctype html><script src="bragnan-app.js"></script><p id="out">waiting</p>
+<img src="https://example.com/track.png"><script>
+bragnan.ready().then(() => bragnan.call("greet", {})).then((r) => { document.getElementById("out").textContent = r.content; });
+</script>"#;
+    let rendered = call(
+        &offline,
+        50,
+        "render",
+        json!({
+            "files": {
+                "ui/index.html": STANDARD.encode(page),
+                "ui/bragnan-app.js": STANDARD.encode(include_str!("../../../sdk/js/bragnan-app.js")),
+            },
+            "entry": "ui/index.html",
+            "app_id": "org.example.hello",
+            "calls": { "greet": "Hello from the sample" },
+            "theme": "dark",
+            "width": 640,
+            "height": 400,
+        }),
+    )
+    .await;
+    let png = STANDARD
+        .decode(
+            rendered["result"]["data"]
+                .as_str()
+                .unwrap_or_else(|| panic!("{rendered}")),
+        )
+        .unwrap();
+    assert!(png.starts_with(b"\x89PNG"));
+    assert_eq!(rendered["result"]["text"], "Hello from the sample", "{rendered}");
+    let bad = call(&offline, 51, "render", json!({ "files": {}, "entry": "x.html" })).await;
+    assert_eq!(bad["error"]["data"]["reason"], "invalid_preview");
+    offline.close().await;
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
     assert!(docker.labeled_networks(LABEL).await.unwrap().is_empty());
 }

@@ -103,6 +103,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
             "browser": c.settings.browser.is_some(),
+            "builds": c.settings.builds.is_some(),
         })),
     )
         .into_response()

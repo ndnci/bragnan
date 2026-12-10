@@ -449,6 +449,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAppDrafts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppDraft"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteAppDraft"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installAppDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/package": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["downloadAppDraft"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/screenshots/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppDraftScreenshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/drafts/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submitAppDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/files/{checksum}/{path}": {
         parameters: {
             query?: never;
@@ -4497,6 +4593,78 @@ export interface components {
             /** @description What to show in the confirmation, when asked. */
             title?: string | null;
         };
+        AppDraft: {
+            app_id?: string | null;
+            build?: components["schemas"]["AppDraftBuild"] | null;
+            /** @description The current revision built and passed: it can be installed or submitted. */
+            built: boolean;
+            /** Format: date-time */
+            created_at: string;
+            files: components["schemas"]["AppDraftFile"][];
+            /** Format: uuid */
+            id: string;
+            /** @description Why the manifest is not valid yet. */
+            manifest_problem?: string | null;
+            /** @description The manifest's English name, when it is valid. */
+            name?: string | null;
+            /** @description What the app may do, as the person accepts it on install. */
+            permissions: string[];
+            /** Format: int32 */
+            revision: number;
+            /** @description Lines that look like secrets (`path:line`): the draft cannot be published while any is left. */
+            secret_lines: string[];
+            /** Format: uuid */
+            submission_id?: string | null;
+            /** Format: date-time */
+            updated_at: string;
+            version?: string | null;
+        };
+        AppDraftBuild: {
+            /** Format: date-time */
+            at: string;
+            checks: components["schemas"]["RegistryCheck"][];
+            log?: string | null;
+            notes: string[];
+            /** Format: int32 */
+            revision: number;
+            /** @description Paths inside the built package, served by `getAppDraftScreenshot`. */
+            screenshots: string[];
+            /** @description Where it ended: `manifest`, `compile`, `tests`, `module`, `package` or `done`. */
+            stage: string;
+            /** @description `passed` or `failed`. */
+            status: string;
+            tests?: string | null;
+        };
+        AppDraftDetail: components["schemas"]["AppDraft"] & {
+            contents: components["schemas"]["AppDraftFileContent"][];
+        };
+        AppDraftFile: {
+            path: string;
+            size: number;
+        };
+        AppDraftFileContent: {
+            content: string;
+            path: string;
+        };
+        AppDraftInstall: {
+            /** @description The permission list the person saw and accepted. */
+            accepted_permissions: string[];
+        };
+        AppDraftSubmit: {
+            /** @description The person confirmed they reviewed the app and want it published. */
+            confirm: boolean;
+            /** @description For the reviewers (up to 4000 characters). */
+            notes?: string;
+        };
+        AppDrafts: {
+            /** @description The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`). */
+            builds: boolean;
+            drafts: components["schemas"]["AppDraft"][];
+            /** @description The caller's publisher key (base64), once they have submitted or downloaded a signed app. */
+            publisher_key?: string | null;
+            /** @description This instance serves a registry drafts can be submitted to. */
+            registry: boolean;
+        };
         AppFlagsBody: {
             enabled?: boolean | null;
             pinned?: boolean | null;
@@ -4571,7 +4739,10 @@ export interface components {
             signer?: string | null;
             /** Format: int64 */
             size: number;
-            /** @description `upload` or `registry`. */
+            /**
+             * @description `upload`, `registry`, or `draft` (an app the caller's assistant wrote, installed for them
+             *     alone).
+             */
             source: string;
             tools: components["schemas"]["AppTool"][];
             /** @description Signed by a publisher key this instance trusts. */
@@ -8972,6 +9143,250 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AppsDto"];
+                };
+            };
+        };
+    };
+    listAppDrafts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppDrafts"];
+                };
+            };
+        };
+    };
+    getAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppDraftDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppDraftInstall"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    downloadAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The package, signed with the caller's publisher key */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppDraftScreenshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A PNG image */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    submitAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppDraftSubmit"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistrySubmission"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

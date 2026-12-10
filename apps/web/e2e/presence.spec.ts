@@ -1675,6 +1675,152 @@ test("registry: submit an app, review and publish it, then add it to the catalog
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("app drafts: the assistant writes and tests an app; the person installs and publishes it", async () => {
+  test.skip(
+    !process.env.SANDBOX || !process.env.REGISTRY_PACKAGE,
+    "needs the code sandbox controller and the example apps (cargo and wasm32 on the host)",
+  );
+  test.setTimeout(360_000);
+  const manifest = {
+    schema: 1,
+    id: "org.example.quotes",
+    version: "1.0.0",
+    api: "^1",
+    name: { en: "Quotes" },
+    description: { en: "A quote to start the day." },
+    author: { name: "E2E", url: "https://example.org/quotes" },
+    license: "MIT",
+    limits: { memory_mb: 16, timeout_ms: 2000, fuel: 100000000 },
+    tools: [
+      {
+        name: "quote",
+        title: { en: "A quote" },
+        description: "Gives one of the app's quotes.",
+        parameters: {
+          type: "object",
+          properties: { index: { type: "integer" } },
+          additionalProperties: false,
+        },
+        effect: "read",
+      },
+    ],
+    ui: { entry: "ui/index.html" },
+  };
+  const lib = `use bragnan_app::{export, Error, Output};
+use serde::Deserialize;
+
+const QUOTES: [&str; 2] = ["Well begun is half done.", "Small steps every day."];
+
+#[derive(Deserialize)]
+struct Args {
+    #[serde(default)]
+    index: usize,
+}
+
+fn quote(args: Args) -> Result<Output, Error> {
+    let q = QUOTES.get(args.index).ok_or_else(|| Error::invalid("there is no such quote"))?;
+    Ok(Output::text(*q, "Gave a quote"))
+}
+
+export! {
+    "quote" => quote,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gives_quotes_and_refuses_others() {
+        assert_eq!(call_tool("quote", serde_json::json!({"index": 1}))["content"], "Small steps every day.");
+        assert_eq!(call_tool("quote", serde_json::json!({"index": 9}))["invalid"], true);
+    }
+}
+`;
+  const ui = `<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Quotes</title></head>
+  <body>
+    <h1>Today's quote</h1>
+    <p id="quote">…</p>
+    <script src="bragnan-app.js"></script>
+    <script>
+      bragnan.ready().then(() => bragnan.call("quote", {})).then((r) => {
+        document.getElementById("quote").textContent = r.content;
+      });
+    </script>
+  </body>
+</html>
+`;
+  const files = [
+    { path: "manifest.json", content: JSON.stringify(manifest, null, 2) },
+    { path: "src/lib.rs", content: lib },
+    { path: "ui/index.html", content: ui },
+    { path: "LICENSE", content: "MIT License\n\nCopyright (c) E2E\n" },
+    { path: "preview.json", content: JSON.stringify({ calls: { quote: "Well begun is half done." } }) },
+  ];
+  // The assistant writes the draft, then builds and tests it in the sandbox (no network).
+  await send(`Make me a quotes app [[tool:app_draft_write ${JSON.stringify({ files })}]]`);
+  await expect(page.getByTestId("run-steps")).toContainText("Started an app draft org.example.quotes", {
+    timeout: 60_000,
+  });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
+  const list = await page.request.get("/api/v1/apps/drafts");
+  const draftId = ((await list.json()) as { drafts: { id: string }[] }).drafts[0]!.id;
+  await send(`Build it [[tool:app_draft_build {"draft_id":"${draftId}"}]]`);
+  await expect(page.getByTestId("run-steps")).toContainText(
+    "Built and tested the app draft org.example.quotes",
+    { timeout: 240_000 },
+  );
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
+
+  // The person finds it under Apps → Drafts: its tests, its screenshot, its files.
+  await openMenuItem("Apps");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Drafts", { exact: true }).click();
+  const drafts = dialog.getByRole("list", { name: "Apps your assistant wrote" });
+  await expect(drafts).toContainText("Built and tested");
+  await drafts.getByRole("button", { name: /Quotes/ }).click();
+  await expect(dialog.getByText("org.example.quotes 1.0.0 · revision 1")).toBeVisible();
+  await expect(dialog.getByRole("region", { name: "Tests" })).toContainText("1 passed");
+  await expect(dialog.getByRole("img", { name: "Screenshot main.png" })).toBeVisible();
+  await expect(dialog.locator('pre[aria-label="src/lib.rs"]')).toContainText("Small steps every day.");
+  await page.screenshot({ path: "e2e/.results/app-draft.png" });
+
+  // Installed for the person alone, as a draft version, after reviewing its permissions.
+  await dialog.getByRole("button", { name: "Install for me" }).click();
+  const review = page.getByRole("dialog", { name: "Install Quotes?" });
+  await review.getByRole("button", { name: "Install for me" }).click();
+  await expect(review).toHaveCount(0);
+  await expect(page.getByText("Quotes is installed for you.")).toBeVisible();
+
+  // Publishing is the person's explicit choice: signed with their key, then reviewed.
+  await dialog.getByRole("button", { name: "Publish…" }).click();
+  const publish = page.getByRole("dialog", { name: "Publish Quotes?" });
+  const confirm = publish.getByRole("button", { name: "Publish…" });
+  await publish.getByLabel("Notes for the reviewers").fill("Written with my assistant.");
+  await expect(confirm).toBeDisabled();
+  await publish.getByRole("checkbox").check();
+  await confirm.click();
+  await expect(publish).toHaveCount(0);
+  await expect(dialog.getByRole("heading", { name: "Quotes 1.0.0" })).toBeVisible();
+  await expect(dialog.getByText("Waiting for review")).toBeVisible();
+  await expect(dialog.getByRole("list", { name: "Automatic checks" })).toContainText("Publisher signature");
+
+  // The installed app is marked as the person's draft.
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Apps$/ })
+    .click();
+  await dialog
+    .getByRole("list", { name: "Your apps" })
+    .getByRole("button", { name: /Quotes/ })
+    .click();
+  await expect(dialog.getByText("Your draft").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("skills: import a SKILL.md, review where it comes from, approve, edit and export it", async () => {
   await openMenuItem("Apps");
   const dialog = page.getByRole("dialog");

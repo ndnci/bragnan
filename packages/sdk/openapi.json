@@ -1223,6 +1223,311 @@
         }
       }
     },
+    "/api/v1/apps/drafts": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "listAppDrafts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDrafts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDraftDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "deleteAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/install": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "installAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppDraftInstall"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/package": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "downloadAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The package, signed with the caller's publisher key"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/screenshots/{name}": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppDraftScreenshot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A PNG image"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/submit": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "submitAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppDraftSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrySubmission"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/files/{checksum}/{path}": {
       "get": {
         "tags": [
@@ -14598,6 +14903,280 @@
           }
         }
       },
+      "AppDraft": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "files",
+          "permissions",
+          "built",
+          "secret_lines",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "build": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppDraftBuild",
+                "description": "The last build, when it is of the current revision."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "built": {
+            "type": "boolean",
+            "description": "The current revision built and passed: it can be installed or submitted."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppDraftFile"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "manifest_problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the manifest is not valid yet."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The manifest's English name, when it is valid."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the app may do, as the person accepts it on install."
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "secret_lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Lines that look like secrets (`path:line`): the draft cannot be published while any is left."
+          },
+          "submission_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AppDraftBuild": {
+        "type": "object",
+        "required": [
+          "revision",
+          "status",
+          "stage",
+          "checks",
+          "screenshots",
+          "notes",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistryCheck"
+            }
+          },
+          "log": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths inside the built package, served by `getAppDraftScreenshot`."
+          },
+          "stage": {
+            "type": "string",
+            "description": "Where it ended: `manifest`, `compile`, `tests`, `module`, `package` or `done`."
+          },
+          "status": {
+            "type": "string",
+            "description": "`passed` or `failed`."
+          },
+          "tests": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AppDraftDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppDraft"
+          },
+          {
+            "type": "object",
+            "required": [
+              "contents"
+            ],
+            "properties": {
+              "contents": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppDraftFileContent"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AppDraftFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "size"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AppDraftFileContent": {
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AppDraftInstall": {
+        "type": "object",
+        "required": [
+          "accepted_permissions"
+        ],
+        "properties": {
+          "accepted_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The permission list the person saw and accepted."
+          }
+        }
+      },
+      "AppDraftSubmit": {
+        "type": "object",
+        "required": [
+          "confirm"
+        ],
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "The person confirmed they reviewed the app and want it published."
+          },
+          "notes": {
+            "type": "string",
+            "description": "For the reviewers (up to 4000 characters)."
+          }
+        }
+      },
+      "AppDrafts": {
+        "type": "object",
+        "required": [
+          "drafts",
+          "builds",
+          "registry"
+        ],
+        "properties": {
+          "builds": {
+            "type": "boolean",
+            "description": "The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`)."
+          },
+          "drafts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppDraft"
+            }
+          },
+          "publisher_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The caller's publisher key (base64), once they have submitted or downloaded a signed app."
+          },
+          "registry": {
+            "type": "boolean",
+            "description": "This instance serves a registry drafts can be submitted to."
+          }
+        }
+      },
       "AppFlagsBody": {
         "type": "object",
         "properties": {
@@ -14862,7 +15441,7 @@
           },
           "source": {
             "type": "string",
-            "description": "`upload` or `registry`."
+            "description": "`upload`, `registry`, or `draft` (an app the caller's assistant wrote, installed for them\nalone)."
           },
           "tools": {
             "type": "array",

@@ -72,6 +72,10 @@ interface UiState {
   setFocusApp: (id: string | null) => void;
   /** A registry submission to show in Apps, Publish. */
   focusSubmission: string | null;
+  /** An app draft (written by the assistant) to show in Apps, Drafts. */
+  focusDraft: string | null;
+  openDraft: (id: string) => void;
+  setFocusDraft: (id: string | null) => void;
   /** A past request to show on the presence screen (from the search). */
   focusRequest: { id: string; question: string; conversationId: string } | null;
   openRequest: (r: { id: string; question: string; conversationId: string }) => void;
@@ -103,6 +107,7 @@ export const useUi = create<UiState>((set) => ({
   focusFile: null,
   focusApp: null,
   focusSubmission: null,
+  focusDraft: null,
   focusRequest: null,
   memoryQuery: null,
   inboxOpen: false,
@@ -123,6 +128,7 @@ export const useUi = create<UiState>((set) => ({
       focusFile: null,
       focusApp: null,
       focusSubmission: null,
+      focusDraft: null,
     }),
   closePanel: () => set({ panel: null }),
   setGuideStep: (guideStep) => set({ guideStep }),
@@ -145,6 +151,16 @@ export const useUi = create<UiState>((set) => ({
   openSubmission: (focusSubmission) =>
     set({ panel: "apps", lastPanel: "apps", menuOpen: false, focusApp: null, focusSubmission }),
   setFocusSubmission: (focusSubmission) => set({ focusSubmission }),
+  openDraft: (focusDraft) =>
+    set({
+      panel: "apps",
+      lastPanel: "apps",
+      menuOpen: false,
+      focusApp: null,
+      focusSubmission: null,
+      focusDraft,
+    }),
+  setFocusDraft: (focusDraft) => set({ focusDraft }),
   // The presence screen is behind every panel: close them to show the request.
   openRequest: (focusRequest) => set({ panel: null, menuOpen: false, focusRequest }),
   setFocusRequest: (focusRequest) => set({ focusRequest }),
@@ -166,6 +182,7 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   else if (subject.kind === "file" && subject.id) ui.openFile(subject.id);
   else if (subject.kind === "app" && subject.id) ui.openApp(subject.id);
   else if (subject.kind === "app_submission" && subject.id) ui.openSubmission(subject.id);
+  else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);
   else return false;
   return true;
 }

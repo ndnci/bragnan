@@ -1,0 +1,12 @@
+# Cargo in the app build image: vendored sources only, never the network.
+[source.crates-io]
+replace-with = "vendored"
+
+[source.vendored]
+directory = "/opt/bragnan-app/vendor"
+
+[net]
+offline = true
+
+[build]
+target-dir = "/work/target"

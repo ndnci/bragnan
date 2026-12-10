@@ -1,0 +1,24 @@
+# The crate every app built in the sandbox compiles as (ADR-0032). Only the app's sources change:
+# the dependencies are fixed, vendored in the build image, and nothing is downloaded.
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+build = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+bragnan-app = { path = "/opt/bragnan-app/sdk" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

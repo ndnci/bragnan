@@ -223,6 +223,23 @@ pub fn generate_key() -> Result<(zeroize::Zeroizing<String>, String), AppError> 
 pub fn build(dir: &Path, signing_key: Option<&str>) -> Result<(Vec<u8>, Package), AppError> {
     let mut files: BTreeMap<String, Vec<u8>> = BTreeMap::new();
     collect(dir, dir, &mut files)?;
+    pack(files, signing_key)
+}
+
+/// Builds a package from its files (path → content), with the same checks as [`build`].
+pub fn pack(
+    files: BTreeMap<String, Vec<u8>>,
+    signing_key: Option<&str>,
+) -> Result<(Vec<u8>, Package), AppError> {
+    if let Some(p) = files
+        .iter()
+        .find(|(p, d)| !crate::manifest::valid_path(p) || !allowed_file(p) || d.len() as u64 > MAX_FILE_BYTES)
+        .map(|(p, _)| p)
+    {
+        return Err(bad(format!(
+            "{p} cannot be packaged (unsupported file type or name, or larger than 20 MB)"
+        )));
+    }
     if files.len() > MAX_FILES {
         return Err(bad(format!("more than {MAX_FILES} files")));
     }

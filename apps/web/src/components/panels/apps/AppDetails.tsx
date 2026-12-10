@@ -125,7 +125,11 @@ export function AppDetails({ app, admin, onBack }: { app: App; admin: boolean; o
             <dt className="text-muted">{t("details.version")}</dt>
             <dd className="m-0 flex flex-wrap items-center gap-1">
               {version.version}
-              {version.trusted ? (
+              {version.source === "draft" ? (
+                <Badge size="xs" variant="light" color="grape">
+                  {t("badges.draft")}
+                </Badge>
+              ) : version.trusted ? (
                 <Badge size="xs" variant="light" color="accent">
                   {t("badges.verified")}
                 </Badge>

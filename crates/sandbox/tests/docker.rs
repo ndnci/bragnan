@@ -160,11 +160,58 @@ async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
     );
 
     sessions_answer_json_rpc_until_closed(&c).await;
+    apps_build_and_test_offline(&c).await;
 
     // Every container is gone.
     assert!(docker.labeled(LABEL).await.unwrap().is_empty());
 
     network_goes_only_through_the_proxy().await;
+}
+
+/// App builds (ADR-0032), when a build image is given (`BRAGNAN_TEST_SANDBOX_BUILD_IMAGE`):
+/// the tests run, the module comes back, failures say where they happened, never a network.
+async fn apps_build_and_test_offline(c: &SandboxClient) {
+    let app = |code: &str| RunRequest {
+        language: Language::App,
+        code: code.into(),
+        files: Vec::new(),
+        timeout_secs: Some(240),
+        network: false,
+    };
+    if bragnan_sandbox::testing::build_image().is_none() {
+        assert_eq!(
+            c.run(&app("")).await.unwrap_err().kind,
+            ErrorKind::Validation,
+            "a controller without a build image refuses builds"
+        );
+        return;
+    }
+    assert!(c.health().await.unwrap().builds);
+    let habits = include_str!("../../../examples/apps/habits/src/lib.rs");
+    let out = run(c, app(habits)).await;
+    assert_eq!(
+        (out.outcome, out.exit_code),
+        (Outcome::Exited, Some(0)),
+        "{out:?}"
+    );
+    assert!(out.stdout.contains("test result: ok. 3 passed"), "{}", out.stdout);
+    let wasm = out.files.iter().find(|f| f.name == "app.wasm").unwrap();
+    let bytes = STANDARD.decode(wasm.content_base64.as_ref().unwrap()).unwrap();
+    assert!(bytes.starts_with(b"\0asm"));
+
+    let failing =
+        format!("{habits}\n#[cfg(test)]\nmod more {{ #[test] fn fails() {{ assert_eq!(1, 2); }} }}\n");
+    let out = run(c, app(&failing)).await;
+    assert_eq!(out.exit_code, Some(3), "{out:?}");
+    assert!(out.stdout.contains("fails"), "{}", out.stdout);
+
+    let out = run(c, app("pub fn broken( {")).await;
+    assert_eq!(out.exit_code, Some(2), "{out:?}");
+    assert!(out.stderr.contains("error"), "{}", out.stderr);
+
+    let mut online = app(habits);
+    online.network = true;
+    assert_eq!(c.run(&online).await.unwrap_err().kind, ErrorKind::Validation);
 }
 
 /// A run with network: its own internal network, the proxy as the only way out, the rules

@@ -53,6 +53,9 @@ pub enum Language {
     Python,
     Node,
     Bash,
+    /// An app to compile to WebAssembly and test (ADR-0032), in the build image: the program is
+    /// its `src/lib.rs`, other modules are input files named `src/<name>.rs`.
+    App,
 }
 
 impl Language {
@@ -61,6 +64,7 @@ impl Language {
             Language::Python => "python",
             Language::Node => "node",
             Language::Bash => "bash",
+            Language::App => "app",
         }
     }
 
@@ -70,6 +74,7 @@ impl Language {
             Language::Python => "main.py",
             Language::Node => "main.js",
             Language::Bash => "main.sh",
+            Language::App => "lib.rs",
         }
     }
 }

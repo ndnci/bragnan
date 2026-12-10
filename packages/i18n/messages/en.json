@@ -2311,7 +2311,8 @@
       "update": "Update",
       "verified": "Verified publisher",
       "unknownPublisher": "Unknown publisher",
-      "unsigned": "Unsigned"
+      "unsigned": "Unsigned",
+      "draft": "Your draft"
     },
     "details": {
       "back": "All apps",
@@ -2403,6 +2404,7 @@
     },
     "tabs": {
       "apps": "Apps",
+      "drafts": "Drafts",
       "skills": "Skills",
       "publish": "Publish"
     }
@@ -2965,5 +2967,63 @@
       "benchFast": "{factor} s of work per second of speech: fast enough to keep up.",
       "benchSlow": "{factor} s of work per second of speech: slower than speaking."
     }
+  },
+  "drafts": {
+    "title": "Apps your assistant wrote",
+    "intro": "Ask your assistant to make an app: it writes the code, tests it in the sandbox and takes screenshots. You decide whether to install it for yourself or to publish it.",
+    "empty": "No drafts yet. Ask your assistant, for example: “Make me an app to track my reading.”",
+    "noBuilds": "Your administrator has not enabled app building on this instance, so your assistant cannot test apps yet.",
+    "untitled": "Untitled app",
+    "line": "{id} · revision {revision} · {when}",
+    "detailLine": "{id} {version} · revision {revision}",
+    "status": {
+      "built": "Built and tested",
+      "failed": "Build failed",
+      "notBuilt": "Not built"
+    },
+    "gone": "This draft no longer exists.",
+    "back": "All drafts",
+    "summaryIntro": "Private to you until you install or publish it.",
+    "manifestProblem": "The manifest is not valid yet",
+    "askBuild": "Ask your assistant to build and test the latest changes before installing.",
+    "install": "Install for me",
+    "publish": "Publish…",
+    "download": "Download signed",
+    "delete": "Delete",
+    "installed": "{name} is installed for you.",
+    "reviewTitle": "Install {name}?",
+    "secrets": {
+      "title": "Looks like a secret",
+      "body": "These lines look like a key or a password, so this app cannot be published: {lines}. Ask your assistant to remove them; an app asks for its keys when it is installed."
+    },
+    "submitted": "Submitted to the registry: follow its review under Publish.",
+    "deleteTitle": "Delete {name}?",
+    "deleteBody": "The draft and its builds are deleted. If you installed it, the app stays installed.",
+    "build": {
+      "title": "Last build",
+      "intro": "Built and tested in the sandbox {when}.",
+      "tests": "Tests",
+      "log": "Compiler messages",
+      "screenshot": "Screenshot {name}",
+      "failedHint": "Your assistant reads this report and can fix the app: ask it to try again.",
+      "failedAt": {
+        "manifest": "The manifest is not valid",
+        "compile": "The code does not compile",
+        "tests": "Tests failed",
+        "module": "The module could not be built",
+        "package": "The package could not be made",
+        "done": "Failed"
+      }
+    },
+    "files": {
+      "title": "Files",
+      "intro": "Everything the app is made of. Read it before you install or publish it.",
+      "empty": "No files yet."
+    },
+    "publishTitle": "Publish {name}?",
+    "publishIntro": "The app is signed with your publisher key and sent to this instance's registry. Its administrators review it before anyone else can install it.",
+    "notes": "Notes for the reviewers",
+    "notesHint": "What the app does and how to try it.",
+    "reviewed": "I have read its {files} files: they hold no secret and nothing private, and I want to publish it."
   }
 }

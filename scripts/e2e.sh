@@ -107,16 +107,22 @@ if [ -n "$HOST_CARGO" ]; then
   BROWSER_IMAGE="${BRAGNAN_TEST_BROWSER_IMAGE:-bragnan-sandbox-browser:dev}"
   docker image inspect "$BROWSER_IMAGE" >/dev/null 2>&1 ||
     docker build -q -f deploy/docker/sandbox-browser.Dockerfile -t "$BROWSER_IMAGE" . >"$LOG_DIR/browser-image.log" 2>&1
+  # The app drafts story (PL-007): apps the assistant writes are compiled and tested offline in
+  # the build image.
+  BUILD_IMAGE="${BRAGNAN_TEST_BUILD_IMAGE:-bragnan-sandbox-build:dev}"
+  docker image inspect "$BUILD_IMAGE" >/dev/null 2>&1 ||
+    docker build -q -f deploy/docker/sandbox-build.Dockerfile -t "$BUILD_IMAGE" . >"$LOG_DIR/build-image.log" 2>&1
   PORT=$SITE_PORT node apps/web/e2e/fake-site.mjs >"$LOG_DIR/site.log" 2>&1 &
   site_pid=$!
   BRAGNAN_SANDBOX_TOKEN="$(head -c 32 /dev/urandom | base64 | tr -d '/+=')"
   BRAGNAN_SANDBOX_TOKEN="$BRAGNAN_SANDBOX_TOKEN" BRAGNAN_SANDBOX_IMAGE="$SANDBOX_IMAGE" \
-    BRAGNAN_SANDBOX_BROWSER_IMAGE="$BROWSER_IMAGE" BRAGNAN_SANDBOX_EGRESS_PRIVATE="localhost:$SITE_PORT" \
+    BRAGNAN_SANDBOX_BROWSER_IMAGE="$BROWSER_IMAGE" BRAGNAN_SANDBOX_BUILD_IMAGE="$BUILD_IMAGE" \
+    BRAGNAN_SANDBOX_EGRESS_PRIVATE="localhost:$SITE_PORT" \
     BRAGNAN_SANDBOX_PROXY_ON_HOST=true \
     BRAGNAN_SANDBOX_BIND="127.0.0.1:$SANDBOX_PORT" target/debug/bragnan-sandbox >"$LOG_DIR/sandbox.log" 2>&1 &
   sandbox_pid=$!
   export BRAGNAN_SANDBOX_URL="http://127.0.0.1:$SANDBOX_PORT" BRAGNAN_SANDBOX_TOKEN \
-    BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true
+    BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true BRAGNAN_SANDBOX_APP_BUILDS=true
   SANDBOX=1
   # Run the binaries directly so the cleanup stops the real processes.
   target/debug/bragnan-api >"$LOG_DIR/api.log" 2>&1 &

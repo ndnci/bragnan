@@ -1,0 +1,350 @@
+//! Apps written by the assistant (PL-007, ADR-0032): the person's drafts, their last build, and
+//! what only the person decides: installing one for themselves, submitting one to the registry
+//! this instance serves (confirmed each time), or downloading it signed to publish elsewhere.
+//! Building is the assistant's job, in the sandbox; there is no build route.
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::{HeaderMap, HeaderValue, StatusCode, header},
+    response::IntoResponse,
+};
+use bragnan_apps::{
+    drafts::{self, BuildReport, Draft},
+    package,
+    publish::CheckStatus,
+};
+use bragnan_core::{Error, ErrorKind};
+use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use utoipa::ToSchema;
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    routes::registry::{CheckDto, SubmissionDto, submission_dto},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftFile)]
+pub struct FileDto {
+    pub path: String,
+    pub size: usize,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftBuild)]
+pub struct BuildDto {
+    pub revision: i32,
+    /// `passed` or `failed`.
+    pub status: String,
+    /// Where it ended: `manifest`, `compile`, `tests`, `module`, `package` or `done`.
+    pub stage: String,
+    pub tests: Option<String>,
+    pub log: Option<String>,
+    pub checks: Vec<CheckDto>,
+    /// Paths inside the built package, served by `getAppDraftScreenshot`.
+    pub screenshots: Vec<String>,
+    pub notes: Vec<String>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraft)]
+pub struct DraftDto {
+    pub id: Uuid,
+    pub app_id: Option<String>,
+    pub version: Option<String>,
+    /// The manifest's English name, when it is valid.
+    pub name: Option<String>,
+    pub revision: i32,
+    pub files: Vec<FileDto>,
+    /// Why the manifest is not valid yet.
+    pub manifest_problem: Option<String>,
+    /// What the app may do, as the person accepts it on install.
+    pub permissions: Vec<String>,
+    /// The last build, when it is of the current revision.
+    pub build: Option<BuildDto>,
+    /// The current revision built and passed: it can be installed or submitted.
+    pub built: bool,
+    /// Lines that look like secrets (`path:line`): the draft cannot be published while any is left.
+    pub secret_lines: Vec<String>,
+    pub submission_id: Option<Uuid>,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub updated_at: OffsetDateTime,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftFileContent)]
+pub struct FileContentDto {
+    pub path: String,
+    pub content: String,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftDetail)]
+pub struct DetailDto {
+    #[serde(flatten)]
+    pub draft: DraftDto,
+    pub contents: Vec<FileContentDto>,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDrafts)]
+pub struct DraftsDto {
+    pub drafts: Vec<DraftDto>,
+    /// The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`).
+    pub builds: bool,
+    /// This instance serves a registry drafts can be submitted to.
+    pub registry: bool,
+    /// The caller's publisher key (base64), once they have submitted or downloaded a signed app.
+    pub publisher_key: Option<String>,
+}
+
+fn build_dto(b: &BuildReport) -> BuildDto {
+    BuildDto {
+        revision: b.revision,
+        status: b.status.clone(),
+        stage: b.stage.clone(),
+        tests: b.tests.clone(),
+        log: b.log.clone(),
+        checks: b
+            .checks
+            .iter()
+            .map(|c| CheckDto {
+                code: c.code.clone(),
+                status: match c.status {
+                    CheckStatus::Pass => "pass",
+                    CheckStatus::Warn => "warn",
+                    CheckStatus::Fail => "fail",
+                }
+                .into(),
+                detail: c.detail.clone(),
+            })
+            .collect(),
+        screenshots: b.screenshots.clone(),
+        notes: b.notes.clone(),
+        at: b.at,
+    }
+}
+
+fn draft_dto(d: &Draft) -> DraftDto {
+    let m = d.manifest();
+    DraftDto {
+        id: d.id,
+        app_id: d.app_id.clone(),
+        version: d.version.clone(),
+        name: d.name(),
+        revision: d.revision,
+        files: d
+            .files
+            .iter()
+            .map(|(p, c)| FileDto {
+                path: p.clone(),
+                size: c.len(),
+            })
+            .collect(),
+        permissions: m.as_ref().map(|m| m.permission_list()).unwrap_or_default(),
+        manifest_problem: m.err(),
+        build: d.build.as_ref().map(build_dto),
+        built: d.built(),
+        secret_lines: drafts::secret_lines(d),
+        submission_id: d.submission_id,
+        created_at: d.created_at,
+        updated_at: d.updated_at,
+    }
+}
+
+#[utoipa::path(get, operation_id = "listAppDrafts", path = "/api/v1/apps/drafts", tag = "apps",
+    responses((status = 200, body = DraftsDto)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<DraftsDto>> {
+    let scope = ctx.scope();
+    let list = drafts::list(&state.db, scope).await?;
+    Ok(Json(DraftsDto {
+        drafts: list.iter().map(draft_dto).collect(),
+        builds: state.cfg.sandbox.as_ref().is_some_and(|s| s.app_builds),
+        registry: state.cfg.apps.registry.is_some(),
+        publisher_key: drafts::publisher(&state.db, scope).await?,
+    }))
+}
+
+#[utoipa::path(get, operation_id = "getAppDraft", path = "/api/v1/apps/drafts/{id}", tag = "apps",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = DetailDto), (status = 404, body = Problem)))]
+pub async fn detail(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<DetailDto>> {
+    let d = drafts::get(&state.db, ctx.scope(), id).await?;
+    Ok(Json(DetailDto {
+        draft: draft_dto(&d),
+        contents: d
+            .files
+            .iter()
+            .map(|(p, c)| FileContentDto {
+                path: p.clone(),
+                content: c.clone(),
+            })
+            .collect(),
+    }))
+}
+
+#[utoipa::path(delete, operation_id = "deleteAppDraft", path = "/api/v1/apps/drafts/{id}", tag = "apps",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn remove(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    drafts::remove(&state.db, ctx.scope(), id).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = AppDraftInstall)]
+pub struct InstallBody {
+    /// The permission list the person saw and accepted.
+    pub accepted_permissions: Vec<String>,
+}
+
+#[utoipa::path(post, operation_id = "installAppDraft", path = "/api/v1/apps/drafts/{id}/install", tag = "apps",
+    params(("id" = Uuid, Path)), request_body = InstallBody,
+    responses((status = 204), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn install(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<InstallBody>,
+) -> ApiResult<StatusCode> {
+    let runtime = state.app_runtime()?;
+    drafts::install(
+        &state.db,
+        ctx.scope(),
+        &runtime,
+        &state.cfg.apps.data_dir,
+        id,
+        &body.accepted_permissions,
+    )
+    .await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = AppDraftSubmit)]
+pub struct SubmitBody {
+    /// For the reviewers (up to 4000 characters).
+    #[serde(default)]
+    pub notes: String,
+    /// The person confirmed they reviewed the app and want it published.
+    pub confirm: bool,
+}
+
+#[utoipa::path(post, operation_id = "submitAppDraft", path = "/api/v1/apps/drafts/{id}/submit", tag = "apps",
+    params(("id" = Uuid, Path)), request_body = SubmitBody,
+    responses((status = 201, body = SubmissionDto), (status = 400, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn submit(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(body): Json<SubmitBody>,
+) -> ApiResult<(StatusCode, Json<SubmissionDto>)> {
+    if !body.confirm {
+        return Err(Error::new(
+            ErrorKind::Validation,
+            "Confirm that you want to publish this app.",
+        )
+        .into());
+    }
+    if state.cfg.apps.registry.is_none() {
+        return Err(Error::new(
+            ErrorKind::NotFound,
+            "This instance does not serve an app registry.",
+        )
+        .into());
+    }
+    let runtime = state.app_runtime()?;
+    let s = drafts::submit(&state.db, &state.envelope, ctx.scope(), &runtime, id, &body.notes).await?;
+    Ok((StatusCode::CREATED, Json(submission_dto(s))))
+}
+
+#[utoipa::path(get, operation_id = "downloadAppDraft", path = "/api/v1/apps/drafts/{id}/package", tag = "apps",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, description = "The package, signed with the caller's publisher key"),
+              (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn download(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    let (d, bytes) = drafts::signed_package(&state.db, &state.envelope, ctx.scope(), id).await?;
+    let name = format!(
+        "{}-{}.{}",
+        d.app_id.as_deref().unwrap_or("app"),
+        d.version.as_deref().unwrap_or("0.0.0"),
+        package::EXTENSION
+    );
+    let mut h = HeaderMap::new();
+    h.insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/octet-stream"),
+    );
+    // App ids and versions are restricted to letters, digits, dots, dashes and plus signs.
+    let disposition = format!("attachment; filename=\"{name}\"");
+    h.insert(
+        header::CONTENT_DISPOSITION,
+        HeaderValue::from_str(&disposition).map_err(|_| Error::new(ErrorKind::Internal, "file name"))?,
+    );
+    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    Ok((h, bytes))
+}
+
+#[utoipa::path(get, operation_id = "getAppDraftScreenshot", path = "/api/v1/apps/drafts/{id}/screenshots/{name}", tag = "apps",
+    params(("id" = Uuid, Path), ("name" = String, Path)),
+    responses((status = 200, description = "A PNG image"), (status = 404, body = Problem)))]
+pub async fn screenshot(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, name)): Path<(Uuid, String)>,
+) -> ApiResult<impl IntoResponse> {
+    let (_, bytes) = drafts::built_package(&state.db, ctx.scope(), id)
+        .await
+        .map_err(|e| {
+            if e.kind == ErrorKind::Conflict {
+                Error::not_found()
+            } else {
+                e
+            }
+        })?;
+    let pkg = package::read(&bytes).map_err(Error::from)?;
+    let path = format!("screenshots/{name}");
+    if !pkg.manifest.screenshots.contains(&path) || !name.ends_with(".png") {
+        return Err(Error::not_found().into());
+    }
+    let png = pkg.file(&path).ok_or_else(Error::not_found)?.to_vec();
+    let mut h = HeaderMap::new();
+    h.insert(header::CONTENT_TYPE, HeaderValue::from_static("image/png"));
+    h.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    h.insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static("default-src 'none'; sandbox"),
+    );
+    h.insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, no-cache"),
+    );
+    Ok((h, png))
+}

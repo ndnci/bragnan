@@ -2311,7 +2311,8 @@
       "update": "Aggiornamento",
       "verified": "Editore verificato",
       "unknownPublisher": "Editore sconosciuto",
-      "unsigned": "Non firmata"
+      "unsigned": "Non firmata",
+      "draft": "La tua bozza"
     },
     "details": {
       "back": "Tutte le app",
@@ -2403,6 +2404,7 @@
     },
     "tabs": {
       "apps": "App",
+      "drafts": "Bozze",
       "skills": "Skill",
       "publish": "Pubblica"
     }
@@ -2965,5 +2967,63 @@
       "benchFast": "{factor} s di lavoro per secondo di parlato: abbastanza veloce da stare al passo.",
       "benchSlow": "{factor} s di lavoro per secondo di parlato: più lento del parlato."
     }
+  },
+  "drafts": {
+    "title": "App scritte dal tuo assistente",
+    "intro": "Chiedi un’app al tuo assistente: scrive il codice, lo prova nella sandbox e fa gli screenshot. Decidi tu se installarla per te o pubblicarla.",
+    "empty": "Ancora nessuna bozza. Chiedi al tuo assistente, per esempio: «Fammi un’app per seguire le mie letture».",
+    "noBuilds": "L’amministrazione non ha attivato la compilazione delle app su questa istanza, quindi il tuo assistente non può ancora provare app.",
+    "untitled": "App senza titolo",
+    "line": "{id} · revisione {revision} · {when}",
+    "detailLine": "{id} {version} · revisione {revision}",
+    "status": {
+      "built": "Compilata e provata",
+      "failed": "Compilazione non riuscita",
+      "notBuilt": "Non compilata"
+    },
+    "gone": "Questa bozza non esiste più.",
+    "back": "Tutte le bozze",
+    "summaryIntro": "Privata finché non la installi o la pubblichi.",
+    "manifestProblem": "Il manifest non è ancora valido",
+    "askBuild": "Chiedi al tuo assistente di compilare e provare le ultime modifiche prima di installarla.",
+    "install": "Installala per me",
+    "publish": "Pubblica…",
+    "download": "Scarica firmata",
+    "delete": "Elimina",
+    "installed": "{name} è installata per te.",
+    "reviewTitle": "Installare {name}?",
+    "secrets": {
+      "title": "Sembra un segreto",
+      "body": "Queste righe sembrano una chiave o una password, quindi l’app non può essere pubblicata: {lines}. Chiedi al tuo assistente di toglierle; un’app chiede le sue chiavi quando viene installata."
+    },
+    "submitted": "Inviata al registro: segui la revisione in Pubblica.",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteBody": "La bozza e le sue compilazioni vengono eliminate. Se l’hai installata, l’app resta installata.",
+    "build": {
+      "title": "Ultima compilazione",
+      "intro": "Compilata e provata nella sandbox {when}.",
+      "tests": "Test",
+      "log": "Messaggi del compilatore",
+      "screenshot": "Screenshot {name}",
+      "failedHint": "Il tuo assistente legge questo rapporto e può correggere l’app: chiedigli di riprovare.",
+      "failedAt": {
+        "manifest": "Il manifest non è valido",
+        "compile": "Il codice non compila",
+        "tests": "Alcuni test non passano",
+        "module": "Impossibile costruire il modulo",
+        "package": "Impossibile creare il pacchetto",
+        "done": "Non riuscita"
+      }
+    },
+    "files": {
+      "title": "File",
+      "intro": "Tutto ciò che compone l’app. Leggilo prima di installarla o pubblicarla.",
+      "empty": "Ancora nessun file."
+    },
+    "publishTitle": "Pubblicare {name}?",
+    "publishIntro": "L’app viene firmata con la tua chiave di editore e inviata al registro di questa istanza. L’amministrazione la esamina prima che altri possano installarla.",
+    "notes": "Note per la revisione",
+    "notesHint": "Cosa fa l’app e come provarla.",
+    "reviewed": "Ho letto i suoi {files} file: non contengono segreti né nulla di privato, e voglio pubblicarla."
   }
 }

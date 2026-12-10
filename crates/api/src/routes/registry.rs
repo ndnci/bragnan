@@ -239,7 +239,7 @@ fn tools_of(m: &Manifest) -> Vec<ToolDto> {
         .collect()
 }
 
-fn submission_dto(s: publish::Submission) -> SubmissionDto {
+pub(crate) fn submission_dto(s: publish::Submission) -> SubmissionDto {
     let m = s.manifest;
     SubmissionDto {
         id: s.id,

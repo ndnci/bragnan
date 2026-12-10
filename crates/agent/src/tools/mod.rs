@@ -10,6 +10,7 @@
 //! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
 //! is never retried automatically.
 
+pub mod app_drafts;
 pub mod apps;
 pub mod automations;
 pub mod browser;
@@ -261,6 +262,16 @@ impl Registry {
         for t in access.into_iter().flat_map(browser::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "browser tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the app writing tools, when the sandbox builds apps (PL-007, ADR-0032).
+    pub fn with_app_authoring(mut self, access: Option<app_drafts::AppAuthoring>) -> Self {
+        for t in access.into_iter().flat_map(app_drafts::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "app writing tool rejected");
             }
         }
         self

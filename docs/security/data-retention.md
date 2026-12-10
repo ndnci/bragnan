@@ -57,6 +57,9 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Storage backends and their credentials | **Administration → File storage → Remove** (administrators; only when not in use and empty). |
 | Automations, with their run history | **Automations → Delete** removes an automation, its runs and its webhook secret. Runs keep a reason code, the cost and links to the task or agent run they produced; webhook bodies live only in the run's input. |
 | Usage records (tokens and costs) | Kept call by call for `BRAGNAN_USAGE_DETAIL_DAYS` (90 days by default, at least 62), then rolled up into one line per day, person, agent and model; the detailed calls are deleted. Daily totals are kept for budgets and statistics. Both are deleted with the user. |
+| App drafts (`app_drafts`) written by the assistant, with their last build | **Apps → Drafts → Delete**, or deleting the user. At most 20 per person. |
+| Draft versions installed for yourself (private packages) | Each new draft install removes the older draft versions no installation uses (nor keeps for rollback); the rest go with the user. |
+| Your publisher key (`app_publisher_keys`) | Kept so your later submissions are signed by the same key; deleted with the user. Its private half is sealed by the vault, re-wrapped on key rotation; its creation is audited. |
 | Vault secrets and model providers | **Settings → Models** removes a provider and its key. Deleting a secret removes its encrypted value; the Vault panel lists and deletes secrets. |
 
 Forgetting is done in a single transaction. It removes every version of a memory, its vectors and

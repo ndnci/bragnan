@@ -49,7 +49,8 @@ pub struct VersionDto {
     pub signer: Option<String>,
     /// Signed by a publisher key this instance trusts.
     pub trusted: bool,
-    /// `upload` or `registry`.
+    /// `upload`, `registry`, or `draft` (an app the caller's assistant wrote, installed for them
+    /// alone).
     pub source: String,
     /// The registry (base URL) this version was added from.
     pub registry: Option<String>,
@@ -703,7 +704,11 @@ pub async fn file(
         && m.ui.as_ref().is_some_and(|u| u.entry != path)
         && !path.ends_with(".html");
     if !interface_asset {
-        authed?;
+        // A private package (a draft, ADR-0032) is visible to its author and administrators only.
+        let Authed(ctx) = authed?;
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        catalog::package(&mut tx, &checksum).await?;
+        tx.commit().await.map_err(db_err)?;
     }
     let bytes = pkg.file(&path).ok_or_else(Error::not_found)?.to_vec();
     let mut h = HeaderMap::new();

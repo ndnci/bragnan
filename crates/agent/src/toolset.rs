@@ -147,7 +147,17 @@ pub async fn select(
         .map(|d| d.name.to_string())
         .collect();
     offered.insert(FIND_TOOLS.to_string());
-    let rest: Vec<&ToolDef> = all.into_iter().filter(|d| !d.core).collect();
+    // A tool the request names exactly (a person, or a skill's steps) is offered first.
+    for d in all.iter().filter(|d| !d.core && names(query, d.name)) {
+        if offered.len() >= max {
+            break;
+        }
+        offered.insert(d.name.to_string());
+    }
+    let rest: Vec<&ToolDef> = all
+        .into_iter()
+        .filter(|d| !d.core && !offered.contains(d.name))
+        .collect();
     let with_vectors = embedder.is_some();
     for (d, score) in rank(rest, query, embedder, cache).await {
         if offered.len() >= max {
@@ -159,6 +169,15 @@ pub async fn select(
         }
     }
     offered
+}
+
+/// Whether `text` holds `name` as a whole identifier (not inside a longer one).
+fn names(text: &str, name: &str) -> bool {
+    let ident = |c: char| c.is_alphanumeric() || c == '_';
+    text.match_indices(name).any(|(at, _)| {
+        !text[..at].chars().next_back().is_some_and(ident)
+            && !text[at + name.len()..].chars().next().is_some_and(ident)
+    })
 }
 
 /// Tools that `find_tools` made available earlier in the run.
@@ -329,6 +348,17 @@ mod tests {
         assert!(d.contains("create_event"), "{d:?}");
         let (none, _) = find(&r, &offered, "zzzz qqqq", None, &VectorCache::default()).await;
         assert!(none.starts_with("No other tool"));
+    }
+
+    #[tokio::test]
+    async fn tools_named_in_the_request_come_first() {
+        let r = registry(20);
+        let query = "Spreadsheets, spreadsheets: use get_weather, not other_tool_1x or my_get_weather";
+        let s = select(&r, query, None, &VectorCache::default(), 4).await;
+        assert!(s.contains("get_weather"), "{s:?}");
+        assert!(names("call get_weather.", "get_weather"));
+        assert!(!names("my_get_weather", "get_weather"));
+        assert!(!names("get_weather2", "get_weather"));
     }
 
     #[test]

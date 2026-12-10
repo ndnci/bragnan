@@ -125,4 +125,26 @@ Then each person installs it for themselves, after reviewing what it may do. An 
 for more (a new host, a secret, a write tool) waits until the person accepts it; they can roll
 back to the previous version, and admins can block an app, a version or a publisher at any time.
 
+
+## Ask your assistant
+
+When the instance has app builds on (`BRAGNAN_SANDBOX_APP_BUILDS`, see
+[the sandbox guide](../operations/sandbox.md#app-builds)), you can ask your assistant for an app
+instead (design: [ADR-0032](../architecture/adr/0032-agent-authored-apps.md)):
+
+1. It writes a draft: the manifest, the Rust tools with their unit tests, an optional interface and
+   `preview.json`, sample tool outputs for the screenshots.
+2. It builds the draft in the sandbox, with no network: `cargo test`, then the WebAssembly module,
+   then screenshots of the interface and the registry's checks. It reads the report and fixes the
+   draft until everything passes.
+3. **Apps → Drafts** shows each draft with its files, test output, screenshots and checks. *Install
+   for me* installs it for you alone, as a version like `1.0.0-draft.3`, after the usual
+   permission review; the assistant can offer this too, and asks you each time.
+4. *Publish…* submits it to this instance's registry, signed with your own publisher key (made the
+   first time and kept sealed in the vault). You confirm that you read its files; administrators
+   then review it. A draft whose lines look like a key or a password cannot be published. *Download
+   signed* gives the package, to submit elsewhere.
+
+Drafts use only the SDK, `serde` and `serde_json`: the build image holds no other crate.
+
 [`Output`]: ../../sdk/rust/src/lib.rs

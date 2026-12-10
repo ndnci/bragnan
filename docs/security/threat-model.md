@@ -231,6 +231,13 @@ changed; it does not say the app is safe.
   so an app id cannot be taken over, newer version, blocks); submitters cannot change their rows
   except to withdraw. The registry signing key stays in a file or the environment, never in the
   database or the API.
+- **Apps the assistant writes** (ADR-0032): drafts are compiled and tested in the sandbox build
+  image with no network and no dependency outside the vendored SDK set (fixed `Cargo.toml`, no
+  build script), under the controller's lockdown and limits. A draft installs only for its author,
+  as a private package other people, administrators included, cannot see. Submitting is critical
+  (asked every time), needs the person's explicit confirmation, is refused while a line looks like
+  a secret, and still goes through the registry's checks and review. The per-person publisher key
+  is sealed in the vault.
 - Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`, and CI actions by commit. CI
   checks Rust advisories, licenses and sources (`cargo-deny`), npm advisories, leaked secrets
   (gitleaks) and the images (Trivy), and produces an SBOM (Syft), on every change and weekly.

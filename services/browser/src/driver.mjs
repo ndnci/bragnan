@@ -18,8 +18,12 @@ import {
   checkInput,
   checkKey,
   checkTarget,
+  checkPreview,
   checkUrl,
+  contentType,
   fileName,
+  PREVIEW_ORIGIN,
+  previewHost,
   redact,
   refusal,
 } from "./rules.mjs";
@@ -232,6 +236,54 @@ const methods = {
     }
     if (data.length > MAX_BYTES) throw refusal("The page is too large to capture whole.", "too_large");
     return { ...(await where(p)), type, data: data.toString("base64") };
+  },
+  // App previews (ADR-0032): an app's interface rendered offline in its own context, with its
+  // tools answered by sample outputs, captured as a PNG. Only the given files are served; any
+  // other request is refused. The browser's tabs are not touched.
+  async render(params) {
+    const v = checkPreview(params);
+    const own = await browser.newContext({
+      viewport: { width: v.width, height: v.height },
+      serviceWorkers: "block",
+      locale: v.locale,
+      colorScheme: v.theme,
+    });
+    try {
+      await own.route("**/*", (route) => {
+        const url = route.request().url();
+        if (url === `${PREVIEW_ORIGIN}/__host__.html`) {
+          return route.fulfill({
+            status: 200,
+            contentType: "text/html; charset=utf-8",
+            body: previewHost(v),
+          });
+        }
+        const path = url.startsWith(`${PREVIEW_ORIGIN}/`)
+          ? decodeURIComponent(url.slice(PREVIEW_ORIGIN.length + 1).split(/[?#]/)[0] ?? "")
+          : "";
+        const body = v.files.get(path);
+        if (!body) return route.abort("blockedbyclient");
+        return route.fulfill({ status: 200, contentType: contentType(path), body });
+      });
+      const p = await own.newPage();
+      await p.goto(`${PREVIEW_ORIGIN}/__host__.html`, { waitUntil: "load" });
+      await p.waitForLoadState("networkidle").catch(() => undefined);
+      // Time for the interface to ask for its data and draw it.
+      await p.waitForTimeout(700);
+      const data = await p.screenshot({ type: "png" });
+      if (data.length > MAX_BYTES) throw refusal("The capture is too large.", "too_large");
+      // What the interface shows, as text: enough to tell an empty or broken page.
+      const frame = p.frames().find((f) => f !== p.mainFrame());
+      const text = frame
+        ? await frame
+            .locator("body")
+            .innerText({ timeout: 2000 })
+            .catch(() => "")
+        : "";
+      return { type: "image/png", data: data.toString("base64"), text: text.slice(0, 2000) };
+    } finally {
+      await own.close();
+    }
   },
   // Recordings (BR-003): a small picture of the visible page after a step, never while a password
   // field holds something.

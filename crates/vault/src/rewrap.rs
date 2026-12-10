@@ -21,6 +21,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("storage_backends", "storage.credentials"),
     ("user_totp", "user.totp"),
     ("app_secrets", "app.secret"),
+    ("app_publisher_keys", "app.publisher_key"),
     ("mail_accounts", "mail.password"),
     ("mcp_servers", "mcp.token"),
     ("oauth_connections", "oauth.tokens"),

@@ -118,10 +118,12 @@ fn package_info(r: PackageRow) -> Result<PackageInfo, Error> {
 const PACKAGE_COLUMNS: &str = "checksum, app_id, version, manifest, signer, trusted, source, registry, size, added_at, \
      app_block_reason(checksum)";
 
-/// Every package of the catalogue, newest version first per app.
+/// Every package of the catalogue and the caller's own drafts (ADR-0032), newest version first
+/// per app.
 pub async fn packages(tx: &mut Tx) -> Result<Vec<PackageInfo>, Error> {
     let rows: Vec<PackageRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {PACKAGE_COLUMNS} FROM app_packages ORDER BY app_id, added_at DESC"
+        "SELECT {PACKAGE_COLUMNS} FROM app_packages WHERE owner IS NULL OR owner = app_user()
+         ORDER BY app_id, added_at DESC"
     )))
     .fetch_all(&mut **tx)
     .await

@@ -2311,7 +2311,8 @@
       "update": "Mise à jour",
       "verified": "Éditeur vérifié",
       "unknownPublisher": "Éditeur inconnu",
-      "unsigned": "Non signée"
+      "unsigned": "Non signée",
+      "draft": "Votre brouillon"
     },
     "details": {
       "back": "Toutes les apps",
@@ -2403,6 +2404,7 @@
     },
     "tabs": {
       "apps": "Apps",
+      "drafts": "Brouillons",
       "skills": "Skills",
       "publish": "Publier"
     }
@@ -2965,5 +2967,63 @@
       "benchFast": "{factor} s de travail par seconde de parole : assez rapide pour suivre.",
       "benchSlow": "{factor} s de travail par seconde de parole : plus lent que la parole."
     }
+  },
+  "drafts": {
+    "title": "Apps écrites par votre assistant",
+    "intro": "Demandez une app à votre assistant : il écrit le code, le teste dans le bac à sable et fait des captures d’écran. C’est vous qui décidez de l’installer pour vous ou de la publier.",
+    "empty": "Aucun brouillon pour l’instant. Demandez par exemple à votre assistant : « Fais-moi une app pour suivre mes lectures. »",
+    "noBuilds": "Votre administrateur n’a pas activé la compilation d’apps sur cette instance : votre assistant ne peut pas encore tester d’apps.",
+    "untitled": "App sans titre",
+    "line": "{id} · révision {revision} · {when}",
+    "detailLine": "{id} {version} · révision {revision}",
+    "status": {
+      "built": "Compilée et testée",
+      "failed": "Échec de la compilation",
+      "notBuilt": "Non compilée"
+    },
+    "gone": "Ce brouillon n’existe plus.",
+    "back": "Tous les brouillons",
+    "summaryIntro": "Privé tant que vous ne l’installez pas ou ne le publiez pas.",
+    "manifestProblem": "Le manifeste n’est pas encore valide",
+    "askBuild": "Demandez à votre assistant de compiler et tester les derniers changements avant de l’installer.",
+    "install": "L’installer pour moi",
+    "publish": "Publier…",
+    "download": "Télécharger signé",
+    "delete": "Supprimer",
+    "installed": "{name} est installée pour vous.",
+    "reviewTitle": "Installer {name} ?",
+    "secrets": {
+      "title": "Cela ressemble à un secret",
+      "body": "Ces lignes ressemblent à une clé ou à un mot de passe, donc cette app ne peut pas être publiée : {lines}. Demandez à votre assistant de les retirer ; une app demande ses clés lors de son installation."
+    },
+    "submitted": "Soumise au registre : suivez son examen dans Publier.",
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteBody": "Le brouillon et ses compilations sont supprimés. Si vous l’avez installée, l’app reste installée.",
+    "build": {
+      "title": "Dernière compilation",
+      "intro": "Compilée et testée dans le bac à sable {when}.",
+      "tests": "Tests",
+      "log": "Messages du compilateur",
+      "screenshot": "Capture {name}",
+      "failedHint": "Votre assistant lit ce rapport et peut corriger l’app : demandez-lui de réessayer.",
+      "failedAt": {
+        "manifest": "Le manifeste n’est pas valide",
+        "compile": "Le code ne compile pas",
+        "tests": "Des tests échouent",
+        "module": "Le module n’a pas pu être construit",
+        "package": "Le paquet n’a pas pu être créé",
+        "done": "Échec"
+      }
+    },
+    "files": {
+      "title": "Fichiers",
+      "intro": "Tout ce qui compose l’app. Lisez-le avant de l’installer ou de la publier.",
+      "empty": "Aucun fichier pour l’instant."
+    },
+    "publishTitle": "Publier {name} ?",
+    "publishIntro": "L’app est signée avec votre clé d’éditeur et envoyée au registre de cette instance. Ses administrateurs l’examinent avant que quiconque puisse l’installer.",
+    "notes": "Notes pour les examinateurs",
+    "notesHint": "Ce que fait l’app et comment l’essayer.",
+    "reviewed": "J’ai lu ses {files} fichiers : ils ne contiennent ni secret ni rien de privé, et je veux la publier."
   }
 }

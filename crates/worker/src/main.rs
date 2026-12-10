@@ -65,6 +65,9 @@ async fn serve() -> anyhow::Result<()> {
         cfg.storage_dir.join("models").join("embeddings"),
     );
 
+    let app_runtime =
+        std::sync::Arc::new(bragnan_apps::runtime::Runtime::new().context("cannot start the app sandbox")?);
+
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
     let worker = Worker::new(
@@ -121,13 +124,23 @@ async fn serve() -> anyhow::Result<()> {
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                 &cfg,
                 stores.clone(),
-            )),
+            ))
+            .with_app_authoring(
+                bragnan_sandbox::client::SandboxClient::from_config(&cfg)
+                    .filter(bragnan_sandbox::client::SandboxClient::builds)
+                    .map(|sandbox| bragnan_agent::tools::app_drafts::AppAuthoring {
+                        builder: bragnan_agent::app_build::Builder {
+                            sandbox,
+                            runtime: app_runtime.clone(),
+                        },
+                        data_dir: cfg.apps.data_dir.clone(),
+                        registry: cfg.apps.registry.is_some(),
+                    }),
+            ),
         embedders,
         files: Some(stores.clone()),
         apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {
-            runtime: std::sync::Arc::new(
-                bragnan_apps::runtime::Runtime::new().context("cannot start the app sandbox")?,
-            ),
+            runtime: app_runtime.clone(),
             data_dir: cfg.apps.data_dir.clone(),
         })),
         mcp: Some(bragnan_agent::tools::mcp::McpAccess {

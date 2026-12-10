@@ -38,7 +38,22 @@ pub struct Settings {
     pub egress: Option<Egress>,
     /// Browser sessions (ADR-0028); `None`: not offered.
     pub browser: Option<Browser>,
+    /// App builds (ADR-0032); `None`: not offered.
+    pub builds: Option<Builds>,
 }
+
+/// The app build image and the room a Rust build needs.
+#[derive(Debug, Clone)]
+pub struct Builds {
+    pub image: String,
+    pub memory_bytes: i64,
+    pub nano_cpus: i64,
+    pub work_bytes: i64,
+}
+
+/// Processes and threads of cargo and rustc, and the files they keep open.
+const BUILD_PIDS: i64 = 512;
+const BUILD_FILES: i64 = 4096;
 
 /// The browser image and what Chromium needs beyond a run.
 #[derive(Debug, Clone)]
@@ -182,6 +197,28 @@ impl Settings {
         spec
     }
 
+    /// An app build: the build image, never any network, more memory and room in `/work`, which
+    /// is executable (build tools and tests run from it).
+    pub(crate) fn build_spec(&self) -> Value {
+        let mut spec = self.spec_for(None);
+        let Some(b) = &self.builds else {
+            return spec;
+        };
+        spec["Image"] = json!(b.image);
+        spec["Labels"] = json!({ "bragnan.sandbox": "run", "bragnan.sandbox.kind": "build" });
+        let host = &mut spec["HostConfig"];
+        host["Memory"] = json!(b.memory_bytes);
+        host["MemorySwap"] = json!(b.memory_bytes);
+        host["NanoCpus"] = json!(b.nano_cpus);
+        host["PidsLimit"] = json!(self.pids.max(BUILD_PIDS));
+        host["Ulimits"] = json!([
+            { "Name": "nofile", "Soft": BUILD_FILES, "Hard": BUILD_FILES },
+            { "Name": "core", "Soft": 0, "Hard": 0 }
+        ]);
+        host["Tmpfs"]["/work"] = json!(format!("rw,nosuid,nodev,exec,size={},mode=1777", b.work_bytes));
+        spec
+    }
+
     pub fn isolation(&self) -> &'static str {
         if self.runtime.as_deref() == Some("runsc") {
             "gvisor"
@@ -270,12 +307,24 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
     let timeout = req.timeout_secs.unwrap_or(DEFAULT_TIMEOUT).clamp(1, MAX_TIMEOUT);
     let input = archive::input(req, timeout)?;
     let name = format!("bragnan-sbx-{}", uuid::Uuid::now_v7().simple());
+    let build = req.language == crate::Language::App;
+    if build && s.builds.is_none() {
+        return Err(RunError::Invalid("This sandbox does not build apps.".into()));
+    }
+    if build && req.network {
+        return Err(RunError::Invalid("App builds never have network access.".into()));
+    }
     let net = match (req.network, &s.egress) {
         (false, _) => None,
         (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
         (true, Some(egress)) => Some(open_network(docker, egress, &name).await?),
     };
-    let id = match docker.create(&name, &s.spec_for(net.as_ref())).await {
+    let spec = if build {
+        s.build_spec()
+    } else {
+        s.spec_for(net.as_ref())
+    };
+    let id = match docker.create(&name, &spec).await {
         Ok(id) => id,
         Err(e) => {
             tracing::error!(error = %e, "sandbox container not created");
@@ -548,6 +597,7 @@ mod tests {
             work_bytes: 256 << 20,
             egress: None,
             browser: None,
+            builds: None,
         };
         let spec = s.spec();
         let h = &spec["HostConfig"];
@@ -588,6 +638,31 @@ mod tests {
         assert_eq!(h["ShmSize"], json!(BROWSER_SHM));
         assert!(h["Tmpfs"]["/tmp"].as_str().unwrap_or_default().contains("noexec"));
         assert_eq!(spec["Labels"]["bragnan.sandbox"], "run");
+
+        // An app build: its image, more room, an executable /work, and never a network.
+        let with_builds = Settings {
+            builds: Some(Builds {
+                image: "build:test".into(),
+                memory_bytes: 2048 << 20,
+                nano_cpus: 2_000_000_000,
+                work_bytes: 1024 << 20,
+            }),
+            ..with_browser
+        };
+        let spec = with_builds.build_spec();
+        let h = &spec["HostConfig"];
+        assert_eq!(spec["Image"], "build:test");
+        assert_eq!(spec["User"], USER);
+        assert_eq!(spec["NetworkDisabled"], true);
+        assert_eq!(h["NetworkMode"], "none");
+        assert_eq!(h["Memory"], json!(2048_i64 << 20));
+        assert_eq!(h["MemorySwap"], h["Memory"]);
+        assert_eq!(h["ReadonlyRootfs"], true);
+        assert_eq!(h["CapDrop"], json!(["ALL"]));
+        let work = h["Tmpfs"]["/work"].as_str().unwrap_or_default();
+        assert!(work.contains(",exec,") && work.contains("nosuid"));
+        assert!(h["Tmpfs"]["/tmp"].as_str().unwrap_or_default().contains("noexec"));
+        assert_eq!(spec["Labels"]["bragnan.sandbox.kind"], "build");
     }
 
     #[test]

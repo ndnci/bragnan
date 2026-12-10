@@ -220,6 +220,7 @@ impl Tool for RunCode {
                 Language::Python => "Python",
                 Language::Node => "Node.js",
                 Language::Bash => "Bash",
+                Language::App => "Rust",
             };
             let summary = match r.outcome {
                 Outcome::Exited if r.exit_code == Some(0) => format!("{name} program ran."),

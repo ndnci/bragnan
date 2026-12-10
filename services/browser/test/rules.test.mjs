@@ -1,6 +1,17 @@
 // @ts-check
 import { describe, expect, it } from "vitest";
-import { bounded, checkInput, checkKey, checkTarget, checkUrl, fileName, redact } from "../src/rules.mjs";
+import {
+  bounded,
+  checkInput,
+  checkKey,
+  checkPreview,
+  checkTarget,
+  checkUrl,
+  contentType,
+  fileName,
+  previewHost,
+  redact,
+} from "../src/rules.mjs";
 
 describe("rules", () => {
   it("opens http and https addresses only, without credentials", () => {
@@ -75,5 +86,35 @@ describe("rules", () => {
     ]) {
       expect(() => checkInput(bad), JSON.stringify(bad)).toThrow();
     }
+  });
+});
+
+describe("previews", () => {
+  const html = Buffer.from("<p>hi</p>").toString("base64");
+  it("checks the files, the entry and the capture size", () => {
+    const v = checkPreview({
+      files: { "ui/index.html": html },
+      entry: "ui/index.html",
+      width: 5000,
+      theme: "dark",
+    });
+    expect(v.width).toBe(1600);
+    expect(v.height).toBe(600);
+    expect(v.theme).toBe("dark");
+    expect(v.files.get("ui/index.html")?.toString()).toBe("<p>hi</p>");
+    expect(() => checkPreview({ files: { "../x.html": html }, entry: "../x.html" })).toThrow();
+    expect(() => checkPreview({ files: { "ui/a.html": html }, entry: "ui/b.html" })).toThrow();
+    expect(() => checkPreview({ files: {}, entry: "x.html" })).toThrow();
+    expect(contentType("ui/app.js")).toContain("javascript");
+  });
+  it("keeps sample data inside its script element", () => {
+    const v = checkPreview({
+      files: { "ui/index.html": html },
+      entry: "ui/index.html",
+      calls: { t: "</script><script>alert(1)</script>" },
+    });
+    const page = previewHost(v);
+    expect(page).not.toContain("</script><script>alert");
+    expect(page).toContain('sandbox="allow-scripts"');
   });
 });

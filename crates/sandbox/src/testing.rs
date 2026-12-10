@@ -76,6 +76,23 @@ pub async fn ensure_browser_image(docker: &Docker, image: &str) {
     assert!(status.success(), "building the sandbox browser image failed");
 }
 
+/// The app build image tests use (`BRAGNAN_TEST_SANDBOX_BUILD_IMAGE`); app builds are offered
+/// only when it is set, as building that image takes minutes.
+pub fn build_image() -> Option<String> {
+    std::env::var("BRAGNAN_TEST_SANDBOX_BUILD_IMAGE")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+}
+
+fn builds_settings() -> Option<crate::runner::Builds> {
+    build_image().map(|image| crate::runner::Builds {
+        image,
+        memory_bytes: 2048 << 20,
+        nano_cpus: 2_000_000_000,
+        work_bytes: 1024 << 20,
+    })
+}
+
 /// A running controller: its client, its base URL, and the engine.
 pub async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClient, String, Docker) {
     controller_with(memory_mb, egress, false).await
@@ -110,6 +127,7 @@ pub async fn controller_with(
         work_bytes: 32 << 20,
         egress,
         browser,
+        builds: builds_settings(),
     };
     let c = Arc::new(Controller::new(
         docker.clone(),

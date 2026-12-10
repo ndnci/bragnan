@@ -152,6 +152,9 @@ pub struct SandboxConfig {
     /// needs `BRAGNAN_SANDBOX_BROWSER_IMAGE`, and pages are reached through its egress proxy, so
     /// `BRAGNAN_SANDBOX_INTERNET` must be on too.
     pub browser: bool,
+    /// Offer the app writing tools (`BRAGNAN_SANDBOX_APP_BUILDS`, default off, ADR-0032): the
+    /// controller needs `BRAGNAN_SANDBOX_BUILD_IMAGE` to compile and test apps.
+    pub app_builds: bool,
 }
 
 /// The voice service (VO-001, ADR-0031): speech to text and text to speech on the instance's own
@@ -801,11 +804,13 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
             reason: "needs BRAGNAN_SANDBOX_INTERNET=true: the browser reaches pages through the sandbox's egress proxy".into(),
         });
     }
+    let app_builds = parse_or(get, "BRAGNAN_SANDBOX_APP_BUILDS", false)?;
     Ok(Some(SandboxConfig {
         url,
         token: Secret::new(token.trim().to_owned()),
         internet,
         browser,
+        app_builds,
     }))
 }
 
@@ -1334,7 +1339,14 @@ mod tests {
             ("BRAGNAN_SANDBOX_BROWSER", "true"),
         ])
         .unwrap_or_else(|e| panic!("{e}"));
-        assert!(browsing.sandbox.is_some_and(|s| s.browser));
+        assert!(browsing.sandbox.is_some_and(|s| s.browser && !s.app_builds));
+        let building = cfg(&[
+            ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),
+            ("BRAGNAN_SANDBOX_TOKEN", token),
+            ("BRAGNAN_SANDBOX_APP_BUILDS", "true"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert!(building.sandbox.is_some_and(|s| s.app_builds && !s.internet));
         assert!(
             cfg(&[
                 ("BRAGNAN_SANDBOX_URL", "http://sandbox:8095"),

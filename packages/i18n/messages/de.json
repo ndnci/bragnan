@@ -2311,7 +2311,8 @@
       "update": "Update",
       "verified": "Verifizierter Herausgeber",
       "unknownPublisher": "Unbekannter Herausgeber",
-      "unsigned": "Nicht signiert"
+      "unsigned": "Nicht signiert",
+      "draft": "Dein Entwurf"
     },
     "details": {
       "back": "Alle Apps",
@@ -2403,6 +2404,7 @@
     },
     "tabs": {
       "apps": "Apps",
+      "drafts": "Entwürfe",
       "skills": "Skills",
       "publish": "Veröffentlichen"
     }
@@ -2965,5 +2967,63 @@
       "benchFast": "{factor} s Arbeit pro Sekunde Sprache: schnell genug, um mitzuhalten.",
       "benchSlow": "{factor} s Arbeit pro Sekunde Sprache: langsamer als Sprechen."
     }
+  },
+  "drafts": {
+    "title": "Apps, die dein Assistent geschrieben hat",
+    "intro": "Bitte deinen Assistenten um eine App: Er schreibt den Code, testet ihn in der Sandbox und macht Screenshots. Du entscheidest, ob du sie für dich installierst oder veröffentlichst.",
+    "empty": "Noch keine Entwürfe. Frag deinen Assistenten zum Beispiel: „Mach mir eine App, um meine Lektüre zu verfolgen.“",
+    "noBuilds": "Deine Administration hat das Bauen von Apps auf dieser Instanz nicht aktiviert, daher kann dein Assistent noch keine Apps testen.",
+    "untitled": "App ohne Titel",
+    "line": "{id} · Revision {revision} · {when}",
+    "detailLine": "{id} {version} · Revision {revision}",
+    "status": {
+      "built": "Gebaut und getestet",
+      "failed": "Build fehlgeschlagen",
+      "notBuilt": "Nicht gebaut"
+    },
+    "gone": "Dieser Entwurf existiert nicht mehr.",
+    "back": "Alle Entwürfe",
+    "summaryIntro": "Privat, bis du ihn installierst oder veröffentlichst.",
+    "manifestProblem": "Das Manifest ist noch nicht gültig",
+    "askBuild": "Bitte deinen Assistenten, die letzten Änderungen vor der Installation zu bauen und zu testen.",
+    "install": "Für mich installieren",
+    "publish": "Veröffentlichen…",
+    "download": "Signiert herunterladen",
+    "delete": "Löschen",
+    "installed": "{name} ist für dich installiert.",
+    "reviewTitle": "{name} installieren?",
+    "secrets": {
+      "title": "Sieht nach einem Geheimnis aus",
+      "body": "Diese Zeilen sehen nach einem Schlüssel oder Passwort aus, daher kann diese App nicht veröffentlicht werden: {lines}. Bitte deinen Assistenten, sie zu entfernen; eine App fragt bei der Installation nach ihren Schlüsseln."
+    },
+    "submitted": "An die Registry gesendet: Verfolge die Prüfung unter Veröffentlichen.",
+    "deleteTitle": "{name} löschen?",
+    "deleteBody": "Der Entwurf und seine Builds werden gelöscht. Hast du die App installiert, bleibt sie installiert.",
+    "build": {
+      "title": "Letzter Build",
+      "intro": "In der Sandbox gebaut und getestet {when}.",
+      "tests": "Tests",
+      "log": "Compiler-Meldungen",
+      "screenshot": "Screenshot {name}",
+      "failedHint": "Dein Assistent liest diesen Bericht und kann die App korrigieren: Bitte ihn, es noch einmal zu versuchen.",
+      "failedAt": {
+        "manifest": "Das Manifest ist ungültig",
+        "compile": "Der Code kompiliert nicht",
+        "tests": "Tests sind fehlgeschlagen",
+        "module": "Das Modul konnte nicht gebaut werden",
+        "package": "Das Paket konnte nicht erstellt werden",
+        "done": "Fehlgeschlagen"
+      }
+    },
+    "files": {
+      "title": "Dateien",
+      "intro": "Alles, woraus die App besteht. Lies es, bevor du sie installierst oder veröffentlichst.",
+      "empty": "Noch keine Dateien."
+    },
+    "publishTitle": "{name} veröffentlichen?",
+    "publishIntro": "Die App wird mit deinem Herausgeberschlüssel signiert und an die Registry dieser Instanz gesendet. Deren Administration prüft sie, bevor andere sie installieren können.",
+    "notes": "Hinweise für die Prüfung",
+    "notesHint": "Was die App tut und wie man sie ausprobiert.",
+    "reviewed": "Ich habe ihre {files} Dateien gelesen: Sie enthalten keine Geheimnisse und nichts Privates, und ich möchte sie veröffentlichen."
   }
 }

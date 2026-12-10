@@ -3,6 +3,7 @@
 //! See ADR-0018.
 
 pub mod catalog;
+pub mod drafts;
 pub mod manifest;
 pub mod package;
 pub mod publish;
