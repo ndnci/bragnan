@@ -2580,3 +2580,33 @@ export function sendBrowserInput(runId: string, input: Schemas["BrowserInput"]) 
     api.POST("/api/v1/runs/{id}/browser/input", { params: { path: { id: runId } }, body: input }),
   );
 }
+
+export const browserSettingsKey = ["browser", "settings"] as const;
+
+/** Whether pictures of the assistant's browser steps are kept, and for how long (BR-003). */
+export function useBrowserSettings() {
+  return useQuery({
+    queryKey: browserSettingsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/browser/settings")),
+  });
+}
+
+export function useSetBrowserSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["BrowserSettingsUpdate"]) =>
+      unwrap(api.PUT("/api/v1/browser/settings", { body })),
+    onSuccess: (s) => qc.setQueryData(browserSettingsKey, s),
+  });
+}
+
+export function useDeleteBrowserRecordings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/browser/recordings")),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: browserSettingsKey });
+      void qc.invalidateQueries({ queryKey: fileKeys.all });
+    },
+  });
+}

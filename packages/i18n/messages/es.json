@@ -2861,5 +2861,21 @@
     "typeHint": "Va al campo seleccionado en la página. Oculto mientras escribes.",
     "send": "Enviar",
     "privacy": "Lo que escribes solo va a la página y no se guarda. Las contraseñas quedan ocultas para tu asistente."
+  },
+  "browserSettings": {
+    "title": "Navegador",
+    "intro": "Lo que tu asistente guarda de las páginas que abre por ti.",
+    "recording": "Grabación",
+    "off": "No se guarda nada",
+    "captures": "Una imagen por paso",
+    "offHint": "Puedes ver el navegador en directo; no se guarda nada al terminar la petición.",
+    "capturesHint": "Tras cada página que tu asistente abre o en la que actúa, una imagen de la página va a Archivos → Browser recordings (100 como máximo por petición).",
+    "warning": "Las imágenes muestran lo que mostraba la página, datos personales incluidos. No se guarda nada mientras controlas el navegador ni mientras un campo de contraseña tenga contenido, pero una página puede mostrar otra información privada.",
+    "days": "Guardar imágenes (días)",
+    "daysHint": "Después se eliminan definitivamente.",
+    "kept": "{count, plural, =0 {Ninguna imagen guardada} one {# imagen guardada ({size})} other {# imágenes guardadas ({size})}}",
+    "delete": "Eliminar todas las imágenes",
+    "deleteConfirm": "¿Eliminar definitivamente {count, plural, one {esta imagen} other {estas # imágenes}}?",
+    "deleted": "{count, plural, =0 {Nada que eliminar.} one {# imagen eliminada.} other {# imágenes eliminadas.}}"
   }
 }

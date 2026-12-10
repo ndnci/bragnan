@@ -34,6 +34,9 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Webhook replay digests | About 10 minutes | A hash of each accepted signature, to refuse replays. |
 | Files and folders in the trash | `BRAGNAN_TRASH_DAYS` (30 days by default) | Then deleted for good with every version, by the worker's `files.purge` job. |
 | Stored bytes of deleted versions | Until the next `files.purge` run (15 minutes) | Queued by the database when a version is deleted, then removed from the store, with retries. |
+| The run's browser session (`browser_sessions`) | While the browser runs; removed when it closes or is found gone, and with the run | The controller's session ID and who drives the page. The browser itself (pages, cookies, profile) is gone with its container: five idle minutes, thirty at most. |
+| Pictures of the live view | Not kept | Sent to the person's screen only. What the person types in the live view is never logged or stored. |
+| Browser recordings (pictures of the assistant's browser steps) | Off by default; when the person turns them on, the days they choose (1 to 365, 30 by default) | Files in their "Browser recordings" folder, deleted for good (not to the trash) by `files.purge` past that time, or at once with *Delete all pictures*. At most 100 per request; none while the person drives the browser or while a password field holds something. Choosing and deleting are audited. |
 | Share links | Until their file is deleted | Expired and revoked links stop working at once; only a hash of the token is stored. |
 | Instance keys (URL signing) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 

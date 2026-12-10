@@ -1,6 +1,6 @@
 # Threat model
 
-Version 18 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
+Version 19 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -406,7 +406,11 @@ XOAUTH2 over IMAP and SMTP.
   the proxy.
 - A page the person signs in to in the live view stays signed in for the rest of the run: the
   agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
-- **Planned (BR-003):** recordings of browser sessions, with redaction and retention.
+- Recordings (BR-003, ADR-0030) are off by default. When a person turns them on, a picture of
+  the page after each of the assistant's steps goes to their own Files, never while they drive the
+  browser or while a password field holds something, at most 100 per request, deleted for good
+  past the retention they chose. Pictures can still show private data a page displays: the
+  settings warn about it.
 
 ## Known gaps
 

@@ -12,6 +12,7 @@
 pub mod activity;
 pub mod approvals;
 pub mod attachments;
+pub mod browser_recording;
 pub mod browser_sessions;
 pub mod budgets;
 pub mod chat;

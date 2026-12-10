@@ -2861,5 +2861,21 @@
     "typeHint": "Goes to the field selected on the page. Hidden as you type.",
     "send": "Send",
     "privacy": "What you type goes to the page only and is not saved. Passwords stay hidden from your assistant."
+  },
+  "browserSettings": {
+    "title": "Browser",
+    "intro": "What your assistant keeps of the pages it opens for you.",
+    "recording": "Recording",
+    "off": "Nothing kept",
+    "captures": "A picture of each step",
+    "offHint": "You can watch the browser live; nothing is kept once the request is done.",
+    "capturesHint": "After each page your assistant opens or acts on, a picture of the page goes to Files → Browser recordings (at most 100 per request).",
+    "warning": "Pictures show what the page showed, personal data included. Nothing is kept while you drive the browser or while a password field holds something, but a page may show other private information.",
+    "days": "Keep pictures for (days)",
+    "daysHint": "Then they are deleted for good.",
+    "kept": "{count, plural, =0 {No picture kept} one {# picture kept ({size})} other {# pictures kept ({size})}}",
+    "delete": "Delete all pictures",
+    "deleteConfirm": "Delete {count, plural, one {this picture} other {these # pictures}} for good?",
+    "deleted": "{count, plural, =0 {Nothing to delete.} one {# picture deleted.} other {# pictures deleted.}}"
   }
 }

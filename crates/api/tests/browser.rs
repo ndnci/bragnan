@@ -324,3 +324,54 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
     let (_, v) = call(&i.app, i.web("GET", &base, Value::Null)).await;
     assert_eq!(v["open"].as_bool(), Some(false));
 }
+
+#[tokio::test]
+async fn recordings_are_off_until_chosen_and_can_be_deleted() {
+    // No controller is reached here: only the settings.
+    let i = instance("http://127.0.0.1:9".into()).await;
+    let (s, v) = call(&i.app, i.web("GET", "/api/v1/browser/settings", Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        (
+            v["available"].as_bool(),
+            v["recording"].as_str(),
+            v["retention_days"].as_i64(),
+            v["kept"].as_i64()
+        ),
+        (Some(true), Some("off"), Some(30), Some(0))
+    );
+    let (s, v) = call(
+        &i.app,
+        i.web(
+            "PUT",
+            "/api/v1/browser/settings",
+            json!({ "recording": "captures", "retention_days": 7 }),
+        ),
+    )
+    .await;
+    assert_eq!(
+        (s, v["recording"].as_str(), v["retention_days"].as_i64()),
+        (StatusCode::OK, Some("captures"), Some(7))
+    );
+    for bad in [
+        json!({ "recording": "captures", "retention_days": 0 }),
+        json!({ "recording": "video", "retention_days": 7 }),
+    ] {
+        let (s, _) = call(&i.app, i.web("PUT", "/api/v1/browser/settings", bad)).await;
+        assert!(
+            s == StatusCode::UNPROCESSABLE_ENTITY || s == StatusCode::BAD_REQUEST,
+            "{s}"
+        );
+    }
+    let (s, v) = call(&i.app, i.web("DELETE", "/api/v1/browser/recordings", Value::Null)).await;
+    assert_eq!((s, v["deleted"].as_u64()), (StatusCode::OK, Some(0)));
+    let actions: Vec<String> =
+        sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'browser.%' ORDER BY id")
+            .fetch_all(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(
+        actions,
+        ["browser.recording.updated", "browser.recordings.deleted"]
+    );
+}

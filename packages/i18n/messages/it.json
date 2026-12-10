@@ -2861,5 +2861,21 @@
     "typeHint": "Va nel campo selezionato sulla pagina. Nascosto mentre scrivi.",
     "send": "Invia",
     "privacy": "Ciò che scrivi va solo alla pagina e non viene salvato. Le password restano nascoste al tuo assistente."
+  },
+  "browserSettings": {
+    "title": "Browser",
+    "intro": "Cosa conserva il tuo assistente delle pagine che apre per te.",
+    "recording": "Registrazione",
+    "off": "Non si conserva nulla",
+    "captures": "Un’immagine per passo",
+    "offHint": "Puoi guardare il browser dal vivo; a richiesta finita non si conserva nulla.",
+    "capturesHint": "Dopo ogni pagina che il tuo assistente apre o su cui agisce, un’immagine della pagina va in File → Browser recordings (al massimo 100 per richiesta).",
+    "warning": "Le immagini mostrano ciò che mostrava la pagina, dati personali compresi. Non si conserva nulla mentre guidi il browser o finché un campo password è compilato, ma una pagina può mostrare altre informazioni private.",
+    "days": "Conserva le immagini (giorni)",
+    "daysHint": "Poi vengono eliminate definitivamente.",
+    "kept": "{count, plural, =0 {Nessuna immagine conservata} one {# immagine conservata ({size})} other {# immagini conservate ({size})}}",
+    "delete": "Elimina tutte le immagini",
+    "deleteConfirm": "Eliminare definitivamente {count, plural, one {questa immagine} other {queste # immagini}}?",
+    "deleted": "{count, plural, =0 {Niente da eliminare.} one {# immagine eliminata.} other {# immagini eliminate.}}"
   }
 }

@@ -32,7 +32,8 @@ rewrites, which do not reliably pass WebSocket upgrades.
   first one. The API polls it four times a second and sends changed pictures as Server-Sent Events
   (`GET /api/v1/runs/{id}/browser/frames`: `frame`, `control`, `end`), with the page's address and
   title. SSE goes through the same proxies and authentication as the run's own event stream.
-- Pictures are not recorded or kept (recordings are BR-003).
+- Pictures of the live view are not recorded or kept (recordings of the assistant's steps:
+  ADR-0030).
 
 ### Taking over
 - `POST /api/v1/runs/{id}/browser/control {take}` gives the page to the person, or back to the
@@ -59,5 +60,5 @@ rewrites, which do not reliably pass WebSocket upgrades.
   and nowhere else; the model only sees the page afterwards, with password fields hidden.
 - Watching costs about one picture exchange every 250 ms per viewer while the page changes; a long
   action of the agent delays pictures until it ends (the controller serializes exchanges).
-- Not yet: recordings and their retention (BR-003), several viewers driving at once (the last
-  input wins), touch gestures beyond a tap, clipboard and file uploads from the person.
+- Not yet: several viewers driving at once (the last input wins), touch gestures beyond a tap,
+  clipboard and file uploads from the person.

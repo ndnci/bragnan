@@ -2861,5 +2861,21 @@
     "typeHint": "Geht in das auf der Seite ausgewählte Feld. Beim Tippen verborgen.",
     "send": "Senden",
     "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen."
+  },
+  "browserSettings": {
+    "title": "Browser",
+    "intro": "Was dein Assistent von den Seiten behält, die er für dich öffnet.",
+    "recording": "Aufzeichnung",
+    "off": "Nichts behalten",
+    "captures": "Ein Bild pro Schritt",
+    "offHint": "Du kannst den Browser live ansehen; nach der Anfrage wird nichts behalten.",
+    "capturesHint": "Nach jeder Seite, die dein Assistent öffnet oder bedient, kommt ein Bild der Seite in Dateien → Browser recordings (höchstens 100 pro Anfrage).",
+    "warning": "Bilder zeigen, was die Seite zeigte, persönliche Daten eingeschlossen. Nichts wird behalten, während du den Browser steuerst oder ein Passwortfeld ausgefüllt ist, aber eine Seite kann andere private Informationen zeigen.",
+    "days": "Bilder behalten (Tage)",
+    "daysHint": "Danach werden sie endgültig gelöscht.",
+    "kept": "{count, plural, =0 {Kein Bild behalten} one {# Bild behalten ({size})} other {# Bilder behalten ({size})}}",
+    "delete": "Alle Bilder löschen",
+    "deleteConfirm": "{count, plural, one {Dieses Bild} other {Diese # Bilder}} endgültig löschen?",
+    "deleted": "{count, plural, =0 {Nichts zu löschen.} one {# Bild gelöscht.} other {# Bilder gelöscht.}}"
   }
 }

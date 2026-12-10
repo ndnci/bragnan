@@ -166,6 +166,10 @@ BRAGNAN_SANDBOX_BROWSER=true
   assistant. Taking and giving back control are in the audit log. API tokens cannot use the live
   view. Behind a reverse proxy, the live view is a Server-Sent Events stream like a request's own
   progress: keep response buffering off for `/api/v1/runs/`.
+- **Recordings** (ADR-0030): off by default. In Settings → Agent → Browser, each person can keep a
+  picture of the page after each of the assistant's steps, in Files → Browser recordings, for 1 to
+  365 days (then deleted for good), and delete them all at once. Nothing is kept while they drive
+  the browser or while a password field holds something. There is no video recording.
 - With `*` in the allowlist a page can reach any public host. List sites instead to keep the
   assistant to them.
 

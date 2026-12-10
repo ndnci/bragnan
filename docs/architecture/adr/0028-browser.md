@@ -73,5 +73,6 @@ guard to every connection (ADR-0026).
 - The browser image is large (about 2.5 GB, Chromium and its libraries); it is only pulled when
   the administrator sets it.
 - The live view and taking over the browser: ADR-0029 (BR-002).
-- Not yet: recordings and their retention (BR-003), persistent profiles per site, Firefox, and
-  sharing a session from the extension (EX-001).
+- Recordings and their retention: ADR-0030 (BR-003).
+- Not yet: persistent profiles per site, Firefox, and sharing a session from the extension
+  (EX-001).

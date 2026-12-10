@@ -34,3 +34,4 @@ ADRs are immutable once accepted; supersede them with a new ADR instead of rewri
 | [0027](0027-mcp-stdio.md) | MCP servers over stdio: a hardened sandbox session per call, the program's environment sealed, network only through the egress proxy | Accepted |
 | [0028](0028-browser.md) | A browser in the code sandbox: Chromium through Playwright as a hardened session, pages only through the egress proxy, sensitive tools to open and act | Accepted |
 | [0029](0029-browser-live-view.md) | Live view and takeover of the browser: the run's session in the database, pictures over SSE, an exclusive control lock, a critical handover tool | Accepted |
+| [0030](0030-browser-recordings.md) | Browser recordings: off by default, or a picture of each of the assistant's steps in Files with a chosen retention; nothing while the person drives or a password field holds something; no video | Accepted |

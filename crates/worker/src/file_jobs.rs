@@ -1,5 +1,6 @@
 //! Files (S-002/S-003): malware scans of new versions when a ClamAV daemon is configured, and the
-//! purge of trash past its retention and of stored objects nothing points at any more.
+//! purge of trash past its retention, of browser recordings past theirs, and of stored objects
+//! nothing points at any more.
 
 use std::sync::Arc;
 
@@ -83,6 +84,14 @@ impl Handler for Purge {
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let (stores, days) = (self.stores.clone(), self.trash_days);
         Box::pin(async move {
+            // Browser recordings past their owner's retention go for good, before their objects are
+            // deleted below (BR-003).
+            let recordings = bragnan_agent::browser_recording::expire(ctx.db().system())
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if recordings > 0 {
+                tracing::info!(recordings, "browser recordings past their retention deleted");
+            }
             let p = bragnan_files::purge(ctx.db().system(), &stores, OffsetDateTime::now_utc(), days)
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;

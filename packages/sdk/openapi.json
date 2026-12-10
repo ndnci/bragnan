@@ -2696,6 +2696,82 @@
         }
       }
     },
+    "/api/v1/browser/recordings": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Deletes every picture of the caller's browser steps for good (not to the trash).",
+        "operationId": "deleteBrowserRecordings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedRecordings"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/browser/settings": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Whether the assistant keeps pictures of its browser steps, and for how long.",
+        "operationId": "getBrowserSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setBrowserSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserSettingsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserSettingsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/budgets": {
       "get": {
         "tags": [
@@ -15270,6 +15346,58 @@
           }
         }
       },
+      "BrowserSettingsDto": {
+        "type": "object",
+        "required": [
+          "available",
+          "recording",
+          "retention_days",
+          "kept",
+          "kept_bytes"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether this instance offers the browser at all."
+          },
+          "kept": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Pictures kept now, and their size in bytes."
+          },
+          "kept_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "recording": {
+            "$ref": "#/components/schemas/Recording",
+            "description": "`off` (nothing is kept) or `captures` (a picture after each of the assistant's steps)."
+          },
+          "retention_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Days pictures are kept (1–365), then deleted for good."
+          }
+        }
+      },
+      "BrowserSettingsUpdate": {
+        "type": "object",
+        "required": [
+          "recording",
+          "retention_days"
+        ],
+        "properties": {
+          "recording": {
+            "$ref": "#/components/schemas/Recording"
+          },
+          "retention_days": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 365,
+            "minimum": 1
+          }
+        }
+      },
       "BrowserStateDto": {
         "type": "object",
         "required": [
@@ -16345,6 +16473,19 @@
               "null"
             ],
             "description": "`once` (default), `day` or `always`. Only `once` is accepted for critical tools."
+          }
+        }
+      },
+      "DeletedRecordings": {
+        "type": "object",
+        "required": [
+          "deleted"
+        ],
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -21014,6 +21155,13 @@
             "type": "string"
           }
         }
+      },
+      "Recording": {
+        "type": "string",
+        "enum": [
+          "off",
+          "captures"
+        ]
       },
       "RecoveryCodes": {
         "type": "object",

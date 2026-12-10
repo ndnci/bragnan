@@ -5,6 +5,9 @@
 //!
 //! Nothing the person types is logged, stored or sent anywhere but to the page; taking and giving
 //! back control is audited. API tokens cannot use these routes (see `auth::token_allowed`).
+//!
+//! Recordings (BR-003): whether pictures of the assistant's browser steps are kept, for how long,
+//! and their deletion.
 
 use std::convert::Infallible;
 use std::time::Duration;
@@ -18,6 +21,7 @@ use axum::{
         sse::{Event, KeepAlive, Sse},
     },
 };
+use bragnan_agent::browser_recording as recording;
 use bragnan_agent::browser_sessions::{self as sessions, BrowserSession, Control, DriverError};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Scope, audit, db_err};
@@ -347,4 +351,111 @@ pub async fn input(
         }
         Err(DriverError::Unavailable(e)) => Err(e.into()),
     }
+}
+
+// ── Recordings (BR-003, ADR-0030) ───────────────────────────────────────────
+
+#[derive(Serialize, ToSchema)]
+pub struct BrowserSettingsDto {
+    /// Whether this instance offers the browser at all.
+    pub available: bool,
+    /// `off` (nothing is kept) or `captures` (a picture after each of the assistant's steps).
+    pub recording: bragnan_agent::browser_recording::Recording,
+    /// Days pictures are kept (1–365), then deleted for good.
+    pub retention_days: i32,
+    /// Pictures kept now, and their size in bytes.
+    pub kept: i64,
+    pub kept_bytes: i64,
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct BrowserSettingsUpdate {
+    pub recording: bragnan_agent::browser_recording::Recording,
+    #[schema(minimum = 1, maximum = 365)]
+    pub retention_days: i32,
+}
+
+async fn settings_dto(state: &AppState, scope: Scope) -> Result<BrowserSettingsDto, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    let s = recording::settings(&mut tx).await?;
+    let (kept, kept_bytes) = recording::kept(&mut tx).await?;
+    Ok(BrowserSettingsDto {
+        available: state.sandbox.as_ref().is_some_and(|c| c.browser()),
+        recording: s.recording,
+        retention_days: s.retention_days,
+        kept,
+        kept_bytes,
+    })
+}
+
+/// Whether the assistant keeps pictures of its browser steps, and for how long.
+#[utoipa::path(get, operation_id = "getBrowserSettings", path = "/api/v1/browser/settings", tag = "agent",
+    responses((status = 200, body = BrowserSettingsDto)))]
+pub async fn get_settings(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<BrowserSettingsDto>> {
+    Ok(Json(settings_dto(&state, ctx.scope()).await?))
+}
+
+#[utoipa::path(put, operation_id = "setBrowserSettings", path = "/api/v1/browser/settings", tag = "agent",
+    request_body = BrowserSettingsUpdate,
+    responses((status = 200, body = BrowserSettingsDto), (status = 422, body = Problem)))]
+pub async fn set_settings(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<BrowserSettingsUpdate>,
+) -> ApiResult<Json<BrowserSettingsDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    recording::set(
+        &mut tx,
+        ctx.scope(),
+        recording::Settings {
+            recording: req.recording,
+            retention_days: req.retention_days,
+        },
+    )
+    .await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            metadata: json!({ "recording": req.recording, "retention_days": req.retention_days }),
+            ..AuditEntry::new("browser.recording.updated", "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(settings_dto(&state, ctx.scope()).await?))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct DeletedRecordings {
+    pub deleted: u64,
+}
+
+/// Deletes every picture of the caller's browser steps for good (not to the trash).
+#[utoipa::path(delete, operation_id = "deleteBrowserRecordings", path = "/api/v1/browser/recordings", tag = "agent",
+    responses((status = 200, body = DeletedRecordings)))]
+pub async fn delete_recordings(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<DeletedRecordings>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let deleted = recording::delete_all(&mut tx).await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            metadata: json!({ "deleted": deleted }),
+            ..AuditEntry::new("browser.recordings.deleted", "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(DeletedRecordings { deleted }))
 }

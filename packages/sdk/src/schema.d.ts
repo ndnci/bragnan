@@ -944,6 +944,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/browser/recordings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes every picture of the caller's browser steps for good (not to the trash). */
+        delete: operations["deleteBrowserRecordings"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/browser/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the assistant keeps pictures of its browser steps, and for how long. */
+        get: operations["getBrowserSettings"];
+        put: operations["setBrowserSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/budgets": {
         parameters: {
             query?: never;
@@ -4690,6 +4724,29 @@ export interface components {
             title: string;
             url: string;
         };
+        BrowserSettingsDto: {
+            /** @description Whether this instance offers the browser at all. */
+            available: boolean;
+            /**
+             * Format: int64
+             * @description Pictures kept now, and their size in bytes.
+             */
+            kept: number;
+            /** Format: int64 */
+            kept_bytes: number;
+            /** @description `off` (nothing is kept) or `captures` (a picture after each of the assistant's steps). */
+            recording: components["schemas"]["Recording"];
+            /**
+             * Format: int32
+             * @description Days pictures are kept (1–365), then deleted for good.
+             */
+            retention_days: number;
+        };
+        BrowserSettingsUpdate: {
+            recording: components["schemas"]["Recording"];
+            /** Format: int32 */
+            retention_days: number;
+        };
         BrowserStateDto: {
             /** @description `agent` or `person` (who drives the page); absent without a browser. */
             control?: string | null;
@@ -5041,6 +5098,10 @@ export interface components {
             approve: boolean;
             /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
             remember?: string | null;
+        };
+        DeletedRecordings: {
+            /** Format: int64 */
+            deleted: number;
         };
         DependencyRequest: {
             /**
@@ -6490,6 +6551,8 @@ export interface components {
             run_id: string;
             status: string;
         };
+        /** @enum {string} */
+        Recording: "off" | "captures";
         RecoveryCodes: {
             /** @description Shown once. Each works once in place of a code. */
             codes: string[];
@@ -9817,6 +9880,75 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteBrowserRecordings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeletedRecordings"];
+                };
+            };
+        };
+    };
+    getBrowserSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSettingsDto"];
+                };
+            };
+        };
+    };
+    setBrowserSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrowserSettingsUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserSettingsDto"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

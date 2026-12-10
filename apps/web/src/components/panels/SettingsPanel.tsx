@@ -13,6 +13,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
+import { BrowserSettings } from "./BrowserSettings";
 import { BudgetsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
@@ -226,7 +227,12 @@ function ProfileForm(props: {
 function Agent() {
   const { data: me } = useMe();
   if (!me) return <PanelSkeleton />;
-  return <AgentForm key={me.agent?.name ?? ""} initialName={me.agent?.name ?? ""} />;
+  return (
+    <div className="flex flex-col gap-4">
+      <AgentForm key={me.agent?.name ?? ""} initialName={me.agent?.name ?? ""} />
+      <BrowserSettings />
+    </div>
+  );
 }
 
 function AgentForm({ initialName }: { initialName: string }) {

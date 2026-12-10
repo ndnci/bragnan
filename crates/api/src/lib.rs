@@ -297,6 +297,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/browser/frames", get(routes::browser::frames))
         .route("/runs/{id}/browser/control", post(routes::browser::control))
         .route("/runs/{id}/browser/input", post(routes::browser::input))
+        .route(
+            "/browser/settings",
+            get(routes::browser::get_settings).put(routes::browser::set_settings),
+        )
+        .route("/browser/recordings", delete(routes::browser::delete_recordings))
         .route("/providers/catalog", get(routes::providers::catalog_list))
         .route(
             "/providers",

@@ -233,6 +233,14 @@ const methods = {
     if (data.length > MAX_BYTES) throw refusal("The page is too large to capture whole.", "too_large");
     return { ...(await where(p)), type, data: data.toString("base64") };
   },
+  // Recordings (BR-003): a small picture of the visible page after a step, never while a password
+  // field holds something.
+  async capture() {
+    const p = await page();
+    if ((await secrets(p)).length > 0) return { ...(await where(p)), skipped: "secret" };
+    const data = await p.screenshot({ type: "jpeg", quality: 60 });
+    return { ...(await where(p)), type: "image/jpeg", data: data.toString("base64") };
+  },
   async downloads() {
     return { downloads: downloads.splice(0) };
   },

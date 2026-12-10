@@ -13,7 +13,9 @@
 //! five idle minutes or at thirty minutes. Each person has at most two at once. The database knows
 //! which session is the run's (any worker may carry on the request) and who drives it: the person
 //! can watch it live and take over (BR-002, ADR-0029); `browser_handover` asks them to, for what
-//! only they should do (signing in, a CAPTCHA, a payment).
+//! only they should do (signing in, a CAPTCHA, a payment). When the person records their browser
+//! steps (BR-003), a picture of the page is kept in Files after each opening, action and tab
+//! switch of the assistant.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -27,6 +29,7 @@ use bragnan_sandbox::client::{SandboxClient, SandboxSession};
 use bragnan_sandbox::session::SessionRequest;
 use serde_json::{Value, json};
 
+use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -208,6 +211,7 @@ impl Shared {
         name: &str,
         bytes: &[u8],
         provenance: Value,
+        folder_id: Option<uuid::Uuid>,
     ) -> Result<bragnan_files::File, ToolError> {
         let staged = bragnan_storage::stage::stage_bytes(&self.access.stores.staging_dir(), bytes)
             .await
@@ -215,6 +219,7 @@ impl Shared {
         let up = Upload {
             name: name.into(),
             provenance: Some(provenance),
+            folder_id,
             ..Default::default()
         };
         let stored = bragnan_files::store_upload(
@@ -228,6 +233,59 @@ impl Shared {
         .await;
         staged.discard().await;
         stored.map_err(|e| ToolError::Failed(e.message))
+    }
+
+    /// When the person records their browser steps (BR-003), keeps a picture of the page after
+    /// one of the assistant's steps; best effort, never a reason for the step to fail.
+    async fn record(&self, ctx: &ToolCtx) -> Option<Subject> {
+        match self.try_record(ctx).await {
+            Ok(id) => id.and_then(|id| Subject::new("file", id.to_string())),
+            Err(e) => {
+                tracing::warn!(error = %e, run_id = %ctx.run_id, "browser step not recorded");
+                None
+            }
+        }
+    }
+
+    async fn try_record(&self, ctx: &ToolCtx) -> Result<Option<uuid::Uuid>, String> {
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(|e| e.message)?;
+        let settings = recording::settings(&mut tx).await.map_err(|e| e.message)?;
+        if settings.recording != recording::Recording::Captures
+            || recording::count_for_run(&mut tx, ctx.run_id)
+                .await
+                .map_err(|e| e.message)?
+                >= recording::MAX_PER_RUN
+        {
+            return Ok(None);
+        }
+        let folder = recording::folder(&mut tx).await.map_err(|e| e.message)?;
+        tx.commit().await.map_err(|e| e.to_string())?;
+        let r = self
+            .call(ctx, "capture", json!({}))
+            .await
+            .map_err(|e| format!("{e:?}"))?;
+        // A password field holds something: nothing is kept.
+        if r.get("skipped").is_some() {
+            return Ok(None);
+        }
+        let bytes = STANDARD
+            .decode(r["data"].as_str().unwrap_or_default())
+            .map_err(|e| e.to_string())?;
+        let site = host(r["url"].as_str().unwrap_or_default());
+        let now = time::OffsetDateTime::now_utc();
+        let name = format!("{site} {}.jpg", now.unix_timestamp_nanos() / 1_000_000);
+        let f = self
+            .save(
+                ctx,
+                &name,
+                &bytes,
+                json!({ "source": "browser_recording", "run_id": ctx.run_id.to_string(),
+                        "step_id": ctx.step_id.to_string(), "host": site }),
+                Some(folder),
+            )
+            .await
+            .map_err(|e| format!("{e:?}"))?;
+        Ok(Some(f.id))
     }
 }
 
@@ -556,13 +614,14 @@ impl Tool for BrowserTool {
                         .as_u64()
                         .map(|c| format!(", HTTP {c}"))
                         .unwrap_or_default();
-                    Ok(out(
-                        format!("Opened {}{status}. Use browser_read to see it.", place(&r)),
-                        format!(
+                    Ok(ToolOutput {
+                        content: format!("Opened {}{status}. Use browser_read to see it.", place(&r)),
+                        summary: format!(
                             "Opened a page on {}.",
                             host(r["url"].as_str().unwrap_or_default())
                         ),
-                    ))
+                        subject: s.record(&ctx).await,
+                    })
                 }
                 Kind::Read => {
                     let mode = if args["mode"].as_str() == Some("text") {
@@ -593,18 +652,20 @@ impl Tool for BrowserTool {
                 Kind::Act => {
                     let (method, params, said) = act(&args)?;
                     let r = s.call(&ctx, method, params).await?;
-                    Ok(out(
-                        format!("{said}. Now on {}. Read the page to see the result.", place(&r)),
-                        format!("{said} on {}.", host(r["url"].as_str().unwrap_or_default())),
-                    ))
+                    Ok(ToolOutput {
+                        content: format!("{said}. Now on {}. Read the page to see the result.", place(&r)),
+                        summary: format!("{said} on {}.", host(r["url"].as_str().unwrap_or_default())),
+                        subject: s.record(&ctx).await,
+                    })
                 }
                 Kind::Tabs => {
                     if let Some(index) = args.get("index") {
                         let r = s.call(&ctx, "tab", json!({ "index": index })).await?;
-                        return Ok(out(
-                            format!("Now on tab {index}: {}.", place(&r)),
-                            "Switched tabs.".into(),
-                        ));
+                        return Ok(ToolOutput {
+                            content: format!("Now on tab {index}: {}.", place(&r)),
+                            summary: "Switched tabs.".into(),
+                            subject: s.record(&ctx).await,
+                        });
                     }
                     let r = s.call(&ctx, "tabs", json!({})).await?;
                     let current = r["current"].as_u64();
@@ -646,6 +707,7 @@ impl Tool for BrowserTool {
                             &name,
                             &bytes,
                             json!({ "source": "browser", "url": url, "run_id": ctx.run_id }),
+                            None,
                         )
                         .await?;
                     Ok(ToolOutput {
@@ -671,6 +733,7 @@ impl Tool for BrowserTool {
                                         name,
                                         &bytes,
                                         json!({ "source": "browser_download", "run_id": ctx.run_id }),
+                                        None,
                                     )
                                     .await?;
                                 first.get_or_insert(f.id);

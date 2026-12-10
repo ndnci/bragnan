@@ -21,6 +21,12 @@ test.beforeAll(async ({ browser }) => {
   });
 });
 
+// Test-only buckets stay up until the end: once files moved there, later stories store there too.
+const buckets: { close: () => void }[] = [];
+test.afterAll(() => {
+  for (const b of buckets) b.close();
+});
+
 // Any uncaught client error fails the story, even when the UI happens to recover.
 const pageErrors: string[] = [];
 test.afterEach(() => {
@@ -895,6 +901,7 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   // The copy waits for the worker's next minute tick.
   test.setTimeout(180_000);
   const bucket = await fakeBucket();
+  buckets.push(bucket);
   page.on("dialog", (d) => void d.accept());
   try {
     await openAccount("Administration");
@@ -946,7 +953,6 @@ test("storage: add a bucket, then move every file there with checks, a switch an
     await expect(page.getByRole("dialog")).toHaveCount(0);
   } finally {
     page.removeAllListeners("dialog");
-    bucket.close();
   }
 });
 
@@ -2103,6 +2109,18 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
 test("browser: the assistant opens a page and hands it over; the person signs in from the live view", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
   const site = `http://localhost:${process.env.SITE_PORT}/`;
+  // Recordings are off until chosen: a picture of each step, kept a week.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Agent" }).click();
+  const browserCard = page.getByRole("region", { name: "Browser", exact: true });
+  await expect(browserCard.getByRole("radio", { name: "Nothing kept" })).toBeChecked();
+  await browserCard.getByText("A picture of each step", { exact: true }).click();
+  await expect(browserCard.getByRole("note")).toContainText("Pictures show what the page showed");
+  await browserCard.getByRole("textbox", { name: "Keep pictures for (days)" }).fill("7");
+  await browserCard.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await send(
     `Sign me in at the bank [[tool:browser_open {"url":"${site}"}]] [[tool:browser_handover {"reason":"Sign in to your bank"}]]`,
   );
@@ -2151,6 +2169,19 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
   await page.keyboard.press("Escape");
   await expect(live).toHaveCount(0);
+  // The opening step kept a picture of the page; it can be deleted for good from the settings.
+  await expect(page.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Agent" }).click();
+  await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("1 picture kept");
+  page.once("dialog", (d) => void d.accept());
+  await browserCard.getByRole("button", { name: "Delete all pictures" }).click();
+  await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("No picture kept");
+  await browserCard.getByText("Nothing kept", { exact: true }).click();
+  await browserCard.getByRole("button", { name: "Save" }).click();
+  await expect(browserCard.getByRole("radio", { name: "Nothing kept" })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("settings: rename agent, switch theme and language", async () => {
@@ -2158,7 +2189,7 @@ test("settings: rename agent, switch theme and language", async () => {
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
   await page.getByRole("tab", { name: "Agent" }).click();
   await page.getByRole("textbox", { name: "Agent name", exact: true }).fill("Orion");
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save" }).first().click();
   await expect(page.getByText("Saved").first()).toBeVisible();
   // Settings hold how the assistant works; what is about you is in Your account.
   const sections = page.getByRole("tablist", { name: "Settings sections" });
