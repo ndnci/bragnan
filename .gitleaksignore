@@ -1,0 +1,10 @@
+# Test fixtures that look like secrets to gitleaks' generic rule: fixed sample keys, TOTP
+# seeds and placeholder tokens used only by tests, never real credentials. One fingerprint each.
+
+2cf35cb40196459b3a546bfe62302e2e1ef88e39:crates/core/src/config.rs:generic-api-key:676
+3f82d497ec1c934ef9f9c6bea2735b7a9989af4b:crates/api/tests/http_flow.rs:generic-api-key:435
+a9c852d7125a26fd12a1316a3c248ac3159eec35:crates/core/src/config.rs:generic-api-key:1201
+e915b67d6a3ac28e5d3dda7579bb2349c9d2c9a7:crates/agent/tests/credentials.rs:generic-api-key:148
+e915b67d6a3ac28e5d3dda7579bb2349c9d2c9a7:crates/agent/tests/credentials.rs:generic-api-key:69
+eb13d4ed227523b4b6d809c99b8901e4d09a669d:crates/api/tests/http_flow.rs:generic-api-key:1441
+eb13d4ed227523b4b6d809c99b8901e4d09a669d:crates/vault/src/totp.rs:generic-api-key:208
