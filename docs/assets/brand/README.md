@@ -13,6 +13,7 @@
   (`apps/web/public/icons/`).
 - **Phone app.** The store icon, the Android adaptive icon foreground, the splash image and the
   white notification silhouette (`apps/mobile/assets/`).
+- **Browser extension.** Toolbar and store icons (`apps/extension/public/icon/`).
 
 Run it again after changing the logo, and commit what it writes.
 

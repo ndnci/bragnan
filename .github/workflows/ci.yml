@@ -110,6 +110,13 @@ jobs:
         run: |
           pnpm --filter @bragnan/sdk generate
           git diff --exit-code -- packages/sdk/src/schema.d.ts
+      - name: Browser extension packages (Chrome and Firefox)
+        run: pnpm --filter @bragnan/extension zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-extension
+          path: apps/extension/.output/*.zip
+          if-no-files-found: error
 
   e2e:
     name: End-to-end (Playwright)

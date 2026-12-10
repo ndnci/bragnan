@@ -1900,7 +1900,7 @@
     "create": "Create a pairing code",
     "steps": {
       "mobile": "In the Bragnan app, choose “Scan the code” and scan this QR code, then check that the app shows the same instance key.",
-      "extension": "In the Bragnan extension, open Settings, choose “Pair” and paste the code.",
+      "extension": "In the Bragnan extension, enter this address and the code, then check that it shows the same instance key.",
       "cli": "From your script or tool, send the code to POST /api/v1/auth/pair (see the API reference). It gets its own tokens."
     },
     "qrAlt": "QR code to pair a device with this Bragnan",

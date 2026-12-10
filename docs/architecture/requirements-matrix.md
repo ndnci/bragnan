@@ -128,8 +128,8 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | ID | Requirement | Status | Code | Tests | Docs |
 |---|---|---|---|---|---|
 | SDK-001 | TypeScript SDK from OpenAPI | done | `packages/sdk` | `crates/api/src/openapi.rs` (unique operation ids) | — |
-| MO-001 | Mobile app | done (official-account discovery: D-005) | `apps/mobile`, `crates/notify/src/expo.rs`, `packages/sdk/src/pairing.ts` | `apps/mobile/src/lib/pairing.test.ts`, `apps/mobile/src/lib/session.test.ts`, `apps/mobile/src/lib/stream.test.ts`, `crates/notify/tests/channels.rs` (phones), `crates/api/tests` (pairing) | ADR-0033, `docs/operations/mobile.md` |
-| EX-001 | Browser extension | planned | — | — | — |
+| MO-001 | Mobile app | done (official-account discovery: D-005) | `apps/mobile`, `packages/client`, `crates/notify/src/expo.rs`, `packages/sdk/src/pairing.ts` | `packages/client/src/pairing.test.ts`, `packages/client/src/session.test.ts`, `packages/client/src/stream.test.ts`, `crates/notify/tests/channels.rs` (phones), `crates/api/tests/http_flow.rs` (pairing) | ADR-0033, `docs/operations/mobile.md` |
+| EX-001 | Browser extension | done | `apps/extension`, `packages/client`, `crates/api/src/routes/clips.rs` | `apps/extension/src/lib/clip.test.ts`, `crates/api/tests/clips.rs`, E2E "browser extension" | ADR-0034, `docs/operations/extension.md` |
 
 ## Health, updates, operations, release
 

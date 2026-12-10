@@ -1900,7 +1900,7 @@
     "create": "Kopplungscode erstellen",
     "steps": {
       "mobile": "Wähle in der Bragnan-App „Code scannen“ und scanne diesen QR-Code. Prüfe dann, ob die App denselben Instanzschlüssel anzeigt.",
-      "extension": "Öffne in der Bragnan-Erweiterung die Einstellungen, wähle „Koppeln“ und füge den Code ein.",
+      "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt.",
       "cli": "Sende den Code aus deinem Skript oder Tool an POST /api/v1/auth/pair (siehe API-Referenz). Es erhält eigene Tokens."
     },
     "qrAlt": "QR-Code, um ein Gerät mit diesem Bragnan zu koppeln",

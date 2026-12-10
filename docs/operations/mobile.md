@@ -79,7 +79,7 @@ Commands:
 ```sh
 pnpm --filter @bragnan/mobile start       # development server (Expo Go or a development build)
 pnpm --filter @bragnan/mobile typecheck
-pnpm --filter @bragnan/mobile test        # pairing, token refresh and streaming logic
+pnpm --filter @bragnan/client test        # pairing, token refresh and streaming logic (shared)
 npx expo export --platform android        # from apps/mobile: checks that the bundle builds
 ```
 

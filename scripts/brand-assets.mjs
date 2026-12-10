@@ -100,4 +100,7 @@ await transparent("apps/mobile/assets/adaptive-icon.png", 1024, 0.66);
 await transparent("apps/mobile/assets/splash-icon.png", 512);
 await silhouette("apps/mobile/assets/notification-icon.png", 96);
 
+// Browser extension: toolbar and store icons (WXT picks up public/icon/<size>.png).
+for (const size of [16, 32, 48, 96, 128]) await transparent(`apps/extension/public/icon/${size}.png`, size);
+
 console.log("brand assets written");

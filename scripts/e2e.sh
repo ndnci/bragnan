@@ -147,8 +147,16 @@ SETUP_TOKEN="$(grep -o 'token=bgb_[A-Za-z0-9_-]*' "$LOG_DIR/api.log" | head -1 |
 web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
+# The browser extension (EX-001), built for this run: it may reach the plain-HTTP test instance
+# and the story's local page without asking (development builds only).
+EXTENSION_DIR=""
+if (cd apps/extension && WXT_BRAGNAN_ALLOW_HTTP=true WXT_BRAGNAN_HOSTS="http://localhost/* http://127.0.0.1/*" \
+  WXT_OUT_DIR=.output/e2e pnpm exec wxt build >"$LOG_DIR/extension.log" 2>&1); then
+  EXTENSION_DIR=/work/apps/extension/.output/e2e/chrome-mv3
+fi
+
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

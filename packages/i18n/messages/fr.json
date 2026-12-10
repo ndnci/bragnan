@@ -1900,7 +1900,7 @@
     "create": "Créer un code d'appairage",
     "steps": {
       "mobile": "Dans l'application Bragnan, choisissez « Scanner le code » et scannez ce QR code, puis vérifiez que l'application affiche la même clé d'instance.",
-      "extension": "Dans l'extension Bragnan, ouvrez les réglages, choisissez « Appairer » et collez le code.",
+      "extension": "Dans l'extension Bragnan, saisissez cette adresse et le code, puis vérifiez qu'elle affiche la même clé d'instance.",
       "cli": "Depuis votre script ou outil, envoyez le code à POST /api/v1/auth/pair (voir la référence de l'API). Il reçoit ses propres jetons."
     },
     "qrAlt": "QR code pour appairer un appareil avec ce Bragnan",

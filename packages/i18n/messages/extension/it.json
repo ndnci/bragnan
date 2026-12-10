@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Qualcosa è andato storto.",
+    "cancel": "Annulla",
+    "close": "Chiudi"
+  },
+  "pair": {
+    "title": "Associa al tuo Bragnan",
+    "intro": "In Bragnan apri Impostazioni, Dispositivi, Associa un dispositivo, scegli Estensione del browser, poi inserisci l'indirizzo e il codice mostrati.",
+    "url": "Indirizzo dell'istanza",
+    "code": "Codice di associazione",
+    "deviceName": "Nome di questo browser",
+    "check": "Verifica l'istanza",
+    "permission": "Il browser chiederà di consentire all'estensione di raggiungere questo indirizzo, e solo questo.",
+    "denied": "Senza accesso a questo indirizzo, l'estensione non può raggiungere la tua istanza.",
+    "fingerprintTitle": "Confronta la chiave dell'istanza",
+    "fingerprintBody": "Deve corrispondere alla chiave mostrata accanto al codice. Se non corrisponde, sta rispondendo qualcun altro: non continuare.",
+    "confirm": "Corrisponde, associa",
+    "pairing": "Associazione…",
+    "errors": {
+      "invalid_link": "Controlla l'indirizzo e il codice.",
+      "insecure_url": "L'indirizzo deve iniziare con https://.",
+      "unreachable": "L'istanza non risponde. Controlla l'indirizzo e la connessione.",
+      "not_bragnan": "Questo indirizzo non risponde come un'istanza Bragnan.",
+      "wrong_instance": "Il server non può dimostrare di essere l'istanza che ha creato questo codice. Non gli è stato inviato nulla.",
+      "code_refused": "Il codice è stato rifiutato: potrebbe essere scaduto o già usato. Creane uno nuovo.",
+      "rate_limited": "Troppi tentativi. Aspetta un po', poi riprova."
+    },
+    "paired": "Associato. Usa il pulsante Bragnan nella barra degli strumenti, o fai clic destro su una pagina, per condividerla."
+  },
+  "share": {
+    "title": "Condividi con il mio agente",
+    "to": "A {name}",
+    "what": "Cosa inviare",
+    "address": "Indirizzo e titolo",
+    "selection": "Testo selezionato",
+    "text": "Testo della pagina",
+    "screenshot": "Screenshot della parte visibile",
+    "chars": "{count} caratteri",
+    "noSelection": "Nella pagina non è selezionato nulla.",
+    "restricted": "Le estensioni non possono leggere questa pagina. Puoi comunque condividerne l'indirizzo.",
+    "unsupported": "Si possono condividere solo pagine web (http o https).",
+    "workspace": "Conservalo in",
+    "note": "Cosa deve farne il tuo assistente?",
+    "notePlaceholder": "Riassumila, aggiungi le date al mio calendario…",
+    "ask": "Invia al mio assistente",
+    "keep": "Conservalo solo in File",
+    "sending": "Invio…",
+    "sent": "Inviato. Il tuo assistente se ne occupa.",
+    "kept": "Conservato in File, in «From the browser».",
+    "open": "Apri Bragnan",
+    "privacy": "Nulla lascia questo browser finché non scegli. Viene letta solo questa pagina, mai la cronologia o i cookie."
+  },
+  "settings": {
+    "title": "Istanze",
+    "inUse": "In uso",
+    "use": "Usa",
+    "forget": "Dimentica",
+    "add": "Associa un'altra istanza",
+    "signedOut": "Questo browser è stato disconnesso da {host}. Associalo di nuovo per continuare.",
+    "moved": "{host} ora risponde a {url}. La sua chiave dimostra che è la stessa istanza. Usare il nuovo indirizzo?",
+    "useAddress": "Usa il nuovo indirizzo",
+    "untrusted": "Il server {host} non può dimostrare di essere la tua istanza. Non gli viene inviato nulla finché non può."
+  }
+}

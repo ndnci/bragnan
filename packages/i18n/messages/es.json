@@ -1900,7 +1900,7 @@
     "create": "Crear un código de vinculación",
     "steps": {
       "mobile": "En la aplicación Bragnan, elige «Escanear el código» y escanea este código QR. Después comprueba que la aplicación muestra la misma clave de instancia.",
-      "extension": "En la extensión Bragnan, abre los ajustes, elige «Vincular» y pega el código.",
+      "extension": "En la extensión de Bragnan, escribe esta dirección y el código, y comprueba que muestra la misma clave de instancia.",
       "cli": "Desde tu script o herramienta, envía el código a POST /api/v1/auth/pair (consulta la referencia de la API). Recibe sus propios tokens."
     },
     "qrAlt": "Código QR para vincular un dispositivo con este Bragnan",

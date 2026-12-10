@@ -3580,6 +3580,53 @@
         }
       }
     },
+    "/api/v1/clips": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "shareClip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClipCreated"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/conversations": {
       "get": {
         "tags": [
@@ -16945,6 +16992,90 @@
               "null"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "ClipCreated": {
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileEntry"
+            },
+            "description": "The note, then the screenshot when there is one."
+          },
+          "run": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CreatedRun",
+                "description": "The run started with `ask`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ClipRequest": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "ask": {
+            "type": "boolean",
+            "description": "Start a run with the clip attached; otherwise it is only kept in Files."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the person wants the assistant to do with it (the message of the run)."
+          },
+          "screenshot": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A PNG or JPEG of the visible part of the page, base64, when the person chose to send one."
+          },
+          "selection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The text the person selected."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The page's visible text, when the person chose to send it."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The page's address (`http` or `https`)."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Where to keep it (the personal workspace by default)."
           }
         }
       },

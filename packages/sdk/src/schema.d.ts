@@ -1189,6 +1189,22 @@ export interface paths {
         patch: operations["updateChatLink"];
         trace?: never;
     };
+    "/api/v1/clips": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["shareClip"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/conversations": {
         parameters: {
             query?: never;
@@ -5241,6 +5257,31 @@ export interface components {
             source_title?: string | null;
             /** Format: int32 */
             start_offset?: number | null;
+        };
+        ClipCreated: {
+            /** @description The note, then the screenshot when there is one. */
+            files: components["schemas"]["FileEntry"][];
+            run?: components["schemas"]["CreatedRun"] | null;
+        };
+        ClipRequest: {
+            /** @description Start a run with the clip attached; otherwise it is only kept in Files. */
+            ask?: boolean;
+            /** @description What the person wants the assistant to do with it (the message of the run). */
+            note?: string | null;
+            /** @description A PNG or JPEG of the visible part of the page, base64, when the person chose to send one. */
+            screenshot?: string | null;
+            /** @description The text the person selected. */
+            selection?: string | null;
+            /** @description The page's visible text, when the person chose to send it. */
+            text?: string | null;
+            title?: string | null;
+            /** @description The page's address (`http` or `https`). */
+            url: string;
+            /**
+             * Format: uuid
+             * @description Where to keep it (the personal workspace by default).
+             */
+            workspace_id?: string | null;
         };
         Context: {
             /** Format: date-time */
@@ -11029,6 +11070,45 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareClip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClipRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClipCreated"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

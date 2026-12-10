@@ -614,6 +614,17 @@ pub fn router(state: AppState) -> Router {
         ));
     let api = api.merge(uploads);
 
+    // What the browser extension shares: text and a screenshot as base64 JSON.
+    let clips = Router::new()
+        .route("/clips", post(routes::clips::create))
+        .layer(axum::extract::DefaultBodyLimit::max(routes::clips::MAX_BODY))
+        .layer(RequestBodyLimitLayer::new(routes::clips::MAX_BODY))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(120),
+        ));
+    let api = api.merge(clips);
+
     // App packages (up to 50 MB).
     let packages = Router::new()
         .route("/admin/apps/packages", post(routes::apps::add_package))

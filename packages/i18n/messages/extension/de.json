@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Etwas ist schiefgelaufen.",
+    "cancel": "Abbrechen",
+    "close": "Schließen"
+  },
+  "pair": {
+    "title": "Mit deinem Bragnan koppeln",
+    "intro": "Öffne in Bragnan Einstellungen, Geräte, Gerät koppeln, wähle Browser-Erweiterung und gib dann die angezeigte Adresse und den Code ein.",
+    "url": "Adresse der Instanz",
+    "code": "Kopplungscode",
+    "deviceName": "Name dieses Browsers",
+    "check": "Instanz prüfen",
+    "permission": "Dein Browser fragt, ob die Erweiterung diese Adresse erreichen darf, und nur diese.",
+    "denied": "Ohne Zugriff auf diese Adresse kann die Erweiterung deine Instanz nicht erreichen.",
+    "fingerprintTitle": "Vergleiche den Instanzschlüssel",
+    "fingerprintBody": "Er muss mit dem Schlüssel neben dem Code übereinstimmen. Wenn nicht, antwortet jemand anderes: Mach nicht weiter.",
+    "confirm": "Stimmt überein, koppeln",
+    "pairing": "Wird gekoppelt…",
+    "errors": {
+      "invalid_link": "Prüfe die Adresse und den Code.",
+      "insecure_url": "Die Adresse muss mit https:// beginnen.",
+      "unreachable": "Die Instanz antwortet nicht. Prüfe die Adresse und deine Verbindung.",
+      "not_bragnan": "Diese Adresse antwortet nicht wie eine Bragnan-Instanz.",
+      "wrong_instance": "Der Server kann nicht beweisen, dass er die Instanz ist, die diesen Code erstellt hat. Ihm wurde nichts gesendet.",
+      "code_refused": "Der Code wurde abgelehnt: Er ist vielleicht abgelaufen oder schon benutzt. Erstelle einen neuen.",
+      "rate_limited": "Zu viele Versuche. Warte kurz und versuche es dann erneut."
+    },
+    "paired": "Gekoppelt. Nutze die Bragnan-Schaltfläche in der Symbolleiste oder einen Rechtsklick auf eine Seite, um sie zu teilen."
+  },
+  "share": {
+    "title": "Mit meinem Agenten teilen",
+    "to": "An {name}",
+    "what": "Was gesendet wird",
+    "address": "Adresse und Titel",
+    "selection": "Markierter Text",
+    "text": "Text der Seite",
+    "screenshot": "Bildschirmfoto des sichtbaren Teils",
+    "chars": "{count} Zeichen",
+    "noSelection": "Auf der Seite ist nichts markiert.",
+    "restricted": "Erweiterungen können diese Seite nicht lesen. Du kannst trotzdem ihre Adresse teilen.",
+    "unsupported": "Nur Webseiten (http oder https) können geteilt werden.",
+    "workspace": "Ablegen in",
+    "note": "Was soll dein Assistent damit tun?",
+    "notePlaceholder": "Fasse es zusammen, trage die Termine in meinen Kalender ein…",
+    "ask": "An meinen Assistenten senden",
+    "keep": "Nur in Dateien ablegen",
+    "sending": "Wird gesendet…",
+    "sent": "Gesendet. Dein Assistent kümmert sich darum.",
+    "kept": "In Dateien abgelegt, unter „From the browser“.",
+    "open": "Bragnan öffnen",
+    "privacy": "Nichts verlässt diesen Browser, bevor du dich entscheidest. Nur diese Seite wird gelesen, nie dein Verlauf oder deine Cookies."
+  },
+  "settings": {
+    "title": "Instanzen",
+    "inUse": "In Verwendung",
+    "use": "Verwenden",
+    "forget": "Vergessen",
+    "add": "Eine weitere Instanz koppeln",
+    "signedOut": "Dieser Browser wurde von {host} abgemeldet. Kopple ihn erneut, um fortzufahren.",
+    "moved": "{host} antwortet jetzt unter {url}. Sein Schlüssel beweist, dass es dieselbe Instanz ist. Die neue Adresse verwenden?",
+    "useAddress": "Neue Adresse verwenden",
+    "untrusted": "Der Server {host} kann nicht beweisen, dass er deine Instanz ist. Ihm wird nichts gesendet, bis er es kann."
+  }
+}

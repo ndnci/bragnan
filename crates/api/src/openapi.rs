@@ -277,6 +277,7 @@ use crate::{error, routes};
         routes::files::trash_folder,
         routes::files::restore_folder,
         routes::files::upload,
+        routes::clips::create,
         routes::files::content,
         routes::files::sign_url,
         routes::files::signed,

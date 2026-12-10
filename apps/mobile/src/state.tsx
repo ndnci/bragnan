@@ -14,10 +14,8 @@ import {
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createBragnanClient, type BragnanClient } from "@bragnan/sdk";
-import { Instances, type Instance } from "./lib/instances";
-import { checkAddress, type Paired } from "./lib/pairing";
-import { secureStore } from "./lib/secure";
-import { Session } from "./lib/session";
+import { checkAddress, Instances, Session, type Instance, type Paired } from "@bragnan/client";
+import { secureStore } from "./secure";
 
 /** Development builds also talk to plain-HTTP test instances. */
 export const allowHttp = __DEV__;

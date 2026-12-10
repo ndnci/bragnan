@@ -21,19 +21,21 @@ function flatten(tree: Tree, prefix = ""): Map<string, string> {
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-describe("mobile app catalogs", () => {
-  const reference = flatten(load("en", "mobile"));
-  for (const locale of locales) {
-    it(`${locale} has exactly the English keys, non-empty values and the same placeholders`, () => {
-      const cat = flatten(load(locale, "mobile"));
-      expect([...cat.keys()].sort()).toEqual([...reference.keys()].sort());
-      for (const [key, value] of cat) {
-        expect(value.trim(), `${locale}:${key}`).not.toBe("");
-        expect(placeholders(value), `${locale}:${key}`).toEqual(placeholders(reference.get(key) ?? ""));
-      }
-    });
-  }
-});
+for (const app of ["mobile", "extension"]) {
+  describe(`${app} catalogs`, () => {
+    const reference = flatten(load("en", app));
+    for (const locale of locales) {
+      it(`${locale} has exactly the English keys, non-empty values and the same placeholders`, () => {
+        const cat = flatten(load(locale, app));
+        expect([...cat.keys()].sort()).toEqual([...reference.keys()].sort());
+        for (const [key, value] of cat) {
+          expect(value.trim(), `${locale}:${key}`).not.toBe("");
+          expect(placeholders(value), `${locale}:${key}`).toEqual(placeholders(reference.get(key) ?? ""));
+        }
+      });
+    }
+  });
+}
 
 describe("translation catalogs", () => {
   const reference = flatten(load("en"));

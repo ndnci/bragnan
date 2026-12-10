@@ -15,7 +15,7 @@ import * as Notifications from "expo-notifications";
 import * as Sharing from "expo-sharing";
 import * as Speech from "expo-speech";
 import { Platform } from "react-native";
-import type { Session } from "@/lib/session";
+import type { Session } from "@bragnan/client";
 
 export async function startRecording(recorder: AudioRecorder): Promise<boolean> {
   if (!(await requestRecordingPermissionsAsync()).granted) return false;

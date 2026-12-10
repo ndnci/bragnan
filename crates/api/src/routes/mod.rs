@@ -8,6 +8,7 @@ pub mod automations;
 pub mod billing;
 pub mod browser;
 pub mod chats;
+pub mod clips;
 pub mod files;
 pub mod health;
 pub mod health_center;

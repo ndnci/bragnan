@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Algo salió mal.",
+    "cancel": "Cancelar",
+    "close": "Cerrar"
+  },
+  "pair": {
+    "title": "Vincular con tu Bragnan",
+    "intro": "En Bragnan, abre Ajustes, Dispositivos, Vincular un dispositivo, elige Extensión del navegador y escribe la dirección y el código que aparecen.",
+    "url": "Dirección de la instancia",
+    "code": "Código de vinculación",
+    "deviceName": "Nombre de este navegador",
+    "check": "Comprobar la instancia",
+    "permission": "Tu navegador pedirá permiso para que la extensión acceda a esta dirección, y solo a esta.",
+    "denied": "Sin acceso a esta dirección, la extensión no puede llegar a tu instancia.",
+    "fingerprintTitle": "Compara la clave de la instancia",
+    "fingerprintBody": "Debe coincidir con la clave que aparece junto al código. Si no coincide, responde otra persona: no continúes.",
+    "confirm": "Coincide, vincular",
+    "pairing": "Vinculando…",
+    "errors": {
+      "invalid_link": "Comprueba la dirección y el código.",
+      "insecure_url": "La dirección debe empezar por https://.",
+      "unreachable": "La instancia no responde. Comprueba la dirección y tu conexión.",
+      "not_bragnan": "Esta dirección no responde como una instancia de Bragnan.",
+      "wrong_instance": "El servidor no puede demostrar que es la instancia que creó este código. No se le ha enviado nada.",
+      "code_refused": "El código fue rechazado: puede que haya caducado o ya se haya usado. Crea uno nuevo.",
+      "rate_limited": "Demasiados intentos. Espera un poco y vuelve a intentarlo."
+    },
+    "paired": "Vinculado. Usa el botón de Bragnan de la barra de herramientas, o haz clic derecho en una página, para compartirla."
+  },
+  "share": {
+    "title": "Compartir con mi agente",
+    "to": "Para {name}",
+    "what": "Qué enviar",
+    "address": "Dirección y título",
+    "selection": "Texto seleccionado",
+    "text": "Texto de la página",
+    "screenshot": "Captura de la parte visible",
+    "chars": "{count} caracteres",
+    "noSelection": "No hay nada seleccionado en la página.",
+    "restricted": "Las extensiones no pueden leer esta página. Aun así puedes compartir su dirección.",
+    "unsupported": "Solo se pueden compartir páginas web (http o https).",
+    "workspace": "Guardarlo en",
+    "note": "¿Qué debe hacer tu asistente con esto?",
+    "notePlaceholder": "Resúmelo, añade las fechas a mi calendario…",
+    "ask": "Enviar a mi asistente",
+    "keep": "Solo guardarlo en Archivos",
+    "sending": "Enviando…",
+    "sent": "Enviado. Tu asistente se encarga.",
+    "kept": "Guardado en Archivos, en «From the browser».",
+    "open": "Abrir Bragnan",
+    "privacy": "Nada sale de este navegador hasta que tú lo decidas. Solo se lee esta página, nunca tu historial ni tus cookies."
+  },
+  "settings": {
+    "title": "Instancias",
+    "inUse": "En uso",
+    "use": "Usar",
+    "forget": "Olvidar",
+    "add": "Vincular otra instancia",
+    "signedOut": "Este navegador se desconectó de {host}. Vincúlalo de nuevo para continuar.",
+    "moved": "{host} ahora responde en {url}. Su clave demuestra que es la misma instancia. ¿Usar la nueva dirección?",
+    "useAddress": "Usar la nueva dirección",
+    "untrusted": "El servidor {host} no puede demostrar que es tu instancia. No se le envía nada hasta que pueda hacerlo."
+  }
+}

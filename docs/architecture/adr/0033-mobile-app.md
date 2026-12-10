@@ -31,11 +31,12 @@ It uses the generated SDK (`openapi-fetch`) with a fetch that adds the phone's t
 from `packages/i18n/messages/mobile/*.json`, in the same five languages as the web, with
 `use-intl`. The language follows the person's setting on the instance, else the phone's.
 
-The logic is plain TypeScript with no React Native imports, and is unit-tested with Vitest:
-- parsing links, checking discovery and redeeming codes (`src/lib/pairing.ts`);
-- the token life cycle (`src/lib/session.ts`);
-- the SSE reader and the run reducer (`src/lib/sse.ts`, `src/lib/run.ts`);
-- the instance list (`src/lib/instances.ts`).
+The logic is plain TypeScript with no React Native imports, and is unit-tested with Vitest. It
+lives in `packages/client`, which the browser extension shares (ADR-0034):
+- parsing links, checking discovery and redeeming codes (`pairing.ts`);
+- the token life cycle (`session.ts`);
+- the SSE reader and the run reducer (`sse.ts`, `run.ts`);
+- the instance list (`instances.ts`).
 
 ### Pairing and trust
 - **The link.** `bragnan://pair?url=…&code=…&fp=…` comes from the web's pairing dialog, as a QR code

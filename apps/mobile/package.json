@@ -11,14 +11,12 @@
     "ios": "expo run:ios",
     "bundle": "expo export --platform android --platform ios --output-dir dist",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@bragnan/client": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/sdk": "workspace:*",
-    "@noble/curves": "2.5.0",
-    "@noble/hashes": "2.5.0",
     "@tanstack/react-query": "5.108.7",
     "expo": "58.1.2",
     "expo-audio": "58.0.12",
@@ -44,7 +42,6 @@
   },
   "devDependencies": {
     "@types/react": "19.3.3",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   }
 }

@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
 test.describe.configure({ mode: "serial" });
@@ -1229,6 +1229,89 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Backup script");
   // A code works once.
   expect((await page.request.post("/api/v1/auth/pair", { data: { code } })).status()).toBe(401);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("browser extension: pair with a one-time code, then share a selection with the assistant", async () => {
+  const dir = process.env.EXTENSION_DIR;
+  test.skip(!dir, "EXTENSION_DIR not provided");
+  test.setTimeout(120_000);
+  await openAccount("Your account");
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Pair a device" }).click();
+  const form = dialog.getByRole("form", { name: "Pair a device" });
+  await form
+    .locator("label")
+    .filter({ hasText: /^Browser extension$/ })
+    .click();
+  await form.getByRole("button", { name: "Create a pairing code" }).click();
+  const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
+  const fingerprint = (await dialog.getByText(/^SHA256:/).textContent()) ?? "";
+  expect(code).toMatch(/^bgp_/);
+
+  // A page to share, on this machine.
+  const site = createServer((_, res) => {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end("<title>Sourdough notes</title><h1>Sourdough</h1><p id=tip>Feed the starter twice a day.</p>");
+  });
+  await new Promise<void>((r) => site.listen(0, "127.0.0.1", r));
+  const siteUrl = `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
+
+  // The extension, loaded in its own browser profile.
+  const ctx = await chromium.launchPersistentContext("", {
+    channel: "chromium",
+    args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`],
+  });
+  try {
+    const worker = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
+    const id = new URL(worker.url()).host;
+    const pair = await ctx.newPage();
+    await pair.goto(`chrome-extension://${id}/popup.html?pair=1`);
+    await pair.getByLabel("Instance address").fill(process.env.BASE_URL ?? "http://localhost:13000");
+    await pair.getByLabel("Pairing code").fill(code);
+    await pair.getByRole("button", { name: "Check the instance" }).click();
+    // The key it shows is the one next to the code.
+    await expect(pair.getByTestId("fingerprint")).toHaveText(fingerprint);
+    await pair.getByRole("button", { name: "It matches, pair" }).click();
+    await expect(pair.getByRole("status")).toContainText("Paired.");
+
+    const tab = await ctx.newPage();
+    await tab.goto(siteUrl);
+    await tab.evaluate(() => {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById("tip")!);
+      window.getSelection()!.addRange(r);
+    });
+    type Tabs = { query: (q: { url: string }) => Promise<{ id?: number; windowId?: number }[]> };
+    const where = await worker.evaluate(async (url) => {
+      const { tabs } = (globalThis as unknown as { chrome: { tabs: Tabs } }).chrome;
+      const [t] = await tabs.query({ url });
+      return { tab: t?.id, window: t?.windowId };
+    }, siteUrl);
+    const share = await ctx.newPage();
+    await share.goto(`chrome-extension://${id}/popup.html?tab=${where.tab}&window=${where.window}`);
+    await expect(share.getByText("Sourdough notes")).toBeVisible();
+    // The selection is chosen, the page's text and a screenshot are not, until the person asks.
+    await expect(share.getByRole("checkbox", { name: /Selected text/ })).toBeChecked();
+    await expect(share.getByRole("checkbox", { name: /Text of the page/ })).not.toBeChecked();
+    await expect(share.getByRole("checkbox", { name: /Screenshot/ })).not.toBeChecked();
+    await expect(share.locator("blockquote")).toHaveText("Feed the starter twice a day.");
+    await share.getByLabel("What should your assistant do with it?").fill("Keep this with my baking notes.");
+    await share.screenshot({ path: "e2e/.results/extension-share.png" });
+    await share.getByRole("button", { name: "Send to my assistant" }).click();
+    await expect(share.getByRole("status")).toHaveText("Sent. Your assistant is on it.");
+  } finally {
+    await ctx.close();
+    site.close();
+  }
+
+  // The clip is in Files, and the extension is one of the person's devices.
+  const files = await page.request.get("/api/v1/files?q=Sourdough");
+  expect(await files.text()).toContain("Sourdough notes (");
+  await expect(dialog.getByText("The device is paired.", { exact: false })).toBeVisible({ timeout: 10_000 });
+  await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Chrome");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

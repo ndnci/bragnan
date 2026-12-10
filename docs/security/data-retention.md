@@ -29,6 +29,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | OAuth sign-ins in progress | Ten minutes; deleted by the maintenance job once finished or expired | A hash of the state, what the sign-in is for, the sealed PKCE verifier. |
 | Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
 | Phone push tokens (`mobile_push_tokens`) | Tied to the phone's session: deleted when the phone is signed out, forgotten, revoked from Devices or its session expires, when notifications are turned off on the phone, or when Expo reports the token gone | Pushes carry no content: a generic localized line, the instance id and the notification id. The phone fetches the notification from the instance. |
+| Clips shared from the browser extension | Ordinary files in "From the browser": kept until the person deletes them, then the trash rules apply | The note holds the page address, title, selection and text the person chose; a screenshot only when they asked for one. The audit log keeps the site's host only. |
+| Browser extension tokens | In the browser profile until the extension forgets the instance, the session is revoked in Devices or it expires | Single-use refresh tokens; nothing else about the person is stored by the extension. |
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 | Automation events (`app_events`) | 7 days after being processed | Identifiers and task fields used by filters only (priority, list, assignee); no titles. |

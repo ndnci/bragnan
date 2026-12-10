@@ -17,7 +17,7 @@ import {
   readLink,
   redeem,
   type Paired,
-} from "@/lib/pairing";
+} from "@bragnan/client";
 import { allowHttp, useApp } from "@/state";
 import { Button, Card, Field, Note, Screen, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";

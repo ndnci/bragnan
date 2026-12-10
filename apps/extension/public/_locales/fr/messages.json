@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Bragnan"
+  },
+  "description": {
+    "message": "Partagez une page, une sélection ou une capture avec votre propre Bragnan."
+  },
+  "action": {
+    "message": "Partager avec mon agent"
+  },
+  "menu": {
+    "message": "Partager avec mon agent"
+  }
+}

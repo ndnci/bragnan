@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Une erreur s'est produite.",
+    "cancel": "Annuler",
+    "close": "Fermer"
+  },
+  "pair": {
+    "title": "Appairer avec votre Bragnan",
+    "intro": "Dans Bragnan, ouvrez Réglages, Appareils, Appairer un appareil, choisissez Extension de navigateur, puis saisissez l'adresse et le code affichés.",
+    "url": "Adresse de l'instance",
+    "code": "Code d'appairage",
+    "deviceName": "Nom de ce navigateur",
+    "check": "Vérifier l'instance",
+    "permission": "Votre navigateur va demander d'autoriser l'extension à joindre cette adresse, et seulement celle-ci.",
+    "denied": "Sans accès à cette adresse, l'extension ne peut pas joindre votre instance.",
+    "fingerprintTitle": "Comparez la clé de l'instance",
+    "fingerprintBody": "Elle doit correspondre à la clé affichée à côté du code. Sinon, quelqu'un d'autre répond : ne continuez pas.",
+    "confirm": "Elle correspond, appairer",
+    "pairing": "Appairage…",
+    "errors": {
+      "invalid_link": "Vérifiez l'adresse et le code.",
+      "insecure_url": "L'adresse doit commencer par https://.",
+      "unreachable": "L'instance ne répond pas. Vérifiez l'adresse et votre connexion.",
+      "not_bragnan": "Cette adresse ne répond pas comme une instance Bragnan.",
+      "wrong_instance": "Le serveur ne peut pas prouver qu'il est l'instance qui a créé ce code. Rien ne lui a été envoyé.",
+      "code_refused": "Le code a été refusé : il a peut-être expiré ou déjà servi. Créez-en un nouveau.",
+      "rate_limited": "Trop de tentatives. Patientez un peu, puis réessayez."
+    },
+    "paired": "Appairé. Utilisez le bouton Bragnan de la barre d'outils, ou un clic droit sur une page, pour la partager."
+  },
+  "share": {
+    "title": "Partager avec mon agent",
+    "to": "Vers {name}",
+    "what": "Que faut-il envoyer ?",
+    "address": "Adresse et titre",
+    "selection": "Texte sélectionné",
+    "text": "Texte de la page",
+    "screenshot": "Capture de la partie visible",
+    "chars": "{count} caractères",
+    "noSelection": "Rien n'est sélectionné sur la page.",
+    "restricted": "Les extensions ne peuvent pas lire cette page. Vous pouvez quand même partager son adresse.",
+    "unsupported": "Seules les pages web (http ou https) peuvent être partagées.",
+    "workspace": "La garder dans",
+    "note": "Que doit en faire votre assistant ?",
+    "notePlaceholder": "Résume-la, ajoute les dates à mon agenda…",
+    "ask": "Envoyer à mon assistant",
+    "keep": "Seulement la garder dans Fichiers",
+    "sending": "Envoi…",
+    "sent": "Envoyé. Votre assistant s'en occupe.",
+    "kept": "Gardé dans Fichiers, dans « From the browser ».",
+    "open": "Ouvrir Bragnan",
+    "privacy": "Rien ne quitte ce navigateur avant votre choix. Seule cette page est lue, jamais votre historique ni vos cookies."
+  },
+  "settings": {
+    "title": "Instances",
+    "inUse": "Utilisée",
+    "use": "Utiliser",
+    "forget": "Oublier",
+    "add": "Appairer une autre instance",
+    "signedOut": "Ce navigateur a été déconnecté de {host}. Appairez-le à nouveau pour continuer.",
+    "moved": "{host} répond maintenant à {url}. Sa clé prouve qu'il s'agit de la même instance. Utiliser la nouvelle adresse ?",
+    "useAddress": "Utiliser la nouvelle adresse",
+    "untrusted": "Le serveur {host} ne peut pas prouver qu'il est votre instance. Rien ne lui est envoyé tant qu'il ne le peut pas."
+  }
+}

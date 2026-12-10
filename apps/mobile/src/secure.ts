@@ -1,5 +1,5 @@
 import * as SecureStore from "expo-secure-store";
-import type { KeyValueStore } from "./instances";
+import type { KeyValueStore } from "@bragnan/client";
 
 /** Keychain (iOS) and Keystore-backed storage (Android), readable only once the phone is unlocked. */
 const options: SecureStore.SecureStoreOptions = {

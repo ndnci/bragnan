@@ -1,0 +1,65 @@
+{
+  "common": {
+    "error": "Something went wrong.",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "pair": {
+    "title": "Pair with your Bragnan",
+    "intro": "In Bragnan, open Settings, Devices, Pair a device, choose Browser extension, then enter the address and the code it shows.",
+    "url": "Instance address",
+    "code": "Pairing code",
+    "deviceName": "Name of this browser",
+    "check": "Check the instance",
+    "permission": "Your browser will ask to let the extension reach this address, and only this one.",
+    "denied": "Without access to this address, the extension cannot reach your instance.",
+    "fingerprintTitle": "Compare the instance key",
+    "fingerprintBody": "It must match the key shown next to the code. If it does not, someone else is answering: do not continue.",
+    "confirm": "It matches, pair",
+    "pairing": "Pairing…",
+    "errors": {
+      "invalid_link": "Check the address and the code.",
+      "insecure_url": "The address must start with https://.",
+      "unreachable": "The instance does not answer. Check the address and your connection.",
+      "not_bragnan": "This address does not answer as a Bragnan instance.",
+      "wrong_instance": "The server cannot prove it is the instance that made this code. Nothing was sent to it.",
+      "code_refused": "The code was refused: it may have expired or been used. Make a new one.",
+      "rate_limited": "Too many attempts. Wait a little, then try again."
+    },
+    "paired": "Paired. Use the Bragnan button in the toolbar, or right-click a page, to share it."
+  },
+  "share": {
+    "title": "Share with my agent",
+    "to": "To {name}",
+    "what": "What to send",
+    "address": "Address and title",
+    "selection": "Selected text",
+    "text": "Text of the page",
+    "screenshot": "Screenshot of the visible part",
+    "chars": "{count} characters",
+    "noSelection": "Nothing is selected on the page.",
+    "restricted": "Extensions cannot read this page. You can still share its address.",
+    "unsupported": "Only web pages (http or https) can be shared.",
+    "workspace": "Keep it in",
+    "note": "What should your assistant do with it?",
+    "notePlaceholder": "Summarize it, add the dates to my calendar…",
+    "ask": "Send to my assistant",
+    "keep": "Only keep it in Files",
+    "sending": "Sending…",
+    "sent": "Sent. Your assistant is on it.",
+    "kept": "Kept in Files, in “From the browser”.",
+    "open": "Open Bragnan",
+    "privacy": "Nothing leaves this browser until you choose. Only this page is read, never your history or cookies."
+  },
+  "settings": {
+    "title": "Instances",
+    "inUse": "In use",
+    "use": "Use",
+    "forget": "Forget",
+    "add": "Pair another instance",
+    "signedOut": "This browser was signed out of {host}. Pair it again to continue.",
+    "moved": "{host} now answers at {url}. Its key proves it is the same instance. Use the new address?",
+    "useAddress": "Use the new address",
+    "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can."
+  }
+}
