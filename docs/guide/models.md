@@ -1,0 +1,54 @@
+# Models and costs
+
+## Providers
+
+| Kind | What it is |
+|---|---|
+| OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter | hosted services, with your API key |
+| OpenAI-compatible | any server that speaks the OpenAI chat completions API: vLLM, LM Studio, LiteLLM… |
+| Ollama | models on your own hardware |
+
+Each kind declares what it can do (tools, images, embeddings, audio). A request that needs
+something a model cannot do is refused before it is sent, with the reason. Calls go through the
+egress guard. A server on a private address is reached only if an administrator allowed it.
+
+## Profiles and fallbacks
+
+Four profiles say how the agent trades cost against quality:
+- **economical**;
+- **balanced** (the default);
+- **performance**;
+- **local and private**, which uses only local models and fails rather than leave your
+  infrastructure.
+
+Your choice wins over your workspace's.
+
+For each profile you can list up to five models in order. The next one is tried only when a model
+fails before producing anything, and you see the switch. Fallbacks are never silent.
+
+## Prices: entered, never invented
+
+Provider prices change and depend on your contract, so Bragnan ships none. In
+**Settings → Models**, enter the price per million tokens of the models you use (input, output,
+and cached input when the provider discounts it), with the date it applies from. Each call is
+priced with the price in force when it happened.
+
+A model without a price has an **unknown** cost, shown as such, never as zero. When a provider
+does not report token counts, Bragnan estimates them and marks the call as estimated.
+
+## Budgets
+
+A budget limits money, tokens or both, for the instance, a workspace, a person or an agent. It
+covers a day, a week, a month or the whole history. Each budget has an alert threshold, and is
+either:
+- **hard**: calls that would exceed it are refused;
+- **soft**: it only alerts.
+
+The check happens in the database before each call, under a lock. Several runs at once cannot
+overspend together.
+
+## Seeing what it costs
+
+[Statistics](../operations/statistics.md) shows cost, tokens and runs per day. It breaks them down
+by model, provider, agent, workspace and person, and shows what caching saved. You can export them
+as CSV or JSON.

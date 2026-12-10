@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes are listed here, newest first. Versions follow
+[Semantic Versioning](https://semver.org); the release workflow adds each version's notes from
+its Conventional Commits.
+
+## Unreleased
+
+The first version, not yet released.
+
+### Assistant
+- Runs streamed as typed steps and events over SSE, with a bounded agent loop, deny-by-default
+  tool policies, approvals and kill switches for a person or the whole instance.
+- Memory in contexts with sources: documents, hybrid search, a knowledge graph, people, private
+  mode, export and forgetting; a reproducible multilingual evaluation.
+- Tasks with review, dependencies and reminders; a calendar; scheduled, event and signed-webhook
+  automations with exactly-once runs.
+- Files with versions, trash, quotas, malware scanning, share links, local or S3-compatible
+  storage and a migration between them.
+- Mail accounts with approved sends; Telegram and WhatsApp; notifications by email, Web Push and
+  phone, with quiet hours and a digest.
+- A vault for logins, API keys, notes and one-time codes, with a secret broker, audited reveals,
+  sharing and imports from other password managers.
+- A code sandbox and a browser in it (live view, takeover, optional recordings); MCP servers over
+  HTTP and stdio; voice in the browser, on the server or with a provider.
+- Apps: signed WebAssembly packages, registries with reviewed submissions, a Rust SDK, and apps
+  written by the assistant.
+
+### Models and costs
+- OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, OpenAI-compatible servers and Ollama.
+- Profiles with explicit fallbacks, prompt caching, prices entered by administrators, usage
+  accounting, budgets enforced in the database, statistics and exports.
+
+### Accounts and security
+- Passwords, two-step sign-in, passkeys, OpenID Connect, Google and Microsoft sign-in for mail,
+  personal API tokens, device pairing with a signed instance identity.
+- Row-level security per tenant and workspace, an egress guard against SSRF, a nonce-based CSP,
+  rate limits, a versioned threat model.
+
+### Clients
+- The web app (presence interface, setup assistant, Activity, Statistics, Health), the phone app
+  (Expo) and the browser extension (Chrome and Firefox), in English, French, German, Spanish and
+  Italian.
+
+### Operations
+- Container images for amd64 and arm64; an installer with preflight, dry run, updates, encrypted
+  backups and restores; templates for Coolify, Dokploy and OpenShip.
+- Health center, Prometheus metrics, signed update notices, the `bragnan` command line.
+- Versioned contracts for a future hosted service (directory, data plane, usage reports).

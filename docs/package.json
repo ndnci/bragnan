@@ -1,0 +1,14 @@
+{
+  "name": "@bragnan/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api-reference": "node scripts/api-reference.mjs",
+    "dev": "node scripts/api-reference.mjs && vitepress dev",
+    "build": "node scripts/api-reference.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

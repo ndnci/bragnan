@@ -1,0 +1,61 @@
+# First steps
+
+## Create the first administrator
+
+Open the one-time link the installer printed (`https://…/setup#token=…`). The token is in the
+part after `#`, which browsers never send to a server, so it does not end up in access logs. Give
+your email, a passphrase of at least 12 characters, your name, a name for your agent and your
+language. The link then stops working.
+
+Lost it, or it expired? `./install.sh setup-link` (or `bragnan admin bootstrap-token` in the API
+container) issues a new one and invalidates the old one. Once the instance is set up, no link can
+be issued any more.
+
+## The setup assistant
+
+The first time you sign in, the setup assistant opens. Everything it sets stays editable in
+Settings, and you can open it again from **Settings → Agent**.
+
+- **Simple** covers the essentials: general preferences, your agent, models, notifications and
+  security.
+- **Advanced** adds voice, memory, budgets, permissions, connections, MCP servers, email,
+  storage, network locations and instance settings. Some of these only appear for
+  administrators.
+
+On the **Models** step, Bragnan looks at the server's memory and processor. It tells you whether
+local models would run well here, or whether a hosted service is the better choice. Adding a
+provider only lists its models, which costs nothing.
+
+## Add a model provider
+
+In **Settings → Models**, add a provider:
+- a hosted service with your API key: OpenAI, Anthropic, Gemini, Mistral, DeepSeek or OpenRouter;
+- any server that speaks the OpenAI API (vLLM, LM Studio, LiteLLM…);
+- Ollama on your own hardware.
+
+Keys are stored in the vault, encrypted with the instance's master key. [Models and costs](models.md)
+explains profiles, fallbacks, prices and budgets.
+
+## Ask something
+
+Type a request in the composer and send it. The agent shows its steps as it works. When it wants
+to do something with an effect outside (send a mail, delete a file, spend money), it stops and asks
+you; the request waits in **Inbox** until you decide.
+
+## Invite people
+
+In **Settings → People**, an administrator invites people by email (or copies the invitation
+link when mail is not configured). Each person gets their own agent, memory and personal
+workspace; shared workspaces are for what a group works on together. Nobody, administrators
+included, reads another person's personal workspace.
+
+## Secure the accounts
+
+In **Settings → Security**, add two-step sign-in or a passkey. The [health center](../operations/health.md)
+flags administrators who have neither.
+
+## Next
+
+- [A tour of the features](features.md)
+- [Back up the instance](../operations/install.md#backups), and try a restore once
+- Pair your [phone](../operations/mobile.md) or the [browser extension](../operations/extension.md)

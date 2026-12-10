@@ -144,7 +144,7 @@ and say so.
 Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`); older ones are listed, and
 removed only with `--prune`. Run it on a schedule, for example in root's crontab:
 
-```cron
+```text
 15 3 * * * /opt/bragnan/install.sh backup --yes --prune >> /var/log/bragnan-backup.log 2>&1
 ```
 

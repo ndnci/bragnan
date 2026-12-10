@@ -1,0 +1,35 @@
+---
+layout: home
+
+hero:
+  name: Bragnan
+  text: Your own intelligence
+  tagline: A private assistant with memory, files, tasks, mail, voice and apps, that runs on your server with the language models you choose.
+  image:
+    src: /logo.png
+    alt: Bragnan
+  actions:
+    - theme: brand
+      text: Quickstart
+      link: /guide/quickstart
+    - theme: alt
+      text: What it is
+      link: /guide/what-is-bragnan
+    - theme: alt
+      text: API
+      link: /reference/api
+
+features:
+  - title: Yours, on your machine
+    details: One install script on Linux with Docker. Your data stays in your PostgreSQL and your volumes; nothing reports home.
+  - title: Any model
+    details: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, any OpenAI-compatible server, or Ollama on your own hardware. Budgets that really stop.
+  - title: It remembers, and forgets on request
+    details: Memory by context, with sources. You see what it knows, correct it, export it or delete it.
+  - title: It works, and asks first
+    details: Tasks, automations, mail, files, a code sandbox and a browser. Anything with an effect outside waits for your approval.
+  - title: Safe by design
+    details: Tenant isolation in the database, deny-by-default tools, an egress guard, encrypted secrets, a published threat model.
+  - title: Everywhere you are
+    details: Web app, phone app and browser extension, paired straight to your instance. No account with anyone else.
+---

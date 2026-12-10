@@ -144,4 +144,6 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | D-003 | Coolify, Dokploy, OpenShip templates | done locally; external validation not done (see the doc) | `deploy/platforms` | `scripts/test-platform-templates.py` (CI job `install`) | `docs/operations/platforms.md` |
 | D-004 | Multi-arch images | done | `deploy/docker` | local build | — |
 | D-005 | Cloud contracts and contract tests | done (contracts and tests only; no commercial implementation) | `contracts/cloud` | `crates/api/tests/cloud_contracts.rs` | ADR-0008, ADR-0035 |
-| DOC-001..005 | Docs site, website, README, release workflow, resource measurements | planned | — | — | — |
+| DOC-001 | Documentation site (English, French quickstart) | done | `docs/.vitepress`, `docs/guide`, `docs/reference`, `docs/fr` | `make docs` (fails on dead links; CI job `js`) | `docs/contributing.md` |
+| DOC-002 | Marketing website | out of this repository | — | — | — |
+| DOC-003..005 | README, release workflow, resource measurements | planned | — | — | — |

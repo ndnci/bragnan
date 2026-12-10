@@ -1,0 +1,48 @@
+# What Bragnan is
+
+Bragnan is an assistant you run yourself. It answers, remembers and works for the people of your
+instance: a family, a team, or just you. It runs on a server you control, with the language
+models you choose: hosted ones with your own API keys, or local ones on your own hardware.
+
+## The assistant
+
+Each person has their own **agent**, which they name. You ask it something in the web app, on
+your phone or from the browser extension. It works as a **run**: it reads what it needs, uses
+tools, and answers. You see each step, never its private reasoning.
+
+- **Memory.** It keeps what matters in **contexts** (a project, a trip, a client), with the source
+  of each memory. You can see it, correct it, export it and delete it.
+- **Files.** It reads your documents, and the files you attach to a request.
+- **Tasks and automations.** It writes down what has to be done, reminds you, and runs requests on
+  a schedule or when something happens.
+- **Mail and chat apps.** It reads and drafts mail in the accounts you connect, and answers in
+  Telegram or WhatsApp if you set them up.
+- **Hands.** If an administrator enables them, a code sandbox runs code and a browser reads web
+  pages. Apps from registries add more, each with only the permissions it declares.
+- **Voice.** You can talk to it and hear it, with your browser's speech, a voice service on your
+  server, or a provider.
+
+Anything that has an effect outside, like sending mail, paying, publishing or deleting, waits for
+your approval. You decide per tool what is allowed, what asks first and what is never allowed.
+
+## The platform
+
+- **Rust server**: an API, a worker for background jobs, PostgreSQL with pgvector as the only
+  database.
+- **Clients**: the Next.js web app, an Expo phone app, a browser extension for Chrome and Firefox,
+  the `bragnan` command line, and an OpenAPI document with a TypeScript SDK.
+- **Apps**: WebAssembly modules with declared permissions, signed and distributed through
+  registries.
+- **Optional services**: a sandbox controller (the only process that reaches the container
+  engine), a voice service with no route out, and Prometheus metrics.
+
+[Architecture](../architecture/overview.md) shows how they fit together; the
+[threat model](../security/threat-model.md) explains what it defends against.
+
+## What it is not
+
+- **Not a hosted service.** There is no Bragnan account to create, and no data sent to anyone you
+  did not configure.
+- **Not tied to a model vendor.** Prices are what you enter, so costs are never invented.
+- **Not a promise of compliance.** It gives you the controls (retention, export, deletion, audit);
+  whether a deployment complies with a law is for its operator to assess.

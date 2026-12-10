@@ -90,6 +90,8 @@ async function silhouette(path, size) {
 await transparent("apps/web/src/app/icon.png", 256);
 await opaque("apps/web/src/app/apple-icon.png", 180, 0.86);
 await transparent("apps/web/public/logo.png", 128);
+await transparent("docs/public/logo.png", 256);
+await transparent("docs/public/favicon.png", 64);
 await transparent("apps/web/public/icons/icon-192.png", 192);
 await transparent("apps/web/public/icons/icon-512.png", 512);
 await opaque("apps/web/public/icons/maskable-512.png", 512, 0.7);

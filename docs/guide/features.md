@@ -1,0 +1,100 @@
+# A tour of the features
+
+Each section says what the feature does, and links to the page for setting it up when it needs
+an administrator.
+
+## Asking and approving
+
+You ask in the composer, by voice, from the phone app or from the browser extension. A **run**
+shows each step: what the agent read, which tools it used, what it found. You can stop it at any
+time. Every tool has a policy per person:
+- **allowed**;
+- **ask first**: the run waits in **Inbox** for your decision;
+- **never**.
+
+Tools with an effect outside ask first by default. An administrator can stop every agent of the
+instance at once, and each person can stop their own.
+([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
+
+## Memory
+
+The agent keeps memories in **contexts**, each with where it came from. Search them, correct
+them, forget one or a whole context, and export everything. Semantic search uses embeddings from a
+provider, or [local embeddings](../operations/local-embeddings.md) on the server.
+([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
+[evaluation](../operations/evaluation.md))
+
+## Files
+
+Upload files and folders, share them in workspaces, attach them to a request. The trash keeps
+deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or any
+S3-compatible service; an administrator can move the files from one store to the other.
+([Files and storage](../operations/files.md))
+
+## Tasks and automations
+
+The agent writes tasks with due dates and reminders, and you can too. Automations run a request
+on a schedule or when something happens, and each of their runs shows in Activity.
+([Automations](../operations/automations.md))
+
+## Mail
+
+Connect mail accounts over IMAP and SMTP, or with Google or Microsoft sign-in. The agent reads,
+sorts and drafts. Sending is a tool like any other: it asks first unless you decide otherwise.
+([Email sign-in](../operations/oauth.md), [ADR-0021](../architecture/adr/0021-email.md))
+
+## Chat apps
+
+Talk to your agent from Telegram or WhatsApp, after linking your account from the web app.
+([Chat apps](../operations/chat-apps.md))
+
+## Notifications
+
+Reminders, approvals and results reach you in the web app, by email, as Web Push, or on your
+phone. Phone notifications say only that something is waiting, never what.
+([Notifications](../operations/notifications.md))
+
+## The vault
+
+Passwords, API keys and one-time codes, encrypted with the instance's master key. The agent uses
+a secret through the broker, never sees it in clear text, and asks before each use you have not
+allowed. Import from other password managers.
+([ADR-0006](../architecture/adr/0006-vault-envelope-encryption.md))
+
+## Code sandbox and browser
+
+When an administrator runs the sandbox service, the agent can run code in a locked-down container
+with no network. It can also read web pages with a browser that only goes out through the egress
+proxy. You can watch the browser live and take it over.
+([Code sandbox and browser](../operations/sandbox.md))
+
+## Apps, skills and MCP
+
+- **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
+  and you see them before you install it. The agent can also write apps for you, built and tested
+  offline. ([Writing apps](../apps/README.md))
+- **Skills** are reusable instructions.
+  ([ADR-0019](../architecture/adr/0019-skills.md))
+- **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
+  ([MCP servers](../operations/mcp.md))
+
+## Voice
+
+Hold to talk, or have a conversation, and hear the answers read aloud. Speech is handled by your
+browser, by a voice service on your server that has no route out, or by a provider: each person
+chooses. Audio is never stored. ([Voice](../operations/voice.md))
+
+## Phone and browser extension
+
+The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
+the page you are on, a selection or a screenshot with your agent. Both pair directly with your
+instance with a one-time code and check its signed key; no third-party account is involved.
+([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
+
+## For administrators
+
+- [Health center](../operations/health.md) and diagnostics
+- [Statistics](../operations/statistics.md) and budgets
+- [Updates](../operations/updates.md): notices from a signed release list, never automatic
+- People, invitations, single sign-on (OIDC) and API tokens
+- The [command line](../operations/cli.md)

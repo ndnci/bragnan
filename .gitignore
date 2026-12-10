@@ -47,3 +47,8 @@ examples/apps/dist/
 examples/apps/*/app/app.wasm
 examples/apps/*/app/ui/bragnan-app.js
 sdk/rust/target/
+
+# Documentation site: generated pages and build output
+/docs/reference/api-endpoints.md
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/

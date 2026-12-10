@@ -268,9 +268,13 @@ server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its
   the controller has no `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
-  loads resources from other hosts that are not. Try the image by hand: `printf
-  '{"jsonrpc":"2.0","id":1,"method":"read"}\n' | docker run --rm -i --network none
-  <browser image>` answers with an empty page.
+  loads resources from other hosts that are not. Try the image by hand; with no network, it
+  answers with an empty page:
+
+  ```sh
+  printf '{"jsonrpc":"2.0","id":1,"method":"read"}\n' \
+    | docker run --rm -i --network none "$BROWSER_IMAGE"
+  ```
 
 ## Outside Docker Compose
 
