@@ -34,7 +34,7 @@ chmod +x install.sh
 `SHA256SUMS` is signed with Sigstore by the release workflow, and every file has a build
 provenance attestation: the release notes give the `cosign verify-blob` and
 `gh attestation verify` commands that prove the files were built by this repository's workflow
-from the release tag. The images are signed too (`cosign verify`).
+from the release tag. The images are signed too (`cosign verify`, with cosign 3 or newer).
 
 The installer downloads the deployment files of its own release and checks them against
 `SHA256SUMS`; a mismatch stops it before anything changes. Offline, give it the tarball:

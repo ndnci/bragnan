@@ -107,7 +107,8 @@ images beside them.
 ## Check the files
 
 Every file of this release is listed in \`SHA256SUMS\`. That list is signed with Sigstore, and each
-file has a build provenance attestation from the workflow that built it:
+file has a build provenance attestation from the workflow that built it (the image signatures
+need cosign 3 or newer):
 
 \`\`\`sh
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \\
