@@ -30,7 +30,7 @@ follow the [first steps](first-steps.md).
 
 ## On Coolify, Dokploy or OpenShip
 
-Templates for these platforms are in `deploy/platforms`: see
+Templates for these platforms are in [`deploy/platforms`](../../deploy/platforms): see
 [Coolify, Dokploy, OpenShip](../operations/platforms.md).
 
 ## From a checkout, to develop

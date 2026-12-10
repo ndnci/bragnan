@@ -1,6 +1,6 @@
 # The browser extension
 
-`apps/extension` is the Bragnan extension for Chrome (and Chromium browsers) and Firefox, built with
+[`apps/extension`](../../apps/extension) is the Bragnan extension for Chrome (and Chromium browsers) and Firefox, built with
 WXT. It does one thing: **Share with my agent**. The page's address and title go to your own
 instance, along with whichever of these you choose:
 

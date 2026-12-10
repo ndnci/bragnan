@@ -39,7 +39,7 @@ from the release tag. The images are signed too (`cosign verify`, with cosign 3 
 The installer downloads the deployment files of its own release and checks them against
 `SHA256SUMS`; a mismatch stops it before anything changes. Offline, give it the tarball:
 `--bundle bragnan-deploy-<version>.tar.gz` (with its `.sha256` or `SHA256SUMS` beside it, or
-`--sha256`). From a checkout, `deploy/install/install.sh` takes the files of the checkout and
+`--sha256`). From a checkout, [`deploy/install/install.sh`](../../deploy/install/install.sh) takes the files of the checkout and
 needs the images: `--image-prefix ghcr.io/<owner>`, or `--server-image` and `--web-image` for
 images built with `make docker-build` (`--version dev`).
 
@@ -197,7 +197,7 @@ backups stay, and it prints the commands that would delete them; it never runs t
 
 ## Testing the installer
 
-`scripts/test-install.sh` runs the whole cycle on the local Docker with the images of
+[`scripts/test-install.sh`](../../scripts/test-install.sh) runs the whole cycle on the local Docker with the images of
 `make docker-build`: dry run, install, install again, first administrator, encrypted and plain
 backups, restore, update, status, uninstall and install on the kept data. It uses a temporary
 directory and a project name of its own, and removes them at the end. CI runs it on every change.

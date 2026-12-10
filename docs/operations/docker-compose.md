@@ -1,6 +1,6 @@
 # Running Bragnan with Docker Compose
 
-`deploy/compose/compose.yml` runs a production instance: PostgreSQL with pgvector, the API, the
+[`deploy/compose/compose.yml`](../../deploy/compose/compose.yml) runs a production instance: PostgreSQL with pgvector, the API, the
 worker and the web app, plus Caddy for automatic HTTPS if you want it. The
 [installer](install.md) prepares all of this for you, and backs it up and restores it; this page
 describes what it does, for people who prefer to do it by hand. Templates for Coolify, Dokploy
@@ -27,7 +27,7 @@ and OpenShip are described in [Platforms](platforms.md).
 
 ## By hand
 
-1. Create a directory and copy `compose.yml`, `Caddyfile` and `initdb/` from `deploy/compose`.
+1. Create a directory and copy `compose.yml`, `Caddyfile` and `initdb/` from [`deploy/compose`](../../deploy/compose).
 2. Write `.env` there (mode 600) with at least:
 
    ```sh
@@ -40,7 +40,7 @@ and OpenShip are described in [Platforms](platforms.md).
    ```
 
    Optional settings (mail, single sign-on, files, rate limits) use the same names as
-   `.env.example`. Secrets read from files (`*_FILE`) go in `secrets/` and are referenced as
+   [`.env.example`](../../.env.example). Secrets read from files (`*_FILE`) go in `secrets/` and are referenced as
    `/run/secrets/bragnan/<name>`.
 3. Create the vault master key. Keep a copy somewhere safe: without it, the vault cannot be
    decrypted.

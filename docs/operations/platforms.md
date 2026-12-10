@@ -1,19 +1,19 @@
 # Coolify, Dokploy and OpenShip
 
-Templates for three self-hosting platforms are in `deploy/platforms`. Each runs the same four
-services as the [Compose file](docker-compose.md): PostgreSQL with pgvector, the API, the worker
-and the web app. The platform puts its proxy and certificate in front of the web app.
+Templates for three self-hosting platforms run the same four services as the
+[Compose file](docker-compose.md): PostgreSQL with pgvector, the API, the worker and the web app.
+The platform puts its proxy and certificate in front of the web app.
 
-| Platform | Files | Format |
+Each release fills in its version, its images and its addresses, and attaches the result to the
+release, listed in its signed `SHA256SUMS`. The files on this page are those of **v<version>**,
+ready to copy; the sources with placeholders are in
+[`deploy/platforms`](../../deploy/platforms).
+
+| Platform | Release file | Format |
 |---|---|---|
-| [Coolify](https://coolify.io) | `coolify/bragnan.yaml`, `coolify/bragnan.png` | a service template: Compose with Coolify's magic variables |
-| [Dokploy](https://dokploy.com) | `dokploy/bragnan/` (`docker-compose.yml`, `template.toml`, `meta.json`, `bragnan.png`) | a blueprint of the Dokploy templates repository |
-| [OpenShip](https://openship.io) | `openship/bragnan.json`, `openship/bragnan.png` | an app of the OpenShip catalogue (`app.schema.json`) |
-
-The release fills in `@IMAGE_PREFIX@`, `@VERSION@` and `@REPOSITORY_URL@`, so the images are
-pinned to the release. Take the templates from a release, not from the main branch: each release
-attaches `bragnan-coolify-<version>.yaml`, `bragnan-dokploy-<version>.tar.gz` and
-`bragnan-openship-<version>.json`, listed in its signed `SHA256SUMS`.
+| [Coolify](https://coolify.io) | [`bragnan-coolify-<version>.yaml`](@RELEASE_DOWNLOAD@/bragnan-coolify-<version>.yaml) | a service template: Compose with Coolify's magic variables |
+| [Dokploy](https://dokploy.com) | [`bragnan-dokploy-<version>.tar.gz`](@RELEASE_DOWNLOAD@/bragnan-dokploy-<version>.tar.gz) (`docker-compose.yml`, `template.toml`, `meta.json`, `bragnan.png`) | a blueprint of the Dokploy templates repository |
+| [OpenShip](https://openship.io) | [`bragnan-openship-<version>.json`](@RELEASE_DOWNLOAD@/bragnan-openship-<version>.json) | an app of the OpenShip catalogue (`app.schema.json`) |
 
 ## What is different from the installer
 
@@ -42,17 +42,23 @@ The platforms do not run an install script and cannot place files on the server,
 
 ## Coolify
 
-1. In a project, **New resource → Docker Compose Empty**, paste `coolify/bragnan.yaml`, save.
+1. In a project, **New resource → Docker Compose Empty**, paste the file below, save.
 2. Coolify generates the passwords and the vault key (`SERVICE_PASSWORD_*`,
    `SERVICE_REALBASE64_32_MASTERKEY`). Copy the key somewhere safe.
 3. Set the domain of the **web** service (an https address) and deploy.
 4. Open the API's logs and find the line ending with `/setup#token=…`: that one-time link creates
    the first administrator. A new link: run `bragnan admin bootstrap-token` in the API's terminal.
 
+<!-- release-file deploy/platforms/coolify/bragnan.yaml bragnan-coolify-<version>.yaml -->
+
+[Download](@RELEASE_DOWNLOAD@/bragnan-coolify-<version>.yaml) ·
+[Source on GitHub](@RELEASE_SOURCE@/deploy/platforms/coolify/bragnan.yaml)
+
 ## Dokploy
 
-1. Create a **Compose** service. Under **Advanced → Import**, paste the template's base64 config,
-   or paste `docker-compose.yml` and set the environment from `template.toml` by hand.
+1. Create a **Compose** service. Under **Advanced → Import**, paste the base64 below: it holds
+   the Compose file and the template, as the Dokploy templates catalogue encodes them. Or paste
+   `docker-compose.yml` as the Compose file and set the environment from `template.toml` by hand.
 2. Dokploy fills `${domain}`, `${password:32}` and `${base64:32}`. Copy `BRAGNAN_MASTER_KEY`
    somewhere safe.
 3. In **Domains**, give the web service your domain with HTTPS on (Let's Encrypt), and make
@@ -60,11 +66,31 @@ The platforms do not run an install script and cannot place files on the server,
    generated `traefik.me` address is only a placeholder.
 4. Deploy, then open the setup link from the API's logs as above.
 
+<!-- dokploy-import deploy/platforms/dokploy/bragnan -->
+
+::: code-group
+
+<!-- release-file deploy/platforms/dokploy/bragnan/docker-compose.yml -->
+
+<!-- release-file deploy/platforms/dokploy/bragnan/template.toml -->
+
+<!-- release-file deploy/platforms/dokploy/bragnan/meta.json -->
+
+:::
+
+[Download the folder](@RELEASE_DOWNLOAD@/bragnan-dokploy-<version>.tar.gz) ·
+[Source on GitHub](@RELEASE_SOURCE@/deploy/platforms/dokploy/bragnan)
+
 ## OpenShip
 
-As a custom app of your organization: upload `openship/bragnan.json` from the dashboard (or
+As a custom app of your organization: upload the file below from the dashboard (or
 `POST /api/apps/custom`), install it, and choose the public route of the **web** endpoint. It
 needs OpenShip 0.9.2 or newer, for `entrypointArgv`. Then open the setup link from the API's logs.
+
+<!-- release-file deploy/platforms/openship/bragnan.json bragnan-openship-<version>.json -->
+
+[Download](@RELEASE_DOWNLOAD@/bragnan-openship-<version>.json) ·
+[Source on GitHub](@RELEASE_SOURCE@/deploy/platforms/openship/bragnan.json)
 
 ## Backups
 
@@ -75,7 +101,7 @@ not hold is the same as with the [installer](install.md#backups).
 
 ## Testing
 
-`scripts/test-platform-templates.py` (`make test-templates`, in CI) deploys each template on the
+[`scripts/test-platform-templates.py`](../../scripts/test-platform-templates.py) (`make test-templates`, in CI) deploys each template on the
 local Docker with the images of `make docker-build`. It does what the platform documents it does:
 
 - for Coolify, it fills the magic variables;

@@ -39,7 +39,6 @@ owner="${owner,,}"
 out="${out:-dist/release/v$version}"
 
 REPOSITORY_URL="$server/$repository"
-RELEASE_BASE="$REPOSITORY_URL/releases/download"
 IMAGE_PREFIX="ghcr.io/$owner"
 # Archive dates come from the release commit, so that rebuilding gives the same bytes.
 SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct)}"
@@ -48,10 +47,8 @@ mkdir -p "$out"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-fill() { # source, destination
-  sed -e "s#@VERSION@#$version#g" -e "s#@RELEASE_BASE@#$RELEASE_BASE#g" \
-    -e "s#@IMAGE_PREFIX@#$IMAGE_PREFIX#g" -e "s#@REPOSITORY_URL@#$REPOSITORY_URL#g" "$1" >"$2"
-  if grep -qE '@(VERSION|RELEASE_BASE|IMAGE_PREFIX|REPOSITORY_URL)@' "$2"; then die "placeholder left in $2"; fi
+fill() { # source, destination (the same filling the documentation shows)
+  scripts/fill-template.sh --version "$version" --repository-url "$REPOSITORY_URL" "$1" "$2" || die "could not fill $1"
 }
 archive() { # folder (relative to $work), destination
   tar -C "$work" --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \

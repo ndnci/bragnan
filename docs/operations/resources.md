@@ -94,7 +94,7 @@ run. A real model's time comes on top.
 
 ## How it is measured
 
-`make measure` (`scripts/measure-resources.sh`) needs the images of `make docker-build` and
+`make measure` ([`scripts/measure-resources.sh`](../../scripts/measure-resources.sh)) needs the images of `make docker-build` and
 Node. It installs an instance with the installer under a project name of its own, measures, and
 removes it:
 
@@ -102,7 +102,7 @@ removes it:
    reports healthy.
 2. An administrator, an API token and the offline model, then the seed data.
 3. 30 s to settle, then 60 s **at rest**.
-4. 60 s of **API load**, then 60 s of **run load** (`scripts/measure/load.mjs`, Node's `fetch`
+4. 60 s of **API load**, then 60 s of **run load** ([`scripts/measure/load.mjs`](../../scripts/measure/load.mjs), Node's `fetch`
    only).
 5. 30 s to settle, then 60 s **at rest after load**.
 

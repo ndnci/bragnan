@@ -1,6 +1,6 @@
 # The phone app
 
-`apps/mobile` is the Bragnan app for iOS and Android, built with Expo. It connects straight to
+[`apps/mobile`](../../apps/mobile) is the Bragnan app for iOS and Android, built with Expo. It connects straight to
 your instance: no account elsewhere, no relay for content. It has these screens:
 
 - **Assistant.** Type or talk; the reply streams in, with its steps and the approvals it asks for.

@@ -97,7 +97,7 @@ Compose limits the service to 2 GB of memory and 2 CPUs. Change these with
 
 ## Where models come from
 
-`services/voice/catalog.json` lists every model:
+[`services/voice/catalog.json`](../../services/voice/catalog.json) lists every model:
 - its files, pinned to a repository revision (a commit hash);
 - each file's size and SHA-256;
 - its licence.

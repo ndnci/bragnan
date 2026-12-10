@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type DefaultTheme } from "vitepress";
+import { findRelease, releaseFiles } from "./release-files.mts";
 
 // Where the site is served and which repository it documents come from the environment, so the
 // same sources build for any fork: DOCS_BASE (e.g. /bragnan/ on GitHub Pages) and
@@ -9,6 +10,8 @@ import { defineConfig, type DefaultTheme } from "vitepress";
 const base = process.env.DOCS_BASE ?? "/";
 const repo = process.env.DOCS_REPOSITORY_URL?.replace(/\/$/, "");
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The latest release: deployment files and commands are shown as it published them.
+const release = findRelease(resolve(docsDir, ".."), repo);
 
 const adrs: DefaultTheme.SidebarItem[] = readdirSync(join(docsDir, "architecture/adr"))
   .filter((f) => /^\d{4}-.*\.md$/.test(f))
@@ -135,6 +138,7 @@ export default defineConfig({
   ignoreDeadLinks: repo ? false : [/^(\.\/)?(\.\.\/)+/],
   markdown: {
     config(md) {
+      releaseFiles(md, resolve(docsDir, ".."), release);
       // Inline code is shown as written: `{{secret.NAME}}` is not a Vue expression.
       const code = md.renderer.rules.code_inline!;
       md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {

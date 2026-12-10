@@ -181,7 +181,7 @@ BRAGNAN_SANDBOX_BROWSER=true
 
 ## App builds
 
-The assistant can write an app on request (design: ADR-0032; the format: `docs/apps`). Its Rust
+The assistant can write an app on request (design: ADR-0032; the format: [`docs/apps`](../apps/)). Its Rust
 code is compiled to WebAssembly and its tests are run by the controller in a dedicated image, then
 the interface is rendered by the browser with sample data for the screenshots.
 
@@ -203,7 +203,7 @@ BRAGNAN_SANDBOX_APP_BUILDS=true
 - Without the browser image, builds still compile and test apps but take no screenshots, and
   publishing (which needs one) is not possible until they do.
 - People see the drafts in **Apps → Drafts**. Installing one is for its author alone; publishing
-  needs a registry served by this instance (`BRAGNAN_REGISTRY_KEY`, see `docs/apps/registry.md`).
+  needs a registry served by this instance (`BRAGNAN_REGISTRY_KEY`, see [`docs/apps/registry.md`](../apps/registry.md)).
 
 ## Libraries
 
