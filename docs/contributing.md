@@ -45,3 +45,7 @@ make docs       # docs/.vitepress/dist
 `DOCS_BASE` sets the path the site is served under. With `DOCS_REPOSITORY_URL` set, as in CI,
 the build fails on any dead link. Only the home page and the quickstart are translated (into
 French, under `fr/`); write other pages in English.
+
+The screenshots in `docs/public/screenshots/` (README and this site) are real screens of a fresh
+demo instance with fictional data, in light and dark. After a visible change to those screens,
+take them again with `make screenshots` and commit the pictures.

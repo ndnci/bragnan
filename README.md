@@ -1,0 +1,185 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Your own intelligence" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Not another chatbot. Your own intelligence.</strong><br>
+  A private assistant with memory, files, tasks, mail, voice and apps, that runs on your server
+  with the language models you choose.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
+  <a href="https://ndnci.github.io/bragnan/"><img src="https://img.shields.io/badge/docs-ndnci.github.io%2Fbragnan-6d4fd8" alt="Documentation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="docs/public/screenshots/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/presence-dark.png"><img src="docs/public/screenshots/presence-light.png" alt="The Bragnan home screen" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan is an assistant you host yourself. It remembers what matters to you, works with your
+files, tasks, calendar and mail, and asks before it does anything with an effect outside. It runs
+on one Linux server with Docker, keeps your data in your PostgreSQL and your volumes, and talks
+to the model providers you connect: hosted ones with your own keys, or Ollama on your own
+hardware. Nothing reports home.
+
+> **Status:** the first version is being finished and has not been released yet. The installer
+> and the images below are published with the first release.
+
+## Quick start
+
+On a Linux server with Docker and the Compose plugin (2.20 or newer):
+
+```sh
+curl -fsSLO https://github.com/ndnci/bragnan/releases/latest/download/install.sh && bash install.sh install --domain bragnan.example.org
+```
+
+The installer checks the machine first and changes nothing if something is missing, installs
+beside whatever already runs there, gets a certificate for the domain, and prints a one-time link
+to create the first administrator. Prefer to check before running? Download `SHA256SUMS` from the
+same release, run `sha256sum --check --ignore-missing SHA256SUMS`, and read the script: it is
+plain shell. `bash install.sh check` only looks; `--dry-run` shows what it would do.
+
+Behind your own reverse proxy, use `--url https://bragnan.example.org --tls none`. Without either,
+Bragnan answers on `http://127.0.0.1:3000`. Templates for **Coolify**, **Dokploy** and
+**OpenShip** are in [`deploy/platforms`](deploy/platforms).
+See [Installing](docs/operations/install.md) for every option.
+
+## What it does
+
+- **Memory you can see.** What it learns is filed under topics and projects, with where it came
+  from. You correct it, export it or make it forget; private mode stops it from learning.
+- **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
+  events or on signed webhooks, mail accounts, files with versions and share links. Anything
+  with an effect outside (sending, deleting, spending) waits for your decision.
+- **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, OpenRouter, any
+  OpenAI-compatible server, or Ollama. Fallbacks between models, prices you set, and spending
+  limits checked in the database before each call.
+- **Every step visible.** Each request is a run whose steps stream live and stay in Activity, as
+  a map or a timeline, with the model, tokens and cost of each.
+- **A vault.** Logins, API keys, notes and one-time codes, encrypted with the instance's key,
+  used by the assistant through a broker that never shows it the secret.
+- **A sandbox and a browser.** Code runs in locked-down containers; the browser runs there too,
+  and you can take over from a live view to sign in.
+- **Apps and MCP.** Signed WebAssembly apps with reviewed permissions and registries, a Rust SDK,
+  apps the assistant writes and tests for you, and MCP servers over HTTP or stdio.
+- **Everywhere you are.** The web app, a phone app and a browser extension, paired straight to
+  your instance; Telegram and WhatsApp; voice in the browser or on the server. English, French,
+  German, Spanish and Italian.
+- **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
+  encrypted backups and safe restores.
+
+## Screenshots
+
+Real screens of a fresh demo instance with fictional data (`make screenshots`). They follow your
+GitHub theme; click one to open it full size.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/public/screenshots/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/tasks-dark.png"><img src="docs/public/screenshots/tasks-light.png" alt="Tasks on a board"></picture></a><p align="center"><sub><b>Tasks</b> · <a href="docs/public/screenshots/tasks-light.png">light</a> · <a href="docs/public/screenshots/tasks-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="docs/public/screenshots/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/memory-dark.png"><img src="docs/public/screenshots/memory-light.png" alt="What the agent knows"></picture></a><p align="center"><sub><b>Memory</b> · <a href="docs/public/screenshots/memory-light.png">light</a> · <a href="docs/public/screenshots/memory-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/public/screenshots/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/activity-dark.png"><img src="docs/public/screenshots/activity-light.png" alt="Activity: past runs and their steps"></picture></a><p align="center"><sub><b>Activity</b> · <a href="docs/public/screenshots/activity-light.png">light</a> · <a href="docs/public/screenshots/activity-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="docs/public/screenshots/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/statistics-dark.png"><img src="docs/public/screenshots/statistics-light.png" alt="Statistics: tokens, runs and costs"></picture></a><p align="center"><sub><b>Statistics</b> · <a href="docs/public/screenshots/statistics-light.png">light</a> · <a href="docs/public/screenshots/statistics-dark.png">dark</a></sub></p></td>
+  </tr>
+</table>
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Scripts and CLI]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+One Rust code base built as a few processes around PostgreSQL, the only database: the API, a
+worker for durable jobs, and optional sandbox and voice services. Tenants and workspaces are kept
+apart by row-level security in the database; every outgoing request goes through one egress
+guard. Read the [architecture overview](docs/architecture/overview.md) and the
+[decisions](docs/architecture/adr/README.md).
+
+## Configuration
+
+The installer writes `.env` next to `compose.yml` with random secrets and the address you gave.
+Everything else is optional and can be added there later: SMTP for emails, OpenID Connect for
+single sign-on, the code sandbox, voice, ClamAV, Telegram. Each setting is
+described in [`.env.example`](.env.example); secrets can also be given as files (`*_FILE`). Model
+providers, budgets, storage, people and permissions are set in the app, by an administrator.
+
+## API and command line
+
+Everything the app does goes through a documented HTTP API under `/api/v1`; every instance serves
+its OpenAPI document at `/api/openapi.json`. Personal API tokens let scripts act as you:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+The typed TypeScript client is in [`packages/sdk`](packages/sdk). The `bragnan` command, inside
+the API container, covers what an operator needs: `doctor`, migrations, setup links, accounts,
+background jobs, key rotation. See [The API](docs/reference/api.md) and
+[The bragnan command](docs/operations/cli.md).
+
+## Troubleshooting
+
+- `bash install.sh status` shows the services, their health and what `bragnan doctor` found.
+- The **Health** panel of the app lists each check with what to do about it.
+- `docker compose logs api worker` in the install directory shows what the services say; secrets
+  never appear in logs.
+- Lost the setup link? `bash install.sh setup-link` issues a new one, as long as no administrator
+  exists yet.
+
+More in [Health](docs/operations/health.md) and [Installing](docs/operations/install.md).
+
+## Security and privacy
+
+Bragnan holds keys to your mail, your files and your money, so it is built defensively:
+deny-by-default tools, approvals for anything with an effect outside, row-level security, an
+egress guard against SSRF, envelope encryption for secrets, no Docker socket for the API or the
+worker, and a published [threat model](docs/security/threat-model.md). Please report
+vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## Documentation
+
+**<https://ndnci.github.io/bragnan/>**: installation, the setup assistant, guides for each
+feature, models and costs, backups and restores, pairing devices, writing apps, the API, security
+and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves them locally.
+
+## Contributing
+
+Bug reports, fixes, translations, docs and apps are welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md); the working rules for people and coding agents are in
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode
+make test    # Rust and JS tests
+```
+
+## License
+
+Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). The name and the logo are covered by the
+[trademark policy](TRADEMARKS.md).

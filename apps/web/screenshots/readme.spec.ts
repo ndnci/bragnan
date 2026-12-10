@@ -1,0 +1,166 @@
+import { mkdirSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+
+// Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
+// data. Run through `make screenshots`; the pictures go to docs/public/screenshots/.
+test.describe.configure({ mode: "serial" });
+
+const OUT = process.env.SCREENSHOTS_DIR ?? "../../docs/public/screenshots";
+const email = "demo@example.test";
+const password = `river-${Math.random().toString(36).slice(2)}-passphrase`;
+let page: Page;
+
+test.beforeAll(async ({ browser }) => {
+  mkdirSync(OUT, { recursive: true });
+  page = await (await browser.newContext()).newPage();
+});
+
+async function api(method: "POST" | "PATCH" | "PUT", path: string, data: unknown) {
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const res = await page.request.fetch(`/api/v1${path}`, {
+    method,
+    data,
+    headers: { "x-csrf-token": csrf },
+  });
+  expect(res.ok(), `${method} ${path}: ${res.status()} ${await res.text()}`).toBeTruthy();
+  return res.status() === 204 ? undefined : res.json();
+}
+
+async function openMenuItem(name: string) {
+  const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
+  if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click();
+  await page.getByRole("menuitem", { name }).click();
+}
+
+async function closeDialogs() {
+  for (let i = 0; i < 3 && (await page.getByRole("dialog").count()) > 0; i++)
+    await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
+/** The same view in both themes: `light` and `dark` files named after it. */
+async function shoot(name: string, open?: () => Promise<void>) {
+  for (const theme of ["light", "dark"] as const) {
+    await api("PATCH", "/me", { theme });
+    await page.reload();
+    await expect(page.getByRole("textbox", { name: "Message your agent" })).toBeVisible();
+    if (open) await open();
+    await page.mouse.move(0, 0);
+    // Let the sphere and the panels finish their entrance animations.
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `${OUT}/${name}-${theme}.png` });
+    await closeDialogs();
+  }
+}
+
+async function send(text: string) {
+  await page.getByRole("textbox", { name: "Message your agent" }).fill(text);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+}
+
+test("a fresh instance with fictional data", async () => {
+  const token = process.env.SETUP_TOKEN;
+  expect(token, "SETUP_TOKEN").toBeTruthy();
+  await page.goto(`/setup#token=${token}`);
+  await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Alex Demo");
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await page.getByRole("textbox", { name: "Name your agent", exact: true }).fill("Nova");
+  await page.getByRole("button", { name: "Create my instance" }).click();
+  const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
+  await expect(wizard).toBeVisible();
+  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await wizard.getByRole("button", { name: "Finish" }).click();
+  const guide = page.getByRole("dialog", { name: "Meet your agent" });
+  await expect(guide).toBeVisible();
+  await guide.getByRole("button", { name: "Dismiss" }).click();
+  await closeDialogs();
+
+  // The offline model of the demo mode answers without any provider or key.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Models" }).click();
+  await page.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await page.getByRole("button", { name: "Add provider" }).click();
+  await expect(page.getByRole("listitem", { name: "Offline test model" })).toBeVisible();
+  await closeDialogs();
+
+  const today = new Date();
+  const day = (offset: number) => new Date(today.getTime() + offset * 86_400_000).toISOString().slice(0, 10);
+  const tasks: [string, string, number, number | null][] = [
+    ["Draft the garden plan", "in_progress", 3, 2],
+    ["Book the train to Lisbon", "todo", 2, 5],
+    ["Renew the passport", "todo", 4, 9],
+    ["Compare three quotes for the roof", "todo", 2, 12],
+    ["Call the plumber back", "todo", 1, 1],
+    ["Sort last year's receipts", "in_progress", 1, null],
+    ["Order seeds for spring", "done", 0, -3],
+    ["Pay the electricity bill", "done", 2, -1],
+  ];
+  for (const [title, status, priority, due] of tasks) {
+    await api("POST", "/tasks", { title, status, priority, due: due === null ? null : day(due) });
+  }
+
+  const garden = await api("POST", "/memory/contexts", { title: "Garden renovation", kind: "project" });
+  const trip = await api("POST", "/memory/contexts", { title: "Trip to Lisbon", kind: "topic" });
+  const items: [string, string | null][] = [
+    ["Prefers trains to planes for trips under eight hours", null],
+    ["Allergic to cats", null],
+    ["The vegetable beds get sun from 10 am to 4 pm", garden.id],
+    ["Budget for the garden: 3,000 euros, most of it for the terrace", garden.id],
+    ["Wants native plants that need little water", garden.id],
+    ["Travelling to Lisbon from 12 to 16 May, with Sam", trip.id],
+    ["Hotel near Alfama, booked and paid", trip.id],
+  ];
+  for (const [content, context_id] of items) await api("POST", "/memory/items", { content, context_id });
+  await api("POST", "/people", { name: "Sam Rivera", relationship: "friend" });
+
+  // A few requests, so that Activity and Statistics have something to show.
+  await send("What should I prepare before the trip to Lisbon?");
+  await send("Summarise where the garden project stands.");
+  await send("Which tasks are due this week?");
+});
+
+test("presence", async () => {
+  await shoot("presence");
+});
+
+test("tasks", async () => {
+  await shoot("tasks", async () => {
+    await openMenuItem("Tasks");
+    await page.getByRole("dialog").getByText("Board", { exact: true }).click();
+  });
+});
+
+test("memory", async () => {
+  await shoot("memory", () => openMenuItem("Memory"));
+});
+
+test("activity", async () => {
+  await shoot("activity", async () => {
+    await openMenuItem("Activity");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("list", { name: "Runs" }).getByRole("button").first().click();
+    // The offline model answers in one step: the timeline shows it better than the map.
+    await dialog
+      .locator("label")
+      .filter({ hasText: /^Timeline$/ })
+      .click();
+    await expect(dialog.getByRole("list", { name: "Steps, in order" })).toBeVisible();
+  });
+});
+
+test("statistics", async () => {
+  await shoot("statistics", async () => {
+    await openMenuItem("Statistics");
+    // The demo model has no price: show tokens rather than an unknown cost.
+    const days = page.getByRole("dialog").getByRole("region", { name: "Day by day" });
+    await days
+      .locator("label")
+      .filter({ hasText: /^Tokens$/ })
+      .click();
+    await expect(days.getByRole("img", { name: /per day/ })).toBeVisible();
+  });
+});

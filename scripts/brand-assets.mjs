@@ -110,4 +110,41 @@ await opaque("deploy/platforms/coolify/bragnan.png", 512, 0.86);
 await opaque("deploy/platforms/dokploy/bragnan/bragnan.png", 512, 0.86);
 await opaque("deploy/platforms/openship/bragnan.png", 512, 0.86);
 
+// README and documentation header: the mark and the name with its tagline, for light and dark
+// pages. The lettering is lifted from the cover (its brightness becomes the opacity), so it keeps
+// the cover's typeface.
+async function wordmark(path, rgb) {
+  const COVER = join(root, "docs/assets/brand/cover.jpg");
+  const box = { left: 530, top: 430, width: 785, height: 230 };
+  const { data, info } = await sharp(COVER)
+    .extract(box)
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const text = Buffer.alloc(info.width * info.height * 4);
+  for (let i = 0; i < info.width * info.height; i++) {
+    const alpha = Math.max(0, Math.min(1, (data[i] - 45) / (235 - 45)));
+    text[i * 4] = rgb[0];
+    text[i * 4 + 1] = rgb[1];
+    text[i * 4 + 2] = rgb[2];
+    text[i * 4 + 3] = Math.round(alpha * 255);
+  }
+  const height = info.height;
+  const logo = await sharp(SOURCE).resize({ height }).png().toBuffer();
+  const logoWidth = (await sharp(logo).metadata()).width;
+  const gap = 40;
+  const width = logoWidth + gap + info.width;
+  const lettering = await sharp(text, { raw: { width: info.width, height, channels: 4 } })
+    .png()
+    .toBuffer();
+  await png(
+    sharp({ create: { width, height, channels: 4, background: "#0000" } }).composite([
+      { input: logo, left: 0, top: 0 },
+      { input: lettering, left: logoWidth + gap, top: 0 },
+    ]),
+  ).toFile(out(path));
+}
+await wordmark("docs/assets/brand/wordmark-light.png", [17, 11, 61]);
+await wordmark("docs/assets/brand/wordmark-dark.png", [255, 255, 255]);
+
 console.log("brand assets written");

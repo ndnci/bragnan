@@ -146,4 +146,5 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | D-005 | Cloud contracts and contract tests | done (contracts and tests only; no commercial implementation) | `contracts/cloud` | `crates/api/tests/cloud_contracts.rs` | ADR-0008, ADR-0035 |
 | DOC-001 | Documentation site (English, French quickstart) | done | `docs/.vitepress`, `docs/guide`, `docs/reference`, `docs/fr` | `make docs` (fails on dead links; CI job `js`) | `docs/contributing.md` |
 | DOC-002 | Marketing website | out of this repository | — | — | — |
-| DOC-003..005 | README, release workflow, resource measurements | planned | — | — | — |
+| DOC-003 | README (logos, badges, real screenshots, architecture, quickstart) | done (badges go live with the first release and Pages) | `README.md`, `docs/assets/brand`, `docs/public/screenshots`, `.github/workflows/docs.yml` | `make screenshots` (`scripts/screenshots.sh`, `apps/web/screenshots/readme.spec.ts`) | `docs/contributing.md` |
+| DOC-004..005 | Release workflow, resource measurements | planned | — | — | — |
