@@ -98,7 +98,7 @@ csv = "1.4"
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
 
 # Agent tools: JSON Schema validation without remote $ref resolution; IANA time zones bundled.
-jsonschema = { version = "0.64", default-features = false }
+jsonschema = { version = "0.65", default-features = false }
 jiff = { version = "1.1", features = ["tzdb-bundle-always"] }
 
 # Apps: WebAssembly sandbox (no component model needed by the app ABI; WASI preview 1 for std
