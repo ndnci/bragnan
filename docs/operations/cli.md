@@ -78,5 +78,7 @@ checks…).
 - `bragnan openapi`: prints the OpenAPI document.
 
 Backups and restores are not `bragnan` commands: they need the database tools and the volumes,
-which the server container deliberately does not reach. Use `scripts/backup.sh` and
-`scripts/restore.sh` from the checkout (encrypted with `age` when `BACKUP_AGE_RECIPIENT` is set).
+which the server container deliberately does not reach. On an instance installed with Compose,
+use `./install.sh backup` and `./install.sh restore` ([Installing](install.md)); on the
+development stack, `make backup` and `make restore` (encrypted with `age` when
+`BACKUP_AGE_RECIPIENT` is set).

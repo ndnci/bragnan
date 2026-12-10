@@ -163,3 +163,29 @@ jobs:
           push: false
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+  install:
+    name: Installer (install, back up, restore, update, uninstall)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint the shell scripts
+        run: shellcheck -x -e SC1091 deploy/install/install.sh scripts/test-install.sh
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/server.Dockerfile
+          load: true
+          tags: bragnan-server:dev
+          cache-from: type=gha,scope=server
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/web.Dockerfile
+          load: true
+          tags: bragnan-web:dev
+          cache-from: type=gha,scope=web
+      - run: sudo apt-get install -y --no-install-recommends age
+      - run: scripts/test-install.sh

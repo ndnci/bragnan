@@ -39,7 +39,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | B-012 | Workspaces, roles, invitations | done | `crates/identity/src/invitations.rs` | E2E "people" | — |
 | B-013 | Pairing, signed discovery, instance identity | done | `crates/identity/src/pairing.rs`, `packages/sdk/src` | `crates/api/tests/http_flow.rs`, E2E "devices" | — |
 | B-014 | Worker binary, scheduler, graceful shutdown | done | `crates/worker` | `crates/worker/tests/updates.rs` | — |
-| B-015 | Admin CLI: setup, status, doctor, config, update, admin, token, agent, task, app | done (backup and restore stay scripts, see D-002) | `crates/cli/src/admin.rs`, `crates/cli/src/main.rs` | `admin::tests` (tokens, kill switch, config report) | `docs/operations/cli.md` |
+| B-015 | Admin CLI: setup, status, doctor, config, update, admin, token, agent, task, app | done (backup and restore are in the installer, see D-002) | `crates/cli/src/admin.rs`, `crates/cli/src/main.rs` | `admin::tests` (tokens, kill switch, config report) | `docs/operations/cli.md` |
 | C-004 | Signed webhooks, API tokens | done | `crates/automations/src/webhook.rs`, `crates/api/src/routes/api_tokens.rs` | `crates/api/tests/api_tokens.rs`, E2E "API tokens" | ADR-0014 |
 
 ## Agent, providers, budgets
@@ -139,8 +139,8 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | H-002 | Metrics, logs, diagnostics | done | `crates/api/src/metrics.rs` | `crates/api/tests/metrics.rs` | `docs/operations/health.md` |
 | H-003 | Signed update checks | done | `crates/worker/src/updates.rs` | `crates/worker/tests/updates.rs`, `crates/api/tests/updates.rs`, E2E "updates" | `docs/operations/updates.md` |
 | H-004 | Statistics | done | `crates/api/src/routes/stats.rs` | `crates/api/tests/stats.rs`, E2E "stats" | `docs/operations/statistics.md` |
-| D-001 | Installer | planned | — | — | — |
-| D-002 | Encrypted backup and restore | partial: no tested backup/restore command | — | — | — |
+| D-001 | Installer | done (preflight, dry run, coexistence, idempotent, checksums; update and uninstall separate) | `deploy/install/install.sh` | `scripts/test-install.sh` (CI job `install`) | `docs/operations/install.md` |
+| D-002 | Encrypted backup and restore | done (age; retention; restore keeps the replaced data aside) | `deploy/install/install.sh` | `scripts/test-install.sh` (CI job `install`) | `docs/operations/install.md` |
 | D-003 | Coolify, Dokploy, OpenShip templates | planned | — | — | — |
 | D-004 | Multi-arch images | done | `deploy/docker` | local build | — |
 | D-005 | Cloud contracts and contract tests | planned | — | — | ADR-0008 |

@@ -1,8 +1,9 @@
 # Running Bragnan with Docker Compose
 
 `deploy/compose/compose.yml` runs a production instance: PostgreSQL with pgvector, the API, the
-worker and the web app, plus Caddy for automatic HTTPS if you want it. The installer prepares all
-of this for you; this page describes what it does, for people who prefer to do it by hand.
+worker and the web app, plus Caddy for automatic HTTPS if you want it. The
+[installer](install.md) prepares all of this for you, and backs it up and restores it; this page
+describes what it does, for people who prefer to do it by hand.
 
 ## What runs where
 

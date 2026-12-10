@@ -1,0 +1,1050 @@
+#!/usr/bin/env bash
+# Bragnan installer: install, update, back up, restore and remove a Bragnan instance that runs
+# with Docker Compose on this machine. Read it before you run it; nothing here needs to be piped
+# into a shell.
+#
+#   ./install.sh check                 look at this machine and say what an install would do
+#   ./install.sh install [options]     install, or bring an existing install up to date with its
+#                                      settings (running it again changes nothing that works)
+#   ./install.sh update [--version V]  back up, then move to another release
+#   ./install.sh backup                back up the database, the files and (encrypted) the key
+#   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
+#   ./install.sh status                containers, health checks and the instance doctor
+#   ./install.sh setup-link            a new one-time link to create the first administrator
+#   ./install.sh uninstall             stop and remove the containers; the data stays
+#
+# What it never does: delete a volume, a database or a backup, format or wipe anything, stop or
+# reconfigure a service that is not Bragnan's, or print a password. Run `./install.sh help` for
+# the options. The documentation is docs/operations/install.md.
+set -euo pipefail
+umask 077
+
+# Filled in by the release workflow; left as they are in a checkout.
+INSTALLER_VERSION="@VERSION@"
+RELEASE_BASE_DEFAULT="@RELEASE_BASE@"
+IMAGE_PREFIX_DEFAULT="@IMAGE_PREFIX@"
+
+MIN_COMPOSE="2.20.0"
+MASTER_KEY_UID="10001"
+
+# ---------------------------------------------------------------------------------------------
+# Output
+
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  B=$'\033[1m' G=$'\033[32m' Y=$'\033[33m' R=$'\033[31m' D=$'\033[2m' N=$'\033[0m'
+else
+  B="" G="" Y="" R="" D="" N=""
+fi
+say() { printf '%s\n' "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$N"; }
+ok() { printf '  %s✓%s %s\n' "$G" "$N" "$*"; }
+info() { printf '  %s·%s %s\n' "$D" "$N" "$*"; }
+warn() {
+  printf '  %s!%s %s\n' "$Y" "$N" "$*" >&2
+  WARNINGS=$((WARNINGS + 1))
+}
+fail() {
+  printf '  %s✗%s %s\n' "$R" "$N" "$*" >&2
+  PROBLEMS=$((PROBLEMS + 1))
+}
+die() {
+  printf '%serror:%s %s\n' "$R" "$N" "$*" >&2
+  exit 1
+}
+have() { command -v "$1" >/dev/null 2>&1; }
+placeholder() { case "$1" in @*@) return 0 ;; esac; return 1; }
+
+WARNINGS=0
+PROBLEMS=0
+
+usage() {
+  cat <<'EOF'
+Usage: install.sh [command] [options]
+
+Commands: check, install (the default), update, backup, restore FILE, status, setup-link,
+uninstall, help.
+
+Where and how it runs
+  --dir DIR             install directory (default /opt/bragnan as root, ~/bragnan otherwise;
+                        when this script is the copy inside an install, that install)
+  --url URL             the address people type, e.g. https://bragnan.example.org
+  --domain NAME         get a certificate with Caddy for NAME (needs ports 80 and 443 free)
+  --tls caddy|none      none: you put your own reverse proxy in front (the default without
+                        --domain)
+  --http-port N         port of the web app on this machine (default 3000, or a free one)
+  --bind ADDR           address the web app listens on (default 127.0.0.1)
+  --project NAME        Docker Compose project name (default bragnan, or a free one)
+
+What it installs
+  --version V           release to install (default: this installer's release)
+  --image-prefix P      registry and owner of the images, e.g. ghcr.io/<owner>
+  --server-image IMG    server image without tag (default P/bragnan-server)
+  --web-image IMG       web image without tag (default P/bragnan-web)
+  --bundle FILE         deployment files from a release tarball on disk (checked against
+                        FILE.sha256 or --sha256)
+  --sha256 HASH         expected checksum of --bundle
+  --release-base URL    where releases are downloaded from (https only)
+  --pull always|missing when to pull images (install: missing, update: always)
+
+Backups
+  --age-recipient KEY   encrypt backups for this age public key (saved in .env); without one,
+                        backups are not encrypted and leave the vault key out
+  --identity FILE       age identity that decrypts a backup (restore)
+  --keep N              backups to keep before old ones are listed for removal (default 7)
+  --prune               remove backups beyond --keep (never without this flag)
+  --no-backup           update or restore without the safety backup first
+
+Behaviour
+  -y, --yes             answer yes to questions; needed when there is no terminal
+  --dry-run             say what would change, change nothing
+  -h, --help            this help
+EOF
+}
+
+# ---------------------------------------------------------------------------------------------
+# Arguments
+
+CMD=""
+DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
+IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
+AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
+
+need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    check | install | update | backup | status | setup-link | uninstall | help)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD="$1"
+      ;;
+    restore)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=restore
+      need_value restore "${2:-}"
+      RESTORE_FILE="$2"
+      shift
+      ;;
+    --dir) need_value "$@"; DIR="$2"; shift ;;
+    --url) need_value "$@"; URL="$2"; shift ;;
+    --domain) need_value "$@"; DOMAIN="$2"; shift ;;
+    --tls) need_value "$@"; TLS="$2"; shift ;;
+    --http-port) need_value "$@"; HTTP_PORT="$2"; shift ;;
+    --bind) need_value "$@"; BIND="$2"; shift ;;
+    --project) need_value "$@"; PROJECT="$2"; shift ;;
+    --version) need_value "$@"; VERSION="$2"; shift ;;
+    --image-prefix) need_value "$@"; IMAGE_PREFIX="$2"; shift ;;
+    --server-image) need_value "$@"; SERVER_IMAGE="$2"; shift ;;
+    --web-image) need_value "$@"; WEB_IMAGE="$2"; shift ;;
+    --bundle) need_value "$@"; BUNDLE="$2"; shift ;;
+    --sha256) need_value "$@"; BUNDLE_SHA="$2"; shift ;;
+    --release-base) need_value "$@"; RELEASE_BASE="$2"; shift ;;
+    --pull) need_value "$@"; PULL="$2"; shift ;;
+    --age-recipient) need_value "$@"; AGE_RECIPIENT="$2"; shift ;;
+    --identity) need_value "$@"; IDENTITY="$2"; shift ;;
+    --keep) need_value "$@"; KEEP="$2"; shift ;;
+    --prune) PRUNE=1 ;;
+    --no-backup) NO_BACKUP=1 ;;
+    -y | --yes) YES=1 ;;
+    --dry-run) DRY=1 ;;
+    -h | --help) CMD=help ;;
+    *) die "unknown argument: $1 (see --help)" ;;
+  esac
+  shift
+done
+CMD="${CMD:-install}"
+[ "$CMD" = help ] && { usage; exit 0; }
+
+case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
+case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
+[ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
+  die "--http-port is a port number"
+[ -z "$KEEP" ] || [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]] || die "--keep is a number of backups"
+[ -z "$PROJECT" ] || [[ "$PROJECT" =~ ^[a-z0-9][a-z0-9_-]*$ ]] ||
+  die "--project: lowercase letters, digits, dashes and underscores"
+[ -z "$DOMAIN" ] || [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]] || die "--domain is a host name"
+[ -z "$URL" ] || [[ "$URL" =~ ^https?://[^/[:space:]]+$ ]] ||
+  die "--url is scheme and host, like https://bragnan.example.org (no path)"
+if [ -n "$DOMAIN" ]; then
+  [ "$TLS" != none ] || die "--domain asks Caddy for a certificate; it does not go with --tls none"
+  TLS=caddy
+fi
+
+# Questions are read from the terminal, also when standard input is not one.
+can_ask() { [ "$YES" = 0 ] && (exec </dev/tty) 2>/dev/null; }
+ask() { # question default -> REPLY
+  local q="$1" d="${2:-}"
+  if [ -n "$d" ]; then printf '%s [%s]: ' "$q" "$d" >/dev/tty; else printf '%s: ' "$q" >/dev/tty; fi
+  IFS= read -r REPLY </dev/tty || REPLY=""
+  REPLY="${REPLY:-$d}"
+}
+confirm() { # question; yes with --yes, no without a terminal
+  [ "$YES" = 1 ] && return 0
+  can_ask || return 1
+  local a
+  printf '%s [y/N]: ' "$1" >/dev/tty
+  IFS= read -r a </dev/tty || a=""
+  case "$a" in y | Y | yes | YES) return 0 ;; esac
+  return 1
+}
+
+run() { # a command that changes something
+  if [ "$DRY" = 1 ]; then
+    printf '  %swould run:%s %s\n' "$D" "$N" "$*"
+  else
+    "$@"
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------
+# Paths and settings
+
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
+
+if [ -z "$DIR" ]; then
+  if [ -f "$SCRIPT_DIR/.env" ] && [ -f "$SCRIPT_DIR/compose.yml" ]; then
+    DIR="$SCRIPT_DIR"
+  elif [ "$(id -u)" = 0 ]; then
+    DIR=/opt/bragnan
+  else
+    DIR="$HOME/bragnan"
+  fi
+fi
+case "$DIR" in /*) ;; *) DIR="$PWD/$DIR" ;; esac
+DIR="${DIR%/}"
+ENV_FILE="$DIR/.env"
+TMP=""
+cleanup() { [ -z "$TMP" ] || rm -rf "$TMP"; }
+trap cleanup EXIT
+tmpdir() { [ -n "$TMP" ] || TMP="$(mktemp -d)"; }
+
+env_get() { # key -> value from .env (empty when unset)
+  [ -f "$ENV_FILE" ] || return 0
+  grep -E "^$1=" "$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- || true
+}
+env_put() { # key value: set it in .env, keeping every other line
+  local k="$1" v="$2" t
+  [ "$(env_get "$k")" = "$v" ] && grep -qE "^$k=" "$ENV_FILE" 2>/dev/null && return 0
+  if [ "$DRY" = 1 ]; then
+    case "$k" in
+      *PASSWORD*) printf '  %swould set:%s %s=<random>\n' "$D" "$N" "$k" ;;
+      *) printf '  %swould set:%s %s=%s\n' "$D" "$N" "$k" "$v" ;;
+    esac
+    return 0
+  fi
+  t="$(mktemp "$DIR/.env.XXXXXX")"
+  K="$k" V="$v" awk 'BEGIN { k = ENVIRON["K"]; v = ENVIRON["V"]; done = 0 }
+    index($0, k "=") == 1 { if (!done) print k "=" v; done = 1; next }
+    { print }
+    END { if (!done) print k "=" v }' "$ENV_FILE" >"$t"
+  chmod 600 "$t"
+  mv "$t" "$ENV_FILE"
+}
+env_default() { [ -n "$(env_get "$1")" ] || env_put "$1" "$2"; }
+random_hex() { od -An -tx1 -N24 /dev/urandom | tr -d ' \n'; }
+
+# docker compose in the install directory, with its .env only: variables of the calling shell
+# with the same names would otherwise win over it.
+dc() {
+  local -a clear=()
+  local v
+  while IFS= read -r v; do clear+=(-u "$v"); done < <(compgen -e | grep -E '^(BRAGNAN_|COMPOSE_|POSTGRES_|BACKUP_)' || true)
+  (cd "$DIR" && env "${clear[@]}" docker compose "$@")
+}
+project() { env_get COMPOSE_PROJECT_NAME; }
+installed() { [ -f "$ENV_FILE" ] && [ -f "$DIR/compose.yml" ]; }
+need_installed() { installed || die "no Bragnan install in $DIR (use --dir)"; }
+running() { installed && [ -n "$(dc ps -q 2>/dev/null)" ]; }
+volume() { # compose volume name -> docker volume
+  docker volume ls -q --filter "label=com.docker.compose.project=$(project)" \
+    --filter "label=com.docker.compose.volume=$1" | head -n 1
+}
+pg_image() { grep -m 1 -E 'pgvector|postgres' <<<"$(dc config --images 2>/dev/null)" || true; }
+# Small jobs on volumes and on files owned by the server's user run in a throwaway container of
+# the database image (already on this machine): no network, removed at once.
+helper() { docker run --rm --network none --user 0 "$@"; }
+
+# ---------------------------------------------------------------------------------------------
+# Preflight
+
+version_ge() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n 1)" = "$2" ]; }
+
+port_busy() { # port: something on this machine listens on it
+  local p="$1" hex
+  hex="$(printf '%04X' "$p")"
+  if awk -v p="$hex" 'FNR > 1 { n = split($2, a, ":"); if (a[n] == p && $4 == "0A") f = 1 } END { exit !f }' \
+    /proc/net/tcp /proc/net/tcp6 2>/dev/null; then
+    return 0
+  fi
+  local published
+  published="$(docker ps --format '{{.Ports}}' 2>/dev/null || true)"
+  [[ "$published" =~ (^|[[:space:],:])$p- ]] && return 0
+  return 1
+}
+free_port() { # from
+  local p="$1"
+  while [ "$p" -le 65000 ]; do
+    port_busy "$p" || { echo "$p"; return 0; }
+    p=$((p + 1))
+  done
+  return 1
+}
+project_taken() { # name: containers or volumes of that compose project that are not this install
+  local p="$1"
+  [ "$p" = "$(project)" ] && installed && return 1
+  [ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$p" 2>/dev/null)" ] && return 0
+  [ -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$p" 2>/dev/null)" ] && return 0
+  return 1
+}
+
+preflight() { # sets the port, the project and the TLS choice
+  step "Looking at this machine"
+  local os arch
+  os="$(uname -s)"
+  arch="$(uname -m)"
+  case "$os" in
+    Linux) ok "Linux${D} $(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-}")${N}" ;;
+    Darwin) warn "macOS is not tested; Docker Desktop should work, but nothing promises it" ;;
+    *) die "unsupported system: $os (Bragnan runs on Linux with Docker)" ;;
+  esac
+  case "$arch" in
+    x86_64 | amd64 | aarch64 | arm64) ;;
+    *) die "unsupported processor: $arch (images exist for amd64 and arm64)" ;;
+  esac
+  ok "processor $arch"
+
+  local mem_kb cpus avail_kb where
+  mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
+  cpus="$(nproc 2>/dev/null || echo 1)"
+  if [ "${mem_kb:-0}" -gt 0 ]; then
+    if [ "$mem_kb" -lt 1500000 ]; then
+      fail "$((mem_kb / 1024)) MB of memory: Bragnan needs at least 2 GB"
+    elif [ "$mem_kb" -lt 3800000 ]; then
+      warn "$((mem_kb / 1024)) MB of memory: enough to start, 4 GB is comfortable"
+    else ok "$((mem_kb / 1024 / 1024)) GB of memory"; fi
+  fi
+  if [ "$cpus" -lt 2 ]; then warn "$cpus processor core: 2 or more are recommended"; else ok "$cpus processor cores"; fi
+  where="$DIR"
+  while [ ! -d "$where" ]; do where="$(dirname "$where")"; done
+  avail_kb="$(df -Pk "$where" | awk 'NR == 2 { print $4 }')"
+  if [ "$avail_kb" -lt 2097152 ]; then
+    fail "$((avail_kb / 1024)) MB free under $where: Bragnan needs at least 2 GB, plus your files"
+  elif [ "$avail_kb" -lt 10485760 ]; then
+    warn "$((avail_kb / 1024 / 1024)) GB free under $where: 10 GB or more is recommended"
+  else ok "$((avail_kb / 1024 / 1024)) GB free under $where"; fi
+
+  if ! have docker; then
+    fail "Docker is not installed: see https://docs.docker.com/engine/install/ (this installer does not install it)"
+    return
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    fail "Docker does not answer: start it, or run this as a user allowed to use it"
+    return
+  fi
+  ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"
+  local cv
+  cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
+  if [ -z "$cv" ]; then
+    fail "Docker Compose v2 is missing (the docker-compose-plugin package)"
+  elif ! version_ge "$cv" "$MIN_COMPOSE"; then
+    fail "Docker Compose $cv is too old: $MIN_COMPOSE or newer is needed"
+  else ok "Docker Compose $cv"; fi
+  if grep -q rootless <<<"$(docker info --format '{{.SecurityOptions}}' 2>/dev/null)"; then
+    info "Docker runs rootless"
+  fi
+
+  # Existing install in this directory.
+  if installed; then
+    ok "Bragnan is already installed in $DIR (project $(project)); its settings and data are kept"
+  elif [ -e "$DIR" ] && [ -n "$(ls -A "$DIR" 2>/dev/null)" ]; then
+    fail "$DIR exists and is not empty: choose another --dir"
+  fi
+
+  # Other things on this machine.
+  local containers others=""
+  containers="$(docker ps -q 2>/dev/null | wc -l | tr -d ' ')"
+  if running; then containers=$((containers - $(dc ps -q | wc -l))); fi
+  [ "$containers" -gt 0 ] && others="$containers running container(s)"
+  local web
+  for web in nginx apache2 httpd caddy traefik haproxy; do
+    if pgrep -x "$web" >/dev/null 2>&1; then others="${others:+$others, }$web"; fi
+  done
+  if [ -n "$others" ]; then
+    warn "this machine is not empty ($others). Bragnan will run beside them without touching them:"
+    info "its own containers, network and volumes, under its own project name"
+    info "the web app on ${BIND:-127.0.0.1} and a free port; ports 80 and 443 only with --domain when they are free"
+    COEXIST=1
+  else
+    ok "nothing else runs in Docker here"
+  fi
+
+  # Project name.
+  local p="${PROJECT:-$(project)}"
+  p="${p:-bragnan}"
+  if project_taken "$p"; then
+    if [ -n "$PROJECT" ]; then
+      fail "the Compose project $p already exists here (containers or volumes): choose another --project"
+    else
+      local n=2
+      while project_taken "bragnan-$n"; do n=$((n + 1)); done
+      warn "a Compose project named $p already exists here: this install will be bragnan-$n"
+      p="bragnan-$n"
+    fi
+  fi
+  PROJECT_NAME="$p"
+
+  # Web port.
+  local mine=0 want
+  running && mine=1
+  want="${HTTP_PORT:-$(env_get BRAGNAN_HTTP_PORT)}"
+  want="${want:-3000}"
+  if [ "$mine" = 1 ] && [ "$want" = "$(env_get BRAGNAN_HTTP_PORT)" ]; then
+    ok "port $want: Bragnan's web app"
+  elif port_busy "$want"; then
+    if [ -n "$HTTP_PORT" ]; then
+      fail "port $want is in use by another program: choose another --http-port"
+    else
+      local f
+      f="$(free_port $((want + 1)))" || die "no free port found"
+      warn "port $want is in use by another program: the web app will use $f"
+      want="$f"
+    fi
+  else
+    ok "port $want is free for the web app"
+  fi
+  PORT_CHOSEN="$want"
+
+  # TLS.
+  local tls="${TLS:-}"
+  if [ -z "$tls" ]; then
+    case ",$(env_get COMPOSE_PROFILES)," in *,tls,*) tls=caddy ;; *) tls=none ;; esac
+  fi
+  local domain="${DOMAIN:-$(env_get BRAGNAN_DOMAIN)}"
+  if [ "$tls" = caddy ]; then
+    [ -n "$domain" ] || fail "--tls caddy needs --domain"
+    local caddy_mine=0
+    [ "$mine" = 1 ] && [ -n "$(dc ps -q caddy 2>/dev/null)" ] && caddy_mine=1
+    if [ "$caddy_mine" = 0 ]; then
+      local busy=""
+      port_busy 80 && busy="80"
+      port_busy 443 && busy="${busy:+$busy and }443"
+      if [ -n "$busy" ]; then
+        fail "port $busy is used by another web server, so Caddy cannot take it. Run with --tls none and point that server at 127.0.0.1:$PORT_CHOSEN"
+      else ok "ports 80 and 443 are free for Caddy"; fi
+    fi
+    [ -z "$domain" ] || check_dns "$domain"
+  fi
+  TLS_CHOSEN="$tls"
+  DOMAIN_CHOSEN="$domain"
+}
+
+check_dns() {
+  local d="$1" addrs mine a match=0
+  if ! have getent; then
+    info "cannot check DNS here (no getent)"
+    return
+  fi
+  addrs="$(getent ahosts "$d" 2>/dev/null | awk '{ print $1 }' | sort -u | tr '\n' ' ' || true)"
+  if [ -z "$addrs" ]; then
+    warn "$d does not resolve yet: Caddy gets a certificate once it points to this machine"
+    return
+  fi
+  mine="$( (hostname -I 2>/dev/null || ip -o addr show 2>/dev/null | awk '{ sub("/.*", "", $4); print $4 }') | tr '\n' ' ')"
+  for a in $addrs; do case " $mine " in *" $a "*) match=1 ;; esac; done
+  if [ "$match" = 1 ]; then
+    ok "$d points to this machine"
+  else
+    warn "$d points to $addrs, not to an address of this machine (fine behind NAT or a load balancer)"
+  fi
+}
+
+preflight_result() {
+  if [ "$PROBLEMS" -gt 0 ]; then
+    die "$PROBLEMS problem(s) above: nothing was changed"
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------
+# Deployment files
+
+fetch() { # url file
+  case "$1" in https://*) ;; *) die "refusing to download over anything but https: $1" ;; esac
+  if have curl; then
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1"
+  elif have wget; then
+    wget -q --https-only -O "$2" "$1"
+  else die "curl or wget is needed to download $1"; fi
+}
+
+sha_of() { sha256sum "$1" | cut -d' ' -f1; }
+
+verify() { # file expected-hash
+  local got
+  got="$(sha_of "$1")"
+  [ "$got" = "$2" ] || die "checksum mismatch for $(basename "$1"): expected $2, got $got. Nothing was changed."
+  ok "checksum of $(basename "$1") verified"
+}
+
+# Where compose.yml, Caddyfile and initdb/ come from: a release tarball (on disk or downloaded,
+# checked against its SHA-256), this checkout, or the install itself.
+resolve_source() { # mode: install | update
+  local mode="$1"
+  if [ -n "$BUNDLE" ]; then
+    [ -f "$BUNDLE" ] || die "no such file: $BUNDLE"
+    local want="$BUNDLE_SHA"
+    if [ -z "$want" ] && [ -f "$BUNDLE.sha256" ]; then want="$(cut -d' ' -f1 <"$BUNDLE.sha256")"; fi
+    if [ -z "$want" ] && [ -f "$(dirname "$BUNDLE")/SHA256SUMS" ]; then
+      want="$(awk -v f="$(basename "$BUNDLE")" '$2 == f || $2 == "*" f { print $1 }' "$(dirname "$BUNDLE")/SHA256SUMS")"
+    fi
+    [ -n "$want" ] || die "no checksum for $BUNDLE: give --sha256, or put $(basename "$BUNDLE").sha256 or SHA256SUMS beside it"
+    verify "$BUNDLE" "$want"
+    unpack "$BUNDLE"
+    SOURCE_DESC="$(basename "$BUNDLE")"
+    return
+  fi
+  if [ -f "$SCRIPT_DIR/../compose/compose.yml" ] && [ -f "$SCRIPT_DIR/../compose/initdb/01-roles.sh" ]; then
+    SRC="$(cd "$SCRIPT_DIR/../compose" && pwd)"
+    SOURCE_DESC="this checkout ($SRC)"
+    return
+  fi
+  local base="${RELEASE_BASE:-$RELEASE_BASE_DEFAULT}"
+  local v="$VERSION_CHOSEN"
+  if ! placeholder "$base" && [ "$v" != latest ]; then
+    tmpdir
+    local name="bragnan-deploy-$v.tar.gz"
+    info "downloading $name and SHA256SUMS from $base/v$v"
+    fetch "$base/v$v/SHA256SUMS" "$TMP/SHA256SUMS"
+    fetch "$base/v$v/$name" "$TMP/$name"
+    local want
+    want="$(awk -v f="$name" '$2 == f || $2 == "*" f { print $1 }' "$TMP/SHA256SUMS")"
+    [ -n "$want" ] || die "SHA256SUMS of v$v does not list $name"
+    verify "$TMP/$name" "$want"
+    unpack "$TMP/$name"
+    SOURCE_DESC="release v$v"
+    return
+  fi
+  if [ "$mode" = install ] && [ -f "$SCRIPT_DIR/compose.yml" ] && [ -f "$SCRIPT_DIR/initdb/01-roles.sh" ]; then
+    SRC="$SCRIPT_DIR"
+    SOURCE_DESC="the files beside this script"
+    return
+  fi
+  die "cannot find the deployment files: run this from a release tarball or a checkout, or give --bundle FILE (or --release-base URL with --version)"
+}
+
+unpack() {
+  tmpdir
+  mkdir -p "$TMP/bundle"
+  tar -xzf "$1" -C "$TMP/bundle" --no-same-owner --no-same-permissions
+  local c
+  c="$(find "$TMP/bundle" -maxdepth 3 -name compose.yml -type f | head -n 1)"
+  [ -n "$c" ] || die "$(basename "$1") has no compose.yml"
+  SRC="$(dirname "$c")"
+  [ -f "$SRC/initdb/01-roles.sh" ] && [ -f "$SRC/Caddyfile" ] || die "$(basename "$1") is incomplete"
+}
+
+place() { # source target mode: copy, keeping the previous version when it differs
+  local s="$1" t="$2" m="$3"
+  if [ -f "$t" ] && cmp -s "$s" "$t"; then
+    [ "$DRY" = 1 ] || chmod "$m" "$t"
+    return 0
+  fi
+  if [ -f "$t" ]; then
+    run cp -p "$t" "$t.before-$STAMP"
+    info "${t#"$DIR"/} changed; the previous one is kept as ${t#"$DIR"/}.before-$STAMP"
+  fi
+  run install -m "$m" "$s" "$t"
+}
+
+place_files() {
+  step "Writing the deployment files to $DIR ($SOURCE_DESC)"
+  run mkdir -p "$DIR" "$DIR/initdb" "$DIR/secrets" "$DIR/backups"
+  run chmod 700 "$DIR" "$DIR/backups"
+  # The server reads its key by name as user 10001; it cannot list the directory.
+  run chmod 711 "$DIR/secrets"
+  run chmod 755 "$DIR/initdb"
+  place "$SRC/compose.yml" "$DIR/compose.yml" 644
+  place "$SRC/Caddyfile" "$DIR/Caddyfile" 644
+  place "$SRC/initdb/01-roles.sh" "$DIR/initdb/01-roles.sh" 755
+  if [ "$SCRIPT_PATH" != "$DIR/install.sh" ]; then place "$SCRIPT_PATH" "$DIR/install.sh" 700; fi
+  [ "$DRY" = 1 ] || ok "compose.yml, Caddyfile, initdb/ and install.sh are in place"
+}
+
+# ---------------------------------------------------------------------------------------------
+# Settings
+
+choose_version() {
+  VERSION_CHOSEN="${VERSION:-}"
+  if [ -z "$VERSION_CHOSEN" ] && ! placeholder "$INSTALLER_VERSION"; then VERSION_CHOSEN="$INSTALLER_VERSION"; fi
+  if [ -z "$VERSION_CHOSEN" ]; then VERSION_CHOSEN="$(env_get BRAGNAN_VERSION)"; fi
+  VERSION_CHOSEN="${VERSION_CHOSEN:-latest}"
+}
+
+choose_images() {
+  local prefix="$IMAGE_PREFIX"
+  if [ -z "$prefix" ] && ! placeholder "$IMAGE_PREFIX_DEFAULT"; then prefix="$IMAGE_PREFIX_DEFAULT"; fi
+  SERVER_CHOSEN="$SERVER_IMAGE"
+  WEB_CHOSEN="$WEB_IMAGE"
+  # An explicit prefix wins over .env; .env wins over this installer's default.
+  if [ -z "$SERVER_CHOSEN" ] && [ -n "$IMAGE_PREFIX" ]; then SERVER_CHOSEN="${prefix%/}/bragnan-server"; fi
+  if [ -z "$WEB_CHOSEN" ] && [ -n "$IMAGE_PREFIX" ]; then WEB_CHOSEN="${prefix%/}/bragnan-web"; fi
+  SERVER_CHOSEN="${SERVER_CHOSEN:-$(env_get BRAGNAN_SERVER_IMAGE)}"
+  WEB_CHOSEN="${WEB_CHOSEN:-$(env_get BRAGNAN_WEB_IMAGE)}"
+  if [ -z "$SERVER_CHOSEN" ] && [ -n "$prefix" ]; then SERVER_CHOSEN="${prefix%/}/bragnan-server"; fi
+  if [ -z "$WEB_CHOSEN" ] && [ -n "$prefix" ]; then WEB_CHOSEN="${prefix%/}/bragnan-web"; fi
+  [ -n "$SERVER_CHOSEN" ] && [ -n "$WEB_CHOSEN" ] ||
+    die "where are the images? Give --image-prefix ghcr.io/<owner> (or --server-image and --web-image)"
+}
+
+choose_url() {
+  local current
+  current="$(env_get BRAGNAN_PUBLIC_URL)"
+  if [ -n "$URL" ]; then
+    URL_CHOSEN="$URL"
+  elif [ -n "$DOMAIN_CHOSEN" ] && [ "$TLS_CHOSEN" = caddy ]; then
+    URL_CHOSEN="https://$DOMAIN_CHOSEN"
+  elif [ -n "$current" ]; then
+    URL_CHOSEN="$current"
+  else
+    URL_CHOSEN="http://127.0.0.1:$PORT_CHOSEN"
+    if can_ask; then
+      ask "Address people will type to reach Bragnan (your reverse proxy's https address, or this one to try it here)" "$URL_CHOSEN"
+      URL_CHOSEN="$REPLY"
+    fi
+  fi
+  [[ "$URL_CHOSEN" =~ ^https?://[^/[:space:]]+$ ]] || die "the address must be like https://bragnan.example.org"
+  case "$URL_CHOSEN" in
+    http://127.0.0.1* | http://localhost* | http://\[::1\]*)
+      info "the address is local: it works from this machine only; give --url (or --domain) for others" ;;
+    http://*) warn "the address is plain http: sign-in cookies will not be marked secure. Put https in front." ;;
+  esac
+}
+
+profiles_with_tls() { # current-profiles tls-choice
+  local out="" p
+  local -a list=()
+  IFS=, read -r -a list <<<"$1"
+  for p in "${list[@]}"; do [ -n "$p" ] && [ "$p" != tls ] && out="${out:+$out,}$p"; done
+  [ "$2" = caddy ] && out="${out:+$out,}tls"
+  printf '%s' "$out"
+}
+
+write_env() {
+  step "Writing the settings ($ENV_FILE)"
+  if [ ! -f "$ENV_FILE" ]; then
+    if [ "$DRY" = 1 ]; then
+      info "would create .env (mode 600)"
+    else
+      cat >"$ENV_FILE" <<EOF
+# Bragnan settings, written by install.sh. Mode 600; never share this file.
+# Every setting of .env.example in the Bragnan repository can be added here; then run
+# ./install.sh install again (or docker compose up -d) to apply it.
+EOF
+      chmod 600 "$ENV_FILE"
+    fi
+  fi
+  env_put COMPOSE_PROJECT_NAME "$PROJECT_NAME"
+  env_put BRAGNAN_PUBLIC_URL "$URL_CHOSEN"
+  local bind="${BIND:-$(env_get BRAGNAN_HTTP_BIND)}"
+  env_put BRAGNAN_HTTP_BIND "${bind:-127.0.0.1}"
+  env_put BRAGNAN_HTTP_PORT "$PORT_CHOSEN"
+  env_put BRAGNAN_DOMAIN "$DOMAIN_CHOSEN"
+  env_put COMPOSE_PROFILES "$(profiles_with_tls "$(env_get COMPOSE_PROFILES)" "$TLS_CHOSEN")"
+  env_put BRAGNAN_SERVER_IMAGE "$SERVER_CHOSEN"
+  env_put BRAGNAN_WEB_IMAGE "$WEB_CHOSEN"
+  env_put BRAGNAN_VERSION "$VERSION_CHOSEN"
+  # Generated once; never replaced, never printed.
+  env_default POSTGRES_SUPERUSER_PASSWORD "$(random_hex)"
+  env_default BRAGNAN_DB_OWNER_PASSWORD "$(random_hex)"
+  [ -z "$AGE_RECIPIENT" ] || env_put BACKUP_AGE_RECIPIENT "$AGE_RECIPIENT"
+  env_default BACKUP_KEEP "${KEEP:-7}"
+  [ "$DRY" = 1 ] && return
+  chmod 600 "$ENV_FILE"
+  ok "settings written; passwords are random and stay in .env"
+}
+
+pull_policy() { echo "${PULL:-$1}"; }
+
+ensure_db_image() {
+  PG_IMAGE="$(pg_image)"
+  [ -n "$PG_IMAGE" ] || die "cannot read the database image from compose.yml"
+  docker image inspect "$PG_IMAGE" >/dev/null 2>&1 || run docker pull -q "$PG_IMAGE" >/dev/null
+}
+
+master_key() {
+  step "The vault master key"
+  if [ -f "$DIR/secrets/master.key" ]; then
+    ok "secrets/master.key exists and is kept"
+    return
+  fi
+  if [ "$DRY" = 1 ]; then
+    info "would create secrets/master.key: 32 random bytes, owned by user $MASTER_KEY_UID, mode 600"
+    return
+  fi
+  ensure_db_image
+  head -c 32 /dev/urandom | base64 >"$DIR/secrets/master.key"
+  chmod 600 "$DIR/secrets/master.key"
+  # Owned by the server's user, inside its own user namespace when Docker is rootless.
+  helper -v "$DIR/secrets:/s" --entrypoint chown "$PG_IMAGE" "$MASTER_KEY_UID:$MASTER_KEY_UID" /s/master.key
+  ok "secrets/master.key created (32 random bytes, readable by the server only)"
+  warn "keep a copy of this key outside this machine: encrypted backups include it, plain ones do not"
+}
+
+# Every container running, and healthy when it has a health check (the worker has none, which
+# `docker compose up --wait` treats as a failure).
+wait_healthy() { # seconds [service...]
+  local deadline=$((SECONDS + $1)) ids states bad
+  shift
+  while :; do
+    ids="$(dc ps -aq "$@")"
+    if [ -n "$ids" ]; then
+      # shellcheck disable=SC2086
+      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $ids)"
+      bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { print substr($1, 2) }' <<<"$states")"
+      if [ -n "$bad" ] && [ "$SECONDS" -gt $((deadline - 240)) ]; then
+        warn "not starting: $bad"
+        return 1
+      fi
+      awk '$2 != "running" || ($3 != "healthy" && $3 != "none") { f = 1 } END { exit f }' <<<"$states" && return 0
+    fi
+    [ "$SECONDS" -lt "$deadline" ] || return 1
+    sleep 3
+  done
+}
+
+start() { # pull policy
+  step "Starting Bragnan"
+  if [ "$DRY" = 1 ]; then
+    run docker compose up -d --pull "$1"
+    return
+  fi
+  dc up -d --quiet-pull --pull "$1" --remove-orphans
+  if ! wait_healthy 300; then
+    dc ps -a >&2 || true
+    die "a service did not become healthy; see: cd $DIR && docker compose logs"
+  fi
+  ok "all services are running and healthy"
+}
+
+setup_link() { # prints the link, or says the instance is set up
+  local out
+  if out="$(dc exec -T api bragnan admin bootstrap-token 2>&1)"; then
+    say ""
+    say "  ${B}Open this one-time link to create the first administrator:${N}"
+    say ""
+    say "    $(grep -m 1 '/setup#token=' <<<"$out")"
+    say ""
+    say "  $(grep -m 1 -o 'expires [^)]*' <<<"$out")."
+    say "  A new link: $DIR/install.sh setup-link"
+  elif grep -q "already set up" <<<"$out"; then
+    ok "Bragnan is already set up: sign in at $(env_get BRAGNAN_PUBLIC_URL)"
+  else
+    printf '%s\n' "$out" >&2
+    die "could not issue a setup link"
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------
+# Backup and restore
+
+backup_dir() { echo "$DIR/backups"; }
+
+do_backup() { # label
+  need_installed
+  local label="${1:-}" ts work out recipient keep
+  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+  recipient="${AGE_RECIPIENT:-$(env_get BACKUP_AGE_RECIPIENT)}"
+  step "Backing up${label:+ ($label)}"
+  [ -z "$recipient" ] || have age || die "backups are encrypted for $recipient, but 'age' is not installed (apt install age)"
+  if [ "$DRY" = 1 ]; then
+    info "would dump the database, archive the files${recipient:+ and the vault key, encrypt for $recipient,} and write $(backup_dir)/bragnan-$ts.tar${recipient:+.age}"
+    return
+  fi
+  [ -n "$(dc ps -q postgres 2>/dev/null)" ] || die "the database is not running: start Bragnan first (./install.sh install)"
+  ensure_db_image
+  mkdir -p "$(backup_dir)"
+  chmod 700 "$(backup_dir)"
+  work="$(mktemp -d "$(backup_dir)/.work-XXXXXX")"
+  # shellcheck disable=SC2064
+  trap "rm -rf '$work'; cleanup" EXIT
+  dc exec -T postgres pg_dump -U postgres -d bragnan -Fc >"$work/database.dump"
+  [ -s "$work/database.dump" ] || die "the database dump is empty"
+  ok "database dumped ($(du -h "$work/database.dump" | cut -f1))"
+  local vol
+  vol="$(volume objects)"
+  if [ -n "$vol" ]; then
+    helper -v "$vol:/data:ro" --entrypoint tar "$PG_IMAGE" -C /data -cf - . >"$work/objects.tar"
+    ok "files archived ($(du -h "$work/objects.tar" | cut -f1))"
+  fi
+  local key=false
+  if [ -n "$recipient" ]; then
+    helper -v "$DIR/secrets:/s:ro" --entrypoint cat "$PG_IMAGE" /s/master.key >"$work/master.key"
+    [ -s "$work/master.key" ] || die "could not read the vault master key"
+    key=true
+  fi
+  cat >"$work/manifest.json" <<EOF
+{"format":1,"kind":"compose","created_at":"$ts","bragnan_version":"$(env_get BRAGNAN_VERSION)","includes_master_key":$key}
+EOF
+  if [ -n "$recipient" ]; then
+    out="$(backup_dir)/bragnan-$ts.tar.age"
+    local -a to=(-r "$recipient")
+    [ -f "$recipient" ] && to=(-R "$recipient")
+    tar -C "$work" -cf - . | age "${to[@]}" >"$out"
+  else
+    out="$(backup_dir)/bragnan-$ts.tar"
+    tar -C "$work" -cf "$out" .
+  fi
+  rm -rf "$work"
+  chmod 600 "$out"
+  (cd "$(backup_dir)" && sha256sum "$(basename "$out")" >"$(basename "$out").sha256")
+  ok "backup written: $out ($(du -h "$out" | cut -f1))"
+  if [ -z "$recipient" ]; then
+    warn "this backup is not encrypted and leaves the vault master key out: keep a copy of secrets/master.key, or set --age-recipient"
+  fi
+
+  keep="${KEEP:-$(env_get BACKUP_KEEP)}"
+  keep="${keep:-7}"
+  local -a old=()
+  mapfile -t old < <(find "$(backup_dir)" -maxdepth 1 -type f -name 'bragnan-*.tar*' ! -name '*.sha256' -printf '%T@ %p\n' |
+    sort -rn | cut -d' ' -f2- | tail -n +$((keep + 1)))
+  if [ "${#old[@]}" -gt 0 ]; then
+    if [ "$PRUNE" = 1 ]; then
+      local f
+      for f in "${old[@]}"; do rm -f -- "$f" "$f.sha256"; done
+      ok "removed ${#old[@]} backup(s) beyond the last $keep"
+    else
+      info "${#old[@]} backup(s) beyond the last $keep; ./install.sh backup --prune removes them"
+    fi
+  fi
+}
+
+abort_restore() { # new-database reason: undo, restart, stop
+  dc exec -T postgres rm -f /tmp/restore.dump /tmp/restore.list >/dev/null 2>&1 || true
+  dc exec -T postgres psql -U postgres -d postgres -q -c "DROP DATABASE IF EXISTS $1" >/dev/null 2>&1 || true
+  dc up -d >/dev/null 2>&1 || true
+  die "$2; the current data was not touched and Bragnan is restarted"
+}
+
+do_restore() {
+  need_installed
+  local file="$RESTORE_FILE" work created ts dbname aside
+  [ -f "$file" ] || die "no such file: $file"
+  file="$(cd "$(dirname "$file")" && pwd)/$(basename "$file")"
+  step "Restoring $(basename "$file")"
+  if [ -f "$file.sha256" ]; then
+    verify "$file" "$(cut -d' ' -f1 <"$file.sha256")"
+  else
+    warn "no $(basename "$file").sha256 beside it: the file cannot be checked"
+    confirm "Restore it anyway?" || die "nothing was changed"
+  fi
+  ensure_db_image
+  work="$(mktemp -d "$(backup_dir)/.restore-XXXXXX")"
+  # shellcheck disable=SC2064
+  trap "rm -rf '$work'; cleanup" EXIT
+  case "$file" in
+    *.age)
+      have age || die "'age' is needed to decrypt this backup"
+      local id="${IDENTITY:-${BACKUP_AGE_IDENTITY:-}}"
+      [ -n "$id" ] || die "give --identity FILE: the age identity that decrypts it"
+      age -d -i "$id" "$file" | tar -C "$work" -xf - --no-same-owner
+      ;;
+    *) tar -C "$work" -xf "$file" --no-same-owner ;;
+  esac
+  [ -s "$work/database.dump" ] && [ -f "$work/manifest.json" ] || die "this is not a Bragnan backup"
+  created="$(grep -o '"created_at":"[^"]*"' "$work/manifest.json" | cut -d'"' -f4)"
+  info "backup made $created, of version $(grep -o '"bragnan_version":"[^"]*"' "$work/manifest.json" | cut -d'"' -f4)"
+  say ""
+  say "  This replaces the database and the files of $(project) with the backup's."
+  say "  Nothing is deleted: the current database is renamed, the current files are copied to"
+  say "  their own volume, and a backup is taken first."
+  if [ "$YES" = 0 ]; then
+    can_ask || die "no terminal to confirm: run with --yes to restore without asking"
+    ask "Type restore to continue" ""
+    [ "$REPLY" = restore ] || die "nothing was changed"
+  fi
+  if [ "$DRY" = 1 ]; then
+    info "would back up, stop the services, restore into a new database and swap it in, copy the current files aside and unpack the backup's"
+    return
+  fi
+
+  [ "$NO_BACKUP" = 1 ] || do_backup "before the restore"
+  # do_backup replaced the trap; keep the unpacked backup until the end.
+  # shellcheck disable=SC2064
+  trap "rm -rf '$work'; cleanup" EXIT
+
+  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+  dbname="bragnan_restore_${ts,,}"
+  aside="bragnan_before_restore_${ts,,}"
+
+  step "Restoring the database"
+  local -a services=()
+  mapfile -t services < <(dc ps --services --status running | grep -vx postgres || true)
+  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  dc up -d postgres >/dev/null
+  wait_healthy 300 postgres || die "the database does not start"
+  local psql=(dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q)
+  "${psql[@]}" -c "CREATE DATABASE $dbname OWNER bragnan_owner"
+  # Extensions need a superuser: create the dump's here, then restore everything else as the owner.
+  dc exec -T postgres sh -c 'cat > /tmp/restore.dump' <"$work/database.dump"
+  dc exec -T postgres sh -c "pg_restore -l /tmp/restore.dump | grep -v -E ' EXTENSION | COMMENT - EXTENSION ' > /tmp/restore.list"
+  local ext
+  for ext in $(dc exec -T postgres sh -c 'pg_restore -l /tmp/restore.dump' | awk '$4 == "EXTENSION" { print $6 }'); do
+    [[ "$ext" =~ ^[a-z0-9_]+$ ]] || abort_restore "$dbname" "unexpected extension name in the backup: $ext"
+    dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d "$dbname" -q \
+      -c "CREATE EXTENSION IF NOT EXISTS \"$ext\"" || abort_restore "$dbname" "the extension $ext is not available"
+  done
+  dc exec -T postgres pg_restore -U postgres -d "$dbname" --no-owner --role=bragnan_owner \
+    --exit-on-error -L /tmp/restore.list /tmp/restore.dump || abort_restore "$dbname" "the backup could not be restored"
+  dc exec -T postgres rm -f /tmp/restore.dump /tmp/restore.list
+  "${psql[@]}" <<SQL
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$dbname') AND pid <> pg_backend_pid();
+ALTER DATABASE bragnan RENAME TO $aside;
+ALTER DATABASE $dbname RENAME TO bragnan;
+SQL
+  ok "database restored; the previous one is kept as $aside"
+
+  if [ -f "$work/objects.tar" ]; then
+    step "Restoring the files"
+    local vol copy
+    vol="$(volume objects)"
+    [ -n "$vol" ] || die "the files volume of $(project) is missing"
+    copy="${vol}-before-restore-${ts,,}"
+    docker volume create --label "bragnan.restore-of=$vol" "$copy" >/dev/null
+    helper -v "$vol:/from:ro" -v "$copy:/to" --entrypoint sh "$PG_IMAGE" -c 'cp -a /from/. /to/'
+    helper -v "$vol:/data" -v "$work:/backup:ro" --entrypoint sh "$PG_IMAGE" -c \
+      'find /data -mindepth 1 -delete && tar -C /data -xf /backup/objects.tar && chown -R 10001:10001 /data'
+    ok "files restored; the previous ones are kept in the volume $copy"
+  fi
+
+  if [ -f "$work/master.key" ]; then
+    step "Restoring the vault master key"
+    local said
+    said="$(helper -v "$DIR/secrets:/s" -v "$work:/backup:ro" --entrypoint sh "$PG_IMAGE" -c "
+      set -e
+      if [ -f /s/master.key ] && ! cmp -s /s/master.key /backup/master.key; then
+        cp -p /s/master.key /s/master.key.before-restore-$ts
+        echo kept
+      fi
+      cp /backup/master.key /s/master.key
+      chown $MASTER_KEY_UID:$MASTER_KEY_UID /s/master.key
+      chmod 600 /s/master.key")"
+    [ "$said" != kept ] || info "the previous key is kept as secrets/master.key.before-restore-$ts"
+    ok "vault master key restored"
+  elif [ -f "$DIR/secrets/master.key" ]; then
+    info "this backup has no vault key: the current secrets/master.key stays; it must be the one the backup was made with"
+  fi
+
+  start missing
+  say ""
+  say "  Restored from the backup of $created. Kept aside, to remove once you are satisfied:"
+  say "    database: docker compose exec postgres dropdb -U postgres $aside"
+  [ -z "${copy:-}" ] || say "    files:    docker volume rm $copy"
+}
+
+# ---------------------------------------------------------------------------------------------
+# Commands
+
+cmd_check() {
+  choose_version
+  preflight
+  say ""
+  if [ "$PROBLEMS" -gt 0 ]; then
+    die "$PROBLEMS problem(s) to fix before installing"
+  fi
+  ok "ready to install in $DIR (project $PROJECT_NAME, web app on ${BIND:-127.0.0.1}:$PORT_CHOSEN${DOMAIN_CHOSEN:+, https://$DOMAIN_CHOSEN with Caddy})"
+}
+
+cmd_install() {
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  choose_version
+  preflight
+  preflight_result
+  if [ "${COEXIST:-0}" = 1 ] && ! installed && [ "$DRY" = 0 ]; then
+    confirm "Install Bragnan beside what already runs here?" || die "nothing was changed"
+  fi
+  choose_images
+  choose_url
+  resolve_source install
+  place_files
+  write_env
+  master_key
+  if [ "$DRY" = 1 ]; then
+    start "$(pull_policy missing)"
+    say ""
+    ok "dry run: nothing was changed"
+    return
+  fi
+  start "$(pull_policy missing)"
+  say ""
+  ok "Bragnan runs at $(env_get BRAGNAN_PUBLIC_URL) (web app on $(env_get BRAGNAN_HTTP_BIND):$(env_get BRAGNAN_HTTP_PORT))"
+  setup_link
+  say ""
+  say "  Settings: $ENV_FILE    Back up: $DIR/install.sh backup    Help: $DIR/install.sh help"
+  [ "$WARNINGS" -eq 0 ] || say "  ${Y}$WARNINGS warning(s) above.${N}"
+}
+
+cmd_update() {
+  need_installed
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  choose_version
+  local from
+  from="$(env_get BRAGNAN_VERSION)"
+  step "Updating $(project) from $from to $VERSION_CHOSEN"
+  preflight
+  preflight_result
+  choose_images
+  choose_url
+  resolve_source update
+  confirm "Update now? A backup is taken first." || [ "$DRY" = 1 ] || die "nothing was changed"
+  if [ "$NO_BACKUP" = 0 ]; then
+    if [ -n "$(dc ps -q postgres 2>/dev/null)" ]; then
+      do_backup "before the update"
+    else
+      warn "the database is not running, so no backup was taken"
+    fi
+  fi
+  place_files
+  write_env
+  master_key
+  start "$(pull_policy always)"
+  ok "$(project) now runs $VERSION_CHOSEN"
+}
+
+cmd_status() {
+  need_installed
+  step "Bragnan in $DIR (project $(project), version $(env_get BRAGNAN_VERSION))"
+  dc ps
+  if [ -n "$(dc ps -q api 2>/dev/null)" ]; then
+    step "Instance doctor"
+    dc exec -T api bragnan doctor || warn "the doctor found a critical problem"
+  else
+    warn "the API is not running: ./install.sh install starts it"
+  fi
+}
+
+cmd_uninstall() {
+  need_installed
+  step "Removing the containers of $(project)"
+  say "  The data stays: the database, the files and the keys are in volumes and in $DIR."
+  confirm "Stop and remove Bragnan's containers?" || [ "$DRY" = 1 ] || die "nothing was changed"
+  run dc down --remove-orphans
+  [ "$DRY" = 1 ] && return
+  ok "containers removed; data kept"
+  say ""
+  say "  To install again with the same data: $DIR/install.sh install"
+  say "  To delete the data for good (there is no undo; back it up first):"
+  local v
+  for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$(project)"); do
+    say "    docker volume rm $v"
+  done
+  say "    rm -rf $DIR"
+}
+
+case "$CMD" in
+  check) cmd_check ;;
+  install) cmd_install ;;
+  update) cmd_update ;;
+  backup) do_backup "" ;;
+  restore) do_restore ;;
+  status) cmd_status ;;
+  setup-link) need_installed; setup_link ;;
+  uninstall) cmd_uninstall ;;
+esac

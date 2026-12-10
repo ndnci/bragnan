@@ -34,7 +34,7 @@ Each check has a category and a status.
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
 | Language models | admins | at least one model provider | Settings → Models |
 | Spending limits | admins | at least one budget | Settings → Budgets |
-| Backups | admins | always **unknown**: backups are made outside Bragnan | run `make backup` on a schedule and test `make restore` |
+| Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | `BRAGNAN_SMTP_*`, `BRAGNAN_CLAMAV_ADDR`, `BRAGNAN_OIDC_*` |
 
 The worker reports every time it looks for expired jobs; reports older than a day are deleted.

@@ -1,0 +1,172 @@
+#!/usr/bin/env bash
+# End-to-end test of the installer (deploy/install/install.sh) on this machine's Docker, with the
+# images of `make docker-build` (bragnan-server:dev and bragnan-web:dev; SERVER_IMAGE, WEB_IMAGE and
+# TAG choose others). It installs into a temporary directory under a project name of its own, so
+# nothing else on the machine is touched, and goes through:
+#   dry run, install, install again (nothing changes), first administrator, encrypted and plain
+#   backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
+# At the end it removes what it created: its containers, its volumes and its directory.
+set -euo pipefail
+. "$(dirname "$0")/lib.sh"
+cd "$BRAGNAN_ROOT"
+
+SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"
+WEB_IMAGE="${WEB_IMAGE:-bragnan-web}"
+TAG="${TAG:-dev}"
+for img in "$SERVER_IMAGE:$TAG" "$WEB_IMAGE:$TAG"; do
+  docker image inspect "$img" >/dev/null 2>&1 || die "image $img is missing: run make docker-build first"
+done
+
+tmp="$(mktemp -d)"
+dir="$tmp/bragnan"
+project="bragnan-it-$$"
+installer="$BRAGNAN_ROOT/deploy/install/install.sh"
+log="$tmp/out.log"
+step_no=0
+step() {
+  step_no=$((step_no + 1))
+  printf '\n\033[1m[%d] %s\033[0m\n' "$step_no" "$*"
+}
+check() { # description, then the test
+  local what="$1"
+  shift
+  if "$@"; then c_ok "$what"; else die "FAILED: $what"; fi
+}
+
+cleanup() {
+  local status=$?
+  if [ "$status" -ne 0 ] && [ -f "$log" ]; then
+    echo "--- last installer output ---" >&2
+    tail -n 40 "$log" >&2 || true
+    if [ -f "$dir/compose.yml" ]; then (cd "$dir" && docker compose logs --tail 40 api worker 2>&1 | tail -n 60 >&2) || true; fi
+  fi
+  if [ -f "$dir/compose.yml" ]; then (cd "$dir" && docker compose down -v --remove-orphans >/dev/null 2>&1) || true; fi
+  local v
+  for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$project") \
+    $(docker volume ls -q --filter "label=bragnan.restore-of" | grep "^${project}_" || true); do
+    docker volume rm -f "$v" >/dev/null 2>&1 || true
+  done
+  rm -rf "$tmp"
+  exit "$status"
+}
+trap cleanup EXIT
+
+# age encrypts the backups; when it is not installed here, take Debian's into the temp directory.
+if ! have age; then
+  mkdir -p "$tmp/bin"
+  docker run --rm -v "$tmp/bin:/out" debian:trixie-slim sh -c \
+    'apt-get update -qq >/dev/null && apt-get install -y -qq age >/dev/null && cp /usr/bin/age /usr/bin/age-keygen /out/ && chown '"$(id -u):$(id -g)"' /out/age /out/age-keygen'
+  export PATH="$tmp/bin:$PATH"
+fi
+age-keygen -o "$tmp/age.key" 2>/dev/null
+recipient="$(age-keygen -y "$tmp/age.key")"
+
+port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')"
+url="http://127.0.0.1:$port"
+common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$SERVER_IMAGE"
+  --web-image "$WEB_IMAGE" --version "$TAG" --yes)
+psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
+objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
+in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
+key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
+
+step "dry run changes nothing"
+"$installer" install "${common[@]}" --url "$url" --dry-run >"$log" 2>&1
+check "dry run says what it would do" grep -q "would set: BRAGNAN_PUBLIC_URL=$url" "$log"
+check "no directory was created" test ! -e "$dir"
+check "no container was created" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
+
+step "install"
+"$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" >"$log" 2>&1
+check "a one-time setup link is printed" grep -q "$url/setup#token=" "$log"
+check "no password is printed" bash -c "! grep -q -e \"$(grep '^POSTGRES_SUPERUSER_PASSWORD=' "$dir/.env" | cut -d= -f2)\" '$log'"
+check "the web app answers" curl -fsS -o /dev/null "$url/login"
+check ".env is private (600)" test "$(stat -c %a "$dir/.env")" = 600
+check "the install directory is private (700)" test "$(stat -c %a "$dir")" = 700
+check "the master key belongs to the server's user" test "$(stat -c %u "$dir/secrets/master.key")" != "$(id -u)"
+check "the installer copied itself" test -x "$dir/install.sh"
+
+step "install again: nothing changes"
+env_before="$(sha256sum <"$dir/.env")"
+key_before="$(key_sum)"
+"$dir/install.sh" install --yes >"$log" 2>&1
+check ".env is unchanged" test "$(sha256sum <"$dir/.env")" = "$env_before"
+check "the master key is unchanged" test "$(key_sum)" = "$key_before"
+check "no compose file was replaced" bash -c "! ls '$dir' | grep -q before-"
+
+step "first administrator, and some data"
+token="$(grep -o 'setup#token=[A-Za-z0-9_-]*' "$log" | head -n 1 | cut -d= -f2)"
+status="$(curl -sS -o "$tmp/me.json" -w '%{http_code}' -H 'Content-Type: application/json' -H "Origin: $url" \
+  -d "{\"token\":\"$token\",\"email\":\"admin@example.org\",\"password\":\"correct horse battery staple 42\",\"display_name\":\"Ada\",\"agent_name\":\"Bragnan\",\"locale\":\"en\",\"timezone\":\"UTC\"}" \
+  "$url/api/v1/setup/bootstrap")"
+check "the administrator is created ($status)" test "$status" = 201
+check "a new setup link is refused once set up" bash -c "'$dir/install.sh' setup-link 2>&1 | grep -q 'already set up'"
+in_objects 'echo original > /data/restore-marker && chown 10001:10001 /data/restore-marker'
+check "the user is in the database" test "$(psql "SELECT display_name FROM users")" = Ada
+
+step "encrypted backup"
+"$dir/install.sh" backup >"$log" 2>&1
+enc="$(find "$dir/backups" -name "bragnan-*.tar.age" | sort | tail -n 1)"
+check "an encrypted backup and its checksum are written" test -s "$enc" -a -s "$enc.sha256"
+check "the backup is private (600)" test "$(stat -c %a "$enc")" = 600
+check "it is not readable without the key" bash -c "! tar -tf '$enc' >/dev/null 2>&1"
+check "it holds the database, the files and the vault key" \
+  bash -c "age -d -i '$tmp/age.key' '$enc' | tar -t | sort | tr '\n' ' ' | grep -q 'database.dump ./manifest.json ./master.key ./objects.tar'"
+
+step "plain backup"
+sed -i 's/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=/' "$dir/.env"
+"$dir/install.sh" backup >"$log" 2>&1
+plain="$(find "$dir/backups" -name "bragnan-*.tar" | sort | tail -n 1)"
+check "a plain backup is written, with a warning" grep -q "not encrypted" "$log"
+check "it leaves the vault key out" bash -c "! tar -tf '$plain' | grep -q master.key"
+sed -i "s/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=$recipient/" "$dir/.env"
+
+step "change the data, then restore the encrypted backup"
+psql "UPDATE users SET display_name = 'Changed'"
+in_objects 'echo changed > /data/restore-marker'
+check "a corrupted backup is refused" bash -c "cp '$enc' '$tmp/bad.tar.age'; cut -d' ' -f1 '$enc.sha256' | sed 's/^./0/' > '$tmp/bad.tar.age.sha256'; ! '$dir/install.sh' restore '$tmp/bad.tar.age' --identity '$tmp/age.key' --yes >/dev/null 2>&1"
+"$dir/install.sh" restore "$enc" --identity "$tmp/age.key" --yes >"$log" 2>&1
+check "the user is back" test "$(psql "SELECT display_name FROM users")" = Ada
+check "the files are back" test "$(in_objects 'cat /data/restore-marker')" = original
+check "the replaced database is kept" test -n "$(psql "SELECT datname FROM pg_database WHERE datname LIKE 'bragnan_before_restore_%'")"
+check "the replaced files are kept" test -n "$(docker volume ls -q --filter label=bragnan.restore-of="$(objects)")"
+check "a safety backup was taken first" grep -q "before the restore" "$log"
+check "the web app answers after the restore" curl -fsS -o /dev/null "$url/login"
+check "the API still signs the user in" bash -c "curl -fsS -o /dev/null -H 'Content-Type: application/json' -H 'Origin: $url' -d '{\"email\":\"admin@example.org\",\"password\":\"correct horse battery staple 42\"}' '$url/api/v1/auth/login'"
+
+step "restore the plain backup (no vault key in it)"
+"$dir/install.sh" restore "$plain" --yes --no-backup >"$log" 2>&1
+check "it keeps the current vault key" grep -q "the current secrets/master.key stays" "$log"
+check "the user is there" test "$(psql "SELECT display_name FROM users")" = Ada
+
+step "update from a release tarball (same images; a backup comes first)"
+mkdir -p "$tmp/release/bragnan-deploy-$TAG"
+cp -R deploy/compose/compose.yml deploy/compose/Caddyfile deploy/compose/initdb deploy/install/install.sh "$tmp/release/bragnan-deploy-$TAG/"
+echo "# changed in this release" >>"$tmp/release/bragnan-deploy-$TAG/Caddyfile"
+tar -C "$tmp/release" -czf "$tmp/release/bragnan-deploy-$TAG.tar.gz" "bragnan-deploy-$TAG"
+(cd "$tmp/release" && sha256sum "bragnan-deploy-$TAG.tar.gz" >"bragnan-deploy-$TAG.tar.gz.sha256")
+check "a tarball with a wrong checksum is refused before anything changes" bash -c \
+  "! '$dir/install.sh' update --bundle '$tmp/release/bragnan-deploy-$TAG.tar.gz' --sha256 0000 --yes >/dev/null 2>&1 && ! ls '$dir' | grep -q before-"
+count_before="$(find "$dir/backups" -name "*.sha256" | wc -l)"
+"$dir/install.sh" update --bundle "$tmp/release/bragnan-deploy-$TAG.tar.gz" --version "$TAG" --pull missing --yes >"$log" 2>&1
+check "the changed file is replaced, the previous one kept" bash -c "grep -q 'changed in this release' '$dir/Caddyfile' && ls '$dir' | grep -q '^Caddyfile.before-'"
+check "a backup was taken" test "$(find "$dir/backups" -name "*.sha256" | wc -l)" -gt "$count_before"
+check "the web app answers after the update" curl -fsS -o /dev/null "$url/login"
+
+step "status"
+"$dir/install.sh" status >"$log" 2>&1 || true
+check "status lists the services" grep -q "api" "$log"
+
+step "uninstall keeps the data"
+"$dir/install.sh" uninstall --yes >"$log" 2>&1
+check "no container is left" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
+check "the database volume is kept" test -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=pgdata)"
+check "it says how to delete the data, without doing it" grep -q "docker volume rm" "$log"
+
+step "install again on the kept data"
+"$dir/install.sh" install --yes >"$log" 2>&1
+check "the instance is already set up" grep -q "already set up" "$log"
+check "the user is still there" test "$(psql "SELECT display_name FROM users")" = Ada
+
+echo
+c_ok "installer test passed"

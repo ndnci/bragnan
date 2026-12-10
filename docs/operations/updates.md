@@ -25,7 +25,10 @@ offered.
 
 ## Updating with Docker Compose
 
-1. Make a backup and keep it until the new version runs well: `make backup`.
+With the [installer](install.md), `./install.sh update` does steps 1, 3 and 4. By hand:
+
+1. Make a backup and keep it until the new version runs well: `./install.sh backup` (`make backup`
+   on a development stack).
 2. Read the notes in Administration, Updates, especially any change marked as needing
    attention.
 3. In `.env`, set `BRAGNAN_VERSION` to the new version. To pin exactly what you run, use the
@@ -41,7 +44,7 @@ Each release says whether going back is safe:
 - **Safe**: the previous version works with the updated database. Set `BRAGNAN_VERSION` back
   and run `docker compose up -d`.
 - **Restore**: the database changed in a way the previous version cannot read. Restore the backup
-  made before updating (`make restore FILE=…`), then start the previous version.
+  made before updating (`./install.sh restore FILE`), then start the previous version.
 
 ## Publishing releases (maintainers)
 

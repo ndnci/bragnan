@@ -1,0 +1,197 @@
+# Installing Bragnan
+
+`install.sh` installs Bragnan on a Linux machine that has Docker, then updates it, backs it up,
+restores it and removes it. It uses the production [Compose file](docker-compose.md); this page
+covers the installer, and that page covers what runs.
+
+## What you need
+
+- Linux on amd64 or arm64, with 2 GB of memory (4 GB is comfortable) and 10 GB free.
+- Docker Engine with the Compose plugin, 2.20 or newer. The installer does not install Docker:
+  see [docs.docker.com/engine/install](https://docs.docker.com/engine/install/). Rootless Docker
+  works.
+- To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
+  (ports 80 and 443 free) or for a reverse proxy you already run.
+- `age` (`apt install age`) to encrypt backups.
+
+## Download, check, read, run
+
+Each release publishes `install.sh`, the deployment files `bragnan-deploy-<version>.tar.gz` and
+`SHA256SUMS`. Check before you run:
+
+```sh
+v=<version>
+base=https://github.com/<owner>/bragnan/releases/download/v$v
+curl -fsSLO "$base/install.sh" -fsSLO "$base/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+less install.sh                 # it is meant to be read
+chmod +x install.sh
+./install.sh check              # changes nothing
+./install.sh install --domain bragnan.example.org
+```
+
+The installer downloads the deployment files of its own release and checks them against
+`SHA256SUMS`; a mismatch stops it before anything changes. Offline, give it the tarball:
+`--bundle bragnan-deploy-<version>.tar.gz` (with its `.sha256` or `SHA256SUMS` beside it, or
+`--sha256`). From a checkout, `deploy/install/install.sh` takes the files of the checkout and
+needs the images: `--image-prefix ghcr.io/<owner>`, or `--server-image` and `--web-image` for
+images built with `make docker-build` (`--version dev`).
+
+## What it looks at first
+
+`./install.sh check`, and every install or update, starts with the same checks and stops before
+changing anything if one fails:
+
+| Check | Stops when | Warns when |
+|---|---|---|
+| System | not Linux (macOS is allowed, untested) or not amd64/arm64 | |
+| Memory, processors, disk | under 1.5 GB of memory or 2 GB free | under 4 GB, 2 cores, 10 GB |
+| Docker, Compose | missing, not answering, Compose older than 2.20 | |
+| Install directory | not empty and not a Bragnan install | |
+| Other services | | containers or web servers (nginx, Apache, Caddy, Traefik, HAProxy) run |
+| Compose project | `--project` names one that exists | `bragnan` exists: another name is chosen |
+| Web port | `--http-port` is in use | 3000 is in use: the next free port is chosen |
+| HTTPS with Caddy | 80 or 443 is used by another program | the domain does not resolve, or not to this machine |
+
+### On a machine that already runs things
+
+The installer never stops, reconfigures or removes anything that is not Bragnan's. When it finds
+other services, it says so, asks before going on (`--yes` answers for you), and installs beside
+them:
+
+- its own Compose project, network and volumes, so names do not collide;
+- the web app on `127.0.0.1` and a free port, so nothing is exposed;
+- Caddy only with `--domain` and only if ports 80 and 443 are free. If another web server has
+  them, it stops and tells you to use `--tls none` and point that server at the web app.
+
+To publish Bragnan through your existing reverse proxy, forward the domain to
+`127.0.0.1:<port>` and install with `--url https://bragnan.example.org --tls none`.
+
+## What it writes
+
+Everything is in one directory: `/opt/bragnan` as root, `~/bragnan` otherwise (`--dir`).
+
+| Path | Mode | Content |
+|---|---|---|
+| `.` | 700 | |
+| `.env` | 600 | settings, with random database passwords (never printed) |
+| `compose.yml`, `Caddyfile`, `initdb/` | 644 | from the release |
+| `secrets/master.key` | 600, user 10001 | the vault master key: 32 random bytes |
+| `secrets/` | 711 | the server reads files here by name and cannot list them |
+| `backups/` | 700 | backups and their checksums |
+| `install.sh` | 700 | a copy of the installer, for the commands below |
+
+At the end it prints the address and a one-time link to create the first administrator. The
+link is the only secret it shows. It works once and expires; `./install.sh setup-link` makes a
+new one. It refuses once the instance is set up.
+
+**Keep a copy of `secrets/master.key` somewhere else.** Every password and key people store in
+Bragnan is encrypted with it. Encrypted backups include it; plain backups do not.
+
+Without `--url` or `--domain`, the address is `http://127.0.0.1:<port>`: fine to try Bragnan on
+this machine, but sign-in cookies are not marked secure over plain http. Use https for anything
+else.
+
+## Running it again
+
+`install` can run any number of times. It keeps `.env` and the master key, generates only what is
+missing, applies options you pass again (a new `--url`, `--http-port`, `--domain`), and starts
+whatever is not running. A deployment file that changed is replaced, and the previous one is kept
+beside it as `<file>.before-<time>`. Other settings from
+[`.env.example`](../../.env.example) go in `.env` by hand; run `./install.sh install` to apply
+them.
+
+## Commands
+
+Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
+
+| Command | What it does |
+|---|---|
+| `./install.sh check` | the checks above; changes nothing |
+| `./install.sh install` | install, or apply the settings again |
+| `./install.sh update` | back up, then move to another release (see below) |
+| `./install.sh backup` | back up now |
+| `./install.sh restore FILE` | restore a backup |
+| `./install.sh status` | containers, health checks and `bragnan doctor` |
+| `./install.sh setup-link` | a new one-time setup link |
+| `./install.sh uninstall` | remove the containers; the data stays |
+
+`--dry-run` shows what install, update, restore or uninstall would change without changing it.
+Questions are asked on the terminal; without one, `--yes` is needed and answers yes.
+
+## Updating
+
+Download the new release's `install.sh` (checked as above) and run `./install.sh update`, or
+`./install.sh update --version <version>` with a downloaded bundle. It takes a backup, replaces the
+deployment files (keeping the old ones beside them), sets `BRAGNAN_VERSION`, pulls the images and
+restarts. The API applies database migrations when it starts. [Updates](updates.md) explains how
+to go back.
+
+## Backups
+
+`./install.sh backup` writes `backups/bragnan-<time>.tar.age` (or `.tar`) and its `.sha256`:
+
+- the database (`pg_dump`, consistent while Bragnan runs);
+- the files in local storage (the `objects` volume);
+- the vault master key, only in encrypted backups.
+
+Encryption uses [age](https://age-encryption.org). Give your public key once:
+`./install.sh backup --age-recipient age1…` (it is saved in `.env` as `BACKUP_AGE_RECIPIENT`; a
+file of recipients works too). Keep the matching identity away from the machine: whoever has it
+and a backup has everything. Without a recipient, backups are plain, leave the master key out,
+and say so.
+
+Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`); older ones are listed, and
+removed only with `--prune`. Run it on a schedule, for example in root's crontab:
+
+```cron
+15 3 * * * /opt/bragnan/install.sh backup --yes --prune >> /var/log/bragnan-backup.log 2>&1
+```
+
+Then copy `backups/` off the machine (rsync, restic, your provider's snapshots): a backup on the
+same disk does not survive the disk.
+
+What a backup does **not** hold: files kept in S3-compatible storage (use the provider's versioning,
+see [Files](files.md)); the voice models and sandbox images, which are downloaded again; Caddy's
+certificates, which are issued again; anything outside Bragnan: the mail accounts, calendars and
+services people connect, other applications on this machine, and the apps people install from
+registries beyond what Bragnan stores about them.
+
+## Restoring
+
+```sh
+./install.sh restore backups/bragnan-20270110T031500Z.tar.age --identity ~/bragnan-backup.key
+```
+
+It checks the `.sha256`, decrypts, shows the date and version of the backup, and asks you to type
+`restore`. Then it:
+
+1. takes a backup of the current state (unless `--no-backup`);
+2. stops the API, the worker and the web app;
+3. restores into a new database and, only when that succeeded, swaps it in. The current database
+   is renamed `bragnan_before_restore_<time>`, not deleted;
+4. copies the current files to a volume of their own (`<project>_objects-before-restore-<time>`),
+   then puts the backup's in place;
+5. puts the backup's master key in place, keeping the current one as
+   `secrets/master.key.before-restore-<time>` if they differ;
+6. starts everything and waits for the health checks.
+
+If the restore fails, the current database is left as it was and Bragnan starts again. Once you
+are satisfied, remove what was kept aside with the two commands it prints. A plain backup has no
+master key: the current one must be the one the backup was made with.
+
+To move to another machine: install there with the same version, copy the backup and the age
+identity, and restore.
+
+## Removing
+
+`./install.sh uninstall` stops and removes the containers. The volumes, the directory and the
+backups stay, and it prints the commands that would delete them; it never runs them. Running
+`./install.sh install` again brings the same instance back.
+
+## Testing the installer
+
+`scripts/test-install.sh` runs the whole cycle on the local Docker with the images of
+`make docker-build`: dry run, install, install again, first administrator, encrypted and plain
+backups, restore, update, status, uninstall and install on the kept data. It uses a temporary
+directory and a project name of its own, and removes them at the end. CI runs it on every change.
