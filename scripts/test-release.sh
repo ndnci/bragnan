@@ -83,8 +83,14 @@ step "preparing releases in a throwaway clone"
 git clone -q "$BRAGNAN_ROOT" "$tmp/repo"
 # The scripts as they are in the working tree, so that uncommitted changes are tested too.
 cp scripts/lib.sh scripts/release-prepare.sh scripts/release-assets.sh scripts/release-notes.sh "$tmp/repo/scripts/"
-cp CHANGELOG.md "$tmp/repo/CHANGELOG.md"
 cd "$tmp/repo"
+# The clone plays a repository before its first release, whatever this one has published: no
+# tags, and a changelog (this one's introduction) whose Unreleased section has the first version.
+git tag -l | xargs -r git tag -d >/dev/null
+{
+  awk '/^## Unreleased/ { exit } { print }' "$BRAGNAN_ROOT/CHANGELOG.md"
+  printf '## Unreleased\n\nThe first version, not yet released.\n\n### Assistant\n\n- Runs streamed as typed steps.\n'
+} >CHANGELOG.md
 gitc() { git -c user.name=Test -c user.email=test@example.test "$@"; }
 git add scripts CHANGELOG.md
 gitc commit -qm "chore: the scripts under test" --allow-empty
