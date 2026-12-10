@@ -1,10 +1,11 @@
-# Multi-architecture images (amd64, arm64) published to GitHub Container Registry for version
-# tags, or by hand. Each image gets SBOM and provenance attestations from BuildKit, and is signed
+# Multi-architecture images (amd64, arm64) published to GitHub Container Registry: `edge` for
+# every push to main, `x.y.z`, `x.y`, `x` and `latest` for version tags (v1.2.3), or by hand. Each image gets SBOM and provenance attestations from BuildKit, and is signed
 # with Sigstore (keyless, this workflow's identity): `cosign verify` checks it.
 name: Images
 
 on:
   push:
+    branches: [main]
     tags: ["v*.*.*"]
   workflow_dispatch:
 
@@ -36,8 +37,10 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/bragnan-${{ matrix.image }}
           tags: |
+            type=edge,branch=main
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
             type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-') }}
             type=sha
       - id: build

@@ -1,0 +1,63 @@
+# Screenshots of the README and the documentation, taken again from each version tag so that they
+# always show the latest release, in light and dark (scripts/screenshots.sh: a fresh demo
+# instance with fictional data). The pictures are committed to main when they changed; a push
+# made with this workflow's token starts no other workflow. Also runs by hand, from any branch or
+# tag.
+name: Screenshots
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Development environment (random secrets, PostgreSQL)
+        run: |
+          make setup
+          make up
+          for _ in $(seq 1 60); do docker compose --env-file .env -f deploy/compose/compose.dev.yml exec -T postgres pg_isready -q -U postgres -d bragnan && break; sleep 2; done
+      - run: scripts/screenshots.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: docs/public/screenshots
+          retention-days: 30
+      - name: Commit them to main when they changed
+        env:
+          SOURCE: ${{ github.ref_name }}
+        run: |
+          cp -R docs/public/screenshots "$RUNNER_TEMP/screenshots"
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
+          rm -rf docs/public/screenshots
+          cp -R "$RUNNER_TEMP/screenshots" docs/public/screenshots
+          git add docs/public/screenshots
+          if git diff --cached --quiet; then
+            echo "The screenshots did not change."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "docs(screenshots): the screens of $SOURCE, light and dark"
+          git push origin main

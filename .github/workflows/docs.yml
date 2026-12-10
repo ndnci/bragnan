@@ -1,10 +1,18 @@
-# The documentation site, published to GitHub Pages when a release is published, or by hand.
-# Pages must be enabled once in the repository settings, with "GitHub Actions" as the source.
+# The documentation site, published to GitHub Pages on every push to main that touches it, on
+# version tags, or by hand. Pages must be enabled once in the repository settings, with
+# "GitHub Actions" as the source.
 name: Docs
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+    paths:
+      - "docs/**"
+      - "CHANGELOG.md"
+      - "SECURITY.md"
+      - "packages/sdk/openapi.json"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:

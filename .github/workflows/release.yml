@@ -1,13 +1,22 @@
-# A version tag (v1.2.3, v1.2.3-rc.1) becomes a draft release: the installer, the deployment
-# bundle, the platform templates and the browser extension, listed in SHA256SUMS. SHA256SUMS is
-# signed with Sigstore (keyless, this workflow's identity) and every file gets a build provenance
-# attestation. The images are built and signed by images.yml from the same tag.
-# The release stays a draft until a maintainer publishes it; publishing also publishes the docs.
+# A version tag (v1.2.3, v1.2.3-rc.1) is published as a GitHub release, with no further step:
+# the installer, the deployment bundle, the platform templates and the browser extension, listed
+# in SHA256SUMS. SHA256SUMS is signed with Sigstore (keyless, this workflow's identity) and every
+# file gets a build provenance attestation. From the same tag, images.yml builds and signs the
+# images, docs.yml publishes the documentation and screenshots.yml refreshes the screenshots.
+# It can also be run by hand for an existing tag, e.g. to redo a release whose first run failed.
 name: Release
 
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to release (e.g. v1.2.3)
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: read
@@ -23,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.TAG }}
           fetch-depth: 0
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -33,30 +43,30 @@ jobs:
       - name: Browser extension (Chrome, Firefox and the sources for review)
         run: pnpm --filter @bragnan/extension zip
       - name: Release files
-        env:
-          VERSION: ${{ github.ref_name }}
         run: |
-          out="dist/release/$VERSION"
+          out="dist/release/$TAG"
           mkdir -p "$out"
           cp apps/extension/.output/*.zip "$out/"
-          scripts/release-assets.sh "$VERSION" --out "$out"
+          scripts/release-assets.sh "$TAG" --out "$out"
           echo "OUT=$out" >> "$GITHUB_ENV"
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign SHA256SUMS
         run: cosign sign-blob --yes --bundle "$OUT/SHA256SUMS.sigstore.json" "$OUT/SHA256SUMS"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: dist/release/${{ github.ref_name }}/*
+          subject-path: dist/release/${{ env.TAG }}/*
       - name: Notes
-        env:
-          TAG: ${{ github.ref_name }}
         run: scripts/release-notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
-      - name: Draft release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
           prerelease=""
           case "$TAG" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$TAG" --draft --verify-tag $prerelease \
-            --title "Bragnan ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" "$OUT"/*
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT"/* --clobber
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --verify-tag $prerelease \
+              --title "Bragnan ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" "$OUT"/*
+          fi

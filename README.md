@@ -82,8 +82,8 @@ At rest the four services use about 150 MiB of memory together; see
 
 ## Screenshots
 
-Real screens of a fresh demo instance with fictional data (`make screenshots`). They follow your
-GitHub theme; click one to open it full size.
+Real screens of a fresh demo instance with fictional data, taken again by each release
+(`make screenshots` locally). They follow your GitHub theme; click one to open it full size.
 
 <table>
   <tr>

@@ -73,6 +73,6 @@ Review the changes (git diff), check that CHANGELOG.md reads well for $new, then
   git tag -a v$new -m "Bragnan $new"
   git push origin main v$new
 
-The tag starts the release workflow: images, signed release files and a draft release with
-notes. Publish the draft on GitHub once you have read it; that also publishes the documentation.
+The tag starts the workflows, and nothing else is needed: the signed release files and the
+published release with its notes, the images, the documentation and fresh screenshots.
 EOF
