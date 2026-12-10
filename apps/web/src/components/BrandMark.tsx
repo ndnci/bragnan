@@ -1,20 +1,8 @@
-/** Bragnan mark: three interlaced orbits (original, CSS-only). */
-export function BrandMark({ size = 27 }: { size?: number }) {
+/** The Bragnan logo (docs/assets/brand; sizes made by scripts/brand-assets.mjs). */
+export function BrandMark({ size = 30 }: { size?: number }) {
   return (
-    <span
-      aria-hidden="true"
-      className="relative inline-grid place-items-center rounded-full border border-accent"
-      style={{ width: size, height: size, transform: "rotate(-30deg)" }}
-    >
-      <span
-        className="absolute rounded-full border border-accent"
-        style={{ width: size * 0.37, height: size * 0.85 }}
-      />
-      <span
-        className="absolute rounded-full border border-accent"
-        style={{ width: size * 0.37, height: size * 0.85, transform: "rotate(60deg)" }}
-      />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- a fixed, pre-sized file: nothing to optimize
+    <img src="/logo.png" alt="" aria-hidden="true" width={size} height={size} className="shrink-0" />
   );
 }
 

@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Makes every logo file the apps use from the brand sources in docs/assets/brand:
+// web favicon, PWA and notification icons, the header mark, and the phone app's icons.
+// Run after changing a source: `node scripts/brand-assets.mjs` (sharp comes with the web app).
+import { createRequire } from "node:module";
+import { mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const fromWeb = createRequire(join(root, "apps/web/package.json"));
+const sharp = createRequire(fromWeb.resolve("next/package.json"))("sharp");
+
+const SOURCE = join(root, "docs/assets/brand/logo.png");
+// The mark sits in a 1254 px square with room for its glow; keep a square around it.
+const CROP = { left: 160, top: 147, width: 940, height: 940 };
+// Dark navy with violet corners, as on the cover.
+const BACKGROUND = (size) =>
+  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="0.9"><stop offset="0" stop-color="#2a0376"/><stop offset="1" stop-color="#2a0376" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="1" cy="1" r="0.9"><stop offset="0" stop-color="#28036e"/><stop offset="1" stop-color="#28036e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#05021a"/>
+  <rect width="100%" height="100%" fill="url(#a)" opacity="0.7"/>
+  <rect width="100%" height="100%" fill="url(#b)" opacity="0.7"/>
+</svg>`);
+
+const mark = () => sharp(SOURCE).extract(CROP);
+
+function out(path) {
+  const file = join(root, path);
+  mkdirSync(dirname(file), { recursive: true });
+  return file;
+}
+
+const png = (s) => s.png({ compressionLevel: 9, palette: true, quality: 95, effort: 10 });
+
+/** The mark alone, on transparency. */
+async function transparent(path, size, scale = 1) {
+  const inner = Math.round(size * scale);
+  const pad = Math.floor((size - inner) / 2);
+  const img = mark()
+    .resize(inner, inner)
+    .extend({
+      top: pad,
+      bottom: size - inner - pad,
+      left: pad,
+      right: size - inner - pad,
+      background: "#0000",
+    });
+  await png(img).toFile(out(path));
+}
+
+/** The mark on the brand background (icons that must be opaque). */
+async function opaque(path, size, scale) {
+  const inner = Math.round(size * scale);
+  const logo = await mark().resize(inner, inner).png().toBuffer();
+  const img = sharp(BACKGROUND(size)).composite([{ input: logo, gravity: "center" }]);
+  await png(img).toFile(out(path));
+}
+
+/** A white silhouette for system notification icons (Android shows only the alpha). */
+async function silhouette(path, size) {
+  // The bright parts (orbits, rim) carry the shape; the dark sphere would fill it in.
+  const alpha = await mark()
+    .resize(size, size)
+    .flatten({ background: "#000" })
+    .greyscale()
+    .linear(1.8, -20)
+    .toBuffer();
+  const img = sharp({ create: { width: size, height: size, channels: 3, background: "#fff" } }).joinChannel(
+    alpha,
+  );
+  await img.png({ compressionLevel: 9 }).toFile(out(path));
+}
+
+await transparent("apps/web/src/app/icon.png", 256);
+await opaque("apps/web/src/app/apple-icon.png", 180, 0.86);
+await transparent("apps/web/public/logo.png", 128);
+await transparent("apps/web/public/icons/icon-192.png", 192);
+await transparent("apps/web/public/icons/icon-512.png", 512);
+await opaque("apps/web/public/icons/maskable-512.png", 512, 0.7);
+await silhouette("apps/web/public/icons/badge-96.png", 96);
+
+await opaque("apps/mobile/assets/icon.png", 1024, 0.86);
+await transparent("apps/mobile/assets/adaptive-icon.png", 1024, 0.66);
+await transparent("apps/mobile/assets/splash-icon.png", 512);
+await silhouette("apps/mobile/assets/notification-icon.png", 96);
+
+console.log("brand assets written");
