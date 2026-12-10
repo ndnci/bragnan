@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bragnan:cloud:v1:data-plane",
+  "title": "Hosted instances: control plane to data plane, v1",
+  "description": "What the control plane (accounts, billing, provisioning; in a private repository) asks of the agent that runs instances on a host of the data plane. Each instance is one customer's Bragnan: its own containers, network, volumes, database and keys. Hosts are shared, workloads are not: on a shared host an instance runs in gVisor or a Firecracker microVM; plain containers are allowed only on a VM dedicated to that customer. The control plane never receives content and never holds an instance's keys.",
+  "$defs": {
+    "InstanceId": { "type": "string", "format": "uuid" },
+    "Version": {
+      "description": "A released version of Bragnan.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    },
+    "Digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "Images": {
+      "description": "Images pinned by digest; tags are informative.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "server", "web"],
+      "properties": {
+        "version": { "$ref": "#/$defs/Version" },
+        "server": { "$ref": "#/$defs/Digest" },
+        "web": { "$ref": "#/$defs/Digest" },
+        "sandbox_runtime": { "$ref": "#/$defs/Digest" },
+        "voice": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "Isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["placement", "runtime"],
+      "properties": {
+        "placement": {
+          "description": "shared_host: the host runs other customers' instances. dedicated_vm: a virtual machine for this customer only (the premium dedicated server).",
+          "enum": ["shared_host", "dedicated_vm"]
+        },
+        "runtime": {
+          "description": "How the instance's containers are isolated from the host kernel. gvisor: user-space kernel. firecracker: one microVM per instance (needs KVM). runc: plain containers, only on a dedicated VM.",
+          "enum": ["gvisor", "firecracker", "runc"]
+        },
+        "code_sandbox": {
+          "description": "Runtime of the runs of the code sandbox (ADR-0025), each in its own container. Never weaker than the instance's.",
+          "enum": ["gvisor", "firecracker"]
+        }
+      },
+      "if": { "properties": { "placement": { "const": "shared_host" } } },
+      "then": { "properties": { "runtime": { "enum": ["gvisor", "firecracker"] } } }
+    },
+    "Resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpus", "memory_mb", "disk_gb", "pids"],
+      "properties": {
+        "cpus": { "type": "number", "exclusiveMinimum": 0, "maximum": 64 },
+        "memory_mb": { "type": "integer", "minimum": 1536, "maximum": 262144 },
+        "disk_gb": { "type": "integer", "minimum": 5, "maximum": 16384 },
+        "pids": { "type": "integer", "minimum": 256, "maximum": 65536 },
+        "bandwidth_mbps": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "Network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostname", "egress"],
+      "properties": {
+        "hostname": {
+          "description": "The instance's public host name; the data plane's proxy terminates TLS for it.",
+          "type": "string",
+          "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$"
+        },
+        "egress": {
+          "description": "guarded: outbound calls through the instance's egress guard (public addresses only). none: no way out (model calls then need a provider reachable inside the data plane).",
+          "enum": ["guarded", "none"]
+        }
+      }
+    },
+    "Settings": {
+      "description": "Instance settings the control plane may set. Anything else (the database, the key files, the mode, private-network exceptions) is the data plane's or the customer's own.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "BRAGNAN_PUBLIC_URL": { "type": "string", "pattern": "^https://[A-Za-z0-9.-]+$" },
+        "BRAGNAN_MAX_UPLOAD_MB": { "type": "string", "pattern": "^[0-9]{1,6}$" },
+        "BRAGNAN_STORAGE_QUOTA_MB": { "type": "string", "pattern": "^[0-9]{1,9}$" },
+        "BRAGNAN_API_RATE_LIMIT": { "type": "string", "pattern": "^[0-9]{1,6}$" },
+        "BRAGNAN_SESSION_TTL_HOURS": { "type": "string", "pattern": "^[0-9]{1,5}$" },
+        "BRAGNAN_USAGE_DETAIL_DAYS": { "type": "string", "pattern": "^[0-9]{1,4}$" },
+        "BRAGNAN_TRASH_DAYS": { "type": "string", "pattern": "^[0-9]{1,4}$" },
+        "BRAGNAN_METRICS_ENABLED": { "enum": ["true", "false"] },
+        "BRAGNAN_UPDATE_CHANNEL": { "enum": ["stable", "beta"] },
+        "BRAGNAN_SMTP_HOST": { "type": "string", "maxLength": 255 },
+        "BRAGNAN_SMTP_PORT": { "type": "string", "pattern": "^[0-9]{1,5}$" },
+        "BRAGNAN_SMTP_SECURITY": { "enum": ["starttls", "tls", "none"] },
+        "BRAGNAN_SMTP_USERNAME": { "type": "string", "maxLength": 255 },
+        "BRAGNAN_SMTP_FROM": { "type": "string", "maxLength": 255 },
+        "BRAGNAN_OIDC_ISSUER": { "type": "string", "pattern": "^https://" },
+        "BRAGNAN_OIDC_CLIENT_ID": { "type": "string", "maxLength": 255 },
+        "BRAGNAN_OIDC_NAME": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "SecretRef": {
+      "description": "A secret the data plane fetches from its own secret store and mounts as a file. The control plane names it; the value never appears in this API.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setting", "ref"],
+      "properties": {
+        "setting": {
+          "description": "The *_FILE setting that receives the mounted file's path.",
+          "enum": [
+            "BRAGNAN_SMTP_PASSWORD_FILE",
+            "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
+            "BRAGNAN_EXPO_ACCESS_TOKEN_FILE"
+          ]
+        },
+        "ref": {
+          "description": "Opaque reference in the data plane's secret store.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9/_.-]{0,199}$"
+        }
+      }
+    },
+    "BackupPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schedule", "keep", "recipients"],
+      "properties": {
+        "schedule": { "description": "Cron expression, in UTC.", "type": "string", "maxLength": 100 },
+        "keep": { "type": "integer", "minimum": 1, "maximum": 365 },
+        "recipients": {
+          "description": "age public keys the backups are encrypted for. The vault key is only ever in encrypted backups.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^age1[0-9a-z]{58}$" }
+        }
+      }
+    },
+    "InstanceSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance_id", "images", "isolation", "resources", "network", "backups"],
+      "properties": {
+        "instance_id": { "$ref": "#/$defs/InstanceId" },
+        "images": { "$ref": "#/$defs/Images" },
+        "isolation": { "$ref": "#/$defs/Isolation" },
+        "resources": { "$ref": "#/$defs/Resources" },
+        "network": { "$ref": "#/$defs/Network" },
+        "settings": { "$ref": "#/$defs/Settings" },
+        "secrets": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/SecretRef" } },
+        "backups": { "$ref": "#/$defs/BackupPolicy" },
+        "services": {
+          "description": "Optional services of the instance.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["sandbox", "voice"] }
+        }
+      }
+    },
+    "Health": {
+      "description": "From the instance's /readyz (database and migrations) and /healthz, as the data plane's probes read them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ready", "database", "migrations", "checked_at"],
+      "properties": {
+        "ready": { "type": "boolean" },
+        "database": { "enum": ["ok", "unavailable"] },
+        "migrations": { "enum": ["ok", "pending"] },
+        "checked_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "InstanceStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance_id", "state", "version"],
+      "properties": {
+        "instance_id": { "$ref": "#/$defs/InstanceId" },
+        "state": {
+          "enum": ["provisioning", "running", "suspended", "upgrading", "restoring", "failed", "deleted"]
+        },
+        "version": { "$ref": "#/$defs/Version" },
+        "health": { "$ref": "#/$defs/Health" },
+        "last_backup_at": { "type": "string", "format": "date-time" },
+        "usage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "disk_used_gb": { "type": "number", "minimum": 0 },
+            "memory_used_mb": { "type": "integer", "minimum": 0 },
+            "cpu_seconds": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "Backup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backup_id", "instance_id", "created_at", "version", "size_bytes", "sha256", "encrypted"],
+      "properties": {
+        "backup_id": { "type": "string", "format": "uuid" },
+        "instance_id": { "$ref": "#/$defs/InstanceId" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "version": { "$ref": "#/$defs/Version" },
+        "size_bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "encrypted": { "const": true }
+      }
+    },
+    "Upgrade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["images"],
+      "properties": {
+        "images": { "$ref": "#/$defs/Images" },
+        "backup_first": { "type": "boolean", "default": true }
+      }
+    },
+    "Operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation_id", "instance_id", "kind", "state", "created_at"],
+      "properties": {
+        "operation_id": { "type": "string", "format": "uuid" },
+        "instance_id": { "$ref": "#/$defs/InstanceId" },
+        "kind": { "enum": ["apply", "suspend", "resume", "backup", "restore", "upgrade", "delete"] },
+        "state": { "enum": ["queued", "running", "succeeded", "failed"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "error": { "type": "string", "maxLength": 1000 }
+      }
+    }
+  }
+}

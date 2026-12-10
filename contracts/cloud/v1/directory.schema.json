@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bragnan:cloud:v1:directory",
+  "title": "Instance directory (optional official account), v1",
+  "description": "What an optional official account may keep about a person's Bragnan instances: where they are and the key that proves them. Never anything an instance holds (conversations, memory, files, settings, people). A directory entry is a hint: a client still fetches /.well-known/bragnan from the address and checks the signed document against the fingerprint before it trusts or pairs with the instance.",
+  "$defs": {
+    "InstanceUrl": {
+      "description": "The instance's public address, as in its discovery document: https, no path, query, fragment or credentials.",
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$"
+    },
+    "PublicKey": {
+      "description": "The instance identity key (Ed25519, 32 bytes), unpadded URL-safe base64, as in the discovery document.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "Fingerprint": {
+      "description": "SHA-256 of the public key, unpadded URL-safe base64, prefixed with SHA256:, as in the discovery document.",
+      "type": "string",
+      "pattern": "^SHA256:[A-Za-z0-9_-]{43}$"
+    },
+    "Label": {
+      "description": "A name the person gives the instance, shown in their apps.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "NewInstanceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "instance_id", "public_key", "fingerprint"],
+      "properties": {
+        "url": { "$ref": "#/$defs/InstanceUrl" },
+        "instance_id": { "type": "string", "format": "uuid" },
+        "public_key": { "$ref": "#/$defs/PublicKey" },
+        "fingerprint": { "$ref": "#/$defs/Fingerprint" },
+        "label": { "$ref": "#/$defs/Label" }
+      }
+    },
+    "InstanceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "instance_id", "public_key", "fingerprint", "added_at"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid", "description": "The entry, not the instance." },
+        "url": { "$ref": "#/$defs/InstanceUrl" },
+        "instance_id": { "type": "string", "format": "uuid" },
+        "public_key": { "$ref": "#/$defs/PublicKey" },
+        "fingerprint": { "$ref": "#/$defs/Fingerprint" },
+        "label": { "$ref": "#/$defs/Label" },
+        "added_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "InstanceList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instances"],
+      "properties": {
+        "instances": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/InstanceEntry" } }
+      }
+    }
+  }
+}

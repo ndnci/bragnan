@@ -1,0 +1,44 @@
+{
+  "instance_id": "01937a3e-0000-7000-8000-000000000001",
+  "images": {
+    "version": "1.2.0",
+    "server": "sha256:3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+    "web": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "sandbox_runtime": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+  },
+  "isolation": {
+    "placement": "shared_host",
+    "runtime": "gvisor",
+    "code_sandbox": "gvisor"
+  },
+  "resources": {
+    "cpus": 1.5,
+    "memory_mb": 3072,
+    "disk_gb": 40,
+    "pids": 2048
+  },
+  "network": {
+    "hostname": "ada.hosted.example.org",
+    "egress": "guarded"
+  },
+  "settings": {
+    "BRAGNAN_PUBLIC_URL": "https://ada.hosted.example.org",
+    "BRAGNAN_STORAGE_QUOTA_MB": "20480",
+    "BRAGNAN_SMTP_HOST": "smtp.example.org",
+    "BRAGNAN_SMTP_PORT": "587",
+    "BRAGNAN_SMTP_USERNAME": "bragnan",
+    "BRAGNAN_SMTP_FROM": "Bragnan <bragnan@example.org>"
+  },
+  "secrets": [
+    {
+      "setting": "BRAGNAN_SMTP_PASSWORD_FILE",
+      "ref": "instances/01937a3e/smtp-password"
+    }
+  ],
+  "backups": {
+    "schedule": "15 3 * * *",
+    "keep": 14,
+    "recipients": []
+  },
+  "services": ["sandbox"]
+}

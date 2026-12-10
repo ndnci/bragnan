@@ -58,6 +58,7 @@ dotenvy.workspace = true
 anyhow.workspace = true
 
 [dev-dependencies]
+jsonschema.workspace = true
 bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }

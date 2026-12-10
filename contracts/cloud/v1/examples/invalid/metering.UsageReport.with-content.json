@@ -1,0 +1,23 @@
+{
+  "instance_id": "01937a3e-0000-7000-8000-000000000001",
+  "billing": "credits",
+  "period_start": "2027-01-10",
+  "period_end": "2027-01-10",
+  "generated_at": "2027-01-11T00:05:00Z",
+  "records": [
+    {
+      "day": "2027-01-10",
+      "model": "gpt-5.2-mini",
+      "calls": 42,
+      "tokens_in": 183220,
+      "tokens_out": 20511,
+      "cached_tokens": 90112,
+      "reasoning_tokens": 0,
+      "cost": "0.312400",
+      "currency": "USD",
+      "unpriced_calls": 0,
+      "estimated_calls": 1,
+      "prompt": "What is in my inbox?"
+    }
+  ]
+}

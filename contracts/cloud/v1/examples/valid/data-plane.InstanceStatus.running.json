@@ -1,0 +1,17 @@
+{
+  "instance_id": "01937a3e-0000-7000-8000-000000000001",
+  "state": "running",
+  "version": "1.2.0",
+  "health": {
+    "ready": true,
+    "database": "ok",
+    "migrations": "ok",
+    "checked_at": "2027-01-10T09:31:00Z"
+  },
+  "last_backup_at": "2027-01-10T03:15:42Z",
+  "usage": {
+    "disk_used_gb": 3.4,
+    "memory_used_mb": 1210,
+    "cpu_seconds": 5821.5
+  }
+}

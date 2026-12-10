@@ -1,0 +1,8 @@
+{
+  "operation_id": "01937a3e-2222-7000-8000-000000000003",
+  "instance_id": "01937a3e-0000-7000-8000-000000000001",
+  "kind": "upgrade",
+  "state": "succeeded",
+  "created_at": "2027-01-11T10:00:00Z",
+  "finished_at": "2027-01-11T10:03:10Z"
+}

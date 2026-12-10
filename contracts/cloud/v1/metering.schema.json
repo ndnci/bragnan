@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bragnan:cloud:v1:metering",
+  "title": "Usage report of a hosted instance, v1",
+  "description": "What a hosted instance's data plane sends the control plane for billing: model usage per day and model, for the whole instance. It is built from the instance's own export (GET /api/v1/stats/export?format=json&everyone=true) with an instance administrator's read-only token, and drops every name: no person, workspace, agent or provider label leaves the instance, and no content ever does.",
+  "$defs": {
+    "Amount": {
+      "description": "A decimal amount, as the statistics export writes it.",
+      "type": "string",
+      "pattern": "^-?[0-9]+\\.[0-9]{6}$"
+    },
+    "Count": { "type": "integer", "minimum": 0 },
+    "UsageRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "day",
+        "model",
+        "calls",
+        "tokens_in",
+        "tokens_out",
+        "cached_tokens",
+        "reasoning_tokens",
+        "cost",
+        "currency",
+        "unpriced_calls",
+        "estimated_calls"
+      ],
+      "properties": {
+        "day": { "type": "string", "format": "date" },
+        "model": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "calls": { "$ref": "#/$defs/Count" },
+        "tokens_in": { "$ref": "#/$defs/Count" },
+        "tokens_out": { "$ref": "#/$defs/Count" },
+        "cached_tokens": { "$ref": "#/$defs/Count" },
+        "reasoning_tokens": { "$ref": "#/$defs/Count" },
+        "cost": { "$ref": "#/$defs/Amount" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "unpriced_calls": { "$ref": "#/$defs/Count" },
+        "estimated_calls": { "$ref": "#/$defs/Count" }
+      }
+    },
+    "UsageReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance_id", "billing", "period_start", "period_end", "generated_at", "records"],
+      "properties": {
+        "instance_id": { "type": "string", "format": "uuid" },
+        "billing": {
+          "description": "byok: the customer's own provider keys, usage is informative. credits: model calls are paid from prepaid credits.",
+          "enum": ["byok", "credits"]
+        },
+        "period_start": { "type": "string", "format": "date" },
+        "period_end": { "type": "string", "format": "date" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "records": { "type": "array", "items": { "$ref": "#/$defs/UsageRecord" } }
+      }
+    }
+  }
+}

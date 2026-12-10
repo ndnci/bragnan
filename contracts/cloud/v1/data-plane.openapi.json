@@ -1,0 +1,680 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bragnan data plane agent",
+    "version": "1.0.0",
+    "description": "Called by the private control plane on the agent of each data plane host (or region). Every call is idempotent per instance and returns an operation to follow. The agent applies an instance spec with the isolation it asks for and refuses one it cannot honour (for example firecracker without KVM): it never falls back to weaker isolation. No call carries content, secret values or instance keys.",
+    "license": {
+      "name": "Same as the Bragnan repository"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://{agent}/v1",
+      "variables": {
+        "agent": {
+          "default": "agent.example.org"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "controlPlane": []
+    }
+  ],
+  "paths": {
+    "/instances/{instance_id}": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "applyInstance",
+        "summary": "Create the instance, or change it to match the spec",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./data-plane.schema.json#/$defs/InstanceSpec"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getInstance",
+        "summary": "State, version, health and resource use",
+        "responses": {
+          "200": {
+            "description": "Status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/InstanceStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteInstance",
+        "summary": "Remove the instance. Refused unless a backup made after the last change exists, or the request says the customer asked for erasure.",
+        "parameters": [
+          {
+            "name": "erase",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "true only on the customer's request to erase their data; backups then expire under the retention policy."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/suspend": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "suspendInstance",
+        "summary": "Stop the containers; data stays",
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/resume": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "resumeInstance",
+        "summary": "Start a suspended instance",
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/upgrade": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "upgradeInstance",
+        "summary": "Move to other images, after a backup by default",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./data-plane.schema.json#/$defs/Upgrade"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/backups": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listBackups",
+        "summary": "Encrypted backups of the instance",
+        "responses": {
+          "200": {
+            "description": "Backups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "./data-plane.schema.json#/$defs/Backup"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "backupInstance",
+        "summary": "Back up now",
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/backups/{backup_id}/restore": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "backup_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "restoreInstance",
+        "summary": "Restore a backup; what it replaces is kept aside until the retention policy removes it",
+        "responses": {
+          "202": {
+            "description": "Accepted; follow the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{operation_id}": {
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getOperation",
+        "summary": "Progress of an operation",
+        "responses": {
+          "200": {
+            "description": "Operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./data-plane.schema.json#/$defs/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "controlPlane": {
+        "type": "mutualTLS",
+        "description": "The control plane's client certificate, issued by the data plane's own CA."
+      }
+    }
+  }
+}
