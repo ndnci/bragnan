@@ -157,6 +157,15 @@ BRAGNAN_SANDBOX_BROWSER=true
 - Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
   type passwords; sites that need a sign-in, a CAPTCHA or block automated browsers are left to
   you.
+- **Watch and take over** (ADR-0029): when a request used the browser, its result offers *Watch
+  the browser*: pictures of the page as the assistant works. *Take control* lets you click, scroll
+  and type on the page yourself; the assistant waits until you give control back (or ten minutes
+  after your last input). When the assistant needs you (to sign in, for example) it asks in the
+  result: open the live view, do what it asks, then answer *Done, continue*. What you type goes
+  to the page only; it is not logged or saved, and password fields stay hidden from the
+  assistant. Taking and giving back control are in the audit log. API tokens cannot use the live
+  view. Behind a reverse proxy, the live view is a Server-Sent Events stream like a request's own
+  progress: keep response buffering off for `/api/v1/runs/`.
 - With `*` in the allowlist a page can reach any public host. List sites instead to keep the
   assistant to them.
 

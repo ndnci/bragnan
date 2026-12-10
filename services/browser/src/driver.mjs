@@ -15,6 +15,7 @@ import {
   MAX_FILL,
   MAX_TABS,
   bounded,
+  checkInput,
   checkKey,
   checkTarget,
   checkUrl,
@@ -24,6 +25,7 @@ import {
 } from "./rules.mjs";
 
 const ACTION_TIMEOUT = 10_000;
+const VIEWPORT = { width: 1280, height: 800 };
 const NAVIGATION_TIMEOUT = 30_000;
 
 /** @typedef {import("playwright-core").Page} Page */
@@ -40,7 +42,7 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({
   acceptDownloads: true,
-  viewport: { width: 1280, height: 800 },
+  viewport: VIEWPORT,
   serviceWorkers: "block",
   locale: process.env.BROWSER_LOCALE || "en-US",
 });
@@ -234,7 +236,83 @@ const methods = {
   async downloads() {
     return { downloads: downloads.splice(0) };
   },
+  // Live view (BR-002): the latest screencast frame of the current tab, when newer than `after`.
+  async frame(params) {
+    const p = await page();
+    await screencast(p);
+    const after = Number.isInteger(params.after) ? /** @type {number} */ (params.after) : -1;
+    const shown = await where(p);
+    if (!live.frame || live.page !== p) {
+      // Nothing painted since the screencast started: take one picture.
+      const data = await p.screenshot({ type: "jpeg", quality: 55 });
+      live.seq += 1;
+      live.frame = { data: data.toString("base64"), width: VIEWPORT.width, height: VIEWPORT.height };
+      live.page = p;
+    }
+    if (live.seq <= after) return { ...shown, seq: live.seq, changed: false };
+    return { ...shown, seq: live.seq, changed: true, type: "image/jpeg", ...live.frame };
+  },
+  // Live view: what the person does while in control. Coordinates are CSS pixels of the viewport.
+  async input(params) {
+    const p = await page();
+    const input = checkInput(params);
+    switch (input.kind) {
+      case "click":
+        await p.mouse.click(input.x, input.y, { clickCount: input.count });
+        break;
+      case "move":
+        await p.mouse.move(input.x, input.y);
+        break;
+      case "wheel":
+        await p.mouse.move(input.x, input.y);
+        await p.mouse.wheel(0, input.delta);
+        break;
+      case "key":
+        await p.keyboard.press(input.key);
+        break;
+      case "text":
+        await p.keyboard.insertText(input.text);
+        break;
+    }
+    return where(/** @type {Page} */ (current ?? p));
+  },
 };
+
+/** Screencast state: one page at a time, the latest frame kept. */
+const live = {
+  /** @type {Page | null} */ page: null,
+  /** @type {import("playwright-core").CDPSession | null} */ cdp: null,
+  /** @type {{ data: string, width: number, height: number } | null} */ frame: null,
+  seq: 0,
+};
+
+/** Starts the CDP screencast on `p` (stopping it on the previous tab). @param {Page} p */
+async function screencast(p) {
+  if (live.page === p && live.cdp) return;
+  if (live.cdp) {
+    await live.cdp.send("Page.stopScreencast").catch(() => {});
+    await live.cdp.detach().catch(() => {});
+  }
+  const cdp = await context.newCDPSession(p);
+  live.cdp = cdp;
+  live.page = p;
+  live.frame = null;
+  cdp.on("Page.screencastFrame", (f) => {
+    live.seq += 1;
+    live.frame = {
+      data: f.data,
+      width: Math.round(f.metadata.deviceWidth),
+      height: Math.round(f.metadata.deviceHeight),
+    };
+    void cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {});
+  });
+  await cdp.send("Page.startScreencast", {
+    format: "jpeg",
+    quality: 55,
+    maxWidth: VIEWPORT.width,
+    maxHeight: VIEWPORT.height,
+  });
+}
 
 /** @param {unknown} m */
 function send(m) {

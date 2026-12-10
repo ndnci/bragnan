@@ -1,0 +1,326 @@
+//! The live view of a run's browser (BR-002, ADR-0029) through the API, against a real sandbox
+//! controller with browser sessions: the owner watches pictures of the page, takes control, clicks
+//! on it and gives it back (audited); without control their input is refused, API tokens cannot
+//! use it, and the stream ends when the browser is gone.
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::Arc;
+use std::time::Duration;
+
+use axum::{Router, body::Body};
+use bragnan_agent::browser_sessions as sessions;
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::{Scope, sqlx, testing::fresh_db};
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use bragnan_sandbox::runner::Egress;
+use bragnan_sandbox::session::SessionRequest;
+use http::{HeaderMap, Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tower::ServiceExt;
+use uuid::Uuid;
+
+const PASSWORD: &str = "correct horse battery staple";
+
+const PAGE: &str = r#"<!doctype html><html><head><title>Bank</title></head><body>
+<h1>Sign in to continue</h1>
+<button style="position:fixed;left:0;top:400px;width:400px;height:120px" onclick="document.title = 'Signed in'">Sign in</button>
+</body></html>"#;
+
+async fn origin() -> u16 {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        loop {
+            let (mut s, _) = listener.accept().await.unwrap();
+            tokio::spawn(async move {
+                let mut buf = vec![0u8; 8192];
+                let _ = s.read(&mut buf).await;
+                let response = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{PAGE}",
+                    PAGE.len()
+                );
+                let _ = s.write_all(response.as_bytes()).await;
+            });
+        }
+    });
+    port
+}
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, Value) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let status = res.status();
+    let bytes = res.into_body().collect().await.expect("body").to_bytes();
+    (status, serde_json::from_slice(&bytes).unwrap_or(Value::Null))
+}
+
+fn cookie(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers.get_all(header::SET_COOKIE).iter().find_map(|v| {
+        let pair = v.to_str().ok()?.split(';').next()?;
+        pair.strip_prefix(&format!("{name}="))
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned)
+    })
+}
+
+struct Instance {
+    app: Router,
+    db: bragnan_db::Db,
+    session: String,
+    csrf: String,
+}
+
+impl Instance {
+    fn web(&self, method: &str, uri: &str, body: Value) -> Request<Body> {
+        Request::builder()
+            .method(method)
+            .uri(uri)
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(
+                header::COOKIE,
+                format!("bragnan_session={}; bragnan_csrf={}", self.session, self.csrf),
+            )
+            .header("x-csrf-token", &self.csrf)
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap()
+    }
+}
+
+async fn instance(sandbox: String) -> Instance {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-live-{}", Uuid::now_v7()));
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        "BRAGNAN_SANDBOX_URL" => Some(sandbox.clone()),
+        "BRAGNAN_SANDBOX_TOKEN" => Some(bragnan_sandbox::testing::TOKEN.to_owned()),
+        "BRAGNAN_SANDBOX_INTERNET" | "BRAGNAN_SANDBOX_BROWSER" => Some("true".into()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let res = app
+        .clone()
+        .oneshot(
+            Request::post("/api/v1/setup/bootstrap")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(
+                    json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
+                            "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let h = res.headers().clone();
+    Instance {
+        app,
+        db,
+        session: cookie(&h, "bragnan_session").unwrap(),
+        csrf: cookie(&h, "bragnan_csrf").unwrap(),
+    }
+}
+
+/// Reads the event stream until `until` shows in it (or a few seconds pass).
+async fn read_stream(app: &Router, req: Request<Body>, until: &str) -> (StatusCode, String) {
+    let res = app.clone().oneshot(req).await.unwrap();
+    let status = res.status();
+    let mut body = res.into_body();
+    let mut seen = String::new();
+    let _ = tokio::time::timeout(Duration::from_secs(20), async {
+        while let Some(Ok(frame)) = body.frame().await {
+            if let Some(data) = frame.data_ref() {
+                seen.push_str(&String::from_utf8_lossy(data));
+                if seen.contains(until) {
+                    break;
+                }
+            }
+        }
+    })
+    .await;
+    (status, seen)
+}
+
+#[tokio::test]
+async fn the_owner_watches_and_takes_over_the_runs_browser() {
+    let port = origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let (client, url, _docker) = bragnan_sandbox::testing::controller_with(
+        128,
+        Some(Egress {
+            rules: Arc::new(rules),
+            container: None,
+            subnets: Default::default(),
+        }),
+        true,
+    )
+    .await;
+    let i = instance(url).await;
+    let (s, v) = call(
+        &i.app,
+        i.web("POST", "/api/v1/runs", json!({ "text": "Pay my bill" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let run: Uuid = v["run"]["id"].as_str().unwrap().parse().unwrap();
+    let base = format!("/api/v1/runs/{run}/browser");
+
+    // No browser yet.
+    let (s, v) = call(&i.app, i.web("GET", &base, Value::Null)).await;
+    assert_eq!((s, v["open"].as_bool()), (StatusCode::OK, Some(false)));
+    let (s, _) = call(&i.app, i.web("GET", &format!("{base}/frames"), Value::Null)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _) = call(
+        &i.app,
+        i.web(
+            "GET",
+            &format!("/api/v1/runs/{}/browser", Uuid::now_v7()),
+            Value::Null,
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // The run's browser, as the tools start it.
+    let (tenant_id, user_id): (Uuid, Uuid) =
+        sqlx::query_as("SELECT tenant_id, user_id FROM runs WHERE id = $1")
+            .bind(run)
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    let scope = Scope { tenant_id, user_id };
+    let client = client.with_internet(true).with_browser(true);
+    let session = client
+        .open_session(&SessionRequest {
+            command: Vec::new(),
+            env: Default::default(),
+            network: true,
+            browser: true,
+        })
+        .await
+        .unwrap();
+    sessions::command(
+        &session,
+        "open",
+        json!({ "url": format!("http://localhost:{port}/") }),
+        Duration::from_secs(30),
+    )
+    .await
+    .unwrap();
+    let mut tx = i.db.scoped(scope).await.unwrap();
+    sessions::insert(&mut tx, scope, run, session.id()).await.unwrap();
+    tx.commit().await.unwrap();
+
+    let (s, v) = call(&i.app, i.web("GET", &base, Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        (v["open"].as_bool(), v["control"].as_str()),
+        (Some(true), Some("agent"))
+    );
+
+    // Pictures of the page, with its title.
+    let (s, seen) = read_stream(
+        &i.app,
+        i.web("GET", &format!("{base}/frames"), Value::Null),
+        "event: frame",
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(
+        seen.contains("event: control") && seen.contains("event: frame"),
+        "{seen:.300}"
+    );
+    assert!(seen.contains(r#""title":"Bank""#) && seen.contains(r#""type":"image/jpeg""#));
+
+    // Input needs control first.
+    let click = json!({ "kind": "click", "x": 200, "y": 450 });
+    let (s, _) = call(&i.app, i.web("POST", &format!("{base}/input"), click.clone())).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    let (s, v) = call(
+        &i.app,
+        i.web("POST", &format!("{base}/control"), json!({ "take": true })),
+    )
+    .await;
+    assert_eq!((s, v["control"].as_str()), (StatusCode::OK, Some("person")));
+    assert!(v["control_until"].is_string());
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/input"), click)).await;
+    assert_eq!(
+        (s, v["title"].as_str()),
+        (StatusCode::OK, Some("Signed in")),
+        "{v}"
+    );
+    let (s, _) = call(
+        &i.app,
+        i.web(
+            "POST",
+            &format!("{base}/input"),
+            json!({ "kind": "key", "key": "<script>" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, v) = call(
+        &i.app,
+        i.web("POST", &format!("{base}/control"), json!({ "take": false })),
+    )
+    .await;
+    assert_eq!((s, v["control"].as_str()), (StatusCode::OK, Some("agent")));
+    let actions: Vec<String> =
+        sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'browser.%' ORDER BY id")
+            .fetch_all(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(actions, ["browser.control.taken", "browser.control.returned"]);
+
+    // API tokens cannot watch or drive it.
+    let (s, v) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/me/tokens",
+            json!({ "name": "Script", "access": "full", "expires_in_days": 30, "password": PASSWORD }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let token = v["token"].as_str().unwrap();
+    let (s, _) = call(
+        &i.app,
+        Request::get(&base)
+            .header(header::AUTHORIZATION, format!("Bearer {token}"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // Once the browser is gone, the stream ends and the run has no browser any more.
+    session.close().await;
+    let (s, seen) = read_stream(
+        &i.app,
+        i.web("GET", &format!("{base}/frames"), Value::Null),
+        "event: end",
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(seen.contains("event: end"), "{seen:.300}");
+    let (_, v) = call(&i.app, i.web("GET", &base, Value::Null)).await;
+    assert_eq!(v["open"].as_bool(), Some(false));
+}

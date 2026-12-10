@@ -8,6 +8,7 @@ import {
   IconFeather,
   IconPaperclip,
   IconBrain,
+  IconBrowser,
   IconCheck,
   IconCircle,
   IconCircleDashed,
@@ -19,12 +20,16 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useContexts, useDecideApproval, useMoveRunToTopic, usePauseRun, useResumeRun } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { handoverReason } from "@/lib/liveBrowser";
 import { formatMoney } from "@/lib/money";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
+
+const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
 /**
  * The contextual result surface for the current request: the user's words, the agent's plan and
@@ -74,6 +79,9 @@ export function RunResult({
       closeButtonProps: { "aria-label": tc("common.close") },
     });
   const canPause = (view.phase === "running" || view.phase === "queued") && !view.pauseRequested;
+  // The live view of the run's browser, when it used one (BR-002).
+  const [live, setLive] = useState<{ reason?: string } | null>(null);
+  const browsed = view.steps.some((s) => s.tool?.startsWith("browser_"));
 
   return (
     <section
@@ -129,7 +137,13 @@ export function RunResult({
       </div>
       {/* Questions for the user come first, right under the request. */}
       {pending.map((a) => (
-        <ApprovalCard key={a.id} approval={a} />
+        <ApprovalCard
+          key={a.id}
+          approval={a}
+          onLive={
+            a.tool === "browser_handover" ? () => setLive({ reason: handoverReason(a.summary) }) : undefined
+          }
+        />
       ))}
       {view.plan.length > 0 && (
         <div className="shrink-0" data-testid="run-plan">
@@ -167,6 +181,18 @@ export function RunResult({
           ))}
         </ul>
       )}
+      {browsed && (
+        <Button
+          size="compact-sm"
+          variant="light"
+          className="self-start"
+          leftSection={<IconBrowser size={16} />}
+          onClick={() => setLive({})}
+        >
+          {t("live.open")}
+        </Button>
+      )}
+      {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {(view.fallbacks.length > 0 || view.budgets.length > 0 || routed) && (
         <ul className="m-0 flex shrink-0 list-none flex-col gap-1.5 p-0" data-testid="run-notices">
           {routed && view.routing && (
@@ -281,8 +307,10 @@ function StepLine({ step }: { step: RunStep }) {
   );
 }
 
-function ApprovalCard({ approval }: { approval: PendingApproval }) {
+function ApprovalCard({ approval, onLive }: { approval: PendingApproval; onLive?: () => void }) {
   const t = useTranslations("run.approval");
+  // The assistant handed the browser over: the answer is "done" or "stop".
+  const handover = onLive !== undefined;
   const tc = useTranslations();
   const decide = useDecideApproval();
   const [remember, setRemember] = useState<"once" | "day" | "always">("once");
@@ -308,13 +336,23 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
       <div className="flex items-center gap-2">
         <IconShieldQuestion size={18} className="shrink-0 text-accent" aria-hidden="true" />
         <p id={`approval-${approval.id}`} className="m-0 flex-1 text-sm font-medium">
-          {t("title", { action: approval.title })}
+          {handover ? t("handover.title") : t("title", { action: approval.title })}
         </p>
         <Badge size="xs" variant="light" color={approval.risk === "critical" ? "red" : "yellow"}>
           {t(`risk.${approval.risk}`)}
         </Badge>
       </div>
-      <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{approval.summary}</p>
+      <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">
+        {handover ? handoverReason(approval.summary) : approval.summary}
+      </p>
+      {handover && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="compact-sm" leftSection={<IconBrowser size={16} />} onClick={onLive}>
+            {t("handover.open")}
+          </Button>
+          <p className="m-0 text-[11px] text-muted">{t("handover.hint")}</p>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {approval.canRemember ? (
           <SegmentedControl
@@ -338,10 +376,10 @@ function ApprovalCard({ approval }: { approval: PendingApproval }) {
             disabled={decide.isPending}
             onClick={() => answer(false)}
           >
-            {t("deny")}
+            {handover ? t("handover.stop") : t("deny")}
           </Button>
           <Button size="compact-sm" loading={decide.isPending} onClick={() => answer(true)}>
-            {t("approve")}
+            {handover ? t("handover.done") : t("approve")}
           </Button>
         </div>
       </div>

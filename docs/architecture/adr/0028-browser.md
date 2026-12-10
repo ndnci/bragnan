@@ -53,7 +53,8 @@ guard to every connection (ADR-0026).
   the person allowed them. `browser_read`, `browser_tabs`, `browser_screenshot`,
   `browser_downloads` and `browser_close` are low risk.
 - A run has one browser, started by its first `browser_open`; a person has at most two at once.
-  The tools close idle browsers after five minutes, as the controller does.
+  The controller closes idle browsers after five minutes; the database knows which session is the
+  run's, so any worker carries on (ADR-0029).
 - What is read reaches the model framed as data from the web, not instructions. Public summaries
   (Activity) name the host only: paths and queries may hold private data. The tool tells the model
   never to type secrets, which would stay in the run's history; the person does that part (live
@@ -71,6 +72,6 @@ guard to every connection (ADR-0026).
   proxy.
 - The browser image is large (about 2.5 GB, Chromium and its libraries); it is only pulled when
   the administrator sets it.
-- Not yet: the live view and taking over the browser (BR-002), recordings and their retention
-  (BR-003), persistent profiles per site, Firefox, and sharing a session from the extension
-  (EX-001).
+- The live view and taking over the browser: ADR-0029 (BR-002).
+- Not yet: recordings and their retention (BR-003), persistent profiles per site, Firefox, and
+  sharing a session from the extension (EX-001).

@@ -557,7 +557,14 @@
       "always": "Siempre",
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "approve": "Permitir",
-      "deny": "Rechazar"
+      "deny": "Rechazar",
+      "handover": {
+        "title": "Tu asistente te necesita en el navegador",
+        "open": "Abrir la vista en directo",
+        "hint": "Toma el control, haz lo que se pide y luego responde.",
+        "done": "Hecho, continuar",
+        "stop": "Detener"
+      }
     },
     "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
     "light": "Petición sencilla: respondió el modelo ligero {model}.",
@@ -606,6 +613,9 @@
       "person": "Abrir la ficha",
       "file": "Abrir el archivo",
       "app": "Abrir la aplicación"
+    },
+    "live": {
+      "open": "Ver el navegador"
     }
   },
   "memory": {
@@ -2834,5 +2844,22 @@
       "machine": "Este servidor: {memory} GB de memoria, {threads} hilos de procesador.",
       "cost": "Añadir un proveedor solo lista sus modelos y no cuesta nada. No se cobra nada hasta que tu asistente usa un modelo de pago."
     }
+  },
+  "live": {
+    "title": "Vista en directo",
+    "asked": "Tu asistente te pide: {reason}",
+    "untitled": "Página sin título",
+    "take": "Tomar el control",
+    "giveBack": "Devolver el control",
+    "agent": "Tu asistente está al mando. Toma el control para hacer clic o escribir tú; esperará hasta que se lo devuelvas.",
+    "yours": "Tienes el control; tu asistente espera. Vuelve a él a las {time} si no haces nada.",
+    "ended": "El navegador está cerrado.",
+    "waiting": "Esperando la primera imagen de la página…",
+    "surface": "Página web: haz clic en la imagen, escribe con el teclado",
+    "picture": "Imagen de la página «{title}»",
+    "type": "Escribir en la página",
+    "typeHint": "Va al campo seleccionado en la página. Oculto mientras escribes.",
+    "send": "Enviar",
+    "privacy": "Lo que escribes solo va a la página y no se guarda. Las contraseñas quedan ocultas para tu asistente."
   }
 }

@@ -3230,6 +3230,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/browser": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the run has a browser, and who drives it. */
+        get: operations["getRunBrowser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/control": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes over the page (the agent cannot act on it until it is given back or the lock lapses, ten
+         *     minutes after the last input) or gives it back.
+         */
+        post: operations["controlRunBrowser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/frames": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
+         *     and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
+         *     `end` when the browser is gone.
+         */
+        get: operations["streamRunBrowser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/input": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends the person's input to the page; only while they hold control (which it extends). */
+        post: operations["inputRunBrowser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/cancel": {
         parameters: {
             query?: never;
@@ -4585,6 +4660,47 @@ export interface components {
             /** Format: int64 */
             unpriced_calls: number;
         };
+        /**
+         * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
+         *     the picture (CSS pixels of the page's viewport).
+         */
+        BrowserInput: {
+            /**
+             * Format: int32
+             * @description 2 for a double click.
+             */
+            count?: number | null;
+            /**
+             * Format: double
+             * @description Scroll distance in pixels (wheel).
+             */
+            delta?: number | null;
+            /** @description A key name such as `Enter`, `Tab` or `Control+A`. */
+            key?: string | null;
+            /** @description `click`, `move`, `wheel`, `key` or `text`. */
+            kind: string;
+            /** @description Text typed as is (at most 1000 characters). */
+            text?: string | null;
+            /** Format: double */
+            x?: number | null;
+            /** Format: double */
+            y?: number | null;
+        };
+        BrowserInputResult: {
+            title: string;
+            url: string;
+        };
+        BrowserStateDto: {
+            /** @description `agent` or `person` (who drives the page); absent without a browser. */
+            control?: string | null;
+            /**
+             * Format: date-time
+             * @description When the person's control lapses unless they act (RFC 3339).
+             */
+            control_until?: string | null;
+            /** @description Whether the run has a browser open. */
+            open: boolean;
+        };
         BudgetDto: {
             /** Format: uuid */
             agent_id?: string | null;
@@ -4777,6 +4893,10 @@ export interface components {
             /** Format: uuid */
             id: string;
             role: string;
+        };
+        ControlRequest: {
+            /** @description `true` to take over the page, `false` to give it back to the agent. */
+            take: boolean;
         };
         ConversationDto: {
             /** Format: date-time */
@@ -15193,6 +15313,147 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRunBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserStateDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    controlRunBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ControlRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserStateDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    streamRunBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of pictures of the page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    inputRunBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrowserInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserInputResult"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

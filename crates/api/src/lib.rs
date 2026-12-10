@@ -293,6 +293,10 @@ pub fn router(state: AppState) -> Router {
         .route("/approvals/{id}/decide", post(routes::agent::decide_approval))
         .route("/runs/{id}/events", get(routes::runs::events_page))
         .route("/runs/{id}/events/stream", get(routes::runs::stream))
+        .route("/runs/{id}/browser", get(routes::browser::get))
+        .route("/runs/{id}/browser/frames", get(routes::browser::frames))
+        .route("/runs/{id}/browser/control", post(routes::browser::control))
+        .route("/runs/{id}/browser/input", post(routes::browser::input))
         .route("/providers/catalog", get(routes::providers::catalog_list))
         .route(
             "/providers",

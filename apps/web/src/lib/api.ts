@@ -2547,3 +2547,36 @@ export function useStartMailOAuth() {
 export function goToSignIn(url: string) {
   window.location.assign(url);
 }
+
+export const browserKeys = {
+  state: (runId: string) => ["runs", runId, "browser"] as const,
+};
+
+/** Whether a run has a browser open, and who drives it (BR-002). */
+export function useRunBrowser(runId: string, enabled = true) {
+  return useQuery({
+    queryKey: browserKeys.state(runId),
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/browser", { params: { path: { id: runId } } })),
+    enabled,
+    refetchInterval: enabled ? 5_000 : false,
+  });
+}
+
+/** Takes over the page of a run's browser, or gives it back to the assistant. */
+export function useBrowserControl(runId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (take: boolean) =>
+      unwrap(
+        api.POST("/api/v1/runs/{id}/browser/control", { params: { path: { id: runId } }, body: { take } }),
+      ),
+    onSuccess: (state) => qc.setQueryData(browserKeys.state(runId), state),
+  });
+}
+
+/** Sends a click, a wheel turn, a key or text to the page (only while the person has control). */
+export function sendBrowserInput(runId: string, input: Schemas["BrowserInput"]) {
+  return unwrap(
+    api.POST("/api/v1/runs/{id}/browser/input", { params: { path: { id: runId } }, body: input }),
+  );
+}

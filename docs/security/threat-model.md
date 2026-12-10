@@ -1,6 +1,6 @@
 # Threat model
 
-Version 17 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
+Version 18 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -150,6 +150,11 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   the model framed as data; opening a page and acting on it are external, sensitive tools;
   downloads go to Files through the malware scan and are not opened. The driver does not hide
   automation or get past CAPTCHAs and access restrictions.
+- The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
+  on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
+  they hold the control lock (audited, ten minutes from their last input); it is checked again by
+  the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
+  over is a critical tool, asked every time.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.
@@ -395,9 +400,13 @@ XOAUTH2 over IMAP and SMTP.
 
 ### Browser escape
 
-- **Planned (BR-001 to BR-003):** the agent's browser will run as a separate service with one
-  context per user, quotas, downloads in quarantine, and a live view behind short-lived tokens.
-  Until then, Bragnan does not drive a browser.
+- The agent's browser runs in the code sandbox (BR-001, ADR-0028): one ephemeral context per
+  run, quotas, every request through the egress proxy, downloads through the malware scan. A
+  compromised Chromium is inside a locked-down container with no credentials and no way out but
+  the proxy.
+- A page the person signs in to in the live view stays signed in for the rest of the run: the
+  agent can act on that account afterwards, with the same approvals as any page (ADR-0029).
+- **Planned (BR-003):** recordings of browser sessions, with redaction and retention.
 
 ## Known gaps
 

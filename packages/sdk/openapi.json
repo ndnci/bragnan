@@ -10144,6 +10144,201 @@
         }
       }
     },
+    "/api/v1/runs/{id}/browser": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Whether the run has a browser, and who drives it.",
+        "operationId": "getRunBrowser",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserStateDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/control": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Takes over the page (the agent cannot act on it until it is given back or the lock lapses, ten\nminutes after the last input) or gives it back.",
+        "operationId": "controlRunBrowser",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserStateDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/frames": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address\nand title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and\n`end` when the browser is gone.",
+        "operationId": "streamRunBrowser",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/event-stream of pictures of the page",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/input": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Sends the person's input to the page; only while they hold control (which it extends).",
+        "operationId": "inputRunBrowser",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserInputResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/cancel": {
       "post": {
         "tags": [
@@ -15000,6 +15195,108 @@
           }
         }
       },
+      "BrowserInput": {
+        "type": "object",
+        "description": "What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of\nthe picture (CSS pixels of the page's viewport).",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "2 for a double click.",
+            "minimum": 0
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Scroll distance in pixels (wheel)."
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A key name such as `Enter`, `Tab` or `Control+A`.",
+            "maxLength": 40
+          },
+          "kind": {
+            "type": "string",
+            "description": "`click`, `move`, `wheel`, `key` or `text`."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Text typed as is (at most 1000 characters).",
+            "maxLength": 1000
+          },
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "BrowserInputResult": {
+        "type": "object",
+        "required": [
+          "url",
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "BrowserStateDto": {
+        "type": "object",
+        "required": [
+          "open"
+        ],
+        "properties": {
+          "control": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`agent` or `person` (who drives the page); absent without a browser."
+          },
+          "control_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the person's control lapses unless they act (RFC 3339)."
+          },
+          "open": {
+            "type": "boolean",
+            "description": "Whether the run has a browser open."
+          }
+        }
+      },
       "BudgetDto": {
         "type": "object",
         "required": [
@@ -15602,6 +15899,18 @@
           },
           "role": {
             "type": "string"
+          }
+        }
+      },
+      "ControlRequest": {
+        "type": "object",
+        "required": [
+          "take"
+        ],
+        "properties": {
+          "take": {
+            "type": "boolean",
+            "description": "`true` to take over the page, `false` to give it back to the agent."
           }
         }
       },

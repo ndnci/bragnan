@@ -40,7 +40,8 @@ mitigations in the [threat model](../security/threat-model.md).
   container per run, gVisor when available, and MCP servers that are a program as sessions
   (ADR-0025, ADR-0027), and the browser the assistant uses for web pages, a Chromium in such a
   container that reaches pages only through the egress proxy (ADR-0028,
-  [operations](../operations/sandbox.md)).
+  [operations](../operations/sandbox.md)); its owner can watch it and take it over from the web
+  app, through the API (ADR-0029).
 - **bragnan** (CLI) administers an instance: setup, doctor, configuration check, updates, tokens,
   the agent kill switch, background tasks, apps, release signing, evaluations
   ([reference](../operations/cli.md)).

@@ -5,6 +5,7 @@ pub mod apps;
 pub mod auth;
 pub mod automations;
 pub mod billing;
+pub mod browser;
 pub mod chats;
 pub mod files;
 pub mod health;

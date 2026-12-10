@@ -557,7 +557,14 @@
       "always": "Immer",
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
       "approve": "Erlauben",
-      "deny": "Ablehnen"
+      "deny": "Ablehnen",
+      "handover": {
+        "title": "Dein Assistent braucht dich im Browser",
+        "open": "Live-Ansicht öffnen",
+        "hint": "Übernimm die Steuerung, erledige das Verlangte und antworte dann.",
+        "done": "Erledigt, weiter",
+        "stop": "Abbrechen"
+      }
     },
     "fallback": "{from} hat nicht geantwortet; gewechselt zu {to} ({provider}).",
     "light": "Einfache Anfrage: vom leichten Modell {model} beantwortet.",
@@ -606,6 +613,9 @@
       "person": "Karte öffnen",
       "file": "Datei öffnen",
       "app": "App öffnen"
+    },
+    "live": {
+      "open": "Browser ansehen"
     }
   },
   "memory": {
@@ -2834,5 +2844,22 @@
       "machine": "Dieser Server: {memory} GB Arbeitsspeicher, {threads} Prozessor-Threads.",
       "cost": "Einen Anbieter hinzuzufügen listet nur seine Modelle auf und kostet nichts. Berechnet wird erst, wenn dein Assistent ein kostenpflichtiges Modell nutzt."
     }
+  },
+  "live": {
+    "title": "Live-Ansicht",
+    "asked": "Dein Assistent bittet dich: {reason}",
+    "untitled": "Seite ohne Titel",
+    "take": "Steuerung übernehmen",
+    "giveBack": "Steuerung zurückgeben",
+    "agent": "Dein Assistent steuert. Übernimm die Steuerung, um selbst zu klicken oder zu tippen; er wartet, bis du sie zurückgibst.",
+    "yours": "Du steuerst; dein Assistent wartet. Um {time} geht die Steuerung an ihn zurück, wenn du nichts tust.",
+    "ended": "Der Browser ist geschlossen.",
+    "waiting": "Warte auf das erste Bild der Seite…",
+    "surface": "Webseite: auf das Bild klicken, mit der Tastatur tippen",
+    "picture": "Bild der Seite „{title}“",
+    "type": "In die Seite tippen",
+    "typeHint": "Geht in das auf der Seite ausgewählte Feld. Beim Tippen verborgen.",
+    "send": "Senden",
+    "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen."
   }
 }

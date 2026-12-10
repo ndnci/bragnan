@@ -1,0 +1,230 @@
+"use client";
+
+import { Button, Modal, PasswordInput } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import { IconHandFinger, IconHandOff, IconSend } from "@tabler/icons-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { type KeyboardEvent, type MouseEvent, type WheelEvent, useEffect, useRef, useState } from "react";
+import { sendBrowserInput, useBrowserControl, useRunBrowser } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
+import { keyFor } from "@/lib/liveBrowser";
+
+interface Frame {
+  src: string;
+  width: number;
+  height: number;
+  url: string;
+  title: string;
+}
+
+/**
+ * The live view of a run's browser (BR-002): pictures of the page as the assistant works, and
+ * control on demand, to sign in, solve a CAPTCHA or check before it goes on. What the person
+ * types goes to the page only; nothing of it is kept.
+ */
+export function LiveBrowser({
+  runId,
+  opened,
+  onClose,
+  reason,
+}: {
+  runId: string;
+  opened: boolean;
+  onClose: () => void;
+  /** What the assistant asked the person to do, when it handed the browser over. */
+  reason?: string;
+}) {
+  const t = useTranslations("live");
+  const tc = useTranslations();
+  const format = useFormatter();
+  const state = useRunBrowser(runId, opened);
+  const control = useBrowserControl(runId);
+  const [frame, setFrame] = useState<Frame | null>(null);
+  const [ended, setEnded] = useState(false);
+  const [typed, setTyped] = useState("");
+  const surface = useRef<HTMLDivElement>(null);
+  const wheel = useRef(0);
+  const mine = state.data?.control === "person";
+
+  useEffect(() => {
+    if (!opened) return;
+    const source = new EventSource(`/api/v1/runs/${runId}/browser/frames`, { withCredentials: true });
+    source.addEventListener("frame", (e) => {
+      const f = JSON.parse((e as MessageEvent<string>).data) as {
+        type: string;
+        data: string;
+        width: number;
+        height: number;
+        url: string;
+        title: string;
+      };
+      setFrame({
+        src: `data:${f.type};base64,${f.data}`,
+        width: f.width,
+        height: f.height,
+        url: f.url,
+        title: f.title,
+      });
+    });
+    source.addEventListener("control", () => void state.refetch());
+    source.addEventListener("end", () => {
+      setEnded(true);
+      source.close();
+    });
+    source.onerror = () => {
+      if (source.readyState === EventSource.CLOSED) setEnded(true);
+    };
+    return () => source.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one stream per opening
+  }, [opened, runId]);
+
+  const onError = (e: unknown) =>
+    notifications.show({
+      message: errorMessage(e, tc),
+      color: "red",
+      closeButtonProps: { "aria-label": tc("common.close") },
+    });
+  const send = (input: Parameters<typeof sendBrowserInput>[1]) =>
+    sendBrowserInput(runId, input)
+      .then((r) => setFrame((f) => (f ? { ...f, url: r.url, title: r.title } : f)))
+      .catch(onError);
+
+  /** Viewport coordinates of a point of the picture. */
+  const at = (e: { clientX: number; clientY: number; currentTarget: EventTarget }) => {
+    const box = e.currentTarget instanceof Element ? e.currentTarget.getBoundingClientRect() : null;
+    if (!box || !frame) return null;
+    return {
+      x: Math.round(((e.clientX - box.left) / box.width) * frame.width),
+      y: Math.round(((e.clientY - box.top) / box.height) * frame.height),
+    };
+  };
+  const onClick = (e: MouseEvent<HTMLImageElement>) => {
+    if (!mine) return;
+    const p = at(e);
+    if (p) void send({ kind: "click", ...p, count: e.detail === 2 ? 2 : 1 });
+    surface.current?.focus();
+  };
+  const onWheel = (e: WheelEvent<HTMLImageElement>) => {
+    if (!mine) return;
+    // One turn every 150 ms at most.
+    const now = Date.now();
+    if (now - wheel.current < 150) return;
+    wheel.current = now;
+    const p = at(e);
+    if (p) void send({ kind: "wheel", ...p, delta: Math.max(-2000, Math.min(2000, e.deltaY)) });
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!mine) return;
+    const k = keyFor(e);
+    if (!k) return;
+    e.preventDefault();
+    void send("key" in k ? { kind: "key", key: k.key } : { kind: "text", text: k.text });
+  };
+
+  const take = (v: boolean) =>
+    control.mutate(v, {
+      onSuccess: () => {
+        if (v) surface.current?.focus();
+      },
+      onError,
+    });
+  const until = state.data?.control_until ? new Date(state.data.control_until) : null;
+
+  return (
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      size="min(1320px, 96vw)"
+      radius="lg"
+      // While the person drives, Escape goes to the page.
+      closeOnEscape={!mine}
+      closeButtonProps={{ "aria-label": tc("common.close") }}
+      title={<span className="text-lg font-semibold">{t("title")}</span>}
+    >
+      <div className="flex flex-col gap-3" data-testid="live-browser">
+        {reason && (
+          <p className="m-0 rounded-xl border border-accent/40 bg-bg p-3 text-sm" data-testid="live-reason">
+            {t("asked", { reason })}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="m-0 min-w-0 flex-1 text-xs text-muted" aria-live="polite">
+            <span className="font-medium text-text">{frame?.title || t("untitled")}</span>
+            {frame?.url && <span className="ml-2 break-all">{frame.url}</span>}
+          </p>
+          {state.data?.open && !ended && (
+            <Button
+              size="compact-sm"
+              variant={mine ? "default" : "filled"}
+              leftSection={mine ? <IconHandOff size={16} /> : <IconHandFinger size={16} />}
+              loading={control.isPending}
+              onClick={() => take(!mine)}
+            >
+              {mine ? t("giveBack") : t("take")}
+            </Button>
+          )}
+        </div>
+        <p className="m-0 text-xs text-muted" aria-live="polite" data-testid="live-status">
+          {ended || state.data?.open === false
+            ? t("ended")
+            : mine
+              ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
+              : t("agent")}
+        </p>
+        <div
+          ref={surface}
+          tabIndex={mine ? 0 : -1}
+          onKeyDown={onKeyDown}
+          aria-label={mine ? t("surface") : undefined}
+          className={`overflow-hidden rounded-xl border bg-surface-2 outline-none ${
+            mine ? "border-accent focus-visible:ring-2 focus-visible:ring-accent" : "border-line"
+          }`}
+        >
+          {frame ? (
+            // eslint-disable-next-line @next/next/no-img-element -- a stream of data: URLs
+            <img
+              src={frame.src}
+              width={frame.width}
+              height={frame.height}
+              alt={t("picture", { title: frame.title || t("untitled") })}
+              draggable={false}
+              onClick={onClick}
+              onWheel={onWheel}
+              className={`block h-auto w-full select-none ${mine ? "cursor-pointer" : "cursor-default"}`}
+            />
+          ) : (
+            <p className="m-0 grid aspect-[16/10] place-items-center text-sm text-muted">
+              {ended ? t("ended") : t("waiting")}
+            </p>
+          )}
+        </div>
+        {mine && (
+          <form
+            className="flex items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!typed) return;
+              void send({ kind: "text", text: typed.slice(0, 1000) });
+              setTyped("");
+            }}
+          >
+            {/* Hidden as typed: it is often a password. */}
+            <PasswordInput
+              className="flex-1"
+              label={t("type")}
+              description={t("typeHint")}
+              value={typed}
+              onChange={(e) => setTyped(e.currentTarget.value)}
+              autoComplete="off"
+              maxLength={1000}
+            />
+            <Button type="submit" variant="light" leftSection={<IconSend size={16} />}>
+              {t("send")}
+            </Button>
+          </form>
+        )}
+        <p className="m-0 text-[11px] text-muted">{t("privacy")}</p>
+      </div>
+    </Modal>
+  );
+}

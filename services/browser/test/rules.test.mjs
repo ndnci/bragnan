@@ -1,6 +1,6 @@
 // @ts-check
 import { describe, expect, it } from "vitest";
-import { bounded, checkKey, checkTarget, checkUrl, fileName, redact } from "../src/rules.mjs";
+import { bounded, checkInput, checkKey, checkTarget, checkUrl, fileName, redact } from "../src/rules.mjs";
 
 describe("rules", () => {
   it("opens http and https addresses only, without credentials", () => {
@@ -57,5 +57,23 @@ describe("rules", () => {
     expect(fileName("../../etc/passwd")).toBe("passwd");
     expect(fileName("a\u0000b.pdf")).toBe("ab.pdf");
     expect(fileName("..")).toBe("download");
+  });
+
+  it("accepts live-view inputs within the viewport", () => {
+    expect(checkInput({ kind: "click", x: 10, y: 20 })).toEqual({ kind: "click", x: 10, y: 20, count: 1 });
+    expect(checkInput({ kind: "click", x: 1, y: 2, count: 2 })).toMatchObject({ count: 2 });
+    expect(checkInput({ kind: "wheel", x: 1, y: 2, delta: -300 })).toMatchObject({ delta: -300 });
+    expect(checkInput({ kind: "key", key: "Enter" })).toEqual({ kind: "key", key: "Enter" });
+    expect(checkInput({ kind: "text", text: "héllo" })).toEqual({ kind: "text", text: "héllo" });
+    for (const bad of [
+      { kind: "click", x: -1, y: 0 },
+      { kind: "click", x: "1", y: 2 },
+      { kind: "wheel", x: 1, y: 1 },
+      { kind: "key", key: "<x>" },
+      { kind: "text", text: "" },
+      { kind: "drag" },
+    ]) {
+      expect(() => checkInput(bad), JSON.stringify(bad)).toThrow();
+    }
   });
 });

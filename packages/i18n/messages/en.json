@@ -557,7 +557,14 @@
       "always": "Always",
       "everyTime": "Critical actions ask every time.",
       "approve": "Allow",
-      "deny": "Refuse"
+      "deny": "Refuse",
+      "handover": {
+        "title": "Your assistant needs you in the browser",
+        "open": "Open the live view",
+        "hint": "Take control, do what is asked, then answer.",
+        "done": "Done, continue",
+        "stop": "Stop"
+      }
     },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
     "light": "Simple request: answered by the light model {model}.",
@@ -606,6 +613,9 @@
       "person": "Open the card",
       "file": "Open the file",
       "app": "Open the app"
+    },
+    "live": {
+      "open": "Watch the browser"
     }
   },
   "memory": {
@@ -2834,5 +2844,22 @@
       "machine": "This server: {memory} GB of memory, {threads} processor threads.",
       "cost": "Adding a provider only lists its models, which costs nothing. Nothing is charged until your assistant uses a paid model."
     }
+  },
+  "live": {
+    "title": "Live view",
+    "asked": "Your assistant asks you: {reason}",
+    "untitled": "Untitled page",
+    "take": "Take control",
+    "giveBack": "Give control back",
+    "agent": "Your assistant is driving. Take control to click or type yourself; it waits until you give control back.",
+    "yours": "You are in control; your assistant waits. Control returns to it at {time} if you do nothing.",
+    "ended": "The browser is closed.",
+    "waiting": "Waiting for the first picture of the page…",
+    "surface": "Web page: click on the picture, type with the keyboard",
+    "picture": "Picture of the page “{title}”",
+    "type": "Type into the page",
+    "typeHint": "Goes to the field selected on the page. Hidden as you type.",
+    "send": "Send",
+    "privacy": "What you type goes to the page only and is not saved. Passwords stay hidden from your assistant."
   }
 }

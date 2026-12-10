@@ -557,7 +557,14 @@
       "always": "Sempre",
       "everyTime": "Le azioni critiche chiedono ogni volta.",
       "approve": "Consenti",
-      "deny": "Rifiuta"
+      "deny": "Rifiuta",
+      "handover": {
+        "title": "Il tuo assistente ha bisogno di te nel browser",
+        "open": "Apri la vista dal vivo",
+        "hint": "Prendi il controllo, fai quanto richiesto, poi rispondi.",
+        "done": "Fatto, continua",
+        "stop": "Interrompi"
+      }
     },
     "fallback": "{from} non ha risposto; passato a {to} ({provider}).",
     "light": "Richiesta semplice: ha risposto il modello leggero {model}.",
@@ -606,6 +613,9 @@
       "person": "Apri la scheda",
       "file": "Apri il file",
       "app": "Apri l'app"
+    },
+    "live": {
+      "open": "Guarda il browser"
     }
   },
   "memory": {
@@ -2834,5 +2844,22 @@
       "machine": "Questo server: {memory} GB di memoria, {threads} thread del processore.",
       "cost": "Aggiungere un fornitore ne elenca solo i modelli, senza alcun costo. Nulla viene addebitato finché il tuo assistente non usa un modello a pagamento."
     }
+  },
+  "live": {
+    "title": "Vista dal vivo",
+    "asked": "Il tuo assistente ti chiede: {reason}",
+    "untitled": "Pagina senza titolo",
+    "take": "Prendi il controllo",
+    "giveBack": "Restituisci il controllo",
+    "agent": "Il tuo assistente sta guidando. Prendi il controllo per cliccare o scrivere tu; aspetterà finché non glielo restituisci.",
+    "yours": "Hai il controllo; il tuo assistente aspetta. Torna a lui alle {time} se non fai nulla.",
+    "ended": "Il browser è chiuso.",
+    "waiting": "In attesa della prima immagine della pagina…",
+    "surface": "Pagina web: clicca sull’immagine, scrivi con la tastiera",
+    "picture": "Immagine della pagina «{title}»",
+    "type": "Scrivi nella pagina",
+    "typeHint": "Va nel campo selezionato sulla pagina. Nascosto mentre scrivi.",
+    "send": "Invia",
+    "privacy": "Ciò che scrivi va solo alla pagina e non viene salvato. Le password restano nascoste al tuo assistente."
   }
 }

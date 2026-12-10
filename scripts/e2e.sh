@@ -14,12 +14,14 @@ IDP_PORT=18090
 TELEGRAM_PORT=18091
 MCP_OAUTH_PORT=18092
 SANDBOX_PORT=18093
+SITE_PORT=18094
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
 telegram_pid=""
 mcp_oauth_pid=""
 sandbox_pid=""
+site_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -29,7 +31,9 @@ cleanup() {
   [ -n "$idp_pid" ] && kill "$idp_pid" 2>/dev/null || true
   [ -n "$telegram_pid" ] && kill "$telegram_pid" 2>/dev/null || true
   [ -n "$mcp_oauth_pid" ] && kill "$mcp_oauth_pid" 2>/dev/null || true
-  [ -n "$sandbox_pid" ] && kill "$sandbox_pid" 2>/dev/null || true
+  # The controller closes its sessions (containers) as it stops: wait for it.
+  [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
+  [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -37,7 +41,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -98,11 +102,21 @@ if [ -n "$HOST_CARGO" ]; then
   SANDBOX_IMAGE="${BRAGNAN_TEST_SANDBOX_IMAGE:-bragnan-sandbox-runtime:dev}"
   docker image inspect "$SANDBOX_IMAGE" >/dev/null 2>&1 ||
     docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t "$SANDBOX_IMAGE" . >"$LOG_DIR/sandbox-image.log" 2>&1
+  # The browser story (BR-001/BR-002): Chromium in the sandbox reaches a test-only site
+  # (apps/web/e2e/fake-site.mjs) on this machine through the egress proxy, run on the host here.
+  BROWSER_IMAGE="${BRAGNAN_TEST_BROWSER_IMAGE:-bragnan-sandbox-browser:dev}"
+  docker image inspect "$BROWSER_IMAGE" >/dev/null 2>&1 ||
+    docker build -q -f deploy/docker/sandbox-browser.Dockerfile -t "$BROWSER_IMAGE" . >"$LOG_DIR/browser-image.log" 2>&1
+  PORT=$SITE_PORT node apps/web/e2e/fake-site.mjs >"$LOG_DIR/site.log" 2>&1 &
+  site_pid=$!
   BRAGNAN_SANDBOX_TOKEN="$(head -c 32 /dev/urandom | base64 | tr -d '/+=')"
   BRAGNAN_SANDBOX_TOKEN="$BRAGNAN_SANDBOX_TOKEN" BRAGNAN_SANDBOX_IMAGE="$SANDBOX_IMAGE" \
+    BRAGNAN_SANDBOX_BROWSER_IMAGE="$BROWSER_IMAGE" BRAGNAN_SANDBOX_EGRESS_PRIVATE="localhost:$SITE_PORT" \
+    BRAGNAN_SANDBOX_PROXY_ON_HOST=true \
     BRAGNAN_SANDBOX_BIND="127.0.0.1:$SANDBOX_PORT" target/debug/bragnan-sandbox >"$LOG_DIR/sandbox.log" 2>&1 &
   sandbox_pid=$!
-  export BRAGNAN_SANDBOX_URL="http://127.0.0.1:$SANDBOX_PORT" BRAGNAN_SANDBOX_TOKEN
+  export BRAGNAN_SANDBOX_URL="http://127.0.0.1:$SANDBOX_PORT" BRAGNAN_SANDBOX_TOKEN \
+    BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true
   SANDBOX=1
   # Run the binaries directly so the cleanup stops the real processes.
   target/debug/bragnan-api >"$LOG_DIR/api.log" 2>&1 &
@@ -128,7 +142,7 @@ web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

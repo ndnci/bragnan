@@ -40,9 +40,12 @@ const TOKEN_FORBIDDEN: &[&str] = &[
 
 fn token_allowed(path: &str, method: &Method, access: api_tokens::Access) -> Result<(), ApiError> {
     let path = path.strip_prefix("/api/v1").unwrap_or(path);
-    let forbidden = TOKEN_FORBIDDEN
-        .iter()
-        .any(|p| path == p.trim_end_matches('/') || path.starts_with(p));
+    // The live view of a run's browser shows and drives pages a person may be signed in to.
+    let live_browser = path.starts_with("/runs/") && path.split('/').nth(3) == Some("browser");
+    let forbidden = live_browser
+        || TOKEN_FORBIDDEN
+            .iter()
+            .any(|p| path == p.trim_end_matches('/') || path.starts_with(p));
     if forbidden {
         return Err(Error::new(ErrorKind::Forbidden, "API tokens cannot be used here.").into());
     }

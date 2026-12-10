@@ -527,6 +527,7 @@ dependencies = [
  "bragnan-mail",
  "bragnan-mcp",
  "bragnan-memory",
+ "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
  "bragnan-providers",

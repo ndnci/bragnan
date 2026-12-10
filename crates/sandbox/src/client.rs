@@ -158,14 +158,19 @@ impl SandboxClient {
                 Duration::from_secs(90),
             )
             .await?;
-        let id = v["id"]
-            .as_str()
-            .filter(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_hexdigit()))
-            .ok_or_else(Self::unavailable)?;
-        Ok(SandboxSession {
-            client: self.clone(),
-            id: id.to_owned(),
-        })
+        let id = v["id"].as_str().unwrap_or_default();
+        self.session(id).ok_or_else(Self::unavailable)
+    }
+
+    /// A session started earlier (by this process or another), by its controller ID; `None` when
+    /// the ID is not one the controller gives. Whether it still runs shows on the first exchange.
+    pub fn session(&self, id: &str) -> Option<SandboxSession> {
+        (!id.is_empty() && id.len() <= 64 && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))).then(
+            || SandboxSession {
+                client: self.clone(),
+                id: id.to_owned(),
+            },
+        )
     }
 }
 
@@ -204,6 +209,11 @@ pub struct SandboxSession {
 }
 
 impl SandboxSession {
+    /// The controller's ID of the session, to find it again with [`SandboxClient::session`].
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
     /// Sends a message; with `expect`, waits up to `wait` for the answer to that request ID.
     pub async fn exchange(
         &self,

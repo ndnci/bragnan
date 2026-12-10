@@ -557,7 +557,14 @@
       "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "approve": "Autoriser",
-      "deny": "Refuser"
+      "deny": "Refuser",
+      "handover": {
+        "title": "Votre assistant a besoin de vous dans le navigateur",
+        "open": "Ouvrir la vue en direct",
+        "hint": "Prenez la main, faites ce qui est demandé, puis répondez.",
+        "done": "C’est fait, continuer",
+        "stop": "Arrêter"
+      }
     },
     "fallback": "{from} n’a pas répondu ; passage à {to} ({provider}).",
     "light": "Demande simple : réponse du modèle léger {model}.",
@@ -606,6 +613,9 @@
       "person": "Ouvrir la fiche",
       "file": "Ouvrir le fichier",
       "app": "Ouvrir l'application"
+    },
+    "live": {
+      "open": "Voir le navigateur"
     }
   },
   "memory": {
@@ -2834,5 +2844,22 @@
       "machine": "Ce serveur : {memory} Go de mémoire, {threads} fils d'exécution.",
       "cost": "Ajouter un fournisseur liste seulement ses modèles, sans aucun coût. Rien n'est facturé tant que votre assistant n'utilise pas un modèle payant."
     }
+  },
+  "live": {
+    "title": "Vue en direct",
+    "asked": "Votre assistant vous demande : {reason}",
+    "untitled": "Page sans titre",
+    "take": "Prendre la main",
+    "giveBack": "Rendre la main",
+    "agent": "Votre assistant pilote. Prenez la main pour cliquer ou taper vous-même ; il attend que vous la lui rendiez.",
+    "yours": "Vous avez la main ; votre assistant attend. Elle lui revient à {time} si vous ne faites rien.",
+    "ended": "Le navigateur est fermé.",
+    "waiting": "En attente de la première image de la page…",
+    "surface": "Page web : cliquez sur l’image, tapez au clavier",
+    "picture": "Image de la page « {title} »",
+    "type": "Taper dans la page",
+    "typeHint": "Va dans le champ sélectionné sur la page. Masqué pendant la saisie.",
+    "send": "Envoyer",
+    "privacy": "Ce que vous tapez va seulement à la page et n’est pas enregistré. Les mots de passe restent cachés à votre assistant."
   }
 }

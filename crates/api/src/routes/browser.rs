@@ -1,0 +1,350 @@
+//! The live view of a run's browser (BR-002, ADR-0029): pictures of the page as Server-Sent
+//! Events, and the person's own clicks and keys while they hold control. The browser runs in the
+//! code sandbox (ADR-0028); this process talks to the same controller session as the worker that
+//! drives it, found in `browser_sessions` (owner only, by RLS).
+//!
+//! Nothing the person types is logged, stored or sent anywhere but to the page; taking and giving
+//! back control is audited. API tokens cannot use these routes (see `auth::token_allowed`).
+
+use std::convert::Infallible;
+use std::time::Duration;
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::{HeaderName, header},
+    response::{
+        IntoResponse,
+        sse::{Event, KeepAlive, Sse},
+    },
+};
+use bragnan_agent::browser_sessions::{self as sessions, BrowserSession, Control, DriverError};
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, Scope, audit, db_err};
+use bragnan_identity::session::AuthContext;
+use bragnan_sandbox::client::SandboxSession;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use time::OffsetDateTime;
+use time::format_description::well_known::Rfc3339;
+use utoipa::ToSchema;
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+/// How often the stream asks the driver for a newer picture.
+const FRAME_EVERY: Duration = Duration::from_millis(250);
+/// How often the stream rereads who has control (and whether the browser is still there).
+const STATE_EVERY: Duration = Duration::from_secs(1);
+/// Watching keeps the browser counted as in use this often.
+const WATCH_TOUCH: Duration = Duration::from_secs(60);
+
+#[derive(Serialize, ToSchema)]
+pub struct BrowserStateDto {
+    /// Whether the run has a browser open.
+    pub open: bool,
+    /// `agent` or `person` (who drives the page); absent without a browser.
+    pub control: Option<String>,
+    /// When the person's control lapses unless they act (RFC 3339).
+    #[schema(format = DateTime)]
+    pub control_until: Option<String>,
+}
+
+fn state_of(row: Option<&BrowserSession>) -> BrowserStateDto {
+    let now = OffsetDateTime::now_utc();
+    match row {
+        None => BrowserStateDto {
+            open: false,
+            control: None,
+            control_until: None,
+        },
+        Some(r) => {
+            let control = r.control(now);
+            BrowserStateDto {
+                open: true,
+                control: Some(control.as_str().into()),
+                control_until: (control == Control::Person)
+                    .then(|| r.control_until.and_then(|t| t.format(&Rfc3339).ok()))
+                    .flatten(),
+            }
+        }
+    }
+}
+
+async fn row(state: &AppState, scope: Scope, id: Uuid) -> Result<Option<BrowserSession>, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    // Authorize first (RLS): unknown and foreign runs are both 404.
+    bragnan_agent::runs::get(&mut tx, id).await?;
+    sessions::get(&mut tx, id).await
+}
+
+fn no_browser() -> Error {
+    Error::new(ErrorKind::NotFound, "This request has no browser open.")
+}
+
+fn session_of(state: &AppState, row: &BrowserSession) -> Result<SandboxSession, Error> {
+    state
+        .sandbox
+        .as_ref()
+        .filter(|c| c.browser())
+        .and_then(|c| c.session(&row.session_id))
+        .ok_or_else(no_browser)
+}
+
+async fn forget(state: &AppState, scope: Scope, id: Uuid) {
+    if let Ok(mut tx) = state.db.scoped(scope).await
+        && sessions::remove(&mut tx, id).await.is_ok()
+    {
+        let _ = tx.commit().await;
+    }
+}
+
+/// Whether the run has a browser, and who drives it.
+#[utoipa::path(get, operation_id = "getRunBrowser", path = "/api/v1/runs/{id}/browser", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = BrowserStateDto), (status = 404, body = Problem)))]
+pub async fn get(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<BrowserStateDto>> {
+    let r = row(&state, ctx.scope(), id).await?;
+    Ok(Json(state_of(r.as_ref())))
+}
+
+#[derive(Serialize)]
+struct FrameDto {
+    seq: u64,
+    /// `image/jpeg`.
+    #[serde(rename = "type")]
+    kind: String,
+    /// Base64.
+    data: String,
+    width: u64,
+    height: u64,
+    url: String,
+    title: String,
+}
+
+/// Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
+/// and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
+/// `end` when the browser is gone.
+#[utoipa::path(get, operation_id = "streamRunBrowser", path = "/api/v1/runs/{id}/browser/frames", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, description = "text/event-stream of pictures of the page", content_type = "text/event-stream"),
+              (status = 404, body = Problem)))]
+pub async fn frames(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    let scope = ctx.scope();
+    let first = row(&state, scope, id).await?.ok_or_else(no_browser)?;
+    let mut session = session_of(&state, &first)?;
+    let stream = async_stream::stream! {
+        let mut seq: i64 = -1;
+        let mut current = first;
+        let mut last_state = tokio::time::Instant::now();
+        let mut last_touch = tokio::time::Instant::now();
+        if let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current))) {
+            yield Ok::<Event, Infallible>(ev);
+        }
+        loop {
+            if last_state.elapsed() >= STATE_EVERY {
+                last_state = tokio::time::Instant::now();
+                match row(&state, scope, id).await {
+                    Ok(Some(r)) => {
+                        if r.session_id != current.session_id {
+                            // The agent opened the browser again: follow the new one.
+                            match session_of(&state, &r) {
+                                Ok(s) => session = s,
+                                Err(_) => break,
+                            }
+                            seq = -1;
+                        }
+                        let changed = r.session_id != current.session_id
+                            || r.control(OffsetDateTime::now_utc()) != current.control(OffsetDateTime::now_utc())
+                            || r.control_until != current.control_until;
+                        current = r;
+                        if changed && let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current))) {
+                            yield Ok(ev);
+                        }
+                    }
+                    Ok(None) | Err(_) => break,
+                }
+                if last_touch.elapsed() >= WATCH_TOUCH {
+                    last_touch = tokio::time::Instant::now();
+                    if let Ok(mut tx) = state.db.scoped(scope).await
+                        && sessions::touch(&mut tx, id).await.is_ok()
+                    {
+                        let _ = tx.commit().await;
+                    }
+                }
+            }
+            match sessions::command(&session, "frame", json!({ "after": seq }), Duration::from_secs(5)).await {
+                Ok(v) => {
+                    if v["changed"].as_bool() == Some(true) {
+                        seq = v["seq"].as_i64().unwrap_or(seq);
+                        let f = FrameDto {
+                            seq: v["seq"].as_u64().unwrap_or_default(),
+                            kind: v["type"].as_str().unwrap_or("image/jpeg").into(),
+                            data: v["data"].as_str().unwrap_or_default().into(),
+                            width: v["width"].as_u64().unwrap_or_default(),
+                            height: v["height"].as_u64().unwrap_or_default(),
+                            url: v["url"].as_str().unwrap_or_default().into(),
+                            title: v["title"].as_str().unwrap_or_default().into(),
+                        };
+                        if let Ok(ev) = Event::default().event("frame").json_data(&f) {
+                            yield Ok(ev);
+                        }
+                    }
+                }
+                Err(DriverError::Gone) => {
+                    forget(&state, scope, id).await;
+                    break;
+                }
+                // Busy with a long action, or no page yet: try again.
+                Err(_) => {}
+            }
+            tokio::time::sleep(FRAME_EVERY).await;
+        }
+        yield Ok(Event::default().event("end").data("{}"));
+    };
+    Ok((
+        [
+            (header::CACHE_CONTROL, "no-store, no-transform"),
+            (HeaderName::from_static("x-accel-buffering"), "no"),
+        ],
+        Sse::new(stream).keep_alive(KeepAlive::new().interval(Duration::from_secs(15))),
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct ControlRequest {
+    /// `true` to take over the page, `false` to give it back to the agent.
+    pub take: bool,
+}
+
+async fn record(state: &AppState, ctx: &AuthContext, id: Uuid, action: &str) -> Result<(), Error> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            target_type: Some("run"),
+            target_id: Some(id.to_string()),
+            metadata: json!({}),
+            ..AuditEntry::new(action, "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Takes over the page (the agent cannot act on it until it is given back or the lock lapses, ten
+/// minutes after the last input) or gives it back.
+#[utoipa::path(post, operation_id = "controlRunBrowser", path = "/api/v1/runs/{id}/browser/control", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = ControlRequest,
+    responses((status = 200, body = BrowserStateDto), (status = 404, body = Problem)))]
+pub async fn control(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<ControlRequest>,
+) -> ApiResult<Json<BrowserStateDto>> {
+    row(&state, ctx.scope(), id).await?.ok_or_else(no_browser)?;
+    let to = if req.take { Control::Person } else { Control::Agent };
+    let updated = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let r = sessions::set_control(&mut tx, id, to).await?;
+        tx.commit().await.map_err(db_err)?;
+        r.ok_or_else(no_browser)?
+    };
+    record(
+        &state,
+        &ctx,
+        id,
+        if req.take {
+            "browser.control.taken"
+        } else {
+            "browser.control.returned"
+        },
+    )
+    .await?;
+    Ok(Json(state_of(Some(&updated))))
+}
+
+/// What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
+/// the picture (CSS pixels of the page's viewport).
+#[derive(Deserialize, ToSchema)]
+pub struct BrowserInput {
+    /// `click`, `move`, `wheel`, `key` or `text`.
+    pub kind: String,
+    pub x: Option<f64>,
+    pub y: Option<f64>,
+    /// 2 for a double click.
+    pub count: Option<u8>,
+    /// Scroll distance in pixels (wheel).
+    pub delta: Option<f64>,
+    /// A key name such as `Enter`, `Tab` or `Control+A`.
+    #[schema(max_length = 40)]
+    pub key: Option<String>,
+    /// Text typed as is (at most 1000 characters).
+    #[schema(max_length = 1000)]
+    pub text: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct BrowserInputResult {
+    pub url: String,
+    pub title: String,
+}
+
+/// Sends the person's input to the page; only while they hold control (which it extends).
+#[utoipa::path(post, operation_id = "inputRunBrowser", path = "/api/v1/runs/{id}/browser/input", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = BrowserInput,
+    responses((status = 200, body = BrowserInputResult), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn input(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<BrowserInput>,
+) -> ApiResult<Json<BrowserInputResult>> {
+    let scope = ctx.scope();
+    let current = row(&state, scope, id).await?.ok_or_else(no_browser)?;
+    if current.control(OffsetDateTime::now_utc()) != Control::Person {
+        return Err(Error::new(ErrorKind::Conflict, "Take control of the page first.").into());
+    }
+    let session = session_of(&state, &current)?;
+    {
+        let mut tx = state.db.scoped(scope).await?;
+        sessions::set_control(&mut tx, id, Control::Person).await?;
+        tx.commit().await.map_err(db_err)?;
+    }
+    let params = json!({
+        "kind": req.kind, "x": req.x, "y": req.y, "count": req.count, "delta": req.delta,
+        "key": req.key, "text": req.text,
+    });
+    match sessions::command(&session, "input", params, Duration::from_secs(20)).await {
+        Ok(v) => Ok(Json(BrowserInputResult {
+            url: v["url"].as_str().unwrap_or_default().into(),
+            title: v["title"].as_str().unwrap_or_default().into(),
+        })),
+        Err(DriverError::Gone) => {
+            forget(&state, scope, id).await;
+            Err(no_browser().into())
+        }
+        Err(DriverError::Refused { message, reason }) if reason.starts_with("invalid") => {
+            Err(Error::new(ErrorKind::Validation, message).into())
+        }
+        Err(DriverError::Refused { message, .. }) => Err(Error::new(ErrorKind::Unavailable, message).into()),
+        Err(DriverError::Timeout) => {
+            Err(Error::new(ErrorKind::Unavailable, "The page did not answer in time.").into())
+        }
+        Err(DriverError::Unavailable(e)) => Err(e.into()),
+    }
+}

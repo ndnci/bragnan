@@ -132,3 +132,46 @@ export function fileName(name) {
     .slice(0, 200);
   return clean.length > 0 && clean !== "." && clean !== ".." ? clean : "download";
 }
+
+/**
+ * A live-view input (BR-002): a click, a move or a wheel turn at viewport coordinates, a key, or
+ * text typed as is.
+ * @param {Record<string, unknown>} p
+ * @returns {{ kind: "click", x: number, y: number, count: number } | { kind: "move", x: number, y: number } | { kind: "wheel", x: number, y: number, delta: number } | { kind: "key", key: string } | { kind: "text", text: string }}
+ */
+export function checkInput(p) {
+  const at = () => {
+    const x = p.x;
+    const y = p.y;
+    if (typeof x !== "number" || typeof y !== "number" || !(x >= 0 && x <= 4096 && y >= 0 && y <= 4096)) {
+      throw refusal("x and y are viewport coordinates.", "invalid_input");
+    }
+    return { x, y };
+  };
+  switch (p.kind) {
+    case "click": {
+      const count = p.count === 2 ? 2 : 1;
+      return { kind: "click", ...at(), count };
+    }
+    case "move":
+      return { kind: "move", ...at() };
+    case "wheel": {
+      const delta = p.delta;
+      if (typeof delta !== "number" || !(Math.abs(delta) <= 5000)) {
+        throw refusal("delta is a scroll distance in pixels.", "invalid_input");
+      }
+      return { kind: "wheel", ...at(), delta };
+    }
+    case "key":
+      return { kind: "key", key: checkKey(p.key) };
+    case "text": {
+      const text = p.text;
+      if (typeof text !== "string" || text.length === 0 || text.length > 1000) {
+        throw refusal("text has 1 to 1000 characters.", "invalid_input");
+      }
+      return { kind: "text", text };
+    }
+    default:
+      throw refusal("kind is click, move, wheel, key or text.", "invalid_input");
+  }
+}

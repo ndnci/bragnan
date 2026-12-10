@@ -2100,6 +2100,59 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("browser: the assistant opens a page and hands it over; the person signs in from the live view", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  const site = `http://localhost:${process.env.SITE_PORT}/`;
+  await send(
+    `Sign me in at the bank [[tool:browser_open {"url":"${site}"}]] [[tool:browser_handover {"reason":"Sign in to your bank"}]]`,
+  );
+  // Opening a page sends a request out: asked first.
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Allow: Open a web page?", { timeout: 60_000 });
+  await card.getByRole("button", { name: "Allow" }).click();
+  // Then the assistant hands the browser over; the answer is the person's "done".
+  await expect(card).toContainText("Your assistant needs you in the browser", { timeout: 90_000 });
+  await expect(card).toContainText("Sign in to your bank");
+  await expect(card).toContainText("Critical actions ask every time.");
+  await card.getByRole("button", { name: "Open the live view" }).click();
+
+  const live = page.getByRole("dialog", { name: "Live view" });
+  await expect(live.getByTestId("live-reason")).toContainText("Sign in to your bank");
+  const shot = live.getByRole("img", { name: "Picture of the page “Test bank”" });
+  await expect(shot).toBeVisible({ timeout: 30_000 });
+  await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
+  await live.getByRole("button", { name: "Take control" }).click();
+  await expect(live.getByTestId("live-status")).toContainText("You are in control");
+  await expect(live.getByLabel("Type into the page")).toHaveAttribute("type", "password");
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+  // The person clicks on the page's picture: the click lands on the page.
+  const box = (await shot.boundingBox())!;
+  await shot.click({ position: { x: (box.width * 200) / 1280, y: (box.height * 460) / 800 } });
+  await expect(live.getByRole("img", { name: "Picture of the page “Signed in”" })).toBeVisible({
+    timeout: 15_000,
+  });
+  await page.screenshot({ path: "e2e/.results/browser-live.png" });
+  await live.getByRole("button", { name: "Close" }).click();
+  await expect(live).toHaveCount(0);
+
+  // Done: the assistant gets the page back as the person left it.
+  await card.getByRole("button", { name: "Done, continue" }).click();
+  await expect(page.getByTestId("run-steps")).toContainText(
+    "The person took over the browser on localhost.",
+    {
+      timeout: 60_000,
+    },
+  );
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/Welcome back/).first()).toBeVisible();
+  // The live view stays at hand while the browser is open.
+  await page.getByRole("button", { name: "Watch the browser" }).click();
+  await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
+  await page.keyboard.press("Escape");
+  await expect(live).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
