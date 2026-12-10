@@ -399,6 +399,10 @@ pub fn router(state: AppState) -> Router {
             "/notifications/devices/{id}",
             delete(routes::notifications::delete_device),
         )
+        .route(
+            "/notifications/phone",
+            post(routes::notifications::register_phone).delete(routes::notifications::forget_phone),
+        )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
         .route(

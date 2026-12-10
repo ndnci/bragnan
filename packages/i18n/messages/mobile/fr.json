@@ -1,0 +1,135 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "error": "Une erreur s’est produite.",
+    "offline": "Impossible de joindre {host}. Vérifiez votre connexion.",
+    "done": "Terminé"
+  },
+  "connect": {
+    "title": "Appairer ce téléphone",
+    "intro": "Bragnan se connecte directement à votre propre instance, sans compte ailleurs. Dans Bragnan sur votre ordinateur, ouvrez Réglages, Appareils, Appairer un appareil, puis scannez le code.",
+    "scan": "Scanner le code",
+    "scanning": "Visez le code avec l’appareil photo",
+    "paste": "Coller un lien d’appairage",
+    "pasteLabel": "Lien d’appairage",
+    "manual": "Saisir l’adresse et le code",
+    "url": "Adresse de l’instance",
+    "code": "Code d’appairage",
+    "check": "Vérifier l’instance",
+    "deviceName": "Nom de ce téléphone",
+    "fingerprintTitle": "Comparez la clé de l’instance",
+    "fingerprintBody": "Elle doit être identique à celle que votre instance affiche à côté du code. Sinon, quelqu’un d’autre répond : n’allez pas plus loin.",
+    "confirm": "Elle est identique, appairer",
+    "pairing": "Appairage…",
+    "cameraDenied": "Autorisez l’appareil photo pour scanner le code, ou collez plutôt le lien.",
+    "errors": {
+      "invalid_link": "Ce n’est pas un lien d’appairage Bragnan.",
+      "insecure_url": "L’adresse doit commencer par https://.",
+      "unreachable": "L’instance ne répond pas. Vérifiez l’adresse et votre connexion.",
+      "not_bragnan": "Cette adresse ne répond pas comme une instance Bragnan.",
+      "wrong_instance": "Le serveur ne peut pas prouver qu’il est l’instance qui a créé ce code. Rien ne lui a été envoyé.",
+      "code_refused": "Le code a été refusé : il a peut-être expiré ou déjà servi. Créez-en un nouveau.",
+      "rate_limited": "Trop de tentatives. Patientez un peu, puis réessayez."
+    }
+  },
+  "tabs": {
+    "chat": "Assistant",
+    "inbox": "Boîte de réception",
+    "tasks": "Tâches",
+    "files": "Fichiers",
+    "more": "Plus"
+  },
+  "chat": {
+    "placeholder": "Demandez ce que vous voulez, ou dites-moi quoi faire…",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "newTopic": "Nouveau sujet",
+    "hello": "À quoi pensez-vous, {name} ?",
+    "working": "En cours…",
+    "waiting": "En attente de votre réponse",
+    "failed": "Cela n’a pas fonctionné : {error}",
+    "cancelled": "Arrêté.",
+    "talk": "Maintenir pour parler",
+    "listening": "J’écoute… relâchez pour envoyer",
+    "transcribing": "Transcription de votre voix…",
+    "dictate": "Utilisez le micro de votre clavier pour dicter.",
+    "micDenied": "Autorisez le micro pour parler à votre assistant."
+  },
+  "approval": {
+    "title": "Autoriser : {title} ?",
+    "allow": "Autoriser",
+    "deny": "Refuser",
+    "always": "Toujours autoriser",
+    "critical": "Les actions critiques demandent à chaque fois.",
+    "status": {
+      "approved": "Autorisé",
+      "denied": "Refusé",
+      "expired": "Expiré",
+      "pending": "En attente"
+    }
+  },
+  "inbox": {
+    "approvals": "En attente de votre réponse",
+    "notifications": "Notifications",
+    "empty": "Rien de nouveau.",
+    "markAll": "Tout marquer comme lu"
+  },
+  "tasks": {
+    "add": "Ajouter une tâche",
+    "placeholder": "Acheter du pain",
+    "empty": "Aucune tâche à faire.",
+    "due": "Échéance {date}",
+    "complete": "Marquer {title} comme faite",
+    "reopen": "Marquer {title} comme à faire",
+    "showDone": "Afficher les tâches faites",
+    "hideDone": "Masquer les tâches faites"
+  },
+  "files": {
+    "upload": "Envoyer",
+    "uploaded": "{name} envoyé.",
+    "empty": "Aucun fichier ici.",
+    "root": "Fichiers",
+    "open": "Ouvrir {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Mémoire",
+    "search": "Chercher dans votre mémoire",
+    "empty": "Rien trouvé.",
+    "recent": "Appris récemment",
+    "forget": "Oublier",
+    "forgetTitle": "Oublier ceci ?",
+    "forgetBody": "C’est supprimé avec toutes ses versions. Votre assistant ne s’en servira plus.",
+    "forgotten": "Oublié."
+  },
+  "settings": {
+    "title": "Réglages",
+    "instances": "Instances",
+    "inUse": "Utilisée",
+    "use": "Utiliser {name}",
+    "add": "Appairer une autre instance",
+    "forget": "Oublier sur ce téléphone",
+    "forgetBody": "La session de ce téléphone sur {host} est terminée et ses jetons sont supprimés ici.",
+    "notifications": "Notifications",
+    "notify": "M’avertir sur ce téléphone",
+    "pushPrivacy": "Les notifications indiquent seulement qu’il s’est passé quelque chose. Vous les lisez dans l’app, directement depuis votre instance.",
+    "pushUnavailable": "Cette instance n’envoie pas de notifications aux téléphones. Son administrateur peut les activer.",
+    "pushNoBuild": "Cette version de l’app ne peut pas recevoir de notifications.",
+    "pushDenied": "Les notifications de Bragnan sont bloquées dans les réglages de ce téléphone.",
+    "voice": "Voix",
+    "voiceMode": {
+      "system": "La voix de ce téléphone",
+      "local": "La voix de votre instance",
+      "provider": "Un fournisseur de modèles"
+    },
+    "speakReplies": "Lire les réponses à voix haute",
+    "about": "Bragnan {version}",
+    "moved": "{host} répond maintenant à {url}. Sa clé prouve que c’est la même instance. Utiliser la nouvelle adresse ?",
+    "useAddress": "Utiliser la nouvelle adresse",
+    "untrusted": "Le serveur à {host} ne peut pas prouver qu’il est votre instance. Rien ne lui est envoyé tant qu’il ne le peut pas.",
+    "signedOut": "Ce téléphone a été déconnecté de {host}. Appairez-le de nouveau pour continuer."
+  }
+}

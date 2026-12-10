@@ -49,7 +49,17 @@ async fn serve() -> anyhow::Result<()> {
             cfg.public_url.clone(),
             cfg.push_contact.clone(),
         )
-        .with_chats(chats.clone()),
+        .with_chats(chats.clone())
+        .with_mobile(cfg.mobile_push.as_ref().map(|m| bragnan_notify::expo::ExpoPush {
+            url: m.url.clone(),
+            access_token: m.access_token.clone(),
+            // Configuration allows plain HTTP for loopback test servers only, outside production.
+            policy: if m.url.starts_with("http://") {
+                bragnan_net::Policy::AllowPrivate
+            } else {
+                bragnan_net::Policy::PublicOnly
+            },
+        })),
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
     let oauth = bragnan_oauth::Clients::from_config(&cfg);

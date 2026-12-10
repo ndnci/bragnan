@@ -1,0 +1,82 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Stack, useRouter } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import * as Notifications from "expo-notifications";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { useTranslations } from "use-intl";
+import { unwrap } from "@bragnan/sdk";
+import { AppProvider, useApp } from "@/state";
+import { I18n } from "@/i18n";
+import { useTheme } from "@/ui/theme";
+
+// Notifications that arrive while the app is open are shown too; they carry no content anyway.
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
+
+export default function Root() {
+  const [qc] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 15_000 } } }),
+  );
+  return (
+    <QueryClientProvider client={qc}>
+      <AppProvider>
+        <Localized>
+          <Navigation />
+        </Localized>
+      </AppProvider>
+    </QueryClientProvider>
+  );
+}
+
+/** The person's language on the instance, once known. */
+function Localized({ children }: { children: ReactNode }) {
+  const { api, instance } = useApp();
+  const me = useQuery({
+    queryKey: ["me", instance?.id],
+    queryFn: () => unwrap(api!.GET("/api/v1/me")),
+    enabled: !!api,
+  });
+  return <I18n locale={me.data?.user.locale}>{children}</I18n>;
+}
+
+function Navigation() {
+  const t = useTranslations();
+  const theme = useTheme();
+  const router = useRouter();
+  const { instances, use } = useApp();
+
+  // Opening a notification: switch to its instance and show the inbox.
+  useEffect(() => {
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      const id = (r.notification.request.content.data as { instance?: unknown } | undefined)?.instance;
+      const target = instances.find((i) => i.id === id);
+      void (target ? use(target.id) : Promise.resolve()).then(() => router.push("/inbox"));
+    });
+    return () => sub.remove();
+  }, [instances, use, router]);
+
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: theme.surface },
+          headerTintColor: theme.text,
+          contentStyle: { backgroundColor: theme.bg },
+        }}
+      >
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
+        <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
+        <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+      </Stack>
+    </>
+  );
+}

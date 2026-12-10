@@ -29,6 +29,8 @@ pub struct ChannelAvailability {
     pub push: bool,
     /// The instance has a Telegram bot or a WhatsApp number (the person may not have linked one).
     pub chat: bool,
+    /// Paired phones can get content-free pushes through Expo (`BRAGNAN_MOBILE_PUSH=expo`).
+    pub mobile_push: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -55,6 +57,7 @@ pub async fn get_settings(
             email: state.cfg.smtp.is_some(),
             push: true,
             chat: state.chats.any(),
+            mobile_push: state.cfg.mobile_push.is_some(),
         },
         push_public_key: B64.encode(key),
     }))
@@ -152,6 +155,52 @@ pub async fn forget_device(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     settings::unsubscribe(&mut tx, None, Some(req.endpoint.trim())).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct PhoneRegister {
+    /// The Expo push token, `ExponentPushToken[…]`.
+    pub token: String,
+    /// `ios` or `android`.
+    pub platform: String,
+    /// A name for this phone, e.g. "Ada's phone".
+    pub label: Option<String>,
+}
+
+/// The paired phone calling (its mobile device session) asks for content-free pushes. Refused for
+/// other sessions, and when the instance has no mobile push.
+#[utoipa::path(post, operation_id = "registerPhone", path = "/api/v1/notifications/phone", tag = "notifications",
+    request_body = PhoneRegister,
+    responses((status = 201, body = PushSubscribed), (status = 403, body = Problem), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn register_phone(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<PhoneRegister>,
+) -> ApiResult<(StatusCode, Json<PushSubscribed>)> {
+    if state.cfg.mobile_push.is_none() {
+        return Err(Error::not_found().into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let id = settings::register_phone(
+        &mut tx,
+        ctx.session_id,
+        &req.token,
+        req.platform.trim(),
+        req.label.as_deref(),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(PushSubscribed { id })))
+}
+
+/// The paired phone calling stops its pushes (turned off in the app, or before signing out).
+#[utoipa::path(delete, operation_id = "forgetPhone", path = "/api/v1/notifications/phone", tag = "notifications",
+    responses((status = 204)))]
+pub async fn forget_phone(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    settings::forget_phone(&mut tx, ctx.session_id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }

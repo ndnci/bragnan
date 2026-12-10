@@ -1,0 +1,135 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "save": "Save",
+    "back": "Back",
+    "error": "Something went wrong.",
+    "offline": "Cannot reach {host}. Check your connection.",
+    "done": "Done"
+  },
+  "connect": {
+    "title": "Pair this phone",
+    "intro": "Bragnan connects directly to your own instance, with no account elsewhere. In Bragnan on your computer, open Settings, Devices, Pair a device, then scan the code.",
+    "scan": "Scan the code",
+    "scanning": "Point the camera at the code",
+    "paste": "Paste a pairing link",
+    "pasteLabel": "Pairing link",
+    "manual": "Type the address and code",
+    "url": "Instance address",
+    "code": "Pairing code",
+    "check": "Check the instance",
+    "deviceName": "Name of this phone",
+    "fingerprintTitle": "Compare the instance key",
+    "fingerprintBody": "It must match the key your instance shows next to the code. If it does not, someone else is answering: do not continue.",
+    "confirm": "It matches, pair",
+    "pairing": "Pairing…",
+    "cameraDenied": "Allow the camera to scan the code, or paste the link instead.",
+    "errors": {
+      "invalid_link": "This is not a Bragnan pairing link.",
+      "insecure_url": "The address must start with https://.",
+      "unreachable": "The instance does not answer. Check the address and your connection.",
+      "not_bragnan": "This address does not answer as a Bragnan instance.",
+      "wrong_instance": "The server cannot prove it is the instance that made this code. Nothing was sent to it.",
+      "code_refused": "The code was refused: it may have expired or been used. Make a new one.",
+      "rate_limited": "Too many attempts. Wait a little, then try again."
+    }
+  },
+  "tabs": {
+    "chat": "Assistant",
+    "inbox": "Inbox",
+    "tasks": "Tasks",
+    "files": "Files",
+    "more": "More"
+  },
+  "chat": {
+    "placeholder": "Ask anything, or tell me what to do…",
+    "send": "Send",
+    "stop": "Stop",
+    "newTopic": "New topic",
+    "hello": "What’s on your mind, {name}?",
+    "working": "Working…",
+    "waiting": "Waiting for your answer",
+    "failed": "It did not work: {error}",
+    "cancelled": "Stopped.",
+    "talk": "Hold to talk",
+    "listening": "Listening… release to send",
+    "transcribing": "Turning your voice into text…",
+    "dictate": "Use your keyboard’s microphone to dictate.",
+    "micDenied": "Allow the microphone to talk to your assistant."
+  },
+  "approval": {
+    "title": "Allow: {title}?",
+    "allow": "Allow",
+    "deny": "Deny",
+    "always": "Always allow",
+    "critical": "Critical actions ask every time.",
+    "status": {
+      "approved": "Allowed",
+      "denied": "Denied",
+      "expired": "Expired",
+      "pending": "Waiting"
+    }
+  },
+  "inbox": {
+    "approvals": "Waiting for your answer",
+    "notifications": "Notifications",
+    "empty": "Nothing new.",
+    "markAll": "Mark all as read"
+  },
+  "tasks": {
+    "add": "Add a task",
+    "placeholder": "Buy bread",
+    "empty": "No task to do.",
+    "due": "Due {date}",
+    "complete": "Mark {title} as done",
+    "reopen": "Mark {title} as not done",
+    "showDone": "Show done tasks",
+    "hideDone": "Hide done tasks"
+  },
+  "files": {
+    "upload": "Upload",
+    "uploaded": "{name} uploaded.",
+    "empty": "No files here.",
+    "root": "Files",
+    "open": "Open {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Memory",
+    "search": "Search your memory",
+    "empty": "Nothing found.",
+    "recent": "Recently learned",
+    "forget": "Forget",
+    "forgetTitle": "Forget this?",
+    "forgetBody": "It is deleted with all its versions. Your assistant will not use it again.",
+    "forgotten": "Forgotten."
+  },
+  "settings": {
+    "title": "Settings",
+    "instances": "Instances",
+    "inUse": "In use",
+    "use": "Use {name}",
+    "add": "Pair another instance",
+    "forget": "Forget on this phone",
+    "forgetBody": "This phone’s session on {host} is ended and its tokens are deleted here.",
+    "notifications": "Notifications",
+    "notify": "Notify me on this phone",
+    "pushPrivacy": "Notifications only say that something happened. You read them in the app, straight from your instance.",
+    "pushUnavailable": "This instance does not send notifications to phones. Its administrator can turn them on.",
+    "pushNoBuild": "This build of the app cannot receive notifications.",
+    "pushDenied": "Notifications are blocked for Bragnan in this phone’s settings.",
+    "voice": "Voice",
+    "voiceMode": {
+      "system": "This phone’s speech",
+      "local": "Your instance’s voice",
+      "provider": "A model provider"
+    },
+    "speakReplies": "Read answers aloud",
+    "about": "Bragnan {version}",
+    "moved": "{host} now answers at {url}. Its key proves it is the same instance. Use the new address?",
+    "useAddress": "Use the new address",
+    "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can.",
+    "signedOut": "This phone was signed out of {host}. Pair it again to continue."
+  }
+}

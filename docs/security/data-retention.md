@@ -28,6 +28,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | OAuth connections | Until the person disconnects them, removes what uses them or is deleted | Service, account name, endpoints, scopes asked and granted, status and times; access and refresh tokens are sealed. Adding, renewal and removal are audited; tokens are revoked at the service on removal when it offers revocation. |
 | OAuth sign-ins in progress | Ten minutes; deleted by the maintenance job once finished or expired | A hash of the state, what the sign-in is for, the sealed PKCE verifier. |
 | Web Push subscriptions | Until the browser unsubscribes, the user removes the device or signs out, or the push service reports it gone | The endpoint is never shown back, only its host. |
+| Phone push tokens (`mobile_push_tokens`) | Tied to the phone's session: deleted when the phone is signed out, forgotten, revoked from Devices or its session expires, when notifications are turned off on the phone, or when Expo reports the token gone | Pushes carry no content: a generic localized line, the instance id and the notification id. The phone fetches the notification from the instance. |
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 | Automation events (`app_events`) | 7 days after being processed | Identifiers and task fields used by filters only (priority, list, assignee); no titles. |

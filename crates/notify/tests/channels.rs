@@ -569,3 +569,148 @@ async fn linked_chats_get_notifications_and_whatsapp_uses_its_template_late() {
     assert!(statuses(&db, n).await.is_empty());
     assert_eq!(calls.lock().unwrap().len(), 2);
 }
+
+type ExpoHits = Arc<Mutex<Vec<(HeaderMap, serde_json::Value)>>>;
+
+#[derive(Clone, Default)]
+struct ExpoService {
+    hits: ExpoHits,
+    answer: Arc<Mutex<serde_json::Value>>,
+}
+
+async fn expo(
+    State(s): State<ExpoService>,
+    headers: HeaderMap,
+    axum::Json(body): axum::Json<serde_json::Value>,
+) -> axum::Json<serde_json::Value> {
+    s.hits.lock().unwrap().push((headers, body));
+    axum::Json(s.answer.lock().unwrap().clone())
+}
+
+async fn session(db: &Db, scope: Scope, kind: &str) -> Uuid {
+    let id = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO sessions (id, tenant_id, user_id, token_hash, kind, expires_at)
+         VALUES ($1, $2, $3, $4, $5::session_kind, now() + interval '1 day')",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(id.as_bytes().as_slice())
+    .bind(kind)
+    .execute(db.system())
+    .await
+    .unwrap();
+    id
+}
+
+#[tokio::test]
+async fn phones_get_content_free_pushes_until_signed_out() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let mut ch = channels(Arc::new(Recorder::default()), "mailto:ops@example.test");
+    let a = user(&db, "fr").await;
+    let b = user(&db, "en").await;
+
+    let service = ExpoService::default();
+    *service.answer.lock().unwrap() = json!({"data": [{"status": "ok", "id": "t1"}]});
+    let app = Router::new()
+        .route("/push/send", post(expo))
+        .with_state(service.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    ch.mobile = Some(bragnan_notify::expo::ExpoPush {
+        url: format!("http://{addr}/push/send"),
+        access_token: Some(bragnan_core::redact::Secret::new("expo-access".into())),
+        policy: bragnan_net::Policy::AllowPrivate,
+    });
+
+    // Only a mobile device session of the caller registers, with a well-formed token.
+    let token = "ExponentPushToken[abcdefghij_KLMNOP-123]";
+    let web = session(&db, a, "web").await;
+    let phone = session(&db, a, "mobile").await;
+    let mut tx = db.scoped(a).await.unwrap();
+    let err = settings::register_phone(&mut tx, phone, "fcm:abc", "android", None)
+        .await
+        .unwrap_err();
+    assert_eq!(err.fields[0].field, "token");
+    drop(tx);
+    let mut tx = db.scoped(a).await.unwrap();
+    assert!(
+        settings::register_phone(&mut tx, web, token, "android", None)
+            .await
+            .is_err()
+    );
+    drop(tx);
+    let mut tx = db.scoped(b).await.unwrap();
+    assert!(
+        settings::register_phone(&mut tx, phone, token, "android", None)
+            .await
+            .is_err(),
+        "someone else's session"
+    );
+    drop(tx);
+    let mut tx = db.scoped(a).await.unwrap();
+    settings::register_phone(&mut tx, phone, token, "android", Some("Ada's phone"))
+        .await
+        .unwrap();
+    let devices = settings::devices(&mut tx).await.unwrap();
+    assert_eq!(devices[0].service, "Expo (android)");
+    assert_eq!(devices[0].label.as_deref(), Some("Ada's phone"));
+    tx.commit().await.unwrap();
+
+    // The push says that something happened, in the person's language, and nothing else.
+    let now = OffsetDateTime::now_utc();
+    let n = note(&db, a, "Appeler maman", Priority::High, Some("task:9")).await;
+    deliver::dispatch(pool, &ch, now).await.unwrap();
+    assert_eq!(deliver::send_due(pool, &ch, now).await.unwrap().sent, 1);
+    {
+        let hits = service.hits.lock().unwrap();
+        let (headers, body) = &hits[0];
+        assert_eq!(headers["authorization"], "Bearer expo-access");
+        let m = &body[0];
+        assert_eq!(m["to"], token);
+        assert_eq!(m["title"], "Bragnan");
+        assert_eq!(m["body"], "Vous avez une nouvelle notification.");
+        assert_eq!(m["data"]["notification"], json!(n));
+        assert_eq!(m["priority"], "high");
+        let raw = body.to_string();
+        assert!(!raw.contains("Appeler") && !raw.contains("Due today"), "{raw}");
+    }
+    assert_eq!(statuses(&db, n).await, vec![("push".into(), "sent".into(), None)]);
+
+    // The app was removed (DeviceNotRegistered): the token is forgotten.
+    *service.answer.lock().unwrap() =
+        json!({"data": [{"status": "error", "message": "x", "details": {"error": "DeviceNotRegistered"}}]});
+    let n2 = note(&db, a, "Later", Priority::Normal, None).await;
+    deliver::dispatch(pool, &ch, now).await.unwrap();
+    deliver::send_due(pool, &ch, now).await.unwrap();
+    assert_eq!(statuses(&db, n2).await[0].1, "failed");
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM mobile_push_tokens")
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+
+    // Registered again, then the device is signed out: nothing is planned for it any more.
+    let mut tx = db.scoped(a).await.unwrap();
+    settings::register_phone(&mut tx, phone, token, "android", None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    sqlx::query("UPDATE sessions SET revoked_at = now() WHERE id = $1")
+        .bind(phone)
+        .execute(pool)
+        .await
+        .unwrap();
+    let n3 = note(&db, a, "Even later", Priority::Normal, None).await;
+    deliver::dispatch(pool, &ch, now).await.unwrap();
+    assert!(statuses(&db, n3).await.is_empty());
+
+    // The phone turns its notifications off.
+    let mut tx = db.scoped(a).await.unwrap();
+    settings::forget_phone(&mut tx, phone).await.unwrap();
+    assert!(settings::devices(&mut tx).await.unwrap().is_empty());
+    tx.commit().await.unwrap();
+}

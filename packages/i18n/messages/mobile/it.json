@@ -1,0 +1,135 @@
+{
+  "common": {
+    "cancel": "Annulla",
+    "retry": "Riprova",
+    "save": "Salva",
+    "back": "Indietro",
+    "error": "Qualcosa è andato storto.",
+    "offline": "Impossibile raggiungere {host}. Controlla la connessione.",
+    "done": "Fatto"
+  },
+  "connect": {
+    "title": "Abbina questo telefono",
+    "intro": "Bragnan si collega direttamente alla tua istanza, senza account altrove. In Bragnan sul tuo computer, apri Impostazioni, Dispositivi, Associa un dispositivo, poi scansiona il codice.",
+    "scan": "Scansiona il codice",
+    "scanning": "Inquadra il codice con la fotocamera",
+    "paste": "Incolla un link di abbinamento",
+    "pasteLabel": "Link di abbinamento",
+    "manual": "Scrivi l’indirizzo e il codice",
+    "url": "Indirizzo dell’istanza",
+    "code": "Codice di abbinamento",
+    "check": "Verifica l’istanza",
+    "deviceName": "Nome di questo telefono",
+    "fingerprintTitle": "Confronta la chiave dell’istanza",
+    "fingerprintBody": "Deve essere uguale alla chiave che la tua istanza mostra accanto al codice. Se non lo è, risponde qualcun altro: non andare avanti.",
+    "confirm": "È uguale, abbina",
+    "pairing": "Abbinamento…",
+    "cameraDenied": "Consenti la fotocamera per scansionare il codice, oppure incolla il link.",
+    "errors": {
+      "invalid_link": "Questo non è un link di abbinamento Bragnan.",
+      "insecure_url": "L’indirizzo deve iniziare con https://.",
+      "unreachable": "L’istanza non risponde. Controlla l’indirizzo e la connessione.",
+      "not_bragnan": "Questo indirizzo non risponde come un’istanza Bragnan.",
+      "wrong_instance": "Il server non può dimostrare di essere l’istanza che ha creato questo codice. Non gli è stato inviato nulla.",
+      "code_refused": "Il codice è stato rifiutato: forse è scaduto o già usato. Creane uno nuovo.",
+      "rate_limited": "Troppi tentativi. Aspetta un po’, poi riprova."
+    }
+  },
+  "tabs": {
+    "chat": "Assistente",
+    "inbox": "In arrivo",
+    "tasks": "Attività",
+    "files": "File",
+    "more": "Altro"
+  },
+  "chat": {
+    "placeholder": "Chiedi qualsiasi cosa, o dimmi cosa fare…",
+    "send": "Invia",
+    "stop": "Ferma",
+    "newTopic": "Nuovo argomento",
+    "hello": "A cosa pensi, {name}?",
+    "working": "Al lavoro…",
+    "waiting": "In attesa della tua risposta",
+    "failed": "Non ha funzionato: {error}",
+    "cancelled": "Fermato.",
+    "talk": "Tieni premuto per parlare",
+    "listening": "Ti ascolto… rilascia per inviare",
+    "transcribing": "Trasformo la tua voce in testo…",
+    "dictate": "Usa il microfono della tastiera per dettare.",
+    "micDenied": "Consenti il microfono per parlare con il tuo assistente."
+  },
+  "approval": {
+    "title": "Consentire: {title}?",
+    "allow": "Consenti",
+    "deny": "Rifiuta",
+    "always": "Consenti sempre",
+    "critical": "Le azioni critiche chiedono ogni volta.",
+    "status": {
+      "approved": "Consentito",
+      "denied": "Rifiutato",
+      "expired": "Scaduto",
+      "pending": "In attesa"
+    }
+  },
+  "inbox": {
+    "approvals": "In attesa della tua risposta",
+    "notifications": "Notifiche",
+    "empty": "Niente di nuovo.",
+    "markAll": "Segna tutto come letto"
+  },
+  "tasks": {
+    "add": "Aggiungi un’attività",
+    "placeholder": "Comprare il pane",
+    "empty": "Nessuna attività da fare.",
+    "due": "Scadenza {date}",
+    "complete": "Segna {title} come fatta",
+    "reopen": "Segna {title} come da fare",
+    "showDone": "Mostra le attività fatte",
+    "hideDone": "Nascondi le attività fatte"
+  },
+  "files": {
+    "upload": "Carica",
+    "uploaded": "{name} caricato.",
+    "empty": "Nessun file qui.",
+    "root": "File",
+    "open": "Apri {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Memoria",
+    "search": "Cerca nella tua memoria",
+    "empty": "Nessun risultato.",
+    "recent": "Imparato di recente",
+    "forget": "Dimentica",
+    "forgetTitle": "Dimenticare questo?",
+    "forgetBody": "Viene eliminato con tutte le sue versioni. Il tuo assistente non lo userà più.",
+    "forgotten": "Dimenticato."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "instances": "Istanze",
+    "inUse": "In uso",
+    "use": "Usa {name}",
+    "add": "Abbina un’altra istanza",
+    "forget": "Dimentica su questo telefono",
+    "forgetBody": "La sessione di questo telefono su {host} viene chiusa e i suoi token vengono eliminati qui.",
+    "notifications": "Notifiche",
+    "notify": "Avvisami su questo telefono",
+    "pushPrivacy": "Le notifiche dicono solo che è successo qualcosa. Le leggi nell’app, direttamente dalla tua istanza.",
+    "pushUnavailable": "Questa istanza non invia notifiche ai telefoni. Chi la amministra può attivarle.",
+    "pushNoBuild": "Questa versione dell’app non può ricevere notifiche.",
+    "pushDenied": "Le notifiche di Bragnan sono bloccate nelle impostazioni di questo telefono.",
+    "voice": "Voce",
+    "voiceMode": {
+      "system": "La voce di questo telefono",
+      "local": "La voce della tua istanza",
+      "provider": "Un fornitore di modelli"
+    },
+    "speakReplies": "Leggi le risposte ad alta voce",
+    "about": "Bragnan {version}",
+    "moved": "{host} ora risponde a {url}. La sua chiave dimostra che è la stessa istanza. Usare il nuovo indirizzo?",
+    "useAddress": "Usa il nuovo indirizzo",
+    "untrusted": "Il server su {host} non può dimostrare di essere la tua istanza. Non gli viene inviato nulla finché non può farlo.",
+    "signedOut": "Questo telefono è stato disconnesso da {host}. Abbinalo di nuovo per continuare."
+  }
+}

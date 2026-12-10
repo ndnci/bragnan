@@ -29,6 +29,9 @@ pub struct Texts {
     pub rejected_title: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
+    /// Pushes to the mobile app carry no content (ADR-0033): this line only.
+    pub mobile_title: &'static str,
+    pub mobile_body: &'static str,
 }
 
 static EN: Texts = Texts {
@@ -49,6 +52,8 @@ static EN: Texts = Texts {
     published_body: "Your app is in the registry index. Instances reading this registry can now add it.",
     rejected_title: "{app} {version} was not published",
     unpublished_title: "{app} {version} was removed from the registry",
+    mobile_title: "Bragnan",
+    mobile_body: "You have a new notification.",
 };
 
 static FR: Texts = Texts {
@@ -69,6 +74,8 @@ static FR: Texts = Texts {
     published_body: "Votre app figure dans l'index du registre. Les instances qui lisent ce registre peuvent maintenant l'ajouter.",
     rejected_title: "{app} {version} n'a pas été publiée",
     unpublished_title: "{app} {version} a été retirée du registre",
+    mobile_title: "Bragnan",
+    mobile_body: "Vous avez une nouvelle notification.",
 };
 
 static DE: Texts = Texts {
@@ -89,6 +96,8 @@ static DE: Texts = Texts {
     published_body: "Ihre App steht im Index der Registry. Instanzen, die diese Registry lesen, können sie jetzt hinzufügen.",
     rejected_title: "{app} {version} wurde nicht veröffentlicht",
     unpublished_title: "{app} {version} wurde aus der Registry entfernt",
+    mobile_title: "Bragnan",
+    mobile_body: "Du hast eine neue Benachrichtigung.",
 };
 
 static ES: Texts = Texts {
@@ -109,6 +118,8 @@ static ES: Texts = Texts {
     published_body: "Tu app está en el índice del registro. Las instancias que leen este registro ya pueden añadirla.",
     rejected_title: "{app} {version} no se ha publicado",
     unpublished_title: "{app} {version} se ha retirado del registro",
+    mobile_title: "Bragnan",
+    mobile_body: "Tienes una notificación nueva.",
 };
 
 static IT: Texts = Texts {
@@ -129,6 +140,8 @@ static IT: Texts = Texts {
     published_body: "La tua app è nell'indice del registro. Le istanze che leggono questo registro ora possono aggiungerla.",
     rejected_title: "{app} {version} non è stata pubblicata",
     unpublished_title: "{app} {version} è stata rimossa dal registro",
+    mobile_title: "Bragnan",
+    mobile_body: "Hai una nuova notifica.",
 };
 
 pub fn texts(locale: &str) -> &'static Texts {

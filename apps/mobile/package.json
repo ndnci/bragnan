@@ -1,0 +1,50 @@
+{
+  "name": "@bragnan/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Bragnan for iOS and Android: paired directly with your own instance.",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "bundle": "expo export --platform android --platform ios --output-dir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bragnan/i18n": "workspace:*",
+    "@bragnan/sdk": "workspace:*",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@tanstack/react-query": "5.108.7",
+    "expo": "58.1.2",
+    "expo-audio": "58.0.12",
+    "expo-camera": "58.0.14",
+    "expo-constants": "58.0.16",
+    "expo-device": "58.0.5",
+    "expo-document-picker": "58.0.5",
+    "expo-file-system": "58.0.17",
+    "expo-linking": "58.0.17",
+    "expo-localization": "58.0.5",
+    "expo-notifications": "58.1.11",
+    "expo-router": "58.0.35",
+    "expo-secure-store": "58.0.4",
+    "expo-sharing": "58.0.24",
+    "expo-speech": "58.0.4",
+    "expo-splash-screen": "58.0.15",
+    "expo-status-bar": "58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.31.0",
+    "use-intl": "4.16.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

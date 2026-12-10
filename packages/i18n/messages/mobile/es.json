@@ -1,0 +1,135 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "retry": "Reintentar",
+    "save": "Guardar",
+    "back": "Atrás",
+    "error": "Algo salió mal.",
+    "offline": "No se puede conectar con {host}. Revisa tu conexión.",
+    "done": "Listo"
+  },
+  "connect": {
+    "title": "Vincular este teléfono",
+    "intro": "Bragnan se conecta directamente a tu propia instancia, sin cuenta en ningún otro sitio. En Bragnan en tu ordenador, abre Ajustes, Dispositivos, Vincular un dispositivo y escanea el código.",
+    "scan": "Escanear el código",
+    "scanning": "Apunta la cámara al código",
+    "paste": "Pegar un enlace de vinculación",
+    "pasteLabel": "Enlace de vinculación",
+    "manual": "Escribir la dirección y el código",
+    "url": "Dirección de la instancia",
+    "code": "Código de vinculación",
+    "check": "Comprobar la instancia",
+    "deviceName": "Nombre de este teléfono",
+    "fingerprintTitle": "Compara la clave de la instancia",
+    "fingerprintBody": "Debe coincidir con la clave que tu instancia muestra junto al código. Si no coincide, responde otra persona: no sigas.",
+    "confirm": "Coincide, vincular",
+    "pairing": "Vinculando…",
+    "cameraDenied": "Permite la cámara para escanear el código, o pega el enlace.",
+    "errors": {
+      "invalid_link": "Esto no es un enlace de vinculación de Bragnan.",
+      "insecure_url": "La dirección debe empezar por https://.",
+      "unreachable": "La instancia no responde. Revisa la dirección y tu conexión.",
+      "not_bragnan": "Esta dirección no responde como una instancia de Bragnan.",
+      "wrong_instance": "El servidor no puede demostrar que es la instancia que creó este código. No se le ha enviado nada.",
+      "code_refused": "Se rechazó el código: puede que haya caducado o ya se haya usado. Crea uno nuevo.",
+      "rate_limited": "Demasiados intentos. Espera un poco y vuelve a intentarlo."
+    }
+  },
+  "tabs": {
+    "chat": "Asistente",
+    "inbox": "Bandeja",
+    "tasks": "Tareas",
+    "files": "Archivos",
+    "more": "Más"
+  },
+  "chat": {
+    "placeholder": "Pregunta lo que quieras o dime qué hacer…",
+    "send": "Enviar",
+    "stop": "Detener",
+    "newTopic": "Nuevo tema",
+    "hello": "¿En qué piensas, {name}?",
+    "working": "Trabajando…",
+    "waiting": "Esperando tu respuesta",
+    "failed": "No ha funcionado: {error}",
+    "cancelled": "Detenido.",
+    "talk": "Mantén pulsado para hablar",
+    "listening": "Escuchando… suelta para enviar",
+    "transcribing": "Pasando tu voz a texto…",
+    "dictate": "Usa el micrófono de tu teclado para dictar.",
+    "micDenied": "Permite el micrófono para hablar con tu asistente."
+  },
+  "approval": {
+    "title": "¿Permitir: {title}?",
+    "allow": "Permitir",
+    "deny": "Rechazar",
+    "always": "Permitir siempre",
+    "critical": "Las acciones críticas preguntan cada vez.",
+    "status": {
+      "approved": "Permitido",
+      "denied": "Rechazado",
+      "expired": "Caducado",
+      "pending": "En espera"
+    }
+  },
+  "inbox": {
+    "approvals": "Esperando tu respuesta",
+    "notifications": "Notificaciones",
+    "empty": "Nada nuevo.",
+    "markAll": "Marcar todo como leído"
+  },
+  "tasks": {
+    "add": "Añadir una tarea",
+    "placeholder": "Comprar pan",
+    "empty": "No hay tareas pendientes.",
+    "due": "Vence {date}",
+    "complete": "Marcar {title} como hecha",
+    "reopen": "Marcar {title} como pendiente",
+    "showDone": "Mostrar las tareas hechas",
+    "hideDone": "Ocultar las tareas hechas"
+  },
+  "files": {
+    "upload": "Subir",
+    "uploaded": "{name} subido.",
+    "empty": "No hay archivos aquí.",
+    "root": "Archivos",
+    "open": "Abrir {name}",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Memoria",
+    "search": "Buscar en tu memoria",
+    "empty": "No se ha encontrado nada.",
+    "recent": "Aprendido hace poco",
+    "forget": "Olvidar",
+    "forgetTitle": "¿Olvidar esto?",
+    "forgetBody": "Se elimina con todas sus versiones. Tu asistente ya no lo usará.",
+    "forgotten": "Olvidado."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "instances": "Instancias",
+    "inUse": "En uso",
+    "use": "Usar {name}",
+    "add": "Vincular otra instancia",
+    "forget": "Olvidar en este teléfono",
+    "forgetBody": "La sesión de este teléfono en {host} se cierra y sus tokens se eliminan aquí.",
+    "notifications": "Notificaciones",
+    "notify": "Avisarme en este teléfono",
+    "pushPrivacy": "Las notificaciones solo dicen que ha pasado algo. Las lees en la app, directamente desde tu instancia.",
+    "pushUnavailable": "Esta instancia no envía notificaciones a los teléfonos. Su administración puede activarlas.",
+    "pushNoBuild": "Esta versión de la app no puede recibir notificaciones.",
+    "pushDenied": "Las notificaciones de Bragnan están bloqueadas en los ajustes de este teléfono.",
+    "voice": "Voz",
+    "voiceMode": {
+      "system": "La voz de este teléfono",
+      "local": "La voz de tu instancia",
+      "provider": "Un proveedor de modelos"
+    },
+    "speakReplies": "Leer las respuestas en voz alta",
+    "about": "Bragnan {version}",
+    "moved": "{host} responde ahora en {url}. Su clave demuestra que es la misma instancia. ¿Usar la nueva dirección?",
+    "useAddress": "Usar la nueva dirección",
+    "untrusted": "El servidor en {host} no puede demostrar que es tu instancia. No se le envía nada hasta que pueda.",
+    "signedOut": "Este teléfono se desconectó de {host}. Vincúlalo de nuevo para continuar."
+  }
+}

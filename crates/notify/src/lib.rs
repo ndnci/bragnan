@@ -8,6 +8,7 @@
 pub mod birthdays;
 pub mod deliver;
 pub mod email;
+pub mod expo;
 pub mod settings;
 pub mod text;
 pub mod webpush;

@@ -1,0 +1,86 @@
+/** An action waiting for the person: allow once, always (not for critical ones), or deny. */
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "use-intl";
+import { unwrap } from "@bragnan/sdk";
+import { useApi } from "@/state";
+import { Button, Card, Label, Note } from "./kit";
+
+export interface ApprovalLike {
+  id: string;
+  title: string;
+  summary: string;
+  risk: string;
+  canRemember: boolean;
+  status: string;
+}
+
+export function ApprovalCard({ a }: { a: ApprovalLike }) {
+  const t = useTranslations("approval");
+  const tc = useTranslations("common");
+  const api = useApi();
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [status, setStatus] = useState(a.status);
+  const [error, setError] = useState(false);
+  const decide = async (approve: boolean, remember: "once" | "always") => {
+    setBusy(approve ? remember : "deny");
+    setError(false);
+    try {
+      const r = await unwrap(
+        api.POST("/api/v1/approvals/{id}/decide", {
+          params: { path: { id: a.id } },
+          body: { approve, remember },
+        }),
+      );
+      setStatus(r.status);
+      void qc.invalidateQueries({ queryKey: ["inbox"] });
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const pending = status === "pending";
+  return (
+    <Card>
+      <Label>{t("title", { title: a.title })}</Label>
+      {a.summary ? <Note>{a.summary}</Note> : null}
+      {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
+      {error && <Note tone="danger">{tc("error")}</Note>}
+      {pending ? (
+        <View style={styles.row}>
+          <Button
+            label={t("allow")}
+            busy={busy === "once"}
+            disabled={!!busy}
+            onPress={() => void decide(true, "once")}
+          />
+          {a.canRemember && a.risk !== "critical" && (
+            <Button
+              kind="plain"
+              label={t("always")}
+              busy={busy === "always"}
+              disabled={!!busy}
+              onPress={() => void decide(true, "always")}
+            />
+          )}
+          <Button
+            kind="danger"
+            label={t("deny")}
+            busy={busy === "deny"}
+            disabled={!!busy}
+            onPress={() => void decide(false, "once")}
+          />
+        </View>
+      ) : (
+        <Note tone={status === "approved" ? "ok" : undefined}>
+          {t(`status.${["approved", "denied", "expired"].includes(status) ? status : "pending"}`)}
+        </Note>
+      )}
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({ row: { flexDirection: "row", flexWrap: "wrap", gap: 8 } });

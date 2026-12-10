@@ -268,6 +268,15 @@ style attributes. A style injection could change how a page looks, but it cannot
   passkey or linking a sign-in provider asks for the password again.
 - Users see every signed-in device and can sign it out. Each device pairing uses a one-time code,
   and the device verifies the instance's signed identity.
+- The phone app pins the instance key's fingerprint at pairing. The person compares it with the one
+  the web shows next to the code, and the app refuses a pairing answer or a later address whose
+  signed discovery does not match it. A moved address is only used after the person accepts it.
+- Phone tokens live in the system keychain (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`: no backup, no other
+  device). Access tokens are short; refresh tokens are single use, and replaying one signs the
+  phone out.
+- Phone notifications go through Expo and Apple or Google. They only carry a generic line, the
+  instance id and the notification id; the phone reads the notification from the instance with its
+  own token. A token stops receiving as soon as the phone's session ends.
 
 - The health center shows instance details (disk, memory, workers, settings) to administrators
   only. The diagnostics export is administrator-only and redacted: settings say only whether they

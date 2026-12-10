@@ -1,0 +1,110 @@
+# The phone app
+
+`apps/mobile` is the Bragnan app for iOS and Android, built with Expo. It connects straight to
+your instance: no account elsewhere, no relay for content. It has these screens:
+
+- **Assistant.** Type or talk; the reply streams in, with its steps and the approvals it asks for.
+- **Inbox.** Approvals waiting for an answer, and notifications.
+- **Tasks.** Add, tick off and reopen tasks.
+- **Files.** Browse folders, open a file in another app, upload from the phone.
+- **Memory.** Search what the assistant knows, and forget an item.
+- **Settings.** Paired instances, notifications on this phone, the voice mode.
+
+Design: ADR-0033.
+
+## Pairing a phone
+
+1. In the web app, open **Settings → Devices → Pair a device**, keep **Phone** and create the code.
+2. In the app, scan the QR code, or paste the link, or type the address and the code.
+3. The app shows the instance key's fingerprint. Compare it with the one under the code, then
+   confirm.
+
+How pairing is protected:
+
+- **Single use.** The code works once and expires after 10 minutes.
+- **Instance check.** The app checks the instance's signed discovery document
+  (`/.well-known/bragnan`) before it sends the code. From then on it pins the key.
+- **HTTPS only.** Release builds only talk to `https://` addresses. Development builds also accept
+  `http://`, for test instances on a local network.
+- **Several instances.** A phone can be paired with several instances. Switch between them in
+  Settings.
+
+**The instance moves.** Use a stable host name. If the instance answers at a new address and its
+signed discovery names it, the app offers that address. It switches only once the person accepts.
+If a server cannot prove it holds the pinned key, the app sends it nothing.
+
+**Signing a phone out.** Sign a phone out from **Devices** in the web app, or with **Forget on this
+phone** in the app. Either way its tokens stop working and it stops receiving notifications.
+
+## Notifications on phones
+
+Phones get notifications through Expo's push service, which hands them to Apple or Google. This is
+off until the operator turns it on. Set it in the environment of **the worker** (delivery) and **the
+API** (so the app knows the option exists):
+
+| Variable | Meaning |
+| --- | --- |
+| `BRAGNAN_MOBILE_PUSH` | `off` (default) or `expo`. |
+| `BRAGNAN_MOBILE_PUSH_URL` | Push endpoint. Defaults to Expo's (`https://exp.host/--/api/v2/push/send`). Must be `https://`. |
+| `BRAGNAN_EXPO_ACCESS_TOKEN_FILE` | File holding an Expo access token, only when the app's Expo project requires one ("enhanced push security"). `BRAGNAN_EXPO_ACCESS_TOKEN` also works. |
+
+**What a push contains.** A push says only that something happened. The text is a generic line in
+the person's language, "You have a new notification.". The data is the instance id and the
+notification id. The title, body, sender and subject never leave the instance. When the person taps
+the push, the app opens the inbox and reads the notification from the instance with its own token.
+
+The usual notification rules apply to pushes: per-channel settings, quiet hours, digests and
+priorities. Phones count as the **Push** channel, together with browsers.
+
+**Tokens.** A push token belongs to the phone's session:
+
+- It is deleted when that session is signed out, revoked or expires.
+- It is deleted when the person turns notifications off in the app.
+- It is deleted when Expo reports it unknown.
+
+**Network.** The worker must reach the push endpoint over HTTPS. Requests go through the egress
+guard.
+
+## Building the app
+
+Push tokens come from an Expo project, so the build needs one:
+
+| Build variable | Meaning |
+| --- | --- |
+| `BRAGNAN_EAS_PROJECT_ID` | The Expo (EAS) project id. Without it the app still works, but it cannot receive notifications and says so in Settings. |
+| `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `org.bragnan.app`; use your own for a build of your own. |
+
+Commands:
+
+```sh
+pnpm --filter @bragnan/mobile start       # development server (Expo Go or a development build)
+pnpm --filter @bragnan/mobile typecheck
+pnpm --filter @bragnan/mobile test        # pairing, token refresh and streaming logic
+npx expo export --platform android        # from apps/mobile: checks that the bundle builds
+```
+
+Store builds use EAS Build (`eas build`) with your own Apple and Google accounts. Bragnan does not
+publish an official build from this repository.
+
+## Voice
+
+The app follows the person's voice setting:
+
+- **This phone's speech.** The keyboard's microphone dictates, and the phone's own voice reads the
+  answers.
+- **Your instance's voice, or a provider.** The app records while the person holds the button. It
+  sends the recording (`audio/mp4`) to the instance to be transcribed, and plays the speech the
+  instance returns.
+
+Recordings are deleted from the phone after sending. The instance does not store them
+([voice.md](voice.md)).
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| "The server cannot prove it is the instance that made this code" | The address reaches another server (a proxy, a captive portal, a wrong host). Nothing was sent to it. |
+| "The address must start with https://" | Put the instance behind TLS, or use a development build on a test network. |
+| Settings says the instance does not send notifications to phones | `BRAGNAN_MOBILE_PUSH=expo` is not set on the API. |
+| "This build of the app cannot receive notifications" | The app was built without `BRAGNAN_EAS_PROJECT_ID`. |
+| Notifications stop after a while | The phone's session expired (`BRAGNAN_DEVICE_TTL_DAYS`) or was signed out. Pair it again. |

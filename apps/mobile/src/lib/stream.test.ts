@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import { applyEvent, emptyRun, isTerminal } from "./run";
+import { follow, SseParser, type StreamingFetch } from "./sse";
+
+describe("server-sent events", () => {
+  it("parses events split anywhere, with ids, comments and multi-line data", () => {
+    const p = new SseParser();
+    const text =
+      ': keep-alive\n\nid: 7\nevent: step.created\ndata: {"a":\ndata: 1}\n\nevent: message.delta\r\ndata: {"text":"Hi"}\r\n\r\n';
+    const out = [];
+    for (const ch of text) out.push(...p.push(ch));
+    expect(out).toEqual([
+      { event: "step.created", data: '{"a":\n1}', id: "7" },
+      { event: "message.delta", data: '{"text":"Hi"}', id: "7" },
+    ]);
+    expect(p.lastId).toBe("7");
+  });
+
+  it("reconnects from the last event after the stream breaks", async () => {
+    const enc = new TextEncoder();
+    const asked: (string | undefined)[] = [];
+    let call = 0;
+    const f: StreamingFetch = async (_url, init) => {
+      asked.push(init.headers["last-event-id"]);
+      call++;
+      const chunks =
+        call === 1
+          ? ['id: 1\nevent: run.status\ndata: {"payload":{"status":"running"}}\n\n']
+          : ['id: 2\nevent: run.status\ndata: {"payload":{"status":"succeeded"}}\n\n'];
+      // The first connection delivers one event, then breaks.
+      let sent = false;
+      const first = call === 1;
+      const body = new ReadableStream<Uint8Array>({
+        pull(c) {
+          if (!sent) {
+            sent = true;
+            for (const x of chunks) c.enqueue(enc.encode(x));
+          } else if (first) c.error(new Error("dropped"));
+          else c.close();
+        },
+      });
+      return { ok: true, status: 200, body };
+    };
+    let view = emptyRun;
+    await follow(
+      "https://x/stream",
+      async () => ({ authorization: "Bearer t" }),
+      (e) => {
+        view = applyEvent(view, e.event, e.data);
+      },
+      {
+        f,
+        signal: new AbortController().signal,
+        stop: () => isTerminal(view.phase),
+        sleep: async () => undefined,
+      },
+    );
+    expect(asked).toEqual([undefined, "1"]);
+    expect(view.phase).toBe("succeeded");
+  });
+});
+
+describe("run view", () => {
+  it("streams the answer, lists actions and approvals, and ends with the saved message", () => {
+    const ev = (name: string, payload: unknown) => JSON.stringify({ payload });
+    let v = emptyRun;
+    v = applyEvent(v, "message.delta", JSON.stringify({ text: "Hel" }));
+    v = applyEvent(v, "message.delta", JSON.stringify({ text: "lo" }));
+    expect(v.text).toBe("Hello");
+    v = applyEvent(v, "step.created", ev("", { step_id: "m", kind: "model" }));
+    v = applyEvent(v, "step.created", ev("", { step_id: "s1", kind: "tool", title: "Add a task" }));
+    v = applyEvent(
+      v,
+      "step.updated",
+      ev("", { step_id: "s1", status: "succeeded", summary: "Added “Milk”" }),
+    );
+    expect(v.steps).toEqual([
+      { id: "s1", title: "Add a task", status: "succeeded", summary: "Added “Milk”" },
+    ]);
+    v = applyEvent(
+      v,
+      "approval.requested",
+      ev("", {
+        approval_id: "a1",
+        title: "Send an email",
+        risk: "critical",
+        summary: "To Bob",
+        can_remember: false,
+      }),
+    );
+    v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a1", status: "approved" }));
+    expect(v.approvals[0]).toMatchObject({ id: "a1", risk: "critical", status: "approved" });
+    v = applyEvent(v, "message.created", ev("", { role: "user", content: "also this" }));
+    expect(v.text).toBe("Hello");
+    v = applyEvent(v, "message.created", ev("", { role: "assistant", content: "Hello, done." }));
+    v = applyEvent(v, "run.status", ev("", { status: "succeeded" }));
+    expect(v.text).toBe("Hello, done.");
+    expect(isTerminal(v.phase)).toBe(true);
+    expect(applyEvent(v, "run.status", "not json")).toBe(v);
+  });
+});

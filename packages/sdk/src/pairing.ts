@@ -2,9 +2,30 @@
  * Device side of pairing (B-013): read a `bragnan://pair` link, check the instance's signed
  * discovery document against the fingerprint from the link, then redeem the one-time code.
  *
- * Uses WebCrypto Ed25519 and SHA-256 only (browsers, extensions, Node 20+ and React Native with a
- * WebCrypto polyfill).
+ * Uses WebCrypto Ed25519 and SHA-256 by default (browsers, extensions, Node 20+). Runtimes without
+ * them (React Native) pass their own `PairingCrypto`.
  */
+
+/** The two primitives pairing needs. */
+export interface PairingCrypto {
+  sha256(data: Uint8Array<ArrayBuffer>): Promise<Uint8Array>;
+  verifyEd25519(
+    publicKey: Uint8Array<ArrayBuffer>,
+    signature: Uint8Array<ArrayBuffer>,
+    message: Uint8Array<ArrayBuffer>,
+  ): Promise<boolean>;
+}
+
+/** WebCrypto's SHA-256 and Ed25519. */
+export const webCrypto: PairingCrypto = {
+  async sha256(data) {
+    return new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  },
+  async verifyEd25519(publicKey, signature, message) {
+    const key = await crypto.subtle.importKey("raw", publicKey, { name: "Ed25519" }, false, ["verify"]);
+    return crypto.subtle.verify({ name: "Ed25519" }, key, signature, message);
+  },
+};
 
 export interface PairingLink {
   /** Public URL of the instance. */
@@ -59,9 +80,11 @@ function toBase64Url(bytes: Uint8Array): string {
 }
 
 /** `SHA256:` + Base64url of the SHA-256 of an Ed25519 public key. */
-export async function fingerprintOf(publicKey: Uint8Array<ArrayBuffer>): Promise<string> {
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", publicKey));
-  return `SHA256:${toBase64Url(digest)}`;
+export async function fingerprintOf(
+  publicKey: Uint8Array<ArrayBuffer>,
+  c: PairingCrypto = webCrypto,
+): Promise<string> {
+  return `SHA256:${toBase64Url(await c.sha256(publicKey))}`;
 }
 
 /**
@@ -72,6 +95,7 @@ export async function fingerprintOf(publicKey: Uint8Array<ArrayBuffer>): Promise
 export async function verifyDiscovery(
   signed: { document: string; signature: string },
   pinnedFingerprint: string,
+  c: PairingCrypto = webCrypto,
 ): Promise<Discovery | null> {
   let doc: Discovery;
   try {
@@ -80,13 +104,11 @@ export async function verifyDiscovery(
     return null;
   }
   if (doc.protocol !== "bragnan/1" || doc.fingerprint !== pinnedFingerprint) return null;
-  const publicKey = fromBase64Url(doc.public_key);
-  if ((await fingerprintOf(publicKey)) !== pinnedFingerprint) return null;
   try {
-    const key = await crypto.subtle.importKey("raw", publicKey, { name: "Ed25519" }, false, ["verify"]);
-    const ok = await crypto.subtle.verify(
-      { name: "Ed25519" },
-      key,
+    const publicKey = fromBase64Url(doc.public_key);
+    if ((await fingerprintOf(publicKey, c)) !== pinnedFingerprint) return null;
+    const ok = await c.verifyEd25519(
+      publicKey,
       fromBase64Url(signed.signature),
       new TextEncoder().encode(signed.document),
     );

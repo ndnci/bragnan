@@ -236,9 +236,14 @@ pub async fn devices(tx: &mut Tx) -> Result<Vec<PushDevice>, Error> {
         OffsetDateTime,
         Option<OffsetDateTime>,
     );
+    // Browsers (Web Push, named by their push service's host) and paired phones (Expo).
     let rows: Vec<DeviceRow> = sqlx::query_as(
         "SELECT id, label, endpoint, created_at, last_success_at FROM push_subscriptions
-         WHERE user_id = app_user() ORDER BY created_at DESC",
+         WHERE user_id = app_user()
+         UNION ALL
+         SELECT id, label, 'expo:' || platform, created_at, last_success_at FROM mobile_push_tokens
+         WHERE user_id = app_user()
+         ORDER BY 4 DESC",
     )
     .fetch_all(&mut **tx)
     .await
@@ -248,10 +253,13 @@ pub async fn devices(tx: &mut Tx) -> Result<Vec<PushDevice>, Error> {
         .map(|(id, label, endpoint, created_at, last_success_at)| PushDevice {
             id,
             label,
-            service: bragnan_net::Url::parse(&endpoint)
-                .ok()
-                .and_then(|u| u.host_str().map(str::to_owned))
-                .unwrap_or_default(),
+            service: match endpoint.strip_prefix("expo:") {
+                Some(platform) => format!("Expo ({platform})"),
+                None => bragnan_net::Url::parse(&endpoint)
+                    .ok()
+                    .and_then(|u| u.host_str().map(str::to_owned))
+                    .unwrap_or_default(),
+            },
             created_at,
             last_success_at,
         })
@@ -270,7 +278,64 @@ pub async fn unsubscribe(tx: &mut Tx, id: Option<Uuid>, endpoint: Option<&str>) 
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    Ok(r.rows_affected() > 0)
+    let phones = match id {
+        Some(id) => sqlx::query("DELETE FROM mobile_push_tokens WHERE user_id = app_user() AND id = $1")
+            .bind(id)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .rows_affected(),
+        None => 0,
+    };
+    Ok(r.rows_affected() + phones > 0)
+}
+
+/// Registers the phone of the caller's mobile device session for content-free pushes, replacing
+/// any earlier registration of this token or session (ADR-0033).
+pub async fn register_phone(
+    tx: &mut Tx,
+    session_id: Uuid,
+    token: &str,
+    platform: &str,
+    label: Option<&str>,
+) -> Result<Uuid, Error> {
+    let token = token.trim();
+    let valid = token
+        .strip_prefix("ExponentPushToken[")
+        .or_else(|| token.strip_prefix("ExpoPushToken["))
+        .and_then(|t| t.strip_suffix(']'))
+        .is_some_and(|t| {
+            (10..=200).contains(&t.len())
+                && t.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+        });
+    if !valid {
+        return Err(Error::field("token", "invalid"));
+    }
+    if !matches!(platform, "ios" | "android") {
+        return Err(Error::field("platform", "invalid"));
+    }
+    let label = label
+        .map(|l| crate::clip(l.trim(), 120))
+        .filter(|l| !l.is_empty());
+    sqlx::query_scalar("SELECT app_mobile_push_register($1, $2, $3, $4)")
+        .bind(session_id)
+        .bind(token)
+        .bind(platform)
+        .bind(label)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
+/// Stops pushes to the caller's phone (notifications turned off in the app, or signing out).
+pub async fn forget_phone(tx: &mut Tx, session_id: Uuid) -> Result<(), Error> {
+    sqlx::query("DELETE FROM mobile_push_tokens WHERE user_id = app_user() AND session_id = $1")
+        .bind(session_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
 }
 
 #[cfg(test)]

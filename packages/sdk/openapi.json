@@ -8997,6 +8997,73 @@
         }
       }
     },
+    "/api/v1/notifications/phone": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "The paired phone calling (its mobile device session) asks for content-free pushes. Refused for\nother sessions, and when the instance has no mobile push.",
+        "operationId": "registerPhone",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneRegister"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscribed"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "The paired phone calling stops its pushes (turned off in the app, or before signing out).",
+        "operationId": "forgetPhone",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
     "/api/v1/notifications/read": {
       "post": {
         "tags": [
@@ -16634,7 +16701,8 @@
         "required": [
           "email",
           "push",
-          "chat"
+          "chat",
+          "mobile_push"
         ],
         "properties": {
           "chat": {
@@ -16644,6 +16712,10 @@
           "email": {
             "type": "boolean",
             "description": "The instance can send email (SMTP is configured)."
+          },
+          "mobile_push": {
+            "type": "boolean",
+            "description": "Paired phones can get content-free pushes through Expo (`BRAGNAN_MOBILE_PUSH=expo`)."
           },
           "push": {
             "type": "boolean",
@@ -21904,6 +21976,30 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "PhoneRegister": {
+        "type": "object",
+        "required": [
+          "token",
+          "platform"
+        ],
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A name for this phone, e.g. \"Ada's phone\"."
+          },
+          "platform": {
+            "type": "string",
+            "description": "`ios` or `android`."
+          },
+          "token": {
+            "type": "string",
+            "description": "The Expo push token, `ExponentPushToken[…]`."
           }
         }
       },

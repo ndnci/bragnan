@@ -1,7 +1,7 @@
 # Notifications: email and Web Push
 
-The inbox always works. Email, Web Push and linked chats (Telegram, WhatsApp: see
-[chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
+The inbox always works. Email, Web Push, phones (see [mobile.md](mobile.md)) and linked chats
+(Telegram, WhatsApp: see [chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
 Your account → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
 ## Email (SMTP)
@@ -41,6 +41,11 @@ No setup is needed.
   redirects.
 - **Encryption.** Payloads are encrypted end to end (RFC 8291). The push service sees only
   ciphertext, its size and the urgency.
+
+## Phones
+
+Paired phones receive content-free pushes through Expo once `BRAGNAN_MOBILE_PUSH=expo` is set.
+They belong to the Push channel. Setup and privacy: [mobile.md](mobile.md#notifications-on-phones).
 
 ## Checking delivery
 

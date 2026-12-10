@@ -51,6 +51,8 @@ pub struct Channels {
     pub push_policy: Policy,
     /// Telegram and WhatsApp, when the instance has them.
     pub chats: bragnan_channels::Clients,
+    /// The mobile app through Expo's push service, when the instance has it (ADR-0033).
+    pub mobile: Option<crate::expo::ExpoPush>,
     vapid: tokio::sync::OnceCell<Arc<Vapid>>,
 }
 
@@ -68,8 +70,15 @@ impl Channels {
             push_contact,
             push_policy: Policy::PublicOnly,
             chats: bragnan_channels::Clients::default(),
+            mobile: None,
             vapid: tokio::sync::OnceCell::new(),
         }
+    }
+
+    /// Also delivers to paired phones through Expo's push service.
+    pub fn with_mobile(mut self, mobile: Option<crate::expo::ExpoPush>) -> Self {
+        self.mobile = mobile;
+        self
     }
 
     /// Also delivers to linked chats through these clients.
@@ -249,7 +258,10 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
     let rows: Vec<Pending> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT n.id, n.tenant_id, n.user_id, n.kind, n.priority, n.created_at, u.timezone,
                 u.disabled_at IS NOT NULL AS disabled,
-                EXISTS (SELECT 1 FROM push_subscriptions p WHERE p.user_id = n.user_id) AS has_devices,
+                (EXISTS (SELECT 1 FROM push_subscriptions p WHERE p.user_id = n.user_id)
+                 OR ($2 AND EXISTS (SELECT 1 FROM mobile_push_tokens m JOIN sessions s ON s.id = m.session_id
+                                    WHERE m.user_id = n.user_id AND s.revoked_at IS NULL AND s.expires_at > now())))
+                    AS has_devices,
                 EXISTS (SELECT 1 FROM chat_links c WHERE c.user_id = n.user_id) AS has_chats,
                 {SETTINGS_SQL}
          FROM notifications n
@@ -259,6 +271,7 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
          ORDER BY n.created_at LIMIT $1 FOR UPDATE OF n SKIP LOCKED"
     )))
     .bind(BATCH)
+    .bind(ch.mobile.is_some())
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -641,68 +654,101 @@ async fn push_to_devices(pool: &PgPool, ch: &Channels, d: &Due, url: &str) -> Re
     .fetch_all(pool)
     .await
     .map_err(db_err)?;
-    if devices.is_empty() {
+    // Phones whose device session is still valid.
+    let phones: Vec<(Uuid, String, i32)> = match &ch.mobile {
+        Some(_) => sqlx::query_as(
+            "SELECT m.id, m.token, m.failures FROM mobile_push_tokens m JOIN sessions s ON s.id = m.session_id
+             WHERE m.user_id = $1 AND s.revoked_at IS NULL AND s.expires_at > now()",
+        )
+        .bind(d.user_id)
+        .fetch_all(pool)
+        .await
+        .map_err(db_err)?,
+        None => Vec::new(),
+    };
+    if devices.is_empty() && phones.is_empty() {
         return Ok(Result_::Skipped("no_device"));
     }
-    let vapid = match ch.vapid(pool).await {
-        Ok(v) => v,
-        Err(_) => return Ok(Result_::Retry("vapid")),
-    };
-    let payload = json!({
-        "id": d.notification_id,
-        "kind": d.kind,
-        "title": d.title,
-        "body": d.body.as_deref().map(|b| crate::clip(b, 300)),
-        "url": url,
-        "tag": d.group_key.clone().unwrap_or_else(|| d.notification_id.to_string()),
-    })
-    .to_string();
     let urgency = match d.priority {
         Priority::High => Urgency::High,
         Priority::Normal => Urgency::Normal,
         Priority::Low => Urgency::Low,
     };
     let (mut delivered, mut retry) = (false, None);
-    for (id, endpoint, p256dh, auth, failures) in devices {
-        let outcome = webpush::send(
-            &vapid,
-            &ch.push_contact,
-            ch.push_policy,
-            &webpush::Message {
-                endpoint: &endpoint,
-                p256dh: &p256dh,
-                auth: &auth,
-                payload: payload.as_bytes(),
-                urgency,
-                topic: d.group_key.as_deref().map(webpush::topic),
-                ttl_secs: 24 * 3600,
-            },
-        )
-        .await;
-        match outcome {
-            Outcome::Delivered => {
-                delivered = true;
-                sqlx::query(
-                    "UPDATE push_subscriptions SET failures = 0, last_success_at = now() WHERE id = $1",
-                )
-                .bind(id)
-                .execute(pool)
+    if !devices.is_empty() {
+        match ch.vapid(pool).await {
+            Ok(vapid) => {
+                let payload = json!({
+                    "id": d.notification_id,
+                    "kind": d.kind,
+                    "title": d.title,
+                    "body": d.body.as_deref().map(|b| crate::clip(b, 300)),
+                    "url": url,
+                    "tag": d.group_key.clone().unwrap_or_else(|| d.notification_id.to_string()),
+                })
+                .to_string();
+                for (id, endpoint, p256dh, auth, failures) in devices {
+                    let outcome = webpush::send(
+                        &vapid,
+                        &ch.push_contact,
+                        ch.push_policy,
+                        &webpush::Message {
+                            endpoint: &endpoint,
+                            p256dh: &p256dh,
+                            auth: &auth,
+                            payload: payload.as_bytes(),
+                            urgency,
+                            topic: d.group_key.as_deref().map(webpush::topic),
+                            ttl_secs: 24 * 3600,
+                        },
+                    )
+                    .await;
+                    record(
+                        pool,
+                        "push_subscriptions",
+                        id,
+                        failures,
+                        &outcome,
+                        &mut delivered,
+                        &mut retry,
+                    )
+                    .await?;
+                }
+            }
+            Err(_) => retry = Some("vapid"),
+        }
+    }
+    if let (Some(mobile), false) = (&ch.mobile, phones.is_empty()) {
+        let instance: Option<Uuid> =
+            sqlx::query_scalar("SELECT id FROM instance_keys WHERE name = 'instance.identity'")
+                .fetch_optional(pool)
                 .await
                 .map_err(db_err)?;
-            }
-            // The browser unsubscribed, or the endpoint keeps failing: forget it.
-            Outcome::Gone => remove_device(pool, id).await?,
-            Outcome::Failed(_) if failures + 1 >= 5 => remove_device(pool, id).await?,
-            Outcome::Failed(r) | Outcome::Retry(r) => {
-                if matches!(outcome, Outcome::Retry(_)) {
-                    retry = Some(r);
-                }
-                sqlx::query("UPDATE push_subscriptions SET failures = failures + 1 WHERE id = $1")
-                    .bind(id)
-                    .execute(pool)
-                    .await
-                    .map_err(db_err)?;
-            }
+        let t = texts(&d.locale);
+        for (id, token, failures) in phones {
+            let outcome = crate::expo::send(
+                mobile,
+                &crate::expo::Message {
+                    token: &token,
+                    title: t.mobile_title,
+                    body: t.mobile_body,
+                    instance_id: instance.unwrap_or_default(),
+                    notification_id: d.notification_id,
+                    urgency,
+                    collapse: d.group_key.as_deref().map(webpush::topic),
+                },
+            )
+            .await;
+            record(
+                pool,
+                "mobile_push_tokens",
+                id,
+                failures,
+                &outcome,
+                &mut delivered,
+                &mut retry,
+            )
+            .await?;
         }
     }
     Ok(match (delivered, retry) {
@@ -712,8 +758,32 @@ async fn push_to_devices(pool: &PgPool, ch: &Channels, d: &Due, url: &str) -> Re
     })
 }
 
-async fn remove_device(pool: &PgPool, id: Uuid) -> Result<(), Error> {
-    sqlx::query("DELETE FROM push_subscriptions WHERE id = $1")
+/// Keeps a device's record up to date after one send: a device gone, or failing five times in a
+/// row, is forgotten.
+async fn record(
+    pool: &PgPool,
+    table: &'static str,
+    id: Uuid,
+    failures: i32,
+    outcome: &Outcome,
+    delivered: &mut bool,
+    retry: &mut Option<&'static str>,
+) -> Result<(), Error> {
+    let sql = match outcome {
+        Outcome::Delivered => {
+            *delivered = true;
+            format!("UPDATE {table} SET failures = 0, last_success_at = now() WHERE id = $1")
+        }
+        Outcome::Gone => format!("DELETE FROM {table} WHERE id = $1"),
+        Outcome::Failed(_) if failures + 1 >= 5 => format!("DELETE FROM {table} WHERE id = $1"),
+        Outcome::Failed(r) | Outcome::Retry(r) => {
+            if matches!(outcome, Outcome::Retry(_)) {
+                *retry = Some(r);
+            }
+            format!("UPDATE {table} SET failures = failures + 1 WHERE id = $1")
+        }
+    };
+    sqlx::query(sqlx::AssertSqlSafe(sql))
         .bind(id)
         .execute(pool)
         .await

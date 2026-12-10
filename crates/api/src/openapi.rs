@@ -242,6 +242,8 @@ use crate::{error, routes};
         routes::notifications::add_device,
         routes::notifications::delete_device,
         routes::notifications::forget_device,
+        routes::notifications::register_phone,
+        routes::notifications::forget_phone,
         routes::notifications::send_test,
         routes::automations::list,
         routes::automations::create,

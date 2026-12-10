@@ -135,7 +135,24 @@ pub struct Config {
     pub sandbox: Option<SandboxConfig>,
     /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
     pub voice: Option<VoiceConfig>,
+    /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
+    /// `BRAGNAN_MOBILE_PUSH=expo`.
+    pub mobile_push: Option<MobilePushConfig>,
 }
+
+/// Expo's push service relays notifications to paired phones (through Apple and Google). They carry
+/// no content: a generic line and identifiers, never the notification's title or text.
+#[derive(Debug, Clone)]
+pub struct MobilePushConfig {
+    /// `BRAGNAN_MOBILE_PUSH_URL` (default Expo's send endpoint; HTTPS, or loopback outside
+    /// production for tests).
+    pub url: String,
+    /// `BRAGNAN_EXPO_ACCESS_TOKEN` or `_FILE`, when the Expo project requires one for sending.
+    pub access_token: Option<Secret<String>>,
+}
+
+/// Expo's endpoint for sending push notifications.
+pub const EXPO_PUSH_URL: &str = "https://exp.host/--/api/v2/push/send";
 
 /// Where the worker asks for code runs. The controller is a separate service, usually on the
 /// internal network; plain HTTP is accepted for that reason.
@@ -434,6 +451,7 @@ impl Config {
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
         let voice = voice_from(&get)?;
+        let mobile_push = mobile_push_from(&get, mode)?;
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -515,6 +533,7 @@ impl Config {
             whatsapp,
             sandbox,
             voice,
+            mobile_push,
         })
     }
 
@@ -811,6 +830,28 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         internet,
         browser,
         app_builds,
+    }))
+}
+
+fn mobile_push_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<MobilePushConfig>, ConfigError> {
+    match get("BRAGNAN_MOBILE_PUSH").as_deref().map(str::trim) {
+        None | Some("") | Some("off") => return Ok(None),
+        Some("expo") => {}
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_MOBILE_PUSH",
+                reason: "must be off or expo".into(),
+            });
+        }
+    }
+    Ok(Some(MobilePushConfig {
+        url: api_url_from(get, "BRAGNAN_MOBILE_PUSH_URL", EXPO_PUSH_URL, mode)?,
+        access_token: secret_from(get, "BRAGNAN_EXPO_ACCESS_TOKEN", "BRAGNAN_EXPO_ACCESS_TOKEN_FILE")?
+            .map(|t| Secret::new(t.trim().to_owned()))
+            .filter(|t| !t.expose().is_empty()),
     }))
 }
 
@@ -1255,6 +1296,36 @@ mod tests {
         let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
         assert_eq!(w.number.as_deref(), Some("33612345678"));
         assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
+    }
+
+    #[test]
+    fn mobile_push_is_off_until_chosen() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_MODE", "production"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        assert!(cfg(&[]).unwrap_or_else(|e| panic!("{e}")).mobile_push.is_none());
+        let c = cfg(&[("BRAGNAN_MOBILE_PUSH", "expo")]).unwrap_or_else(|e| panic!("{e}"));
+        let m = c.mobile_push.unwrap_or_else(|| panic!("on"));
+        assert_eq!(m.url, EXPO_PUSH_URL);
+        assert!(m.access_token.is_none());
+        assert!(cfg(&[("BRAGNAN_MOBILE_PUSH", "fcm")]).is_err());
+        assert!(
+            cfg(&[
+                ("BRAGNAN_MOBILE_PUSH", "expo"),
+                ("BRAGNAN_MOBILE_PUSH_URL", "http://push.example.test")
+            ])
+            .is_err(),
+            "plain HTTP only on loopback outside production"
+        );
     }
 
     #[test]

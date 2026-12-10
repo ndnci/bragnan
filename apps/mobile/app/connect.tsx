@@ -1,0 +1,223 @@
+/**
+ * Pairing: scan the code the web app shows, paste its link, or type the address and the code and
+ * compare the instance key by eye. The code is only sent once the instance proved its key.
+ */
+import { useEffect, useRef, useState } from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { CameraView, useCameraPermissions } from "expo-camera";
+import * as Device from "expo-device";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useTranslations } from "use-intl";
+import type { Discovery } from "@bragnan/sdk";
+import {
+  inspect,
+  normalizeUrl,
+  pairFromLink,
+  PairingFailure,
+  readLink,
+  redeem,
+  type Paired,
+} from "@/lib/pairing";
+import { allowHttp, useApp } from "@/state";
+import { Button, Card, Field, Note, Screen, Title } from "@/ui/kit";
+import { useTheme } from "@/ui/theme";
+
+type Mode = "menu" | "scan" | "paste" | "manual";
+
+export default function Connect() {
+  const t = useTranslations("connect");
+  const tc = useTranslations("common");
+  const theme = useTheme();
+  const router = useRouter();
+  const { paired } = useApp();
+  const params = useLocalSearchParams<{ link?: string }>();
+  const [mode, setMode] = useState<Mode>("menu");
+  const [name, setName] = useState(Device.deviceName ?? Device.modelName ?? "Phone");
+  const [link, setLink] = useState("");
+  const [url, setUrl] = useState("");
+  const [code, setCode] = useState("");
+  const [found, setFound] = useState<{ url: string; doc: Discovery } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [permission, requestPermission] = useCameraPermissions();
+  const scanned = useRef(false);
+
+  const fail = (e: unknown) => {
+    setError(t(`errors.${e instanceof PairingFailure ? e.reason : "unreachable"}`));
+    setBusy(false);
+    scanned.current = false;
+  };
+  const done = async (p: Paired) => {
+    await paired(p);
+    router.replace("/chat");
+  };
+
+  const fromLink = async (text: string) => {
+    const l = readLink(text);
+    if (!l) return fail(new PairingFailure("invalid_link"));
+    setBusy(true);
+    setError(null);
+    try {
+      await done(await pairFromLink(l, name, fetch, allowHttp));
+    } catch (e) {
+      fail(e);
+    }
+  };
+
+  // Opened from a bragnan://pair link (the phone's own camera app, or a tap on the link).
+  useEffect(() => {
+    if (params.link) void fromLink(params.link);
+  }, [params.link]); // once per link
+
+  const check = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const u = normalizeUrl(url, allowHttp);
+      setFound({ url: u, doc: await inspect(u, fetch) });
+      setBusy(false);
+    } catch (e) {
+      fail(e);
+    }
+  };
+
+  const confirm = async () => {
+    if (!found) return;
+    setBusy(true);
+    try {
+      await done(await redeem(found.url, code, found.doc, name, fetch));
+    } catch (e) {
+      fail(e);
+    }
+  };
+
+  return (
+    <Screen scroll={mode !== "scan"}>
+      <Image
+        source={require("../assets/splash-icon.png") as number}
+        style={styles.logo}
+        accessibilityIgnoresInvertColors
+        accessible={false}
+      />
+      <Title>{t("title")}</Title>
+      <Note>{t("intro")}</Note>
+      <Field label={t("deviceName")} value={name} onChangeText={setName} maxLength={120} />
+      {error && <Note tone="danger">{error}</Note>}
+      {busy && <Note>{t("pairing")}</Note>}
+
+      {mode === "menu" && (
+        <View style={styles.stack}>
+          <Button
+            label={t("scan")}
+            onPress={async () => {
+              if (!permission?.granted && !(await requestPermission()).granted) {
+                setError(t("cameraDenied"));
+                return;
+              }
+              setMode("scan");
+            }}
+          />
+          <Button kind="plain" label={t("paste")} onPress={() => setMode("paste")} />
+          <Button kind="plain" label={t("manual")} onPress={() => setMode("manual")} />
+        </View>
+      )}
+
+      {mode === "scan" && (
+        <View style={styles.camera}>
+          <CameraView
+            style={StyleSheet.absoluteFill}
+            facing="back"
+            barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
+            onBarcodeScanned={({ data }) => {
+              if (scanned.current || busy) return;
+              scanned.current = true;
+              void fromLink(data);
+            }}
+          />
+          <Text style={[styles.overlay, { color: "#fff" }]}>{t("scanning")}</Text>
+        </View>
+      )}
+
+      {mode === "paste" && (
+        <View style={styles.stack}>
+          <Field
+            label={t("pasteLabel")}
+            value={link}
+            onChangeText={setLink}
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder="bragnan://pair?…"
+          />
+          <Button
+            label={t("check")}
+            busy={busy}
+            disabled={!link.trim()}
+            onPress={() => void fromLink(link)}
+          />
+        </View>
+      )}
+
+      {mode === "manual" && !found && (
+        <View style={styles.stack}>
+          <Field
+            label={t("url")}
+            value={url}
+            onChangeText={setUrl}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+            placeholder="https://"
+          />
+          <Field
+            label={t("code")}
+            value={code}
+            onChangeText={setCode}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          <Button
+            label={t("check")}
+            busy={busy}
+            disabled={!url.trim() || !code.trim()}
+            onPress={() => void check()}
+          />
+        </View>
+      )}
+
+      {found && (
+        <Card>
+          <Text accessibilityRole="header" style={[styles.h, { color: theme.text }]}>
+            {t("fingerprintTitle")}
+          </Text>
+          <Note>{t("fingerprintBody")}</Note>
+          <Text selectable style={[styles.fp, { color: theme.text }]}>
+            {found.doc.fingerprint}
+          </Text>
+          <Button label={t("confirm")} busy={busy} onPress={() => void confirm()} />
+        </Card>
+      )}
+
+      {mode !== "menu" && (
+        <Button
+          kind="plain"
+          label={tc("back")}
+          onPress={() => {
+            setMode("menu");
+            setFound(null);
+            setError(null);
+            scanned.current = false;
+          }}
+        />
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  logo: { width: 96, height: 96, alignSelf: "center" },
+  stack: { gap: 10 },
+  camera: { height: 360, borderRadius: 16, overflow: "hidden", justifyContent: "flex-end" },
+  overlay: { textAlign: "center", padding: 12, backgroundColor: "rgba(0,0,0,0.45)" },
+  h: { fontSize: 17, fontWeight: "600" },
+  fp: { fontFamily: "monospace", fontSize: 14 },
+});

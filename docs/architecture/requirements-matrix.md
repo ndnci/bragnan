@@ -68,7 +68,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 |---|---|---|---|---|---|
 | T-001 | Tasks | done | `crates/tasks` | `crates/tasks/tests/tasks_flow.rs`, `crates/agent/tests/tasks.rs`, E2E "tasks" | ADR-0013 |
 | T-002 | Automations | done | `crates/automations` | `crates/automations/tests/flow.rs`, E2E "automations" | ADR-0014, `docs/operations/automations.md` |
-| T-003 | Notifications and channels | done (mobile push: MO-001) | `crates/notify` | `crates/notify/tests/channels.rs`, E2E "notifications" | ADR-0013, `docs/operations/notifications.md` |
+| T-003 | Notifications and channels | done | `crates/notify` | `crates/notify/tests/channels.rs`, E2E "notifications" | ADR-0013, `docs/operations/notifications.md` |
 
 ## Vault, files, connectors
 
@@ -128,7 +128,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | ID | Requirement | Status | Code | Tests | Docs |
 |---|---|---|---|---|---|
 | SDK-001 | TypeScript SDK from OpenAPI | done | `packages/sdk` | `crates/api/src/openapi.rs` (unique operation ids) | — |
-| MO-001 | Mobile app | planned | — | — | — |
+| MO-001 | Mobile app | done (official-account discovery: D-005) | `apps/mobile`, `crates/notify/src/expo.rs`, `packages/sdk/src/pairing.ts` | `apps/mobile/src/lib/pairing.test.ts`, `apps/mobile/src/lib/session.test.ts`, `apps/mobile/src/lib/stream.test.ts`, `crates/notify/tests/channels.rs` (phones), `crates/api/tests` (pairing) | ADR-0033, `docs/operations/mobile.md` |
 | EX-001 | Browser extension | planned | — | — | — |
 
 ## Health, updates, operations, release

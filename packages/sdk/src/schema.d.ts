@@ -2858,6 +2858,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/phone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The paired phone calling (its mobile device session) asks for content-free pushes. Refused for
+         *     other sessions, and when the instance has no mobile push.
+         */
+        post: operations["registerPhone"];
+        /** The paired phone calling stops its pushes (turned off in the app, or before signing out). */
+        delete: operations["forgetPhone"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/read": {
         parameters: {
             query?: never;
@@ -5149,6 +5170,8 @@ export interface components {
             chat: boolean;
             /** @description The instance can send email (SMTP is configured). */
             email: boolean;
+            /** @description Paired phones can get content-free pushes through Expo (`BRAGNAN_MOBILE_PUSH=expo`). */
+            mobile_push: boolean;
             /** @description Web Push can be used (always, given a browser that supports it). */
             push: boolean;
         };
@@ -6793,6 +6816,14 @@ export interface components {
             remind_birthday: boolean;
             /** Format: date-time */
             updated_at: string;
+        };
+        PhoneRegister: {
+            /** @description A name for this phone, e.g. "Ada's phone". */
+            label?: string | null;
+            /** @description `ios` or `android`. */
+            platform: string;
+            /** @description The Expo push token, `ExponentPushToken[…]`. */
+            token: string;
         };
         PriceDto: {
             /**
@@ -14951,6 +14982,70 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    registerPhone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhoneRegister"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushSubscribed"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetPhone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

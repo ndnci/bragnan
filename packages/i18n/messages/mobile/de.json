@@ -1,0 +1,135 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "back": "Zurück",
+    "error": "Etwas ist schiefgelaufen.",
+    "offline": "{host} ist nicht erreichbar. Prüfe deine Verbindung.",
+    "done": "Fertig"
+  },
+  "connect": {
+    "title": "Dieses Telefon koppeln",
+    "intro": "Bragnan verbindet sich direkt mit deiner eigenen Instanz, ohne Konto anderswo. Öffne in Bragnan auf deinem Computer Einstellungen, Geräte, Gerät koppeln und scanne den Code.",
+    "scan": "Code scannen",
+    "scanning": "Richte die Kamera auf den Code",
+    "paste": "Kopplungslink einfügen",
+    "pasteLabel": "Kopplungslink",
+    "manual": "Adresse und Code eingeben",
+    "url": "Adresse der Instanz",
+    "code": "Kopplungscode",
+    "check": "Instanz prüfen",
+    "deviceName": "Name dieses Telefons",
+    "fingerprintTitle": "Vergleiche den Schlüssel der Instanz",
+    "fingerprintBody": "Er muss mit dem Schlüssel übereinstimmen, den deine Instanz neben dem Code anzeigt. Wenn nicht, antwortet jemand anderes: Mach nicht weiter.",
+    "confirm": "Stimmt überein, koppeln",
+    "pairing": "Kopplung läuft…",
+    "cameraDenied": "Erlaube die Kamera, um den Code zu scannen, oder füge stattdessen den Link ein.",
+    "errors": {
+      "invalid_link": "Das ist kein Bragnan-Kopplungslink.",
+      "insecure_url": "Die Adresse muss mit https:// beginnen.",
+      "unreachable": "Die Instanz antwortet nicht. Prüfe die Adresse und deine Verbindung.",
+      "not_bragnan": "Diese Adresse antwortet nicht wie eine Bragnan-Instanz.",
+      "wrong_instance": "Der Server kann nicht beweisen, dass er die Instanz ist, die diesen Code erstellt hat. Ihm wurde nichts gesendet.",
+      "code_refused": "Der Code wurde abgelehnt: Er ist vielleicht abgelaufen oder schon benutzt. Erstelle einen neuen.",
+      "rate_limited": "Zu viele Versuche. Warte kurz und versuche es dann erneut."
+    }
+  },
+  "tabs": {
+    "chat": "Assistent",
+    "inbox": "Eingang",
+    "tasks": "Aufgaben",
+    "files": "Dateien",
+    "more": "Mehr"
+  },
+  "chat": {
+    "placeholder": "Frag mich etwas oder sag mir, was ich tun soll…",
+    "send": "Senden",
+    "stop": "Stoppen",
+    "newTopic": "Neues Thema",
+    "hello": "Was beschäftigt dich, {name}?",
+    "working": "Wird bearbeitet…",
+    "waiting": "Wartet auf deine Antwort",
+    "failed": "Das hat nicht geklappt: {error}",
+    "cancelled": "Gestoppt.",
+    "talk": "Zum Sprechen gedrückt halten",
+    "listening": "Ich höre zu… loslassen zum Senden",
+    "transcribing": "Deine Stimme wird in Text umgewandelt…",
+    "dictate": "Nutze das Mikrofon deiner Tastatur zum Diktieren.",
+    "micDenied": "Erlaube das Mikrofon, um mit deinem Assistenten zu sprechen."
+  },
+  "approval": {
+    "title": "Erlauben: {title}?",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "always": "Immer erlauben",
+    "critical": "Kritische Aktionen fragen jedes Mal.",
+    "status": {
+      "approved": "Erlaubt",
+      "denied": "Abgelehnt",
+      "expired": "Abgelaufen",
+      "pending": "Wartet"
+    }
+  },
+  "inbox": {
+    "approvals": "Wartet auf deine Antwort",
+    "notifications": "Benachrichtigungen",
+    "empty": "Nichts Neues.",
+    "markAll": "Alle als gelesen markieren"
+  },
+  "tasks": {
+    "add": "Aufgabe hinzufügen",
+    "placeholder": "Brot kaufen",
+    "empty": "Keine offenen Aufgaben.",
+    "due": "Fällig {date}",
+    "complete": "{title} als erledigt markieren",
+    "reopen": "{title} als offen markieren",
+    "showDone": "Erledigte Aufgaben anzeigen",
+    "hideDone": "Erledigte Aufgaben ausblenden"
+  },
+  "files": {
+    "upload": "Hochladen",
+    "uploaded": "{name} hochgeladen.",
+    "empty": "Hier sind keine Dateien.",
+    "root": "Dateien",
+    "open": "{name} öffnen",
+    "size": "{size} · {date}"
+  },
+  "memory": {
+    "title": "Gedächtnis",
+    "search": "Dein Gedächtnis durchsuchen",
+    "empty": "Nichts gefunden.",
+    "recent": "Kürzlich gelernt",
+    "forget": "Vergessen",
+    "forgetTitle": "Das vergessen?",
+    "forgetBody": "Es wird mit allen Versionen gelöscht. Dein Assistent nutzt es nicht mehr.",
+    "forgotten": "Vergessen."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "instances": "Instanzen",
+    "inUse": "In Benutzung",
+    "use": "{name} verwenden",
+    "add": "Weitere Instanz koppeln",
+    "forget": "Auf diesem Telefon vergessen",
+    "forgetBody": "Die Sitzung dieses Telefons auf {host} wird beendet und seine Tokens werden hier gelöscht.",
+    "notifications": "Benachrichtigungen",
+    "notify": "Auf diesem Telefon benachrichtigen",
+    "pushPrivacy": "Benachrichtigungen sagen nur, dass etwas passiert ist. Du liest sie in der App, direkt von deiner Instanz.",
+    "pushUnavailable": "Diese Instanz sendet keine Benachrichtigungen an Telefone. Ihre Administration kann sie einschalten.",
+    "pushNoBuild": "Diese Version der App kann keine Benachrichtigungen empfangen.",
+    "pushDenied": "Benachrichtigungen für Bragnan sind in den Einstellungen dieses Telefons blockiert.",
+    "voice": "Stimme",
+    "voiceMode": {
+      "system": "Die Sprachfunktion dieses Telefons",
+      "local": "Die Stimme deiner Instanz",
+      "provider": "Ein Modellanbieter"
+    },
+    "speakReplies": "Antworten vorlesen",
+    "about": "Bragnan {version}",
+    "moved": "{host} antwortet jetzt unter {url}. Sein Schlüssel beweist, dass es dieselbe Instanz ist. Die neue Adresse verwenden?",
+    "useAddress": "Neue Adresse verwenden",
+    "untrusted": "Der Server unter {host} kann nicht beweisen, dass er deine Instanz ist. Ihm wird nichts gesendet, bis er es kann.",
+    "signedOut": "Dieses Telefon wurde von {host} abgemeldet. Kopple es erneut, um fortzufahren."
+  }
+}
