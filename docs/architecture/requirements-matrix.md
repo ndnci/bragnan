@@ -148,4 +148,4 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | DOC-002 | Marketing website | out of this repository | — | — | — |
 | DOC-003 | README (logos, badges, real screenshots, architecture, quickstart) | done (badges go live with the first release and Pages) | `README.md`, `docs/assets/brand`, `docs/public/screenshots`, `.github/workflows/docs.yml` | `make screenshots` (`scripts/screenshots.sh`, `apps/web/screenshots/readme.spec.ts`) | `docs/contributing.md` |
 | DOC-004 | Release workflow (semver, notes, signed artifacts) | done (the workflows first run on the first tag: Sigstore signing and attestations are not exercised locally) | `.github/workflows/release.yml`, `.github/workflows/images.yml`, `scripts/release-prepare.sh`, `scripts/release-assets.sh`, `scripts/release-notes.sh` | `scripts/test-release.sh` (CI job `rust`) | `docs/contributing.md` |
-| DOC-005 | Resource measurements | planned | — | — | — |
+| DOC-005 | Resource measurements (idle and load) | done | `scripts/measure-resources.sh`, `scripts/measure/load.mjs` | `make measure` (report in the docs) | `docs/operations/resources.md` |

@@ -53,6 +53,9 @@ Bragnan answers on `http://127.0.0.1:3000`. Templates for **Coolify**, **Dokploy
 **OpenShip** are in [`deploy/platforms`](deploy/platforms).
 See [Installing](docs/operations/install.md) for every option.
 
+At rest the four services use about 150 MiB of memory together; see
+[Resource use](docs/operations/resources.md) for measurements at rest and under load.
+
 ## What it does
 
 - **Memory you can see.** What it learns is filed under topics and projects, with where it came

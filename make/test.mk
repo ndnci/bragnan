@@ -1,4 +1,4 @@
-.PHONY: test test-unit test-integration test-e2e test-js test-install test-templates test-release
+.PHONY: test test-unit test-integration test-e2e test-js test-install test-templates test-release measure
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
@@ -22,3 +22,6 @@ test-templates: ## Deploy the Coolify, Dokploy and OpenShip templates locally (n
 
 test-release: ## The release tooling: files, notes and version bumps in a throwaway clone (publishes nothing)
 	@scripts/test-release.sh
+
+measure: ## Measure memory, CPU, latency and disk of an instance at rest and under load (needs `make docker-build`)
+	@scripts/measure-resources.sh

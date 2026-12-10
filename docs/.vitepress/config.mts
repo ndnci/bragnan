@@ -42,6 +42,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Coolify, Dokploy, OpenShip", link: "/operations/platforms" },
         { text: "Updates", link: "/operations/updates" },
         { text: "Health center", link: "/operations/health" },
+        { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },
         { text: "Files and storage", link: "/operations/files" },
         { text: "Command line", link: "/operations/cli" },

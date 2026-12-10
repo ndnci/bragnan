@@ -6,7 +6,8 @@ covers the installer, and that page covers what runs.
 
 ## What you need
 
-- Linux on amd64 or arm64, with 2 GB of memory (4 GB is comfortable) and 10 GB free.
+- Linux on amd64 or arm64, with 2 GB of memory (4 GB is comfortable) and 10 GB free. What the
+  services actually use is measured in [Resource use](resources.md).
 - Docker Engine with the Compose plugin, 2.20 or newer. The installer does not install Docker:
   see [docs.docker.com/engine/install](https://docs.docker.com/engine/install/). Rootless Docker
   works.
