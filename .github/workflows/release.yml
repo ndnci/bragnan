@@ -2,7 +2,8 @@
 # the installer, the deployment bundle, the platform templates and the browser extension, listed
 # in SHA256SUMS. SHA256SUMS is signed with Sigstore (keyless, this workflow's identity) and every
 # file gets a build provenance attestation. From the same tag, images.yml builds and signs the
-# images, docs.yml publishes the documentation and screenshots.yml refreshes the screenshots.
+# images and screenshots.yml refreshes the screenshots; docs.yml publishes the documentation from
+# the release commit on main.
 # It can also be run by hand for an existing tag, e.g. to redo a release whose first run failed.
 name: Release
 

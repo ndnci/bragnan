@@ -1,12 +1,11 @@
-# The documentation site, published to GitHub Pages on every push to main that touches it, on
-# version tags, or by hand. Pages must be enabled once in the repository settings, with
-# "GitHub Actions" as the source.
+# The documentation site, published to GitHub Pages on every push to main that touches it (a
+# release commit does: it closes the changelog section), or by hand. Pages must be enabled once in
+# the repository settings, with "GitHub Actions" as the source; its environment deploys from main.
 name: Docs
 
 on:
   push:
     branches: [main]
-    tags: ["v*.*.*"]
     paths:
       - "docs/**"
       - "CHANGELOG.md"

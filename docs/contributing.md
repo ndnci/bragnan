@@ -62,7 +62,8 @@ command and one push; everything after the push is automatic:
    packages, the phone app and the OpenAPI document, and turns the changelog's **Unreleased**
    section into the version's section. It commits, tags and pushes nothing; it prints the
    commands to run once the changes are reviewed (commit, annotated tag `v1.2.0`, push).
-2. Pushing the tag starts the workflows, and the release is out when they finish:
+2. Pushing the release commit and the tag starts the workflows, and the release is out when
+   they finish:
    - **Release** builds the release files with `scripts/release-assets.sh` (the installer and the
      templates with the version and addresses filled in, the deployment bundle, the browser
      extension), lists them in `SHA256SUMS`, signs that list with Sigstore, attests every file's
@@ -70,7 +71,8 @@ command and one push; everything after the push is automatic:
      the changelog section, the commits by kind, and how to install and check the files.
    - **Images** builds the container images for amd64 and arm64, tags them `x.y.z`, `x.y` and
      `latest`, and signs them. Every push to main also publishes `edge` images.
-   - **Docs** publishes this site (it is also published when a push to main changes it).
+   - **Docs** publishes this site from the release commit on main (and from every push to main
+     that changes it).
    - **Screenshots** takes the README's screenshots again from the new version and commits them
      to main when they changed.
 
