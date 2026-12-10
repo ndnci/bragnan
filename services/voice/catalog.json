@@ -1,0 +1,309 @@
+{
+  "$comment": "Models the voice service can run (ADR-0031). Every file is pinned to a repository revision and checked against its SHA-256 and size before it is kept. Bragnan downloads a model only when an administrator asks for it.",
+  "models": [
+    {
+      "id": "whisper-tiny",
+      "kind": "stt",
+      "name": "Whisper tiny",
+      "languages": ["multi"],
+      "license": "MIT",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp",
+      "ram_mb": 400,
+      "cores": 1,
+      "files": [
+        {
+          "name": "model.bin",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin",
+          "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+          "size": 77691713
+        }
+      ]
+    },
+    {
+      "id": "whisper-base",
+      "kind": "stt",
+      "name": "Whisper base",
+      "languages": ["multi"],
+      "license": "MIT",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp",
+      "ram_mb": 600,
+      "cores": 2,
+      "files": [
+        {
+          "name": "model.bin",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
+          "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+          "size": 147951465
+        }
+      ]
+    },
+    {
+      "id": "whisper-small",
+      "kind": "stt",
+      "name": "Whisper small",
+      "languages": ["multi"],
+      "license": "MIT",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp",
+      "ram_mb": 1200,
+      "cores": 4,
+      "files": [
+        {
+          "name": "model.bin",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+          "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+          "size": 487601967
+        }
+      ]
+    },
+    {
+      "id": "piper-en_US-kristin-medium",
+      "kind": "tts",
+      "name": "Kristin",
+      "languages": ["en"],
+      "gender": "female",
+      "license": "Public domain (LibriVox)",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_US/kristin/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/en/en_US/kristin/medium/en_US-kristin-medium.onnx",
+          "sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+          "size": 63531379
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/en/en_US/kristin/medium/en_US-kristin-medium.onnx.json",
+          "sha256": "5681426d4aead22195de70531eeeeddb46493cfaffc5764b2ea3db73428b651c",
+          "size": 4968
+        }
+      ]
+    },
+    {
+      "id": "piper-en_US-joe-medium",
+      "kind": "tts",
+      "name": "Joe",
+      "languages": ["en"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_US/joe/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/en/en_US/joe/medium/en_US-joe-medium.onnx",
+          "sha256": "58afce0321b8d9c46d7cdf9c16500cc55a793b4220212dba6b70fb788b3baf06",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/en/en_US/joe/medium/en_US-joe-medium.onnx.json",
+          "sha256": "3d6d5410b3795cb1950595247ef8f06190719e6fdbfa3a2356d8ec368e1aad33",
+          "size": 4794
+        }
+      ]
+    },
+    {
+      "id": "piper-fr_FR-siwis-medium",
+      "kind": "tts",
+      "name": "Siwis",
+      "languages": ["fr"],
+      "gender": "female",
+      "license": "CC BY 4.0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/fr/fr_FR/siwis/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+          "sha256": "641d1ab097da2b81128c076810edb052b385decc8be3381814802a64a73baf99",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json",
+          "sha256": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+          "size": 4875
+        }
+      ]
+    },
+    {
+      "id": "piper-fr_FR-gilles-low",
+      "kind": "tts",
+      "name": "Gilles",
+      "languages": ["fr"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/fr/fr_FR/gilles/low",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx",
+          "sha256": "5cd711846720e261c2a176f6924c198a7424d0a75dd4b0a5357a5fb9cb739285",
+          "size": 63104526
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx.json",
+          "sha256": "5a47cc0789e91267d17666bbec842dd92950669271a09023eb6970ee364cf88a",
+          "size": 4158
+        }
+      ]
+    },
+    {
+      "id": "piper-de_DE-eva_k-x_low",
+      "kind": "tts",
+      "name": "Eva",
+      "languages": ["de"],
+      "gender": "female",
+      "license": "M-AILABS Speech Dataset licence (BSD-style)",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/de/de_DE/eva_k/x_low",
+      "ram_mb": 150,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.onnx",
+          "sha256": "e88cf290fbfb768bf111330d2e8a46e376b0d85e3423a28bfebbc863a260dad8",
+          "size": 20628813
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.onnx.json",
+          "sha256": "ef14b3dcb279ab4b18422a7a132877bee7a148821bd91152fb7ae9c4b3d79625",
+          "size": 4158
+        }
+      ]
+    },
+    {
+      "id": "piper-de_DE-thorsten-medium",
+      "kind": "tts",
+      "name": "Thorsten",
+      "languages": ["de"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/de/de_DE/thorsten/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+          "sha256": "7e64762d8e5118bb578f2eea6207e1a35a8e0c30595010b666f983fc87bb7819",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json",
+          "sha256": "974adee790533adb273a1ac88f49027d2a1b8f0f2cf4905954a4791e79264e85",
+          "size": 4819
+        }
+      ]
+    },
+    {
+      "id": "piper-es_MX-claude-high",
+      "kind": "tts",
+      "name": "Claude",
+      "languages": ["es"],
+      "gender": "female",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/es/es_MX/claude/high",
+      "ram_mb": 300,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/es/es_MX/claude/high/es_MX-claude-high.onnx",
+          "sha256": "3ef40a71ea63852cd8ab7e6fa7d2ecdcfa67a0b47c9c48e3f10e02ee02083ea0",
+          "size": 63122309
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/es/es_MX/claude/high/es_MX-claude-high.onnx.json",
+          "sha256": "1afc81f703c0e4cb3b4d7c0dca096b8b54a98806807f0170cf5eb5557723c12d",
+          "size": 4963
+        }
+      ]
+    },
+    {
+      "id": "piper-es_ES-davefx-medium",
+      "kind": "tts",
+      "name": "Davefx",
+      "languages": ["es"],
+      "gender": "male",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/es/es_ES/davefx/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+          "sha256": "6658b03b1a6c316ee4c265a9896abc1393353c2d9e1bca7d66c2c442e222a917",
+          "size": 63201294
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json",
+          "sha256": "0e0dda87c732f6f38771ff274a6380d9252f327dca77aa2963d5fbdf9ec54842",
+          "size": 4817
+        }
+      ]
+    },
+    {
+      "id": "piper-it_IT-paola-medium",
+      "kind": "tts",
+      "name": "Paola",
+      "languages": ["it"],
+      "gender": "female",
+      "license": "CC0",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/it/it_IT/paola/medium",
+      "ram_mb": 250,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/it/it_IT/paola/medium/it_IT-paola-medium.onnx",
+          "sha256": "6fc918b5a0ea6137382833dddfa567bffbe6a5060c02043c87192ee59c04210c",
+          "size": 63511038
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/it/it_IT/paola/medium/it_IT-paola-medium.onnx.json",
+          "sha256": "aea19c0a7fce29fbc359b93f10e7902854401e4c95ae2ea328ae516b15d296cf",
+          "size": 7099
+        }
+      ]
+    },
+    {
+      "id": "piper-it_IT-riccardo-x_low",
+      "kind": "tts",
+      "name": "Riccardo",
+      "languages": ["it"],
+      "gender": "male",
+      "license": "M-AILABS Speech Dataset licence (BSD-style)",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/it/it_IT/riccardo/x_low",
+      "ram_mb": 150,
+      "cores": 1,
+      "files": [
+        {
+          "name": "voice.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx",
+          "sha256": "1368de15f123275a7ef951c9e5e30be0f58a032daa14a0da44037443c1d1d21b",
+          "size": 28130791
+        },
+        {
+          "name": "voice.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx.json",
+          "sha256": "146ab9c634afe524e9fb7530f2510df7a42fb1db56b52658ca1fb3d98001a62a",
+          "size": 4161
+        }
+      ]
+    }
+  ]
+}

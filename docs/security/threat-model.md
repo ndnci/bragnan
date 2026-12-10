@@ -1,6 +1,6 @@
 # Threat model
 
-Version 19 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
+Version 20 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -54,6 +54,9 @@ zero-knowledge.
 9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
    server's authorization server with a code; Bragnan then holds tokens for that person's
    accounts there (ADR-0024).
+10. **Core → voice service.** The API sends recordings and text to the instance's voice service
+    with a token, and the worker sends it the model files an administrator installs. The service
+    sits on the internal network with no route out (ADR-0031).
 
 ## Threats and mitigations
 
@@ -411,6 +414,25 @@ XOAUTH2 over IMAP and SMTP.
   browser or while a password field holds something, at most 100 per request, deleted for good
   past the retention they chose. Pictures can still show private data a page displays: the
   settings warn about it.
+
+### Eavesdropping and voice
+
+- In the instance's voice mode, recordings go from the browser to the API and from the API to the
+  voice service, nowhere else. The service is on the internal network without a route out, runs
+  read-only as a non-root user without capabilities, and drops audio and text once answered;
+  nothing is logged but failures, without their content (VO-001, ADR-0031).
+- The service never downloads anything. Model files come from a catalog pinned to repository
+  revisions, are fetched by the worker through the egress guard (HTTPS, public addresses, every
+  redirect checked again) only when an administrator asks, and are kept only when their size and
+  SHA-256 match. A tampered mirror or CDN cannot plant a different model.
+- The browser mode warns that the browser's recognition may send audio to its vendor; a provider
+  mode sends recordings to the provider the person chose. Recordings are never stored by
+  Bragnan, in any mode.
+- The microphone is opened only by a press of the button, or after an answer in a conversation
+  the person turned on, and released as soon as the recording ends.
+
+**Residual:** anyone who can talk near an open microphone in conversation mode can send a
+message as the person; the usual approvals still apply to what the assistant does with it.
 
 ## Known gaps
 

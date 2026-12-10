@@ -118,6 +118,12 @@
       "noMatch": "Aucune demande ne correspond.",
       "error": "Impossible de charger vos demandes.",
       "topic": "sujet {title}"
+    },
+    "stopReading": "Arrêter la lecture",
+    "micError": {
+      "unsupported": "Ce navigateur ne peut pas enregistrer le micro.",
+      "denied": "L’accès au micro est bloqué. Autorisez-le dans les réglages du site de votre navigateur pour parler.",
+      "unavailable": "Aucun micro n’a pu être utilisé."
     }
   },
   "panel": {
@@ -184,7 +190,8 @@
       "email": "Email",
       "chats": "Messageries",
       "mcp": "Autres applications (MCP)",
-      "connections": "Comptes connectés"
+      "connections": "Comptes connectés",
+      "voice": "Voix"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -616,7 +623,8 @@
     },
     "live": {
       "open": "Voir le navigateur"
-    }
+    },
+    "codeOmitted": "(code affiché à l’écran)"
   },
   "memory": {
     "tabs": {
@@ -2174,6 +2182,14 @@
         "unknown": "La dernière vérification des mises à jour a échoué.",
         "off": "La vérification des mises à jour n'est pas configurée. Bragnan fonctionne sans.",
         "action": "Ouvrir Mises à jour"
+      },
+      "voice": {
+        "title": "Service vocal",
+        "ok": "La transcription et les voix fonctionnent sur ce serveur ({stt} et {tts} installés) ; l’audio n’en sort pas.",
+        "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles. Définissez BRAGNAN_VOICE_URL pour en ajouter un.",
+        "unreachable": "Le service vocal ne répond pas à son adresse. La voix passe par le navigateur ou un fournisseur en attendant.",
+        "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Réglages → Voix.",
+        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit."
       }
     }
   },
@@ -2877,5 +2893,77 @@
     "delete": "Supprimer toutes les images",
     "deleteConfirm": "Supprimer définitivement {count, plural, one {cette image} other {ces # images}} ?",
     "deleted": "{count, plural, =0 {Rien à supprimer.} one {# image supprimée.} other {# images supprimées.}}"
+  },
+  "voice": {
+    "title": "Voix",
+    "intro": "Comment votre assistant vous entend et vous parle.",
+    "mode": "La voix est traitée par",
+    "modes": {
+      "system": "Votre navigateur",
+      "systemHint": "Gratuit, rien à configurer. La qualité et les langues dépendent de votre navigateur et de votre appareil.",
+      "local": "Ce serveur",
+      "localHint": "Votre voix reste sur ce serveur : rien n’est envoyé ailleurs. La rapidité dépend du matériel du serveur.",
+      "localMissing": "Indisponible : ce serveur n’a pas de service vocal.",
+      "provider": "Un fournisseur de modèles",
+      "providerHint": "Vos enregistrements et les réponses à lire partent chez le fournisseur choisi, qui les facture."
+    },
+    "systemPrivacy": "La reconnaissance vocale de votre navigateur peut envoyer ce que vous dites à son éditeur (par exemple Google, Apple ou Microsoft). Ce n’est pas confidentiel : choisissez ce serveur si vous en avez besoin.",
+    "provider": "Fournisseur",
+    "sttModel": "Modèle de transcription",
+    "ttsModel": "Modèle de voix",
+    "voiceName": "Voix",
+    "usual": "Celui du fournisseur par défaut",
+    "providerCost": "Chaque enregistrement et chaque réponse lue est facturé par le fournisseur. La voix n’est pas comptée dans vos budgets.",
+    "automatic": "Le meilleur installé",
+    "automaticVoice": "Automatique (une voix féminine s’il y en a une)",
+    "noneInstalled": "Rien d’installé pour l’instant",
+    "gender": {
+      "female": "féminine",
+      "male": "masculine"
+    },
+    "rate": "Débit de parole",
+    "speakReplies": "Lire les réponses à voix haute",
+    "speakRepliesHint": "Arrêtez à tout moment avec le bouton près du micro, en parlant ou en tapant.",
+    "conversation": "Poursuivre la conversation",
+    "conversationHint": "Après la lecture d’une réponse, le micro se rouvre et ce que vous dites est envoyé. Ne dites rien pour arrêter.",
+    "privacy": "Les enregistrements ne sont pas conservés : ils sont transcrits puis effacés. Vous pouvez retirer l’accès au micro à tout moment dans les réglages du site de votre navigateur.",
+    "try": "Enregistrer et essayer",
+    "sample": "Bonjour ! Voici ma voix quand je vous lis mes réponses.",
+    "local": {
+      "title": "La voix de ce serveur",
+      "intro": "Les modèles qui fonctionnent sur ce serveur. Rien n’est téléchargé sans la demande d’un administrateur ; chaque fichier est vérifié avec son empreinte publiée.",
+      "notConfigured": "Ce serveur n’a pas de service vocal. Démarrez-le avec le profil compose voice et définissez BRAGNAN_VOICE_URL (voir le guide d’exploitation).",
+      "unreachable": "Le service vocal ne répond pas pour le moment.",
+      "hardware": "Ce serveur : {cores} cœurs ({arch}), {memory} de mémoire, {disk} libres pour les modèles.",
+      "gpuUnused": "Une carte graphique est présente mais pas utilisée : la voix tourne sur le processeur.",
+      "honest": "Un petit serveur peut transcrire des messages courts, mais pas suivre une conversation fluide : faites la mesure ci-dessous avant de compter dessus.",
+      "sttTitle": "Transcription",
+      "ttsTitle": "Voix",
+      "multilingual": "nombreuses langues",
+      "reasons": {
+        "memory_low": "Pas assez de mémoire pour ce modèle.",
+        "memory_tight": "Mémoire juste : d’autres tâches peuvent le ralentir.",
+        "cpu_few": "Peu de cœurs de processeur : ce sera lent.",
+        "disk_low": "Pas assez d’espace disque libre.",
+        "arch_untested": "Non testé sur ce type de processeur."
+      },
+      "rating": {
+        "suited": "Adapté",
+        "limited": "Limite",
+        "not_recommended": "Déconseillé"
+      },
+      "installed": "Installé",
+      "receiving": "Téléchargement {percent} %",
+      "waiting": "En attente de téléchargement",
+      "failed": "Le téléchargement a échoué : {error}",
+      "install": "Installer",
+      "installConfirm": "Télécharger {name} ({size}) depuis {host} ? Licence : {license}.",
+      "notRecommendedWarning": "Ce serveur est déconseillé pour ce modèle : il risque d’être très lent ou d’échouer.",
+      "remove": "Retirer",
+      "removeConfirm": "Retirer {name} de ce serveur ?",
+      "measure": "Mesurer",
+      "benchFast": "{factor} s de travail par seconde de parole : assez rapide pour suivre.",
+      "benchSlow": "{factor} s de travail par seconde de parole : plus lent que la parole."
+    }
   }
 }

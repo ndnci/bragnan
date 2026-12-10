@@ -13388,6 +13388,360 @@
         }
       }
     },
+    "/api/v1/voice/local": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "The instance's voice service: the machine it runs on, how fit it is for each model, and what is\ninstalled. Anyone signed in may look (to choose a voice); administrators manage the models.",
+        "operationId": "getLocalVoice",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalVoiceDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/local/models/{id}": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Downloads a model of the catalog onto the instance's voice service, in the background\n(administrators). The files come from the catalog's pinned addresses and are kept only when\ntheir checksums match.",
+        "operationId": "installLocalVoiceModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Download started"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Removes a model from the instance's voice service (administrators).",
+        "operationId": "removeLocalVoiceModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/local/models/{id}/benchmark": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Measures an installed model on this machine (administrators): a few seconds of work.",
+        "operationId": "benchmarkLocalVoiceModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Benchmark"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/settings": {
+      "get": {
+        "tags": [
+          "voice"
+        ],
+        "operationId": "getVoiceSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "voice"
+        ],
+        "operationId": "setVoiceSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoiceSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceSettingsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/speak": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Reads text aloud with the caller's voice settings: the audio itself (`audio/wav` or\n`audio/mpeg`), not kept. With the instance's voice the speaking rate is applied already;\nwith a provider the player applies it.",
+        "operationId": "speakVoice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeakRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The speech",
+            "content": {
+              "audio/mpeg": {}
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voice/transcribe": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "Turns a recording (the request body, an `audio/*` type) into text, with the caller's voice\nsettings. The audio is not kept.",
+        "operationId": "transcribeVoice",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "description": "The language spoken (ISO 639-1, such as `en` or `fr`); detected when absent.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The recording (audio/webm, audio/ogg, audio/wav, audio/mpeg or audio/mp4)",
+          "content": {
+            "audio/webm": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces": {
       "post": {
         "tags": [
@@ -14637,6 +14991,26 @@
           }
         }
       },
+      "Assessment": {
+        "type": "object",
+        "required": [
+          "rating",
+          "reasons"
+        ],
+        "properties": {
+          "rating": {
+            "type": "string",
+            "description": "`suited`, `limited` or `not_recommended`."
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Why, when not suited: `memory_low`, `memory_tight`, `cpu_few`, `disk_low`, `arch_untested`."
+          }
+        }
+      },
       "Assignable": {
         "type": "object",
         "description": "Members of a workspace who can be assigned a task.",
@@ -15140,6 +15514,31 @@
           "webhook",
           "manual"
         ]
+      },
+      "Benchmark": {
+        "type": "object",
+        "required": [
+          "seconds",
+          "audio_seconds",
+          "factor"
+        ],
+        "properties": {
+          "audio_seconds": {
+            "type": "number",
+            "format": "double",
+            "description": "Seconds of speech handled."
+          },
+          "factor": {
+            "type": "number",
+            "format": "double",
+            "description": "Seconds of work per second of speech: below 1 keeps up with speaking."
+          },
+          "seconds": {
+            "type": "number",
+            "format": "double",
+            "description": "Seconds of work."
+          }
+        }
       },
       "BirthdayDto": {
         "type": "object",
@@ -17180,6 +17579,21 @@
           }
         }
       },
+      "FailedInstall": {
+        "type": "object",
+        "required": [
+          "model",
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        }
+      },
       "FavoriteRequest": {
         "type": "object",
         "required": [
@@ -17975,6 +18389,43 @@
           }
         }
       },
+      "Hardware": {
+        "type": "object",
+        "required": [
+          "arch",
+          "cores",
+          "memory_mb",
+          "gpu"
+        ],
+        "properties": {
+          "arch": {
+            "type": "string"
+          },
+          "cores": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "disk_free_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Free space for models, when it can be read.",
+            "minimum": 0
+          },
+          "gpu": {
+            "type": "boolean",
+            "description": "A GPU is present (this build does not use it)."
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "HardwareDto": {
         "type": "object",
         "description": "How well this server could run models locally, for the setup assistant's recommendation.",
@@ -18580,6 +19031,154 @@
         "properties": {
           "status": {
             "type": "string"
+          }
+        }
+      },
+      "LocalModel": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "languages",
+          "license",
+          "source",
+          "size",
+          "installed",
+          "assessment"
+        ],
+        "properties": {
+          "assessment": {
+            "$ref": "#/components/schemas/Assessment"
+          },
+          "gender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "installed": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`stt` (speech to text) or `tts` (text to speech)."
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "receiving": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Receiving",
+                "description": "Progress while the files are being received."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Download size in bytes.",
+            "minimum": 0
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "LocalStatus": {
+        "type": "object",
+        "required": [
+          "hardware",
+          "models",
+          "busy"
+        ],
+        "properties": {
+          "busy": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Requests running or waiting.",
+            "minimum": 0
+          },
+          "hardware": {
+            "$ref": "#/components/schemas/Hardware"
+          },
+          "loaded": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The speech-to-text model held in memory, if any."
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModel"
+            }
+          }
+        }
+      },
+      "LocalVoiceDto": {
+        "type": "object",
+        "required": [
+          "configured",
+          "reachable",
+          "can_manage",
+          "installing",
+          "failed"
+        ],
+        "properties": {
+          "can_manage": {
+            "type": "boolean",
+            "description": "The caller may install and remove models."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "The instance has a voice service (`BRAGNAN_VOICE_URL`)."
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FailedInstall"
+            },
+            "description": "Models whose last download failed, with the reason."
+          },
+          "installing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Models waiting to be downloaded or being downloaded."
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "It answered just now."
+          },
+          "status": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LocalStatus",
+                "description": "The machine, the catalog and what is installed (when reachable)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -21110,6 +21709,25 @@
           }
         }
       },
+      "Receiving": {
+        "type": "object",
+        "required": [
+          "received",
+          "total"
+        ],
+        "properties": {
+          "received": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "RecentRequest": {
         "type": "object",
         "description": "A request the person made, for the composer's history.",
@@ -22770,6 +23388,25 @@
           }
         }
       },
+      "SpeakRequest": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its language (ISO 639-1), to choose a voice when none is set."
+          },
+          "text": {
+            "type": "string",
+            "description": "What to read aloud (at most 4,000 characters; longer text is cut)."
+          }
+        }
+      },
       "SplitContextRequest": {
         "type": "object",
         "required": [
@@ -23748,6 +24385,17 @@
             "items": {
               "$ref": "#/components/schemas/ToolDto"
             }
+          }
+        }
+      },
+      "TranscriptDto": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
           }
         }
       },
@@ -24851,6 +25499,88 @@
           }
         }
       },
+      "VoiceMode": {
+        "type": "string",
+        "enum": [
+          "system",
+          "local",
+          "provider"
+        ]
+      },
+      "VoiceSettings": {
+        "type": "object",
+        "required": [
+          "mode",
+          "rate",
+          "speak_replies",
+          "conversation"
+        ],
+        "properties": {
+          "conversation": {
+            "type": "boolean",
+            "description": "After an answer is read, listen again (opt-in; needs `speak_replies`)."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/VoiceMode"
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Provider mode: the provider used both ways."
+          },
+          "rate": {
+            "type": "number",
+            "format": "float",
+            "description": "Speaking rate, 0.5 to 2."
+          },
+          "speak_replies": {
+            "type": "boolean",
+            "description": "Read the assistant's answers aloud."
+          },
+          "stt_model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Provider mode: models for transcription and speech (the provider's usual ones when empty)."
+          },
+          "tts_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "voice": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The voice's name in this mode (the mode's default, a female voice when there is one, when\nempty)."
+          }
+        }
+      },
+      "VoiceSettingsDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VoiceSettings"
+          },
+          {
+            "type": "object",
+            "required": [
+              "local_available"
+            ],
+            "properties": {
+              "local_available": {
+                "type": "boolean",
+                "description": "Whether the instance's voice service is set up (the `local` mode)."
+              }
+            }
+          }
+        ]
+      },
       "WebhookAccepted": {
         "type": "object",
         "required": [
@@ -25048,6 +25778,10 @@
     {
       "name": "mail",
       "description": "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"
+    },
+    {
+      "name": "voice",
+      "description": "Voice: settings, speech to text and text to speech, and the instance's own voice service"
     }
   ]
 }

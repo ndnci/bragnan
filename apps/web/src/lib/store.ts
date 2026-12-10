@@ -51,6 +51,9 @@ interface UiState {
   focusFile: string | null;
   /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
   focusApp: string | null;
+  /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
+  listenRequest: number;
+  requestListen: () => void;
   setPresence: (s: PresenceState) => void;
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
@@ -104,6 +107,8 @@ export const useUi = create<UiState>((set) => ({
   memoryQuery: null,
   inboxOpen: false,
   onboardingOpen: false,
+  listenRequest: 0,
+  requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
   setPresence: (presence) => set({ presence }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   // Opened from the menu: no focused person or preselected tab.

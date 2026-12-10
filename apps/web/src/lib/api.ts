@@ -2610,3 +2610,92 @@ export function useDeleteBrowserRecordings() {
     },
   });
 }
+
+// --- Voice (VO-001) ---
+
+export const voiceKeys = {
+  settings: ["voice", "settings"] as const,
+  local: ["voice", "local"] as const,
+};
+
+export type VoiceSettings = Schemas["VoiceSettingsDto"];
+export type LocalVoice = Schemas["LocalVoiceDto"];
+
+export function useVoiceSettings(enabled = true) {
+  return useQuery({
+    queryKey: voiceKeys.settings,
+    queryFn: () => unwrap(api.GET("/api/v1/voice/settings")),
+    enabled,
+    staleTime: 60_000,
+  });
+}
+
+export function useSetVoiceSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["VoiceSettings"]) => unwrap(api.PUT("/api/v1/voice/settings", { body })),
+    onSuccess: (s) => qc.setQueryData(voiceKeys.settings, s),
+  });
+}
+
+/** The instance's voice service; checked again every few seconds while a model downloads. */
+export function useLocalVoice(enabled = true) {
+  return useQuery({
+    queryKey: voiceKeys.local,
+    queryFn: () => unwrap(api.GET("/api/v1/voice/local")),
+    enabled,
+    refetchInterval: (q) => {
+      const d = q.state.data;
+      return d && (d.installing.length > 0 || d.status?.models.some((m) => m.receiving)) ? 3000 : false;
+    },
+  });
+}
+
+export function useInstallVoiceModel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/voice/local/models/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: voiceKeys.local }),
+  });
+}
+
+export function useRemoveVoiceModel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/voice/local/models/{id}", { params: { path: { id } } })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: voiceKeys.local }),
+  });
+}
+
+export function useBenchmarkVoiceModel() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/voice/local/models/{id}/benchmark", { params: { path: { id } } })),
+  });
+}
+
+/** Turns a recording into text with the caller's voice settings (the audio is not kept). */
+export async function transcribeAudio(audio: Blob, language?: string): Promise<string> {
+  const res = await unwrap(
+    api.POST("/api/v1/voice/transcribe", {
+      params: { query: { language: language ?? null } },
+      body: audio as unknown as number[],
+      bodySerializer: (b: unknown) => b as BodyInit,
+      headers: { "content-type": audio.type || "audio/webm" },
+    }),
+  );
+  return res.text;
+}
+
+/** Speech for a piece of text with the caller's voice settings. */
+export async function speakText(text: string, language?: string, signal?: AbortSignal): Promise<Blob> {
+  return (await unwrap(
+    api.POST("/api/v1/voice/speak", {
+      body: { text, language: language ?? null },
+      parseAs: "blob",
+      signal,
+    }),
+  )) as Blob;
+}

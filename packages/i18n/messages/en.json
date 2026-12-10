@@ -118,6 +118,12 @@
       "noMatch": "No request matches.",
       "error": "Your requests could not be loaded.",
       "topic": "topic {title}"
+    },
+    "stopReading": "Stop reading aloud",
+    "micError": {
+      "unsupported": "This browser cannot record the microphone.",
+      "denied": "Microphone access is blocked. Allow it in your browser’s site settings to speak.",
+      "unavailable": "No microphone could be used."
     }
   },
   "panel": {
@@ -184,7 +190,8 @@
       "email": "Email",
       "chats": "Chats",
       "mcp": "Other apps (MCP)",
-      "connections": "Connected accounts"
+      "connections": "Connected accounts",
+      "voice": "Voice"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -616,7 +623,8 @@
     },
     "live": {
       "open": "Watch the browser"
-    }
+    },
+    "codeOmitted": "(code shown on screen)"
   },
   "memory": {
     "tabs": {
@@ -2174,6 +2182,14 @@
         "unknown": "The last update check failed.",
         "off": "Update checks are not set up. Bragnan works without them.",
         "action": "Open Updates"
+      },
+      "voice": {
+        "title": "Voice service",
+        "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
+        "off": "No voice service on this server; people use their browser’s speech or a model provider. Set BRAGNAN_VOICE_URL to add one.",
+        "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
+        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Settings → Voice.",
+        "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model."
       }
     }
   },
@@ -2877,5 +2893,77 @@
     "delete": "Delete all pictures",
     "deleteConfirm": "Delete {count, plural, one {this picture} other {these # pictures}} for good?",
     "deleted": "{count, plural, =0 {Nothing to delete.} one {# picture deleted.} other {# pictures deleted.}}"
+  },
+  "voice": {
+    "title": "Voice",
+    "intro": "How your assistant hears you and speaks to you.",
+    "mode": "Speech handled by",
+    "modes": {
+      "system": "Your browser",
+      "systemHint": "Free, nothing to set up. Quality and languages depend on your browser and device.",
+      "local": "This server",
+      "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
+      "localMissing": "Not available: this server has no voice service.",
+      "provider": "A model provider",
+      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them."
+    },
+    "systemPrivacy": "Your browser’s speech recognition may send what you say to its vendor (for example Google, Apple or Microsoft). It is not private: choose this server if you need that.",
+    "provider": "Provider",
+    "sttModel": "Speech-to-text model",
+    "ttsModel": "Speech model",
+    "voiceName": "Voice",
+    "usual": "The provider’s usual one",
+    "providerCost": "Each recording and each answer read aloud is billed by the provider. Voice use is not counted in your budgets.",
+    "automatic": "The best one installed",
+    "automaticVoice": "Automatic (a female voice when there is one)",
+    "noneInstalled": "Nothing installed yet",
+    "gender": {
+      "female": "female",
+      "male": "male"
+    },
+    "rate": "Speaking rate",
+    "speakReplies": "Read answers aloud",
+    "speakRepliesHint": "Stop at any time with the button by the microphone, by speaking or by typing.",
+    "conversation": "Keep the conversation going",
+    "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
+    "privacy": "Recordings are not kept: they are turned into text and dropped. You can take back microphone access at any time in your browser’s site settings.",
+    "try": "Save and try",
+    "sample": "Hello! This is how I will sound when I read my answers to you.",
+    "local": {
+      "title": "This server’s voice",
+      "intro": "Models that run on this server. Nothing is downloaded until an administrator asks; every file is checked against its published checksum.",
+      "notConfigured": "This server has no voice service. Start it with the compose profile voice and set BRAGNAN_VOICE_URL (see the operations guide).",
+      "unreachable": "The voice service does not answer right now.",
+      "hardware": "This server: {cores} cores ({arch}), {memory} of memory, {disk} free for models.",
+      "gpuUnused": "A graphics card is present but not used: speech runs on the processor.",
+      "honest": "A small server can transcribe short messages, but not keep up with a fluent conversation: use the measure below before relying on it.",
+      "sttTitle": "Speech to text",
+      "ttsTitle": "Voices",
+      "multilingual": "many languages",
+      "reasons": {
+        "memory_low": "Not enough memory for this model.",
+        "memory_tight": "Memory is tight: other work may slow it down.",
+        "cpu_few": "Few processor cores: it will be slow.",
+        "disk_low": "Not enough free disk space.",
+        "arch_untested": "Not tested on this kind of processor."
+      },
+      "rating": {
+        "suited": "Suited",
+        "limited": "Limited",
+        "not_recommended": "Not recommended"
+      },
+      "installed": "Installed",
+      "receiving": "Downloading {percent} %",
+      "waiting": "Waiting to download",
+      "failed": "The download failed: {error}",
+      "install": "Install",
+      "installConfirm": "Download {name} ({size}) from {host}? Licence: {license}.",
+      "notRecommendedWarning": "This server is not recommended for this model: it may be very slow or fail.",
+      "remove": "Remove",
+      "removeConfirm": "Remove {name} from this server?",
+      "measure": "Measure",
+      "benchFast": "{factor} s of work per second of speech: fast enough to keep up.",
+      "benchSlow": "{factor} s of work per second of speech: slower than speaking."
+    }
   }
 }

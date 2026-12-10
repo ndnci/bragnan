@@ -136,7 +136,10 @@ async fn serve() -> anyhow::Result<()> {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
         }),
     })
-    .register(bragnan_agent::approvals::ExpireApprovals);
+    .register(bragnan_agent::approvals::ExpireApprovals)
+    .register(bragnan_agent::voice_local::Install {
+        voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
+    });
 
     let shutdown = CancellationToken::new();
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));

@@ -44,6 +44,8 @@ pub struct AppState {
     pub oauth: bragnan_oauth::Clients,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    /// The instance's voice service, when configured (ADR-0031).
+    pub voice: Option<bragnan_agent::voice_local::LocalVoice>,
 }
 
 impl AppState {
@@ -84,6 +86,7 @@ impl AppState {
                 )),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
+            voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),
                 cfg.mode,

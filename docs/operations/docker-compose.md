@@ -51,6 +51,8 @@ of this for you; this page describes what it does, for people who prefer to do i
 
 4. Start it: `docker compose up -d`. Add `--profile tls` with `BRAGNAN_DOMAIN` set to let Caddy
    obtain a certificate; otherwise put your own reverse proxy in front of `127.0.0.1:3000`.
+   Optional services have their own profiles: `sandbox` ([code sandbox](sandbox.md)) and `voice`
+   ([voice](voice.md)).
 5. Open the one-time setup link printed by the API: `docker compose logs api | grep setup`.
 
 ## Building the images yourself

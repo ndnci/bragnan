@@ -302,6 +302,20 @@ pub fn router(state: AppState) -> Router {
             get(routes::browser::get_settings).put(routes::browser::set_settings),
         )
         .route("/browser/recordings", delete(routes::browser::delete_recordings))
+        .route(
+            "/voice/settings",
+            get(routes::voice::get_settings).put(routes::voice::set_settings),
+        )
+        .route("/voice/speak", post(routes::voice::speak))
+        .route("/voice/local", get(routes::voice::local))
+        .route(
+            "/voice/local/models/{id}",
+            post(routes::voice::install).delete(routes::voice::remove),
+        )
+        .route(
+            "/voice/local/models/{id}/benchmark",
+            post(routes::voice::benchmark),
+        )
         .route("/providers/catalog", get(routes::providers::catalog_list))
         .route(
             "/providers",
@@ -557,12 +571,13 @@ pub fn router(state: AppState) -> Router {
         )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 
-    // Documents and memory imports are larger than ordinary requests.
+    // Documents, memory imports and recordings are larger than ordinary requests.
     let large = Router::new()
         .route("/memory/sources/upload", post(routes::memory::upload_source))
         .route("/memory/import", post(routes::memory::import_memory))
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
+        .route("/voice/transcribe", post(routes::voice::transcribe))
         .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
         .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES));
     let api = api.merge(large).layer(TimeoutLayer::with_status_code(

@@ -118,6 +118,12 @@
       "noMatch": "Ninguna solicitud coincide.",
       "error": "No se pudieron cargar tus solicitudes.",
       "topic": "tema {title}"
+    },
+    "stopReading": "Dejar de leer en voz alta",
+    "micError": {
+      "unsupported": "Este navegador no puede grabar el micrófono.",
+      "denied": "El acceso al micrófono está bloqueado. Permítelo en la configuración del sitio de tu navegador para hablar.",
+      "unavailable": "No se pudo usar ningún micrófono."
     }
   },
   "panel": {
@@ -184,7 +190,8 @@
       "email": "Correo",
       "chats": "Chats",
       "mcp": "Otras apps (MCP)",
-      "connections": "Cuentas conectadas"
+      "connections": "Cuentas conectadas",
+      "voice": "Voz"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -616,7 +623,8 @@
     },
     "live": {
       "open": "Ver el navegador"
-    }
+    },
+    "codeOmitted": "(código mostrado en pantalla)"
   },
   "memory": {
     "tabs": {
@@ -2174,6 +2182,14 @@
         "unknown": "La última comprobación de actualizaciones falló.",
         "off": "La comprobación de actualizaciones no está configurada. Bragnan funciona sin ella.",
         "action": "Abrir Actualizaciones"
+      },
+      "voice": {
+        "title": "Servicio de voz",
+        "ok": "La transcripción y las voces funcionan en este servidor ({stt} y {tts} instalados); el audio no sale de él.",
+        "off": "No hay servicio de voz en este servidor; cada persona usa la voz de su navegador o un proveedor de modelos. Define BRAGNAN_VOICE_URL para añadir uno.",
+        "unreachable": "El servicio de voz no responde en su dirección. Mientras tanto, la voz pasa por el navegador o un proveedor.",
+        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Ajustes → Voz.",
+        "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño."
       }
     }
   },
@@ -2877,5 +2893,77 @@
     "delete": "Eliminar todas las imágenes",
     "deleteConfirm": "¿Eliminar definitivamente {count, plural, one {esta imagen} other {estas # imágenes}}?",
     "deleted": "{count, plural, =0 {Nada que eliminar.} one {# imagen eliminada.} other {# imágenes eliminadas.}}"
+  },
+  "voice": {
+    "title": "Voz",
+    "intro": "Cómo te escucha tu asistente y cómo te habla.",
+    "mode": "La voz la procesa",
+    "modes": {
+      "system": "Tu navegador",
+      "systemHint": "Gratis, nada que configurar. La calidad y los idiomas dependen de tu navegador y tu dispositivo.",
+      "local": "Este servidor",
+      "localHint": "Tu voz se queda en este servidor: no se envía a ningún otro sitio. La velocidad depende del hardware del servidor.",
+      "localMissing": "No disponible: este servidor no tiene servicio de voz.",
+      "provider": "Un proveedor de modelos",
+      "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra."
+    },
+    "systemPrivacy": "El reconocimiento de voz de tu navegador puede enviar lo que dices a su fabricante (por ejemplo Google, Apple o Microsoft). No es privado: elige este servidor si lo necesitas.",
+    "provider": "Proveedor",
+    "sttModel": "Modelo de transcripción",
+    "ttsModel": "Modelo de voz",
+    "voiceName": "Voz",
+    "usual": "El habitual del proveedor",
+    "providerCost": "Cada grabación y cada respuesta leída la cobra el proveedor. La voz no se cuenta en tus presupuestos.",
+    "automatic": "El mejor instalado",
+    "automaticVoice": "Automática (una voz femenina si la hay)",
+    "noneInstalled": "Aún no hay nada instalado",
+    "gender": {
+      "female": "femenina",
+      "male": "masculina"
+    },
+    "rate": "Velocidad de habla",
+    "speakReplies": "Leer las respuestas en voz alta",
+    "speakRepliesHint": "Para cuando quieras con el botón junto al micrófono, hablando o escribiendo.",
+    "conversation": "Seguir la conversación",
+    "conversationHint": "Después de leer una respuesta, el micrófono se vuelve a abrir y lo que digas se envía. No digas nada para parar.",
+    "privacy": "Las grabaciones no se guardan: se convierten en texto y se descartan. Puedes retirar el acceso al micrófono cuando quieras en la configuración del sitio de tu navegador.",
+    "try": "Guardar y probar",
+    "sample": "¡Hola! Así sonaré cuando te lea mis respuestas.",
+    "local": {
+      "title": "La voz de este servidor",
+      "intro": "Modelos que funcionan en este servidor. No se descarga nada hasta que lo pide una persona administradora; cada archivo se comprueba con su suma de verificación publicada.",
+      "notConfigured": "Este servidor no tiene servicio de voz. Inícialo con el perfil de compose voice y define BRAGNAN_VOICE_URL (consulta la guía de operaciones).",
+      "unreachable": "El servicio de voz no responde ahora mismo.",
+      "hardware": "Este servidor: {cores} núcleos ({arch}), {memory} de memoria, {disk} libres para modelos.",
+      "gpuUnused": "Hay una tarjeta gráfica, pero no se usa: la voz funciona en el procesador.",
+      "honest": "Un servidor pequeño puede transcribir mensajes cortos, pero no seguir una conversación fluida: usa la medición de abajo antes de confiar en él.",
+      "sttTitle": "Transcripción",
+      "ttsTitle": "Voces",
+      "multilingual": "muchos idiomas",
+      "reasons": {
+        "memory_low": "No hay memoria suficiente para este modelo.",
+        "memory_tight": "Memoria justa: otras tareas pueden ralentizarlo.",
+        "cpu_few": "Pocos núcleos de procesador: irá lento.",
+        "disk_low": "No hay espacio libre suficiente en disco.",
+        "arch_untested": "No probado en este tipo de procesador."
+      },
+      "rating": {
+        "suited": "Adecuado",
+        "limited": "Justo",
+        "not_recommended": "No recomendado"
+      },
+      "installed": "Instalado",
+      "receiving": "Descargando {percent} %",
+      "waiting": "Esperando la descarga",
+      "failed": "La descarga ha fallado: {error}",
+      "install": "Instalar",
+      "installConfirm": "¿Descargar {name} ({size}) desde {host}? Licencia: {license}.",
+      "notRecommendedWarning": "Este servidor no se recomienda para este modelo: puede ir muy lento o fallar.",
+      "remove": "Quitar",
+      "removeConfirm": "¿Quitar {name} de este servidor?",
+      "measure": "Medir",
+      "benchFast": "{factor} s de trabajo por segundo de habla: lo bastante rápido para seguir el ritmo.",
+      "benchSlow": "{factor} s de trabajo por segundo de habla: más lento que hablar."
+    }
   }
 }

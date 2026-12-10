@@ -1,0 +1,464 @@
+//! Voice (VO-001): settings, speech through the instance's voice service (here a stand-in that
+//! answers like it) and through a model provider, and the administrator's model actions.
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::{Arc, Mutex};
+
+use axum::{
+    Json, Router,
+    body::{Body, Bytes},
+    extract::{Path, Query},
+    http::HeaderMap,
+    routing::{delete, get, post},
+};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::{sqlx, testing::fresh_db};
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use http::{Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+use uuid::Uuid;
+
+const PASSWORD: &str = "a-long-and-unique-passphrase";
+const TOKEN: &str = "voice-test-token-that-is-long-enough-1234";
+
+/// What the stand-in heard: (path, model or voice, language, size).
+type Heard = Arc<Mutex<Vec<(String, String, Option<String>, usize)>>>;
+
+fn models() -> Value {
+    let m = |id: &str, kind: &str, lang: &str, gender: Option<&str>, installed: bool| {
+        json!({ "id": id, "kind": kind, "name": id, "languages": [lang], "gender": gender, "license": "CC0",
+                "source": "https://example.org", "size": 1000, "installed": installed, "receiving": null,
+                "assessment": { "rating": "suited", "reasons": [] } })
+    };
+    json!([
+        m("whisper-tiny", "stt", "multi", None, true),
+        m("whisper-base", "stt", "multi", None, true),
+        m("whisper-small", "stt", "multi", None, false),
+        m("piper-fr_FR-gilles-low", "tts", "fr", Some("male"), true),
+        m("piper-fr_FR-siwis-medium", "tts", "fr", Some("female"), true),
+    ])
+}
+
+fn authorized(h: &HeaderMap) -> bool {
+    h.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok()) == Some(&format!("Bearer {TOKEN}"))
+}
+
+/// A stand-in for the voice service, on the loopback.
+async fn voice_service(heard: Heard) -> String {
+    let (h1, h2, h3) = (heard.clone(), heard.clone(), heard);
+    let app = Router::new()
+        .route(
+            "/v1/status",
+            get(|h: HeaderMap| async move {
+                assert!(authorized(&h));
+                Json(json!({ "hardware": { "arch": "x64", "cores": 4, "memory_mb": 8000, "disk_free_mb": 5000, "gpu": false },
+                             "models": models(), "loaded": null, "busy": 0 }))
+            }),
+        )
+        .route(
+            "/v1/transcribe",
+            post(
+                move |h: HeaderMap, Query(q): Query<std::collections::HashMap<String, String>>, body: Bytes| async move {
+                    assert!(authorized(&h));
+                    h1.lock().unwrap().push((
+                        "transcribe".into(),
+                        q["model"].clone(),
+                        q.get("language").cloned(),
+                        body.len(),
+                    ));
+                    Json(json!({ "text": "bonjour" }))
+                },
+            ),
+        )
+        .route(
+            "/v1/speak",
+            post(move |h: HeaderMap, Json(b): Json<Value>| async move {
+                assert!(authorized(&h));
+                h2.lock().unwrap().push((
+                    "speak".into(),
+                    b["voice"].as_str().unwrap_or_default().into(),
+                    b["rate"].as_f64().map(|r| r.to_string()),
+                    b["text"].as_str().unwrap_or_default().len(),
+                ));
+                ([(header::CONTENT_TYPE, "audio/wav")], b"RIFF----WAVE".to_vec())
+            }),
+        )
+        .route(
+            "/v1/models/{id}",
+            delete(move |Path(id): Path<String>| async move {
+                h3.lock().unwrap().push(("delete".into(), id, None, 0));
+                StatusCode::NO_CONTENT
+            }),
+        )
+        .route(
+            "/v1/models/{id}/benchmark",
+            post(|| async { Json(json!({ "seconds": 0.6, "audio_seconds": 5.0, "factor": 0.12 })) }),
+        );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await });
+    format!("http://{addr}")
+}
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, Bytes) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let (parts, body) = res.into_parts();
+    (
+        parts.status,
+        parts.headers,
+        body.collect().await.expect("body").to_bytes(),
+    )
+}
+
+async fn json_call(app: &Router, req: Request<Body>) -> (StatusCode, Value) {
+    let (s, _, b) = call(app, req).await;
+    (s, serde_json::from_slice(&b).unwrap_or(Value::Null))
+}
+
+fn cookie(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers.get_all(header::SET_COOKIE).iter().find_map(|v| {
+        let pair = v.to_str().ok()?.split(';').next()?;
+        pair.strip_prefix(&format!("{name}="))
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned)
+    })
+}
+
+struct Instance {
+    app: Router,
+    db: bragnan_db::Db,
+    session: String,
+    csrf: String,
+}
+
+impl Instance {
+    fn req(&self, method: &str, uri: &str, content_type: &str, body: Body) -> Request<Body> {
+        Request::builder()
+            .method(method)
+            .uri(uri)
+            .header(header::CONTENT_TYPE, content_type)
+            .header(
+                header::COOKIE,
+                format!("bragnan_session={}; bragnan_csrf={}", self.session, self.csrf),
+            )
+            .header("x-csrf-token", &self.csrf)
+            .body(body)
+            .unwrap()
+    }
+
+    fn web(&self, method: &str, uri: &str, body: Value) -> Request<Body> {
+        let body = if body.is_null() {
+            Body::empty()
+        } else {
+            Body::from(body.to_string())
+        };
+        self.req(method, uri, "application/json", body)
+    }
+
+    fn audio(&self, uri: &str, mime: &str) -> Request<Body> {
+        self.req("POST", uri, mime, Body::from(vec![1u8, 2, 3]))
+    }
+}
+
+async fn instance(voice: Option<String>) -> Instance {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-voice-{}", Uuid::now_v7()));
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        "BRAGNAN_VOICE_URL" => voice.clone(),
+        "BRAGNAN_VOICE_TOKEN" => voice.as_ref().map(|_| TOKEN.to_owned()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let res = app
+        .clone()
+        .oneshot(
+            Request::post("/api/v1/setup/bootstrap")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(
+                    json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
+                            "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let h = res.headers().clone();
+    Instance {
+        app,
+        db,
+        session: cookie(&h, "bragnan_session").unwrap(),
+        csrf: cookie(&h, "bragnan_csrf").unwrap(),
+    }
+}
+
+#[tokio::test]
+async fn speech_goes_where_each_person_chose() {
+    let heard: Heard = Arc::default();
+    let i = instance(Some(voice_service(heard.clone()).await)).await;
+
+    // The browser's own speech by default: nothing to do on the server.
+    let (s, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/settings", Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        (
+            v["mode"].as_str(),
+            v["local_available"].as_bool(),
+            v["rate"].as_f64()
+        ),
+        (Some("system"), Some(true), Some(1.0))
+    );
+    let (s, _) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/webm")).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+
+    for bad in [
+        json!({ "mode": "system", "rate": 3.0, "speak_replies": false, "conversation": false }),
+        json!({ "mode": "system", "rate": 1.0, "speak_replies": false, "conversation": true }),
+        json!({ "mode": "provider", "rate": 1.0, "speak_replies": false, "conversation": false }),
+    ] {
+        let (s, _) = json_call(&i.app, i.web("PUT", "/api/v1/voice/settings", bad)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+
+    // The instance's voice: the best installed model, and a female voice of the language.
+    let (s, v) = json_call(
+        &i.app,
+        i.web(
+            "PUT",
+            "/api/v1/voice/settings",
+            json!({ "mode": "local", "rate": 1.25, "speak_replies": true, "conversation": true }),
+        ),
+    )
+    .await;
+    assert_eq!((s, v["mode"].as_str()), (StatusCode::OK, Some("local")));
+    let (s, v) = json_call(
+        &i.app,
+        i.audio("/api/v1/voice/transcribe?language=fr", "audio/webm;codecs=opus"),
+    )
+    .await;
+    assert_eq!((s, v["text"].as_str()), (StatusCode::OK, Some("bonjour")));
+    let (s, _) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "text/plain")).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, h, b) = call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/voice/speak",
+            json!({ "text": "Bonjour", "language": "fr" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(h[header::CONTENT_TYPE], "audio/wav");
+    assert!(h[header::CACHE_CONTROL].to_str().unwrap().starts_with("no-store"));
+    assert_eq!(&b[..], b"RIFF----WAVE");
+    // A chosen voice that is installed wins.
+    let (s, _) = json_call(
+        &i.app,
+        i.web(
+            "PUT",
+            "/api/v1/voice/settings",
+            json!({ "mode": "local", "voice": "piper-fr_FR-gilles-low", "stt_model": "whisper-tiny", "rate": 1.0,
+                    "speak_replies": false, "conversation": false }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let _ = call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/ogg")).await;
+    let _ = call(
+        &i.app,
+        i.web("POST", "/api/v1/voice/speak", json!({ "text": "Salut" })),
+    )
+    .await;
+    assert_eq!(
+        heard.lock().unwrap().clone(),
+        [
+            (
+                "transcribe".to_owned(),
+                "whisper-base".to_owned(),
+                Some("fr".to_owned()),
+                3
+            ),
+            (
+                "speak".into(),
+                "piper-fr_FR-siwis-medium".into(),
+                Some("1.25".into()),
+                7
+            ),
+            ("transcribe".into(), "whisper-tiny".into(), None, 3),
+            (
+                "speak".into(),
+                "piper-fr_FR-gilles-low".into(),
+                Some("1".into()),
+                5
+            ),
+        ]
+    );
+
+    // A model provider, chosen on purpose.
+    let (s, p) = json_call(
+        &i.app,
+        i.web("POST", "/api/v1/providers", json!({ "kind": "fake" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{p}");
+    let (s, _) = json_call(
+        &i.app,
+        i.web(
+            "PUT",
+            "/api/v1/voice/settings",
+            json!({ "mode": "provider", "provider_id": p["id"], "rate": 1.0, "speak_replies": true, "conversation": false }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/webm")).await;
+    assert_eq!(
+        (s, v["text"].as_str()),
+        (
+            StatusCode::OK,
+            Some("Offline test transcript: 3 bytes of audio/webm received.")
+        )
+    );
+    let (s, h, _) = call(
+        &i.app,
+        i.web("POST", "/api/v1/voice/speak", json!({ "text": "Hello" })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert!(h[header::CONTENT_TYPE].to_str().unwrap().starts_with("audio/"));
+    let (s, _) = json_call(
+        &i.app,
+        i.web("POST", "/api/v1/voice/speak", json!({ "text": "  " })),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+#[tokio::test]
+async fn administrators_manage_the_instance_voice_models() {
+    let heard: Heard = Arc::default();
+    let i = instance(Some(voice_service(heard.clone()).await)).await;
+    let (s, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/local", Value::Null)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        (
+            v["configured"].as_bool(),
+            v["reachable"].as_bool(),
+            v["can_manage"].as_bool()
+        ),
+        (Some(true), Some(true), Some(true))
+    );
+    assert_eq!(v["status"]["hardware"]["cores"].as_u64(), Some(4));
+    assert_eq!(v["status"]["models"].as_array().map(Vec::len), Some(5));
+
+    // The download runs in the background, once at a time per model.
+    for _ in 0..2 {
+        let (s, _, _) = call(
+            &i.app,
+            i.web("POST", "/api/v1/voice/local/models/whisper-small", Value::Null),
+        )
+        .await;
+        assert_eq!(s, StatusCode::ACCEPTED);
+    }
+    let jobs: Vec<Value> = sqlx::query_scalar("SELECT payload FROM jobs WHERE kind = 'voice.install'")
+        .fetch_all(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(jobs, [json!({ "model": "whisper-small" })]);
+    let (_, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/local", Value::Null)).await;
+    assert_eq!(v["installing"], json!(["whisper-small"]));
+    // A failed download says why.
+    sqlx::query("UPDATE jobs SET status = 'dead', last_error = 'permanent: The file does not match its checksum.' WHERE kind = 'voice.install'")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let (_, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/local", Value::Null)).await;
+    assert_eq!(
+        (v["installing"].clone(), v["failed"].clone()),
+        (
+            json!([]),
+            json!([{ "model": "whisper-small", "error": "The file does not match its checksum." }])
+        )
+    );
+
+    let (s, _, _) = call(
+        &i.app,
+        i.web("POST", "/api/v1/voice/local/models/not-a-model", Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, v) = json_call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/voice/local/models/whisper-tiny/benchmark",
+            Value::Null,
+        ),
+    )
+    .await;
+    assert_eq!((s, v["factor"].as_f64()), (StatusCode::OK, Some(0.12)));
+    let (s, _, _) = call(
+        &i.app,
+        i.web("DELETE", "/api/v1/voice/local/models/whisper-tiny", Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert!(
+        heard
+            .lock()
+            .unwrap()
+            .iter()
+            .any(|h| h.0 == "delete" && h.1 == "whisper-tiny")
+    );
+    let actions: Vec<String> =
+        sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'voice.%' ORDER BY id")
+            .fetch_all(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(actions, ["voice.model.install", "voice.model.removed"]);
+}
+
+#[tokio::test]
+async fn without_a_voice_service_the_local_mode_is_refused() {
+    let i = instance(None).await;
+    let (_, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/settings", Value::Null)).await;
+    assert_eq!(v["local_available"].as_bool(), Some(false));
+    let (s, v) = json_call(
+        &i.app,
+        i.web(
+            "PUT",
+            "/api/v1/voice/settings",
+            json!({ "mode": "local", "rate": 1.0, "speak_replies": false, "conversation": false }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    let (_, v) = json_call(&i.app, i.web("GET", "/api/v1/voice/local", Value::Null)).await;
+    assert_eq!(
+        (v["configured"].as_bool(), v["status"].clone()),
+        (Some(false), Value::Null)
+    );
+    let (s, _, _) = call(
+        &i.app,
+        i.web("POST", "/api/v1/voice/local/models/whisper-tiny", Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::SERVICE_UNAVAILABLE);
+}

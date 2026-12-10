@@ -4093,6 +4093,122 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voice/local": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The instance's voice service: the machine it runs on, how fit it is for each model, and what is
+         *     installed. Anyone signed in may look (to choose a voice); administrators manage the models.
+         */
+        get: operations["getLocalVoice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/local/models/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Downloads a model of the catalog onto the instance's voice service, in the background
+         *     (administrators). The files come from the catalog's pinned addresses and are kept only when
+         *     their checksums match.
+         */
+        post: operations["installLocalVoiceModel"];
+        /** Removes a model from the instance's voice service (administrators). */
+        delete: operations["removeLocalVoiceModel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/local/models/{id}/benchmark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Measures an installed model on this machine (administrators): a few seconds of work. */
+        post: operations["benchmarkLocalVoiceModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getVoiceSettings"];
+        put: operations["setVoiceSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/speak": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reads text aloud with the caller's voice settings: the audio itself (`audio/wav` or
+         *     `audio/mpeg`), not kept. With the instance's voice the speaking rate is applied already;
+         *     with a provider the player applies it.
+         */
+        post: operations["speakVoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turns a recording (the request body, an `audio/*` type) into text, with the caller's voice
+         *     settings. The audio is not kept.
+         */
+        post: operations["transcribeVoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces": {
         parameters: {
             query?: never;
@@ -4499,6 +4615,12 @@ export interface components {
             /** @description Blocked apps, versions and publishers (administrators only). */
             blocks: components["schemas"]["AppBlock"][];
         };
+        Assessment: {
+            /** @description `suited`, `limited` or `not_recommended`. */
+            rating: string;
+            /** @description Why, when not suited: `memory_low`, `memory_tight`, `cpu_few`, `disk_low`, `arch_untested`. */
+            reasons: string[];
+        };
         /** @description Members of a workspace who can be assigned a task. */
         Assignable: {
             display_name: string;
@@ -4654,6 +4776,23 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        Benchmark: {
+            /**
+             * Format: double
+             * @description Seconds of speech handled.
+             */
+            audio_seconds: number;
+            /**
+             * Format: double
+             * @description Seconds of work per second of speech: below 1 keeps up with speaking.
+             */
+            factor: number;
+            /**
+             * Format: double
+             * @description Seconds of work.
+             */
+            seconds: number;
+        };
         BirthdayDto: {
             /** Format: int32 */
             day: number;
@@ -5310,6 +5449,10 @@ export interface components {
             text?: string | null;
             title: string;
         };
+        FailedInstall: {
+            error: string;
+            model: string;
+        };
         FavoriteRequest: {
             favorite: boolean;
         };
@@ -5551,6 +5694,20 @@ export interface components {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
         };
+        Hardware: {
+            arch: string;
+            /** Format: int32 */
+            cores: number;
+            /**
+             * Format: int64
+             * @description Free space for models, when it can be read.
+             */
+            disk_free_mb?: number | null;
+            /** @description A GPU is present (this build does not use it). */
+            gpu: boolean;
+            /** Format: int64 */
+            memory_mb: number;
+        };
         /** @description How well this server could run models locally, for the setup assistant's recommendation. */
         HardwareDto: {
             /** @description Processor threads; administrators only. */
@@ -5731,6 +5888,48 @@ export interface components {
         ListKind: "list" | "project";
         Liveness: {
             status: string;
+        };
+        LocalModel: {
+            assessment: components["schemas"]["Assessment"];
+            gender?: string | null;
+            id: string;
+            installed: boolean;
+            /** @description `stt` (speech to text) or `tts` (text to speech). */
+            kind: string;
+            languages: string[];
+            license: string;
+            name: string;
+            receiving?: components["schemas"]["Receiving"] | null;
+            /**
+             * Format: int64
+             * @description Download size in bytes.
+             */
+            size: number;
+            source: string;
+        };
+        LocalStatus: {
+            /**
+             * Format: int32
+             * @description Requests running or waiting.
+             */
+            busy: number;
+            hardware: components["schemas"]["Hardware"];
+            /** @description The speech-to-text model held in memory, if any. */
+            loaded?: string | null;
+            models: components["schemas"]["LocalModel"][];
+        };
+        LocalVoiceDto: {
+            /** @description The caller may install and remove models. */
+            can_manage: boolean;
+            /** @description The instance has a voice service (`BRAGNAN_VOICE_URL`). */
+            configured: boolean;
+            /** @description Models whose last download failed, with the reason. */
+            failed: components["schemas"]["FailedInstall"][];
+            /** @description Models waiting to be downloaded or being downloaded. */
+            installing: string[];
+            /** @description It answered just now. */
+            reachable: boolean;
+            status?: components["schemas"]["LocalStatus"] | null;
         };
         LoginRequest: {
             /** @description `web` (cookie session) or `mobile`/`extension`/`cli` (bearer token returned in the body). */
@@ -6533,6 +6732,12 @@ export interface components {
             migrations: string;
             status: string;
         };
+        Receiving: {
+            /** Format: int64 */
+            received: number;
+            /** Format: int64 */
+            total: number;
+        };
         /** @description A request the person made, for the composer's history. */
         RecentRequest: {
             /**
@@ -7049,6 +7254,12 @@ export interface components {
             origin?: string | null;
             title: string;
         };
+        SpeakRequest: {
+            /** @description Its language (ISO 639-1), to choose a voice when none is set. */
+            language?: string | null;
+            /** @description What to read aloud (at most 4,000 characters; longer text is cut). */
+            text: string;
+        };
         SplitContextRequest: {
             /** @description Messages moved to the new context. */
             message_ids: string[];
@@ -7362,6 +7573,9 @@ export interface components {
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
+        };
+        TranscriptDto: {
+            text: string;
         };
         TwoFactorConfirmRequest: {
             code: string;
@@ -7713,6 +7927,37 @@ export interface components {
         VaultShareRequest: {
             /** Format: uuid */
             user_id: string;
+        };
+        /** @enum {string} */
+        VoiceMode: "system" | "local" | "provider";
+        VoiceSettings: {
+            /** @description After an answer is read, listen again (opt-in; needs `speak_replies`). */
+            conversation: boolean;
+            mode: components["schemas"]["VoiceMode"];
+            /**
+             * Format: uuid
+             * @description Provider mode: the provider used both ways.
+             */
+            provider_id?: string | null;
+            /**
+             * Format: float
+             * @description Speaking rate, 0.5 to 2.
+             */
+            rate: number;
+            /** @description Read the assistant's answers aloud. */
+            speak_replies: boolean;
+            /** @description Provider mode: models for transcription and speech (the provider's usual ones when empty). */
+            stt_model?: string | null;
+            tts_model?: string | null;
+            /**
+             * @description The voice's name in this mode (the mode's default, a female voice when there is one, when
+             *     empty).
+             */
+            voice?: string | null;
+        };
+        VoiceSettingsDto: components["schemas"]["VoiceSettings"] & {
+            /** @description Whether the instance's voice service is set up (the `local` mode). */
+            local_available: boolean;
         };
         WebhookAccepted: {
             accepted: boolean;
@@ -17741,6 +17986,299 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getLocalVoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalVoiceDto"];
+                };
+            };
+        };
+    };
+    installLocalVoiceModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Download started */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeLocalVoiceModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    benchmarkLocalVoiceModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Benchmark"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getVoiceSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceSettingsDto"];
+                };
+            };
+        };
+    };
+    setVoiceSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceSettingsDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    speakVoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpeakRequest"];
+            };
+        };
+        responses: {
+            /** @description The speech */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "audio/mpeg": unknown;
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    transcribeVoice: {
+        parameters: {
+            query?: {
+                /** @description The language spoken (ISO 639-1, such as `en` or `fr`); detected when absent. */
+                language?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The recording (audio/webm, audio/ogg, audio/wav, audio/mpeg or audio/mp4) */
+        requestBody: {
+            content: {
+                "audio/webm": number[];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

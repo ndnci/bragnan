@@ -1,0 +1,395 @@
+//! Voice (VO-001, ADR-0031): each person's voice settings, and speech turned into text and back
+//! in the server-side modes (the instance's voice service, or one of their model providers). In
+//! the `system` mode the browser does both and nothing comes here but text. Audio is passed
+//! through and never stored or logged.
+
+use axum::{
+    Json,
+    body::Bytes,
+    extract::{Path, Query, State},
+    http::{HeaderMap, StatusCode, header},
+    response::IntoResponse,
+};
+use bragnan_agent::voice::{self, Engine, Settings};
+use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, audit, db_err};
+use bragnan_identity::session::AuthContext;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use utoipa::{IntoParams, ToSchema};
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+#[derive(Serialize, ToSchema)]
+pub struct VoiceSettingsDto {
+    #[serde(flatten)]
+    pub settings: Settings,
+    /// Whether the instance's voice service is set up (the `local` mode).
+    pub local_available: bool,
+}
+
+fn dto(state: &AppState, settings: Settings) -> VoiceSettingsDto {
+    VoiceSettingsDto {
+        settings,
+        local_available: state.voice.is_some(),
+    }
+}
+
+#[utoipa::path(get, operation_id = "getVoiceSettings", path = "/api/v1/voice/settings", tag = "voice",
+    responses((status = 200, body = VoiceSettingsDto)))]
+pub async fn get_settings(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<VoiceSettingsDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = voice::settings(&mut tx).await?;
+    Ok(Json(dto(&state, s)))
+}
+
+#[utoipa::path(put, operation_id = "setVoiceSettings", path = "/api/v1/voice/settings", tag = "voice",
+    request_body = Settings,
+    responses((status = 200, body = VoiceSettingsDto), (status = 422, body = Problem)))]
+pub async fn set_settings(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<Settings>,
+) -> ApiResult<Json<VoiceSettingsDto>> {
+    if req.mode == voice::VoiceMode::Local && state.voice.is_none() {
+        return Err(Error::field("mode", "no_local").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = voice::set(&mut tx, ctx.scope(), req).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(dto(&state, s)))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct TranscribeQuery {
+    /// The language spoken (ISO 639-1, such as `en` or `fr`); detected when absent.
+    pub language: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct TranscriptDto {
+    pub text: String,
+}
+
+fn browser_mode() -> Error {
+    Error::new(
+        ErrorKind::Conflict,
+        "Your browser handles speech in this mode: choose the instance's voice or a provider in Settings → Voice.",
+    )
+}
+
+fn no_local() -> Error {
+    Error::new(
+        ErrorKind::Unavailable,
+        "The instance's voice service is not set up.",
+    )
+}
+
+/// Turns a recording (the request body, an `audio/*` type) into text, with the caller's voice
+/// settings. The audio is not kept.
+#[utoipa::path(post, operation_id = "transcribeVoice", path = "/api/v1/voice/transcribe", tag = "voice",
+    params(TranscribeQuery),
+    request_body(content = Vec<u8>, content_type = "audio/webm", description = "The recording (audio/webm, audio/ogg, audio/wav, audio/mpeg or audio/mp4)"),
+    responses((status = 200, body = TranscriptDto), (status = 409, body = Problem), (status = 413, body = Problem),
+              (status = 422, body = Problem), (status = 503, body = Problem)))]
+pub async fn transcribe(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<TranscribeQuery>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> ApiResult<Json<TranscriptDto>> {
+    let mime = headers
+        .get(header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .map(|v| {
+            v.split(';')
+                .next()
+                .unwrap_or_default()
+                .trim()
+                .to_ascii_lowercase()
+        })
+        .unwrap_or_default();
+    if !matches!(
+        mime.as_str(),
+        "audio/webm" | "audio/ogg" | "audio/wav" | "audio/x-wav" | "audio/mpeg" | "audio/mp4"
+    ) {
+        return Err(Error::field("content_type", "unsupported").into());
+    }
+    if body.is_empty() {
+        return Err(Error::field("body", "empty").into());
+    }
+    if body.len() > voice::MAX_AUDIO_BYTES {
+        return Err(Error::new(ErrorKind::PayloadTooLarge, "The recording is too long.").into());
+    }
+    let language = q
+        .language
+        .filter(|l| l.len() == 2 && l.bytes().all(|b| b.is_ascii_lowercase()));
+    let (_, engine) = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        voice::engine(
+            &mut tx,
+            &state.envelope,
+            state.cfg.mode,
+            ctx.scope(),
+            state.voice.as_ref(),
+        )
+        .await?
+    };
+    let text = match engine {
+        Engine::Browser => return Err(browser_mode().into()),
+        Engine::NoLocal => return Err(no_local().into()),
+        Engine::Local { service, settings } => {
+            voice::transcribe_local(&service, &settings, body.to_vec(), language.as_deref()).await?
+        }
+        Engine::Provider {
+            provider,
+            kind,
+            settings,
+        } => {
+            voice::transcribe_with(provider.as_ref(), kind, &settings, body.to_vec(), &mime, language).await?
+        }
+    };
+    Ok(Json(TranscriptDto { text }))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct SpeakRequest {
+    /// What to read aloud (at most 4,000 characters; longer text is cut).
+    pub text: String,
+    /// Its language (ISO 639-1), to choose a voice when none is set.
+    #[serde(default)]
+    pub language: Option<String>,
+}
+
+/// Reads text aloud with the caller's voice settings: the audio itself (`audio/wav` or
+/// `audio/mpeg`), not kept. With the instance's voice the speaking rate is applied already;
+/// with a provider the player applies it.
+#[utoipa::path(post, operation_id = "speakVoice", path = "/api/v1/voice/speak", tag = "voice",
+    request_body = SpeakRequest,
+    responses((status = 200, description = "The speech", content_type = "audio/mpeg"), (status = 409, body = Problem),
+              (status = 422, body = Problem), (status = 503, body = Problem)))]
+pub async fn speak(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<SpeakRequest>,
+) -> ApiResult<impl IntoResponse> {
+    let text: String = req.text.trim().chars().take(voice::MAX_SPEAK_CHARS).collect();
+    if text.is_empty() {
+        return Err(Error::field("text", "required").into());
+    }
+    let (_, engine) = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        voice::engine(
+            &mut tx,
+            &state.envelope,
+            state.cfg.mode,
+            ctx.scope(),
+            state.voice.as_ref(),
+        )
+        .await?
+    };
+    let language = req
+        .language
+        .filter(|l| l.len() == 2 && l.bytes().all(|b| b.is_ascii_lowercase()));
+    let (mime, audio) = match engine {
+        Engine::Browser => return Err(browser_mode().into()),
+        Engine::NoLocal => return Err(no_local().into()),
+        Engine::Local { service, settings } => (
+            "audio/wav".to_owned(),
+            voice::speak_local(&service, &settings, &text, language.as_deref()).await?,
+        ),
+        Engine::Provider {
+            provider,
+            kind,
+            settings,
+        } => voice::speak_with(provider.as_ref(), kind, &settings, &text).await?,
+    };
+    let mime = if mime.starts_with("audio/") {
+        mime
+    } else {
+        "audio/mpeg".into()
+    };
+    Ok((
+        [
+            (header::CONTENT_TYPE, mime),
+            (header::CACHE_CONTROL, "no-store".to_owned()),
+        ],
+        audio,
+    ))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct LocalVoiceDto {
+    /// The instance has a voice service (`BRAGNAN_VOICE_URL`).
+    pub configured: bool,
+    /// It answered just now.
+    pub reachable: bool,
+    /// The caller may install and remove models.
+    pub can_manage: bool,
+    /// The machine, the catalog and what is installed (when reachable).
+    pub status: Option<LocalStatus>,
+    /// Models waiting to be downloaded or being downloaded.
+    pub installing: Vec<String>,
+    /// Models whose last download failed, with the reason.
+    pub failed: Vec<FailedInstall>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct FailedInstall {
+    pub model: String,
+    pub error: String,
+}
+
+async fn install_jobs(state: &AppState) -> Result<(Vec<String>, Vec<FailedInstall>), Error> {
+    // The latest attempt for each model, from the last week.
+    let rows: Vec<(String, String, Option<String>)> = bragnan_db::sqlx::query_as(
+        "SELECT DISTINCT ON (payload->>'model') payload->>'model', status::text, last_error
+           FROM jobs WHERE kind = $1 AND created_at > now() - interval '7 days'
+          ORDER BY payload->>'model', created_at DESC",
+    )
+    .bind(voice_local::INSTALL_KIND)
+    .fetch_all(state.db.system())
+    .await
+    .map_err(db_err)?;
+    let mut installing = Vec::new();
+    let mut failed = Vec::new();
+    for (model, status, error) in rows {
+        match status.as_str() {
+            "queued" | "running" => installing.push(model),
+            "dead" => failed.push(FailedInstall {
+                model,
+                error: error
+                    .unwrap_or_default()
+                    .trim_start_matches("permanent: ")
+                    .trim_start_matches("retryable: ")
+                    .chars()
+                    .take(300)
+                    .collect(),
+            }),
+            _ => {}
+        }
+    }
+    Ok((installing, failed))
+}
+
+/// The instance's voice service: the machine it runs on, how fit it is for each model, and what is
+/// installed. Anyone signed in may look (to choose a voice); administrators manage the models.
+#[utoipa::path(get, operation_id = "getLocalVoice", path = "/api/v1/voice/local", tag = "voice",
+    responses((status = 200, body = LocalVoiceDto)))]
+pub async fn local(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<LocalVoiceDto>> {
+    let Some(service) = state.voice.as_ref() else {
+        return Ok(Json(LocalVoiceDto {
+            configured: false,
+            reachable: false,
+            can_manage: ctx.is_instance_admin,
+            status: None,
+            installing: vec![],
+            failed: vec![],
+        }));
+    };
+    let status = service.status().await.ok();
+    let (installing, failed) = install_jobs(&state).await?;
+    // A download that finished is no longer waiting, whatever its job says.
+    let installed = |id: &str| {
+        status
+            .as_ref()
+            .is_some_and(|s| s.models.iter().any(|m| m.id == id && m.installed))
+    };
+    Ok(Json(LocalVoiceDto {
+        configured: true,
+        reachable: status.is_some(),
+        can_manage: ctx.is_instance_admin,
+        installing: installing.into_iter().filter(|id| !installed(id)).collect(),
+        failed: failed.into_iter().filter(|f| !installed(&f.model)).collect(),
+        status,
+    }))
+}
+
+fn managed(state: &AppState, ctx: &AuthContext, id: &str) -> Result<voice_local::LocalVoice, Error> {
+    if !ctx.is_instance_admin {
+        return Err(Error::forbidden());
+    }
+    let service = state.voice.clone().ok_or_else(no_local)?;
+    voice_local::model(id)
+        .ok_or_else(|| Error::new(ErrorKind::NotFound, "This model is not in the catalog."))?;
+    Ok(service)
+}
+
+async fn record(state: &AppState, ctx: &AuthContext, id: &str, action: &str) -> Result<(), Error> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            target_type: Some("voice_model"),
+            target_id: Some(id.to_owned()),
+            metadata: json!({}),
+            ..AuditEntry::new(action, "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)
+}
+
+/// Downloads a model of the catalog onto the instance's voice service, in the background
+/// (administrators). The files come from the catalog's pinned addresses and are kept only when
+/// their checksums match.
+#[utoipa::path(post, operation_id = "installLocalVoiceModel", path = "/api/v1/voice/local/models/{id}", tag = "voice",
+    params(("id" = String, Path)),
+    responses((status = 202, description = "Download started"), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 503, body = Problem)))]
+pub async fn install(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    managed(&state, &ctx, &id)?;
+    let (installing, _) = install_jobs(&state).await?;
+    if !installing.contains(&id) {
+        let job = bragnan_queue::NewJob::new("default", voice_local::INSTALL_KIND, json!({ "model": id }))
+            .idempotency_key(format!("voice.install:{id}:{}", bragnan_core::ids::new_id()))
+            .max_attempts(3);
+        state.queue.enqueue(job).await?;
+        record(&state, &ctx, &id, "voice.model.install").await?;
+    }
+    Ok(StatusCode::ACCEPTED)
+}
+
+/// Removes a model from the instance's voice service (administrators).
+#[utoipa::path(delete, operation_id = "removeLocalVoiceModel", path = "/api/v1/voice/local/models/{id}", tag = "voice",
+    params(("id" = String, Path)),
+    responses((status = 204, description = "Removed"), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn remove(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    let service = managed(&state, &ctx, &id)?;
+    service.remove(&id).await?;
+    record(&state, &ctx, &id, "voice.model.removed").await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Measures an installed model on this machine (administrators): a few seconds of work.
+#[utoipa::path(post, operation_id = "benchmarkLocalVoiceModel", path = "/api/v1/voice/local/models/{id}/benchmark", tag = "voice",
+    params(("id" = String, Path)),
+    responses((status = 200, body = Benchmark), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn benchmark(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Benchmark>> {
+    let service = managed(&state, &ctx, &id)?;
+    Ok(Json(service.benchmark(&id).await?))
+}

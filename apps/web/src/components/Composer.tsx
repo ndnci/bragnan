@@ -7,10 +7,14 @@ import {
   IconPaperclip,
   IconPlayerStopFilled,
   IconPlus,
+  IconVolumeOff,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import type { RecentRequest } from "@/lib/api";
+import { transcribeAudio, useVoiceSettings, type RecentRequest } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
+import { MicrophoneError, record, type Recording } from "@/lib/recorder";
+import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { RecentRequests } from "./RecentRequests";
 
@@ -63,6 +67,7 @@ export function Composer({
   onOpenRecent,
 }: ComposerProps) {
   const t = useTranslations("composer");
+  const tc = useTranslations();
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -71,7 +76,18 @@ export function Composer({
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const recognition = useRef<SpeechRecognitionLike | null>(null);
+  const recording = useRef<Recording | null>(null);
   const setPresence = useUi((s) => s.setPresence);
+  const listenRequest = useUi((s) => s.listenRequest);
+  const voice = useVoiceSettings();
+  const mode = voice.data?.mode ?? "system";
+  const conversation = voice.data?.conversation ?? false;
+  const speaking = useSpeaking();
+  // The latest values, for callbacks that outlive a render (recognition, recording).
+  const latest = useRef({ text, files, newTopic, busy, canSend, conversation });
+  useEffect(() => {
+    latest.current = { text, files, newTopic, busy, canSend, conversation };
+  });
 
   const addFiles = useCallback((list: FileList | File[]) => {
     const incoming = Array.from(list);
@@ -113,11 +129,36 @@ export function Composer({
     };
   }, [addFiles, attachments]);
 
-  const toggleMic = () => {
-    if (listening) {
-      recognition.current?.stop();
-      return;
-    }
+  /** Sends a message (or steers the request in progress), as the send button does. */
+  const submitText = useCallback(
+    (value: string) => {
+      const l = latest.current;
+      if (l.busy) {
+        if (uploading !== null || !onSteer || !value.trim()) return;
+        onSteer(value.trim());
+        setText("");
+        return;
+      }
+      if (!l.canSend || (!value.trim() && l.files.length === 0)) return;
+      onSend?.(value.trim(), l.files, l.newTopic);
+      setText("");
+      setFiles([]);
+      setNewTopic(false);
+    },
+    [onSend, onSteer, uploading],
+  );
+
+  /** What was said: sent at once in a conversation, otherwise left to read over. */
+  const heard = useCallback(
+    (value: string) => {
+      if (latest.current.conversation && value.trim()) submitText(value);
+      else setText(value);
+    },
+    [submitText],
+  );
+
+  // The browser's own recognition (system mode).
+  const listenWithBrowser = useCallback(() => {
     const Ctor = speechRecognitionCtor();
     if (!Ctor) {
       setVoiceNote(t("micUnsupported"));
@@ -128,19 +169,23 @@ export function Composer({
     rec.lang = locale;
     rec.interimResults = true;
     rec.continuous = false;
-    const base = text ? `${text.trimEnd()} ` : "";
+    const base = latest.current.text ? `${latest.current.text.trimEnd()} ` : "";
+    let said = "";
     rec.onresult = (e) => {
-      const transcript = Array.from(e.results)
+      said = Array.from(e.results)
         .map((r) => r[0]?.transcript ?? "")
         .join("");
-      setText(base + transcript);
+      setText(base + said);
       setPresence("transcribing");
     };
     rec.onend = () => {
+      recognition.current = null;
       setListening(false);
       setPresence("idle");
+      if (said.trim()) heard(base + said);
     };
     rec.onerror = () => {
+      said = "";
       setListening(false);
       setPresence("idle");
     };
@@ -148,21 +193,71 @@ export function Composer({
     rec.start();
     setListening(true);
     setPresence("listening");
+  }, [heard, locale, setPresence, t]);
+
+  // A recording turned into text on the server (the instance's voice or a provider).
+  const listenWithServer = useCallback(async () => {
+    const base = latest.current.text ? `${latest.current.text.trimEnd()} ` : "";
+    try {
+      recording.current = await record((audio) => {
+        recording.current = null;
+        setListening(false);
+        if (!audio) {
+          setPresence("idle");
+          return;
+        }
+        setPresence("transcribing");
+        transcribeAudio(audio, locale.split("-")[0])
+          .then((said) => {
+            if (said.trim()) heard(base + said.trim());
+          })
+          .catch((e: unknown) => setVoiceNote(errorMessage(e, tc)))
+          .finally(() => setPresence("idle"));
+      });
+      setVoiceNote(null);
+      setListening(true);
+      setPresence("listening");
+    } catch (e) {
+      setVoiceNote(e instanceof MicrophoneError ? t(`micError.${e.reason}`) : t("micUnsupported"));
+    }
+  }, [heard, locale, setPresence, t, tc]);
+
+  const startListening = useCallback(() => {
+    // Speaking over the assistant stops it.
+    speaker.stop();
+    if (mode === "system") listenWithBrowser();
+    else void listenWithServer();
+  }, [listenWithBrowser, listenWithServer, mode]);
+
+  const toggleMic = () => {
+    if (listening) {
+      recognition.current?.stop();
+      recording.current?.stop();
+      return;
+    }
+    startListening();
   };
+
+  // A conversation goes on: listen again once the answer was read.
+  const lastRequest = useRef(listenRequest);
+  useEffect(() => {
+    if (listenRequest === lastRequest.current) return;
+    lastRequest.current = listenRequest;
+    if (!recognition.current && !recording.current) queueMicrotask(startListening);
+  }, [listenRequest, startListening]);
+
+  // Leaving the page releases the microphone.
+  useEffect(
+    () => () => {
+      recognition.current?.stop();
+      recording.current?.cancel();
+    },
+    [],
+  );
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
-    if (busy) {
-      if (uploading !== null || !onSteer || !text.trim()) return;
-      onSteer(text.trim());
-      setText("");
-      return;
-    }
-    if (!canSend || (!text.trim() && files.length === 0)) return;
-    onSend?.(text.trim(), files, newTopic);
-    setText("");
-    setFiles([]);
-    setNewTopic(false);
+    submitText(text);
   };
 
   return (
@@ -182,7 +277,11 @@ export function Composer({
           aria-label={t("label")}
           placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}
-          onChange={(e) => setText(e.currentTarget.value)}
+          onChange={(e) => {
+            // Typing over the assistant stops it.
+            if (speaker.speaking) speaker.stop();
+            setText(e.currentTarget.value);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit();
           }}
@@ -264,6 +363,19 @@ export function Composer({
               <IconMicrophone size={20} stroke={1.6} />
             </ActionIcon>
           </Tooltip>
+          {speaking && (
+            <Tooltip label={t("stopReading")}>
+              <ActionIcon
+                variant="light"
+                color="accent"
+                size={35}
+                aria-label={t("stopReading")}
+                onClick={() => speaker.stop()}
+              >
+                <IconVolumeOff size={20} stroke={1.6} />
+              </ActionIcon>
+            </Tooltip>
+          )}
           <Tooltip label={newTopic ? t("newTopicActive") : t("newTopic")}>
             <ActionIcon
               variant={newTopic ? "light" : "subtle"}

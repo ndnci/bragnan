@@ -1,0 +1,19 @@
+{
+  "name": "@bragnan/voice",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "The voice service (ADR-0031): speech to text with whisper.cpp and text to speech with Piper, on the instance's own machine.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -133,6 +133,8 @@ pub struct Config {
     /// The code sandbox controller (X-003, ADR-0025); code tools are off while
     /// `BRAGNAN_SANDBOX_URL` is unset.
     pub sandbox: Option<SandboxConfig>,
+    /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
+    pub voice: Option<VoiceConfig>,
 }
 
 /// Where the worker asks for code runs. The controller is a separate service, usually on the
@@ -150,6 +152,17 @@ pub struct SandboxConfig {
     /// needs `BRAGNAN_SANDBOX_BROWSER_IMAGE`, and pages are reached through its egress proxy, so
     /// `BRAGNAN_SANDBOX_INTERNET` must be on too.
     pub browser: bool,
+}
+
+/// The voice service (VO-001, ADR-0031): speech to text and text to speech on the instance's own
+/// machine (whisper.cpp and Piper), usually on the internal network; plain HTTP is accepted for
+/// that reason.
+#[derive(Debug, Clone)]
+pub struct VoiceConfig {
+    /// Base URL of the service (`BRAGNAN_VOICE_URL`, for example `http://voice:8096`).
+    pub url: String,
+    /// Shared with the service (`BRAGNAN_VOICE_TOKEN` or `_FILE`, at least 32 characters).
+    pub token: Secret<String>,
 }
 
 /// An OAuth app registered at a provider (C-005, ADR-0024): confidential web client, authorization
@@ -417,6 +430,7 @@ impl Config {
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
+        let voice = voice_from(&get)?;
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -497,6 +511,7 @@ impl Config {
             telegram,
             whatsapp,
             sandbox,
+            voice,
         })
     }
 
@@ -791,6 +806,41 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
         token: Secret::new(token.trim().to_owned()),
         internet,
         browser,
+    }))
+}
+
+fn voice_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<VoiceConfig>, ConfigError> {
+    let Some(url) = get("BRAGNAN_VOICE_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    let ok = url::Url::parse(&url).is_ok_and(|u| {
+        matches!(u.scheme(), "http" | "https")
+            && u.host_str().is_some()
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.path() == "/"
+            && u.query().is_none()
+    });
+    if !ok {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_VOICE_URL",
+            reason: "must be the voice service's base URL, such as http://voice:8096".into(),
+        });
+    }
+    let token = secret_from(get, "BRAGNAN_VOICE_TOKEN", "BRAGNAN_VOICE_TOKEN_FILE")?
+        .ok_or(ConfigError::Missing("BRAGNAN_VOICE_TOKEN"))?;
+    if token.trim().len() < 32 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_VOICE_TOKEN",
+            reason: "must be at least 32 characters".into(),
+        });
+    }
+    Ok(Some(VoiceConfig {
+        url,
+        token: Secret::new(token.trim().to_owned()),
     }))
 }
 
@@ -1200,6 +1250,51 @@ mod tests {
         let w = c.whatsapp.unwrap_or_else(|| panic!("whatsapp"));
         assert_eq!(w.number.as_deref(), Some("33612345678"));
         assert_eq!(w.template, Some(("bragnan_notice".into(), "en_US".into())));
+    }
+
+    #[test]
+    fn the_voice_service_needs_a_base_url_and_a_long_token() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let token = "v".repeat(40);
+        let token = token.as_str();
+        assert!(cfg(&[]).unwrap_or_else(|e| panic!("{e}")).voice.is_none());
+        let c = cfg(&[
+            ("BRAGNAN_VOICE_URL", "http://voice:8096/"),
+            ("BRAGNAN_VOICE_TOKEN", token),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));
+        for bad in [
+            vec![("BRAGNAN_VOICE_URL", "http://voice:8096")],
+            vec![
+                ("BRAGNAN_VOICE_URL", "http://voice:8096"),
+                ("BRAGNAN_VOICE_TOKEN", "short"),
+            ],
+            vec![
+                ("BRAGNAN_VOICE_URL", "http://voice:8096/v1"),
+                ("BRAGNAN_VOICE_TOKEN", token),
+            ],
+            vec![
+                ("BRAGNAN_VOICE_URL", "http://u:p@voice:8096"),
+                ("BRAGNAN_VOICE_TOKEN", token),
+            ],
+            vec![
+                ("BRAGNAN_VOICE_URL", "ftp://voice"),
+                ("BRAGNAN_VOICE_TOKEN", token),
+            ],
+        ] {
+            assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
     }
 
     #[test]

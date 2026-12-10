@@ -22,6 +22,7 @@ import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
 import { useUi } from "@/lib/store";
+import { useSpeaking } from "@/lib/speaker";
 import { Composer } from "./Composer";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
@@ -71,6 +72,8 @@ export function Presence() {
     question: string;
     files: string[];
     conversationId: string;
+    /** Sent from here just now: its answer may be read aloud. */
+    fresh?: boolean;
   } | null>(null);
   // Attachments go to Files first (progress 0..1), then ride with the message.
   const [uploading, setUploading] = useState<number | null>(null);
@@ -86,6 +89,13 @@ export function Presence() {
     [],
   );
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
+  // The sphere shows when an answer is being read aloud.
+  const speaking = useSpeaking();
+  useEffect(() => {
+    const { presence, setPresence } = useUi.getState();
+    if (speaking) setPresence("speaking");
+    else if (presence === "speaking") setPresence("idle");
+  }, [speaking]);
 
   const fail = (e: unknown) =>
     notifications.show({
@@ -124,6 +134,7 @@ export function Presence() {
             question: text,
             files: files.map((f) => f.name),
             conversationId: created.run.conversation_id,
+            fresh: true,
           });
           setRunning(true);
         },
@@ -297,6 +308,7 @@ export function Presence() {
             files={run.files}
             agentName={me.data.agent?.name ?? "Bragnan"}
             onPhase={onPhase}
+            speak={run.fresh}
           />
         ) : (
           <>

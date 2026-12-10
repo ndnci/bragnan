@@ -26,6 +26,9 @@ mitigations in the [threat model](../security/threat-model.md).
                                 │ HTTP + token (optional)
                                 ▼
                         bragnan-sandbox ──► container engine: one locked-down container per run
+
+         bragnan-api, bragnan-worker ── HTTP + token (optional) ──► bragnan-voice
+                                         (whisper.cpp, Piper; internal network, no route out)
 ```
 
 - **bragnan-api** serves the REST API under `/api/v1` (OpenAPI at `/api/openapi.json`), Server-Sent
@@ -42,6 +45,10 @@ mitigations in the [threat model](../security/threat-model.md).
   container that reaches pages only through the egress proxy (ADR-0028,
   [operations](../operations/sandbox.md)); its owner can watch it and take it over from the web
   app, through the API (ADR-0029).
+- **bragnan-voice** (optional) turns speech into text and text into speech on the instance's own
+  machine, for people who choose it over their browser's speech or a provider; it has no route
+  out, and the worker hands it the pinned, checksummed models an administrator installs
+  (ADR-0031, [operations](../operations/voice.md)).
 - **bragnan** (CLI) administers an instance: setup, doctor, configuration check, updates, tokens,
   the agent kill switch, background tasks, apps, release signing, evaluations
   ([reference](../operations/cli.md)).
@@ -103,6 +110,7 @@ limits.
 | `crates/mcp` | MCP client (Streamable HTTP, and stdio through code sandbox sessions), tool validation, connected servers |
 | `crates/sandbox` | Code sandbox: the controller (`bragnan-sandbox`, Docker Engine API, hardened containers, tar input and output, sessions for MCP programs and the browser) and the client the agent's `run_code` and browser tools use |
 | `services/browser` | The browser driver started in the sandbox: Chromium through Playwright, JSON-RPC on its standard streams (ADR-0028) |
+| `services/voice` | The voice service: whisper.cpp and Piper behind a small Node server, with the pinned model catalog (ADR-0031) |
 | `crates/oauth` | OAuth connections: sign-in at email providers and MCP servers (discovery, registration, PKCE), sealed tokens, refresh with rotation, revocation |
 | `crates/evals` | Reproducible retrieval and memory evaluations |
 | `crates/api`, `crates/worker`, `crates/cli` | The three main binaries |

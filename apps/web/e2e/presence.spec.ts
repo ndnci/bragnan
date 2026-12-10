@@ -13,7 +13,7 @@ const password = `e2e-${Math.random().toString(36).slice(2)}-passphrase`;
 let page: Page;
 
 test.beforeAll(async ({ browser }) => {
-  page = await (await browser.newContext({ permissions: ["notifications"] })).newPage();
+  page = await (await browser.newContext({ permissions: ["notifications", "microphone"] })).newPage();
   page.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
   // Anything the Content-Security-Policy blocks is a bug: either an injection or a missing source.
   page.on("console", (m) => {
@@ -79,11 +79,14 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
-  // Advanced mode adds memory, limits, permissions, integrations, storage and network; the step stays.
+  // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 14 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 15 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 14 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 15 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 15 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
@@ -1407,7 +1410,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const wizard = other.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 11 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 12 · Profile" })).toBeVisible();
   await wizard.getByRole("button", { name: "Later" }).click();
   await expect(wizard).toHaveCount(0);
   await expect(other.getByRole("heading", { name: "What’s on your mind, Lord?" })).toBeVisible();
@@ -2184,6 +2187,58 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("voice: the browser by default, a provider on purpose, a recording becomes text and the answer is read", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Voice" }).click();
+  const voice = page.getByRole("region", { name: "Voice", exact: true });
+  await expect(voice.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await expect(voice.getByRole("note")).toContainText("not private");
+  // No voice service on this instance: the local mode is offered only with one.
+  await expect(voice.getByRole("radio", { name: "This server" })).toBeDisabled();
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await voice.getByRole("radio", { name: "A model provider" }).check();
+  await voice.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await expect(voice.getByText(/billed by the provider/)).toBeVisible();
+  await voice.getByRole("switch", { name: "Read answers aloud" }).check();
+  await expect(voice.getByRole("switch", { name: "Keep the conversation going" })).toBeEnabled();
+  await voice.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Saved").first()).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/settings-voice.png" });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Push to talk: the fake microphone is recorded, the server turns it into text.
+  const composer = page.getByRole("textbox", { name: "Message your agent" });
+  await composer.fill("");
+  await page.getByRole("button", { name: "Voice input" }).click();
+  const stop = page.getByRole("button", { name: "Stop listening" });
+  await expect(stop).toBeVisible();
+  await page.waitForTimeout(1200);
+  if (await stop.isVisible()) await stop.click();
+  await expect(composer).toHaveValue(/Offline test transcript: \d+ bytes of audio\/(webm|ogg) received\./, {
+    timeout: 15_000,
+  });
+
+  // The answer is read aloud with the provider's speech.
+  const spoken = page.waitForResponse((r) => r.url().includes("/api/v1/voice/speak") && r.status() === 200, {
+    timeout: 30_000,
+  });
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByTestId("agent-reply")).toContainText("Offline test transcript", { timeout: 30_000 });
+  await spoken;
+
+  // Back to the browser's speech, nothing read aloud, for the stories that follow.
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Voice" }).click();
+  await voice.getByRole("radio", { name: "Your browser" }).check();
+  await voice.getByRole("switch", { name: "Read answers aloud" }).uncheck();
+  await voice.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Saved").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("settings: rename agent, switch theme and language", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -2196,6 +2251,7 @@ test("settings: rename agent, switch theme and language", async () => {
   await expect(sections.getByRole("tab")).toHaveText([
     "Agent",
     "Models",
+    "Voice",
     "Usage & budgets",
     "Permissions",
     "Storage",

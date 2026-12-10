@@ -10,6 +10,7 @@ import {
   IconLock,
   IconMessageCircle,
   IconMail,
+  IconMicrophone,
   IconPlugConnected,
   IconRefresh,
   IconServer2,
@@ -62,6 +63,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
     search: ["settings.agentName", "settings.replayGuide"],
   },
   { id: "models", panel: "settings", icon: IconCpu, search: ["settings.models", "settings.profiles"] },
+  { id: "voice", panel: "settings", icon: IconMicrophone, search: ["voice"] },
   {
     id: "budgets",
     panel: "settings",

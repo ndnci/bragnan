@@ -34,6 +34,8 @@ pub mod tools;
 pub mod toolset;
 pub mod turns;
 pub mod usage;
+pub mod voice;
+pub mod voice_local;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";

@@ -33,6 +33,7 @@ const actions: Partial<Record<string, { section: string; when: Status[] }>> = {
   models: { section: "models", when: ["warning"] },
   budgets: { section: "budgets", when: ["warning"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
+  voice: { section: "voice", when: ["warning"] },
 };
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
@@ -45,6 +46,8 @@ function variant(c: HealthCheck): string {
   if (c.id === "code_sandbox" && c.status === "warning" && f.browser_missing) return "browser";
   if (c.id === "code_sandbox" && c.status === "warning")
     return f.isolation ? "container" : f.reachable ? "engine" : "unreachable";
+  if (c.id === "voice" && c.status === "warning")
+    return f.reachable === false ? "unreachable" : f.unfit ? "unfit" : "missing";
   return c.status;
 }
 

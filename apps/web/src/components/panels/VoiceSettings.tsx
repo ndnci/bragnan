@@ -1,0 +1,468 @@
+"use client";
+
+import { Badge, Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import {
+  useBenchmarkVoiceModel,
+  useInstallVoiceModel,
+  useLocalVoice,
+  useProviderCatalog,
+  useProviders,
+  useRemoveVoiceModel,
+  useSetVoiceSettings,
+  useVoiceSettings,
+  type LocalVoice,
+  type VoiceSettings as VoiceSettingsDto,
+} from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
+import { speaker } from "@/lib/speaker";
+import { Card, ListSkeleton, useNotify } from "./ui";
+
+type Mode = VoiceSettingsDto["mode"];
+type LocalModel = NonNullable<LocalVoice["status"]>["models"][number];
+
+/**
+ * Voice (VO-001, W-015): how speech becomes text and back, for this person. The browser's own
+ * speech is free but may go to its vendor; the instance's voice keeps audio on this server; a
+ * model provider is chosen on purpose and bills it.
+ */
+export function VoiceSettings() {
+  const { data } = useVoiceSettings();
+  if (!data) return <ListSkeleton rows={2} />;
+  return (
+    <div className="flex flex-col gap-4">
+      <VoiceForm
+        key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
+        initial={data}
+      />
+      <LocalModels />
+    </div>
+  );
+}
+
+/** The browser's voices, once it has listed them. */
+function useBrowserVoices() {
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const load = () => setVoices(synth.getVoices());
+    synth.addEventListener("voiceschanged", load);
+    const timer = window.setTimeout(load, 0);
+    return () => {
+      synth.removeEventListener("voiceschanged", load);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return voices;
+}
+
+function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
+  const t = useTranslations("voice");
+  const tc = useTranslations();
+  const locale = useLocale();
+  const notify = useNotify();
+  const save = useSetVoiceSettings();
+  const providers = useProviders();
+  const catalog = useProviderCatalog();
+  const local = useLocalVoice(initial.local_available);
+  const browserVoices = useBrowserVoices();
+  const [mode, setMode] = useState<Mode>(initial.mode);
+  const [providerId, setProviderId] = useState<string | null>(initial.provider_id ?? null);
+  const [sttModel, setSttModel] = useState(initial.stt_model ?? "");
+  const [ttsModel, setTtsModel] = useState(initial.tts_model ?? "");
+  const [voice, setVoice] = useState(initial.voice ?? "");
+  const [rate, setRate] = useState(initial.rate);
+  const [speakReplies, setSpeakReplies] = useState(initial.speak_replies);
+  const [conversation, setConversation] = useState(initial.conversation);
+  const errs = fieldErrors(save.error, tc);
+
+  // Providers that can do voice, as their kind says.
+  const voiceProviders = useMemo(() => {
+    const caps = new Map((catalog.data ?? []).map((c) => [c.kind, c.capabilities]));
+    return (providers.data ?? []).filter(
+      (p) => p.enabled && (caps.get(p.kind)?.transcription || caps.get(p.kind)?.speech),
+    );
+  }, [catalog.data, providers.data]);
+
+  const installed = (kind: "stt" | "tts") =>
+    (local.data?.status?.models ?? []).filter((m) => m.kind === kind && m.installed);
+  const lang = locale.split("-")[0] ?? "en";
+
+  const body = (): Parameters<typeof save.mutate>[0] => ({
+    mode,
+    provider_id: mode === "provider" ? providerId : null,
+    stt_model: mode === "system" ? null : sttModel || null,
+    tts_model: mode === "provider" ? ttsModel || null : null,
+    voice: voice || null,
+    rate,
+    speak_replies: speakReplies,
+    conversation: speakReplies && conversation,
+  });
+
+  const changeMode = (m: Mode) => {
+    setMode(m);
+    // Models and voices belong to a mode.
+    setSttModel("");
+    setTtsModel("");
+    setVoice("");
+  };
+
+  const tryVoice = () =>
+    save.mutate(body(), {
+      onSuccess: (s) =>
+        void speaker.speak(t("sample"), {
+          mode: s.mode,
+          lang: locale,
+          rate: s.rate,
+          voice: s.voice,
+          onError: notify.error,
+        }),
+      onError: notify.error,
+    });
+
+  return (
+    <Card id="voice-settings" title={t("title")} intro={t("intro")}>
+      <Radio.Group label={t("mode")} value={mode} onChange={(v) => changeMode(v as Mode)} error={errs.mode}>
+        <div className="mt-2 flex flex-col gap-3">
+          <Radio value="system" label={t("modes.system")} description={t("modes.systemHint")} />
+          <Radio
+            value="local"
+            label={t("modes.local")}
+            description={initial.local_available ? t("modes.localHint") : t("modes.localMissing")}
+            disabled={!initial.local_available}
+          />
+          <Radio
+            value="provider"
+            label={t("modes.provider")}
+            description={t("modes.providerHint")}
+            disabled={voiceProviders.length === 0}
+          />
+        </div>
+      </Radio.Group>
+
+      {mode === "system" && (
+        <p className="m-0 rounded-xl border border-warn/40 p-3 text-xs" role="note">
+          {t("systemPrivacy")}
+        </p>
+      )}
+
+      {mode === "provider" && (
+        <div className="flex flex-col gap-3">
+          <Select
+            label={t("provider")}
+            data={voiceProviders.map((p) => ({ value: p.id, label: p.label }))}
+            value={providerId}
+            onChange={setProviderId}
+            error={errs.provider_id}
+            allowDeselect={false}
+            className="max-w-sm"
+          />
+          <div className="grid gap-3 sm:grid-cols-3">
+            <TextInput
+              label={t("sttModel")}
+              placeholder={t("usual")}
+              value={sttModel}
+              onChange={(e) => setSttModel(e.currentTarget.value)}
+              error={errs.stt_model}
+            />
+            <TextInput
+              label={t("ttsModel")}
+              placeholder={t("usual")}
+              value={ttsModel}
+              onChange={(e) => setTtsModel(e.currentTarget.value)}
+              error={errs.tts_model}
+            />
+            <TextInput
+              label={t("voiceName")}
+              placeholder={t("usual")}
+              value={voice}
+              onChange={(e) => setVoice(e.currentTarget.value)}
+              error={errs.voice}
+            />
+          </div>
+          <p className="m-0 text-xs text-muted">{t("providerCost")}</p>
+        </div>
+      )}
+
+      {mode === "local" && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Select
+            label={t("sttModel")}
+            placeholder={t("automatic")}
+            data={installed("stt").map((m) => ({ value: m.id, label: m.name }))}
+            value={sttModel || null}
+            onChange={(v) => setSttModel(v ?? "")}
+            clearable
+            nothingFoundMessage={t("noneInstalled")}
+          />
+          <Select
+            label={t("voiceName")}
+            placeholder={t("automaticVoice")}
+            data={installed("tts").map((m) => ({
+              value: m.id,
+              label: `${m.name} · ${m.languages.join(", ")}${m.gender ? ` · ${t(`gender.${m.gender}`)}` : ""}`,
+            }))}
+            value={voice || null}
+            onChange={(v) => setVoice(v ?? "")}
+            clearable
+            nothingFoundMessage={t("noneInstalled")}
+          />
+        </div>
+      )}
+
+      {mode === "system" && browserVoices.length > 0 && (
+        <Select
+          label={t("voiceName")}
+          placeholder={t("automaticVoice")}
+          data={browserVoices
+            .filter((v) => v.lang.toLowerCase().startsWith(lang))
+            .map((v) => ({ value: v.name, label: v.name }))}
+          value={voice || null}
+          onChange={(v) => setVoice(v ?? "")}
+          clearable
+          className="max-w-sm"
+        />
+      )}
+
+      <div className="max-w-sm">
+        <p id="voice-rate" className="m-0 mb-2 text-sm font-medium">
+          {t("rate")}
+        </p>
+        <Slider
+          aria-labelledby="voice-rate"
+          min={0.5}
+          max={2}
+          step={0.1}
+          value={rate}
+          onChange={setRate}
+          label={(v) => `×${v.toFixed(1)}`}
+          marks={[
+            { value: 0.5, label: "×0.5" },
+            { value: 1, label: "×1" },
+            { value: 2, label: "×2" },
+          ]}
+        />
+      </div>
+
+      <div className="mt-3 flex flex-col gap-3">
+        <Switch
+          label={t("speakReplies")}
+          description={t("speakRepliesHint")}
+          checked={speakReplies}
+          onChange={(e) => setSpeakReplies(e.currentTarget.checked)}
+        />
+        <Switch
+          label={t("conversation")}
+          description={t("conversationHint")}
+          checked={speakReplies && conversation}
+          disabled={!speakReplies}
+          onChange={(e) => setConversation(e.currentTarget.checked)}
+        />
+      </div>
+
+      <p className="m-0 text-xs text-muted">{t("privacy")}</p>
+
+      <div className="flex flex-wrap gap-2">
+        <Button
+          loading={save.isPending}
+          onClick={() => save.mutate(body(), { onSuccess: () => notify.saved(), onError: notify.error })}
+        >
+          {tc("common.save")}
+        </Button>
+        <Button variant="default" onClick={tryVoice} disabled={save.isPending}>
+          {t("try")}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
+/** The instance's voice service: the machine, the catalog and what is installed. */
+function LocalModels() {
+  const t = useTranslations("voice.local");
+  const format = useFormatter();
+  const { data } = useLocalVoice();
+  if (!data) return null;
+  if (!data.configured) {
+    return data.can_manage ? (
+      <Card id="voice-local" title={t("title")} intro={t("notConfigured")}>
+        <span />
+      </Card>
+    ) : null;
+  }
+  const hw = data.status?.hardware;
+  const gb = (mb: number) =>
+    format.number(mb / 1024, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 });
+  return (
+    <Card id="voice-local" title={t("title")} intro={t("intro")}>
+      {!data.reachable || !data.status || !hw ? (
+        <p className="m-0 text-sm text-warn" role="alert">
+          {t("unreachable")}
+        </p>
+      ) : (
+        <>
+          <p className="m-0 text-xs text-muted" data-testid="voice-hardware">
+            {t("hardware", {
+              cores: hw.cores,
+              arch: hw.arch,
+              memory: gb(hw.memory_mb),
+              disk: hw.disk_free_mb == null ? "?" : gb(hw.disk_free_mb),
+            })}
+            {hw.gpu ? ` ${t("gpuUnused")}` : ""}
+          </p>
+          <p className="m-0 text-xs text-muted">{t("honest")}</p>
+          {(["stt", "tts"] as const).map((kind) => (
+            <div key={kind} className="flex flex-col gap-2">
+              <h4 className="m-0 text-sm font-semibold">{t(kind === "stt" ? "sttTitle" : "ttsTitle")}</h4>
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {data
+                  .status!.models.filter((m) => m.kind === kind)
+                  .map((m) => (
+                    <ModelRow
+                      key={m.id}
+                      model={m}
+                      canManage={data.can_manage}
+                      installing={data.installing.includes(m.id)}
+                      failed={data.failed.find((f) => f.model === m.id)?.error}
+                    />
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      )}
+    </Card>
+  );
+}
+
+const ratingColor = { suited: "teal", limited: "yellow", not_recommended: "red" } as const;
+
+function ModelRow({
+  model,
+  canManage,
+  installing,
+  failed,
+}: {
+  model: LocalModel;
+  canManage: boolean;
+  installing: boolean;
+  failed?: string;
+}) {
+  const t = useTranslations("voice.local");
+  const tv = useTranslations("voice");
+  const format = useFormatter();
+  const notify = useNotify();
+  const install = useInstallVoiceModel();
+  const remove = useRemoveVoiceModel();
+  const bench = useBenchmarkVoiceModel();
+  const rating = model.assessment.rating as keyof typeof ratingColor;
+  const size = format.number(model.size / 2 ** 20, {
+    style: "unit",
+    unit: "megabyte",
+    maximumFractionDigits: 0,
+  });
+  const host = (() => {
+    try {
+      return new URL(model.source).host;
+    } catch {
+      return model.source;
+    }
+  })();
+  const progress = model.receiving
+    ? Math.round((model.receiving.received / model.receiving.total) * 100)
+    : null;
+
+  return (
+    <li
+      className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2"
+      data-testid={`voice-model-${model.id}`}
+    >
+      <div className="min-w-0 flex-1">
+        <p className="m-0 text-sm font-medium">
+          {model.name}
+          <span className="ml-2 text-xs font-normal text-muted">
+            {model.languages.includes("multi") ? t("multilingual") : model.languages.join(", ")}
+            {model.gender ? ` · ${tv(`gender.${model.gender}`)}` : ""} · {size} · {model.license}
+          </span>
+        </p>
+        {model.assessment.reasons.length > 0 && (
+          <p className="m-0 text-xs text-muted">
+            {model.assessment.reasons.map((r) => t(`reasons.${r}`)).join(" ")}
+          </p>
+        )}
+        {failed && !model.installed && (
+          <p className="m-0 text-xs text-red-500" role="alert">
+            {t("failed", { error: failed })}
+          </p>
+        )}
+        {bench.data && (
+          <p className="m-0 text-xs text-muted" role="status">
+            {t(bench.data.factor < 1 ? "benchFast" : "benchSlow", {
+              factor: format.number(bench.data.factor, { maximumFractionDigits: 2 }),
+            })}
+          </p>
+        )}
+      </div>
+      <Badge color={ratingColor[rating] ?? "gray"} variant="light">
+        {t(`rating.${rating}`)}
+      </Badge>
+      {model.installed ? (
+        <Badge color="teal" variant="outline">
+          {t("installed")}
+        </Badge>
+      ) : progress !== null || installing ? (
+        <Badge color="blue" variant="outline">
+          {progress !== null ? t("receiving", { percent: progress }) : t("waiting")}
+        </Badge>
+      ) : null}
+      {canManage &&
+        (model.installed ? (
+          <>
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={bench.isPending}
+              onClick={() => bench.mutate(model.id, { onError: notify.error })}
+            >
+              {t("measure")}
+            </Button>
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              color="red"
+              loading={remove.isPending}
+              onClick={() => {
+                if (!window.confirm(t("removeConfirm", { name: model.name }))) return;
+                remove.mutate(model.id, { onError: notify.error });
+              }}
+            >
+              {t("remove")}
+            </Button>
+          </>
+        ) : (
+          !installing &&
+          progress === null && (
+            <Button
+              size="compact-sm"
+              variant="light"
+              loading={install.isPending}
+              onClick={() => {
+                const warn = rating === "not_recommended" ? `\n\n${t("notRecommendedWarning")}` : "";
+                if (
+                  !window.confirm(
+                    t("installConfirm", { name: model.name, size, host, license: model.license }) + warn,
+                  )
+                )
+                  return;
+                install.mutate(model.id, { onError: notify.error });
+              }}
+            >
+              {t("install")}
+            </Button>
+          )
+        ))}
+    </li>
+  );
+}

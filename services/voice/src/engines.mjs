@@ -1,0 +1,312 @@
+// @ts-check
+// Speech to text with whisper.cpp and text to speech with Piper (ADR-0031). The speech model is
+// loaded on first use (a whisper.cpp server on the loopback) and unloaded after a quiet while;
+// Piper starts for each answer. Work runs a few at a time and the rest wait in a short queue.
+// Audio is handled in a private temporary directory and removed straight after.
+
+import { spawn } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:net";
+import os from "node:os";
+import path from "node:path";
+
+/** @typedef {import("./store.mjs").Store} Store */
+
+export class BusyError extends Error {}
+
+/** A small counting lock with a bounded queue. */
+export class Limiter {
+  /** @param {number} running @param {number} waiting */
+  constructor(running, waiting) {
+    this.max = running;
+    this.maxWaiting = waiting;
+    this.active = 0;
+    /** @type {(() => void)[]} */
+    this.queue = [];
+  }
+
+  /**
+   * @template T
+   * @param {() => Promise<T>} job
+   * @returns {Promise<T>}
+   */
+  async run(job) {
+    if (this.active >= this.max) {
+      if (this.queue.length >= this.maxWaiting) throw new BusyError("busy");
+      await new Promise((resolve) => this.queue.push(() => resolve(undefined)));
+    }
+    this.active += 1;
+    try {
+      return await job();
+    } finally {
+      this.active -= 1;
+      this.queue.shift()?.();
+    }
+  }
+}
+
+/**
+ * Runs a program with input on stdin; resolves with its stdout, rejects on failure or timeout.
+ * @param {string} cmd @param {string[]} args @param {Buffer | string} input @param {number} timeoutMs
+ * @returns {Promise<Buffer>}
+ */
+export function run(cmd, args, input, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, args, { stdio: ["pipe", "pipe", "pipe"] });
+    /** @type {Buffer[]} */
+    const out = [];
+    let errText = "";
+    const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
+    child.stdout.on("data", (d) => out.push(d));
+    child.stderr.on("data", (d) => {
+      if (errText.length < 2000) errText += d.toString();
+    });
+    child.on("error", (e) => {
+      clearTimeout(timer);
+      reject(e);
+    });
+    child.on("close", (code, signal) => {
+      clearTimeout(timer);
+      if (code === 0) resolve(Buffer.concat(out));
+      else
+        reject(new Error(`${path.basename(cmd)} failed (${signal ?? code}): ${errText.trim().slice(-300)}`));
+    });
+    child.stdin.on("error", () => {});
+    child.stdin.end(input);
+  });
+}
+
+async function freePort() {
+  return new Promise((resolve, reject) => {
+    const s = createServer();
+    s.once("error", reject);
+    s.listen(0, "127.0.0.1", () => {
+      const addr = s.address();
+      const port = typeof addr === "object" && addr ? addr.port : 0;
+      s.close(() => resolve(port));
+    });
+  });
+}
+
+/** @param {number} ms */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export class Engines {
+  /**
+   * @param {Store} store
+   * @param {{ ffmpeg?: string, whisper?: string, piper?: string, idleMs?: number, threads?: number,
+   *   running?: number, waiting?: number }} [opts]
+   */
+  constructor(store, opts = {}) {
+    this.store = store;
+    this.ffmpeg = opts.ffmpeg ?? "ffmpeg";
+    this.whisper = opts.whisper ?? "whisper-server";
+    this.piper = opts.piper ?? "piper";
+    this.idleMs = opts.idleMs ?? 300_000;
+    this.threads = opts.threads ?? Math.max(1, Math.min(8, os.availableParallelism()));
+    this.limiter = new Limiter(opts.running ?? 1, opts.waiting ?? 8);
+    /** @type {{ id: string, port: number, child: import("node:child_process").ChildProcess } | null} */
+    this.loaded = null;
+    /** @type {NodeJS.Timeout | null} */
+    this.idle = null;
+  }
+
+  /** The speech model held in memory, if any. */
+  loadedModel() {
+    return this.loaded?.id ?? null;
+  }
+
+  busy() {
+    return this.limiter.active + this.limiter.queue.length;
+  }
+
+  /** @param {string} id */
+  async #ensureWhisper(id) {
+    if (this.loaded?.id === id) return this.loaded.port;
+    this.unload();
+    const port = await freePort();
+    const child = spawn(
+      this.whisper,
+      [
+        "--model",
+        this.store.path(id, "model.bin"),
+        "--host",
+        "127.0.0.1",
+        "--port",
+        String(port),
+        "--threads",
+        String(this.threads),
+        "--no-timestamps",
+      ],
+      { stdio: ["ignore", "ignore", "ignore"] },
+    );
+    const entry = { id, port, child };
+    this.loaded = entry;
+    child.on("exit", () => {
+      if (this.loaded === entry) this.loaded = null;
+    });
+    const deadline = Date.now() + 120_000;
+    while (Date.now() < deadline) {
+      if (this.loaded !== entry) throw new Error("the speech model stopped while loading");
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/health`);
+        if (res.ok) return port;
+      } catch {
+        // Not listening yet.
+      }
+      await sleep(250);
+    }
+    this.unload();
+    throw new Error("the speech model took too long to load");
+  }
+
+  #touch() {
+    if (this.idle) clearTimeout(this.idle);
+    this.idle = setTimeout(() => this.unload(), this.idleMs);
+    this.idle.unref();
+  }
+
+  /** Frees the speech model's memory. */
+  unload() {
+    if (this.idle) clearTimeout(this.idle);
+    this.idle = null;
+    const l = this.loaded;
+    this.loaded = null;
+    l?.child.kill("SIGTERM");
+  }
+
+  /**
+   * @param {string} model
+   * @param {Buffer} audio any format ffmpeg reads
+   * @param {string | null} language
+   * @returns {Promise<string>}
+   */
+  transcribe(model, audio, language) {
+    return this.limiter.run(async () => {
+      // 16 kHz mono PCM, at most ten minutes.
+      const wav = await run(
+        this.ffmpeg,
+        [
+          "-nostdin",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-i",
+          "pipe:0",
+          "-t",
+          "600",
+          "-ar",
+          "16000",
+          "-ac",
+          "1",
+          "-c:a",
+          "pcm_s16le",
+          "-f",
+          "wav",
+          "pipe:1",
+        ],
+        audio,
+        60_000,
+      );
+      const port = await this.#ensureWhisper(model);
+      this.#touch();
+      const form = new FormData();
+      form.set("file", new Blob([new Uint8Array(wav)], { type: "audio/wav" }), "audio.wav");
+      form.set("response_format", "json");
+      form.set("temperature", "0");
+      form.set("language", language ?? "auto");
+      const res = await fetch(`http://127.0.0.1:${port}/inference`, {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(180_000),
+      });
+      this.#touch();
+      if (!res.ok) throw new Error(`speech model answered ${res.status}`);
+      const body = /** @type {{ text?: string }} */ (await res.json());
+      return String(body.text ?? "")
+        .replace(/\s+/g, " ")
+        .trim();
+    });
+  }
+
+  /**
+   * @param {string} voice
+   * @param {string} text
+   * @param {number} rate 0.5 to 2
+   * @returns {Promise<Buffer>} a WAV file
+   */
+  speak(voice, text, rate) {
+    return this.limiter.run(async () => {
+      const dir = await mkdtemp(path.join(os.tmpdir(), "voice-"));
+      try {
+        const out = path.join(dir, "speech.wav");
+        // One line: Piper speaks each input line on its own.
+        const line = text.replace(/\s+/g, " ").trim();
+        await writeFile(path.join(dir, "in.txt"), line);
+        await run(
+          this.piper,
+          [
+            "--model",
+            this.store.path(voice, "voice.onnx"),
+            "--config",
+            this.store.path(voice, "voice.onnx.json"),
+            "--output_file",
+            out,
+            "--length_scale",
+            (1 / rate).toFixed(3),
+            "--quiet",
+          ],
+          `${line}\n`,
+          90_000,
+        );
+        return await readFile(out);
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    });
+  }
+
+  /**
+   * A short measure on this machine: seconds of work for each second of speech.
+   * @param {string} id
+   * @param {"stt" | "tts"} kind
+   */
+  async benchmark(id, kind) {
+    // Loading is not part of the measure.
+    if (kind === "stt") await this.limiter.run(() => this.#ensureWhisper(id));
+    const started = performance.now();
+    let audioSeconds = 5;
+    if (kind === "stt") {
+      const tone = await run(
+        this.ffmpeg,
+        [
+          "-nostdin",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "lavfi",
+          "-i",
+          "sine=frequency=440:duration=5",
+          "-f",
+          "wav",
+          "pipe:1",
+        ],
+        "",
+        30_000,
+      );
+      await this.transcribe(id, tone, "en");
+    } else {
+      const wav = await this.speak(id, "This is a short test of the voice on this machine.", 1);
+      // 16-bit mono: the rate is in the header.
+      const sampleRate = wav.length > 28 ? wav.readUInt32LE(24) : 22050;
+      audioSeconds = Math.max(0.1, (wav.length - 44) / 2 / sampleRate);
+    }
+    const seconds = (performance.now() - started) / 1000;
+    return {
+      seconds: Number(seconds.toFixed(2)),
+      audio_seconds: Number(audioSeconds.toFixed(2)),
+      factor: Number((seconds / audioSeconds).toFixed(2)),
+    };
+  }
+}

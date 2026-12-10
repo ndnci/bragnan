@@ -14,6 +14,7 @@ import { setLocaleCookie } from "@/lib/locale";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { BrowserSettings } from "./BrowserSettings";
+import { VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
@@ -46,6 +47,7 @@ export const sections: Record<string, React.ComponentType> = {
   people: PeopleSettings,
   agent: Agent,
   models: ModelsSettings,
+  voice: VoiceSettings,
   budgets: BudgetsSettings,
   permissions: PermissionsSettings,
   storage: StorageSettings,

@@ -1,6 +1,7 @@
 # Bragnan in production: PostgreSQL + pgvector, the API, the worker and the web app.
 # Optional: Caddy in front with automatic HTTPS (`--profile tls`, needs BRAGNAN_DOMAIN), and the
-# code sandbox (`--profile sandbox`, docs/operations/sandbox.md).
+# code sandbox (`--profile sandbox`, docs/operations/sandbox.md) and the voice service
+# (`--profile voice`, docs/operations/voice.md).
 #
 # Layout of the deployment directory (the installer creates it):
 #   compose.yml, Caddyfile, initdb/      copies of deploy/compose
@@ -8,7 +9,7 @@
 #   secrets/master.key                   32 random bytes, base64; owned by 10001:10001, mode 600
 #   secrets/*                            optional *_FILE secrets (SMTP password, OIDC client secret,
 #                                        Telegram and WhatsApp tokens, OAuth client secrets, the
-#                                        sandbox token)
+#                                        sandbox and voice tokens)
 #
 # Only the web app is published, on 127.0.0.1 unless BRAGNAN_HTTP_BIND says otherwise: put your
 # own reverse proxy in front, or use the tls profile. The database and the API stay on the
@@ -91,6 +92,10 @@ x-server-env: &server-env
   # Also offer the browser tools (ADR-0028); needs BRAGNAN_SANDBOX_INTERNET and the sandbox
   # service's BRAGNAN_SANDBOX_BROWSER_IMAGE.
   BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
+  # The voice service (docs/operations/voice.md): http://voice:8096 with `--profile voice`;
+  # without it people use their browser's speech or a model provider.
+  BRAGNAN_VOICE_URL: ${BRAGNAN_VOICE_URL:-}
+  BRAGNAN_VOICE_TOKEN_FILE: ${BRAGNAN_VOICE_TOKEN_FILE:-}
 
 # Container logs rotate: at most 5 files of 10 MB per service.
 x-logging: &logging
@@ -220,6 +225,28 @@ services:
     mem_limit: 256m
     pids_limit: 128
 
+  # Speech to text and text to speech on this machine (ADR-0031). On the internal network only:
+  # it has no way out, so audio cannot leave it; the server sends it the models an
+  # administrator installs.
+  voice:
+    profiles: [voice]
+    image: ${BRAGNAN_VOICE_IMAGE:-ghcr.io/OWNER/bragnan-voice}:${BRAGNAN_VERSION:-latest}
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardening
+    environment:
+      VOICE_TOKEN_FILE: /run/secrets/bragnan/voice.token
+      VOICE_IDLE_SECONDS: ${BRAGNAN_VOICE_IDLE_SECONDS:-300}
+      VOICE_MAX_JOBS: ${BRAGNAN_VOICE_MAX_JOBS:-1}
+    volumes:
+      - voice_models:/var/lib/bragnan-voice
+      - ./secrets:/run/secrets/bragnan:ro
+    networks: [internal]
+    # Whisper small needs about 1.2 GB; tiny and base, and the voices, much less.
+    mem_limit: ${BRAGNAN_VOICE_MEMORY:-2g}
+    cpus: ${BRAGNAN_VOICE_CPUS:-2}
+    pids_limit: 128
+
   caddy:
     profiles: [tls]
     image: caddy:2.10
@@ -251,5 +278,6 @@ networks:
 volumes:
   pgdata:
   objects:
+  voice_models:
   caddy_data:
   caddy_config:

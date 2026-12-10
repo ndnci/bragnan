@@ -19,13 +19,22 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { useContexts, useDecideApproval, useMoveRunToTopic, usePauseRun, useResumeRun } from "@/lib/api";
+import { useEffect, useRef, useState } from "react";
+import {
+  useContexts,
+  useDecideApproval,
+  useMoveRunToTopic,
+  usePauseRun,
+  useResumeRun,
+  useVoiceSettings,
+} from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { handoverReason } from "@/lib/liveBrowser";
 import { formatMoney } from "@/lib/money";
+import { speaker } from "@/lib/speaker";
+import { speechText } from "@/lib/voice";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
 
@@ -42,6 +51,7 @@ export function RunResult({
   files = [],
   agentName,
   onPhase,
+  speak = false,
 }: {
   runId: string;
   question: string;
@@ -49,6 +59,8 @@ export function RunResult({
   files?: string[];
   agentName: string;
   onPhase: (terminal: boolean) => void;
+  /** Read the answer aloud when the voice settings say so (VO-001). */
+  speak?: boolean;
 }) {
   const t = useTranslations("run");
   const tc = useTranslations();
@@ -64,6 +76,40 @@ export function RunResult({
   const done = isTerminal(view.phase);
 
   useEffect(() => onPhase(done), [done, onPhase]);
+
+  // The answer read aloud when it completes on screen (not one already done when shown, and not
+  // later when the settings change); in a conversation, listening follows.
+  const voice = useVoiceSettings(speak);
+  const locale = useLocale();
+  const requestListen = useUi((s) => s.requestListen);
+  const sawRunning = useRef(false);
+  const decided = useRef(false);
+  useEffect(() => {
+    if (!done) sawRunning.current = true;
+  }, [done]);
+  useEffect(() => {
+    const s = voice.data;
+    if (!speak || decided.current || !done || !s) return;
+    decided.current = true;
+    if (!sawRunning.current || view.phase !== "succeeded" || !view.text || !s.speak_replies) return;
+    void speaker.speak(speechText(view.text, t("codeOmitted")), {
+      mode: s.mode,
+      lang: locale,
+      rate: s.rate,
+      voice: s.voice,
+      onEnd: () => {
+        if (s.conversation) requestListen();
+      },
+      onError: (e) =>
+        notifications.show({
+          message: errorMessage(e, tc),
+          color: "red",
+          closeButtonProps: { "aria-label": tc("common.close") },
+        }),
+    });
+  }, [speak, done, view.phase, view.text, voice.data, locale, requestListen, t, tc]);
+  // A new request or leaving the answer stops the reading.
+  useEffect(() => () => speaker.stop(), []);
   // Tools may have changed what the profile shows (the agent's name, permissions...).
   useEffect(() => {
     if (done) void qc.invalidateQueries();

@@ -320,6 +320,14 @@ use crate::{error, routes};
         routes::browser::get_settings,
         routes::browser::set_settings,
         routes::browser::delete_recordings,
+        routes::voice::get_settings,
+        routes::voice::set_settings,
+        routes::voice::transcribe,
+        routes::voice::speak,
+        routes::voice::local,
+        routes::voice::install,
+        routes::voice::remove,
+        routes::voice::benchmark,
         routes::runs::conversations,
         routes::runs::messages,
         routes::providers::catalog_list,
@@ -356,6 +364,7 @@ use crate::{error, routes};
         (name = "mcp", description = "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"),
         (name = "oauth", description = "Connected accounts: sign-ins at other services (email, MCP servers), their state and removal"),
         (name = "mail", description = "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"),
+        (name = "voice", description = "Voice: settings, speech to text and text to speech, and the instance's own voice service"),
     )
 )]
 pub struct ApiDoc;

@@ -86,6 +86,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         email(state),
         malware_scan(state).await,
         code_sandbox(state).await,
+        voice(state).await,
         single_sign_on(state),
         updates(state).await,
     ];
@@ -424,6 +425,37 @@ async fn code_sandbox(state: &AppState) -> Check {
             Status::Warning,
             json!({ "reachable": false }),
         ),
+    }
+}
+
+/// The instance's voice service (VO-001): reachable, with models installed, and the machine fit
+/// for them.
+async fn voice(state: &AppState) -> Check {
+    const ID: &str = "voice";
+    let Some(service) = state.voice.as_ref() else {
+        return check(ID, Category::Optional, Status::Off, json!({}));
+    };
+    let Ok(status) = service.status().await else {
+        return check(
+            ID,
+            Category::Optional,
+            Status::Warning,
+            json!({ "reachable": false }),
+        );
+    };
+    let installed: Vec<_> = status.models.iter().filter(|m| m.installed).collect();
+    let count = |kind: &str| installed.iter().filter(|m| m.kind == kind).count();
+    let (stt, tts) = (count("stt"), count("tts"));
+    let unfit: Vec<&str> = installed
+        .iter()
+        .filter(|m| m.assessment.rating == "not_recommended")
+        .map(|m| m.name.as_str())
+        .collect();
+    let facts = json!({ "stt": stt, "tts": tts, "installed": installed.len(), "unfit": unfit.join(", ") });
+    if stt == 0 || tts == 0 || !unfit.is_empty() {
+        check(ID, Category::Optional, Status::Warning, facts)
+    } else {
+        check(ID, Category::Optional, Status::Ok, facts)
     }
 }
 
