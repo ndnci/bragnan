@@ -26,9 +26,13 @@ async fn serve() -> anyhow::Result<()> {
     let _ = dotenvy::dotenv();
     let cfg = Config::from_env().context("invalid configuration")?;
     let _log_guard = bragnan_core::telemetry::init_for(&cfg, "bragnan-worker");
-    let db = Db::connect(cfg.database_url.expose(), cfg.db_max_connections)
-        .await
-        .context("database connection failed")?;
+    let db = Db::connect_patiently(
+        cfg.database_url.expose(),
+        cfg.db_max_connections,
+        bragnan_db::STARTUP_PATIENCE,
+    )
+    .await
+    .context("database connection failed")?;
     db.migrate().await.context("database migration failed")?;
     // The vault keyring is required: refuse to start rather than run without encryption keys.
     let keyring =

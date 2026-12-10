@@ -17,9 +17,13 @@ async fn main() -> anyhow::Result<()> {
     let _log_guard = bragnan_core::telemetry::init_for(&cfg, "bragnan-api");
     tracing::info!(mode = %cfg.mode, bind = %cfg.bind_addr, version = env!("CARGO_PKG_VERSION"), "starting bragnan-api");
 
-    let db = Db::connect(cfg.database_url.expose(), cfg.db_max_connections)
-        .await
-        .context("database connection failed")?;
+    let db = Db::connect_patiently(
+        cfg.database_url.expose(),
+        cfg.db_max_connections,
+        bragnan_db::STARTUP_PATIENCE,
+    )
+    .await
+    .context("database connection failed")?;
     db.migrate().await.context("database migration failed")?;
 
     announce_bootstrap(&db, &cfg).await?;

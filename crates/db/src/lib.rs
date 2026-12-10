@@ -19,6 +19,10 @@ pub use sqlx;
 /// Embedded, versioned migrations.
 pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
+/// How long the server and the worker wait for the database when they start
+/// ([`Db::connect_patiently`]).
+pub const STARTUP_PATIENCE: Duration = Duration::from_secs(60);
+
 /// Role every request transaction switches to. Must be NOBYPASSRLS and must not own tables.
 pub const APP_ROLE: &str = "bragnan_app";
 
@@ -48,6 +52,34 @@ impl Db {
             .await
             .map_err(|e| Error::new(ErrorKind::Unavailable, "database unavailable").with_source(e))?;
         Ok(Self { pool })
+    }
+
+    /// Like [`Db::connect`], but waits up to `patience` for the database to become reachable.
+    /// At start-up PostgreSQL may still be starting or restarting (a host reboot, a stack
+    /// restart): a process that gave up at once would stay down, since a container that exits
+    /// within seconds is not restarted. An invalid URL still fails at once.
+    pub async fn connect_patiently(
+        url: &str,
+        max_connections: u32,
+        patience: Duration,
+    ) -> Result<Self, Error> {
+        let deadline = tokio::time::Instant::now() + patience;
+        let mut delay = Duration::from_millis(500);
+        loop {
+            match Self::connect(url, max_connections).await {
+                Err(e)
+                    if e.kind == ErrorKind::Unavailable && tokio::time::Instant::now() + delay < deadline =>
+                {
+                    tracing::warn!(
+                        retry_in_ms = delay.as_millis() as u64,
+                        "database not reachable yet, retrying"
+                    );
+                    tokio::time::sleep(delay).await;
+                    delay = (delay * 2).min(Duration::from_secs(5));
+                }
+                other => return other,
+            }
+        }
     }
 
     pub fn from_pool(pool: PgPool) -> Self {
