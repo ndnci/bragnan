@@ -181,13 +181,16 @@ async fn start() -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
-    axum::serve(
+    let served = axum::serve(
         listener,
-        router(controller).into_make_service_with_connect_info::<std::net::SocketAddr>(),
+        router(controller.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>(),
     )
     .with_graceful_shutdown(shutdown())
     .await
-    .map_err(|e| e.to_string())
+    .map_err(|e| e.to_string());
+    // Programs and browsers stop with the controller.
+    controller.sessions.close_all(&controller.docker).await;
+    served
 }
 
 /// Ctrl-C or SIGTERM (what `docker stop` sends).

@@ -349,6 +349,20 @@ impl Sessions {
         Ok(())
     }
 
+    /// Closes every session (when the controller stops), so that no container outlives it.
+    pub async fn close_all(&self, docker: &Docker) {
+        let all: Vec<Arc<Entry>> = self
+            .map
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .drain()
+            .map(|(_, e)| e)
+            .collect();
+        for e in all {
+            shut(docker, &e).await;
+        }
+    }
+
     /// Closes the sessions that are idle or too old.
     pub async fn reap(&self, docker: &Docker) {
         let now = Instant::now();
