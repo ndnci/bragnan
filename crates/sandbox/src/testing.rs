@@ -104,6 +104,11 @@ pub async fn controller_with(
     egress: Option<Egress>,
     browser: bool,
 ) -> (SandboxClient, String, Docker) {
+    // The controller logs why a run failed; print those warnings so a failed test shows its cause.
+    let _ = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::WARN)
+        .with_test_writer()
+        .try_init();
     let docker = Docker::new("/var/run/docker.sock");
     let image = image();
     ensure_image(&docker, &image).await;
