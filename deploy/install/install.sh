@@ -59,7 +59,9 @@ MASTER_KEY_UID="10001"
 # ---------------------------------------------------------------------------------------------
 # Output
 
-if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+OUT_TTY=0
+[ -t 1 ] && OUT_TTY=1 # known here: link() runs inside $(…), where it is not
+if [ "$OUT_TTY" = 1 ] && [ -z "${NO_COLOR:-}" ]; then
   B=$'\033[1m' G=$'\033[32m' Y=$'\033[33m' R=$'\033[31m' D=$'\033[2m' N=$'\033[0m'
 else
   B="" G="" Y="" R="" D="" N=""
@@ -1138,7 +1140,7 @@ wizard() {
 
 # A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
 link() {
-  if [ -t 1 ] && [ "${TERM:-dumb}" != dumb ]; then
+  if [ "$OUT_TTY" = 1 ] && [ "${TERM:-dumb}" != dumb ]; then
     local st=$'\033\\'
     printf '\033]8;;%s%s%s\033]8;;%s' "$1" "$st" "$1" "$st"
   else
@@ -1204,14 +1206,16 @@ first_admin() {
     setup_link
     return 0
   fi
-  local email name pw pw2 why tries=0
+  local email="" name="" pw pw2 why tries=0
   while [ "$tries" -lt 5 ]; do
     tries=$((tries + 1))
-    ask "  Email (they sign in with it)" "${email:-}"
-    email="$REPLY"
-    [[ "$email" == ?*@?*.?* ]] || { warn "that is not an email address"; continue; }
-    ask "  Name" "${name:-${email%%@*}}"
-    name="$REPLY"
+    if [ -z "$name" ]; then # asked again only when the email or the name was refused
+      ask "  Email (they sign in with it)" "$email"
+      email="$REPLY"
+      [[ "$email" == ?*@?*.?* ]] || { warn "that is not an email address"; continue; }
+      ask "  Name" "${email%%@*}"
+      name="$REPLY"
+    fi
     printf '  Password (12 characters or more, not shown): ' >/dev/tty
     IFS= read -r -s pw </dev/tty || pw=""
     printf '\n  Same password again: ' >/dev/tty
@@ -1224,6 +1228,7 @@ first_admin() {
       return 0
     fi
     warn "${why:-the account could not be created}"
+    case "$why" in *password*) ;; *) name="" ;; esac
   done
   warn "no administrator was created; use the link below instead"
   setup_link
