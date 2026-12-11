@@ -604,6 +604,86 @@ pub async fn task(db: &Db, action: TaskAction) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// The password on the first line of standard input (`--password-stdin`), without its line end.
+pub fn password_from_stdin() -> anyhow::Result<String> {
+    let mut line = String::new();
+    std::io::stdin()
+        .read_line(&mut line)
+        .context("could not read the password from standard input")?;
+    let password = line.trim_end_matches(['\r', '\n']).to_owned();
+    if password.is_empty() {
+        bail!("no password on standard input");
+    }
+    Ok(password)
+}
+
+/// Asks for a new password twice on the terminal, without echo (`stty -echo`, restored even when
+/// reading fails).
+pub fn ask_password() -> anyhow::Result<String> {
+    use std::io::{IsTerminal, Write};
+    if !std::io::stdin().is_terminal() {
+        bail!("no terminal to ask for the password: pipe it with --password-stdin");
+    }
+    struct Echo;
+    impl Drop for Echo {
+        fn drop(&mut self) {
+            let _ = std::process::Command::new("stty").arg("echo").status();
+        }
+    }
+    let read = |prompt: &str| -> anyhow::Result<String> {
+        eprint!("{prompt}");
+        std::io::stderr().flush().ok();
+        let _restore = Echo;
+        let hidden = std::process::Command::new("stty")
+            .arg("-echo")
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
+        if !hidden {
+            bail!("could not hide the typing on this terminal: pipe the password with --password-stdin");
+        }
+        let mut line = String::new();
+        std::io::stdin()
+            .read_line(&mut line)
+            .context("could not read the password")?;
+        eprintln!();
+        Ok(line.trim_end_matches(['\r', '\n']).to_owned())
+    };
+    loop {
+        let first = read("Password (at least 12 characters): ")?;
+        if first.is_empty() {
+            continue;
+        }
+        if read("Same password again: ")? == first {
+            return Ok(first);
+        }
+        eprintln!("The two passwords differ; try again.");
+    }
+}
+
+/// A refused input in words: the installer shows this line and asks again.
+pub fn explain(e: &bragnan_core::Error) -> String {
+    if e.fields.is_empty() {
+        return e.message.clone();
+    }
+    e.fields
+        .iter()
+        .map(|f| match (f.field.as_str(), f.code.as_str()) {
+            ("password", "too_short") => "the password needs at least 12 characters".to_owned(),
+            ("password", "too_long") => "the password is too long".to_owned(),
+            ("password", "contains_email") => "the password must not contain the email address".to_owned(),
+            ("password", "too_repetitive") => "the password needs at least 4 different characters".to_owned(),
+            ("email", _) => "the email address is not valid".to_owned(),
+            ("locale", _) => "the language must be en, fr, de, es or it".to_owned(),
+            ("timezone", _) => "the time zone is not a known IANA name (e.g. Europe/Paris)".to_owned(),
+            (field, "required") => format!("{field} is required"),
+            (field, "too_long") => format!("{field} is too long"),
+            (field, code) => format!("{field}: {code}"),
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
@@ -734,5 +814,13 @@ mod tests {
                 .any(|f| f.ok && f.text == "storage folder writable")
         );
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn refused_input_is_explained_in_words() {
+        let e = bragnan_core::Error::field("password", "too_short");
+        assert_eq!(super::explain(&e), "the password needs at least 12 characters");
+        let e = bragnan_core::Error::new(bragnan_core::ErrorKind::Conflict, "already set up");
+        assert_eq!(super::explain(&e), "already set up");
     }
 }

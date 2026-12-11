@@ -51,6 +51,59 @@ pub async fn ensure_token(db: &Db, ttl: time::Duration) -> Result<BootstrapState
     rotate(db, ttl).await
 }
 
+/// The first administrator, as typed on the server (`bragnan admin create`, the installer).
+#[derive(Debug, Clone)]
+pub struct FirstAdmin {
+    pub email: String,
+    pub password: String,
+    pub display_name: String,
+    pub agent_name: String,
+    pub locale: String,
+    pub timezone: String,
+}
+
+/// Creates the first administrator without a setup link, for someone at the server's console:
+/// the input is checked first, then a token is issued and consumed in one go. A setup link
+/// handed out earlier stops working only once the input has passed the checks. Fails with
+/// `Conflict` when the instance is already set up.
+pub async fn create_first_admin(
+    db: &Db,
+    admin: FirstAdmin,
+    ttl: time::Duration,
+    session_ttl: time::Duration,
+) -> Result<BootstrapOutcome, Error> {
+    let email = validate::email(&admin.email)?;
+    validate::display_name(&admin.display_name)?;
+    validate::agent_name(&admin.agent_name)?;
+    validate::locale(&admin.locale)?;
+    validate::timezone(&admin.timezone)?;
+    password::check_policy(&admin.password, &email)?;
+    let token = match rotate(db, ttl).await? {
+        BootstrapState::Issued { token, .. } => token,
+        BootstrapState::Initialized | BootstrapState::Pending { .. } => {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "This instance is already set up: sign in, or ask an administrator for an invitation.",
+            ));
+        }
+    };
+    complete(
+        db,
+        BootstrapInput {
+            token: token.expose().clone(),
+            email: admin.email,
+            password: admin.password,
+            display_name: admin.display_name,
+            agent_name: admin.agent_name,
+            locale: admin.locale,
+            timezone: admin.timezone,
+        },
+        session_ttl,
+        &SessionMeta::default(),
+    )
+    .await
+}
+
 /// Invalidates existing tokens and issues a new one (CLI: `bragnan admin bootstrap-token`).
 pub async fn rotate(db: &Db, ttl: time::Duration) -> Result<BootstrapState, Error> {
     if is_initialized(db).await? {

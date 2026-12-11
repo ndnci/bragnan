@@ -131,6 +131,29 @@ enum DbAction {
 enum AdminAction {
     /// Invalidate previous setup links and issue a new one-time setup link
     BootstrapToken,
+    /// Create the first administrator from the server's console (no setup link needed).
+    /// The password is asked without echo, or read from standard input with --password-stdin;
+    /// it is never taken from an argument or the environment.
+    Create {
+        /// Email of the administrator (they sign in with it)
+        #[arg(long)]
+        email: String,
+        /// Their name, as shown in the app
+        #[arg(long)]
+        name: String,
+        /// Name of their assistant
+        #[arg(long, default_value = "Bragnan")]
+        agent_name: String,
+        /// Language of the interface: en, fr, de, es or it
+        #[arg(long, default_value = "en")]
+        locale: String,
+        /// Time zone (IANA name, e.g. Europe/Paris)
+        #[arg(long, default_value = "UTC")]
+        timezone: String,
+        /// Read the password from the first line of standard input
+        #[arg(long)]
+        password_stdin: bool,
+    },
     /// Turn two-step sign-in off for an account that lost its authenticator and recovery codes
     ResetTwoFactor {
         /// Email of the account
@@ -613,6 +636,43 @@ async fn main() -> anyhow::Result<()> {
                 BootstrapState::Initialized => bail!("instance already set up; bootstrap is closed"),
                 BootstrapState::Pending { .. } => unreachable!("rotate always issues"),
             }
+        }
+        Command::Admin {
+            action:
+                AdminAction::Create {
+                    email,
+                    name,
+                    agent_name,
+                    locale,
+                    timezone,
+                    password_stdin,
+                },
+        } => {
+            let password = if password_stdin {
+                admin::password_from_stdin()?
+            } else {
+                admin::ask_password()?
+            };
+            let (cfg, db) = connect().await?;
+            db.migrate().await?;
+            let admin = bootstrap::FirstAdmin {
+                email,
+                password,
+                display_name: name,
+                agent_name,
+                locale,
+                timezone,
+            };
+            let out = bootstrap::create_first_admin(&db, admin, cfg.bootstrap_ttl, cfg.session_ttl)
+                .await
+                .map_err(|e| anyhow::anyhow!(admin::explain(&e)))?;
+            // The session issued with the account is not needed here: sign in from the browser.
+            let scope = bragnan_db::Scope {
+                tenant_id: out.tenant_id,
+                user_id: out.user_id,
+            };
+            bragnan_identity::session::revoke(&db, scope, out.session.id).await?;
+            println!("Administrator created. Sign in at {}", cfg.public_url);
         }
         Command::Admin {
             action: AdminAction::ResetTwoFactor { email },

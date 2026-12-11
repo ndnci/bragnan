@@ -195,3 +195,51 @@ async fn login_and_revocation() {
             .is_none()
     );
 }
+
+fn first_admin(password: &str) -> bootstrap::FirstAdmin {
+    bootstrap::FirstAdmin {
+        email: "Owner@Example.test".into(),
+        password: password.into(),
+        display_name: "Grace".into(),
+        agent_name: "Nova".into(),
+        locale: "en".into(),
+        timezone: "UTC".into(),
+    }
+}
+
+#[tokio::test]
+async fn first_admin_from_the_console_closes_bootstrap() {
+    let db = fresh_db().await;
+    let ttl = time::Duration::minutes(10);
+    // A setup link handed out earlier...
+    let BootstrapState::Issued { token: link, .. } = bootstrap::ensure_token(&db, ttl).await.expect("ensure")
+    else {
+        panic!("expected a fresh token");
+    };
+    // ...survives an attempt that fails the checks (weak password), and nothing is created.
+    let weak = bootstrap::create_first_admin(&db, first_admin("short"), ttl, ttl).await;
+    assert!(weak.is_err());
+    assert!(!bootstrap::is_initialized(&db).await.expect("state"));
+    assert!(matches!(
+        bootstrap::ensure_token(&db, ttl).await.expect("ensure"),
+        BootstrapState::Pending { .. }
+    ));
+
+    let out = bootstrap::create_first_admin(&db, first_admin(PW), ttl, ttl)
+        .await
+        .expect("first admin");
+    let ctx = session::authenticate(&db, out.session.token.expose())
+        .await
+        .expect("auth")
+        .expect("valid session");
+    assert_eq!(ctx.user_id, out.user_id);
+
+    // The earlier link no longer works, and a second administrator cannot be created this way.
+    assert!(
+        bootstrap::complete(&db, input(link.expose()), ttl, &SessionMeta::default())
+            .await
+            .is_err()
+    );
+    let again = bootstrap::create_first_admin(&db, first_admin(PW), ttl, ttl).await;
+    assert_eq!(again.expect_err("closed").kind, bragnan_core::ErrorKind::Conflict);
+}
