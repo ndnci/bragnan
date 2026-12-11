@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.2.0 — 2026-12-11
+
 ### Installing
 - One command on a server: `curl -fsSL …/releases/latest/download/install.sh | sudo bash`. Piped,
   the installer checks its own copy against the release's `SHA256SUMS` before running it.
