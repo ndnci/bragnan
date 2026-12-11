@@ -90,19 +90,33 @@ cat <<EOF
 
 ## Install
 
-On a Linux server with Docker and the Compose plugin:
+On a Linux server (the installer offers to install Docker when it is missing, asks for the
+domain and creates the first administrator):
+
+\`\`\`sh
+curl -fsSL $server/$repository/releases/download/$tag/install.sh | sudo bash
+\`\`\`
+
+To check the installer before running it:
 
 \`\`\`sh
 base=$server/$repository/releases/download/$tag
 curl -fsSLO "\$base/install.sh" -fsSLO "\$base/SHA256SUMS"
 sha256sum --check --ignore-missing SHA256SUMS
-bash install.sh install --domain bragnan.example.org
+sudo bash install.sh install
 \`\`\`
 
-An instance installed before updates with \`bash install.sh update --version $version\`, which takes
-a backup first. Images: \`ghcr.io/$owner/bragnan-server:$version\` and
-\`ghcr.io/$owner/bragnan-web:$version\` (linux/amd64 and linux/arm64), with the sandbox and voice
-images beside them.
+To try it in one container, on any machine with Docker:
+
+\`\`\`sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/$owner/bragnan:$version
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+\`\`\`
+
+An instance installed before updates with \`install.sh update --version $version\` from its
+directory, which takes a backup first. Images: \`ghcr.io/$owner/bragnan:$version\` (all in one),
+\`ghcr.io/$owner/bragnan-server:$version\` and \`ghcr.io/$owner/bragnan-web:$version\`
+(linux/amd64 and linux/arm64), with the sandbox and voice images beside them.
 
 ## Check the files
 

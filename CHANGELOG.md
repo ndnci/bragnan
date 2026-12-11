@@ -6,7 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Installing
+- One command on a server: `curl -fsSL …/releases/latest/download/install.sh | sudo bash`. Piped,
+  the installer checks its own copy against the release's `SHA256SUMS` before running it.
+- The installer asks for the domain, offers to install Docker, Compose and `age` when they are
+  missing (`--install-deps` without a terminal), creates the first administrator (or prints the
+  setup link) and ends on a summary with a clickable address.
+- `bragnan admin create`: the first administrator from the server's console, with the password
+  typed without echo or read from standard input.
+- An all-in-one image, `bragnan` (beside `bragnan-server` and `bragnan-web`): PostgreSQL, the
+  API, the worker and the web app in one container with one `/data` volume, with
+  `bragnan-backup` and `bragnan-restore`.
+- The platforms page shows the Coolify, Dokploy and OpenShip templates of the latest release,
+  with download and source links and Dokploy's import string.
+
+### Development
+- `make dev-vm` and `make try` run Bragnan in a disposable Lima VM that shares nothing with the
+  computer, sized from it. In development and demo modes, real models and the code sandbox are
+  allowed only there; `make dev` uses the offline model.
 
 ## 0.1.0 — 2026-12-10
 
