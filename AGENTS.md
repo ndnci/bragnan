@@ -74,11 +74,33 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 3. **Commit often**, one coherent feature + its tests per commit, Conventional Commits in English
    (`feat(memory): ...`, `fix(auth): ...`). Stage files explicitly; review the diff and scan for secrets before committing.
    No `Co-authored-by` trailers, no fake human attribution, no history rewriting, no force push.
-4. **No publishing** (push to a remote, release, package, store submission, deployment) without explicit authorization.
+4. **No publishing** (release, tag, package, store submission, deployment, or any push other than a work
+   branch) without explicit authorization. Pushing a work branch and opening its pull request is part of every
+   task: see [Git workflow](#git-workflow).
 5. **No mocks outside demo/test mode.** The fake LLM provider is compiled/enabled only for tests and `BRAGNAN_MODE=demo`.
 6. **Verify library APIs** against official docs/sources before using them; pin versions; record durable decisions as ADRs.
 7. **A checklist item is done only with evidence** (passing test, command output). Failing tests are blockers, never hidden.
 8. **No placeholder UI**: no lorem ipsum, no dead buttons. Unconfigured integrations are shown as disabled with a reason.
+
+## Git workflow
+
+`main` is protected: nobody commits or pushes to it directly, and a pull request merges only
+once its **CI ok** check passes. History keeps one squash commit per pull request.
+
+1. Start every task on a new branch from an up-to-date `main`:
+   `git switch main && git pull --ff-only && git switch -c <type>/<short-topic>`
+   (`feat`, `fix`, `docs`, `ci`, `refactor`, `test` or `chore`).
+2. Commit on that branch and run the relevant checks locally.
+3. Push the branch and open the pull request: `git push -u origin HEAD`, then
+   `gh pr create` with a clear title (it becomes the squash commit's message) and description.
+4. For the maintainer's own work, enable auto-merge: `gh pr merge --auto --squash`, then follow
+   the checks with `gh pr checks --watch`. The pull request merges by itself once they pass.
+5. If a check fails, fix it with new commits on the same branch. Never bypass the checks.
+6. Finish every task by giving the pull request's link.
+
+Pull requests from other contributors are reviewed and merged by the maintainer by hand.
+Pushing anything other than a work branch (`main`, tags, releases, packages) still needs an
+explicit request.
 
 ## Security requirements (non-negotiable)
 
