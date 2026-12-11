@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore acheter achète annule bezahle bezahlen borra borrar buche buchen cancela cancelar cancella cancellare commande compra comprar comprare devis elimina envia enviar Envoie envoie envoyer envía invia inviare kauf kaufe kaufen lösch lösche löschen manda paga pagar pagare prenota prenotare publie reserva reservar réserve réserver schicke schicken sende senden storniere stornieren supprime supprimer vire überweise
 //! Memory in runs (ADR-0011): the instance's embedder, and the memory step that runs before the
 //! agent loop — route the message to a context, retrieve what is relevant, and tell the user what
 //! was used (`context.routed`, `memory.used`).
@@ -499,7 +500,7 @@ mod tests {
 
 // ── Background embedding ────────────────────────────────────────────────────
 
-/// Queue and job kinds of memory work (ingestion, embeddings, reindexing).
+/// Queue and job kinds of memory work (ingestion, embeddings,).
 pub const MEMORY_QUEUE: &str = "memory";
 pub const EMBED_KIND: &str = "memory.embed";
 

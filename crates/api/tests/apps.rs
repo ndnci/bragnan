@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Météo
 //! Apps (PL-001..PL-003): administrators add signed packages, people install them after accepting
 //! their permissions, updates that add permissions are confirmed again, rollback, emergency blocks,
 //! secrets that never come back, and the package files the interface may load.

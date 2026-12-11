@@ -82,6 +82,23 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 7. **A checklist item is done only with evidence** (passing test, command output). Failing tests are blockers, never hidden.
 8. **No placeholder UI**: no lorem ipsum, no dead buttons. Unconfigured integrations are shown as disabled with a reason.
 
+## Language and commit conventions
+
+- Everything in the repository is written in English: code, identifiers, comments,
+  documentation, commit messages and pull request titles. The **Spelling** job (CSpell,
+  `cspell.json`) enforces it; run `pnpm spellcheck` locally. Translation catalogs are the only
+  files in other languages (`ignorePaths` in `cspell.json`).
+- A technical term the dictionaries do not know goes into `.cspell/project-words.txt`. Text that
+  is meant to be in another language (sample translations in tests or examples) gets a
+  `cspell:ignore` comment at the top of its file listing those words, never an entry in the
+  project words.
+- Commit messages and pull request titles follow Conventional Commits:
+  `type(scope): summary`, with type one of feat, fix, docs, style, refactor, perf, test, build,
+  ci, chore or revert. The **PR title** check enforces it on the title, which becomes the squash
+  commit on `main`; the `commit-msg` hook (`.githooks/commit-msg`, enabled by `pnpm install`)
+  enforces it on every local commit. Both run
+  `.github/scripts/check-commit-message.sh`.
+
 ## Git workflow
 
 `main` is protected: nobody commits or pushes to it directly, and a pull request merges only

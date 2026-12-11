@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore contraseña passwort soleil
 //! Types and helpers that keep secrets out of logs, events, errors and prompts.
 
 use std::fmt;

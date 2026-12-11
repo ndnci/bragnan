@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore meteo Météo
 //! The app manifest (`manifest.json`, schema 1): who made the app, what it may do, and what it
 //! adds. [`Manifest::parse`] refuses anything the host would not run, with a message that says
 //! what to fix.

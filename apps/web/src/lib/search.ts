@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore equipe Équipe
 /** Lowercase, without accents: "Équipe" and "equipe" match. */
 export function normalizeSearch(s: string): string {
   return s

@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore disponible
 //! Update checks (H-003) against a local manifest server: verified releases are recorded,
 //! administrators are told once per version, and a bad signature changes nothing but the error.
 

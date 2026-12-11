@@ -40,7 +40,13 @@ scripts/e2e.sh       # browser end-to-end tests (needs Docker)
   text goes in the translation catalogs (`packages/i18n/messages`); add the key to every language
   (English is the reference).
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/):
-  `feat(memory): …`, `fix(auth): …`, `docs: …`.
+  `feat(memory): …`, `fix(auth): …`, `docs: …`. The `commit-msg` hook (enabled by `pnpm install`)
+  checks every local commit, and the **PR title** check checks the pull request title, which
+  becomes the squash commit on `main`.
+- **English everywhere** except the translation catalogs: code, comments, documentation and
+  commit messages. `pnpm spellcheck` runs CSpell as CI does; a technical term goes into
+  `.cspell/project-words.txt`, and text in another language on purpose (test samples, example
+  apps) gets a `cspell:ignore` comment at the top of its file.
 - **No mocks outside tests and demo mode**, and no placeholder UI: a feature that is not
   configured is shown as unavailable, with the reason.
 - **Security rules are not negotiable** (see AGENTS.md): tenant isolation, deny-by-default tools,

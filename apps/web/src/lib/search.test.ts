@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore equipe Équipe
 import { describe, expect, it } from "vitest";
 import { matchesSearch, messageStrings, normalizeSearch } from "./search";
 

@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Salut
 //! Voice (VO-001): settings, speech through the instance's voice service (here a stand-in that
 //! answers like it) and through a model provider, and the administrator's model actions.
 

@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";

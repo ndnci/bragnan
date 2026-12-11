@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore amelie amélie aurélie español federica français italiano katja mujer paulina zira
 /**
  * Voice helpers (VO-001): what is read aloud, in which pieces, and with which voice or recording
  * format. Pure functions, so they can be tested without a browser.

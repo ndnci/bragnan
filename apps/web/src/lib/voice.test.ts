@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Amélie
 import { describe, expect, it } from "vitest";
 import { CHUNK_CHARS, chunkText, level, pickSystemVoice, recorderMime, speechText } from "./voice";
 

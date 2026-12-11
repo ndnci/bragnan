@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Météo publiée
 //! App registries (PL-006, ADR-0020): one instance serves a registry (submissions, automatic
 //! checks, review, a signed index), another reads it over HTTP and adds a reviewed version to its
 //! catalogue. Covers rejected and duplicate submissions, publisher continuity, older versions,

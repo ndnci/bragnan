@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// Sample text in other languages, on purpose. cspell:ignore Moreaux
 //! Memory against a real database: versioning and contradictions, forgetting, ingestion and
 //! hybrid search with isolation, routing, people, the graph and export/import.
 

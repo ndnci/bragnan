@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore heure Quelle
 //! Light or main model for a request (M-010).
 //!
 //! A profile may name a light model (cheaper, faster). It takes a request only when every rule
