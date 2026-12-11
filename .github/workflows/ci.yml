@@ -272,10 +272,24 @@ jobs:
     needs: [changes, rust, apps-sdk, js, e2e, images, install, spelling]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
     steps:
       - name: Every needed job succeeded or was skipped
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = true ]; then
             echo "A required job failed or was cancelled."
+            exit 1
+          fi
+          # A matrix job can still report success when one of its jobs was cancelled
+          # before a runner picked it up, so every job of this attempt is read as well.
+          bad=$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.name): \(.conclusion)"')
+          if [ -n "$bad" ]; then
+            echo "These jobs did not succeed:"
+            echo "$bad"
             exit 1
           fi
