@@ -31,22 +31,28 @@ function rewrite(value: unknown, map: (s: string) => string): unknown {
 
 /**
  * Moves the dates of the given responses, the data the pictures show, onto the fixed moment.
- * An instant becomes NOW minus GAP for each later instant of that data (later ones, such as a
- * session refreshed while shooting, become NOW); a calendar date moves by whole days.
+ * A calendar date moves by whole days, and so does the start of a UTC day, which is how an
+ * all-day due date comes back. Any other instant up to now becomes NOW minus GAP for each later
+ * instant of that data; later ones (a session refreshed while shooting, an expiry) keep their
+ * distance from now when it is more than a day, and become NOW otherwise.
  */
 export function fixedDates(data: unknown[]) {
+  const now = Date.now();
+  const days = Math.floor(NOW / DAY) - Math.floor(now / DAY);
+  const isDay = (t: number) => t % DAY === 0;
   const seen = new Set<number>();
-  for (const d of data) strings(d, (s) => INSTANT.test(s) && seen.add(Date.parse(s)));
+  for (const d of data)
+    strings(d, (s) => {
+      const t = INSTANT.test(s) ? Date.parse(s) : NaN;
+      if (t <= now && !isDay(t)) seen.add(t);
+    });
   const instants = [...seen].sort((a, b) => a - b);
-  const last = instants.at(-1) ?? Date.now();
-  const today = Math.floor(Date.now() / DAY) * DAY;
-  const days = Math.round((Math.floor(NOW / DAY) * DAY - today) / DAY);
   return (s: string) => {
     if (DATE.test(s)) return new Date(Date.parse(`${s}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10);
     if (!INSTANT.test(s)) return s;
     const t = Date.parse(s);
-    // Far ahead, such as an expiry: keep the distance, so nothing expires early.
-    if (t > last) return new Date(t - last < DAY ? NOW : NOW + (t - last)).toISOString();
+    if (isDay(t)) return new Date(t + days * DAY).toISOString();
+    if (t > now) return new Date(t - now < DAY ? NOW : NOW + (t - now)).toISOString();
     return new Date(NOW - instants.filter((i) => i > t).length * GAP).toISOString();
   };
 }
