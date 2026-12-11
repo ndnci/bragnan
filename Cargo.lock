@@ -468,7 +468,7 @@ name = "bragnan-agent"
 version = "0.2.0"
 dependencies = [
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-apps",
  "bragnan-automations",
  "bragnan-channels",
@@ -515,7 +515,7 @@ dependencies = [
  "aws-lc-rs",
  "axum",
  "axum-extra",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",
@@ -566,7 +566,7 @@ version = "0.2.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -597,7 +597,7 @@ name = "bragnan-automations"
 version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-agent",
  "bragnan-core",
  "bragnan-db",
@@ -642,7 +642,7 @@ version = "0.2.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-agent",
  "bragnan-api",
  "bragnan-apps",
@@ -670,7 +670,7 @@ dependencies = [
 name = "bragnan-core"
 version = "0.2.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "getrandom 0.3.4",
  "serde",
  "serde_json",
@@ -720,7 +720,7 @@ version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-notify",
@@ -746,7 +746,7 @@ version = "0.2.0"
 dependencies = [
  "argon2",
  "aws-lc-rs",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -769,7 +769,7 @@ name = "bragnan-mail"
 version = "0.2.0"
 dependencies = [
  "async-imap",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -857,7 +857,7 @@ version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
@@ -882,7 +882,7 @@ name = "bragnan-oauth"
 version = "0.2.0"
 dependencies = [
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -907,7 +907,7 @@ version = "0.2.0"
 dependencies = [
  "async-stream",
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-net",
  "futures-core",
@@ -943,7 +943,7 @@ name = "bragnan-sandbox"
 version = "0.2.0"
 dependencies = [
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-net",
  "bragnan-sandbox",
@@ -1005,7 +1005,7 @@ name = "bragnan-vault"
 version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
@@ -1034,7 +1034,7 @@ dependencies = [
  "anyhow",
  "aws-lc-rs",
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bragnan-agent",
  "bragnan-apps",
  "bragnan-automations",
