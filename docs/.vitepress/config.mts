@@ -40,6 +40,7 @@ const sidebar: DefaultTheme.Sidebar = {
       text: "Running an instance",
       collapsed: false,
       items: [
+        { text: "All in one container", link: "/operations/all-in-one" },
         { text: "Installing", link: "/operations/install" },
         { text: "Docker Compose", link: "/operations/docker-compose" },
         { text: "Coolify, Dokploy, OpenShip", link: "/operations/platforms" },

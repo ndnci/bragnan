@@ -188,7 +188,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint the shell scripts (the same ShellCheck version as on a workstation)
         run: >-
-          docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.12.0 -x -e SC1091 deploy/install/install.sh scripts/test-install.sh scripts/release-*.sh scripts/fill-template.sh scripts/test-release.sh scripts/screenshots.sh scripts/measure-resources.sh
+          docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.12.0 -x -e SC1091 deploy/install/install.sh scripts/test-install.sh scripts/release-*.sh scripts/fill-template.sh scripts/test-release.sh scripts/screenshots.sh scripts/measure-resources.sh scripts/test-aio.sh deploy/docker/all-in-one/rootfs/usr/local/bin/bragnan* deploy/docker/all-in-one/rootfs/usr/local/share/bragnan/*.sh deploy/docker/all-in-one/rootfs/etc/s6-overlay/s6-rc.d/*/run
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -208,3 +208,7 @@ jobs:
       - run: scripts/test-install.sh
       - name: Coolify, Dokploy and OpenShip templates
         run: scripts/test-platform-templates.py
+      - name: All-in-one image (from the two images above, with the engine's own builder)
+        env:
+          BUILDX_BUILDER: default
+        run: make docker-build-aio && scripts/test-aio.sh

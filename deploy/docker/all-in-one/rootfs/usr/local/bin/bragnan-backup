@@ -1,0 +1,42 @@
+#!/bin/bash
+# shellcheck shell=bash
+# Backs up the all-in-one container into /data/backups, in the installer's format (a backup made
+# here restores with `install.sh restore`, and the other way round):
+#   database.dump (pg_dump -Fc), objects.tar (the files), manifest.json,
+#   and master.key only when the archive is encrypted with age.
+#
+#   docker exec bragnan bragnan-backup                      plain (no vault key inside)
+#   docker exec -e BACKUP_AGE_RECIPIENT=age1… bragnan bragnan-backup    encrypted, with the key
+#   then: docker cp bragnan:/data/backups/<file> .
+set -euo pipefail
+ts="$(date -u +%Y%m%dT%H%M%SZ)"
+dir=/data/backups
+recipient="${BACKUP_AGE_RECIPIENT:-}"
+umask 077
+work="$(mktemp -d "$dir/.work-XXXXXX")"
+trap 'rm -rf "$work"' EXIT
+
+s6-setuidgid postgres pg_dump -h /run/postgresql -U postgres -d bragnan -Fc >"$work/database.dump"
+[ -s "$work/database.dump" ] || { echo "bragnan-backup: the database dump is empty" >&2; exit 1; }
+tar -C /data/objects -cf "$work/objects.tar" .
+key=false
+if [ -n "$recipient" ]; then
+  cp /data/secrets/master.key "$work/master.key"
+  key=true
+fi
+version="$(/usr/local/lib/bragnan/bragnan --version | awk '{ print $NF }')"
+printf '{"format":1,"kind":"all-in-one","created_at":"%s","bragnan_version":"%s","includes_master_key":%s}\n' \
+  "$ts" "$version" "$key" >"$work/manifest.json"
+if [ -n "$recipient" ]; then
+  out="$dir/bragnan-$ts.tar.age"
+  tar -C "$work" -cf - . | age -r "$recipient" >"$out"
+else
+  out="$dir/bragnan-$ts.tar"
+  tar -C "$work" -cf "$out" .
+fi
+(cd "$dir" && sha256sum "$(basename "$out")" >"$(basename "$out").sha256")
+echo "backup written: $out ($(du -h "$out" | cut -f1))"
+if [ -z "$recipient" ]; then
+  echo "note: not encrypted, and the vault master key is left out: keep a copy of /data/secrets/master.key"
+  echo "      (or set BACKUP_AGE_RECIPIENT to an age public key to include it, encrypted)"
+fi

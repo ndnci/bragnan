@@ -1,0 +1,12 @@
+#!/bin/bash
+# shellcheck shell=bash
+# The `bragnan` administration command inside the all-in-one image, with the database address
+# of this container: `docker exec -it bragnan bragnan admin create --email … --name …`.
+set -euo pipefail
+if [ "$(id -u)" != 0 ]; then
+  echo "bragnan: run it as root (docker exec runs as root by default)" >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+. /usr/local/share/bragnan/env.sh
+exec s6-setuidgid bragnan /usr/local/lib/bragnan/bragnan "$@"

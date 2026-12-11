@@ -1,4 +1,4 @@
-.PHONY: test test-unit test-integration test-e2e test-js test-install test-templates test-release measure
+.PHONY: test test-unit test-integration test-e2e test-js test-install test-aio test-templates test-release measure
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
@@ -16,6 +16,9 @@ test-e2e: ## Playwright end-to-end tests of the web app (starts API + web)
 
 test-install: ## The installer end to end: install, back up, restore, update, uninstall (needs `make docker-build`)
 	@scripts/test-install.sh
+
+test-aio: ## The all-in-one image end to end: first admin, restart, backups, restores (needs `make docker-build`)
+	@scripts/test-aio.sh
 
 test-templates: ## Deploy the Coolify, Dokploy and OpenShip templates locally (needs `make docker-build`)
 	@scripts/test-platform-templates.py

@@ -1,0 +1,94 @@
+#!/bin/bash
+# shellcheck shell=bash
+# Restores a backup (of this image or of `install.sh backup`) into the all-in-one container.
+# Nothing is deleted: a backup is taken first, the current database is renamed, the current files
+# are moved aside under /data.
+#
+#   docker cp bragnan-<ts>.tar bragnan:/data/backups/
+#   docker exec -it bragnan bragnan-restore /data/backups/bragnan-<ts>.tar
+#   encrypted:  docker exec -it bragnan bragnan-restore /data/backups/<file>.tar.age --identity /data/backups/key.txt
+set -euo pipefail
+die() { echo "bragnan-restore: $*" >&2; exit 1; }
+file="" identity="" yes=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --identity) identity="${2:-}"; shift ;;
+    --yes) yes=1 ;;
+    -*) die "unknown option $1" ;;
+    *) file="$1" ;;
+  esac
+  shift
+done
+[ -f "$file" ] || die "usage: bragnan-restore FILE [--identity AGE_IDENTITY] [--yes]"
+if [ -f "$file.sha256" ]; then
+  [ "$(sha256sum "$file" | cut -d' ' -f1)" = "$(cut -d' ' -f1 <"$file.sha256")" ] || die "the checksum does not match: the file is damaged"
+fi
+umask 077
+work="$(mktemp -d /data/backups/.restore-XXXXXX)"
+trap 'rm -rf "$work"' EXIT
+case "$file" in
+  *.age)
+    [ -n "$identity" ] || die "give --identity FILE: the age identity that decrypts it"
+    age -d -i "$identity" "$file" | tar -C "$work" -xf - --no-same-owner
+    ;;
+  *) tar -C "$work" -xf "$file" --no-same-owner ;;
+esac
+[ -s "$work/database.dump" ] && [ -f "$work/manifest.json" ] || die "this is not a Bragnan backup"
+echo "backup: $(cat "$work/manifest.json")"
+if [ "$yes" = 0 ]; then
+  [ -t 0 ] || die "no terminal to confirm: add --yes"
+  printf 'This replaces the database and the files with the backup'"'"'s. Type restore to continue: '
+  read -r answer
+  [ "$answer" = restore ] || die "nothing was changed"
+fi
+
+bragnan-backup >/dev/null && echo "a backup of the current state was taken first (in /data/backups)"
+s6-svc -wD -d /run/service/web /run/service/worker /run/service/api
+trap 's6-svc -u /run/service/api /run/service/worker /run/service/web; rm -rf "$work"' EXIT
+
+ts="$(date -u +%Y%m%dt%H%M%Sz)"
+new="bragnan_restore_$ts"
+aside="bragnan_before_restore_$ts"
+psql=(s6-setuidgid postgres psql -h /run/postgresql -U postgres -v ON_ERROR_STOP=1 -q)
+"${psql[@]}" -d postgres -c "CREATE DATABASE $new OWNER bragnan_owner"
+# Extensions need a superuser: create the dump's first, then restore the rest as the owner.
+for ext in $(pg_restore -l "$work/database.dump" | awk '$4 == "EXTENSION" { print $6 }'); do
+  [[ "$ext" =~ ^[a-z0-9_]+$ ]] || die "unexpected extension name in the backup: $ext"
+  "${psql[@]}" -d "$new" -c "CREATE EXTENSION IF NOT EXISTS \"$ext\""
+done
+# The unpacked backup stays readable by root only: PostgreSQL's user gets the dump on its standard
+# input, and only the table of contents (object names, no data) as a file of its own.
+list="$(mktemp /tmp/bragnan-restore-list.XXXXXX)"
+pg_restore -l "$work/database.dump" | grep -v -E ' EXTENSION | COMMENT - EXTENSION ' >"$list"
+chown postgres "$list"
+if ! s6-setuidgid postgres pg_restore -h /run/postgresql -U postgres -d "$new" --no-owner --role=bragnan_owner \
+  --exit-on-error -L "$list" <"$work/database.dump"; then
+  rm -f "$list"
+  "${psql[@]}" -d postgres -c "DROP DATABASE IF EXISTS $new"
+  die "the backup could not be restored; nothing was changed"
+fi
+rm -f "$list"
+"${psql[@]}" -d postgres <<SQL
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$new') AND pid <> pg_backend_pid();
+ALTER DATABASE bragnan RENAME TO $aside;
+ALTER DATABASE $new RENAME TO bragnan;
+SQL
+echo "database restored; the previous one is kept as $aside"
+
+if [ -f "$work/objects.tar" ]; then
+  mv /data/objects "/data/objects.before-restore-$ts"
+  install -d -m 750 -o bragnan -g bragnan /data/objects
+  tar -C /data/objects -xf "$work/objects.tar" --no-same-owner
+  chown -R bragnan:bragnan /data/objects
+  echo "files restored; the previous ones are in /data/objects.before-restore-$ts"
+fi
+if [ -f "$work/master.key" ]; then
+  if ! cmp -s "$work/master.key" /data/secrets/master.key; then
+    cp /data/secrets/master.key "/data/secrets/master.key.before-restore-$ts"
+    install -m 600 -o bragnan -g bragnan "$work/master.key" /data/secrets/master.key
+    echo "vault master key restored; the previous one is /data/secrets/master.key.before-restore-$ts"
+  fi
+else
+  echo "note: the backup has no vault master key; the current key stays (secrets stored with another key cannot be read)"
+fi
+echo "restarting the services"

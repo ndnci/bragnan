@@ -1,0 +1,7 @@
+#!/command/with-contenv bash
+# shellcheck shell=bash
+# PostgreSQL for this container only: no address but the loopback, files in /data/postgres.
+# dynamic_shared_memory_type=mmap: Docker's /dev/shm is 64 MB by default.
+exec s6-setuidgid postgres /usr/lib/postgresql/17/bin/postgres -D /data/postgres \
+  -c listen_addresses=127.0.0.1 -c unix_socket_directories=/run/postgresql \
+  -c dynamic_shared_memory_type=mmap -c logging_collector=off

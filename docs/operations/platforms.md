@@ -15,6 +15,28 @@ ready to copy; the sources with placeholders are in
 | [Dokploy](https://dokploy.com) | [`bragnan-dokploy-<version>.tar.gz`](@RELEASE_DOWNLOAD@/bragnan-dokploy-<version>.tar.gz) (`docker-compose.yml`, `template.toml`, `meta.json`, `bragnan.png`) | a blueprint of the Dokploy templates repository |
 | [OpenShip](https://openship.io) | [`bragnan-openship-<version>.json`](@RELEASE_DOWNLOAD@/bragnan-openship-<version>.json) | an app of the OpenShip catalogue (`app.schema.json`) |
 
+## The quickest way: one Docker image
+
+Every platform here can run the [all-in-one image](all-in-one.md) as a plain image resource,
+without a template:
+
+| Setting    | Value                                                             |
+| ---------- | ----------------------------------------------------------------- |
+| Image      | `ghcr.io/<owner>/bragnan:<version>`                               |
+| Port       | `3000`                                                            |
+| Volume     | a persistent volume mounted on `/data`                            |
+| Domain     | yours, with HTTPS, on port 3000                                   |
+| Variable   | `BRAGNAN_PUBLIC_URL` = that https address                         |
+
+- **Coolify**: **New resource → Docker Image**.
+- **Dokploy**: **Create Service → Application**, source **Docker**.
+- **OpenShip**: a custom app with one service of that image, port and volume (the template below shows the format).
+
+After the first deploy, open the service's terminal and run
+`bragnan admin create --email you@example.org --name "Your name"`, or use the setup link in its
+log. The templates below run one container per service instead, closer to the
+[installer](install.md).
+
 ## What is different from the installer
 
 The platforms do not run an install script and cannot place files on the server, so:
