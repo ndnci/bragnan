@@ -1251,7 +1251,7 @@ summary() {
   printf '    %-10s %s\n' "Folder" "$DIR (settings in .env)"
   printf '    %-10s %s\n' "Commands" "$DIR/install.sh status | backup | update | help"
   case "$url" in
-    http://127.0.0.1* | http://localhost*)
+    "http://127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)" | "http://localhost:$(env_get BRAGNAN_HTTP_PORT)")
       say ""
       say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
       ;;
