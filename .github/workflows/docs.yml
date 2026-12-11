@@ -1,6 +1,8 @@
 # The documentation site, published to GitHub Pages on every push to main that touches it (a
 # release commit does: it closes the changelog section), or by hand. Pages must be enabled once in
 # the repository settings, with "GitHub Actions" as the source; its environment deploys from main.
+# The screenshots come from the screenshots branch; "Publish screenshots" starts this workflow
+# when they change.
 name: Docs
 
 on:
@@ -38,6 +40,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Include the current screenshots
+        run: sh scripts/screenshots/fetch.sh
       - name: Build the site (fails on dead links)
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/

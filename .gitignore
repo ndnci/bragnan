@@ -56,3 +56,6 @@ sdk/rust/target/
 
 # Tools downloaded by make setup (Lima for the dev VM)
 .tools/
+
+# Screenshots copied from the screenshots branch (scripts/screenshots/fetch.sh)
+docs/public/screenshots/

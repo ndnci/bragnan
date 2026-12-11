@@ -4,7 +4,11 @@ Bragnan is an assistant you run yourself. It answers, remembers and works for th
 instance: a family, a team, or just you. It runs on a server you control, with the language
 models you choose: hosted ones with your own API keys, or local ones on your own hardware.
 
-![The home screen: the sphere, a greeting and the composer](/screenshots/presence-light.png)
+<script setup>
+import { withBase } from "vitepress";
+</script>
+
+<img :src="withBase('/screenshots/presence-light.png')" alt="The home screen: the sphere, a greeting and the composer">
 
 ## The assistant
 

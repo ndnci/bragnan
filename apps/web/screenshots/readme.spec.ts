@@ -1,8 +1,9 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { fixedDates, showFixedTime } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
-// data. Run through `make screenshots`; the pictures go to docs/public/screenshots/.
+// data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
 test.describe.configure({ mode: "serial" });
 
 const OUT = process.env.SCREENSHOTS_DIR ?? "../../docs/public/screenshots";
@@ -15,7 +16,7 @@ test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext()).newPage();
 });
 
-async function api(method: "POST" | "PATCH" | "PUT", path: string, data: unknown) {
+async function api(method: "GET" | "POST" | "PATCH" | "PUT", path: string, data?: unknown) {
   const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
   const res = await page.request.fetch(`/api/v1${path}`, {
     method,
@@ -46,9 +47,10 @@ async function shoot(name: string, open?: () => Promise<void>) {
     await expect(page.getByRole("textbox", { name: "Message your agent" })).toBeVisible();
     if (open) await open();
     await page.mouse.move(0, 0);
-    // Let the sphere and the panels finish their entrance animations.
+    // Under reduced motion the sphere draws a few still frames and the panels open without
+    // transitions: let them settle.
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: `${OUT}/${name}-${theme}.png` });
+    await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     await closeDialogs();
   }
 }
@@ -58,6 +60,11 @@ async function send(text: string) {
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // The run is over before anything else happens, so the order of the dates is the same every time.
+  const live = /^(queued|running|waiting_user|paused)$/;
+  const running = async () =>
+    ((await api("GET", "/activity/runs?limit=40")) as { status: string }[]).some((r) => live.test(r.status));
+  await expect.poll(running, { timeout: 30_000 }).toBe(false);
 }
 
 test("a fresh instance with fictional data", async () => {
@@ -121,6 +128,16 @@ test("a fresh instance with fictional data", async () => {
   await send("What should I prepare before the trip to Lisbon?");
   await send("Summarise where the garden project stands.");
   await send("Which tasks are due this week?");
+
+  // The dates the pictures show, moved onto a fixed moment (see time.ts).
+  const runs = (await api("GET", "/activity/runs?limit=40")) as { id: string }[];
+  const shown = [
+    runs,
+    ...(await Promise.all(runs.map((r) => api("GET", `/activity/runs/${r.id}`)))),
+    await api("GET", "/memory/items?limit=200"),
+    await api("GET", "/tasks?place=all&status=todo,in_progress,done"),
+  ];
+  await showFixedTime(page, fixedDates(shown));
 });
 
 test("presence", async () => {

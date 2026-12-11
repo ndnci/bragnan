@@ -17,6 +17,8 @@ export default defineConfig({
     deviceScaleFactor: 1,
     locale: "en-US",
     timezoneId: "UTC",
+    // The sphere then draws one still frame instead of moving: the same picture every time.
+    reducedMotion: "reduce",
     trace: "retain-on-failure",
   },
 });
