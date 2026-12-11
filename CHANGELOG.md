@@ -12,6 +12,12 @@ its Conventional Commits.
 - The documentation moves to <https://docs.bragnan.com>; the old addresses redirect there. The
   platform templates and the installer's summary link to it.
 
+### Development
+- Screenshots are taken again whenever the web application changes, instead of at each release,
+  and live on the `screenshots` branch rather than in the repository's history. A pull request
+  that changes the interface shows the screens it changes (before, after, pixel difference) in its
+  description.
+
 ## 0.2.0 — 2026-12-11
 
 ### Installing

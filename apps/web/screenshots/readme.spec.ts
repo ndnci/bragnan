@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
-// data. Run through `make screenshots`; the pictures go to docs/public/screenshots/.
+// data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
 test.describe.configure({ mode: "serial" });
 
 const OUT = process.env.SCREENSHOTS_DIR ?? "../../docs/public/screenshots";

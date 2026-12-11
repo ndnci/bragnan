@@ -80,10 +80,19 @@ the build fails on any dead link. `BRAGNAN_DOCS_URL` and `BRAGNAN_INSTALL_URL` a
 own addresses (below); without them, pages show the GitHub ones. Only the home page and the quickstart are translated (into
 French, under `fr/`); write other pages in English.
 
-The screenshots in `docs/public/screenshots/` (README and this site) are real screens of a fresh
-demo instance with fictional data, in light and dark. Each release takes them again and commits
-them (the **Screenshots** workflow, which can also be run by hand); `make screenshots` does the
-same on your machine.
+The screenshots of the README and this site are real screens of a fresh demo instance with
+fictional data, in English, light and dark, taken by GitHub Actions and stored on the
+[`screenshots` branch](https://github.com/ndnci/bragnan/tree/screenshots), kept as a single commit
+so that the history does not grow with images. The **Screenshots** workflow runs when the web
+application or the capture scripts change:
+
+- on a pull request, the description shows the screens that are new or changed: before, after,
+  and the pixels that differ in red. A change below the noise of anti-aliasing is not shown;
+- after a merge to `main`, `current/` gets the new images and the site is published again. When
+  the pull request's branch was up to date, its captures are reused instead of being taken again.
+
+Nothing is committed to `main` by these workflows. `sh scripts/screenshots/fetch.sh` copies the
+current images into `docs/public/screenshots/` (ignored by Git) to preview the site.
 
 ## Releasing
 

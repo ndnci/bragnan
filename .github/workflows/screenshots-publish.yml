@@ -1,0 +1,112 @@
+# Stores the images captured by "Screenshots" on the `screenshots` branch, which the README
+# and the documentation site read from. Runs from main's own code with write access, but never
+# executes code from the pull request: it only reads the uploaded PNG files.
+#
+# - Pull request: pr-<n>/ gets the captures, and the PR description shows the screens that are
+#   new or changed (before / after / pixel difference). Nothing appears when nothing changed.
+# - main: current/ gets the screens that changed, the previews of merged and closed PRs are
+#   removed and the documentation site is republished.
+# - Pull request closed without merging: its preview is removed. A merged one keeps it until
+#   main's capture has had the chance to reuse it.
+name: Publish screenshots
+
+on:
+  workflow_run:
+    workflows: [Screenshots]
+    types: [completed]
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+
+# One writer at a time on the screenshots branch.
+concurrency:
+  group: screenshots-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/captures
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-pil
+      - name: Store the screenshots
+        id: store
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+        run: |
+          set -eu
+          captures="$RUNNER_TEMP/captures"
+          branch="$RUNNER_TEMP/branch"
+          tree=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["tree"])' "$captures/meta.json")
+          scripts/screenshots/branch.sh clone "$branch"
+          if [ "$EVENT" = pull_request ]; then
+            pr=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+              --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | .number" | head -n 1)
+            if [ -z "$pr" ]; then
+              echo "No open pull request for $HEAD_SHA."
+              exit 0
+            fi
+            trusted=""
+            [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] && trusted="--trusted"
+            python3 scripts/screenshots/publish.py pr "$pr" "$captures" "$branch" --repo "$GITHUB_REPOSITORY" \
+              --sha "$HEAD_SHA" --tree "$tree" --summary "$RUNNER_TEMP/section.md" $trusted
+            scripts/screenshots/branch.sh store "$branch" "Previews of #$pr at ${HEAD_SHA%"${HEAD_SHA#???????}"}"
+            echo "pr=$pr" >> "$GITHUB_OUTPUT"
+          elif [ "$HEAD_BRANCH" = main ] && [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ]; then
+            python3 scripts/screenshots/publish.py current "$captures" "$branch" --sha "$HEAD_SHA" --tree "$tree" >> "$GITHUB_OUTPUT"
+            # Previews of pull requests that are no longer open (the one just merged included).
+            for dir in "$branch"/pr-*; do
+              [ -d "$dir" ] || continue
+              state=$(gh pr view "${dir##*/pr-}" -R "$GITHUB_REPOSITORY" --json state --jq .state || echo OPEN)
+              [ "$state" = OPEN ] || rm -rf "$dir"
+            done
+            scripts/screenshots/branch.sh store "$branch" "Screens of main at ${HEAD_SHA%"${HEAD_SHA#???????}"}"
+          fi
+      - name: Show the changed screens in the pull request
+        if: steps.store.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/screenshots/pr-body.py "$GITHUB_REPOSITORY" "${{ steps.store.outputs.pr }}" "$RUNNER_TEMP/section.md"
+      - name: Republish the documentation site
+        if: steps.store.outputs.changed == 'true' && steps.store.outputs.pr == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --ref main
+
+  cleanup:
+    if: github.event_name == 'pull_request_target' && !github.event.pull_request.merged
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      # The base branch's scripts only; the pull request's code is never checked out here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Remove the pull request's previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          scripts/screenshots/branch.sh clone "$RUNNER_TEMP/branch"
+          rm -rf "$RUNNER_TEMP/branch/pr-$PR"
+          scripts/screenshots/branch.sh store "$RUNNER_TEMP/branch" "Remove the previews of #$PR"
