@@ -2,8 +2,8 @@
 
 test: test-unit test-integration test-js ## Run all unit + integration tests (needs `make up`)
 
-test-unit: ## Rust unit tests only (no database)
-	@$(CARGO) test --workspace --lib --bins --locked
+test-unit: ## Rust unit tests (the bragnan command's own tests use the dev database: `make up`)
+	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(CARGO) test --workspace --lib --bins --locked
 
 test-integration: ## Rust integration tests against PostgreSQL (needs `make up`)
 	@$(WITH_ENV) TEST_DATABASE_URL="$${TEST_DATABASE_URL:-$$DATABASE_URL}" $(CARGO) test --workspace --tests --locked
