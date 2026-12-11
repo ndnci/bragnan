@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore héllo
 // @ts-check
 import { describe, expect, it } from "vitest";
 import {

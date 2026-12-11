@@ -1,0 +1,34 @@
+# The pull request title becomes the commit message on main (squash merge), so it follows the
+# same rules as every commit: Conventional Commits, in English. The rules live in
+# .github/scripts/check-commit-message.sh, which the local commit-msg hook runs too.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Conventional Commits, in English
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/title"
+          sh .github/scripts/check-commit-message.sh "$RUNNER_TEMP/title"
+          # Dependency updates name packages, which are not English words.
+          if [ "$AUTHOR" != "dependabot[bot]" ]; then
+            printf '%s\n' "$TITLE" | sh .github/scripts/spellcheck.sh -
+          fi

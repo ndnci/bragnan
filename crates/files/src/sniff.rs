@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore héllo
 //! Content type from the bytes, not from the client: the type a browser is told decides how it
 //! treats a download, so it must not be chosen by whoever uploaded the file.
 

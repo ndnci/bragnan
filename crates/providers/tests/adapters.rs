@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// Sample text in other languages, on purpose. cspell:ignore Salut
 //! Adapters against a local HTTP server that reproduces each vendor's wire format (test-only).
 
 use axum::{

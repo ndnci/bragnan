@@ -1,3 +1,5 @@
+<!-- Sample text in other languages, on purpose. cspell:ignore Météo -->
+
 # App manifest reference
 
 `manifest.json` sits at the root of the package. Unknown fields are refused, so a typo is an

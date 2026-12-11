@@ -253,10 +253,23 @@ jobs:
           BUILDX_BUILDER: default
         run: make docker-build-aio && scripts/test-aio.sh
 
+  # Code, comments and documentation are written in English (cspell.json).
+  spelling:
+    name: Spelling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sh .github/scripts/spellcheck.sh
+
   # The required check of the main ruleset: one stable name, whatever jobs run above.
   ok:
     name: CI ok
-    needs: [changes, rust, apps-sdk, js, e2e, images, install]
+    needs: [changes, rust, apps-sdk, js, e2e, images, install, spelling]
     if: always()
     runs-on: ubuntu-latest
     steps:

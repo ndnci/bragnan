@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Español Français Italiano
 // Shared locale definitions for web, mobile and extension.
 export const locales = ["en", "fr", "it", "es", "de"] as const;
 export type Locale = (typeof locales)[number];

@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore Bouchon
 //! Structural chunking with offsets.
 //!
 //! Text is split into blocks (headings, paragraphs, list runs, fenced code), then blocks are packed

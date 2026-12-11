@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore dans eine está habite Meine médecin nicht Schwester sono sœur wohnt Ärztin
 //! Languages: the PostgreSQL text search configuration used for a text.
 
 /// The configuration for a BCP 47 locale (`fr`, `fr-CA`...). Must match `memory_ts_config` in SQL.

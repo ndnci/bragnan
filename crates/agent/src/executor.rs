@@ -1,3 +1,4 @@
+// Sample text in other languages, on purpose. cspell:ignore héllo wörld
 //! Executes `agent.run` jobs: the tool-calling agent loop (ADR-0005, ADR-0009).
 //!
 //! 1. Resolve the user's model provider; build the prompt from the conversation.

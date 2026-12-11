@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// Sample text in other languages, on purpose. cspell:ignore plantes Appeler Arroser avez Fuite loyer maman nouvelle Ouvrir poubelles Rappeler Réserver Sortir Vous
 //! Notification channels against a real database: settings, dispatch, email (recorded), Web Push
 //! to a local push service, read and grouped skips, retries, gone devices and the daily digest.
 
