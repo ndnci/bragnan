@@ -157,10 +157,22 @@ pub struct CatalogEntry {
     pub default_base_url: Option<&'static str>,
     pub local: bool,
     pub capabilities: Capabilities,
+    /// Why this kind cannot be used here, when it cannot: `dev_vm_only` for real models in
+    /// development on a workstation (ADR-0037). Listed anyway, so the UI can say why.
+    pub unavailable: Option<&'static str>,
 }
 
 /// Provider kinds offered in the UI. The fake provider is listed only in test/demo mode.
 pub fn catalog(mode: bragnan_core::config::Mode) -> Vec<CatalogEntry> {
+    catalog_in(mode, bragnan_core::isolation::current())
+}
+
+/// [`catalog`] as if this process ran in `isolation`.
+pub fn catalog_in(
+    mode: bragnan_core::config::Mode,
+    isolation: bragnan_core::isolation::Isolation,
+) -> Vec<CatalogEntry> {
+    let real_models = bragnan_core::isolation::real_models_allowed(mode, isolation);
     ProviderKind::ALL
         .into_iter()
         .filter(|k| *k != ProviderKind::Fake || crate::fake::allowed(mode))
@@ -172,6 +184,7 @@ pub fn catalog(mode: bragnan_core::config::Mode) -> Vec<CatalogEntry> {
             default_base_url: kind.default_base_url(),
             local: kind.is_local(),
             capabilities: kind.capabilities(),
+            unavailable: (kind != ProviderKind::Fake && !real_models).then_some("dev_vm_only"),
         })
         .collect()
 }

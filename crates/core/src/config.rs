@@ -329,6 +329,14 @@ impl Config {
 
     /// Loads configuration from an arbitrary lookup function (used by tests).
     pub fn from_lookup(get: impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
+        Self::from_lookup_in(get, crate::isolation::current())
+    }
+
+    /// [`Config::from_lookup`] as if this process ran in `isolation` (ADR-0037).
+    pub fn from_lookup_in(
+        get: impl Fn(&str) -> Option<String>,
+        isolation: crate::isolation::Isolation,
+    ) -> Result<Self, ConfigError> {
         let mode = get("BRAGNAN_MODE")
             .map(|v| v.parse())
             .transpose()?
@@ -450,6 +458,12 @@ impl Config {
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
+        if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_SANDBOX_URL",
+                reason: crate::isolation::REAL_MODELS_NEED_THE_VM.into(),
+            });
+        }
         let voice = voice_from(&get)?;
         let mobile_push = mobile_push_from(&get, mode)?;
         let oauth_google = oauth_app_from(
@@ -1499,6 +1513,41 @@ mod tests {
             ],
         ] {
             assert!(cfg(&bad).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn the_sandbox_in_development_needs_the_dev_vm() {
+        use crate::isolation::Isolation;
+        let pairs = |mode: &'static str| {
+            [
+                ("BRAGNAN_MODE", mode),
+                ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+                ("DATABASE_URL", "postgres://x"),
+                ("BRAGNAN_SANDBOX_URL", "http://127.0.0.1:8095"),
+                ("BRAGNAN_SANDBOX_TOKEN", "0123456789abcdef0123456789abcdef"),
+            ]
+            .into_iter()
+            .map(|(k, v)| (k.to_owned(), v.to_owned()))
+            .collect::<HashMap<_, _>>()
+        };
+        let load = |mode: &'static str, isolation| {
+            let map = pairs(mode);
+            Config::from_lookup_in(|k| map.get(k).cloned(), isolation)
+        };
+        for mode in ["development", "demo"] {
+            let refused = load(mode, Isolation::Host)
+                .err()
+                .map(|e| e.to_string())
+                .unwrap_or_default();
+            assert!(
+                refused.contains("BRAGNAN_SANDBOX_URL") && refused.contains("make dev-vm"),
+                "{refused}"
+            );
+            assert!(load(mode, Isolation::Vm).is_ok_and(|c| c.sandbox.is_some()));
+        }
+        for mode in ["production", "test"] {
+            assert!(load(mode, Isolation::Host).is_ok_and(|c| c.sandbox.is_some()));
         }
     }
 

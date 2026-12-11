@@ -32,6 +32,9 @@ pub struct CatalogEntryDto {
     /// Runs on your own infrastructure.
     pub local: bool,
     pub capabilities: CapabilitiesDto,
+    /// Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
+    /// development on a workstation, where only the offline model runs (`make dev-vm`).
+    pub unavailable: Option<String>,
 }
 
 /// What a provider kind offers. A given model may still lack a feature; its error is then shown.
@@ -74,6 +77,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 default_base_url: c.default_base_url.map(Into::into),
                 local: c.local,
                 capabilities: c.capabilities.into(),
+                unavailable: c.unavailable.map(Into::into),
             })
             .collect(),
     )

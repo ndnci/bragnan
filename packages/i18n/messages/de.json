@@ -250,7 +250,9 @@
         "transcription": "Transkription",
         "speech": "Sprachausgabe"
       },
-      "providerPlaceholder": "Anbieter wählen"
+      "providerPlaceholder": "Anbieter wählen",
+      "devVmOnly": "In der Entwicklung auf deinem eigenen Computer sind echte Modelle ausgeschaltet: Ein Agent mit einem echten Modell könnte auf deine Dateien und Konten zugreifen. Das Offline-Modell funktioniert hier; starte make dev-vm, um echte Modelle in der Wegwerf-Entwicklungs-VM zu nutzen.",
+      "devVmOnlyShort": "nur Entwicklungs-VM"
     },
     "permissions": {
       "killTitle": "Meinen Agenten stoppen",
@@ -517,7 +519,8 @@
       "encrypted_export": "Dieser Export ist verschlüsselt. Exportiere erneut ohne Passwort (eine einfache JSON- oder CSV-Datei).",
       "incorrect": "Dieses Passwort ist falsch.",
       "already_member": "Diese Person ist bereits Mitglied.",
-      "last_owner": "Ein geteilter Bereich braucht mindestens einen Eigentümer."
+      "last_owner": "Ein geteilter Bereich braucht mindestens einen Eigentümer.",
+      "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm)."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },

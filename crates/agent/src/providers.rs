@@ -89,6 +89,11 @@ fn parse_kind(kind: &str, mode: Mode) -> Result<ProviderKind, Error> {
     if k == ProviderKind::Fake && !mode.allows_fake_providers() {
         return Err(Error::field("kind", "unsupported"));
     }
+    if k != ProviderKind::Fake
+        && !bragnan_core::isolation::real_models_allowed(mode, bragnan_core::isolation::current())
+    {
+        return Err(Error::field("kind", "dev_vm_only"));
+    }
     Ok(k)
 }
 

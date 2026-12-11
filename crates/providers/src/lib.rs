@@ -426,6 +426,22 @@ pub fn build(
     cfg: ProviderConfig,
     mode: bragnan_core::config::Mode,
 ) -> Result<Box<dyn ChatProvider>, ProviderError> {
+    build_in(cfg, mode, bragnan_core::isolation::current())
+}
+
+/// [`build`] as if this process ran in `isolation`: in development and demo modes, only the
+/// offline model runs outside the dev VM (ADR-0037).
+pub fn build_in(
+    cfg: ProviderConfig,
+    mode: bragnan_core::config::Mode,
+    isolation: bragnan_core::isolation::Isolation,
+) -> Result<Box<dyn ChatProvider>, ProviderError> {
+    if cfg.kind != ProviderKind::Fake && !bragnan_core::isolation::real_models_allowed(mode, isolation) {
+        return Err(ProviderError::new(
+            ErrorKind::Blocked,
+            bragnan_core::isolation::REAL_MODELS_NEED_THE_VM,
+        ));
+    }
     if cfg.kind.requires_key() && cfg.api_key.as_ref().is_none_or(|k| k.trim().is_empty()) {
         return Err(ProviderError::new(
             ErrorKind::Auth,
@@ -591,6 +607,49 @@ mod tests {
             Mode::Test,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn real_models_in_development_run_only_in_the_dev_vm() {
+        use bragnan_core::isolation::Isolation;
+        let real = || ProviderConfig {
+            kind: ProviderKind::Openai,
+            base_url: None,
+            api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
+            allow_private: false,
+        };
+        let fake = || ProviderConfig {
+            kind: ProviderKind::Fake,
+            base_url: None,
+            api_key: None,
+            allow_private: false,
+        };
+        for mode in [Mode::Development, Mode::Demo] {
+            let e = build_in(real(), mode, Isolation::Host).err().unwrap();
+            assert_eq!(e.kind, ErrorKind::Blocked);
+            assert!(e.to_string().contains("make dev-vm"), "{e}");
+            assert!(build_in(real(), mode, Isolation::Vm).is_ok());
+        }
+        assert!(build_in(fake(), Mode::Demo, Isolation::Host).is_ok());
+        for mode in [Mode::Production, Mode::Test] {
+            assert!(build_in(real(), mode, Isolation::Host).is_ok());
+        }
+        let listed = catalog::catalog_in(Mode::Demo, Isolation::Host);
+        assert!(
+            listed
+                .iter()
+                .all(|c| (c.kind == ProviderKind::Fake) == c.unavailable.is_none())
+        );
+        assert!(
+            catalog::catalog_in(Mode::Demo, Isolation::Vm)
+                .iter()
+                .all(|c| c.unavailable.is_none())
+        );
+        assert!(
+            catalog::catalog_in(Mode::Production, Isolation::Host)
+                .iter()
+                .all(|c| c.unavailable.is_none())
+        );
     }
 
     #[tokio::test]

@@ -250,7 +250,9 @@
         "transcription": "Transcription",
         "speech": "Speech"
       },
-      "providerPlaceholder": "Choose a provider"
+      "providerPlaceholder": "Choose a provider",
+      "devVmOnly": "In development on your own computer, real models are off: an agent with a real model could act on your files and accounts. The offline model works here; run make dev-vm to use real models in the disposable dev VM.",
+      "devVmOnlyShort": "dev VM only"
     },
     "permissions": {
       "killTitle": "Stop my agent",
@@ -517,7 +519,8 @@
       "encrypted_export": "This export is encrypted. Export again without a password (a plain JSON or CSV file).",
       "incorrect": "This password is incorrect.",
       "already_member": "This person is already a member.",
-      "last_owner": "A shared space needs at least one owner."
+      "last_owner": "A shared space needs at least one owner.",
+      "dev_vm_only": "Real models run only in the dev VM (make dev-vm)."
     },
     "payload_too_large": "This is larger than allowed."
   },

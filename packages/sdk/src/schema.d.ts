@@ -5180,6 +5180,11 @@ export interface components {
             /** @description Runs on your own infrastructure. */
             local: boolean;
             requires_key: boolean;
+            /**
+             * @description Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
+             *     development on a workstation, where only the offline model runs (`make dev-vm`).
+             */
+            unavailable?: string | null;
         };
         ChannelAvailability: {
             /** @description The instance has a Telegram bot or a WhatsApp number (the person may not have linked one). */

@@ -281,10 +281,17 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
       aria-label={t("add")}
     >
       <h4 className="m-0 text-[15px] font-semibold">{t("add")}</h4>
+      {catalog.some((c) => c.unavailable === "dev_vm_only") && (
+        <p className="m-0 text-sm text-muted">{t("devVmOnly")}</p>
+      )}
       <Select
         label={t("provider")}
         placeholder={t("providerPlaceholder")}
-        data={catalog.map((c) => ({ value: c.kind, label: c.label }))}
+        data={catalog.map((c) => ({
+          value: c.kind,
+          label: c.unavailable === "dev_vm_only" ? `${c.label} (${t("devVmOnlyShort")})` : c.label,
+          disabled: Boolean(c.unavailable),
+        }))}
         value={kind}
         onChange={(v) => {
           setKind(v);

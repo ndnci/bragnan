@@ -250,7 +250,9 @@
         "transcription": "Trascrizione",
         "speech": "Sintesi vocale"
       },
-      "providerPlaceholder": "Scegli un fornitore"
+      "providerPlaceholder": "Scegli un fornitore",
+      "devVmOnly": "In sviluppo sul tuo computer i modelli reali sono disattivati: un agente con un modello reale potrebbe agire sui tuoi file e account. Il modello offline funziona qui; esegui make dev-vm per usare modelli reali nella VM di sviluppo usa e getta.",
+      "devVmOnlyShort": "solo VM di sviluppo"
     },
     "permissions": {
       "killTitle": "Ferma il mio agente",
@@ -517,7 +519,8 @@
       "encrypted_export": "Questa esportazione è cifrata. Esporta di nuovo senza password (un file JSON o CSV in chiaro).",
       "incorrect": "Questa password non è corretta.",
       "already_member": "Questa persona è già un membro.",
-      "last_owner": "Uno spazio condiviso ha bisogno di almeno un proprietario."
+      "last_owner": "Uno spazio condiviso ha bisogno di almeno un proprietario.",
+      "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm)."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },

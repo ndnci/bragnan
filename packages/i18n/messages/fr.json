@@ -250,7 +250,9 @@
         "transcription": "Transcription",
         "speech": "Synthèse vocale"
       },
-      "providerPlaceholder": "Choisissez un fournisseur"
+      "providerPlaceholder": "Choisissez un fournisseur",
+      "devVmOnly": "En développement sur votre propre ordinateur, les vrais modèles sont désactivés : un agent doté d’un vrai modèle pourrait agir sur vos fichiers et vos comptes. Le modèle hors ligne fonctionne ici ; lancez make dev-vm pour utiliser de vrais modèles dans la VM de développement jetable.",
+      "devVmOnlyShort": "VM de dev uniquement"
     },
     "permissions": {
       "killTitle": "Arrêter mon agent",
@@ -517,7 +519,8 @@
       "encrypted_export": "Cet export est chiffré. Exportez à nouveau sans mot de passe (fichier JSON ou CSV en clair).",
       "incorrect": "Ce mot de passe est incorrect.",
       "already_member": "Cette personne est déjà membre.",
-      "last_owner": "Un espace partagé doit garder au moins un propriétaire."
+      "last_owner": "Un espace partagé doit garder au moins un propriétaire.",
+      "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm)."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },

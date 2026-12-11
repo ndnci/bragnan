@@ -16740,6 +16740,13 @@
           },
           "requires_key": {
             "type": "boolean"
+          },
+          "unavailable": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means\ndevelopment on a workstation, where only the offline model runs (`make dev-vm`)."
           }
         }
       },
