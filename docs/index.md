@@ -11,7 +11,7 @@ hero:
 
 heroActions:
   - theme: brand
-    text: Quickstart
+    text: Get started
     link: /guide/quickstart
     icon: rocket
   - theme: alt
@@ -19,9 +19,9 @@ heroActions:
     link: /guide/what-is-bragnan
     icon: book
   - theme: alt
-    text: API
-    link: /reference/api
-    icon: api
+    text: View on GitHub
+    link: https://github.com/ndnci/bragnan
+    icon: github
 
 featureCards:
   - icon: server

@@ -11,13 +11,17 @@ hero:
 
 heroActions:
   - theme: brand
-    text: Démarrage rapide
+    text: Commencer
     link: /fr/guide/demarrage-rapide
     icon: rocket
   - theme: alt
     text: Documentation complète (anglais)
     link: /guide/what-is-bragnan
     icon: book
+  - theme: alt
+    text: Voir sur GitHub
+    link: https://github.com/ndnci/bragnan
+    icon: github
 
 featureCards:
   - icon: server
