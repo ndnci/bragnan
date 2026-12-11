@@ -1,16 +1,35 @@
+# Dependency updates, checked every week. Minor and patch versions are grouped into one
+# pull request per ecosystem; each major version gets its own, so a breaking change stays
+# easy to spot. A release must be five days old before it is proposed. Dependabot pull
+# requests merge by themselves once the required checks pass
+# (.github/workflows/dependabot-auto-merge.yml); a failing check leaves them open.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    commit-message: { prefix: ci, include: scope }
+    groups:
+      actions: { patterns: ["*"] }
   - package-ecosystem: cargo
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    cooldown: { default-days: 5 }
+    commit-message: { prefix: build, include: scope }
+    groups:
+      cargo: { patterns: ["*"], update-types: [minor, patch] }
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    cooldown: { default-days: 5 }
+    commit-message: { prefix: build, include: scope }
+    groups:
+      npm: { patterns: ["*"], update-types: [minor, patch] }
   - package-ecosystem: docker
-    directories: ["/deploy/docker"]
+    directory: /deploy/docker
     schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    commit-message: { prefix: build, include: scope }
+    groups:
+      docker: { patterns: ["*"], update-types: [minor, patch] }
