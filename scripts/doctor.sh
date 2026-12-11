@@ -39,6 +39,15 @@ for port in "${BRAGNAN_DB_PORT:-55432}" 8080 3000; do
   if (exec 3<>/dev/tcp/127.0.0.1/"$port") 2>/dev/null; then c_ok "port $port in use (expected if services run)"; else c_warn "port $port free"; fi
 done
 
+echo "Dev VM (real models in development, ADR-0037)"
+if [ -f /etc/bragnan/dev-vm ]; then
+  c_ok "running inside the dev VM: real models allowed in development"
+else
+  c_info "on this computer: make dev uses the offline model; make dev-vm runs real models in the VM"
+  . deploy/vm/lima.lock
+  if [ -x ".tools/lima/$LIMA_VERSION/bin/limactl" ]; then c_ok "Lima $LIMA_VERSION downloaded (make vm-status)"; else c_info "Lima is downloaded on the first make dev-vm or make try"; fi
+fi
+
 df_free=$(df -Pk . | awk 'NR==2 {print int($4/1024/1024)}')
 [ "${df_free:-0}" -ge 5 ] && c_ok "disk: ${df_free} GiB free" || fail "disk: only ${df_free} GiB free"
 

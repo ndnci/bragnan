@@ -43,6 +43,7 @@ include make/db.mk
 include make/docker.mk
 include make/release.mk
 include make/maintenance.mk
+include make/vm.mk
 
 .PHONY: help
 help: ## Show this help

@@ -53,3 +53,6 @@ sdk/rust/target/
 /docs/reference/api-endpoints.md
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
+
+# Tools downloaded by make setup (Lima for the dev VM)
+.tools/

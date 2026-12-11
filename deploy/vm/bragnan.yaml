@@ -1,0 +1,109 @@
+# The disposable dev VM (ADR-0037), created by scripts/vm.sh with Lima: `make try` runs a
+# production-like install in it, `make dev-vm` the development loop with real models.
+#
+# Nothing of the host is shared: no mounts, no SSH agent, no host keys. Code goes in one way,
+# copied by rsync (scripts/vm.sh). Two ports come back to the host's loopback only: the web app of
+# `make dev-vm` and that of `make try`; scripts/vm.sh sets the host side of each.
+# CPUs, memory and disk are given on the command line, sized from the host.
+minimumLimaVersion: 2.0.0
+
+base:
+  - template:_images/ubuntu-24.04
+
+mounts: []
+
+ssh:
+  forwardAgent: false
+  loadDotSSHPubKeys: false
+
+containerd:
+  system: false
+  user: false
+
+portForwards:
+  # make dev-vm: the Next.js development server.
+  - guestPort: 3000
+    hostIP: 127.0.0.1
+    hostPort: 3100
+  # make try: the installed web app.
+  - guestPort: 3080
+    hostIP: 127.0.0.1
+    hostPort: 3180
+  # Nothing else.
+  - guestIP: 0.0.0.0
+    guestIPMustBeZero: false
+    proto: any
+    ignore: true
+
+provision:
+  # Runs at every boot: the first does the work, later ones only check.
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      mkdir -p /etc/bragnan
+      if [ ! -f /etc/bragnan/provisioned-1 ]; then
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update
+        apt-get install -y --no-install-recommends ca-certificates curl gnupg xz-utils git make rsync \
+          build-essential pkg-config age openssl docker.io docker-compose-v2 docker-buildx
+        # gVisor, for the code sandbox (docs/operations/sandbox.md).
+        curl -fsSL https://gvisor.dev/archive.key | gpg --dearmor --yes -o /usr/share/keyrings/gvisor-archive-keyring.gpg
+        echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" \
+          >/etc/apt/sources.list.d/gvisor.list
+        apt-get update
+        apt-get install -y runsc
+        runsc install
+        systemctl restart docker
+        # Node.js 24 from nodejs.org, checked against its SHASUMS256; pnpm through corepack.
+        case "$(dpkg --print-architecture)" in amd64) n=x64 ;; arm64) n=arm64 ;; *) exit 1 ;; esac
+        tmp="$(mktemp -d)"
+        base=https://nodejs.org/dist/latest-v24.x
+        curl -fsSL "$base/SHASUMS256.txt" -o "$tmp/SHASUMS256.txt"
+        file="$(grep -o "node-v24[0-9.]*-linux-$n\.tar\.xz" "$tmp/SHASUMS256.txt" | head -n 1)"
+        curl -fsSL "$base/$file" -o "$tmp/$file"
+        (cd "$tmp" && grep " $file\$" SHASUMS256.txt | sha256sum --check --quiet -)
+        tar -xJf "$tmp/$file" -C /usr/local --strip-components=1 --no-same-owner \
+          --exclude CHANGELOG.md --exclude README.md --exclude LICENSE
+        rm -rf "$tmp"
+        corepack enable
+        # Swap, so that a Rust build with little memory slows down instead of failing.
+        if [ ! -f /swapfile ]; then
+          fallocate -l 4G /swapfile
+          chmod 600 /swapfile
+          mkswap /swapfile
+          echo '/swapfile none swap sw 0 0' >>/etc/fstab
+        fi
+        touch /etc/bragnan/provisioned-1
+      fi
+      swapon -a || true
+      usermod -aG docker "{{.User}}"
+      # The marker the server looks for (crates/core/src/isolation.rs): root's, read-only.
+      printf '%s\n' "Bragnan dev VM: real models allowed in development (ADR-0037)." >/etc/bragnan/dev-vm
+      chown root:root /etc/bragnan/dev-vm
+      chmod 644 /etc/bragnan/dev-vm
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+        # The toolchain itself comes from rust-toolchain.toml on the first build.
+        curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs |
+          sh -s -- -y --profile minimal --default-toolchain none --no-modify-path
+      fi
+      grep -q 'cargo/env' "$HOME/.profile" || echo '. "$HOME/.cargo/env"' >>"$HOME/.profile"
+      grep -q 'COREPACK_ENABLE_DOWNLOAD_PROMPT' "$HOME/.profile" || echo 'export COREPACK_ENABLE_DOWNLOAD_PROMPT=0' >>"$HOME/.profile"
+
+probes:
+  - mode: readiness
+    description: the dev tools to be installed
+    script: |
+      #!/bin/bash
+      set -eu
+      for _ in $(seq 1 900); do
+        if [ -f /etc/bragnan/dev-vm ] && [ -x "$HOME/.cargo/bin/rustup" ] && command -v node >/dev/null; then
+          exit 0
+        fi
+        sleep 2
+      done
+      exit 1

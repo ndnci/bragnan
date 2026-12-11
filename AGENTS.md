@@ -52,7 +52,10 @@ Always use the Makefile (`make help` lists everything). Key targets:
 |---|---|
 | `make setup` | Checks prerequisites, installs JS deps, prepares `.env` from `.env.example` (never overwrites) |
 | `make up` / `make down` | Starts / stops the dev infrastructure (PostgreSQL+pgvector). `down` never removes volumes |
-| `make dev` | Runs infra + API + worker + web in watch mode |
+| `make dev` | Runs infra + API + worker + web in watch mode, on this computer in demo mode (offline model) |
+| `make dev-vm` | The same loop inside the disposable dev VM, where real models are allowed (ADR-0037) |
+| `make try` | A production-like install in the dev VM (resumes; `make vm-destroy` starts over) |
+| `make vm-shell` / `make vm-stop` / `make vm-destroy` | A shell in / stop / delete the dev VM |
 | `make check` | `cargo check` + TS typecheck (fast feedback) |
 | `make fmt` / `make lint` | rustfmt + prettier / clippy (-D warnings) + eslint |
 | `make test` | unit + integration tests (integration needs `make up`) |
@@ -85,6 +88,8 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
   identity set per transaction (`SET LOCAL`). Never rely on `user_id` alone.
 - Secrets: envelope encryption, master key outside the DB, never in logs/events/prompts/URLs/embeddings.
 - No host shell and no Docker socket for the core or the agent. Untrusted code runs in a hardened sandbox.
+- Real models and the code sandbox run in development only inside the dev VM (`make dev-vm`,
+  ADR-0037): never weaken `bragnan_core::isolation` or the guard in `bragnan_providers::build`.
 - Egress through the SSRF guard (resolve-then-check, block metadata/link-local/private ranges unless allowlisted).
 - See `SECURITY.md` and `docs/security/threat-model.md`.
 

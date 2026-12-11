@@ -190,9 +190,13 @@ Bug reports, fixes, translations, docs and apps are welcome. Start with
 
 ```sh
 make setup   # prerequisites, .env with random secrets, JS dependencies
-make dev     # PostgreSQL, then the API, the worker and the web app in watch mode
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
 make test    # Rust and JS tests
 ```
+
+Real models run in development only inside the VM, so an agent under test never acts on your own
+computer: see [Contributing](docs/contributing.md#real-models-the-dev-vm).
 
 ## License
 

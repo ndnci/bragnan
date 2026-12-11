@@ -3,6 +3,7 @@
 BRAGNAN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 c_ok() { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 c_warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
+c_info() { printf '  · %s\n' "$*"; }
 c_err() { printf '  \033[31m✗\033[0m %s\n' "$*"; }
 die() { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }

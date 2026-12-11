@@ -143,6 +143,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | D-002 | Encrypted backup and restore | done (age; retention; restore keeps the replaced data aside) | `deploy/install/install.sh` | `scripts/test-install.sh` (CI job `install`) | `docs/operations/install.md` |
 | D-003 | Coolify, Dokploy, OpenShip templates | done locally; external validation not done (see the doc) | `deploy/platforms` | `scripts/test-platform-templates.py` (CI job `install`) | `docs/operations/platforms.md` |
 | D-004 | Multi-arch images | done | `deploy/docker` | local build | — |
+| D-007 | Dev VM, and real models in development only inside it | done | `scripts/vm.sh`, `deploy/vm`, `make/vm.mk`, `crates/core/src/isolation.rs`, `crates/providers/src/lib.rs` | `crates/core/src/isolation.rs` (tests), `crates/providers/src/lib.rs` (tests), `crates/core/src/config.rs` (tests) | ADR-0037, `docs/contributing.md` |
 | D-006 | All-in-one image (one container, one volume) | done | `deploy/docker/all-in-one.Dockerfile`, `deploy/docker/all-in-one/rootfs` | `scripts/test-aio.sh` (CI job `install`) | `docs/operations/all-in-one.md`, ADR-0036 |
 | D-005 | Cloud contracts and contract tests | done (contracts and tests only; no commercial implementation) | `contracts/cloud` | `crates/api/tests/cloud_contracts.rs` | ADR-0008, ADR-0035 |
 | DOC-001 | Documentation site (English, French quickstart) | done | `docs/.vitepress`, `docs/guide`, `docs/reference`, `docs/fr` | `make docs` (fails on dead links; CI job `js`) | `docs/contributing.md` |

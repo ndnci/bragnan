@@ -39,4 +39,4 @@ if [ -f package.json ] && have pnpm; then
   echo "Installing JS dependencies"
   pnpm install --frozen-lockfile 2>/dev/null || pnpm install
 fi
-echo "Done. Next: 'make up' then 'make dev'."
+echo "Done. Next: 'make up' then 'make dev' (offline model; 'make dev-vm' for real models, in a VM)."

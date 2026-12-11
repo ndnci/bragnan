@@ -1,0 +1,7 @@
+# The Lima release that scripts/vm.sh downloads into .tools/, with the SHA-256 of each archive as
+# published in its SHA256SUMS (https://github.com/lima-vm/lima/releases). Sourced by bash.
+LIMA_VERSION=2.3.1
+LIMA_SHA256_Linux_x86_64=7689effbf7725295236084c620d8f6c53e3a5a8d262f14c92fd2e19459e51f13
+LIMA_SHA256_Linux_aarch64=95860913c46c8e6be92c56fa12e878fd81d37f072edae4456bde10433146e1fc
+LIMA_SHA256_Darwin_arm64=79d2b6c357cfd1c4a93ead440d7f545c5b5e159d1c2090c4a2b418cfa4198bc1
+LIMA_SHA256_Darwin_x86_64=56a2c9f6a78267d333ebd48da3e254898dc5dce81eb16757e8908404de909baf

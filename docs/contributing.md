@@ -16,6 +16,39 @@ make dev     # API, worker and web app in watch mode
 make help    # every target
 ```
 
+`make dev` runs on your computer in demo mode: the offline model answers, and real models and
+the code sandbox are off. An agent with a real model acts on whatever it can reach, and here that
+would be your files and accounts.
+
+### Real models: the dev VM
+
+```sh
+make dev-vm      # the same loop inside a disposable VM: real models allowed (http://localhost:3100)
+make try         # Bragnan installed in the VM as on a server (http://localhost:3180)
+make vm-shell    # a shell in the VM
+make vm-stop     # stop it; everything in it is kept
+make vm-destroy  # delete it; the next make try starts from scratch
+```
+
+The first command downloads [Lima](https://lima-vm.io) (a pinned release, checked) into
+`.tools/`, creates the VM and installs Docker, gVisor, Rust and Node.js in it: count 5 to 10
+minutes. On Linux it asks once to install QEMU with your package manager, and needs `/dev/kvm`;
+on macOS nothing is needed; on Windows, run it in WSL 2.
+
+- **Nothing is shared.** The VM sees no folder of your computer. Your checkout is copied in, one
+  way (what git tracks or does not ignore; never `.git`, `.env` or `.agent`), and nothing comes
+  back. `make dev-vm` copies your edits every 2 seconds.
+- **Sized from your computer**: half the memory (4 to 8 GiB) and half the processors (2 to 8),
+  a disk that grows up to 40 GiB. Below about 8 GiB of memory or 25 GiB free it refuses: use
+  `make dev`, or the [all-in-one image](operations/all-in-one.md). `VM_CPUS`, `VM_MEMORY` and
+  `VM_DISK` (GiB) choose other sizes, `make vm-status` shows them.
+- **`make try` resumes**: the VM and the instance's data are kept, and only what changed is
+  rebuilt. `VM_SANDBOX=1 make try` turns the code sandbox on, with gVisor.
+
+The server itself enforces this ([ADR-0037](architecture/adr/0037-dev-vm-and-real-model-guard.md)):
+in development and demo modes outside the VM, real providers are listed but disabled with the
+reason, and `BRAGNAN_SANDBOX_URL` is refused at start. Production and test modes are not affected.
+
 ## Before a pull request
 
 ```sh
