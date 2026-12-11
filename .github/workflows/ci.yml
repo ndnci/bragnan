@@ -19,7 +19,35 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
+  # Documentation-only pull requests skip the build and test jobs.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
+          if grep -Ev '^(docs/|scripts/screenshots/|\.github/workflows/(docs|screenshots[^/]*)\.yml$)|\.md$' files.txt; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only documentation and screenshot files changed."
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   rust:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: Rust (fmt, clippy, tests)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -73,6 +101,8 @@ jobs:
           scripts/test-release.sh
 
   apps-sdk:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: App SDK and example apps
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -97,6 +127,8 @@ jobs:
           for p in examples/apps/dist/*.bragnan; do cargo run -q --locked -p bragnan-cli -- app validate "$p"; done
 
   js:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: JS (format, lint, types, tests)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -165,6 +197,8 @@ jobs:
           retention-days: 7
 
   images:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: Container images (build only)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -183,6 +217,8 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
   install:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     name: Installer and platform templates
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -216,3 +252,17 @@ jobs:
         env:
           BUILDX_BUILDER: default
         run: make docker-build-aio && scripts/test-aio.sh
+
+  # The required check of the main ruleset: one stable name, whatever jobs run above.
+  ok:
+    name: CI ok
+    needs: [changes, rust, apps-sdk, js, e2e, images, install]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every needed job succeeded or was skipped
+        run: |
+          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = true ]; then
+            echo "A required job failed or was cancelled."
+            exit 1
+          fi

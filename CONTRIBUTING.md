@@ -22,6 +22,10 @@ make dev     # API, worker and web app in watch mode
 
 ## Before you open a pull request
 
+`main` is protected: every change goes through a pull request, which must pass the **CI ok**
+check and is squash-merged by the maintainer, so the pull request title becomes the commit
+message.
+
 ```sh
 make fmt
 make lint            # clippy -D warnings + ESLint
