@@ -33,22 +33,37 @@ hardware. Nothing reports home.
 
 ## Quick start
 
-On a Linux server with Docker and the Compose plugin (2.20 or newer):
+**Try it in one command**, with Docker on any machine: PostgreSQL, the API, the worker and the
+web app in one container, everything in one volume.
 
 ```sh
-curl -fsSLO https://github.com/ndnci/bragnan/releases/latest/download/install.sh && bash install.sh install --domain bragnan.example.org
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-The installer checks the machine first and changes nothing if something is missing, installs
-beside whatever already runs there, gets a certificate for the domain, and prints a one-time link
-to create the first administrator. Prefer to check before running? Download `SHA256SUMS` from the
-same release, run `sha256sum --check --ignore-missing SHA256SUMS`, and read the script: it is
-plain shell. `bash install.sh check` only looks; `--dry-run` shows what it would do.
+Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
 
-Behind your own reverse proxy, use `--url https://bragnan.example.org --tls none`. Without either,
-Bragnan answers on `http://127.0.0.1:3000`. Templates for **Coolify**, **Dokploy** and
-**OpenShip** are in [`deploy/platforms`](deploy/platforms).
-See [Installing](docs/operations/install.md) for every option.
+**On a server, with your domain and HTTPS:**
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+The installer asks for the domain, checks the machine, offers to install Docker if it is missing,
+installs beside whatever already runs there, gets a certificate, creates the first administrator
+and ends on the address to open. Prefer to check before running? The
+[installing guide](docs/operations/install.md) shows how to verify the script and its signature
+first, and every option (`check` only looks; `--dry-run` shows what it would do).
+
+| | One container | Installer |
+|---|---|---|
+| Needs | any container engine | Linux, Docker with Compose (offered) |
+| HTTPS | your proxy or platform | Caddy, or your proxy |
+| Code sandbox, browser, voice | no | yes |
+| Services hardened one by one | no | yes |
+
+Templates for **Coolify**, **Dokploy** and **OpenShip** are in
+[`deploy/platforms`](deploy/platforms): see [the platforms guide](docs/operations/platforms.md).
 
 At rest the four services use about 150 MiB of memory together; see
 [Resource use](docs/operations/resources.md) for measurements at rest and under load.
@@ -144,11 +159,11 @@ background jobs, key rotation. See [The API](docs/reference/api.md) and
 
 ## Troubleshooting
 
-- `bash install.sh status` shows the services, their health and what `bragnan doctor` found.
+- `/opt/bragnan/install.sh status` shows the services, their health and what `bragnan doctor` found.
 - The **Health** panel of the app lists each check with what to do about it.
 - `docker compose logs api worker` in the install directory shows what the services say; secrets
   never appear in logs.
-- Lost the setup link? `bash install.sh setup-link` issues a new one, as long as no administrator
+- Lost the setup link? `/opt/bragnan/install.sh setup-link` issues a new one, as long as no administrator
   exists yet.
 
 More in [Health](docs/operations/health.md) and [Installing](docs/operations/install.md).

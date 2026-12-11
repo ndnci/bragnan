@@ -1,24 +1,43 @@
 # Installing Bragnan
 
-`install.sh` installs Bragnan on a Linux machine that has Docker, then updates it, backs it up,
-restores it and removes it. It uses the production [Compose file](docker-compose.md); this page
-covers the installer, and that page covers what runs.
+`install.sh` installs Bragnan on a Linux server, then updates it, backs it up, restores it and
+removes it. It uses the production [Compose file](docker-compose.md); this page covers the
+installer, and that page covers what runs. To only try Bragnan, the
+[all-in-one image](all-in-one.md) needs a single `docker run`.
 
-## What you need
+## Install in one command
 
-- Linux on amd64 or arm64, with 2 GB of memory (4 GB is comfortable) and 10 GB free. What the
-  services actually use is measured in [Resource use](resources.md).
-- Docker Engine with the Compose plugin, 2.20 or newer. The installer does not install Docker:
-  see [docs.docker.com/engine/install](https://docs.docker.com/engine/install/). Rootless Docker
-  works.
-- To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
-  (ports 80 and 443 free) or for a reverse proxy you already run.
-- `age` (`apt install age`) to encrypt backups.
+```sh
+curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+```
 
-## Download, check, read, run
+It asks what it needs on the terminal, even when piped:
 
+1. **The domain name** for Bragnan. Leave it empty to try Bragnan on this machine only. With a
+   domain, Caddy serves it over HTTPS; if ports 80 and 443 are already taken, it asks whether
+   that is your own reverse proxy and installs behind it.
+2. **What is missing.** Without Docker, it offers to install Docker Engine and Compose with
+   Docker's official script ([get.docker.com](https://get.docker.com)), to start Docker when it
+   is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
+   yes, or `--install-deps`.
+3. **The first administrator**, by default: email, name and a password typed without echo.
+   Answer no to get a one-time setup link and create the account in the browser instead.
+
+It ends on a summary: the address (a link you can click in most terminals), who signs in, the
+install directory and the commands for later. Piped, it first downloads the same `install.sh` of
+its release with `SHA256SUMS` and runs it only if the checksum matches.
+
+Options go after `bash -s --`, for example on a server without a terminal:
+
+```sh
+curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh |
+  sudo bash -s -- --domain bragnan.example.org --install-deps --yes \
+    --admin-email you@example.org --admin-name "Your name" --admin-password-file /root/bragnan-password
+```
+
+::: details Check before you run (recommended for a production server)
 Each release publishes `install.sh`, the deployment files `bragnan-deploy-<version>.tar.gz` and
-`SHA256SUMS`, with the platform templates and the browser extension. Check before you run:
+`SHA256SUMS`, with the platform templates and the browser extension:
 
 ```sh
 v=<version>
@@ -28,13 +47,14 @@ sha256sum --check --ignore-missing SHA256SUMS
 less install.sh                 # it is meant to be read
 chmod +x install.sh
 ./install.sh check              # changes nothing
-./install.sh install --domain bragnan.example.org
+sudo ./install.sh install
 ```
 
 `SHA256SUMS` is signed with Sigstore by the release workflow, and every file has a build
 provenance attestation: the release notes give the `cosign verify-blob` and
 `gh attestation verify` commands that prove the files were built by this repository's workflow
 from the release tag. The images are signed too (`cosign verify`, with cosign 3 or newer).
+:::
 
 The installer downloads the deployment files of its own release and checks them against
 `SHA256SUMS`; a mismatch stops it before anything changes. Offline, give it the tarball:
@@ -42,6 +62,18 @@ The installer downloads the deployment files of its own release and checks them 
 `--sha256`). From a checkout, [`deploy/install/install.sh`](../../deploy/install/install.sh) takes the files of the checkout and
 needs the images: `--image-prefix ghcr.io/<owner>`, or `--server-image` and `--web-image` for
 images built with `make docker-build` (`--version dev`).
+
+## What the installer checks, and what it offers to install
+
+- Linux on amd64 or arm64, with 2 GB of memory (4 GB is comfortable) and 10 GB free. What the
+  services actually use is measured in [Resource use](resources.md).
+- Docker Engine with the Compose plugin, 2.20 or newer: offered when missing (Docker's script
+  supports Debian, Ubuntu, Fedora, CentOS, RHEL and Raspberry Pi OS; elsewhere see
+  [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)). Rootless Docker
+  works. When only root can use Docker, the installer goes on through `sudo`.
+- To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
+  (ports 80 and 443 free) or for a reverse proxy you already run.
+- `age` to encrypt backups: offered when a backup needs it.
 
 ## What it looks at first
 
@@ -52,7 +84,7 @@ changing anything if one fails:
 |---|---|---|
 | System | not Linux (macOS is allowed, untested) or not amd64/arm64 | |
 | Memory, processors, disk | under 1.5 GB of memory or 2 GB free | under 4 GB, 2 cores, 10 GB |
-| Docker, Compose | missing, not answering, Compose older than 2.20 | |
+| Docker, Compose | missing, not answering, Compose older than 2.20, after the offer to install them | |
 | Install directory | not empty and not a Bragnan install | |
 | Other services | | containers or web servers (nginx, Apache, Caddy, Traefik, HAProxy) run |
 | Compose project | `--project` names one that exists | `bragnan` exists: another name is chosen |
@@ -87,9 +119,13 @@ Everything is in one directory: `/opt/bragnan` as root, `~/bragnan` otherwise (`
 | `backups/` | 700 | backups and their checksums |
 | `install.sh` | 700 | a copy of the installer, for the commands below |
 
-At the end it prints the address and a one-time link to create the first administrator. The
-link is the only secret it shows. It works once and expires; `./install.sh setup-link` makes a
-new one. It refuses once the instance is set up.
+At the end it creates the first administrator, or prints a one-time link to create them in the
+browser. That link is the only secret it shows. It works once and expires;
+`./install.sh setup-link` makes a new one. It refuses once the instance is set up. Without a
+terminal, `--admin-email` and `--admin-password-file` (the password on the file's first line)
+create the account; a password the policy refuses is reported, and the link is printed instead.
+`bragnan admin create` does the same from the server's console:
+`docker compose exec api bragnan admin create --email you@example.org --name "Your name"`.
 
 **Keep a copy of `secrets/master.key` somewhere else.** Every password and key people store in
 Bragnan is encrypted with it. Encrypted backups include it; plain backups do not.
@@ -123,7 +159,8 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh uninstall` | remove the containers; the data stays |
 
 `--dry-run` shows what install, update, restore or uninstall would change without changing it.
-Questions are asked on the terminal; without one, `--yes` is needed and answers yes.
+Questions are asked on the terminal; without one, `--yes` is needed and answers yes, except to
+installing software: that takes `--install-deps`.
 
 ## Updating
 
@@ -198,6 +235,7 @@ backups stay, and it prints the commands that would delete them; it never runs t
 ## Testing the installer
 
 [`scripts/test-install.sh`](../../scripts/test-install.sh) runs the whole cycle on the local Docker with the images of
-`make docker-build`: dry run, install, install again, first administrator, encrypted and plain
+`make docker-build`: a piped copy that is not from a release (refused), dry run, install, install
+again, first administrator from the installer (a weak password refused), encrypted and plain
 backups, restore, update, status, uninstall and install on the kept data. It uses a temporary
 directory and a project name of its own, and removes them at the end. CI runs it on every change.

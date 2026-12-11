@@ -3,8 +3,8 @@
 # images of `make docker-build` (bragnan-server:dev and bragnan-web:dev; SERVER_IMAGE, WEB_IMAGE and
 # TAG choose others). It installs into a temporary directory under a project name of its own, so
 # nothing else on the machine is touched, and goes through:
-#   dry run, install, install again (nothing changes), first administrator, encrypted and plain
-#   backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
+#   a copy piped from a checkout (refused), dry run, install, install again (nothing changes),
+#   first administrator from the installer, encrypted and plain backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
 # At the end it removes what it created: its containers, its volumes and its directory.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -70,6 +70,10 @@ objects() { docker volume ls -q --filter "label=com.docker.compose.project=$proj
 in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
 key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
 
+step "piped into a shell"
+check "a copy that is not from a release is refused when piped" bash -c \
+  "! bash -s -- check <'$installer' >'$log' 2>&1 && grep -q 'not from a release' '$log'"
+
 step "dry run changes nothing"
 "$installer" install "${common[@]}" --url "$url" --dry-run >"$log" 2>&1
 check "dry run says what it would do" grep -q "would set: BRAGNAN_PUBLIC_URL=$url" "$log"
@@ -79,6 +83,7 @@ check "no container was created" test -z "$(docker ps -aq --filter "label=com.do
 step "install"
 "$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" >"$log" 2>&1
 check "a one-time setup link is printed" grep -q "$url/setup#token=" "$log"
+check "it ends on a summary with the address" bash -c "grep -q 'Bragnan is ready' '$log' && grep -q 'Open *$url' '$log'"
 check "no password is printed" bash -c "! grep -q -e \"$(grep '^POSTGRES_SUPERUSER_PASSWORD=' "$dir/.env" | cut -d= -f2)\" '$log'"
 check "the web app answers" curl -fsS -o /dev/null "$url/login"
 check ".env is private (600)" test "$(stat -c %a "$dir/.env")" = 600
@@ -94,12 +99,19 @@ check ".env is unchanged" test "$(sha256sum <"$dir/.env")" = "$env_before"
 check "the master key is unchanged" test "$(key_sum)" = "$key_before"
 check "no compose file was replaced" bash -c "! ls '$dir' | grep -q before-"
 
-step "first administrator, and some data"
-token="$(grep -o 'setup#token=[A-Za-z0-9_-]*' "$log" | head -n 1 | cut -d= -f2)"
-status="$(curl -sS -o "$tmp/me.json" -w '%{http_code}' -H 'Content-Type: application/json' -H "Origin: $url" \
-  -d "{\"token\":\"$token\",\"email\":\"admin@example.org\",\"password\":\"correct horse battery staple 42\",\"display_name\":\"Ada\",\"agent_name\":\"Bragnan\",\"locale\":\"en\",\"timezone\":\"UTC\"}" \
-  "$url/api/v1/setup/bootstrap")"
-check "the administrator is created ($status)" test "$status" = 201
+step "first administrator from the installer"
+printf 'short\n' >"$tmp/weak"
+printf 'correct horse battery staple 42\n' >"$tmp/password"
+admin=(--admin-email admin@example.org --admin-name Ada)
+"$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/weak" >"$log" 2>&1
+check "a weak password is refused, with the reason" grep -q "not created: the password needs at least 12 characters" "$log"
+check "and the setup link is offered instead" grep -q "$url/setup#token=" "$log"
+"$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/password" >"$log" 2>&1
+check "the administrator is created" grep -q "administrator admin@example.org created" "$log"
+check "the summary says who signs in" grep -q "Sign in *admin@example.org" "$log"
+check "the password is not printed" bash -c "! grep -q 'correct horse' '$log'"
+check "they can sign in" curl -fsS -o /dev/null -H 'Content-Type: application/json' -H "Origin: $url" \
+  -d '{"email":"admin@example.org","password":"correct horse battery staple 42"}' "$url/api/v1/auth/login"
 check "a new setup link is refused once set up" bash -c "'$dir/install.sh' setup-link 2>&1 | grep -q 'already set up'"
 in_objects 'echo original > /data/restore-marker && chown 10001:10001 /data/restore-marker'
 check "the user is in the database" test "$(psql "SELECT display_name FROM users")" = Ada
@@ -164,8 +176,8 @@ check "the database volume is kept" test -n "$(docker volume ls -q --filter "lab
 check "it says how to delete the data, without doing it" grep -q "docker volume rm" "$log"
 
 step "install again on the kept data"
-"$dir/install.sh" install --yes >"$log" 2>&1
-check "the instance is already set up" grep -q "already set up" "$log"
+"$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/password" >"$log" 2>&1
+check "the instance is already set up: no second administrator" grep -q "an administrator account exists already" "$log"
 check "the user is still there" test "$(psql "SELECT display_name FROM users")" = Ada
 
 echo

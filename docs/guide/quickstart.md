@@ -1,32 +1,41 @@
 # Quickstart
 
-## On a server
+## Try it in one command
 
-You need Linux with Docker and the Compose plugin (2.20 or newer), 2 GB of memory and 10 GB of
-disk. Download the installer of a release, check it, read it, and run it:
+With Docker (or Podman) on any machine, one container holds PostgreSQL, the API, the worker and
+the web app, with everything in one volume:
 
 ```sh
-v=<version>
-base=https://github.com/<owner>/bragnan/releases/download/v$v
-curl -fsSLO "$base/install.sh" -fsSLO "$base/SHA256SUMS"
-sha256sum --check --ignore-missing SHA256SUMS
-less install.sh
-chmod +x install.sh
-./install.sh install --domain bragnan.example.org
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-With `--domain`, Caddy gets a certificate for that name; it needs ports 80 and 443 and a DNS
-record pointing at the server. Behind your own reverse proxy, use
-`--url https://bragnan.example.org --tls none` and forward that address to the port the installer
-prints. Without either, Bragnan answers on `http://127.0.0.1:3000`, which is fine to try it on
-this machine.
+Open `http://localhost:3000` and sign in. [All in one container](../operations/all-in-one.md)
+covers settings, backups and updates.
 
-The installer checks the machine first and changes nothing if something is missing. On a machine
-that already runs other things, it installs beside them without touching them.
-[Installing](../operations/install.md) covers every option, backups and updates.
+## On a server, with your domain
 
-At the end it prints a **one-time setup link**. Open it to create the first administrator, then
-follow the [first steps](first-steps.md).
+```sh
+curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+The installer asks for the domain name (empty: this machine only), checks the machine, and offers
+to install Docker and Compose when they are missing. With a domain, Caddy gets a certificate for
+it: it needs ports 80 and 443 and a DNS record pointing at the server. If another web server
+holds those ports, it offers to install behind it. On a machine that already runs other things,
+it installs beside them without touching them.
+
+It then creates the first administrator (or, if you prefer, prints a one-time link to do it in
+the browser) and ends on the address to open. [Installing](../operations/install.md) covers how
+to check the script before running it, every option, backups and updates. Then follow the
+[first steps](first-steps.md).
+
+| | One container | Installer |
+|---|---|---|
+| Needs | any container engine | Linux, Docker with Compose (offered) |
+| HTTPS | your proxy or platform | Caddy, or your proxy |
+| Code sandbox, browser, voice | no | yes |
+| Services hardened one by one | no | yes |
 
 ## On Coolify, Dokploy or OpenShip
 

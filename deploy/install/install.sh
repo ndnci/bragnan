@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Bragnan installer: install, update, back up, restore and remove a Bragnan instance that runs
-# with Docker Compose on this machine. Read it before you run it; nothing here needs to be piped
-# into a shell.
+# with Docker Compose on this machine. Read it before you run it.
+#
+#   curl -fsSL <release>/install.sh | sudo bash     the quick way (asks its questions on the terminal)
 #
 #   ./install.sh check                 look at this machine and say what an install would do
 #   ./install.sh install [options]     install, or bring an existing install up to date with its
@@ -23,6 +24,34 @@ umask 077
 INSTALLER_VERSION="@VERSION@"
 RELEASE_BASE_DEFAULT="@RELEASE_BASE@"
 IMAGE_PREFIX_DEFAULT="@IMAGE_PREFIX@"
+
+# Piped into a shell (curl … | bash), this script has no file of its own: it downloads the same
+# installer of its release with SHA256SUMS, checks it, and runs that file, so that it can copy
+# itself into the install and so that a download cut short never runs half a script (this block
+# is parsed whole before it runs). Its questions are read from the terminal either way.
+{
+  if [ ! -f "${BASH_SOURCE[0]:-}" ] && [ -z "${BRAGNAN_INSTALLER_REEXEC:-}" ]; then
+    case "$INSTALLER_VERSION$RELEASE_BASE_DEFAULT" in
+      *@*) echo "error: this copy of the installer is not from a release: save it to a file and run it" >&2; exit 1 ;;
+    esac
+    command -v curl >/dev/null 2>&1 || { echo "error: curl is needed" >&2; exit 1; }
+    self_dir="$(mktemp -d)"
+    self_base="$RELEASE_BASE_DEFAULT/v$INSTALLER_VERSION"
+    if ! curl -fsSL --proto '=https' --tlsv1.2 -o "$self_dir/install.sh" "$self_base/install.sh" ||
+      ! curl -fsSL --proto '=https' --tlsv1.2 -o "$self_dir/SHA256SUMS" "$self_base/SHA256SUMS"; then
+      echo "error: could not download the installer from $self_base" >&2
+      exit 1
+    fi
+    (cd "$self_dir" && grep -E '[ *]install\.sh$' SHA256SUMS | sha256sum --check --quiet --status) ||
+      { echo "error: the installer of v$INSTALLER_VERSION does not match its SHA256SUMS; nothing was changed" >&2; exit 1; }
+    chmod 700 "$self_dir/install.sh"
+    if (exec </dev/tty) 2>/dev/null; then
+      BRAGNAN_INSTALLER_REEXEC=1 exec bash "$self_dir/install.sh" "$@" </dev/tty
+    else
+      BRAGNAN_INSTALLER_REEXEC=1 exec bash "$self_dir/install.sh" "$@" </dev/null
+    fi
+  fi
+}
 
 MIN_COMPOSE="2.20.0"
 MASTER_KEY_UID="10001"
@@ -86,6 +115,15 @@ What it installs
   --release-base URL    where releases are downloaded from (https only)
   --pull always|missing when to pull images (install: missing, update: always)
 
+What is missing on this machine
+  --install-deps        install Docker, Compose or age when they are missing, without asking
+                        (with a terminal the installer asks; without one it only says what to run)
+
+The first administrator
+  --admin-email E       create them at the end of the install (with a terminal the installer
+  --admin-name N        asks; without one, these three create them, or a setup link is printed)
+  --admin-password-file F   the password, on the file's first line (never on the command line)
+
 Backups
   --age-recipient KEY   encrypt backups for this age public key (saved in .env); without one,
                         backups are not encrypted and leave the vault key out
@@ -104,7 +142,9 @@ EOF
 # ---------------------------------------------------------------------------------------------
 # Arguments
 
+ORIG_ARGS=("$@")
 CMD=""
+INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
@@ -142,6 +182,10 @@ while [ $# -gt 0 ]; do
     --identity) need_value "$@"; IDENTITY="$2"; shift ;;
     --keep) need_value "$@"; KEEP="$2"; shift ;;
     --prune) PRUNE=1 ;;
+    --install-deps) INSTALL_DEPS=1 ;;
+    --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
+    --admin-name) need_value "$@"; ADMIN_NAME="$2"; shift ;;
+    --admin-password-file) need_value "$@"; ADMIN_PASSWORD_FILE="$2"; shift ;;
     --no-backup) NO_BACKUP=1 ;;
     -y | --yes) YES=1 ;;
     --dry-run) DRY=1 ;;
@@ -186,6 +230,16 @@ confirm() { # question; yes with --yes, no without a terminal
   return 1
 }
 
+confirm_yes() { # question; yes by default (Enter), yes with --yes, no without a terminal
+  [ "$YES" = 1 ] && return 0
+  can_ask || return 1
+  local a
+  printf '%s [Y/n]: ' "$1" >/dev/tty
+  IFS= read -r a </dev/tty || a=""
+  case "$a" in "" | y | Y | yes | YES) return 0 ;; esac
+  return 1
+}
+
 run() { # a command that changes something
   if [ "$DRY" = 1 ]; then
     printf '  %swould run:%s %s\n' "$D" "$N" "$*"
@@ -213,7 +267,13 @@ case "$DIR" in /*) ;; *) DIR="$PWD/$DIR" ;; esac
 DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
 TMP=""
-cleanup() { [ -z "$TMP" ] || rm -rf "$TMP"; }
+cleanup() {
+  [ -z "$TMP" ] || rm -rf "$TMP"
+  # The copy that a piped run downloaded (see the top): it has been placed in the install by now.
+  if [ -n "${BRAGNAN_INSTALLER_REEXEC:-}" ] && [ "$(dirname "$SCRIPT_DIR")" = "$(dirname "$(mktemp -u)")" ]; then
+    rm -rf "$SCRIPT_DIR"
+  fi
+}
 trap cleanup EXIT
 tmpdir() { [ -n "$TMP" ] || TMP="$(mktemp -d)"; }
 
@@ -262,6 +322,99 @@ pg_image() { grep -m 1 -E 'pgvector|postgres' <<<"$(dc config --images 2>/dev/nu
 # Small jobs on volumes and on files owned by the server's user run in a throwaway container of
 # the database image (already on this machine): no network, removed at once.
 helper() { docker run --rm --network none --user 0 "$@"; }
+
+# ---------------------------------------------------------------------------------------------
+# What is missing on this machine: checked first, then offered, never installed behind one's back
+
+as_root() { # a command, as root: directly, or through sudo
+  if [ "$(id -u)" = 0 ]; then
+    "$@"
+  elif have sudo; then
+    sudo "$@"
+  else
+    return 1
+  fi
+}
+
+may_install() { # what: yes when --install-deps, or when the person says yes
+  [ "$INSTALL_DEPS" = 1 ] && return 0
+  [ "$YES" = 1 ] && return 1
+  confirm_yes "$1"
+}
+
+pkg_install() { # packages…: with the system's package manager
+  if have apt-get; then
+    as_root env DEBIAN_FRONTEND=noninteractive apt-get update -qq && as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$@"
+  elif have dnf; then as_root dnf install -y -q "$@"
+  elif have yum; then as_root yum install -y -q "$@"
+  elif have zypper; then as_root zypper --non-interactive install "$@"
+  elif have apk; then as_root apk add --no-cache "$@"
+  elif have pacman; then as_root pacman -S --noconfirm "$@"
+  else return 1; fi
+}
+
+# Runs this installer again as root, with the same arguments (Docker needs root, or its group).
+again_as_root() { # why
+  if [ "$(id -u)" != 0 ] && have sudo && [ "$DRY" = 0 ] && confirm_yes "$1 Continue as root with sudo?"; then
+    info "running the installer again with sudo (the install goes to /opt/bragnan unless --dir says otherwise)"
+    exec sudo bash "$SCRIPT_PATH" "${ORIG_ARGS[@]}"
+  fi
+  return 1
+}
+
+ensure_docker() {
+  [ "$(uname -s)" = Linux ] || return 0
+  if ! have docker; then
+    step "Docker"
+    info "Bragnan runs in containers: it needs Docker Engine with its Compose plugin."
+    if [ "$DRY" = 1 ]; then
+      if [ "$INSTALL_DEPS" = 1 ]; then
+        info "would install them with Docker's script (https://get.docker.com)"
+      elif can_ask; then
+        info "would offer to install them with Docker's script (https://get.docker.com)"
+      else
+        fail "Docker is not installed: add --install-deps to install it with Docker's script, or run: curl -fsSL https://get.docker.com | sudo sh"
+      fi
+      return 0
+    fi
+    if ! may_install "Docker is not installed. Install Docker Engine and Compose now, with Docker's official script (get.docker.com)?"; then
+      fail "Docker is not installed. Install it with: curl -fsSL https://get.docker.com | sudo sh (or see https://docs.docker.com/engine/install/), then run this again; --install-deps does it for you"
+      return 0
+    fi
+    if [ "$(id -u)" != 0 ] && ! have sudo; then
+      fail "installing Docker needs root: run this installer as root (sudo is not available)"
+      return 0
+    fi
+    tmpdir
+    fetch https://get.docker.com "$TMP/get-docker.sh"
+    if ! as_root sh "$TMP/get-docker.sh"; then
+      fail "Docker's script could not install Docker on this system: see https://docs.docker.com/engine/install/"
+      return 0
+    fi
+    have systemctl && as_root systemctl enable --now docker >/dev/null 2>&1 || true
+    ok "Docker installed"
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    if as_root docker info >/dev/null 2>&1; then
+      again_as_root "Docker works only as root here (this user is not in the docker group)." || true
+      return 0
+    fi
+    if have systemctl && [ "$DRY" = 0 ] && may_install "Docker is installed but not running. Start it now (systemctl enable --now docker)?"; then
+      as_root systemctl enable --now docker >/dev/null 2>&1 || true
+      for _ in 1 2 3 4 5 6 7 8 9 10; do docker info >/dev/null 2>&1 && break; sleep 1; done
+      docker info >/dev/null 2>&1 || again_as_root "Docker started, but this user cannot use it." || true
+    fi
+    return 0
+  fi
+  local cv
+  cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
+  if [ -z "$cv" ] || ! version_ge "$cv" "$MIN_COMPOSE"; then
+    [ "$DRY" = 1 ] && { info "would offer to install or update the Docker Compose plugin"; return 0; }
+    if may_install "Docker Compose ${cv:+$cv is too old}${cv:-is missing}: install or update the plugin (docker-compose-plugin)?"; then
+      pkg_install docker-compose-plugin >/dev/null 2>&1 || info "the package manager could not install docker-compose-plugin"
+    fi
+  fi
+}
 
 # ---------------------------------------------------------------------------------------------
 # Preflight
@@ -333,7 +486,11 @@ preflight() { # sets the port, the project and the TLS choice
   else ok "$((avail_kb / 1024 / 1024)) GB free under $where"; fi
 
   if ! have docker; then
-    fail "Docker is not installed: see https://docs.docker.com/engine/install/ (this installer does not install it)"
+    if [ "$DRY" = 1 ] && { [ "$INSTALL_DEPS" = 1 ] || can_ask; }; then
+      info "Docker would be installed first; its checks follow then"
+    elif [ "$DRY" = 0 ]; then
+      fail "Docker is not installed: \`install\` offers to install it (or add --install-deps), or see https://docs.docker.com/engine/install/"
+    fi
     return
   fi
   if ! docker info >/dev/null 2>&1; then
@@ -605,7 +762,7 @@ choose_url() {
     URL_CHOSEN="$current"
   else
     URL_CHOSEN="http://127.0.0.1:$PORT_CHOSEN"
-    if can_ask; then
+    if [ "${LOCAL_ONLY:-0}" = 0 ] && can_ask; then
       ask "Address people will type to reach Bragnan (your reverse proxy's https address, or this one to try it here)" "$URL_CHOSEN"
       URL_CHOSEN="$REPLY"
     fi
@@ -753,7 +910,12 @@ do_backup() { # label
   ts="$(date -u +%Y%m%dT%H%M%SZ)"
   recipient="${AGE_RECIPIENT:-$(env_get BACKUP_AGE_RECIPIENT)}"
   step "Backing up${label:+ ($label)}"
-  [ -z "$recipient" ] || have age || die "backups are encrypted for $recipient, but 'age' is not installed (apt install age)"
+  if [ -n "$recipient" ] && ! have age && [ "$DRY" = 0 ]; then
+    if may_install "Backups are encrypted with age, which is not installed. Install it now?"; then
+      pkg_install age >/dev/null 2>&1 || true
+    fi
+    have age || die "backups are encrypted for $recipient, but 'age' is not installed (apt install age, or --install-deps)"
+  fi
   if [ "$DRY" = 1 ]; then
     info "would dump the database, archive the files${recipient:+ and the vault key, encrypt for $recipient,} and write $(backup_dir)/bragnan-$ts.tar${recipient:+.age}"
     return
@@ -940,6 +1102,159 @@ SQL
 }
 
 # ---------------------------------------------------------------------------------------------
+# Questions on the terminal, the first administrator, the summary
+
+# Asked on a first interactive install when no address option was given.
+wizard() {
+  can_ask || return 0
+  installed && return 0
+  [ -z "$DOMAIN$URL$TLS" ] || return 0
+  step "How people will reach Bragnan"
+  say "  With a domain name that points at this server, Bragnan gets an https address and its"
+  say "  certificate (Let's Encrypt). Without one, it answers on this machine only: fine to try it."
+  ask "  Domain name (e.g. bragnan.example.org), or Enter for this machine only" ""
+  local d="${REPLY,,}"
+  d="${d#https://}"
+  d="${d#http://}"
+  d="${d%%/*}"
+  if [ -z "$d" ]; then
+    LOCAL_ONLY=1
+    return 0
+  fi
+  [[ "$d" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]] ||
+    die "that does not look like a domain name: $d"
+  if port_busy 80 || port_busy 443; then
+    say "  Ports 80 and 443 are taken by another web server on this machine."
+    if confirm_yes "  Is it your reverse proxy? Bragnan then answers on 127.0.0.1 and you point $d at it"; then
+      TLS=none
+      URL="https://$d"
+      return 0
+    fi
+    die "free ports 80 and 443 for Bragnan's certificate, or run this again and choose your reverse proxy"
+  fi
+  DOMAIN="$d"
+  TLS=caddy
+}
+
+# A clickable link where the terminal shows them (OSC 8), the plain address everywhere else.
+link() {
+  if [ -t 1 ] && [ "${TERM:-dumb}" != dumb ]; then
+    local st=$'\033\\'
+    printf '\033]8;;%s%s%s\033]8;;%s' "$1" "$st" "$1" "$st"
+  else
+    printf '%s' "$1"
+  fi
+}
+
+instance_set_up() { # yes when an account exists
+  [ "$(dc exec -T postgres psql -U postgres -d bragnan -Atc 'SELECT EXISTS (SELECT 1 FROM users)' 2>/dev/null | tr -d '[:space:]')" = t ]
+}
+
+host_timezone() {
+  local tz=""
+  have timedatectl && tz="$(timedatectl show -p Timezone --value 2>/dev/null || true)"
+  [ -n "$tz" ] || tz="$(readlink /etc/localtime 2>/dev/null | sed 's#.*/zoneinfo/##' || true)"
+  [[ "$tz" =~ ^[A-Za-z_]+(/[A-Za-z0-9_+-]+)*$ ]] || tz=UTC
+  printf '%s' "$tz"
+}
+
+host_locale() {
+  case "${LC_ALL:-${LANG:-}}" in
+    fr*) echo fr ;; de*) echo de ;; es*) echo es ;; it*) echo it ;; *) echo en ;;
+  esac
+}
+
+create_admin() { # email name password -> 0, or the reason on stdout
+  local out
+  if out="$(printf '%s\n' "$3" | dc exec -T api bragnan admin create --email "$1" --name "$2" \
+    --locale "$(host_locale)" --timezone "$(host_timezone)" --password-stdin 2>&1)"; then
+    return 0
+  fi
+  sed -n 's/^Error: //p' <<<"$out" | head -n 1
+  return 1
+}
+
+# Sets ADMIN_DONE to the administrator's email, or prints the setup link.
+first_admin() {
+  ADMIN_DONE=""
+  if instance_set_up; then
+    ok "an administrator account exists already"
+    ADMIN_DONE=existing
+    return 0
+  fi
+  if [ -n "$ADMIN_EMAIL$ADMIN_PASSWORD_FILE" ]; then
+    [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD_FILE" ] || die "--admin-email and --admin-password-file go together"
+    [ -r "$ADMIN_PASSWORD_FILE" ] || die "cannot read $ADMIN_PASSWORD_FILE"
+    local why
+    if why="$(create_admin "$ADMIN_EMAIL" "${ADMIN_NAME:-Administrator}" "$(head -n 1 "$ADMIN_PASSWORD_FILE")")"; then
+      ok "administrator $ADMIN_EMAIL created"
+      ADMIN_DONE="$ADMIN_EMAIL"
+    else
+      warn "the administrator was not created: $why"
+      setup_link
+    fi
+    return 0
+  fi
+  if ! can_ask; then
+    setup_link
+    return 0
+  fi
+  step "The first administrator"
+  if ! confirm_yes "  Create the administrator account now?"; then
+    setup_link
+    return 0
+  fi
+  local email name pw pw2 why tries=0
+  while [ "$tries" -lt 5 ]; do
+    tries=$((tries + 1))
+    ask "  Email (they sign in with it)" "${email:-}"
+    email="$REPLY"
+    [[ "$email" == ?*@?*.?* ]] || { warn "that is not an email address"; continue; }
+    ask "  Name" "${name:-${email%%@*}}"
+    name="$REPLY"
+    printf '  Password (12 characters or more, not shown): ' >/dev/tty
+    IFS= read -r -s pw </dev/tty || pw=""
+    printf '\n  Same password again: ' >/dev/tty
+    IFS= read -r -s pw2 </dev/tty || pw2=""
+    printf '\n' >/dev/tty
+    [ "$pw" = "$pw2" ] || { warn "the two passwords differ"; continue; }
+    if why="$(create_admin "$email" "$name" "$pw")"; then
+      ok "administrator $email created"
+      ADMIN_DONE="$email"
+      return 0
+    fi
+    warn "${why:-the account could not be created}"
+  done
+  warn "no administrator was created; use the link below instead"
+  setup_link
+}
+
+summary() {
+  local url bar
+  url="$(env_get BRAGNAN_PUBLIC_URL)"
+  bar="$(printf '─%.0s' $(seq 1 60))"
+  say ""
+  say "  ${G}╭${bar}╮${N}"
+  printf '  %s│%s %s✓ Bragnan is ready%s%*s%s│%s\n' "$G" "$N" "$B" "$N" 41 "" "$G" "$N"
+  say "  ${G}╰${bar}╯${N}"
+  printf '    %-10s %s\n' "Open" "$(link "$url")"
+  case "$ADMIN_DONE" in
+    "") printf '    %-10s %s\n' "Account" "create it with the one-time link above" ;;
+    existing) ;;
+    *) printf '    %-10s %s\n' "Sign in" "$ADMIN_DONE" ;;
+  esac
+  printf '    %-10s %s\n' "Folder" "$DIR (settings in .env)"
+  printf '    %-10s %s\n' "Commands" "$DIR/install.sh status | backup | update | help"
+  case "$url" in
+    http://127.0.0.1* | http://localhost*)
+      say ""
+      say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
+      ;;
+  esac
+  [ "$WARNINGS" -eq 0 ] || say "  ${Y}$WARNINGS warning(s) above.${N}"
+}
+
+# ---------------------------------------------------------------------------------------------
 # Commands
 
 cmd_check() {
@@ -955,6 +1270,9 @@ cmd_check() {
 cmd_install() {
   STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
   choose_version
+  ensure_docker
+  if [ "$PROBLEMS" -gt 0 ]; then die "$PROBLEMS problem(s) above: nothing was changed"; fi
+  wizard
   preflight
   preflight_result
   if [ "${COEXIST:-0}" = 1 ] && ! installed && [ "$DRY" = 0 ]; then
@@ -973,12 +1291,8 @@ cmd_install() {
     return
   fi
   start "$(pull_policy missing)"
-  say ""
-  ok "Bragnan runs at $(env_get BRAGNAN_PUBLIC_URL) (web app on $(env_get BRAGNAN_HTTP_BIND):$(env_get BRAGNAN_HTTP_PORT))"
-  setup_link
-  say ""
-  say "  Settings: $ENV_FILE    Back up: $DIR/install.sh backup    Help: $DIR/install.sh help"
-  [ "$WARNINGS" -eq 0 ] || say "  ${Y}$WARNINGS warning(s) above.${N}"
+  first_admin
+  summary
 }
 
 cmd_update() {

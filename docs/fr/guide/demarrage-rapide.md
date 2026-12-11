@@ -3,33 +3,41 @@
 Le reste de la documentation est en anglais ; cette page suffit pour installer Bragnan et s’en
 servir.
 
-## Sur un serveur
+## L’essayer en une commande
 
-Il faut Linux avec Docker et le plugin Compose (2.20 ou plus récent), 2 Go de mémoire et 10 Go de
-disque. Téléchargez l’installateur d’une version, vérifiez-le, lisez-le, puis lancez-le :
+Avec Docker (ou Podman), sur n’importe quelle machine, un seul conteneur contient PostgreSQL,
+l’API, le worker et l’application web, et toutes les données sont dans un seul volume :
 
 ```sh
-v=<version>
-base=https://github.com/<owner>/bragnan/releases/download/v$v
-curl -fsSLO "$base/install.sh" -fsSLO "$base/SHA256SUMS"
-sha256sum --check --ignore-missing SHA256SUMS
-less install.sh
-chmod +x install.sh
-./install.sh install --domain bragnan.example.org
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
+docker exec -it bragnan bragnan admin create --email vous@example.org --name "Votre nom"
 ```
 
-Avec `--domain`, Caddy obtient un certificat pour ce nom : il lui faut les ports 80 et 443 et un
-enregistrement DNS qui pointe vers le serveur. Derrière votre propre proxy inverse, utilisez
-`--url https://bragnan.example.org --tls none` et redirigez cette adresse vers le port que
-l’installateur affiche. Sans l’un ni l’autre, Bragnan répond sur `http://127.0.0.1:3000`, ce qui
-suffit pour l’essayer sur cette machine.
+Ouvrez `http://localhost:3000` et connectez-vous.
 
-L’installateur vérifie d’abord la machine et ne change rien s’il manque quelque chose. Sur une
-machine qui fait déjà tourner d’autres services, il s’installe à côté sans y toucher.
-`./install.sh check` fait seulement les vérifications, `--dry-run` montre ce qu’il ferait.
+## Sur un serveur, avec votre domaine
 
-À la fin, il affiche un **lien d’installation à usage unique**. Ouvrez-le pour créer le premier
-administrateur.
+```sh
+curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+L’installateur demande le nom de domaine (vide : cette machine seulement), vérifie la machine et
+propose d’installer Docker et Compose s’ils manquent. Avec un domaine, Caddy obtient un
+certificat : il lui faut les ports 80 et 443 et un enregistrement DNS qui pointe vers le serveur.
+Si un autre serveur web occupe ces ports, il propose de s’installer derrière lui. Sur une machine
+qui fait déjà tourner d’autres services, il s’installe à côté sans y toucher.
+
+Il crée ensuite le premier administrateur (ou, si vous préférez, affiche un lien à usage unique
+pour le faire dans le navigateur) et termine sur l’adresse à ouvrir. Pour vérifier le script
+avant de le lancer, et pour toutes les options, voir [Installing](../../operations/install.md)
+(en anglais).
+
+| | Un conteneur | Installateur |
+|---|---|---|
+| Il faut | un moteur de conteneurs | Linux, Docker avec Compose (proposés) |
+| HTTPS | votre proxy ou votre plateforme | Caddy, ou votre proxy |
+| Bac à sable de code, navigateur, voix | non | oui |
+| Services durcis un par un | non | oui |
 
 ## Premiers pas
 
