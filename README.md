@@ -15,7 +15,7 @@
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
-  <a href="https://ndnci.github.io/bragnan/"><img src="https://img.shields.io/badge/docs-ndnci.github.io%2Fbragnan-6d4fd8" alt="Documentation"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
 </p>
 
@@ -46,14 +46,27 @@ Then open `http://localhost:3000`. See [All in one container](docs/operations/al
 **On a server, with your domain and HTTPS:**
 
 ```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com does not answer?</summary>
+
+The same installer, straight from the latest release on GitHub:
+
+```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
+
+get.bragnan.com only redirects to that file, and the installer checks itself against the
+release's `SHA256SUMS` either way.
+</details>
 
 The installer asks for the domain, checks the machine, offers to install Docker if it is missing,
 installs beside whatever already runs there, gets a certificate, creates the first administrator
 and ends on the address to open. Prefer to check before running? The
-[installing guide](docs/operations/install.md) shows how to verify the script and its signature
-first, and every option (`check` only looks; `--dry-run` shows what it would do).
+[installing guide](https://docs.bragnan.com/operations/install) shows how to verify the script
+and its signature first, and every option (`check` only looks; `--dry-run` shows what it would
+do).
 
 | | One container | Installer |
 |---|---|---|
@@ -178,7 +191,7 @@ vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Documentation
 
-**<https://ndnci.github.io/bragnan/>**: installation, the setup assistant, guides for each
+**<https://docs.bragnan.com>**: installation, the setup assistant, guides for each
 feature, models and costs, backups and restores, pairing devices, writing apps, the API, security
 and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves them locally.
 

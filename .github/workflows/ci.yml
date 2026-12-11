@@ -124,6 +124,8 @@ jobs:
       - name: Documentation site (links to the repository checked, no dead links)
         env:
           DOCS_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          BRAGNAN_DOCS_URL: ${{ vars.BRAGNAN_DOCS_URL }}
+          BRAGNAN_INSTALL_URL: ${{ vars.BRAGNAN_INSTALL_URL }}
         run: pnpm --filter @bragnan/docs build
       - name: Browser extension packages (Chrome and Firefox)
         run: pnpm --filter @bragnan/extension zip

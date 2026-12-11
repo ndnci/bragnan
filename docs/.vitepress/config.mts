@@ -6,7 +6,8 @@ import { findRelease, releaseFiles } from "./release-files.mts";
 
 // Where the site is served and which repository it documents come from the environment, so the
 // same sources build for any fork: DOCS_BASE (e.g. /bragnan/ on GitHub Pages) and
-// DOCS_REPOSITORY_URL (e.g. https://github.com/<owner>/bragnan).
+// DOCS_REPOSITORY_URL (e.g. https://github.com/<owner>/bragnan). BRAGNAN_DOCS_URL and
+// BRAGNAN_INSTALL_URL, when set, are the project's own addresses (release-files.mts).
 const base = process.env.DOCS_BASE ?? "/";
 const repo = process.env.DOCS_REPOSITORY_URL?.replace(/\/$/, "");
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -130,6 +131,8 @@ export default defineConfig({
   },
   lastUpdated: false,
   srcExclude: ["assets/**", "scripts/**", "node_modules/**"],
+  // The site's own address (BRAGNAN_DOCS_URL, e.g. https://docs.bragnan.com) gives it a sitemap.
+  sitemap: release.docsUrl ? { hostname: `${release.docsUrl}/` } : undefined,
   head: [
     ["link", { rel: "icon", type: "image/png", href: `${base}favicon.png` }],
     ["meta", { name: "theme-color", content: "#05021a" }],

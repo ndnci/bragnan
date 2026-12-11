@@ -71,7 +71,7 @@ def free_port():
 def check_metadata(name, text):
     """Placeholders the release fills in, and nothing that names a real deployment."""
     for placeholder in re.findall(r"@[A-Z_]+@", text):
-        if placeholder not in ("@IMAGE_PREFIX@", "@VERSION@", "@REPOSITORY_URL@"):
+        if placeholder not in ("@IMAGE_PREFIX@", "@VERSION@", "@REPOSITORY_URL@", "@DOCS_URL@"):
             fail(f"{name}: unknown placeholder {placeholder}")
     if re.search(r"(?i)password\s*[:=]\s*['\"]?[A-Za-z0-9]{12,}", text):
         fail(f"{name}: a password is written in the template")

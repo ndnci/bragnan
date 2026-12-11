@@ -18,8 +18,21 @@ Ouvrez `http://localhost:3000` et connectez-vous.
 ## Sur un serveur, avec votre domaine
 
 ```sh
-curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+curl -fsSL @INSTALL_URL@ | sudo bash
 ```
+
+<!-- if-short-install -->
+::: details Un souci avec @INSTALL_HOST@ ?
+Le même installateur, directement depuis la dernière version publiée sur GitHub :
+
+```sh
+curl -fsSL @REPOSITORY@/releases/latest/download/install.sh | sudo bash
+```
+
+@INSTALL_HOST@ ne fait que rediriger vers ce fichier, et dans les deux cas l’installateur se
+vérifie avec le `SHA256SUMS` de la version.
+:::
+<!-- /if-short-install -->
 
 L’installateur demande le nom de domaine (vide : cette machine seulement), vérifie la machine et
 propose d’installer Docker et Compose s’ils manquent. Avec un domaine, Caddy obtient un

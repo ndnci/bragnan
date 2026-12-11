@@ -8,8 +8,21 @@ installer, and that page covers what runs. To only try Bragnan, the
 ## Install in one command
 
 ```sh
-curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+curl -fsSL @INSTALL_URL@ | sudo bash
 ```
+
+<!-- if-short-install -->
+::: details @INSTALL_HOST@ does not answer?
+The same installer, straight from the latest release on GitHub:
+
+```sh
+curl -fsSL @REPOSITORY@/releases/latest/download/install.sh | sudo bash
+```
+
+@INSTALL_HOST@ only redirects to that file, and the installer checks itself against the
+release's `SHA256SUMS` either way.
+:::
+<!-- /if-short-install -->
 
 It asks what it needs on the terminal, even when piped:
 
@@ -30,7 +43,7 @@ its release with `SHA256SUMS` and runs it only if the checksum matches.
 Options go after `bash -s --`, for example on a server without a terminal:
 
 ```sh
-curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh |
+curl -fsSL @INSTALL_URL@ |
   sudo bash -s -- --domain bragnan.example.org --install-deps --yes \
     --admin-email you@example.org --admin-name "Your name" --admin-password-file /root/bragnan-password
 ```

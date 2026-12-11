@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Writes the notes of a release to standard output: the version's section of CHANGELOG.md, the
 # Conventional Commits since the previous release grouped by kind, then how to install and how to
-# check the files.
+# check the files. BRAGNAN_INSTALL_URL (e.g. https://get.bragnan.com) leads the install section, with
+# the release's own install.sh as the fallback; BRAGNAN_DOCS_URL adds a link to the documentation.
 #
 #   scripts/release-notes.sh v0.2.0 [previous tag] [--repository owner/name]
 #
@@ -86,6 +87,10 @@ done < <(git log --reverse --no-merges --format='%h%x09%s' "$range")
   if [ "$other" -gt 0 ]; then printf 'And %d maintenance commits.\n\n' "$other"; fi
 } | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
 
+direct="$server/$repository/releases/download/$tag/install.sh"
+install_url="${BRAGNAN_INSTALL_URL:-$direct}"
+docs_line=""
+if [ -n "${BRAGNAN_DOCS_URL:-}" ]; then docs_line=$'\n'"Everything else is in the documentation: ${BRAGNAN_DOCS_URL%/}"$'\n'; fi
 cat <<EOF
 
 ## Install
@@ -94,8 +99,25 @@ On a Linux server (the installer offers to install Docker when it is missing, as
 domain and creates the first administrator):
 
 \`\`\`sh
-curl -fsSL $server/$repository/releases/download/$tag/install.sh | sudo bash
+curl -fsSL $install_url | sudo bash
 \`\`\`
+EOF
+if [ "$install_url" != "$direct" ]; then
+  host="${install_url#https://}"
+  host="${host%%/*}"
+  cat <<EOF
+
+<details><summary>$host does not answer?</summary>
+
+The same installer, straight from this release on GitHub:
+
+\`\`\`sh
+curl -fsSL $direct | sudo bash
+\`\`\`
+</details>
+EOF
+fi
+cat <<EOF
 
 To check the installer before running it:
 
@@ -117,7 +139,7 @@ An instance installed before updates with \`install.sh update --version $version
 directory, which takes a backup first. Images: \`ghcr.io/$owner/bragnan:$version\` (all in one),
 \`ghcr.io/$owner/bragnan-server:$version\` and \`ghcr.io/$owner/bragnan-web:$version\`
 (linux/amd64 and linux/arm64), with the sandbox and voice images beside them.
-
+$docs_line
 ## Check the files
 
 Every file of this release is listed in \`SHA256SUMS\`. That list is signed with Sigstore, and each

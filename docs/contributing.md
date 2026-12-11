@@ -76,7 +76,8 @@ make docs       # docs/.vitepress/dist
 `reference/api-endpoints.md` is generated from the OpenAPI document when the site builds.
 `DOCS_REPOSITORY_URL` turns links to source files into links to the repository, and
 `DOCS_BASE` sets the path the site is served under. With `DOCS_REPOSITORY_URL` set, as in CI,
-the build fails on any dead link. Only the home page and the quickstart are translated (into
+the build fails on any dead link. `BRAGNAN_DOCS_URL` and `BRAGNAN_INSTALL_URL` are the project's
+own addresses (below); without them, pages show the GitHub ones. Only the home page and the quickstart are translated (into
 French, under `fr/`); write other pages in English.
 
 The screenshots in `docs/public/screenshots/` (README and this site) are real screens of a fresh
@@ -111,6 +112,27 @@ command and one push; everything after the push is automatic:
 
 A release whose workflow failed can be redone without moving its tag: run **Release** by hand
 with the tag.
+
+### The project's addresses
+
+Two short addresses stand in front of GitHub, and both cost nothing to serve:
+
+- **`https://get.bragnan.com`** is a Cloudflare redirect rule (free plan): a `302` to
+  `https://github.com/ndnci/bragnan/releases/latest/download/install.sh`. GitHub serves the file,
+  and `latest` follows each release, so nothing changes at release time. The proxied DNS record
+  behind it, `get`, points nowhere (`AAAA 100::`).
+- **`https://docs.bragnan.com`** is this site's custom domain on GitHub Pages: a `CNAME docs` to
+  `ndnci.github.io`, not proxied, so that GitHub issues its certificate. The domain is verified
+  for the organization (a `_github-pages-challenge-ndnci` TXT record that stays), and the old
+  `ndnci.github.io/bragnan` addresses redirect to it.
+
+The repository variables `BRAGNAN_INSTALL_URL` and `BRAGNAN_DOCS_URL` hold them. The Docs,
+CI and Release workflows pass them to the site, the release files (`scripts/fill-template.sh`)
+and the notes. Every page that leads with the short address also gives GitHub's, for when it
+does not answer. Whoever controls the domain controls what the short address serves: the
+registrar and the Cloudflare account need two-factor sign-in, and the domain stays locked at
+the registrar. The images stay on `ghcr.io`, and the installer still checks itself against the
+release's `SHA256SUMS` on GitHub.
 
 `make test-release` checks all of this locally without publishing anything: the release files
 (complete, filled, reproducible), the notes, and the version bumps in a throwaway clone. CI runs

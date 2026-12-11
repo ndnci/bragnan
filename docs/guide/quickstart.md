@@ -16,8 +16,21 @@ covers settings, backups and updates.
 ## On a server, with your domain
 
 ```sh
-curl -fsSL https://github.com/<owner>/bragnan/releases/latest/download/install.sh | sudo bash
+curl -fsSL @INSTALL_URL@ | sudo bash
 ```
+
+<!-- if-short-install -->
+::: details @INSTALL_HOST@ does not answer?
+The same installer, straight from the latest release on GitHub:
+
+```sh
+curl -fsSL @REPOSITORY@/releases/latest/download/install.sh | sudo bash
+```
+
+@INSTALL_HOST@ only redirects to that file, and the installer checks itself against the
+release's `SHA256SUMS` either way.
+:::
+<!-- /if-short-install -->
 
 The installer asks for the domain name (empty: this machine only), checks the machine, and offers
 to install Docker and Compose when they are missing. With a domain, Caddy gets a certificate for

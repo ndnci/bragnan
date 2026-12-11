@@ -44,6 +44,10 @@ jobs:
       - name: Browser extension (Chrome, Firefox and the sources for review)
         run: pnpm --filter @bragnan/extension zip
       - name: Release files
+        env:
+          # The project's own addresses (repository variables); without them, GitHub's.
+          BRAGNAN_DOCS_URL: ${{ vars.BRAGNAN_DOCS_URL }}
+          BRAGNAN_INSTALL_URL: ${{ vars.BRAGNAN_INSTALL_URL }}
         run: |
           out="dist/release/$TAG"
           mkdir -p "$out"
@@ -57,6 +61,9 @@ jobs:
         with:
           subject-path: dist/release/${{ env.TAG }}/*
       - name: Notes
+        env:
+          BRAGNAN_DOCS_URL: ${{ vars.BRAGNAN_DOCS_URL }}
+          BRAGNAN_INSTALL_URL: ${{ vars.BRAGNAN_INSTALL_URL }}
         run: scripts/release-notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
       - name: Publish the release
         env:

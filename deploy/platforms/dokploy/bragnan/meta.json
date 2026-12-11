@@ -6,8 +6,8 @@
   "logo": "bragnan.png",
   "links": {
     "github": "@REPOSITORY_URL@",
-    "website": "@REPOSITORY_URL@",
-    "docs": "@REPOSITORY_URL@/blob/main/docs/operations/platforms.md"
+    "website": "@DOCS_URL@",
+    "docs": "@DOCS_URL@/operations/platforms"
   },
   "tags": ["ai", "assistant", "self-hosted"],
   "seoTitle": "Bragnan Docker Compose Setup",

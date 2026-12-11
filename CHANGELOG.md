@@ -6,7 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Installing
+- `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
+  with GitHub's own beside it in case it does not answer. The release notes lead with it.
+- The documentation moves to <https://docs.bragnan.com>; the old addresses redirect there. The
+  platform templates and the installer's summary link to it.
 
 ## 0.2.0 — 2026-12-11
 

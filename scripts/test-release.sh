@@ -22,6 +22,8 @@ fails() { ! "$@" >/dev/null 2>&1; }
 
 version="$(awk -F'"' '/^\[workspace.package\]/ { p = 1 } p && /^version = / { print $2; exit }' Cargo.toml)"
 repo="example-owner/bragnan"
+# The project's own addresses come from these; the defaults are tested first.
+unset BRAGNAN_DOCS_URL BRAGNAN_INSTALL_URL
 out="$tmp/out"
 
 step "release files for v$version"
@@ -34,7 +36,7 @@ mkdir -p "$tmp/unpacked"
 tar -C "$tmp/unpacked" -xzf "$out/bragnan-deploy-$version.tar.gz"
 tar -C "$tmp/unpacked" -xzf "$out/bragnan-dokploy-$version.tar.gz"
 check "no placeholder is left anywhere" bash -c \
-  "! grep -rqE '@(VERSION|RELEASE_BASE|IMAGE_PREFIX|REPOSITORY_URL)@' '$out'/*.sh '$out'/*.yaml '$out'/*.json '$tmp/unpacked'"
+  "! grep -rqE '@(VERSION|RELEASE_BASE|IMAGE_PREFIX|REPOSITORY_URL|DOCS_URL|INSTALL_URL)@' '$out'/*.sh '$out'/*.yaml '$out'/*.json '$tmp/unpacked'"
 check "the bundle holds the deployment files under one folder" test \
   "$(tar -tzf "$out/bragnan-deploy-$version.tar.gz" | grep -v '/$' | LC_ALL=C sort | grep -v '/initdb/' | xargs)" = \
   "bragnan-deploy-$version/Caddyfile bragnan-deploy-$version/compose.yml bragnan-deploy-$version/install.sh"
@@ -45,7 +47,17 @@ check "the installer in the bundle is the one published beside it" \
 check "the installer knows its version, release address and images" bash -c "
   grep -qx 'INSTALLER_VERSION=\"$version\"' '$out/install.sh' &&
   grep -qx 'RELEASE_BASE_DEFAULT=\"https://github.com/$repo/releases/download\"' '$out/install.sh' &&
-  grep -qx 'IMAGE_PREFIX_DEFAULT=\"ghcr.io/example-owner\"' '$out/install.sh'"
+  grep -qx 'IMAGE_PREFIX_DEFAULT=\"ghcr.io/example-owner\"' '$out/install.sh' &&
+  grep -qx 'DOCS_URL=\"https://example-owner.github.io/bragnan\"' '$out/install.sh'"
+check "without the project's addresses, the templates link to the GitHub Pages documentation" bash -c "
+  head -1 '$out/bragnan-coolify-$version.yaml' | grep -qx '# documentation: https://example-owner.github.io/bragnan/operations/platforms'"
+BRAGNAN_DOCS_URL=https://docs.example.org/ BRAGNAN_INSTALL_URL=https://get.example.org SOURCE_DATE_EPOCH=1700000000 \
+  scripts/release-assets.sh "$version" --repository "$repo" --out "$tmp/brand" >/dev/null
+check "with them, the installer and the templates link to the project's documentation" bash -c "
+  grep -qx 'DOCS_URL=\"https://docs.example.org\"' '$tmp/brand/install.sh' &&
+  head -1 '$tmp/brand/bragnan-coolify-$version.yaml' | grep -qx '# documentation: https://docs.example.org/operations/platforms'"
+check "an address that is not https is refused" fails env BRAGNAN_DOCS_URL=http://docs.example.org \
+  scripts/fill-template.sh --version "$version" --repository-url "https://github.com/$repo" deploy/install/install.sh
 check "the installer is valid shell and runs" bash -c "bash -n '$out/install.sh' && bash '$out/install.sh' help >/dev/null"
 check "the templates point at the release's images" bash -c "
   grep -q 'ghcr.io/example-owner/bragnan-server:$version' '$out/bragnan-coolify-$version.yaml' &&
@@ -73,7 +85,15 @@ check "a version that is not semver is refused" fails scripts/release-assets.sh 
 step "release notes"
 scripts/release-notes.sh "v$version" --repository "$repo" >"$tmp/notes.md"
 check "commits grouped by kind" grep -q '<summary>Features</summary>' "$tmp/notes.md"
-check "how to install this version" grep -q "releases/download/v$version" "$tmp/notes.md"
+check "how to install this version" grep -q "curl -fsSL https://github.com/$repo/releases/download/v$version/install.sh | sudo bash" "$tmp/notes.md"
+check "no fallback block without a short address" fails grep -q 'does not answer' "$tmp/notes.md"
+BRAGNAN_INSTALL_URL=https://get.example.org BRAGNAN_DOCS_URL=https://docs.example.org \
+  scripts/release-notes.sh "v$version" --repository "$repo" >"$tmp/notes-brand.md"
+check "the short address leads, with the release's own installer as the fallback" bash -c "
+  grep -q 'curl -fsSL https://get.example.org | sudo bash' '$tmp/notes-brand.md' &&
+  grep -q '<summary>get.example.org does not answer?</summary>' '$tmp/notes-brand.md' &&
+  grep -q 'curl -fsSL https://github.com/$repo/releases/download/v$version/install.sh | sudo bash' '$tmp/notes-brand.md' &&
+  grep -q 'documentation: https://docs.example.org' '$tmp/notes-brand.md'"
 check "how to check the files and the images" bash -c "
   grep -q 'cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json' '$tmp/notes.md' &&
   grep -q 'gh attestation verify install.sh --repo $repo' '$tmp/notes.md' &&

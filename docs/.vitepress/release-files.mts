@@ -13,6 +13,13 @@
 //   @RELEASE_DOWNLOAD@        <repository>/releases/download/v<version>
 //   @RELEASE_SOURCE@          <repository>/blob/v<version> (blob/main before the first release)
 //   @REPOSITORY@              <repository>
+//   @INSTALL_URL@             the one-line installer's address: BRAGNAN_INSTALL_URL (e.g.
+//                             https://get.bragnan.com), else the latest release's install.sh
+//   @INSTALL_HOST@            its host name
+//   @DOCS_URL@                this site: BRAGNAN_DOCS_URL, else the repository's GitHub Pages
+// Lines of their own:
+//   <!-- if-short-install --> … <!-- /if-short-install -->
+//       kept only when BRAGNAN_INSTALL_URL gives a short address (the fallback to GitHub's)
 //
 // The latest release is the newest v* tag reachable from HEAD (CI checks out with tags). Without
 // one, files come from the working tree, filled with the code's version, under a warning. Without
@@ -27,6 +34,9 @@ export interface Release {
   owner?: string;
   version: string;
   tag?: string;
+  /** The project's own addresses, when it has them (repository variables in CI). */
+  installUrl?: string;
+  docsUrl?: string;
 }
 
 function git(root: string, args: string[]): string | undefined {
@@ -53,7 +63,9 @@ export function findRelease(root: string, repoFromEnv?: string): Release {
     git(root, ["describe", "--tags", "--abbrev=0", "--match", "v[0-9]*", "HEAD"])?.trim() || undefined;
   const cargo = readFileSync(join(root, "Cargo.toml"), "utf8");
   const codeVersion = cargo.match(/\[workspace\.package\][^[]*?\nversion = "([^"]+)"/)?.[1] ?? "0.0.0";
-  return { repo, owner, tag, version: tag ? tag.slice(1) : codeVersion };
+  const installUrl = process.env.BRAGNAN_INSTALL_URL?.trim() || undefined;
+  const docsUrl = process.env.BRAGNAN_DOCS_URL?.trim().replace(/\/$/, "") || undefined;
+  return { repo, owner, tag, version: tag ? tag.slice(1) : codeVersion, installUrl, docsUrl };
 }
 
 interface Shown {
@@ -116,9 +128,18 @@ export function expand(root: string, rel: Release, src: string): string {
     const block = fence("text", "Base64 for Dokploy's Import", payload);
     return compose.released && config.released ? block : `${block}\n\n${unreleasedNote(rel)}`;
   });
+  out = out.replace(
+    /^<!--\s*if-short-install\s*-->\n([\s\S]*?)^<!--\s*\/if-short-install\s*-->$/gm,
+    (_, body: string) => (rel.installUrl ? body : ""),
+  );
   if (!rel.repo || !rel.owner) return out;
   const source = rel.tag ? `${rel.repo}/blob/${rel.tag}` : `${rel.repo}/blob/main`;
+  const installUrl = rel.installUrl ?? `${rel.repo}/releases/latest/download/install.sh`;
+  const name = rel.repo.split("/").at(-1)!;
   return out
+    .replaceAll("@INSTALL_URL@", installUrl)
+    .replaceAll("@INSTALL_HOST@", new URL(installUrl).host)
+    .replaceAll("@DOCS_URL@", rel.docsUrl ?? `https://${rel.owner}.github.io/${name}`)
     .replaceAll("@RELEASE_DOWNLOAD@", `${rel.repo}/releases/download/v${rel.version}`)
     .replaceAll("@RELEASE_SOURCE@", source)
     .replaceAll("@REPOSITORY@", rel.repo)

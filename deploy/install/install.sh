@@ -24,6 +24,7 @@ umask 077
 INSTALLER_VERSION="@VERSION@"
 RELEASE_BASE_DEFAULT="@RELEASE_BASE@"
 IMAGE_PREFIX_DEFAULT="@IMAGE_PREFIX@"
+DOCS_URL="@DOCS_URL@"
 
 # Piped into a shell (curl … | bash), this script has no file of its own: it downloads the same
 # installer of its release with SHA256SUMS, checks it, and runs that file, so that it can copy
@@ -1250,6 +1251,7 @@ summary() {
   esac
   printf '    %-10s %s\n' "Folder" "$DIR (settings in .env)"
   printf '    %-10s %s\n' "Commands" "$DIR/install.sh status | backup | update | help"
+  case "$DOCS_URL" in *@*) ;; *) printf '    %-10s %s\n' "Docs" "$(link "$DOCS_URL")" ;; esac
   case "$url" in
     "http://127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)" | "http://localhost:$(env_get BRAGNAN_HTTP_PORT)")
       say ""

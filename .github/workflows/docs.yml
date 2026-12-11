@@ -42,6 +42,8 @@ jobs:
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/
           DOCS_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          BRAGNAN_DOCS_URL: ${{ vars.BRAGNAN_DOCS_URL }}
+          BRAGNAN_INSTALL_URL: ${{ vars.BRAGNAN_INSTALL_URL }}
         run: pnpm --filter @bragnan/docs build
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
