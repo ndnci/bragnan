@@ -153,6 +153,7 @@ async fn run(
                 .collect(),
             timeout_secs: Some(BUILD_TIMEOUT),
             network: false,
+            allow: None,
         };
         let r = tokio::select! {
             r = sandbox.run(&req) => r?,
@@ -400,6 +401,7 @@ async fn capture(
         command: Vec::new(),
         env: Default::default(),
         network: false,
+        allow: None,
         browser: true,
     };
     let session = sandbox.open_session(&req).await.map_err(|e| e.message)?;

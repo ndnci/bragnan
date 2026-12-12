@@ -100,6 +100,10 @@ pub struct RunRequest {
     /// Reach the network through the egress proxy (refused when the controller allows none).
     #[serde(default)]
     pub network: bool,
+    /// With `network`, the sites the instance allows (ADR-0045): the run reaches only those the
+    /// controller allows as well. Absent: everything the controller allows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow: Option<Vec<String>>,
 }
 
 /// A destination a run asked the egress proxy for.

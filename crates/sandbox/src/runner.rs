@@ -81,6 +81,23 @@ pub struct Egress {
     pub subnets: RunSubnets,
 }
 
+impl Egress {
+    /// The rules of one run: the controller's, narrowed by the sites the instance allows.
+    pub fn rules_for(&self, allow: Option<&[String]>) -> Result<Arc<Rules>, RunError> {
+        let Some(sites) = allow else {
+            return Ok(self.rules.clone());
+        };
+        let inner = Rules::from_sites(sites).map_err(|e| RunError::Invalid(format!("allowed sites: {e}")))?;
+        let rules = self.rules.narrowed(inner);
+        if rules.is_empty() {
+            return Err(RunError::Invalid(
+                "None of the sites this instance allows is allowed by the sandbox.".into(),
+            ));
+        }
+        Ok(Arc::new(rules))
+    }
+}
+
 /// Subnets of the networks of runs in progress.
 #[derive(Debug, Clone, Default)]
 pub struct RunSubnets(Arc<Mutex<Vec<(IpAddr, u8)>>>);
@@ -317,7 +334,10 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
     let net = match (req.network, &s.egress) {
         (false, _) => None,
         (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
-        (true, Some(egress)) => Some(open_network(docker, egress, &name).await?),
+        (true, Some(egress)) => {
+            let rules = egress.rules_for(req.allow.as_deref())?;
+            Some(open_network(docker, egress, rules, &name).await?)
+        }
     };
     let spec = if build {
         s.build_spec()
@@ -398,7 +418,12 @@ fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
 
 /// Creates the run's internal network and starts its egress proxy on an address of that network
 /// the controller owns.
-pub(crate) async fn open_network(docker: &Docker, egress: &Egress, name: &str) -> Result<RunNet, RunError> {
+pub(crate) async fn open_network(
+    docker: &Docker,
+    egress: &Egress,
+    rules: Arc<Rules>,
+    name: &str,
+) -> Result<RunNet, RunError> {
     let id = docker
         .create_network(
             name,
@@ -462,7 +487,7 @@ pub(crate) async fn open_network(docker: &Docker, egress: &Egress, name: &str) -
         Err(_) => return Err(RunError::Failed),
     };
     let log = Log::default();
-    let task = tokio::spawn(proxy::serve(listener, egress.rules.clone(), log.clone()));
+    let task = tokio::spawn(proxy::serve(listener, rules, log.clone()));
     Ok(RunNet {
         id,
         name: name.to_owned(),

@@ -462,6 +462,18 @@
         "label": "Apps en Rust",
         "hint": "L'assistant écrit les apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : chaque compilation prend plusieurs minutes et jusqu'à 2 Go de mémoire dans le bac à sable.",
         "missing": "Le bac à sable n'a pas d'image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur)."
+      },
+      "sites": {
+        "title": "Sites accessibles aux programmes",
+        "help": "Les programmes, les serveurs MCP et le navigateur n'atteignent que les sites autorisés ici et par le bac à sable.",
+        "ceiling": "Le bac à sable autorise : {sites}. La liste ici ne peut que la restreindre.",
+        "all": "Tout ce que le bac à sable autorise",
+        "only": "Seulement ces sites",
+        "label": "Sites",
+        "format": "Un par ligne : un hôte (pypi.org), ses sous-domaines (*.github.com), ou hôte:port pour un service de votre réseau.",
+        "save": "Enregistrer les sites",
+        "invalid": "L'un d'eux n'est ni un hôte, ni *.domaine, ni hôte:port.",
+        "tooMany": "100 sites au plus."
       }
     }
   },
@@ -1748,7 +1760,8 @@
       "expired": "Expiré",
       "rotate": "À changer",
       "shared": "Partagé",
-      "sharedWithMe": "Partagé avec vous"
+      "sharedWithMe": "Partagé avec vous",
+      "pending": "Non confirmé"
     },
     "fields": {
       "name": "Nom",
@@ -1789,6 +1802,8 @@
     "delete": "Supprimer",
     "confirmDelete": "Supprimer « {name} » ? Il ne pourra pas être récupéré.",
     "expired": "Cet élément a expiré : il n’est plus utilisable. Modifiez-le pour saisir de nouvelles valeurs et une nouvelle date.",
+    "pending": "Bragnan a enregistré cet identifiant pour une inscription qu'il n'a pas confirmée. Gardez-le si le compte existe ; sinon supprimez-le.",
+    "keep": "Garder",
     "rotate": "Il est temps de le changer : à faire avant le {date}.",
     "managedHelp": "Ce secret appartient à un fournisseur de modèles ou à une connexion. Gérez-le là-bas ; il n’est jamais affiché ici.",
     "contents": "Contenu",

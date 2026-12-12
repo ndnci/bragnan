@@ -193,6 +193,11 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
             </Badge>
           )
         )}
+        {item.pending && (
+          <Badge size="xs" color="yellow" variant="light">
+            {t("badges.pending")}
+          </Badge>
+        )}
         {item.source_name && (
           <Badge size="xs" variant="outline" className="max-w-[110px]">
             {item.source_name}

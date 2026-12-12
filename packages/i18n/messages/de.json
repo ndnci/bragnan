@@ -462,6 +462,18 @@
         "label": "Apps in Rust",
         "hint": "Der Assistent schreibt Apps in JavaScript, ohne Build. Eingeschaltet kann er auf Wunsch auch Apps in Rust bauen: Jeder Build dauert einige Minuten und braucht bis zu 2 GB Speicher in der Sandbox.",
         "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server)."
+      },
+      "sites": {
+        "title": "Erreichbare Websites für Programme",
+        "help": "Programme, MCP-Server und der Browser erreichen nur die hier und von der Sandbox erlaubten Websites.",
+        "ceiling": "Die Sandbox erlaubt: {sites}. Die Liste hier kann sie nur einschränken.",
+        "all": "Alles, was die Sandbox erlaubt",
+        "only": "Nur diese Websites",
+        "label": "Websites",
+        "format": "Eine pro Zeile: ein Host (pypi.org), seine Subdomains (*.github.com) oder Host:Port für einen Dienst in deinem Netzwerk.",
+        "save": "Websites speichern",
+        "invalid": "Einer davon ist kein Host, *.Domain oder Host:Port.",
+        "tooMany": "Höchstens 100 Websites."
       }
     }
   },
@@ -1748,7 +1760,8 @@
       "expired": "Abgelaufen",
       "rotate": "Erneuern",
       "shared": "Geteilt",
-      "sharedWithMe": "Mit dir geteilt"
+      "sharedWithMe": "Mit dir geteilt",
+      "pending": "Nicht bestätigt"
     },
     "fields": {
       "name": "Name",
@@ -1789,6 +1802,8 @@
     "delete": "Löschen",
     "confirmDelete": "„{name}“ löschen? Es kann nicht wiederhergestellt werden.",
     "expired": "Dieser Eintrag ist abgelaufen und nicht mehr nutzbar. Bearbeite ihn, um neue Werte und ein neues Datum einzugeben.",
+    "pending": "Bragnan hat diese Anmeldedaten für eine Registrierung gespeichert, die es nicht bestätigt hat. Behalte sie, wenn das Konto existiert; sonst lösche sie.",
+    "keep": "Behalten",
     "rotate": "Zeit zum Ändern: Erneuerung fällig bis {date}.",
     "managedHelp": "Dieses Geheimnis gehört zu einem Modellanbieter oder einer Verbindung. Verwalte es dort; es wird hier nie angezeigt.",
     "contents": "Inhalt",

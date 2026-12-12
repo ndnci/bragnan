@@ -23,6 +23,9 @@ its Conventional Commits.
   offer beside each. Changes apply to the next requests, without a restart, and are audited.
   `BRAGNAN_SANDBOX_INTERNET`, `_BROWSER` and `_APP_BUILDS` now only set the initial state
   (ADR-0045).
+- The sites programs, MCP servers and the browser may reach are listed there too: everything the
+  sandbox allows, or only the sites you list. The list narrows what the sandbox's controller
+  allows (`BRAGNAN_SANDBOX_EGRESS_ALLOW`), never more.
 - A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.
@@ -59,7 +62,9 @@ its Conventional Commits.
   values are read from 1Password at the moment they are used, never stored. Items are listed
   again every hour; change them in 1Password (ADR-0048).
 - To sign up on a site, the assistant saves a new login with a password made on your server,
-  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042).
+  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
+  once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
+  A two-step key the site shows during sign-up is saved to the login without the model seeing it.
 
 ### Apps
 - Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly

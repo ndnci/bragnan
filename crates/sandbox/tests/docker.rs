@@ -23,6 +23,7 @@ fn req(language: Language, code: &str) -> RunRequest {
         files: Vec::new(),
         timeout_secs: Some(20),
         network: false,
+        allow: None,
     }
 }
 
@@ -177,6 +178,7 @@ async fn apps_build_and_test_offline(c: &SandboxClient) {
         files: Vec::new(),
         timeout_secs: Some(240),
         network: false,
+        allow: None,
     };
     if bragnan_sandbox::testing::build_image().is_none() {
         assert_eq!(
@@ -310,6 +312,7 @@ async fn sessions_answer_json_rpc_until_closed(c: &SandboxClient) {
         command: vec!["node".into(), "-e".into(), ECHO_SERVER.into()],
         env: [("GREETING".to_owned(), "from env".to_owned())].into(),
         network: false,
+        allow: None,
         browser: false,
     };
     let s = c.open_session(&req).await.unwrap();

@@ -5,7 +5,8 @@
 //!   With `for: browser` it returns logins whose saved site is that site, for `browser_act` to
 //!   fill a sign-in form (ADR-0041).
 //! - `create_credential` saves a new login with a password made on the server and returns a
-//!   handle for `browser_act` to fill a sign-up form (ADR-0042).
+//!   handle for `browser_act` to fill a sign-up form (ADR-0042). The login stays pending until
+//!   `confirm_credential` says whether the sign-up worked (kept) or not (removed).
 //! - `call_api` makes one HTTPS request to a public address through the egress guard, inserting
 //!   the credential of a handle (bearer, basic, a header or a query parameter) just in time. The
 //!   response is size-limited and the credential's values are redacted from it.
@@ -20,6 +21,7 @@ use bragnan_db::db_err;
 use bragnan_net::{Policy, reqwest};
 use bragnan_providers::BoxFuture;
 use bragnan_vault::broker::{self, Grant};
+use bragnan_vault::created;
 use bragnan_vault::generate;
 use bragnan_vault::items::{self, ItemQuery};
 use bragnan_vault::store::{self, NewSecret, SecretKind};
@@ -32,6 +34,7 @@ use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 pub const FIND_CREDENTIALS: &str = "find_credentials";
 pub const CALL_API: &str = "call_api";
 pub const CREATE_CREDENTIAL: &str = "create_credential";
+pub const CONFIRM_CREDENTIAL: &str = "confirm_credential";
 /// Tag of the logins the assistant saved, so the person finds them in the vault.
 pub const CREATED_TAG: &str = "created-by-bragnan";
 
@@ -53,6 +56,7 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(FindCredentials),
         Arc::new(CreateCredential),
+        Arc::new(ConfirmCredential),
         Arc::new(CallApi),
     ]
 }
@@ -285,6 +289,7 @@ impl Tool for CreateCredential {
                     let url = format!("https://{site}/");
                     let mut metadata = items::metadata(Some(url.as_str()), false)?;
                     metadata["saved_by_call"] = json!(ctx.idempotency_key);
+                    created::mark_pending(&mut metadata, ctx.run_id);
                     let workspace_id = personal_workspace(&mut tx).await?;
                     let new = NewSecret {
                         workspace_id,
@@ -314,9 +319,67 @@ impl Tool for CreateCredential {
                 content: format!(
                     "Saved a new login for {site} (username {username}) in the vault, tagged {CREATED_TAG}. \
                      Handle for browser_act on {site} for 15 minutes: {handle} (fields username and \
-                     password)."
+                     password). If the site shows a two-step key, use browser_act save_two_factor with \
+                     this handle. When done, call confirm_credential: signed_up true keeps the login, \
+                     false removes it."
                 ),
                 summary: format!("Saved a new login for {site} in the vault."),
+                subject: None,
+            })
+        })
+    }
+}
+
+// ── confirm_credential ───────────────────────────────────────────────────────
+
+struct ConfirmCredential;
+
+static CONFIRM: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: CONFIRM_CREDENTIAL,
+    title: "Confirm a new login",
+    description: "After a sign-up with a login from create_credential, says how it went: signed_up \
+                  true keeps the login in the vault, false removes it (the site refused or the \
+                  sign-up stopped). Give the handle create_credential returned.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "handle": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "signed_up": { "type": "boolean" }
+        },
+        "required": ["handle", "signed_up"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(10),
+    internal: false,
+    core: false,
+});
+
+impl Tool for ConfirmCredential {
+    fn def(&self) -> &ToolDef {
+        &CONFIRM
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let handle = str_arg(&args, "handle").unwrap_or_default();
+            let Some(signed_up) = args["signed_up"].as_bool() else {
+                return Err(ToolError::Invalid("signed_up is true or false.".into()));
+            };
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let id = broker::secret_of(&mut tx, handle, ctx.run_id).await?;
+            let said = if signed_up {
+                created::confirm(&mut tx, ctx.scope, id, ctx.run_id).await?;
+                "Kept the new login in the vault."
+            } else {
+                created::discard(&mut tx, ctx.scope, id, ctx.run_id).await?;
+                "Removed the login: the sign-up did not happen."
+            };
+            tx.commit().await.map_err(db_err)?;
+            Ok(ToolOutput {
+                content: said.to_owned(),
+                summary: said.to_owned(),
                 subject: None,
             })
         })

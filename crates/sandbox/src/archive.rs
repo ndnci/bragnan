@@ -145,6 +145,7 @@ mod tests {
             files,
             timeout_secs: None,
             network: false,
+            allow: None,
         }
     }
 

@@ -38,6 +38,9 @@ pub struct Health {
     /// Whether runs may ask for network.
     #[serde(default)]
     pub network: bool,
+    /// The sites runs with network may reach, as the controller allows them.
+    #[serde(default)]
+    pub sites: Vec<String>,
     /// Whether browser sessions are offered (ADR-0028).
     #[serde(default)]
     pub browser: bool,

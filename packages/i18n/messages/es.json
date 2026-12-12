@@ -462,6 +462,18 @@
         "label": "Apps en Rust",
         "hint": "El asistente escribe las apps en JavaScript, sin compilación. Si está activado, también puede compilar apps en Rust cuando se le pide: cada compilación tarda varios minutos y usa hasta 2 GB de memoria en la sandbox.",
         "missing": "La sandbox no tiene imagen de compilación (BRAGNAN_SANDBOX_BUILD_IMAGE en el servidor)."
+      },
+      "sites": {
+        "title": "Sitios a los que llegan los programas",
+        "help": "Los programas, los servidores MCP y el navegador solo llegan a los sitios permitidos aquí y por el entorno aislado.",
+        "ceiling": "El entorno aislado permite: {sites}. La lista de aquí solo puede restringirla.",
+        "all": "Todo lo que permite el entorno aislado",
+        "only": "Solo estos sitios",
+        "label": "Sitios",
+        "format": "Uno por línea: un host (pypi.org), sus subdominios (*.github.com) o host:puerto para un servicio de tu red.",
+        "save": "Guardar sitios",
+        "invalid": "Uno de ellos no es un host, *.dominio ni host:puerto.",
+        "tooMany": "100 sitios como máximo."
       }
     }
   },
@@ -1748,7 +1760,8 @@
       "expired": "Caducado",
       "rotate": "Cambiar",
       "shared": "Compartido",
-      "sharedWithMe": "Compartido contigo"
+      "sharedWithMe": "Compartido contigo",
+      "pending": "Sin confirmar"
     },
     "fields": {
       "name": "Nombre",
@@ -1789,6 +1802,8 @@
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar «{name}»? No se podrá recuperar.",
     "expired": "Este elemento ha caducado y ya no se puede usar. Edítalo para poner valores y una fecha nuevos.",
+    "pending": "Bragnan guardó este inicio de sesión para un registro que no confirmó. Consérvalo si la cuenta existe; si no, elimínalo.",
+    "keep": "Conservar",
     "rotate": "Hora de cambiarlo: hay que hacerlo antes del {date}.",
     "managedHelp": "Este secreto pertenece a un proveedor de modelos o a una conexión. Gestiónalo allí; nunca se muestra aquí.",
     "contents": "Contenido",

@@ -462,6 +462,18 @@
         "label": "App in Rust",
         "hint": "L'assistente scrive le app in JavaScript, senza compilazione. Se attivo, può anche compilare app in Rust quando gli viene chiesto: ogni compilazione richiede alcuni minuti e fino a 2 GB di memoria nella sandbox.",
         "missing": "La sandbox non ha un'immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server)."
+      },
+      "sites": {
+        "title": "Siti raggiungibili dai programmi",
+        "help": "Programmi, server MCP e browser raggiungono solo i siti consentiti qui e dalla sandbox.",
+        "ceiling": "La sandbox consente: {sites}. L'elenco qui può solo restringerlo.",
+        "all": "Tutto ciò che la sandbox consente",
+        "only": "Solo questi siti",
+        "label": "Siti",
+        "format": "Uno per riga: un host (pypi.org), i suoi sottodomini (*.github.com) o host:porta per un servizio della tua rete.",
+        "save": "Salva i siti",
+        "invalid": "Uno di questi non è un host, *.dominio o host:porta.",
+        "tooMany": "Al massimo 100 siti."
       }
     }
   },
@@ -1748,7 +1760,8 @@
       "expired": "Scaduto",
       "rotate": "Da cambiare",
       "shared": "Condiviso",
-      "sharedWithMe": "Condiviso con te"
+      "sharedWithMe": "Condiviso con te",
+      "pending": "Non confermato"
     },
     "fields": {
       "name": "Nome",
@@ -1789,6 +1802,8 @@
     "delete": "Elimina",
     "confirmDelete": "Eliminare «{name}»? Non potrà essere recuperato.",
     "expired": "Questo elemento è scaduto e non è più utilizzabile. Modificalo per inserire nuovi valori e una nuova data.",
+    "pending": "Bragnan ha salvato queste credenziali per un'iscrizione che non ha confermato. Tienile se l'account esiste, altrimenti eliminale.",
+    "keep": "Tieni",
     "rotate": "È ora di cambiarlo: va fatto entro il {date}.",
     "managedHelp": "Questo segreto appartiene a un fornitore di modelli o a una connessione. Gestiscilo lì; qui non viene mai mostrato.",
     "contents": "Contenuto",

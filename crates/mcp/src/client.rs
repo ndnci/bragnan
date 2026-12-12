@@ -111,6 +111,8 @@ pub struct StdioTarget<'a> {
     pub env: std::collections::BTreeMap<String, String>,
     /// Reach the network through the sandbox's egress proxy.
     pub network: bool,
+    /// With `network`, the sites the instance allows (ADR-0045); `None`: the sandbox's own list.
+    pub allow: Option<Vec<String>>,
 }
 
 /// What the server said about itself.
@@ -272,6 +274,7 @@ impl Session {
             command: t.command.to_vec(),
             env: t.env,
             network: t.network,
+            allow: t.allow,
             browser: false,
         };
         let session = sandbox

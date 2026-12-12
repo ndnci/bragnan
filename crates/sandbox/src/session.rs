@@ -61,6 +61,9 @@ pub struct SessionRequest {
     /// Reach the network through the egress proxy.
     #[serde(default)]
     pub network: bool,
+    /// With `network`, the sites the instance allows, as for a run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allow: Option<Vec<String>>,
     /// Start the browser driver (ADR-0028) instead of a command: `command` and `env` stay empty.
     #[serde(default)]
     pub browser: bool,
@@ -236,7 +239,10 @@ impl Sessions {
         let net = match (req.network, &settings.egress) {
             (false, _) => None,
             (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
-            (true, Some(egress)) => Some(runner::open_network(docker, egress, &name).await?),
+            (true, Some(egress)) => {
+                let rules = egress.rules_for(req.allow.as_deref())?;
+                Some(runner::open_network(docker, egress, rules, &name).await?)
+            }
         };
         let spec = if req.browser {
             settings.browser_spec(net.as_ref())
@@ -481,6 +487,7 @@ mod tests {
                 .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
                 .collect(),
             network: false,
+            allow: None,
             browser: false,
         }
     }

@@ -68,6 +68,55 @@ async fn administrators_choose_and_the_environment_applies_until_then() {
     assert_eq!(audited, 1);
 }
 
+/// The sites programs and the browser may reach: an administrator's list inside the sandbox's,
+/// written the way the sandbox writes it; until then, everything the sandbox allows.
+#[tokio::test]
+async fn administrators_choose_the_sites_programs_may_reach() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let admin = seed(&db, tenant, "admin@example.test", true).await;
+    let ada = seed(&db, tenant, "ada@example.test", false).await;
+    let list = |v: &[&str]| Some(v.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>());
+
+    assert_eq!(features::read_sites(&db, ada).await.unwrap(), None);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let e = features::set_sites(&mut tx, ada, list(&["pypi.org"]))
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Forbidden);
+    drop(tx);
+
+    let mut tx = db.scoped(admin).await.unwrap();
+    let e = features::set_sites(&mut tx, admin, list(&["not a host"]))
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Validation);
+    let too_many = vec!["a.example".to_owned(); 101];
+    assert!(features::set_sites(&mut tx, admin, Some(too_many)).await.is_err());
+    let saved = features::set_sites(
+        &mut tx,
+        admin,
+        list(&[" PyPI.org ", "", "*.github.com", "nas.lan:8080"]),
+    )
+    .await
+    .unwrap();
+    assert_eq!(saved, list(&["pypi.org", "*.github.com", "nas.lan:8080"]));
+    tx.commit().await.unwrap();
+    assert_eq!(features::read_sites(&db, ada).await.unwrap(), saved);
+
+    // Back to everything the sandbox allows.
+    let mut tx = db.scoped(admin).await.unwrap();
+    features::set_sites(&mut tx, admin, None).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(features::read_sites(&db, ada).await.unwrap(), None);
+    let audited: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'admin.sandbox.sites'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(audited, 2);
+}
+
 #[tokio::test]
 async fn a_request_is_not_offered_the_tools_of_a_feature_that_is_off() {
     let db = fresh_db().await;

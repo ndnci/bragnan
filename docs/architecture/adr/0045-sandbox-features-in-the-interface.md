@@ -34,7 +34,23 @@ controller already says what it can do (`/healthz`: isolation, network, browser,
 - Turning internet access or the browser off takes effect for the next request; a request in
   progress keeps the tools it was given.
 - The API and the worker read one row per request; the instance has one row.
-- The allowed hosts (`BRAGNAN_SANDBOX_EGRESS_ALLOW`) stay on the controller for now: moving them
-  to the interface means sending them with each run, a change to the controller's proxy.
+- The allowed hosts are narrowed in the interface since the addendum below.
 - Tested: `crates/agent/tests/sandbox_features.rs` (initial values, administrators only, the
   browser needs internet, audit, a request not offered a switched-off tool) and unit tests.
+
+## Addendum (2026-12-12): the sites programs may reach
+- **Administrators list the sites** programs, MCP servers and the browser may reach, in
+  Administration → Instance → Code sandbox, under internet access: everything the sandbox allows
+  (the default), or only the sites listed (host names, `*.domain`, `*`, or `host:port` for a
+  service on the local network; at most 100). Stored in `instance_settings.sandbox_sites`,
+  changed through `set_sandbox_sites` (instance administrators only), audited.
+- **Sent with each request that uses the network**: `run_code_online`, browser sessions and MCP
+  programs carry the list (`allow`), read when they start. The controller checks every
+  destination against its own rules **and** that list (`Rules::narrowed`): the list can only
+  narrow what `BRAGNAN_SANDBOX_EGRESS_ALLOW` / `_PRIVATE` allow, so a compromised or mistaken
+  core cannot widen the sandbox's reach. A private destination needs both lists to name it.
+- The controller's health lists its own rules (`sites`), shown as the ceiling beside the list.
+- The controller's variables stay its infrastructure: an operator who wants the list managed in
+  the interface sets the controller to `*` and narrows it there.
+- Tested: `crates/net/src/proxy.rs` (narrowed rules, site lists), `crates/agent/tests/sandbox_features.rs`
+  (administrators only, normalized, at most 100, back to the sandbox's list, audit).

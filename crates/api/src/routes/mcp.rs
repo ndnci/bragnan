@@ -239,6 +239,18 @@ pub async fn create(
 }
 
 /// The sandbox, with network for programs while the instance has internet access on (ADR-0045).
+/// The sites the instance allows, for a program that uses the network (ADR-0045).
+async fn sites(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+    network: bool,
+) -> Result<Option<Vec<String>>, Error> {
+    if !network {
+        return Ok(None);
+    }
+    bragnan_agent::sandbox_features::read_sites(&state.db, scope).await
+}
+
 async fn programs_sandbox(
     state: &AppState,
     scope: bragnan_db::Scope,
@@ -281,6 +293,7 @@ async fn create_program(
         command,
         env: env.clone(),
         network,
+        allow: sites(state, ctx.scope(), network).await?,
     })
     .await
     .map_err(|f| Error::field("command", f.code()))?;
@@ -364,6 +377,7 @@ pub async fn update(
             command,
             env: env.clone(),
             network: body.network.unwrap_or(current.network),
+            allow: sites(&state, ctx.scope(), body.network.unwrap_or(current.network)).await?,
         })
         .await
         .map_err(|f| Error::field("env", f.code()))?;
@@ -414,6 +428,7 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
             command,
             env,
             network: current.network,
+            allow: sites(state, scope, current.network).await?,
         })
         .await
     } else {

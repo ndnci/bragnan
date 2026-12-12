@@ -22,10 +22,13 @@ import {
   checkUrl,
   contentType,
   fileName,
+  KEY_TEXT,
+  maskKeys,
   PREVIEW_ORIGIN,
   previewHost,
   redact,
   refusal,
+  twoFactorKeys,
 } from "./rules.mjs";
 
 const ACTION_TIMEOUT = 10_000;
@@ -141,6 +144,18 @@ function locate(p, params) {
   return { all, nth: t.nth };
 }
 
+/** A key's base32 secret, to tell whether two finds are the same key. @param {string} k */
+function keyOf(k) {
+  if (/^otpauth:/i.test(k)) {
+    try {
+      return (new URL(k).searchParams.get("secret") ?? k).toUpperCase();
+    } catch {
+      return k;
+    }
+  }
+  return k.replace(/[ -]/g, "").toUpperCase();
+}
+
 /** The lowercase host name of a page's address, or "" when it has none. @param {string} url */
 function hostOf(url) {
   try {
@@ -176,7 +191,7 @@ const methods = {
     const mode = params.mode === "text" ? "text" : "aria";
     const raw =
       mode === "text" ? await p.locator("body").innerText() : await p.locator("body").ariaSnapshot();
-    const { text, truncated } = bounded(redact(raw, await secrets(p)));
+    const { text, truncated } = bounded(maskKeys(redact(raw, await secrets(p))));
     return { ...(await where(p)), mode, content: text, truncated };
   },
   async click(params) {
@@ -203,6 +218,33 @@ const methods = {
       await settle(p);
     }
     return where(/** @type {Page} */ (current ?? p));
+  },
+  // The two-step key a sign-up page shows (ADR-0042), for the server to save in the vault; the
+  // model only ever sees "[two-step key]". Only on the site the login is for.
+  async two_factor_key(params) {
+    const p = await page();
+    if (typeof params.host !== "string" || hostOf(p.url()) !== params.host) {
+      throw refusal("The page is on another site: no key was read.", "wrong_site");
+    }
+    const text = await p.locator("body").innerText();
+    const attributes = await p.$$eval("a[href], input, [data-secret], [data-key], [value]", (els) =>
+      els.flatMap((e) => [
+        e.getAttribute("href") ?? "",
+        /** @type {HTMLInputElement} */ (e).value ?? "",
+        e.getAttribute("data-secret") ?? "",
+        e.getAttribute("data-key") ?? "",
+      ]),
+    );
+    const found = twoFactorKeys([text, ...attributes].join("\n"));
+    const normalized = new Map(found.map((k) => [keyOf(k), k]));
+    if (normalized.size === 0) {
+      throw refusal(
+        'No two-step key is written on the page. Open the option to enter the key by hand (often "Can\'t scan?"), then try again.',
+        "not_found",
+      );
+    }
+    if (normalized.size > 1) throw refusal("Several keys are on the page.", "ambiguous");
+    return { ...(await where(p)), key: [...normalized.values()][0] };
   },
   async select(params) {
     const p = await page();
@@ -242,10 +284,12 @@ const methods = {
   async screenshot(params) {
     const p = await page();
     const fullPage = params.full_page === true;
-    let data = await p.screenshot({ fullPage, type: "png" });
+    // Two-step keys written on the page are covered, as they are hidden from page reads.
+    const mask = [p.getByText(KEY_TEXT)];
+    let data = await p.screenshot({ fullPage, type: "png", mask });
     let type = "image/png";
     if (data.length > MAX_BYTES) {
-      data = await p.screenshot({ fullPage, type: "jpeg", quality: 60 });
+      data = await p.screenshot({ fullPage, type: "jpeg", quality: 60, mask });
       type = "image/jpeg";
     }
     if (data.length > MAX_BYTES) throw refusal("The page is too large to capture whole.", "too_large");

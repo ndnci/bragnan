@@ -195,6 +195,7 @@ fn check_program(command: &[String], env: &BTreeMap<String, String>) -> Result<(
         command: command.to_vec(),
         env: BTreeMap::new(),
         network: false,
+        allow: None,
         browser: false,
     };
     bragnan_sandbox::session::validate(&only_command).map_err(|_| Error::field("command", "invalid"))?;
