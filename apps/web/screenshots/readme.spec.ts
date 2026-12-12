@@ -77,7 +77,7 @@ test("a fresh instance with fictional data", async () => {
   await page.getByRole("button", { name: "Create my instance" }).click();
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
   await wizard.getByRole("button", { name: "Finish" }).click();
   const guide = page.getByRole("dialog", { name: "Meet Bragnan" });
   await expect(guide).toBeVisible();
