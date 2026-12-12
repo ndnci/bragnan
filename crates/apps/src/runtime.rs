@@ -46,6 +46,8 @@ use crate::{
 pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 
 const EPOCH_TICK: Duration = Duration::from_millis(10);
+/// How often [`Runtime::keep_warm`] looks for the Python runtime's file.
+const WARM_EVERY: Duration = Duration::from_secs(20);
 const MAX_MESSAGE: usize = 1024 * 1024;
 const MAX_OUTPUT: usize = 256 * 1024;
 const MAX_LOG_LINES: usize = 100;
@@ -214,6 +216,8 @@ pub struct Runtime {
     apps_dir: Option<PathBuf>,
     /// The Python runtime, compiled on first use while its file is there (ADR-0049).
     python: Mutex<Option<Module>>,
+    /// Held while a script runtime compiles, so that it compiles once.
+    compiling: Mutex<()>,
     _ticker: Arc<()>,
 }
 
@@ -256,6 +260,7 @@ impl Runtime {
             js: OnceLock::new(),
             apps_dir: None,
             python: Mutex::new(None),
+            compiling: Mutex::new(()),
             _ticker: alive,
         })
     }
@@ -299,6 +304,10 @@ impl Runtime {
         if !self.python_available() {
             return Err(AppError::Runtime(OFF.into()));
         }
+        if let Some(m) = self.python.lock().ok().and_then(|p| p.clone()) {
+            return Ok(m);
+        }
+        let _compiling = self.compiling.lock();
         if let Some(m) = self.python.lock().ok().and_then(|p| p.clone()) {
             return Ok(m);
         }
@@ -388,13 +397,60 @@ impl Runtime {
         app
     }
 
-    /// The JavaScript runtime module (compiled once: a few seconds).
+    /// The JavaScript runtime module (compiled once: under a second in a release build).
     fn js_runtime(&self) -> Result<Module, AppError> {
+        if let Some(m) = self.js.get() {
+            return Ok(m.clone());
+        }
+        let _compiling = self.compiling.lock();
         if let Some(m) = self.js.get() {
             return Ok(m.clone());
         }
         let module = self.compile(JS_RUNTIME)?;
         Ok(self.js.get_or_init(|| module).clone())
+    }
+
+    /// Compiles the script runtimes ahead of the first call, in a thread of its own: the
+    /// JavaScript one now, the Python one now and whenever its file appears (Python apps turned
+    /// on), so that no request waits for a compilation (about 2 s for Python). A Python runtime
+    /// whose file went is dropped. The thread ends soon after the runtime is dropped.
+    pub fn keep_warm(self: &Arc<Self>) {
+        let weak = Arc::downgrade(self);
+        let started = std::thread::Builder::new()
+            .name("bragnan-apps-warm".into())
+            .spawn(move || {
+                loop {
+                    let Some(rt) = weak.upgrade() else { return };
+                    rt.warm_now();
+                    drop(rt);
+                    std::thread::sleep(WARM_EVERY);
+                }
+            });
+        if let Err(e) = started {
+            tracing::warn!(error = %e, "app runtimes are compiled on first use");
+        }
+    }
+
+    /// One pass of [`Self::keep_warm`]: compiles the script runtimes not compiled yet.
+    pub fn warm_now(&self) {
+        if let Err(e) = self.js_runtime() {
+            tracing::warn!(error = %e, "the JavaScript app runtime does not compile");
+        }
+        if self.python_available() && !self.python_ready() {
+            let started = std::time::Instant::now();
+            match self.python_runtime() {
+                Ok(_) => tracing::info!(
+                    elapsed_ms = started.elapsed().as_millis(),
+                    "Python app runtime ready"
+                ),
+                Err(e) => tracing::warn!(error = %e, "the Python app runtime does not compile"),
+            }
+        }
+    }
+
+    /// Whether the Python runtime is compiled and ready for calls.
+    pub fn python_ready(&self) -> bool {
+        self.python.lock().is_ok_and(|p| p.is_some())
     }
 
     /// Checks a JavaScript app beyond loading: its script runs and registers exactly the tools

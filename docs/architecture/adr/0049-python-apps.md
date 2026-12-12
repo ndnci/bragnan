@@ -68,7 +68,7 @@ A manifest's `script` may be a `.py` file. Packages and drafts accept `.py` file
   `failed`, with the reason). A server built without `BRAGNAN_REPOSITORY_URL`, or one that
   cannot reach the release, says so. An administrator can then put the release's file in
   place by hand; it is checked the same way.
-- The runtime is compiled on first use while its file is there. A Python call checks that the
+- The runtime is compiled ahead while its file is there. A Python call checks that the
   file is still there, so turning Python apps off stops them at once in both processes.
 
 ### The assistant
@@ -91,3 +91,24 @@ A manifest's `script` may be a `.py` file. Packages and drafts accept `.py` file
   vendored copy goes once RustPython freezes in a fixed order.
 - `bragnan app validate` and `package` take `--python-runtime FILE` to check a Python app
   outside a server.
+
+## Addendum (2026-12-13): compiled ahead
+- Measured in a release build: compiling the Python runtime takes about 2 s and each call about
+  90 ms (the interpreter starts); the JavaScript runtime compiles in about 0.6 s, with calls of
+  about 4 ms.
+- **The API and the worker compile the script runtimes in the background** (`Runtime::keep_warm`):
+  the JavaScript one when they start; the Python one when they start and, every 20 seconds,
+  when its file has appeared (Python apps turned on). A Python runtime whose file went is
+  dropped in the same pass, so its memory goes back when Python apps are turned off. A call
+  that comes during the compilation waits for it rather than compiling a second time.
+- **Not done: a pre-initialized interpreter.** Snapshotting the interpreter after it starts
+  (Wizer, now part of Wasmtime) would cut a call to a few milliseconds, but the snapshot would
+  freeze whatever the start drew at random (hash seeds, the `random` module's state if
+  imported) into every call. Its build would also need to stay reproducible for the pinned
+  SHA-256. 90 ms per call is small next to a model's answer, so this waits until it matters.
+- Compiled code is not kept on disk: a file of native code in the apps folder would run with
+  the server's rights, and the folder holds only checked content (signed packages, the pinned
+  runtime).
+- Tested: `crates/apps/tests/python_example.rs` (a warm pass compiles the runtime while its
+  file is there, and drops it once the file is gone).
+

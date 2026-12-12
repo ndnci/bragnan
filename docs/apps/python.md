@@ -91,8 +91,8 @@ more than JavaScript:
 - each call starts an interpreter, about 0.1 s and 5·10⁸ fuel;
 - give a Python app at least 64 MB of memory and a fuel of 10⁹ or more.
 
-The first call in a server process also compiles the runtime, which takes a few seconds. A
-script is at most 1 MB.
+The server compiles the runtime ahead of time (about 2 s), when it starts and when Python apps are
+turned on, so the first call does not wait for it. A script is at most 1 MB.
 
 ## Python, JavaScript or Rust?
 

@@ -85,6 +85,8 @@ async fn serve() -> anyhow::Result<()> {
             .context("cannot start the app sandbox")?
             .with_apps_dir(cfg.apps.data_dir.clone()),
     );
+    // Script runtimes compiled now, not on an app's first call (ADR-0049).
+    app_runtime.keep_warm();
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
