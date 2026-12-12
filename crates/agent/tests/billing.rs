@@ -495,13 +495,12 @@ async fn a_light_model_answers_simple_requests_and_escalates_to_act() {
             .await
             .unwrap();
     assert_eq!(models, ["small", "m"]);
-    // The agent was not renamed: the light model's call never ran.
-    let name: String = sqlx::query_scalar("SELECT name FROM agents WHERE owner_user_id = $1")
-        .bind(ada.user_id)
+    // No task was created: the light model's call never ran.
+    let created: i64 = sqlx::query_scalar("SELECT count(*) FROM tasks WHERE title = 'Call Bob'")
         .fetch_one(&mut *tx)
         .await
         .unwrap();
-    assert_ne!(name, "Bob");
+    assert_eq!(created, 0);
 
     // A light model needs a main model.
     let e = routing::set_routes(
