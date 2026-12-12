@@ -43,11 +43,11 @@
     "items": {
       "activity": {
         "label": "Attività",
-        "description": "Guarda cosa sta facendo il tuo agente"
+        "description": "Guarda cosa sta facendo Bragnan"
       },
       "files": {
         "label": "File",
-        "description": "Tutto ciò che tu e il tuo agente create"
+        "description": "Tutto ciò che tu e Bragnan create"
       },
       "memory": {
         "label": "Memoria",
@@ -92,7 +92,7 @@
     }
   },
   "composer": {
-    "label": "Scrivi al tuo agente",
+    "label": "Scrivi a Bragnan",
     "placeholder": "Chiedi qualsiasi cosa, o dimmi cosa fare…",
     "attach": "Allega file",
     "remove": "Rimuovi {name}",
@@ -106,9 +106,9 @@
     "sendHint": "Ctrl+Invio per inviare",
     "newTopic": "Nuovo argomento",
     "newTopicActive": "Il prossimo messaggio avvia un nuovo argomento",
-    "unavailable": "Il tuo agente non può ancora agire: collega un fornitore di modelli nelle Impostazioni.",
+    "unavailable": "Bragnan non può ancora agire: collega un fornitore di modelli nelle Impostazioni.",
     "steer": "Aggiungi alla richiesta in corso",
-    "steerPlaceholder": "Aggiungi un’istruzione mentre il tuo agente lavora…",
+    "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
     "uploading": "Caricamento degli allegati…",
     "recent": {
       "open": "Richieste recenti",
@@ -139,8 +139,6 @@
     "password": "Password",
     "passwordHelp": "Almeno 12 caratteri. Una passphrase è perfetta.",
     "displayName": "Il tuo nome",
-    "agentName": "Dai un nome al tuo agente",
-    "agentNameHelp": "Puoi cambiarlo in qualsiasi momento.",
     "language": "Lingua",
     "submit": "Crea la mia istanza",
     "alreadyInitialized": "Questa istanza è già configurata. Accedi.",
@@ -174,7 +172,7 @@
   "settings": {
     "tabs": {
       "general": "Profilo",
-      "agent": "Agente",
+      "agent": "Bragnan",
       "sessions": "Dispositivi",
       "models": "Modelli",
       "permissions": "Permessi",
@@ -203,7 +201,6 @@
     "language": "Lingua",
     "timezone": "Fuso orario",
     "displayName": "Il tuo nome",
-    "agentName": "Nome dell’agente",
     "replayGuide": "Rivedi la guida",
     "sessionsIntro": "Dispositivi attualmente connessi al tuo account.",
     "currentDevice": "Questo dispositivo",
@@ -212,7 +209,7 @@
     "revoke": "Disconnetti",
     "logout": "Esci da questo dispositivo",
     "models": {
-      "intro": "Collega i modelli di IA usati dal tuo agente. Le chiavi sono cifrate sul tuo server e non vengono più mostrate.",
+      "intro": "Collega i modelli di IA usati da Bragnan. Le chiavi sono cifrate sul tuo server e non vengono più mostrate.",
       "add": "Aggiungi un fornitore",
       "provider": "Fornitore",
       "label": "Nome",
@@ -224,7 +221,7 @@
       "allowPrivate": "Consenti un indirizzo di rete privata",
       "allowPrivateHelp": "Necessario per un server di modelli su questa macchina o sulla rete locale, come Ollama.",
       "save": "Aggiungi fornitore",
-      "empty": "Nessun fornitore di modelli. Aggiungine uno per parlare con il tuo agente.",
+      "empty": "Nessun fornitore di modelli. Aggiungine uno per parlare con Bragnan.",
       "model": "Modello",
       "modelPlaceholder": "Scegli un modello",
       "test": "Verifica connessione",
@@ -251,19 +248,19 @@
         "speech": "Sintesi vocale"
       },
       "providerPlaceholder": "Scegli un fornitore",
-      "devVmOnly": "In sviluppo sul tuo computer i modelli reali sono disattivati: un agente con un modello reale potrebbe agire sui tuoi file e account. Il modello offline funziona qui; esegui make dev-vm per usare modelli reali nella VM di sviluppo usa e getta.",
+      "devVmOnly": "In sviluppo sul tuo computer i modelli reali sono disattivati: con un modello reale, Bragnan potrebbe agire sui tuoi file e account. Il modello offline funziona qui; esegui make dev-vm per usare modelli reali nella VM di sviluppo usa e getta.",
       "devVmOnlyShort": "solo VM di sviluppo"
     },
     "permissions": {
-      "killTitle": "Ferma il mio agente",
-      "killHelp": "Ferma subito ogni richiesta e impedisce al tuo agente di agire finché non lo riattivi.",
+      "killTitle": "Ferma Bragnan",
+      "killHelp": "Ferma subito ogni richiesta e impedisce a Bragnan di agire finché non lo riattivi.",
       "stopped": "Fermo",
       "active": "Attivo",
-      "instanceHaltedNotice": "Un amministratore ha messo in pausa tutti gli agenti di questa istanza.",
-      "instanceTitle": "Metti in pausa tutti gli agenti dell’istanza",
-      "instanceHelp": "Arresto di emergenza dell’amministratore: ferma gli agenti di tutti gli utenti finché non viene disattivato.",
-      "toolsTitle": "Cosa può fare il tuo agente",
-      "toolsHelp": "Per impostazione predefinita, le azioni a basso rischio procedono da sole e quelle sensibili ti chiedono prima. Il tuo agente non può mai cambiare queste regole.",
+      "instanceHaltedNotice": "Un amministratore ha messo in pausa Bragnan per tutti su questa istanza.",
+      "instanceTitle": "Metti in pausa Bragnan per tutti sull’istanza",
+      "instanceHelp": "Arresto di emergenza dell’amministratore: ferma Bragnan per tutti gli utenti finché non viene disattivato.",
+      "toolsTitle": "Cosa può fare Bragnan",
+      "toolsHelp": "Per impostazione predefinita, le azioni a basso rischio procedono da sole e quelle sensibili ti chiedono prima. Bragnan non può mai cambiare queste regole.",
       "risk": {
         "low": "Rischio basso",
         "sensitive": "Sensibile",
@@ -294,7 +291,7 @@
     },
     "profiles": {
       "title": "Profilo dei modelli",
-      "intro": "Scegli come il tuo agente bilancia costo, velocità e qualità, e quali modelli usa e in quale ordine.",
+      "intro": "Scegli come Bragnan bilancia costo, velocità e qualità, e quali modelli usa e in quale ordine.",
       "profile": "Il tuo profilo",
       "inherit": "Segui lo spazio ({profile})",
       "names": {
@@ -337,7 +334,7 @@
     },
     "budgets": {
       "title": "Limiti di spesa",
-      "intro": "Limiti in denaro e/o token. Un limite rigido ferma l’agente; uno morbido ti avvisa soltanto.",
+      "intro": "Limiti in denaro e/o token. Un limite rigido ferma Bragnan; uno morbido ti avvisa soltanto.",
       "currency": "Valuta",
       "saveCurrency": "Cambia valuta",
       "currencyHelp": "Codice ISO (EUR, USD…). Prezzi e limiti non vengono convertiti: reinseriscili nella nuova valuta.",
@@ -347,7 +344,7 @@
         "instance": "Intera istanza",
         "workspace": "Spazio",
         "user": "Tu",
-        "agent": "Il tuo agente"
+        "agent": "Bragnan"
       },
       "period": {
         "day": "Giornaliero",
@@ -371,7 +368,7 @@
       "moneyLimit": "Importo ({currency})",
       "tokenLimit": "Token",
       "alertPercent": "Avviso al",
-      "hardHelp": "L’agente si ferma e ti dice perché.",
+      "hardHelp": "Bragnan si ferma e ti dice perché.",
       "softHelp": "Vieni avvisato; il lavoro continua.",
       "create": "Aggiungi limite",
       "limitHelp": "Indica un importo, un numero di token o entrambi. I periodi seguono l’ora UTC. I modelli senza prezzo noto contano solo per i limiti in token."
@@ -446,12 +443,12 @@
   "guide": {
     "steps": {
       "sphere": {
-        "title": "Ecco il tuo agente",
+        "title": "Ecco Bragnan",
         "body": "Fai clic sulla sfera viva per aprire il menu intorno a essa."
       },
       "composer": {
         "title": "Parla e basta",
-        "body": "Scrivi o parla qui sotto. Nessuna conversazione da scegliere: il tuo agente trova il contesto giusto."
+        "body": "Scrivi o parla qui sotto. Nessuna conversazione da scegliere: Bragnan trova il contesto giusto."
       },
       "settings": {
         "title": "Personalizzalo",
@@ -529,11 +526,11 @@
   "run": {
     "you": "Tu",
     "stopped": "Interrotto su tua richiesta.",
-    "failed": "Il tuo agente non è riuscito a rispondere.",
+    "failed": "Bragnan non è riuscito a rispondere.",
     "openModels": "Apri le impostazioni dei modelli",
     "thinking": "Sto pensando…",
     "usage": "{model} · {tokens} token",
-    "agent": "{name}",
+    "agent": "Bragnan",
     "pause": "Pausa",
     "pausing": "In pausa…",
     "resume": "Riprendi",
@@ -555,7 +552,7 @@
       "cancelled": "annullato",
       "uncertain": "esito sconosciuto"
     },
-    "steered": "Istruzione aggiunta. Il tuo agente ne terrà conto.",
+    "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
     "approval": {
       "title": "Consentire: {action}?",
       "risk": {
@@ -588,7 +585,7 @@
       "instance": "istanza",
       "workspace": "spazio",
       "user": "tu",
-      "agent": "il tuo agente"
+      "agent": "Bragnan"
     },
     "budgetPeriod": {
       "day": "giornaliero",
@@ -654,10 +651,10 @@
     "private": {
       "label": "Modalità privata",
       "on": "Non viene ricordato nulla; i messaggi vengono eliminati dopo un giorno.",
-      "off": "Il tuo agente impara dalle tue conversazioni."
+      "off": "Bragnan impara dalle tue conversazioni."
     },
     "memories": {
-      "title": "Cosa sa il tuo agente",
+      "title": "Cosa sa Bragnan",
       "intro": "Tutto ciò che ricorda, da dove viene e quanto ne è sicuro. Puoi correggere o dimenticare qualsiasi cosa.",
       "search": "Cerca nella memoria e nei documenti",
       "searchPlaceholder": "es. dove lavora Anna?",
@@ -667,7 +664,7 @@
       "layer": "Tipo",
       "allLayers": "Tutti i tipi",
       "nothingToReview": "Niente da verificare: nessuna contraddizione o supposizione.",
-      "none": "Ancora nessun ricordo. Parla di te al tuo agente o aggiungi un ricordo qui sotto.",
+      "none": "Ancora nessun ricordo. Parla di te a Bragnan o aggiungi un ricordo qui sotto.",
       "noResults": "Nessun risultato.",
       "results": "Risultati",
       "fromDocument": "Da «{title}»",
@@ -675,7 +672,7 @@
       "content": "Testo",
       "version": "versione {n}",
       "shared": "Condiviso",
-      "conflict": "Questo contraddice ciò che sapeva il tuo agente. Quale è giusto?",
+      "conflict": "Questo contraddice ciò che sapeva Bragnan. Quale è giusto?",
       "keepThis": "Tieni questo",
       "keepOld": "Tieni il precedente"
     },
@@ -692,7 +689,7 @@
     },
     "authors": {
       "user": "Aggiunto da te",
-      "agent": "Appreso dal tuo agente",
+      "agent": "Appreso da Bragnan",
       "document": "Da un documento",
       "import": "Importato"
     },
@@ -716,7 +713,7 @@
     },
     "add": {
       "title": "Aggiungi un ricordo",
-      "intro": "Qualcosa che il tuo agente deve sempre tenere a mente. Ciò che aggiungi tu è confermato.",
+      "intro": "Qualcosa che Bragnan deve sempre tenere a mente. Ciò che aggiungi tu è confermato.",
       "content": "Ricordo",
       "placeholder": "Al mattino preferisco risposte brevi.",
       "submit": "Ricorda"
@@ -743,9 +740,9 @@
     },
     "topics": {
       "title": "Argomenti",
-      "intro": "Il tuo agente classifica ogni messaggio in un argomento per recuperare il contesto giusto. Rinominali, fissali, uniscili o dividili.",
+      "intro": "Bragnan classifica ogni messaggio in un argomento per recuperare il contesto giusto. Rinominali, fissali, uniscili o dividili.",
       "showArchived": "Mostra archiviati",
-      "none": "Ancora nessun argomento: compaiono man mano che parli con il tuo agente.",
+      "none": "Ancora nessun argomento: compaiono man mano che parli con Bragnan.",
       "new": "Nuovo argomento",
       "create": "Crea",
       "rename": "Rinomina",
@@ -758,7 +755,7 @@
       "unarchive": "Ripristina",
       "noMessages": "Nessun messaggio in questo argomento.",
       "you": "Tu",
-      "agent": "Agente",
+      "agent": "Bragnan",
       "splitTitle": "Nuovo argomento per i messaggi scelti",
       "split": "{count, plural, one {Sposta # messaggio} other {Sposta # messaggi}}",
       "mergeInto": "Unisci in",
@@ -766,7 +763,7 @@
     },
     "documents": {
       "title": "Documenti",
-      "intro": "Testi, Markdown, pagine web, email e PDF che il tuo agente può cercare e citare. Massimo 25 MB ciascuno.",
+      "intro": "Testi, Markdown, pagine web, email e PDF che Bragnan può cercare e citare. Massimo 25 MB ciascuno.",
       "tooLarge": "Questo file supera i 25 MB.",
       "queued": "Aggiunto; lettura in corso.",
       "unchanged": "Questo documento era già stato aggiunto.",
@@ -784,14 +781,14 @@
     },
     "notes": {
       "title": "Scrivi una nota",
-      "intro": "Una nota è un piccolo documento: il tuo agente può cercarla e citarla.",
+      "intro": "Una nota è un piccolo documento: Bragnan può cercarla e citarla.",
       "name": "Titolo",
       "text": "Nota (Markdown)",
       "save": "Salva la nota"
     },
     "graph": {
       "title": "Grafo della conoscenza",
-      "intro": "Persone, progetti, luoghi e documenti che il tuo agente conosce, e come sono collegati. È la tua conoscenza, non il funzionamento interno del modello.",
+      "intro": "Persone, progetti, luoghi e documenti che Bragnan conosce, e come sono collegati. È la tua conoscenza, non il funzionamento interno del modello.",
       "whole": "Grafo completo",
       "filter": "Mostra solo",
       "empty": "Ancora niente da mostrare.",
@@ -828,7 +825,7 @@
     },
     "people": {
       "title": "Persone",
-      "intro": "Le persone di cui parli. Ciò che confermi tu non viene mai sovrascritto dal tuo agente.",
+      "intro": "Le persone di cui parli. Ciò che confermi tu non viene mai sovrascritto da Bragnan.",
       "add": "Aggiungi una persona",
       "search": "Cerca persone",
       "none": "Ancora nessuno.",
@@ -864,7 +861,7 @@
       "inbox": "Posta in arrivo"
     },
     "showDone": "Mostra attività completate e annullate",
-    "empty": "Nessuna attività qui. Aggiungine una qui sotto o chiedi al tuo agente.",
+    "empty": "Nessuna attività qui. Aggiungine una qui sotto o chiedi a Bragnan.",
     "noResults": "Nessuna attività corrisponde alla ricerca.",
     "new": "Nuova attività",
     "newPlaceholder": "Cosa c’è da fare?",
@@ -891,11 +888,11 @@
     "blocked": "In attesa",
     "subtasksDone": "{done}/{total} sottoattività",
     "hasReminder": "Hai un promemoria",
-    "byAgent": "Aggiunta dal tuo agente",
-    "assignedToAgent": "Per l’agente",
+    "byAgent": "Aggiunta da Bragnan",
+    "assignedToAgent": "Per Bragnan",
     "proposals": {
-      "title": "Proposte dal tuo agente",
-      "intro": "Il tuo agente le ha notate senza che glielo chiedessi. Restano qui finché non le accetti.",
+      "title": "Proposte da Bragnan",
+      "intro": "Bragnan le ha notate senza che glielo chiedessi. Restano qui finché non le accetti.",
       "accept": "Accetta",
       "dismiss": "Scarta"
     },
@@ -936,7 +933,7 @@
     "editor": {
       "missing": "Questa attività non esiste più o non è condivisa con te.",
       "readOnly": "Puoi leggere questa attività ma non modificarla.",
-      "proposed": "Proposta dal tuo agente: accettala per tenerla.",
+      "proposed": "Proposta da Bragnan: accettala per tenerla.",
       "subtaskOf": "Sottoattività di",
       "title": "Titolo",
       "notes": "Note",
@@ -949,7 +946,7 @@
       "nobody": "Nessuno",
       "labels": "Etichette",
       "progress": "Avanzamento",
-      "agent": "Se ne occupa il tuo agente",
+      "agent": "Se ne occupa Bragnan",
       "delete": "Elimina",
       "confirmDelete": "Elimina definitivamente",
       "confirmDeleteWithSubtasks": "{count, plural, one {Elimina con la sua sottoattività} other {Elimina con le sue # sottoattività}}",
@@ -982,7 +979,7 @@
     "history": {
       "title": "Cronologia",
       "show": "Mostra la cronologia",
-      "agentOf": "L’agente di {name}",
+      "agentOf": "Bragnan (per {name})",
       "you": "Tu",
       "someone": "Qualcuno",
       "kinds": {
@@ -1005,7 +1002,7 @@
         "list_id": "elenco",
         "parent_id": "attività principale",
         "assignee_user_id": "assegnazione",
-        "assignee_agent": "agente",
+        "assignee_agent": "Bragnan",
         "label_ids": "etichette",
         "accepted": "accettata"
       }
@@ -1106,8 +1103,8 @@
     "title": "Le tue automazioni",
     "intro": "Routine che si avviano secondo un orario, una sola volta, quando succede qualcosa o tramite un webhook firmato.",
     "new": "Nuova automazione",
-    "empty": "Ancora nessuna automazione. Creane una o chiedi al tuo agente di configurarla.",
-    "byAgent": "Configurata dall'agente",
+    "empty": "Ancora nessuna automazione. Creane una o chiedi a Bragnan di configurarla.",
+    "byAgent": "Configurata da Bragnan",
     "paused": "In pausa",
     "nextRun": "Prossima: {when}",
     "pause": "Metti in pausa {name}",
@@ -1133,7 +1130,7 @@
       "manual": "A mano"
     },
     "actions": {
-      "agent_run": "Chiedi all'agente",
+      "agent_run": "Chiedi a Bragnan",
       "create_task": "Crea un'attività",
       "notify": "Avvisami"
     },
@@ -1189,7 +1186,7 @@
     "fields": {
       "name": "Nome",
       "goal": "Obiettivo",
-      "goalHelp": "Perché esiste; viene dato all'agente a ogni esecuzione.",
+      "goalHelp": "Perché esiste; viene dato a Bragnan a ogni esecuzione.",
       "when": "Quando",
       "what": "Cosa fa",
       "scheduleMode": "Editor dell'orario",
@@ -1208,7 +1205,7 @@
       "timezone": "Fuso orario",
       "event": "Evento",
       "eventPriority": "Solo per la priorità",
-      "prompt": "Richiesta all'agente",
+      "prompt": "Richiesta a Bragnan",
       "promptHelp": "Viene eseguita come un tuo messaggio, con i tuoi permessi; le azioni delicate chiedono comunque prima.",
       "title": "Titolo",
       "titleHelp": "{date} diventa la data dell'esecuzione.",
@@ -1221,7 +1218,7 @@
       "catchUp": "Dopo un'interruzione",
       "attempts": "Tentativi",
       "budget": "Budget mensile ({currency})",
-      "budgetHelp": "Le esecuzioni dell'agente si fermano per il mese una volta raggiunto. Vuoto: nessun limite."
+      "budgetHelp": "Le esecuzioni si fermano per il mese una volta raggiunto. Vuoto: nessun limite."
     },
     "preview": {
       "button": "Anteprima",
@@ -1293,7 +1290,7 @@
         "rate_limited": "troppe esecuzioni in quest'ora",
         "paused": "automazione in pausa",
         "user_disabled": "account disattivato",
-        "failed": "l'esecuzione dell'agente non è riuscita"
+        "failed": "l'esecuzione di Bragnan non è riuscita"
       }
     }
   },
@@ -1337,7 +1334,7 @@
       "unlimited": "{used} usati",
       "inTrash": "{size} nel cestino"
     },
-    "byAgent": "Dal tuo agente",
+    "byAgent": "Da Bragnan",
     "scan": {
       "infected": "In quarantena",
       "pending": "Analisi in corso",
@@ -1376,7 +1373,7 @@
       "checksum": "SHA-256"
     },
     "sources": {
-      "agent": "Creato dal tuo agente",
+      "agent": "Creato da Bragnan",
       "upload": "Caricato"
     },
     "versions": {
@@ -1423,7 +1420,7 @@
       "suggestions": "Suggerimenti",
       "suggestionsIntro": "Le tue regole propongono questi spostamenti. Nulla si sposta senza il tuo consenso.",
       "rules": "Regole di riordino",
-      "intro": "Facoltativo. Le regole riordinano i nuovi file che arrivano fuori da ogni cartella: i tuoi caricamenti e i file del tuo agente, delle automazioni e dei connettori. Si applica la prima regola che corrisponde.",
+      "intro": "Facoltativo. Le regole riordinano i nuovi file che arrivano fuori da ogni cartella: i tuoi caricamenti e i file di Bragnan, delle automazioni e dei connettori. Si applica la prima regola che corrisponde.",
       "newRule": "Nuova regola",
       "editRule": "Modifica regola",
       "empty": "Nessuna regola. I file restano dove arrivano.",
@@ -1470,7 +1467,7 @@
       "sources": {
         "any": "Ovunque",
         "upload": "I tuoi caricamenti",
-        "agent": "Il tuo agente",
+        "agent": "Bragnan",
         "automation": "Automazioni",
         "connector": "Connettori",
         "import": "Importazioni"
@@ -1621,7 +1618,7 @@
       "succeeded": "Completate",
       "failed": "Non riuscite"
     },
-    "empty": "Ancora nessuna esecuzione. Chiedi qualcosa al tuo agente e segui il suo lavoro qui.",
+    "empty": "Ancora nessuna esecuzione. Chiedi qualcosa a Bragnan e segui il suo lavoro qui.",
     "noMatch": "Nessuna esecuzione corrisponde.",
     "pick": "Scegli un’esecuzione per vederne i passi.",
     "back": "Tutte le esecuzioni",
@@ -1687,6 +1684,12 @@
       "fit": "Adatta la mappa",
       "minimap": "Panoramica",
       "nodeHelp": "Premi Invio per vedere i dettagli di questo passo."
+    },
+    "code": {
+      "show": "Mostra il codice {language}",
+      "truncated": "Il codice è troppo lungo per essere mostrato per intero.",
+      "makeApp": "Trasformalo in un'app",
+      "request": "Trasforma questo programma in un'app duratura che posso rieseguire da App. Mantieni quello che fa e chiedimi cosa deve cambiare tra un'esecuzione e l'altra."
     }
   },
   "vault": {
@@ -1700,7 +1703,7 @@
     "gone": "Questo elemento non è più disponibile.",
     "noMatch": "Nessun elemento corrisponde.",
     "emptyList": "La tua cassaforte è vuota. Aggiungi un accesso, una chiave API, una nota o un codice monouso.",
-    "notice": "Gli elementi sono cifrati a riposo. Bragnan li decifra sul server per mostrarteli o per farli usare al tuo agente con il tuo permesso: non è zero-knowledge.",
+    "notice": "Gli elementi sono cifrati a riposo. Bragnan li decifra sul server per mostrarteli o usarli con il tuo permesso: non è zero-knowledge.",
     "filters": {
       "all": "Tutti",
       "login": "Accessi",
@@ -1789,7 +1792,7 @@
         "share": "Condiviso",
         "unshare": "Accesso revocato",
         "delete": "Eliminato",
-        "grant": "Prestato all’agente"
+        "grant": "Prestato a Bragnan"
       },
       "reasons": {
         "reveal": "mostrato",
@@ -1798,7 +1801,7 @@
         "edit": "modificato",
         "broker": "usato da {tool}"
       },
-      "agent": "l’agente di {name}"
+      "agent": "Bragnan (per {name})"
     },
     "transfer": {
       "open": "Importa o esporta",
@@ -2244,7 +2247,7 @@
     "group": {
       "model": "Modello",
       "provider": "Fornitore",
-      "agent": "Agente",
+      "agent": "Bragnan, per persona",
       "user": "Persona",
       "workspace": "Spazio"
     },
@@ -2252,7 +2255,7 @@
     "unknown": "Sconosciuto o eliminato",
     "unpricedStar": "* Alcune chiamate non hanno un prezzo noto: il loro costo è sconosciuto, non zero.",
     "runsTitle": "Esecuzioni",
-    "runsIntro": "Il lavoro degli agenti in questo periodo.",
+    "runsIntro": "Il lavoro di Bragnan in questo periodo.",
     "succeeded": "Riuscite",
     "failed": "Fallite",
     "cancelled": "Annullate",
@@ -2303,7 +2306,7 @@
   "apps": {
     "installed": {
       "title": "Le tue app",
-      "intro": "Le app che hai installato per te. I loro strumenti sono disponibili per il tuo agente con i tuoi soliti permessi.",
+      "intro": "Le app che hai installato per te. I loro strumenti sono disponibili per Bragnan con i tuoi soliti permessi.",
       "empty": "Nessuna app installata per ora. Scegline una dal catalogo qui sotto.",
       "settings": "Impostazioni",
       "enabled": "Attiva",
@@ -2430,28 +2433,28 @@
   },
   "skills": {
     "title": "Le tue skill",
-    "intro": "Procedure che il tuo agente segue quando servono: passi scritti, senza codice. Non gli danno mai più permessi.",
-    "empty": "Nessuna skill per ora. Scrivine una, importa un file SKILL.md o chiedi al tuo agente di ricordare come fai qualcosa.",
+    "intro": "Procedure che Bragnan segue quando servono: passi scritti, senza codice. Non gli danno mai più permessi.",
+    "empty": "Nessuna skill per ora. Scrivine una, importa un file SKILL.md o chiedi a Bragnan di ricordare come fai qualcosa.",
     "new": "Nuova skill",
     "import": "Importa un file",
-    "imported": "{name} importata: controllala prima che il tuo agente possa usarla.",
+    "imported": "{name} importata: controllala prima che Bragnan possa usarla.",
     "reviewTitle": "Da controllare",
-    "reviewIntro": "Il tuo agente può usarle solo dopo la tua approvazione.",
+    "reviewIntro": "Bragnan può usarle solo dopo la tua approvazione.",
     "status": {
       "review": "Da controllare",
       "disabled": "Disattivata"
     },
     "source": {
       "user": "Scritta da te",
-      "agent": "Proposta dal tuo agente",
+      "agent": "Proposta da Bragnan",
       "import": "Importata"
     },
     "back": "Tutte le skill",
     "reviewAlertTitle": "Controlla questa skill",
-    "reviewAlertAgent": "L’ha proposta il tuo agente. Leggi i passi, modificali se serve, poi approvala.",
+    "reviewAlertAgent": "L’ha proposta Bragnan. Leggi i passi, modificali se serve, poi approvala.",
     "reviewAlertImport": "Viene da un file. Controlla i passi e la provenienza prima di approvarla.",
     "approve": "Approva",
-    "approved": "Approvata: il tuo agente può usarla.",
+    "approved": "Approvata: Bragnan può usarla.",
     "reject": "Elimina",
     "unknownTools": "Cita strumenti che questa istanza non ha: {tools}. Quei passi non funzioneranno.",
     "newTitle": "Nuova skill",
@@ -2460,13 +2463,13 @@
       "name": "Nome",
       "nameHint": "minuscole-con-trattini, es. revisione-settimanale",
       "description": "Quando usarla",
-      "descriptionHint": "Una frase: il tuo agente la legge per decidere.",
+      "descriptionHint": "Una frase: Bragnan la legge per decidere.",
       "tools": "Strumenti usati",
       "toolsHint": "Facoltativo, es. list_tasks. I tuoi permessi restano validi.",
       "instructions": "Passi",
       "instructionsHint": "Markdown. Fino a 20.000 caratteri.",
       "active": "Attiva",
-      "activeHint": "Se disattivata, il tuo agente non la vede."
+      "activeHint": "Se disattivata, Bragnan non la vede."
     },
     "create": "Crea",
     "export": "Esporta SKILL.md",
@@ -2863,7 +2866,7 @@
     "next": "Avanti",
     "finish": "Fine",
     "later": "Più tardi",
-    "reopen": "Puoi riaprire questo assistente da Impostazioni, Agente.",
+    "reopen": "Puoi riaprire questo assistente da Impostazioni, Bragnan.",
     "open": "Avvia l'assistente di configurazione",
     "recommend": {
       "comfortable": {

@@ -29,7 +29,7 @@
     "paired": "Appairé. Utilisez le bouton Bragnan de la barre d'outils, ou un clic droit sur une page, pour la partager."
   },
   "share": {
-    "title": "Partager avec mon agent",
+    "title": "Partager avec Bragnan",
     "to": "Vers {name}",
     "what": "Que faut-il envoyer ?",
     "address": "Adresse et titre",

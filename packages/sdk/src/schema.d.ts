@@ -4460,7 +4460,6 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptInvitation: {
-            agent_name: string;
             display_name: string;
             locale: string;
             password: string;
@@ -4551,6 +4550,7 @@ export interface components {
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
+            code?: components["schemas"]["StepCode"] | null;
             /** Format: int64 */
             cost_micros: number;
             /** Format: date-time */
@@ -4598,7 +4598,6 @@ export interface components {
             halted: boolean;
             /** Format: uuid */
             id: string;
-            name: string;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -5070,8 +5069,6 @@ export interface components {
             signer?: string | null;
         };
         BootstrapRequest: {
-            /** @description The name the user gives to their personal agent. */
-            agent_name: string;
             display_name: string;
             email: string;
             locale?: string;
@@ -7623,6 +7620,14 @@ export interface components {
             /** @description Extra instruction for the running agent, read at its next step. */
             text: string;
         };
+        /** @description The program a step ran, shown in Activity. Text the model wrote: vault values never reach it. */
+        StepCode: {
+            /** @description `python`, `node` or `bash`. */
+            language: string;
+            source: string;
+            /** @description The source was cut (64 KiB at most are kept). */
+            truncated: boolean;
+        };
         /** @description A backend as administrators see it: never its credentials. */
         StorageBackend: {
             allow_private: boolean;
@@ -7942,7 +7947,6 @@ export interface components {
             valid_to?: string | null;
         };
         UpdateMeRequest: {
-            agent_name?: string | null;
             display_name?: string | null;
             locale?: string | null;
             onboarding_done?: boolean | null;

@@ -110,6 +110,13 @@ Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time 
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
 all).
 
+## In Activity
+
+Each program the assistant runs is kept with its step, so **Activity** shows the code next to
+what it printed: the first 64 KiB of it, marked as cut beyond that. **Make it an app** puts a
+request in the composer to turn the program into an app you keep in **Apps** and can run again.
+You read and send that request yourself; nothing is built until you do.
+
 ## Internet access
 
 By default programs have no network at all. To let the assistant fetch data or install pure
@@ -213,8 +220,20 @@ BRAGNAN_SANDBOX_APP_BUILDS=true
 
 ## Libraries
 
-The runtime image has only the Python and Node.js standard libraries. To offer more, build your
-own image from it and point the controller at it:
+The runtime image has only the Python and Node.js standard libraries. The **data image**
+(`bragnan-sandbox-data`, published beside it) adds Debian's Python packages for everyday data
+work: numpy, pandas, scipy, openpyxl and xlrd (spreadsheets), matplotlib (charts, saved as
+files), pypdf, python-docx, Pillow, lxml, BeautifulSoup, PyYAML, dateutil and tabulate. It is
+larger (about 740 MB instead of 230 MB) and otherwise the same: same entry point, same `nobody`
+user, no network unless you allow it. To use it, set this in `.env` and restart the controller:
+
+```sh
+BRAGNAN_SANDBOX_IMAGE=ghcr.io/OWNER/bragnan-sandbox-data:latest
+```
+
+The assistant is told these libraries may be there and falls back to the standard library when
+an import fails. To offer something else, build your own image from either one and point the
+controller at it:
 
 ```dockerfile
 FROM ghcr.io/OWNER/bragnan-sandbox-runtime:latest

@@ -49,7 +49,6 @@ export function RunResult({
   runId,
   question,
   files = [],
-  agentName,
   onPhase,
   speak = false,
 }: {
@@ -57,7 +56,6 @@ export function RunResult({
   question: string;
   /** Names of the attached files. */
   files?: string[];
-  agentName: string;
   onPhase: (terminal: boolean) => void;
   /** Read the answer aloud when the voice settings say so (VO-001). */
   speak?: boolean;
@@ -275,7 +273,7 @@ export function RunResult({
       )}
       {view.phase === "paused" && <p className="m-0 shrink-0 text-xs text-muted">{t("paused")}</p>}
       <div className="shrink-0">
-        <p className="m-0 mb-1.5 text-xs font-medium text-accent">{t("agent", { name: agentName })}</p>
+        <p className="m-0 mb-1.5 text-xs font-medium text-accent">{t("agent")}</p>
         {view.text ? (
           <p className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed" data-testid="agent-reply">
             {view.text}

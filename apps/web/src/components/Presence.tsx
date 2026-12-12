@@ -306,7 +306,6 @@ export function Presence() {
             runId={run.id}
             question={run.question}
             files={run.files}
-            agentName={me.data.agent?.name ?? "Bragnan"}
             onPhase={onPhase}
             speak={run.fresh}
           />

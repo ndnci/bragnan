@@ -38,7 +38,7 @@ does not report token counts, Bragnan estimates them and marks the call as estim
 
 ## Budgets
 
-A budget limits money, tokens or both, for the instance, a workspace, a person or an agent. It
+A budget limits money, tokens or both, for the instance, a workspace, a person or Bragnan. It
 covers a day, a week, a month or the whole history. Each budget has an alert threshold, and is
 either:
 - **hard**: calls that would exceed it are refused;
