@@ -63,8 +63,11 @@ allowed. Import from other password managers.
 
 To sign in on a site, the browser fills in a login saved for that site: the username, the
 password and the current two-step code, computed on your server. The model never sees them, and
-a page on another site cannot get them.
-([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md))
+a page on another site cannot get them. To sign up somewhere, Bragnan saves a new login with a
+password made on your server, tagged `created-by-bragnan` in the vault, and fills it in the same
+way.
+([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md),
+[ADR-0042](../architecture/adr/0042-new-logins-saved-by-the-assistant.md))
 
 ## Code sandbox and browser
 
