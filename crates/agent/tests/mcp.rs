@@ -332,6 +332,7 @@ async fn programs_run_over_stdio_in_the_sandbox() {
         command: &command,
         env: vars.clone(),
         network: false,
+        allow: None,
     };
     assert_eq!(
         client::check_stdio(target(None)).await.unwrap_err(),

@@ -1,8 +1,15 @@
 "use client";
 
-import { Badge, Switch } from "@mantine/core";
+import { Badge, Button, SegmentedControl, Switch, Textarea } from "@mantine/core";
+import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
-import { type SandboxFeatures, useSandboxSettings, useSetSandboxFeatures } from "@/lib/api";
+import { useState } from "react";
+import {
+  type SandboxFeatures,
+  useSandboxSettings,
+  useSetSandboxFeatures,
+  useSetSandboxSites,
+} from "@/lib/api";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Feature = keyof SandboxFeatures;
@@ -63,7 +70,83 @@ export function SandboxSettings() {
           );
         })}
         {!s.chosen && <p className="m-0 text-xs text-muted">{t("initial")}</p>}
+        {s.features.internet && (
+          <Sites
+            key={(s.sites ?? ["*all*"]).join("\n")}
+            sites={s.sites ?? null}
+            ceiling={controller?.sites ?? null}
+          />
+        )}
       </div>
     </Card>
+  );
+}
+
+/** The sites programs and the browser may reach, inside what the sandbox allows (ADR-0045). */
+function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] | null }) {
+  const t = useTranslations("settings.sandbox.sites");
+  const notify = useNotify();
+  const save = useSetSandboxSites();
+  const [only, setOnly] = useState(sites !== null);
+  const [text, setText] = useState((sites ?? []).join("\n"));
+  const [error, setError] = useState<string | null>(null);
+  const list = text
+    .split(/[\n,]/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+  const submit = () => {
+    setError(null);
+    save.mutate(only ? list : null, {
+      onSuccess: () => notify.saved(),
+      onError: (e) => {
+        const field = e instanceof ApiError ? e.fields.find((f) => f.field === "sites") : undefined;
+        if (field?.code === "too_many") setError(t("tooMany"));
+        else if (field) setError(t("invalid"));
+        else notify.error(e);
+      },
+    });
+  };
+  return (
+    <section className="flex flex-col gap-2 border-t border-line pt-3" aria-labelledby="sandbox-sites">
+      <h3 id="sandbox-sites" className="m-0 text-sm font-semibold text-ink">
+        {t("title")}
+      </h3>
+      <p className="m-0 text-xs text-muted">
+        {ceiling && ceiling.length > 0 ? t("ceiling", { sites: ceiling.join(", ") }) : t("help")}
+      </p>
+      <SegmentedControl
+        size="xs"
+        className="self-start"
+        value={only ? "only" : "all"}
+        onChange={(v) => setOnly(v === "only")}
+        data={[
+          { value: "all", label: t("all") },
+          { value: "only", label: t("only") },
+        ]}
+      />
+      {only && (
+        <Textarea
+          size="xs"
+          label={t("label")}
+          description={t("format")}
+          placeholder={"pypi.org\n*.github.com\nnas.lan:8080"}
+          autosize
+          minRows={3}
+          maxRows={10}
+          value={text}
+          error={error}
+          onChange={(e) => setText(e.currentTarget.value)}
+        />
+      )}
+      <Button
+        size="xs"
+        className="self-start"
+        loading={save.isPending}
+        disabled={only && list.length === 0}
+        onClick={submit}
+      >
+        {t("save")}
+      </Button>
+    </section>
   );
 }

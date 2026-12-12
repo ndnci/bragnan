@@ -253,6 +253,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox/sites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setSandboxSites"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage": {
         parameters: {
             query?: never;
@@ -7444,6 +7460,11 @@ export interface components {
             isolation: string;
             /** @description Runs can be given network: the controller allows some hosts. */
             network: boolean;
+            /**
+             * @description The sites runs with network may reach, as the controller allows them
+             *     (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow.
+             */
+            sites: string[];
         };
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
@@ -7466,6 +7487,19 @@ export interface components {
             controller?: components["schemas"]["SandboxCapabilities"] | null;
             /** @description The features on now. */
             features: components["schemas"]["SandboxFeatures"];
+            /**
+             * @description The sites programs and the browser may reach, inside what the controller allows; `None`:
+             *     everything the controller allows.
+             */
+            sites?: string[] | null;
+        };
+        /** @description The sites programs and the browser may reach (ADR-0045). */
+        SandboxSites: {
+            /**
+             * @description Host names, `*.domain`, `*`, or `host:port` for a service on the local network; at most
+             *     100. `null`: everything the sandbox's controller allows.
+             */
+            sites?: string[] | null;
         };
         SearchRequest: {
             /** Format: uuid */
@@ -8917,6 +8951,45 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["SandboxFeatures"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSandboxSites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SandboxSites"];
             };
         };
         responses: {

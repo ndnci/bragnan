@@ -152,6 +152,67 @@ pub async fn set(tx: &mut Tx, scope: Scope, f: Features) -> Result<Features, Err
     Ok(f)
 }
 
+/// The sites programs and the browser may reach, as an administrator chose them: `None` for
+/// everything the sandbox's controller allows. The controller never allows more than its own list.
+pub async fn sites(tx: &mut Tx) -> Result<Option<Vec<String>>, Error> {
+    let row: Option<(Option<Vec<String>>,)> = sqlx::query_as("SELECT sandbox_sites FROM instance_settings")
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(row.and_then(|(s,)| s))
+}
+
+/// [`sites`], in a transaction of its own: what a request that uses the network sends along.
+pub async fn read_sites(db: &Db, scope: Scope) -> Result<Option<Vec<String>>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let s = sites(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(s)
+}
+
+/// Sets the sites, written as the sandbox writes them: host names, `*.domain`, `*`, or
+/// `host:port` for a service on the local network. Instance administrators only. Audited.
+pub async fn set_sites(
+    tx: &mut Tx,
+    scope: Scope,
+    sites: Option<Vec<String>>,
+) -> Result<Option<Vec<String>>, Error> {
+    let sites = match sites {
+        None => None,
+        Some(list) => {
+            let list: Vec<String> = list
+                .iter()
+                .map(|s| s.trim().to_owned())
+                .filter(|s| !s.is_empty())
+                .collect();
+            let rules =
+                bragnan_net::proxy::Rules::from_sites(&list).map_err(|_| Error::field("sites", "invalid"))?;
+            Some(rules.sites())
+        }
+    };
+    sqlx::query("SELECT set_sandbox_sites($1)")
+        .bind(&sites)
+        .execute(&mut **tx)
+        .await
+        .map_err(|e| match e.as_database_error().and_then(|d| d.code()) {
+            Some(code) if code == "42501" => {
+                Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.")
+            }
+            Some(code) if code == "22023" => Error::field("sites", "too_many"),
+            _ => db_err(e),
+        })?;
+    let entry = AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some("instance"),
+        metadata: json!({ "sites": sites }),
+        ..AuditEntry::new("admin.sandbox.sites", "success")
+    };
+    audit(tx, entry).await?;
+    Ok(sites)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -141,6 +141,7 @@ fn request(args: &Value, network: bool) -> Result<RunRequest, ToolError> {
         files,
         timeout_secs,
         network,
+        allow: None,
     })
 }
 
@@ -217,7 +218,10 @@ impl Tool for RunCode {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let req = request(&args, self.online)?;
+            let mut req = request(&args, self.online)?;
+            if self.online {
+                req.allow = crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?;
+            }
             let language = req.language;
             let result = tokio::select! {
                 r = self.client.run(&req) => r,

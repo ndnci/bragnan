@@ -113,10 +113,14 @@ impl Shared {
             ));
         }
         drop(tx);
+        let allow = crate::sandbox_features::read_sites(&ctx.db, ctx.scope)
+            .await
+            .map_err(failed)?;
         let req = SessionRequest {
             command: Vec::new(),
             env: Default::default(),
             network: true,
+            allow,
             browser: true,
         };
         let opened = tokio::select! {

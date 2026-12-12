@@ -148,6 +148,12 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=pypi.org,files.pythonhosted.org,registry.npmjs.org
   DNS: Python (`urllib`, `pip`), Node.js (`fetch`, `npm`) and other tools that honour
   `HTTPS_PROXY` work; anything else has no route.
 - `*` lets a program send whatever it was given anywhere. Prefer a short list.
+- Administrators can narrow the list without touching the server: under **Internet access for
+  programs**, choose **Only these sites** and list them, one per line, in the same format. Each
+  request that uses the network sends that list, and the controller allows a destination only
+  when both lists do: the interface can never allow more than the controller. To manage the
+  sites only in the interface, set `BRAGNAN_SANDBOX_EGRESS_ALLOW=*` on the controller and list
+  the sites there (ADR-0045).
 
 With Docker Compose the controller runs in a container and nothing more is needed: run networks
 have no gateway, so a run cannot reach the host. If you run `bragnan-sandbox` directly on a host,

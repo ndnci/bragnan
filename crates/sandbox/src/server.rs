@@ -102,6 +102,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
             "isolation": c.settings.isolation(),
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
+            "sites": c.settings.egress.as_ref().map(|e| e.rules.sites()).unwrap_or_default(),
             "browser": c.settings.browser.is_some(),
             "builds": c.settings.builds.is_some(),
         })),
