@@ -36,8 +36,11 @@ S3-compatible service; an administrator can move the files from one store to the
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. Automations run a request
-on a schedule or when something happens, and each of their runs shows in Activity.
-([Automations](../operations/automations.md))
+on a schedule or when something happens, and each of their runs shows in Activity. On an
+automation's screen you can let it sign in to a site with a saved login without asking you each
+time; only there, and only you can give it.
+([Automations](../operations/automations.md),
+[ADR-0043](../architecture/adr/0043-automation-sign-ins.md))
 
 ## Mail
 

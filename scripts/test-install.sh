@@ -79,6 +79,9 @@ step "dry run changes nothing"
 check "dry run says what it would do" grep -q "would set: BRAGNAN_PUBLIC_URL=$url" "$log"
 check "no directory was created" test ! -e "$dir"
 check "no container was created" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
+"$installer" install "${common[@]}" --url "$url" --dry-run --sandbox >"$log" 2>&1
+check "with --sandbox it would run programs under gVisor" grep -q "would set: BRAGNAN_SANDBOX_RUNTIME=runsc" "$log"
+check "and pin the runtime image to the release" grep -q "would set: BRAGNAN_SANDBOX_IMAGE=.*bragnan-sandbox-runtime:$TAG" "$log"
 
 step "install"
 "$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" >"$log" 2>&1
