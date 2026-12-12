@@ -105,9 +105,9 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
 
 test("presence screen: sphere, status, composer, guide", async () => {
   await expect(page.getByRole("status").filter({ hasText: "Here when you need me" })).toBeVisible();
-  await expect(page.getByRole("textbox", { name: "Message your agent" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
   // The guide starts once the setup assistant closes and opens the orbital menu.
-  await expect(page.getByRole("dialog", { name: "Meet your agent" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Meet Bragnan" })).toBeVisible();
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Dismiss" }).click();
@@ -137,14 +137,14 @@ test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async ()
 });
 
 test("agent run: a message streams a reply from the offline test model", async () => {
-  await page.getByRole("textbox", { name: "Message your agent" }).fill("Plan my week");
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Plan my week");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const reply = page.getByTestId("agent-reply");
   await expect(reply).toContainText("Offline test model", { timeout: 30_000 });
   await expect(reply).toContainText("Plan my week");
   // The conversation layout keeps the reply on screen, above the composer.
   await expect(reply).toBeInViewport({ ratio: 1 });
-  const composer = page.getByRole("textbox", { name: "Message your agent" });
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
   // Poll: the stage animates into its conversation layout while the reply streams in.
   await expect
     .poll(async () => {
@@ -181,7 +181,7 @@ test("models: add a provider, test it and pick its model", async () => {
 test("tools: a sensitive action waits for approval, then runs; rules live in Permissions", async () => {
   const draft = await newTask("Old draft");
   await page
-    .getByRole("textbox", { name: "Message your agent" })
+    .getByRole("textbox", { name: "Message Bragnan" })
     .fill(`Delete the old draft [[tool:delete_task {"id":"${draft}"}]]`);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const card = page.getByTestId("approval-card");
@@ -219,7 +219,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await toolRow.getByText("Default", { exact: true }).click();
   await expect(toolRow).toContainText("Now: asks you first");
   // The kill switch.
-  const kill = page.getByRole("switch", { name: "Stop my agent" });
+  const kill = page.getByRole("switch", { name: "Stop Bragnan" });
   // Controlled by the server state: click, then wait for the answer.
   await kill.click({ force: true });
   await expect(kill).toBeChecked();
@@ -277,7 +277,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // A priced run shows its cost.
-  await page.getByRole("textbox", { name: "Message your agent" }).fill("How much does this cost?");
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("How much does this cost?");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByText(/bragnan-offline-echo · \d+ tokens · \$0\.\d{4}/)).toBeVisible({
     timeout: 30_000,
@@ -315,7 +315,7 @@ function totp(base32: string, offset = 0): string {
 }
 
 async function send(text: string) {
-  await page.getByRole("textbox", { name: "Message your agent" }).fill(text);
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
@@ -482,11 +482,11 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(opened).toBeVisible();
   await opened.getByRole("button", { name: "Close" }).click();
   await expect(opened).toHaveCount(0);
-  const proposals = dialog.getByRole("region", { name: "Proposed by your agent" });
+  const proposals = dialog.getByRole("region", { name: "Proposed by Bragnan" });
   await expect(proposals).toContainText("Renew the passport");
   await page.screenshot({ path: "e2e/.results/tasks-proposal.png" });
   await proposals.getByRole("button", { name: "Accept" }).click();
-  await expect(dialog.getByRole("region", { name: "Proposed by your agent" })).toHaveCount(0);
+  await expect(dialog.getByRole("region", { name: "Proposed by Bragnan" })).toHaveCount(0);
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Renew the passport");
 
   // Quick add, then the editor.
@@ -841,7 +841,7 @@ test("composer: attached files go to Files and the agent receives them", async (
     buffer: Buffer.from("Launch on Monday."),
   });
   await expect(page.getByRole("list", { name: "Attach files" })).toContainText("brief.txt");
-  await page.getByRole("textbox", { name: "Message your agent" }).fill("Summarize this");
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Summarize this");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByLabel("Attached files")).toContainText("brief.txt");
   const reply = page.getByTestId("agent-reply");
@@ -2448,7 +2448,7 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // Push to talk: the fake microphone is recorded, the server turns it into text.
-  const composer = page.getByRole("textbox", { name: "Message your agent" });
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
   await composer.fill("");
   await page.getByRole("button", { name: "Voice input" }).click();
   const stop = page.getByRole("button", { name: "Stop listening" });
@@ -2547,7 +2547,7 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // The run result replaced the greeting; the interface itself is now in French.
   await expect(page.getByRole("button", { name: "Paramètres" }).first()).toBeVisible();
-  await expect(page.getByRole("textbox", { name: "Écrire à votre agent" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Écrire à Bragnan" })).toBeVisible();
 });
 
 test("accessibility: no serious axe violations on the presence screen", async () => {

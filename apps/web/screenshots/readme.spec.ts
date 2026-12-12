@@ -44,7 +44,7 @@ async function shoot(name: string, open?: () => Promise<void>) {
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
     await page.reload();
-    await expect(page.getByRole("textbox", { name: "Message your agent" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
     if (open) await open();
     await page.mouse.move(0, 0);
     // Under reduced motion the sphere draws a few still frames and the panels open without
@@ -56,7 +56,7 @@ async function shoot(name: string, open?: () => Promise<void>) {
 }
 
 async function send(text: string) {
-  await page.getByRole("textbox", { name: "Message your agent" }).fill(text);
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByTestId("agent-reply")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
@@ -74,13 +74,12 @@ test("a fresh instance with fictional data", async () => {
   await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Alex Demo");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
-  await page.getByRole("textbox", { name: "Name your agent", exact: true }).fill("Nova");
   await page.getByRole("button", { name: "Create my instance" }).click();
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
   for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
   await wizard.getByRole("button", { name: "Finish" }).click();
-  const guide = page.getByRole("dialog", { name: "Meet your agent" });
+  const guide = page.getByRole("dialog", { name: "Meet Bragnan" });
   await expect(guide).toBeVisible();
   await guide.getByRole("button", { name: "Dismiss" }).click();
   await closeDialogs();
