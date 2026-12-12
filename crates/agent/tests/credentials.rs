@@ -5,6 +5,7 @@
 mod common;
 
 use bragnan_agent::runs::{self, Outcome, StartRun};
+use bragnan_agent::tools::browser::fill_value;
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Scope, sqlx};
@@ -261,4 +262,101 @@ async fn call_api_refuses_hand_made_credentials_and_plain_http() {
             "{args}"
         );
     }
+}
+
+/// A sign-in form gets the logins saved for its own site, filled in by browser_act only; the
+/// two-step code is computed on the server from the saved key (ADR-0041).
+#[tokio::test]
+async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let env = common::env();
+    let key = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+    let fields = json!({ "username": "ada", "password": "correct-horse-battery", "totp": key });
+    let fields = fields.to_string();
+    let url = "https://forge.test/login";
+    secret(&db, me, SecretKind::Login, "Forge", &fields, url).await;
+    secret(
+        &db,
+        me,
+        SecretKind::Login,
+        "Bank",
+        r#"{"username":"ada","password":"another-long-one"}"#,
+        "https://bank.test/",
+    )
+    .await;
+    let (run, _) = runs::start(
+        &db,
+        me,
+        StartRun {
+            text: "Sign in to the forge".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let registry = Registry::builtin();
+    let find = registry.get("find_credentials").expect("registered");
+    let ctx = || ToolCtx {
+        db: db.clone(),
+        scope: me,
+        run_id: run.id,
+        step_id: Uuid::now_v7(),
+        idempotency_key: format!("{}:c1", run.id),
+        cancel: CancellationToken::new(),
+        embedder: None,
+        envelope: env.clone(),
+    };
+    let handle_in = |content: &str| {
+        content
+            .split_whitespace()
+            .find(|w| w.starts_with("vh_"))
+            .map(str::to_owned)
+    };
+
+    let args = json!({ "site": "forge.test", "for": "browser" });
+    let out = find.call(ctx(), args).await.unwrap();
+    assert!(out.content.contains("Forge"), "{}", out.content);
+    assert!(out.content.contains("browser_act"), "{}", out.content);
+    assert!(!out.content.contains("Bank"), "{}", out.content);
+    assert!(!out.content.contains("correct-horse"));
+    let forge = handle_in(&out.content).expect("a handle");
+
+    // A page on another site cannot get the forge's login by naming it.
+    let args = json!({ "site": "evil.test", "query": "Forge", "for": "browser" });
+    let other = find.call(ctx(), args).await.unwrap();
+    assert_eq!(handle_in(&other.content), None, "{}", other.content);
+
+    let mut tx = db.scoped(me).await.unwrap();
+    for (tool, host) in [("call_api", "forge.test"), ("browser_act", "evil.test")] {
+        assert!(
+            broker::resolve(&mut tx, &env, me, &forge, run.id, tool, host)
+                .await
+                .is_err(),
+            "{tool} {host}"
+        );
+    }
+    let act = "browser_act";
+    let item = broker::resolve(&mut tx, &env, me, &forge, run.id, act, "www.forge.test")
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(fill_value(&item, "username").unwrap().as_str(), "ada");
+    let password = fill_value(&item, "password").unwrap();
+    assert_eq!(password.as_str(), "correct-horse-battery");
+    let code = fill_value(&item, "totp").unwrap();
+    assert_eq!(code.len(), 6);
+    assert!(code.chars().all(|c| c.is_ascii_digit()));
+    assert!(matches!(fill_value(&item, "notes"), Err(ToolError::Invalid(_))));
+
+    // A login without a two-step key says so instead of filling anything.
+    let args = json!({ "site": "bank.test", "for": "browser" });
+    let bank = find.call(ctx(), args).await.unwrap();
+    let bank = handle_in(&bank.content).expect("a handle");
+    let mut tx = db.scoped(me).await.unwrap();
+    let item = broker::resolve(&mut tx, &env, me, &bank, run.id, act, "bank.test")
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert!(matches!(fill_value(&item, "totp"), Err(ToolError::Invalid(_))));
 }

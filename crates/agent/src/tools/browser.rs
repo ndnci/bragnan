@@ -27,7 +27,10 @@ use bragnan_files::{Limits, Stores, Upload};
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::{SandboxClient, SandboxSession};
 use bragnan_sandbox::session::SessionRequest;
+use bragnan_vault::broker::{self, Resolved};
+use bragnan_vault::totp::Totp;
 use serde_json::{Value, json};
+use zeroize::Zeroizing;
 
 use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
@@ -132,6 +135,38 @@ impl Shared {
             .map_err(failed)?;
         tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
         Ok(session)
+    }
+
+    /// The value of a saved login's field for the page open now, and that page's site, which the
+    /// driver checks again right before filling (ADR-0041). The handle only works in this run, for
+    /// `browser_act`, on the site it was given for.
+    async fn secret(
+        &self,
+        ctx: &ToolCtx,
+        secret: &Value,
+    ) -> Result<(Zeroizing<String>, String), ToolError> {
+        let tabs = self.call(ctx, "tabs", json!({})).await?;
+        let current = tabs["current"].as_u64();
+        let url = tabs["tabs"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|t| t["index"].as_u64() == current)
+            .and_then(|t| t["url"].as_str())
+            .unwrap_or_default();
+        let host = url::Url::parse(url)
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
+            .ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
+        let handle = secret["handle"].as_str().unwrap_or_default();
+        let env = &ctx.envelope;
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        let item = broker::resolve(&mut tx, env, ctx.scope, handle, ctx.run_id, ACT, &host)
+            .await
+            .map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        let value = fill_value(&item, secret["field"].as_str().unwrap_or_default())?;
+        Ok((value, host))
     }
 
     /// Forgets a browser that is gone.
@@ -415,9 +450,11 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          (optionally `submit` with Enter), `select` an option by its label, `press` a key such as \
          Enter or Tab, or go `back`. Name the element by `role` and `name` as browser_read shows \
          them (for example role button, name \"Sign in\"), or by visible `text`; when several match, \
-         give `nth` (from 0). Never type passwords, card numbers or other secrets: they would stay \
-         in the request's history; ask the person to do that part. Read the page again to see the \
-         result.",
+         give `nth` (from 0). To sign in, never type a password or a code yourself: `type` with \
+         `secret` in place of `value`, a handle from find_credentials (for the browser) and the \
+         field (`username`, `password`, or `totp` for the current two-step code); it is filled in on \
+         that site only and you never see it. Never type card numbers or other secrets: ask the \
+         person to do that part. Read the page again to see the result.",
         json!({
             "type": "object",
             "properties": {
@@ -429,7 +466,16 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "nth": { "type": "integer", "minimum": 0, "maximum": 100 },
                 "value": { "type": "string", "maxLength": 10000 },
                 "submit": { "type": "boolean" },
-                "key": { "type": "string", "maxLength": 40 }
+                "key": { "type": "string", "maxLength": 40 },
+                "secret": {
+                    "type": "object",
+                    "properties": {
+                        "handle": { "type": "string", "maxLength": 100 },
+                        "field": { "type": "string", "enum": ["username", "password", "totp"] }
+                    },
+                    "required": ["handle", "field"],
+                    "additionalProperties": false
+                }
             },
             "required": ["action"],
             "additionalProperties": false
@@ -516,6 +562,24 @@ static HANDOVER_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
 });
 
 /// The driver command and its parameters for a `browser_act` call.
+/// The value of a saved login's field to fill in a page: `username`, `password`, or `totp`, the
+/// current two-step code, computed on the server from the item's key (ADR-0041).
+pub fn fill_value(item: &Resolved, field: &str) -> Result<Zeroizing<String>, ToolError> {
+    let missing = || ToolError::Invalid(format!("This saved item has no {field}."));
+    match field {
+        "username" | "password" => {
+            let value = item.field(field).ok_or_else(missing)?;
+            Ok(Zeroizing::new(value.to_owned()))
+        }
+        "totp" => {
+            let key = item.field("totp").ok_or_else(missing)?;
+            let totp = Totp::parse(key).map_err(|_| missing())?;
+            Ok(Zeroizing::new(totp.now().0))
+        }
+        _ => Err(ToolError::Invalid("field is username, password or totp.".into())),
+    }
+}
+
 fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
     let mut target = serde_json::Map::new();
@@ -650,7 +714,23 @@ impl Tool for BrowserTool {
                     ))
                 }
                 Kind::Act => {
-                    let (method, params, said) = act(&args)?;
+                    let (method, params, said) = match args.get("secret") {
+                        None => act(&args)?,
+                        Some(secret) => {
+                            if args["action"].as_str() != Some("type") || args.get("value").is_some() {
+                                return Err(ToolError::Invalid(
+                                    "A secret is only for type, in place of the value.".into(),
+                                ));
+                            }
+                            let field = secret["field"].as_str().unwrap_or_default().to_owned();
+                            let (value, site) = s.secret(&ctx, secret).await?;
+                            let mut filled = args.clone();
+                            filled["value"] = json!(value.as_str());
+                            let (method, mut params, _) = act(&filled)?;
+                            params["host"] = json!(site);
+                            (method, params, format!("Filled in the saved {field}"))
+                        }
+                    };
                     let r = s.call(&ctx, method, params).await?;
                     Ok(ToolOutput {
                         content: format!("{said}. Now on {}. Read the page to see the result.", place(&r)),
