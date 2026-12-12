@@ -2168,7 +2168,7 @@
       "code_sandbox": {
         "title": "Sandbox de código",
         "ok": "El código se ejecuta en una sandbox gVisor, sin red.",
-        "container": "El código se ejecuta en un contenedor bloqueado sin gVisor. Instale gVisor (runsc) en el host de la sandbox para un aislamiento más fuerte.",
+        "container": "El código se ejecuta en contenedores estándar sin gVisor, porque BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Comparten el kernel del host: instale gVisor (install.sh install --sandbox) y quite esa línea.",
         "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
         "unreachable": "El controlador de la sandbox no responde en su dirección. No se puede ejecutar código hasta que responda.",
         "off": "No hay ninguna sandbox de código configurada; el asistente no puede ejecutar código. Defina BRAGNAN_SANDBOX_URL para activarla.",
