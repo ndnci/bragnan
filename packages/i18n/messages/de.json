@@ -1898,6 +1898,31 @@
           "token": "Ein Connect-Token ist erforderlich."
         }
       }
+    },
+    "sources": {
+      "open": "Passwortmanager",
+      "title": "Verbundene Passwortmanager",
+      "help": "Bragnan listet die Einträge eines verbundenen Passwortmanagers und liest einen Wert erst, wenn er gebraucht wird. Werte werden hier nie gespeichert: Ändere sie im Passwortmanager.",
+      "empty": "Kein Passwortmanager ist verbunden.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
+      "synced": "Synchronisiert {when}",
+      "neverSynced": "Noch nicht synchronisiert",
+      "failed": "Die letzte Synchronisierung ist fehlgeschlagen.",
+      "sync": "Jetzt synchronisieren",
+      "syncDone": "Synchronisiert.",
+      "disconnect": "Trennen",
+      "confirmDisconnect": "{name} trennen? Die Einträge verlassen Bragnan; im Passwortmanager ändert sich nichts.",
+      "connectTitle": "1Password verbinden",
+      "advice": "Lege in 1Password einen Tresor für Bragnan an, nur mit dem, was es braucht, und ein Connect-Token, das nur diesen Tresor liest. Das Token wird verschlüsselt gespeichert.",
+      "name": "Name",
+      "findVaults": "Tresore suchen",
+      "noVaults": "Dieses Token liest keinen Tresor.",
+      "pickVaults": "Tresore, die Bragnan liest",
+      "connect": "Verbinden",
+      "connected": "Passwortmanager verbunden.",
+      "from": "aus {name}",
+      "readOnly": "Dieser Eintrag stammt aus einem Passwortmanager: Ändere ihn dort."
     }
   },
   "security": {

@@ -14018,6 +14018,206 @@
         }
       }
     },
+    "/api/v1/vault/sources": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listVaultSources",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultSource"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Connects a password manager: checks that the token reads the chosen vaults, saves it, and\nlists their items.",
+        "operationId": "connectVaultSource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectVaultSource"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultSource"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/vaults": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The vaults a token can read, to choose the ones Bragnan reads.",
+        "operationId": "listVaultSourceVaults",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultSourceAccess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultSourceVault"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/{id}": {
+      "delete": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Disconnects a password manager: its token and the items listed from it are removed from\nBragnan; nothing changes in the password manager.",
+        "operationId": "disconnectVaultSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/{id}/sync": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Lists the password manager's items again (Bragnan also does every hour).",
+        "operationId": "syncVaultSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultSource"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/voice/local": {
       "get": {
         "tags": [
@@ -17338,6 +17538,40 @@
             "description": "Where to keep it (the personal workspace by default)."
           }
         }
+      },
+      "ConnectVaultSource": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VaultSourceAccess"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "vault_ids"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "vault_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The vaults to read (from `vault/sources/vaults`): one made for Bragnan, ideally."
+              },
+              "workspace_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Defaults to the personal workspace."
+              }
+            }
+          }
+        ]
       },
       "Context": {
         "type": "object",
@@ -26489,6 +26723,20 @@
             "format": "int64",
             "description": "How many people the caller shared it with."
           },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Read from a connected password manager (ADR-0048): listed and used here, changed there."
+          },
+          "source_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "tags": {
             "type": "array",
             "items": {
@@ -26681,6 +26929,97 @@
           "user_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "VaultSource": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "url",
+          "vault_ids",
+          "items",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last sync failed: `unreachable`, `unauthorized`, `not_allowed`, `too_many`..."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Items listed from it at the last sync."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`1password_connect`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string"
+          },
+          "vault_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The password manager's vaults Bragnan reads."
+          }
+        }
+      },
+      "VaultSourceAccess": {
+        "type": "object",
+        "description": "How to reach a 1Password Connect server. The token is wiped after the request.",
+        "required": [
+          "url",
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "A Connect token that reads only the vaults meant for Bragnan."
+          },
+          "url": {
+            "type": "string",
+            "description": "Base address of the Connect server, e.g. `https://connect.example.org`."
+          }
+        }
+      },
+      "VaultSourceVault": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

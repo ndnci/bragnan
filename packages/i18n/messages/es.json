@@ -1898,6 +1898,31 @@
           "token": "Se necesita un token de Connect."
         }
       }
+    },
+    "sources": {
+      "open": "Gestores de contraseñas",
+      "title": "Gestores de contraseñas conectados",
+      "help": "Bragnan lista los elementos de un gestor conectado y solo lee un valor cuando lo usa. Los valores nunca se guardan aquí: cámbialos en el gestor.",
+      "empty": "No hay ningún gestor de contraseñas conectado.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# elemento} other {# elementos}}",
+      "synced": "Sincronizado {when}",
+      "neverSynced": "Aún no sincronizado",
+      "failed": "La última sincronización falló.",
+      "sync": "Sincronizar ahora",
+      "syncDone": "Sincronizado.",
+      "disconnect": "Desconectar",
+      "confirmDisconnect": "¿Desconectar {name}? Sus elementos salen de Bragnan; nada cambia en el gestor.",
+      "connectTitle": "Conectar 1Password",
+      "advice": "Crea en 1Password una bóveda para Bragnan con solo lo que necesita, y un token de Connect que solo lea esa bóveda. El token se guarda cifrado.",
+      "name": "Nombre",
+      "findVaults": "Buscar bóvedas",
+      "noVaults": "Este token no lee ninguna bóveda.",
+      "pickVaults": "Bóvedas que lee Bragnan",
+      "connect": "Conectar",
+      "connected": "Gestor de contraseñas conectado.",
+      "from": "de {name}",
+      "readOnly": "Este elemento viene de un gestor de contraseñas: cámbialo allí."
     }
   },
   "security": {

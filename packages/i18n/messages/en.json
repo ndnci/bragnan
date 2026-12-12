@@ -1898,6 +1898,31 @@
           "token": "A Connect token is required."
         }
       }
+    },
+    "sources": {
+      "open": "Password managers",
+      "title": "Connected password managers",
+      "help": "Bragnan lists the items of a connected password manager and reads a value only when it is used. Values are never stored here; change them in the password manager.",
+      "empty": "No password manager is connected.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "synced": "Synced {when}",
+      "neverSynced": "Not synced yet",
+      "failed": "The last sync failed.",
+      "sync": "Sync now",
+      "syncDone": "Synced.",
+      "disconnect": "Disconnect",
+      "confirmDisconnect": "Disconnect {name}? Its items leave Bragnan; nothing changes in the password manager.",
+      "connectTitle": "Connect 1Password",
+      "advice": "Create a vault for Bragnan in 1Password with only what it needs, and a Connect token that reads only that vault. The token is kept encrypted.",
+      "name": "Name",
+      "findVaults": "Find vaults",
+      "noVaults": "This token reads no vault.",
+      "pickVaults": "Vaults Bragnan reads",
+      "connect": "Connect",
+      "connected": "Password manager connected.",
+      "from": "from {name}",
+      "readOnly": "This item comes from a password manager: change it there."
     }
   },
   "security": {
