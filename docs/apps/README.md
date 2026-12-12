@@ -11,6 +11,7 @@ Design and security model: [ADR-0018](../architecture/adr/0018-apps.md).
 | ---------------------------- | ------------------------------------------------------------- |
 | This guide                   | Your first app, testing, packaging, signing, installing       |
 | [JavaScript](javascript.md)  | Apps written in JavaScript: no build, same sandbox            |
+| [Python](python.md)          | Apps written in Python, when the instance has them on         |
 | [Manifest](manifest.md)      | Every field of `manifest.json` and the limits                 |
 | [Host ABI](abi.md)           | The WebAssembly interface, for languages other than Rust      |
 | [Interfaces](interfaces.md)  | Pages shown inside Bragnan and the `bragnan-app.js` bridge    |

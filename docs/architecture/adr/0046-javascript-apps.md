@@ -87,7 +87,7 @@ Top-level code that calls the host fails the check. Host calls belong in tools.
   waits for its compilation (about 3 s).
 - Rust apps work as before; the build image is only needed for them.
 - **Next** (separate changes):
-  - Python is a runtime the administrator downloads when they turn it on;
+  - Python is a runtime the administrator downloads when they turn it on (done: ADR-0049);
   - a ready-made snapshot of the engine could take the start time down further.
 
 ## Addendum: the assistant writes JavaScript apps

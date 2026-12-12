@@ -305,9 +305,14 @@ impl Manifest {
         format!("app_{}_{tool}", self.short_name())
     }
 
-    /// Whether the app runs code: a WebAssembly module or a JavaScript script.
+    /// Whether the app runs code: a WebAssembly module or a script.
     pub fn has_code(&self) -> bool {
         self.module.is_some() || self.script.is_some()
+    }
+
+    /// Whether the app is written in Python (ADR-0049): its script is a `.py` file.
+    pub fn is_python(&self) -> bool {
+        self.script.as_deref().is_some_and(|s| s.ends_with(".py"))
     }
 
     /// Every path the manifest points at, which the package must contain.
@@ -378,9 +383,9 @@ impl Manifest {
             return Err(bad("\"module\" must be a .wasm file"));
         }
         if let Some(s) = &self.script
-            && !s.ends_with(".js")
+            && !(s.ends_with(".js") || s.ends_with(".py"))
         {
-            return Err(bad("\"script\" must be a .js file"));
+            return Err(bad("\"script\" must be a .js or a .py file"));
         }
         if self.module.is_some() && self.script.is_some() {
             return Err(bad("an app has a \"module\" or a \"script\", not both"));
@@ -654,7 +659,7 @@ pub(crate) mod tests {
                 v.as_object_mut().unwrap().remove("module");
                 v["script"] = json!("app.ts");
             },
-            ".js file",
+            ".js or a .py file",
         );
         rejects(
             |v| {

@@ -58,7 +58,8 @@ impl AppState {
         }
         let rt = Arc::new(
             bragnan_apps::runtime::Runtime::new()
-                .map_err(|e| bragnan_core::Error::new(bragnan_core::ErrorKind::Internal, e.to_string()))?,
+                .map_err(|e| bragnan_core::Error::new(bragnan_core::ErrorKind::Internal, e.to_string()))?
+                .with_apps_dir(self.cfg.apps.data_dir.clone()),
         );
         *slot = Some(rt.clone());
         Ok(rt)

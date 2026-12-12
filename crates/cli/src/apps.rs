@@ -23,6 +23,9 @@ pub enum AppAction {
         /// Also apply the rules for publishing to a registry (screenshots, links)
         #[arg(long)]
         publish: bool,
+        /// The Python runtime, to check a Python app (scripts/python-runtime.sh builds it)
+        #[arg(long)]
+        python_runtime: Option<PathBuf>,
     },
     /// Build a package from an app folder, signed when a key is given
     Package {
@@ -34,6 +37,9 @@ pub enum AppAction {
         /// Publisher private key from `bragnan app keygen`
         #[arg(long)]
         key: Option<PathBuf>,
+        /// The Python runtime, to check a Python app (scripts/python-runtime.sh builds it)
+        #[arg(long)]
+        python_runtime: Option<PathBuf>,
     },
     /// Add a package to this instance's catalogue (people can then install it)
     Add {
@@ -119,6 +125,16 @@ fn describe(pkg: &package::Package) {
     }
 }
 
+/// The app sandbox, with the Python runtime from this file when one is given (ADR-0049).
+fn runtime(python: Option<&Path>) -> anyhow::Result<Runtime> {
+    let rt = Runtime::new()?;
+    if let Some(p) = python {
+        let wasm = std::fs::read(p).with_context(|| format!("cannot read {}", p.display()))?;
+        rt.set_python(&wasm)?;
+    }
+    Ok(rt)
+}
+
 fn load(path: &Path) -> anyhow::Result<package::Package> {
     if path.is_dir() {
         Ok(package::build(path, None)?.1)
@@ -145,21 +161,30 @@ pub async fn run(
             println!("Private key written to {} (keep it secret).", out.display());
             println!("Public key, for BRAGNAN_APP_PUBLISHER_KEYS:\n{public}");
         }
-        AppAction::Validate { path, publish } => {
+        AppAction::Validate {
+            path,
+            publish,
+            python_runtime,
+        } => {
             let pkg = load(&path)?;
-            Runtime::new()?.verify(&pkg).await?;
+            runtime(python_runtime.as_deref())?.verify(&pkg).await?;
             if publish {
                 pkg.manifest.check_publishable()?;
             }
             describe(&pkg);
             println!("OK");
         }
-        AppAction::Package { dir, out, key } => {
+        AppAction::Package {
+            dir,
+            out,
+            key,
+            python_runtime,
+        } => {
             let key = key
                 .map(|k| std::fs::read_to_string(&k).with_context(|| format!("cannot read {}", k.display())))
                 .transpose()?;
             let (bytes, pkg) = package::build(&dir, key.as_deref())?;
-            Runtime::new()?.verify(&pkg).await?;
+            runtime(python_runtime.as_deref())?.verify(&pkg).await?;
             std::fs::write(&out, &bytes).with_context(|| format!("cannot write {}", out.display()))?;
             describe(&pkg);
             println!("Written to {} ({} bytes)", out.display(), bytes.len());
@@ -175,7 +200,7 @@ pub async fn run(
             let p = catalog::add_package(
                 &db,
                 scope,
-                &Runtime::new()?,
+                &Runtime::new()?.with_apps_dir(cfg.apps.data_dir.clone()),
                 &trust,
                 &bytes,
                 catalog::Source::Upload,

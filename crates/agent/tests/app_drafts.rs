@@ -99,3 +99,25 @@ async fn a_rust_draft_is_refused_where_rust_apps_are_not_built() {
     assert_eq!(e.kind, ErrorKind::Unavailable);
     assert!(e.message.contains("JavaScript"), "{}", e.message);
 }
+
+#[tokio::test]
+async fn a_python_draft_is_refused_while_python_apps_are_off() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let manifest = MANIFEST.replace("\"script\": \"app.js\"", "\"script\": \"app.py\"");
+    let mut change = files(TESTS);
+    change.remove("app.js");
+    change.insert("manifest.json".into(), Some(manifest));
+    change.insert("app.py".into(), Some("import bragnan\n".into()));
+    let d = drafts::write(&db, ada, None, change).await.unwrap();
+
+    let e = app_build::build(&db, ada, &builder(), d.id, &CancellationToken::new())
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Unavailable);
+    assert!(
+        e.message.contains("Python apps are not turned on"),
+        "{}",
+        e.message
+    );
+}

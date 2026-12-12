@@ -3,12 +3,15 @@
 # sandbox controller (`bragnan-sandbox`, ADR-0025).
 #   docker build -f deploy/docker/server.Dockerfile -t bragnan-server .
 # Local embeddings (ONNX Runtime loaded at run time): --build-arg FEATURES=local-embeddings
+# Where this version's release is, so the server can download the Python app runtime from it
+# (ADR-0049): --build-arg BRAGNAN_REPOSITORY_URL=https://github.com/OWNER/NAME
 
 ARG RUST_IMAGE=rust:1.100.1-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 
 FROM ${RUST_IMAGE} AS build
 ARG FEATURES=""
+ARG BRAGNAN_REPOSITORY_URL=""
 WORKDIR /src
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \

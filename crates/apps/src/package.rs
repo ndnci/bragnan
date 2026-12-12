@@ -29,8 +29,8 @@ const MANIFEST: &str = "manifest.json";
 
 /// File types a package may carry: what the host can serve or run, nothing executable natively.
 const ALLOWED_EXTENSIONS: &[&str] = &[
-    "json", "wasm", "html", "js", "mjs", "css", "svg", "png", "jpg", "jpeg", "webp", "sql", "md", "txt",
-    "woff2",
+    "json", "wasm", "html", "js", "mjs", "py", "css", "svg", "png", "jpg", "jpeg", "webp", "sql", "md",
+    "txt", "woff2",
 ];
 const ALLOWED_NAMES: &[&str] = &["LICENSE", "NOTICE"];
 

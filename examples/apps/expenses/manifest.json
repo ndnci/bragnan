@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "org.bragnan.examples.expenses",
+  "version": "1.0.0",
+  "api": "^1",
+  "name": {
+    "en": "Expenses",
+    "fr": "Dépenses",
+    "de": "Ausgaben",
+    "es": "Gastos",
+    "it": "Spese"
+  },
+  "description": {
+    "en": "Keeps your expenses and adds them up by month and category. Written in Python, so it needs no build.",
+    "fr": "Garde vos dépenses et les additionne par mois et par catégorie. Écrite en Python, elle n'a pas besoin de compilation."
+  },
+  "author": {
+    "name": "Bragnan examples"
+  },
+  "license": "Apache-2.0",
+  "icon": "icon.svg",
+  "permissions": {
+    "storage": {
+      "max_mb": 2
+    }
+  },
+  "limits": {
+    "memory_mb": 128,
+    "timeout_ms": 10000,
+    "fuel": 20000000000
+  },
+  "script": "app.py",
+  "tools": [
+    {
+      "name": "add_expense",
+      "title": {
+        "en": "Add an expense",
+        "fr": "Ajouter une dépense"
+      },
+      "description": "Records an expense: its amount, category (e.g. groceries, transport) and an optional note and date (today by default).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "e.g. \"12.50\""
+          },
+          "category": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD; today when absent"
+          }
+        },
+        "required": ["amount", "category"],
+        "additionalProperties": false
+      },
+      "effect": "write"
+    },
+    {
+      "name": "list_expenses",
+      "title": {
+        "en": "List expenses",
+        "fr": "Lister les dépenses"
+      },
+      "description": "Lists the expenses of a month (this month by default).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "YYYY-MM"
+          }
+        },
+        "additionalProperties": false
+      },
+      "effect": "read"
+    },
+    {
+      "name": "month_summary",
+      "title": {
+        "en": "Month summary",
+        "fr": "Bilan du mois"
+      },
+      "description": "Adds up a month's expenses (this month by default), in total and by category, largest first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "YYYY-MM"
+          }
+        },
+        "additionalProperties": false
+      },
+      "effect": "read"
+    }
+  ],
+  "migrations": ["migrations/0001_expenses.sql"]
+}

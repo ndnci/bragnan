@@ -2495,6 +2495,17 @@
       "drafts": "Bozze",
       "skills": "Skill",
       "publish": "Pubblica"
+    },
+    "python": {
+      "title": "App Python",
+      "intro": "Le app possono essere scritte in Python oltre che in JavaScript. Il loro motore (circa 21 MB) viene scaricato dalla release di questa versione quando le attivi, verificato ed eliminato quando le disattivi.",
+      "label": "Consenti app scritte in Python",
+      "hint": "Ogni chiamata di un'app Python avvia un interprete: un po' più lenta che in JavaScript. L'assistente scrive app Python solo quando qualcuno lo chiede.",
+      "ready": "Pronto",
+      "downloading": "Download in corso…",
+      "failed": "Non disponibile",
+      "failedWhy": "Non è stato possibile scaricare il motore.",
+      "byHand": "Puoi mettere tu {file}, dalla release di questa versione, nella cartella runtimes della cartella delle app: viene verificato allo stesso modo."
     }
   },
   "skills": {

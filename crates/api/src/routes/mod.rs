@@ -23,6 +23,7 @@ pub mod oidc;
 pub mod pairing;
 pub mod passkeys;
 pub mod providers;
+pub mod python_apps;
 pub mod registry;
 pub mod runs;
 pub mod sandbox;

@@ -2495,6 +2495,17 @@
       "drafts": "Entwürfe",
       "skills": "Skills",
       "publish": "Veröffentlichen"
+    },
+    "python": {
+      "title": "Python-Apps",
+      "intro": "Apps können außer in JavaScript auch in Python geschrieben werden. Ihre Laufzeit (etwa 21 MB) wird beim Einschalten aus dem Release dieser Version heruntergeladen, geprüft und beim Ausschalten gelöscht.",
+      "label": "In Python geschriebene Apps erlauben",
+      "hint": "Jeder Aufruf einer Python-App startet einen Interpreter: etwas langsamer als JavaScript. Der Assistent schreibt Python-Apps nur, wenn jemand danach fragt.",
+      "ready": "Bereit",
+      "downloading": "Wird heruntergeladen…",
+      "failed": "Nicht verfügbar",
+      "failedWhy": "Die Laufzeit konnte nicht geladen werden.",
+      "byHand": "Du kannst {file} aus dem Release dieser Version selbst in den Ordner runtimes des App-Ordners legen: Die Datei wird genauso geprüft."
     }
   },
   "skills": {

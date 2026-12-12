@@ -2495,6 +2495,17 @@
       "drafts": "Drafts",
       "skills": "Skills",
       "publish": "Publish"
+    },
+    "python": {
+      "title": "Python apps",
+      "intro": "Apps can be written in Python as well as JavaScript. Their runtime (about 21 MB) is downloaded from this version's release when you turn them on, checked, and deleted when you turn them off.",
+      "label": "Allow apps written in Python",
+      "hint": "Each call of a Python app starts an interpreter: a little slower than JavaScript. The assistant only writes Python apps when someone asks for one.",
+      "ready": "Ready",
+      "downloading": "Downloading…",
+      "failed": "Not available",
+      "failedWhy": "The runtime could not be fetched.",
+      "byHand": "You can put {file} from this version's release in the apps folder's runtimes folder yourself: it is checked the same way."
     }
   },
   "skills": {
