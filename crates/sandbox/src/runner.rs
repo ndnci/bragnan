@@ -46,6 +46,8 @@ pub struct Settings {
 #[derive(Debug, Clone)]
 pub struct Builds {
     pub image: String,
+    /// Whether the image is on this host: it is pulled when app builds are turned on.
+    pub on_demand: std::sync::Arc<crate::images::OnDemandImage>,
     pub memory_bytes: i64,
     pub nano_cpus: i64,
     pub work_bytes: i64,
@@ -325,8 +327,18 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
     let input = archive::input(req, timeout)?;
     let name = format!("bragnan-sbx-{}", uuid::Uuid::now_v7().simple());
     let build = req.language == crate::Language::App;
-    if build && s.builds.is_none() {
-        return Err(RunError::Invalid("This sandbox does not build apps.".into()));
+    if build {
+        match &s.builds {
+            None => return Err(RunError::Invalid("This sandbox does not build apps.".into())),
+            Some(b) if !b.on_demand.ready() => {
+                return Err(RunError::Invalid(
+                    "The app build image is not on this server yet: it is downloaded when an \
+                     administrator turns on apps in Rust, which takes a few minutes."
+                        .into(),
+                ));
+            }
+            Some(_) => {}
+        }
     }
     if build && req.network {
         return Err(RunError::Invalid("App builds never have network access.".into()));
@@ -668,6 +680,10 @@ mod tests {
         let with_builds = Settings {
             builds: Some(Builds {
                 image: "build:test".into(),
+                on_demand: std::sync::Arc::new(crate::images::OnDemandImage::with_state(
+                    "build:test".into(),
+                    crate::images::ImageState::Ready,
+                )),
                 memory_bytes: 2048 << 20,
                 nano_cpus: 2_000_000_000,
                 work_bytes: 1024 << 20,

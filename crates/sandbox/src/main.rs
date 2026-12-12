@@ -23,7 +23,8 @@
 //! - `BRAGNAN_SANDBOX_BROWSER_IMAGE`: the browser image (ADR-0028); browser sessions are offered
 //!   only when it is set. `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` (1536).
 //! - `BRAGNAN_SANDBOX_BUILD_IMAGE`: the app build image (ADR-0032); app builds are offered only
-//!   when it is set. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` (2048), `BRAGNAN_SANDBOX_BUILD_CPUS` (2),
+//!   when it is set. It is pulled when an administrator turns apps in Rust on and removed when
+//!   they turn them off (`PUT /v1/images/build`, ADR-0045), not when the controller starts. `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` (2048), `BRAGNAN_SANDBOX_BUILD_CPUS` (2),
 //!   `BRAGNAN_SANDBOX_BUILD_WORK_MB` (1024).
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
 //!
@@ -156,18 +157,18 @@ async fn start() -> Result<(), String> {
             if !valid_image(&image) {
                 return Err("BRAGNAN_SANDBOX_BUILD_IMAGE is not a valid image reference".into());
             }
-            if !docker.image_exists(&image).await.map_err(|e| e.to_string())? {
-                tracing::info!(%image, "pulling the app build image");
-                docker
-                    .pull(&image)
-                    .await
-                    .map_err(|e| format!("pulling {image}: {e}"))?;
-            }
+            // Large, and needed only for apps in Rust: pulled when an administrator turns them
+            // on, not here (ADR-0045).
+            let on_demand = bragnan_sandbox::images::OnDemandImage::new(&docker, image.clone())
+                .await
+                .map_err(|e| e.to_string())?;
+            tracing::info!(%image, state = ?on_demand.status().state, "app build image");
             let memory_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_MEMORY_MB", 2048, 768, 16384)?;
             let cpus: f64 = number("BRAGNAN_SANDBOX_BUILD_CPUS", 2.0, 0.5, 16.0)?;
             let work_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_WORK_MB", 1024, 512, 8192)?;
             Some(Builds {
                 image,
+                on_demand: Arc::new(on_demand),
                 memory_bytes: memory_mb << 20,
                 nano_cpus: (cpus * 1e9) as i64,
                 work_bytes: work_mb << 20,

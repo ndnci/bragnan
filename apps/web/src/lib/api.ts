@@ -772,6 +772,16 @@ export function useSandboxSettings() {
   return useQuery({
     queryKey: sandboxKeys.settings,
     queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
+    // While the app build image comes or goes (ADR-0045), its state is asked again.
+    refetchInterval: (q) => {
+      const d = q.state.data;
+      const image = d?.controller?.build_image?.state;
+      const busy =
+        d !== undefined &&
+        image !== undefined &&
+        (image === "downloading" || (d.features.app_builds ? image === "absent" : image === "ready"));
+      return busy ? 3000 : false;
+    },
   });
 }
 

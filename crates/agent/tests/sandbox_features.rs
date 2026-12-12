@@ -166,3 +166,44 @@ async fn tool_steps(db: &Db, run: Uuid) -> Vec<String> {
         .await
         .unwrap()
 }
+
+/// The Rust build image follows the switch (ADR-0045): the job that keeps it in step has the
+/// controller remove it when apps in Rust are off and pull it again when they are on. Needs
+/// Docker; uses a copy of the runtime image, so nothing is downloaded.
+#[tokio::test]
+async fn the_build_image_follows_the_switch() {
+    use bragnan_sandbox::docker::Docker;
+    use bragnan_sandbox::images::ImageState;
+
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let admin = seed(&db, tenant, "admin@example.test", true).await;
+    let docker = Docker::new("/var/run/docker.sock");
+    let tag = Uuid::now_v7().simple().to_string();
+    let image = format!("bragnan-test-build-switch:{tag}");
+    bragnan_sandbox::testing::copy_of_runtime(&docker, "bragnan-test-build-switch", &tag).await;
+    let (client, _) = bragnan_sandbox::testing::controller_on_demand(&image).await;
+
+    // Without a sandbox there is nothing to do.
+    features::reconcile_build_image(db.system(), ALL, None)
+        .await
+        .unwrap();
+
+    // The environment turns apps in Rust on: the image stays.
+    features::reconcile_build_image(db.system(), ALL, Some(&client))
+        .await
+        .unwrap();
+    assert!(docker.image_exists(&image).await.unwrap());
+
+    // An administrator turns them off: the image goes.
+    let mut tx = db.scoped(admin).await.unwrap();
+    features::set(&mut tx, admin, Features::default()).await.unwrap();
+    tx.commit().await.unwrap();
+    features::reconcile_build_image(db.system(), ALL, Some(&client))
+        .await
+        .unwrap();
+    assert!(!docker.image_exists(&image).await.unwrap());
+    let h = client.health().await.unwrap();
+    assert_eq!(h.build_image.unwrap().state, ImageState::Absent);
+    assert!(!h.builds);
+}

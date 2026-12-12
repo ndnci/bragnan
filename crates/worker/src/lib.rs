@@ -8,6 +8,7 @@ pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
 pub mod notify_jobs;
+pub mod sandbox_jobs;
 pub mod task_jobs;
 pub mod updates;
 pub mod vault_jobs;
@@ -65,6 +66,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         .max_attempts(1);
         if let Err(e) = queue.enqueue(python).await {
             tracing::warn!(error = %e, "could not schedule the Python runtime check");
+        }
+        // The sandbox's app build image, kept in step with the switch (ADR-0045).
+        let build_image = NewJob::new(
+            DEFAULT_QUEUE,
+            sandbox_jobs::BUILD_IMAGE_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("sandbox.build_image:{hour_key}"))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(build_image).await {
+            tracing::warn!(error = %e, "could not schedule the app build image check");
         }
         // Embedding catch-up every two minutes.
         let sweep = NewJob::new(

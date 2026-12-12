@@ -114,6 +114,10 @@ async fn serve() -> anyhow::Result<()> {
         usage_detail_days: cfg.usage_detail_days,
     })
     .register(bragnan_worker::task_jobs::Reminders)
+    .register(bragnan_worker::sandbox_jobs::BuildImage {
+        sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
+        initial: bragnan_agent::sandbox_features::Features::from_config(&cfg),
+    })
     .register(bragnan_worker::app_jobs::PythonRuntime {
         apps_dir: cfg.apps.data_dir.clone(),
         production: cfg.mode == bragnan_core::config::Mode::Production,

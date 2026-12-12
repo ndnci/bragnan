@@ -460,8 +460,11 @@
       },
       "app_builds": {
         "label": "App in Rust",
-        "hint": "L'assistente scrive le app in JavaScript, senza compilazione. Se attivo, può anche compilare app in Rust quando gli viene chiesto: ogni compilazione richiede alcuni minuti e fino a 2 GB di memoria nella sandbox.",
-        "missing": "La sandbox non ha un'immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server)."
+        "hint": "L’assistente scrive le app in JavaScript, senza compilazione. Attivo, può anche compilare app in Rust quando qualcuno lo chiede: la sandbox scarica la sua immagine di compilazione (circa 1,2 GB) e ogni compilazione richiede alcuni minuti e fino a 2 GB di memoria. Disattivo, l’immagine viene rimossa.",
+        "missing": "La sandbox non ha un’immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server).",
+        "downloading": "Download dell’immagine di compilazione (circa 1,2 GB)…",
+        "ready": "L’immagine di compilazione è sul server.",
+        "failed": "Non è stato possibile scaricare l’immagine di compilazione: {error}. Disattiva e riattiva l’opzione per riprovare."
       },
       "sites": {
         "title": "Siti raggiungibili dai programmi",

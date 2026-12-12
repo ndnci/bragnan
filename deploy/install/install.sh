@@ -953,6 +953,11 @@ sandbox() { # fresh: 1 on a first install, which may ask
   current="$(env_get BRAGNAN_SANDBOX_IMAGE)"
   # The runtime image follows the release, unless .env names another one.
   case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_IMAGE "$image:$VERSION_CHOSEN" ;; esac
+  # The app build image (about 1.2 GB) is only named: the sandbox downloads it when an
+  # administrator turns apps in Rust on, and removes it when they turn them off (ADR-0045).
+  image="${prefix}bragnan-sandbox-build"
+  current="$(env_get BRAGNAN_SANDBOX_BUILD_IMAGE)"
+  case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_BUILD_IMAGE "$image:$VERSION_CHOSEN" ;; esac
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token

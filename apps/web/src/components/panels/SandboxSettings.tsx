@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, SegmentedControl, Switch, Textarea } from "@mantine/core";
+import { Badge, Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,10 +15,11 @@ import { Card, PanelSkeleton, useNotify } from "./ui";
 type Feature = keyof SandboxFeatures;
 
 /** Each feature, and what the sandbox's controller needs to offer it. */
-const FEATURES: { id: Feature; needs: "network" | "browser" | "builds" }[] = [
+const FEATURES: { id: Feature; needs: "network" | "browser" | "build_image" }[] = [
   { id: "internet", needs: "network" },
   { id: "browser", needs: "browser" },
-  { id: "app_builds", needs: "builds" },
+  // The build image is downloaded when the feature is turned on: its name is enough.
+  { id: "app_builds", needs: "build_image" },
 ];
 
 /** Administration → Instance: the code sandbox's optional features, for everyone (ADR-0045). */
@@ -59,14 +60,18 @@ export function SandboxSettings() {
         {FEATURES.map((f) => {
           const missing = controller !== null && !controller[f.needs];
           return (
-            <Switch
-              key={f.id}
-              label={t(`${f.id}.label`)}
-              description={missing ? t(`${f.id}.missing`) : t(`${f.id}.hint`)}
-              checked={s.features[f.id]}
-              disabled={save.isPending || (missing && !s.features[f.id])}
-              onChange={(e) => change(f.id, e.currentTarget.checked)}
-            />
+            <div key={f.id} className="flex flex-col gap-1">
+              <Switch
+                label={t(`${f.id}.label`)}
+                description={missing ? t(`${f.id}.missing`) : t(`${f.id}.hint`)}
+                checked={s.features[f.id]}
+                disabled={save.isPending || (missing && !s.features[f.id])}
+                onChange={(e) => change(f.id, e.currentTarget.checked)}
+              />
+              {f.id === "app_builds" && s.features.app_builds && controller?.build_image && (
+                <BuildImage state={controller.build_image.state} error={controller.build_image.error} />
+              )}
+            </div>
           );
         })}
         {!s.chosen && <p className="m-0 text-xs text-muted">{t("initial")}</p>}
@@ -79,6 +84,31 @@ export function SandboxSettings() {
         )}
       </div>
     </Card>
+  );
+}
+
+/** Where the Rust build image stands while apps in Rust are on (ADR-0045). */
+function BuildImage({ state, error }: { state: string; error?: string | null }) {
+  const t = useTranslations("settings.sandbox.app_builds");
+  if (state === "ready") {
+    return (
+      <p className="m-0 ps-12 text-xs text-muted" role="status">
+        {t("ready")}
+      </p>
+    );
+  }
+  if (state === "failed") {
+    return (
+      <p className="m-0 ps-12 text-xs text-red-600" role="alert">
+        {t("failed", { error: error ?? "" })}
+      </p>
+    );
+  }
+  return (
+    <p className="m-0 flex items-center gap-2 ps-12 text-xs text-muted" role="status">
+      <Loader size="xs" />
+      {t("downloading")}
+    </p>
   );
 }
 
