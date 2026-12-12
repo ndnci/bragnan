@@ -44,9 +44,12 @@ pub struct Health {
     /// Whether browser sessions are offered (ADR-0028).
     #[serde(default)]
     pub browser: bool,
-    /// Whether app builds are offered (ADR-0032).
+    /// Whether app builds work now (ADR-0032): the build image is on the host.
     #[serde(default)]
     pub builds: bool,
+    /// The app build image, when the controller has one: pulled on demand (ADR-0045).
+    #[serde(default)]
+    pub build_image: Option<crate::images::ImageStatus>,
 }
 
 impl SandboxClient {
@@ -158,6 +161,17 @@ impl SandboxClient {
         }
         let res = req.send().await.map_err(|_| Self::unavailable())?;
         answer(res).await
+    }
+
+    /// Asks the controller to pull the app build image (`on`, in the background) or remove it.
+    pub async fn want_build_image(&self, on: bool) -> Result<crate::images::ImageStatus, Error> {
+        self.send(
+            reqwest::Method::PUT,
+            "v1/images/build",
+            Some(&serde_json::json!({ "on": on })),
+            Duration::from_secs(90),
+        )
+        .await
     }
 
     pub async fn health(&self) -> Result<Health, Error> {

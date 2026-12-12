@@ -460,8 +460,11 @@
       },
       "app_builds": {
         "label": "Apps in Rust",
-        "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: each build takes minutes and up to 2 GB of memory in the sandbox.",
-        "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server)."
+        "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: the sandbox downloads its build image (about 1.2 GB), and each build takes minutes and up to 2 GB of memory. Off, the image is removed.",
+        "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server).",
+        "downloading": "Downloading the build image (about 1.2 GB)…",
+        "ready": "The build image is on the server.",
+        "failed": "The build image could not be downloaded: {error}. Turn the option off and on to try again."
       },
       "sites": {
         "title": "Sites programs may reach",

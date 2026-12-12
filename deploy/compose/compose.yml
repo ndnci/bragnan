@@ -97,7 +97,8 @@ x-server-env: &server-env
   # Also offer the browser tools (ADR-0028); needs BRAGNAN_SANDBOX_INTERNET and the sandbox
   # service's BRAGNAN_SANDBOX_BROWSER_IMAGE.
   BRAGNAN_SANDBOX_BROWSER: ${BRAGNAN_SANDBOX_BROWSER:-false}
-  # Let the assistant write apps (ADR-0032); needs the sandbox service's BRAGNAN_SANDBOX_BUILD_IMAGE.
+  # Let the assistant build apps in Rust (ADR-0032) until an administrator chooses; needs the
+  # sandbox service's BRAGNAN_SANDBOX_BUILD_IMAGE, downloaded once this is on.
   BRAGNAN_SANDBOX_APP_BUILDS: ${BRAGNAN_SANDBOX_APP_BUILDS:-false}
   # The voice service (docs/operations/voice.md): http://voice:8096 with `--profile voice`;
   # without it people use their browser's speech or a model provider.
@@ -216,7 +217,8 @@ services:
       # pulled when the controller starts.
       BRAGNAN_SANDBOX_BROWSER_IMAGE: ${BRAGNAN_SANDBOX_BROWSER_IMAGE:-}
       BRAGNAN_SANDBOX_BROWSER_MEMORY_MB: ${BRAGNAN_SANDBOX_BROWSER_MEMORY_MB:-1536}
-      # App builds (ADR-0032), offline: empty means none.
+      # App builds (ADR-0032), offline: empty means none. Downloaded only when an administrator
+      # turns apps in Rust on, removed when they turn them off (ADR-0045).
       BRAGNAN_SANDBOX_BUILD_IMAGE: ${BRAGNAN_SANDBOX_BUILD_IMAGE:-}
       BRAGNAN_SANDBOX_BUILD_MEMORY_MB: ${BRAGNAN_SANDBOX_BUILD_MEMORY_MB:-2048}
       BRAGNAN_SANDBOX_BUILD_CPUS: ${BRAGNAN_SANDBOX_BUILD_CPUS:-2}

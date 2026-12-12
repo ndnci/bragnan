@@ -54,3 +54,27 @@ controller already says what it can do (`/healthz`: isolation, network, browser,
   the interface sets the controller to `*` and narrows it there.
 - Tested: `crates/net/src/proxy.rs` (narrowed rules, site lists), `crates/agent/tests/sandbox_features.rs`
   (administrators only, normalized, at most 100, back to the sandbox's list, audit).
+
+## Addendum (2026-12-13): the Rust build image downloaded when turned on
+- **The build image is only named in the environment.** The installer sets
+  `BRAGNAN_SANDBOX_BUILD_IMAGE` to the release's `bragnan-sandbox-build` image whenever the
+  sandbox is on; the controller no longer pulls it when it starts. It is about 1.2 GB, and only
+  instances that build apps in Rust need it.
+- **Apps in Rust on: the image is pulled; off: it is removed.** The controller keeps the image's
+  state (`absent`, `downloading`, `ready`, `failed`, `bragnan_sandbox::images`) and answers
+  `PUT /v1/images/build` (`{"on": bool}`, behind its token): a pull runs in the background, a
+  removal at once (the engine refuses it while a build uses the image; the next call retries).
+  A pull reads the engine's progress stream to its end and checks the image is there afterwards,
+  so a failure on the way is reported rather than taken for success.
+- **Kept in step by the worker.** The job `sandbox.build_image` reads the features and calls the
+  controller; the API queues it when an administrator changes them, and the worker every hour, so
+  the image of a new version comes after an update and a removed image comes back.
+- **Builds wait for the image.** The controller's health says builds work (`builds`) only once
+  the image is there, and reports `build_image` with the state and the last error; a build asked
+  before is refused with a reason (`422`), and `app_draft_build` tells the model the image is
+  still downloading. The interface shows the state under the switch and asks again every few
+  seconds while it changes.
+- Tested: `crates/sandbox/tests/on_demand.rs` (against the engine: a present image is ready and
+  removed when off, a build is refused without it, a pull of an image no registry has ends
+  `failed` with the reason), unit tests of the pull stream in `crates/sandbox/src/docker.rs`,
+  `scripts/test-install.sh` (the installer names the image).

@@ -24388,6 +24388,26 @@
           }
         }
       },
+      "SandboxBuildImage": {
+        "type": "object",
+        "description": "Where the sandbox's app build image stands.",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last download or removal failed, as the container engine said."
+          },
+          "state": {
+            "type": "string",
+            "description": "`absent`, `downloading`, `ready` or `failed`."
+          }
+        }
+      },
       "SandboxCapabilities": {
         "type": "object",
         "description": "What the sandbox's controller can do, as it says.",
@@ -24403,9 +24423,20 @@
             "type": "boolean",
             "description": "Browser sessions: the controller has the browser image."
           },
+          "build_image": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxBuildImage",
+                "description": "The app build image, when the controller has one configured: downloaded when apps in Rust\nare turned on, removed when they are turned off."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "builds": {
             "type": "boolean",
-            "description": "App builds: the controller has the build image."
+            "description": "App builds work now: the controller has the build image on its host."
           },
           "isolation": {
             "type": "string",

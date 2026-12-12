@@ -460,8 +460,11 @@
       },
       "app_builds": {
         "label": "Apps en Rust",
-        "hint": "L'assistant écrit les apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : chaque compilation prend plusieurs minutes et jusqu'à 2 Go de mémoire dans le bac à sable.",
-        "missing": "Le bac à sable n'a pas d'image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur)."
+        "hint": "L’assistant écrit ses apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : le bac à sable télécharge son image de compilation (environ 1,2 Go), et chaque compilation prend quelques minutes et jusqu’à 2 Go de mémoire. Désactivé, l’image est supprimée.",
+        "missing": "Le bac à sable n’a pas d’image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur).",
+        "downloading": "Téléchargement de l’image de compilation (environ 1,2 Go)…",
+        "ready": "L’image de compilation est sur le serveur.",
+        "failed": "L’image de compilation n’a pas pu être téléchargée : {error}. Désactivez puis réactivez l’option pour réessayer."
       },
       "sites": {
         "title": "Sites accessibles aux programmes",

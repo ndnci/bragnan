@@ -460,8 +460,11 @@
       },
       "app_builds": {
         "label": "Apps in Rust",
-        "hint": "Der Assistent schreibt Apps in JavaScript, ohne Build. Eingeschaltet kann er auf Wunsch auch Apps in Rust bauen: Jeder Build dauert einige Minuten und braucht bis zu 2 GB Speicher in der Sandbox.",
-        "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server)."
+        "hint": "Der Assistent schreibt seine Apps in JavaScript, ohne Build. Eingeschaltet kann er auf Wunsch auch Apps in Rust bauen: Die Sandbox lädt ihr Build-Image herunter (etwa 1,2 GB), und jeder Build dauert Minuten und braucht bis zu 2 GB Speicher. Ausgeschaltet wird das Image entfernt.",
+        "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server).",
+        "downloading": "Das Build-Image wird heruntergeladen (etwa 1,2 GB) …",
+        "ready": "Das Build-Image ist auf dem Server.",
+        "failed": "Das Build-Image konnte nicht heruntergeladen werden: {error}. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen."
       },
       "sites": {
         "title": "Erreichbare Websites für Programme",

@@ -18,6 +18,11 @@ its Conventional Commits.
   installer's update writes it for you when it cannot install gVisor.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
+- The Rust build image (about 1.2 GB) is downloaded only when an administrator turns **Apps in
+  Rust** on, and removed when they turn it off; the switch shows the download. The installer
+  names the image instead of the controller pulling it at start. **If you set
+  `BRAGNAN_SANDBOX_BUILD_IMAGE` by hand** with Apps in Rust off, the image is now removed
+  (ADR-0045).
 - Administrators turn the sandbox's features on and off in **Administration → Instance → Code
   sandbox**: internet access for programs, the browser and app writing, with what the sandbox can
   offer beside each. Changes apply to the next requests, without a restart, and are audited.

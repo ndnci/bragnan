@@ -110,7 +110,7 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_PROXY_ON_HOST` | `false` | Allow internet access with the controller outside a container (see below). |
 | `BRAGNAN_SANDBOX_BROWSER_IMAGE` | — | The browser image (see [The browser](#the-browser)). Empty: no browser. |
 | `BRAGNAN_SANDBOX_BROWSER_MEMORY_MB` | `1536` | Memory of each browser, no swap. |
-| `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)). Empty: no app builds. |
+| `BRAGNAN_SANDBOX_BUILD_IMAGE` | — | The app build image (see [App builds](#app-builds)), downloaded when apps in Rust are turned on and removed when they are turned off. Empty: no app builds. |
 | `BRAGNAN_SANDBOX_BUILD_MEMORY_MB` | `2048` | Memory of each app build, no swap. |
 | `BRAGNAN_SANDBOX_BUILD_CPUS` | `2` | CPUs of each app build. |
 | `BRAGNAN_SANDBOX_BUILD_WORK_MB` | `1024` | Size of an app build's working directory (sources, cache copy, output). |
@@ -212,13 +212,16 @@ The assistant writes apps on request in JavaScript, which needs no build and no 
 sandbox takes screenshots of their interface. Apps in Rust are optional: their code is compiled
 to WebAssembly and its tests are run by the controller in a dedicated image.
 
+Turn **Apps in Rust** on in **Administration → Instance → Code sandbox**: the sandbox then
+downloads its build image, which takes a few minutes, and the switch shows when it is ready.
+Turning the option off removes the image. The installer names the image of the release; set it
+yourself on other installs (the image is only downloaded once the option is on):
+
 ```
 # The sandbox service
 BRAGNAN_SANDBOX_BUILD_IMAGE=ghcr.io/OWNER/bragnan-sandbox-build:latest
 BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # for screenshots
 ```
-
-Then turn **Apps in Rust** on in **Administration → Instance → Code sandbox**.
 
 - The image (about 1.2 GB) holds the Rust toolchain, the app SDK and its few dependencies,
   vendored, and a warm build cache. Builds never have network access: an app can only use the
@@ -306,6 +309,9 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 - **"This sandbox does not build apps"**: apps in Rust are on but the controller has no
   `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
+- **"The build image could not be downloaded"** under Apps in Rust: the reason is the container
+  engine's (no space left, registry not reachable, image not found). Fix it, then turn the option
+  off and on again; the worker also tries every hour.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
   loads resources from other hosts that are not. Try the image by hand; with no network, it
   answers with an empty page:

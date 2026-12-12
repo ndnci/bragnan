@@ -7567,11 +7567,19 @@ export interface components {
             created: boolean;
             title: string;
         };
+        /** @description Where the sandbox's app build image stands. */
+        SandboxBuildImage: {
+            /** @description Why the last download or removal failed, as the container engine said. */
+            error?: string | null;
+            /** @description `absent`, `downloading`, `ready` or `failed`. */
+            state: string;
+        };
         /** @description What the sandbox's controller can do, as it says. */
         SandboxCapabilities: {
             /** @description Browser sessions: the controller has the browser image. */
             browser: boolean;
-            /** @description App builds: the controller has the build image. */
+            build_image?: components["schemas"]["SandboxBuildImage"] | null;
+            /** @description App builds work now: the controller has the build image on its host. */
             builds: boolean;
             /** @description `gvisor`, or `container` when gVisor was refused (ADR-0044). */
             isolation: string;
