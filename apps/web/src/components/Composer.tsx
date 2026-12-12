@@ -79,6 +79,8 @@ export function Composer({
   const recording = useRef<Recording | null>(null);
   const setPresence = useUi((s) => s.setPresence);
   const listenRequest = useUi((s) => s.listenRequest);
+  const composerDraft = useUi((s) => s.composerDraft);
+  const setComposerDraft = useUi((s) => s.setComposerDraft);
   const voice = useVoiceSettings();
   const mode = voice.data?.mode ?? "system";
   const conversation = voice.data?.conversation ?? false;
@@ -89,16 +91,12 @@ export function Composer({
     latest.current = { text, files, newTopic, busy, canSend, conversation };
   });
 
-  // Words put here from elsewhere (the static demo's suggestions) replace the text.
-  useEffect(
-    () =>
-      useUi.subscribe(({ composerText, setComposerText }) => {
-        if (composerText === null) return;
-        setText(composerText);
-        setComposerText(null);
-      }),
-    [],
-  );
+  // A request prepared elsewhere replaces the text, for the person to read, change and send.
+  useEffect(() => {
+    if (composerDraft === null) return;
+    setComposerDraft(null);
+    queueMicrotask(() => setText(composerDraft));
+  }, [composerDraft, setComposerDraft]);
 
   const addFiles = useCallback((list: FileList | File[]) => {
     const incoming = Array.from(list);

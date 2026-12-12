@@ -110,6 +110,13 @@ Fixed limits: 200,000 characters of code, 20 input files (8 MiB in all), a time 
 seconds (30 by default), 64 KiB of each output stream, 20 output files of at most 2 MiB (8 MiB in
 all).
 
+## In Activity
+
+Each program the assistant runs is kept with its step, so **Activity** shows the code next to
+what it printed: the first 64 KiB of it, marked as cut beyond that. **Make it an app** puts a
+request in the composer to turn the program into an app you keep in **Apps** and can run again.
+You read and send that request yourself; nothing is built until you do.
+
 ## Internet access
 
 By default programs have no network at all. To let the assistant fetch data or install pure

@@ -141,6 +141,8 @@ pub struct Step {
     pub started_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub finished_at: Option<OffsetDateTime>,
+    #[schema(value_type = Option<crate::steps::StepCode>)]
+    pub code: Option<sqlx::types::Json<crate::steps::StepCode>>,
 }
 
 /// A helper run and the step of its parent that started it.
@@ -199,7 +201,7 @@ pub async fn graph(tx: &mut Tx, id: Uuid) -> Result<Graph, Error> {
     let steps: Vec<Step> = sqlx::query_as(
         "SELECT * FROM (
              SELECT id, run_id, parent_step_id, kind, status::text AS status, title, public_summary AS summary, tool,
-                    model, tokens_in, tokens_out, cost_micros, created_at, started_at, finished_at
+                    model, tokens_in, tokens_out, cost_micros, created_at, started_at, finished_at, code
              FROM run_steps WHERE run_id = ANY ($1) ORDER BY created_at DESC, id DESC LIMIT $2) s
          ORDER BY created_at, id",
     )

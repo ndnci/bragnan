@@ -1687,6 +1687,12 @@
       "fit": "Fit the map",
       "minimap": "Overview",
       "nodeHelp": "Press Enter to see this step's details."
+    },
+    "code": {
+      "show": "Show the {language} code",
+      "truncated": "The code is too long to show in full.",
+      "makeApp": "Make it an app",
+      "request": "Make this program a lasting app I can run again from Apps. Keep what it does, and ask me what should change between runs."
     }
   },
   "vault": {

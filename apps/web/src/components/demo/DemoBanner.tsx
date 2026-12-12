@@ -15,8 +15,7 @@ const docs = process.env.NEXT_PUBLIC_BRAGNAN_DOCS_URL ?? base.replace(/[^/]*$/, 
 
 export function DemoBanner({ data, account }: { data: DemoData; account: AccountName }) {
   const t = useTranslations("demo");
-  const setComposerText = useUi((s) => s.setComposerText);
-  const closePanel = useUi((s) => s.closePanel);
+  const draftRequest = useUi((s) => s.draftRequest);
   const requests = suggestions(data);
   const accounts: AccountName[] = ["lived", "fresh"];
   const name = (a: AccountName) => (a === "lived" ? t("accountLived") : t("accountFresh"));
@@ -81,13 +80,7 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
             </Menu.Target>
             <Menu.Dropdown maw={320}>
               {requests.map((r) => (
-                <Menu.Item
-                  key={r}
-                  onClick={() => {
-                    closePanel();
-                    setComposerText(r);
-                  }}
-                >
+                <Menu.Item key={r} onClick={() => draftRequest(r)}>
                   {r}
                 </Menu.Item>
               ))}
