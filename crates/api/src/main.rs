@@ -36,6 +36,11 @@ async fn main() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     let state = AppState::new(cfg, db, envelope);
+    // Script runtimes compiled now, not on an app's first call (ADR-0049).
+    match state.app_runtime() {
+        Ok(rt) => rt.keep_warm(),
+        Err(e) => tracing::warn!(error = %e.message, "app runtimes are compiled on first use"),
+    }
     if let Some(r) = &state.cfg.apps.registry {
         let signer = bragnan_apps::publish::Signer {
             name: r.name.clone(),

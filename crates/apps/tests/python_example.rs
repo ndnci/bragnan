@@ -45,6 +45,27 @@ fn runtime_file() -> Vec<u8> {
     })
 }
 
+/// Compiled ahead (ADR-0049): with Python apps on, the runtime is ready before any call; turned
+/// off, it is dropped.
+#[test]
+fn the_python_runtime_is_compiled_ahead_while_it_is_on() {
+    let root = std::env::temp_dir().join(format!("bragnan-py-warm-{}", uuid::Uuid::now_v7()));
+    let apps_dir = root.join("apps");
+    let rt = Runtime::new().unwrap().with_apps_dir(apps_dir.clone());
+    // Off: nothing to compile but the JavaScript runtime.
+    rt.warm_now();
+    assert!(!rt.python_ready());
+    // On: compiled in the warm pass, not by the first call.
+    python::keep(&apps_dir, &runtime_file()).unwrap();
+    rt.warm_now();
+    assert!(rt.python_ready());
+    // Off again: the compiled runtime goes with its file.
+    python::remove(&apps_dir).unwrap();
+    rt.warm_now();
+    assert!(!rt.python_ready());
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[tokio::test]
 async fn the_expenses_app_runs_from_its_script_while_python_is_on() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/apps/expenses");
