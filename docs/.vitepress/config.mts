@@ -82,6 +82,7 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Writing apps", link: "/apps/" },
+        { text: "JavaScript apps", link: "/apps/javascript" },
         { text: "Manifest", link: "/apps/manifest" },
         { text: "Interfaces", link: "/apps/interfaces" },
         { text: "ABI", link: "/apps/abi" },

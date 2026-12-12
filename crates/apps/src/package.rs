@@ -77,6 +77,11 @@ impl Package {
         self.manifest.module.as_deref().and_then(|m| self.file(m))
     }
 
+    /// The JavaScript script, for apps that have one instead of a module.
+    pub fn script(&self) -> Option<&[u8]> {
+        self.manifest.script.as_deref().and_then(|s| self.file(s))
+    }
+
     /// Size of the app's files, for quotas.
     pub fn size(&self) -> u64 {
         self.files.values().map(|f| f.len() as u64).sum()

@@ -147,9 +147,7 @@ pub async fn run(
         }
         AppAction::Validate { path, publish } => {
             let pkg = load(&path)?;
-            if pkg.manifest.module.is_some() {
-                Runtime::new()?.load(&pkg)?;
-            }
+            Runtime::new()?.verify(&pkg).await?;
             if publish {
                 pkg.manifest.check_publishable()?;
             }
@@ -161,9 +159,7 @@ pub async fn run(
                 .map(|k| std::fs::read_to_string(&k).with_context(|| format!("cannot read {}", k.display())))
                 .transpose()?;
             let (bytes, pkg) = package::build(&dir, key.as_deref())?;
-            if pkg.manifest.module.is_some() {
-                Runtime::new()?.load(&pkg)?;
-            }
+            Runtime::new()?.verify(&pkg).await?;
             std::fs::write(&out, &bytes).with_context(|| format!("cannot write {}", out.display()))?;
             describe(&pkg);
             println!("Written to {} ({} bytes)", out.display(), bytes.len());
@@ -327,7 +323,7 @@ fn registry_build(dir: &Path, key: &Path, name: &str, add: &[PathBuf]) -> anyhow
             bail!("{} {} is not signed", pkg.manifest.id, pkg.manifest.version);
         }
         pkg.manifest.check_publishable()?;
-        if pkg.manifest.module.is_some() {
+        if pkg.manifest.has_code() {
             runtime.load(&pkg)?;
         }
         Ok(pkg)

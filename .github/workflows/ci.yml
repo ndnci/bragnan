@@ -121,6 +121,9 @@ jobs:
       - run: cargo fmt --check --manifest-path examples/apps/Cargo.toml --all
       - run: cargo clippy --manifest-path examples/apps/Cargo.toml --workspace --all-targets --locked -- -D warnings
       - run: cargo test --manifest-path examples/apps/Cargo.toml --workspace --locked
+      # The JavaScript app runtime (built into the server by crates/apps/build.rs).
+      - run: cargo fmt --check --manifest-path runtimes/js/Cargo.toml
+      - run: cargo clippy --manifest-path runtimes/js/Cargo.toml --target wasm32-wasip1 --locked -- -D warnings
       - name: Build, package and validate the examples
         run: |
           scripts/build-example-apps.sh

@@ -10,17 +10,23 @@ Design and security model: [ADR-0018](../architecture/adr/0018-apps.md).
 | Page                         | What it covers                                                |
 | ---------------------------- | ------------------------------------------------------------- |
 | This guide                   | Your first app, testing, packaging, signing, installing       |
+| [JavaScript](javascript.md)  | Apps written in JavaScript: no build, same sandbox            |
 | [Manifest](manifest.md)      | Every field of `manifest.json` and the limits                 |
 | [Host ABI](abi.md)           | The WebAssembly interface, for languages other than Rust      |
 | [Interfaces](interfaces.md)  | Pages shown inside Bragnan and the `bragnan-app.js` bridge    |
 
 ## Start from an example
 
-[`examples/apps`](../../examples/apps) holds two complete apps written with the Rust SDK
-([`sdk/rust`](../../sdk/rust)):
+An app is written in Rust or in JavaScript. JavaScript needs no build and no toolchain: the
+folder is the app ([JavaScript apps](javascript.md)). Rust suits apps that do heavy work.
 
-- **weather**: one read-only tool calling a public HTTPS API (network permission).
-- **habits**: three tools on the app's own SQLite database, migrations and an interface.
+[`examples/apps`](../../examples/apps) holds three complete apps:
+
+- **shopping** (JavaScript): four tools on the app's own SQLite database, with migrations.
+- **weather** (Rust): one read-only tool calling a public HTTPS API (network permission).
+- **habits** (Rust): three tools on the app's own SQLite database, migrations and an interface.
+
+The rest of this guide is about Rust apps, written with the Rust SDK ([`sdk/rust`](../../sdk/rust)).
 
 Copy one, change the `id` in `app/manifest.json` (a reverse domain you control, such as
 `org.example.recipes`) and rename the crate.

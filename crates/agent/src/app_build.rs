@@ -186,7 +186,7 @@ async fn run(
         Ok(p) => p,
         Err(e) => return failed("package", e),
     };
-    if pkg.module().is_some()
+    if pkg.manifest.has_code()
         && let Err(e) = b.runtime.load(&pkg)
     {
         return failed("module", e.to_string());

@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use std::sync::Mutex as StdMutex;
+use std::sync::{Mutex as StdMutex, OnceLock};
 
 use serde_json::json;
 
@@ -297,7 +297,9 @@ async fn compute_time_and_memory_are_bounded() {
     let started = std::time::Instant::now();
     let out = run(&rt, m, &format!("{w} "), fake.clone(), None).await;
     assert_eq!(out.result, Err(CallError::Timeout));
-    assert!(started.elapsed() < Duration::from_secs(3));
+    // The clock includes compiling the module, slow on a busy runner while other tests compile
+    // the JavaScript interpreter; the fuel above would last far longer than this bound.
+    assert!(started.elapsed() < Duration::from_secs(10));
 
     let grow = format!(
         r#"(module (memory (export "memory") 1) {ALLOC}
@@ -388,4 +390,232 @@ async fn real_requests_go_through_the_egress_guard() {
             .unwrap_err();
         assert!(err.contains("not allowed"), "{url}: {err}");
     }
+}
+
+/// One runtime for the JavaScript tests: the JavaScript runtime compiles once.
+fn js_rt() -> &'static Runtime {
+    static RT: OnceLock<Runtime> = OnceLock::new();
+    RT.get_or_init(|| Runtime::new().unwrap())
+}
+
+fn js_manifest(edit: impl FnOnce(&mut Value)) -> Manifest {
+    manifest(|v| {
+        v.as_object_mut().unwrap().remove("module");
+        v["script"] = json!("app.js");
+        edit(v);
+    })
+}
+
+async fn run_js(m: &Manifest, script: &str, fake: Arc<Fake>, data: Option<AppDb>, tool: &str) -> CallOutcome {
+    let mut keyed = script.as_bytes().to_vec();
+    keyed.extend(serde_json::to_vec(m).unwrap());
+    let checksum = crate::package::sha256_hex(&keyed);
+    let app = js_rt().prepare_script(m, &checksum, script.as_bytes()).unwrap();
+    js_rt()
+        .call(&app, fake, data, tool, json!({"place": "Lyon", "n": 7}))
+        .await
+}
+
+const WEATHER_JS: &str = r#"
+bragnan.tools({
+  forecast(args) {
+    const r = bragnan.http.get(`https://api.example.org/f?q=${encodeURIComponent(args.place)}`, {
+      headers: { authorization: `Bearer ${bragnan.secret("token")}` },
+    });
+    console.log("looked up", args.place);
+    return bragnan.output({ text: r.text(), echo: r.header("X-Echo") }, `Forecast for ${args.place}`);
+  },
+  elsewhere() {
+    return bragnan.output(bragnan.http.get("https://evil.org/").text(), "no");
+  },
+});
+"#;
+
+#[tokio::test]
+async fn javascript_apps_reach_the_host_through_the_same_broker() {
+    let fake = Arc::new(Fake::default());
+    let m = js_manifest(|_| {});
+    let out = run_js(&m, WEATHER_JS, fake.clone(), None, "forecast").await;
+    assert_eq!(out.result.as_ref().unwrap().summary, "Forecast for Lyon");
+    // The secret went out in the header; the app saw it only redacted.
+    assert_eq!(
+        content(&out),
+        json!({"text": "sunny, you sent Bearer [secret]", "echo": "Bearer [secret]"})
+    );
+    let sent = fake.requests.lock().unwrap().clone();
+    assert_eq!(sent[0].0, "https://api.example.org/f?q=Lyon");
+    assert_eq!(
+        sent[0].1,
+        vec![("authorization".to_string(), "Bearer s3cr3t-value".to_string())]
+    );
+    assert_eq!(out.logs, ["looked up Lyon"]);
+    assert_eq!(out.http_calls, 1);
+    // Starting the engine fits well within the default budget.
+    assert!(
+        out.fuel_used < Limits::default().fuel / 10,
+        "fuel used: {}",
+        out.fuel_used
+    );
+
+    let out = run_js(&m, WEATHER_JS, fake.clone(), None, "elsewhere").await;
+    match out.result {
+        Err(CallError::Failed(e)) => assert!(e.contains("not in the app's network permissions"), "{e}"),
+        other => panic!("{other:?}"),
+    }
+    assert_eq!(fake.requests.lock().unwrap().len(), 1);
+}
+
+const STORE_JS: &str = r#"
+bragnan.tools({
+  async forecast(args) {
+    const r = bragnan.db.execute("INSERT INTO t VALUES (?1)", [args.n]);
+    const rows = bragnan.db.query("SELECT x FROM t");
+    bragnan.notify("Rain at 5 pm");
+    await null;
+    return bragnan.output({ rows, last: r.lastInsertRowid }, `${rows.length} row(s)`);
+  },
+  wrong() { throw bragnan.invalid("unknown place"); },
+  broken() { throw new Error("service down"); },
+  bare() { return 42; },
+  forever() { return new Promise(() => {}); },
+});
+"#;
+
+#[tokio::test]
+async fn javascript_tools_store_notify_and_fail_like_other_apps() {
+    let root = std::env::temp_dir().join(format!("bragnan-rt-js-{}", std::process::id()));
+    let db = AppDb::new(&root, "tenant-1", "user-1", "org.example.weather", 2).unwrap();
+    db.execute("CREATE TABLE t(x INTEGER)".into(), vec![])
+        .await
+        .unwrap();
+    let m = js_manifest(|v| {
+        v["permissions"]["storage"] = json!({"max_mb": 2});
+        v["permissions"]["notifications"] = json!(true);
+    });
+    let fake = Arc::new(Fake::default());
+    let out = run_js(&m, STORE_JS, fake.clone(), Some(db), "forecast").await;
+    assert_eq!(content(&out), json!({"rows": [{"x": 7}], "last": 1}));
+    assert_eq!(out.result.as_ref().unwrap().summary, "1 row(s)");
+    assert_eq!(fake.notes.lock().unwrap().as_slice(), ["Rain at 5 pm"]);
+    std::fs::remove_dir_all(root).unwrap();
+
+    let cases = [
+        ("wrong", CallError::Invalid("unknown place".into())),
+        ("broken", CallError::Failed("service down".into())),
+        (
+            "bare",
+            CallError::Failed("tool bare must return bragnan.output(content, summary)".into()),
+        ),
+        (
+            "forever",
+            CallError::Failed("the tool's promise never settled".into()),
+        ),
+        ("missing", CallError::Invalid("unknown tool missing".into())),
+    ];
+    for (tool, expected) in cases {
+        let out = run_js(&m, STORE_JS, fake.clone(), None, tool).await;
+        assert_eq!(out.result, Err(expected), "{tool}");
+    }
+
+    let out = run_js(&m, "bragnan.tools({", fake, None, "forecast").await;
+    match out.result {
+        Err(CallError::Failed(e)) => assert!(e.contains("script failed: SyntaxError"), "{e}"),
+        other => panic!("{other:?}"),
+    }
+}
+
+#[tokio::test]
+async fn javascript_apps_have_the_same_limits() {
+    let fake = Arc::new(Fake::default());
+    let script = r#"bragnan.tools({
+      forecast() { for (;;) {} },
+      // Doubles what it holds each turn: past the memory limit long before the time limit.
+      hungry() { const a = []; let s = "x"; for (;;) { s = s + s; a.push(s); } },
+      globals() {
+        return bragnan.output([typeof require, typeof process, typeof fetch, typeof Deno].join(), "ok");
+      },
+    });"#;
+    let mut m = js_manifest(|_| {});
+    m.limits = Limits {
+        memory_mb: 32,
+        timeout_ms: 5_000,
+        fuel: 200_000_000,
+    };
+    let out = run_js(&m, script, fake.clone(), None, "forecast").await;
+    assert_eq!(out.result, Err(CallError::OutOfFuel));
+    m.limits.fuel = 50_000_000_000;
+    // A slow machine (a debug build in CI) must still reach the memory limit first.
+    m.limits.timeout_ms = 60_000;
+    let out = run_js(&m, script, fake.clone(), None, "hungry").await;
+    assert_eq!(out.result, Err(CallError::OutOfMemory));
+    // No module loader, no process, no network of its own: only the broker.
+    let out = run_js(&m, script, fake, None, "globals").await;
+    assert_eq!(
+        out.result.unwrap().content,
+        "undefined,undefined,undefined,undefined"
+    );
+}
+
+fn js_package(script: &str, tools: &[&str]) -> Package {
+    let m = js_manifest(|v| {
+        let tool = v["tools"][0].clone();
+        v["tools"] = tools
+            .iter()
+            .map(|t| {
+                let mut t2 = tool.clone();
+                t2["name"] = json!(t);
+                t2
+            })
+            .collect();
+    });
+    Package {
+        checksum: crate::package::sha256_hex(format!("{script}{tools:?}").as_bytes()),
+        manifest: m,
+        signer: None,
+        files: [("app.js".to_string(), script.as_bytes().to_vec())].into(),
+    }
+}
+
+#[tokio::test]
+async fn a_script_must_register_the_tools_its_manifest_declares() {
+    let two = "bragnan.tools({ forecast() {}, history() {} });";
+    assert!(
+        js_rt()
+            .verify(&js_package(two, &["forecast", "history"]))
+            .await
+            .is_ok()
+    );
+    let err = js_rt()
+        .verify(&js_package(two, &["forecast"]))
+        .await
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(err.contains("registers history"), "{err}");
+    let err = js_rt()
+        .verify(&js_package(
+            "bragnan.tools({ forecast() {} });",
+            &["forecast", "history"],
+        ))
+        .await
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(err.contains("does not register the tool history"), "{err}");
+    // Top-level code gets no services while it is checked.
+    let eager = r#"bragnan.http.get("https://api.example.org/"); bragnan.tools({ forecast() {} });"#;
+    let err = js_rt()
+        .verify(&js_package(eager, &["forecast"]))
+        .await
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(err.contains("no requests while the app is checked"), "{err}");
+    let err = js_rt()
+        .verify(&js_package("bragnan.tools(", &["forecast"]))
+        .await
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(err.contains("does not run"), "{err}");
 }

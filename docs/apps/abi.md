@@ -1,7 +1,9 @@
 # Host ABI (host API 1)
 
 The Rust SDK implements this; read it to write apps in another language that compiles to
-WebAssembly.
+WebAssembly. JavaScript apps need none of it: Bragnan's JavaScript runtime (`runtimes/js`) is
+such a module, and it adds `"source"`, the app's script, to each call's input
+([JavaScript apps](javascript.md)).
 
 ## Module
 
