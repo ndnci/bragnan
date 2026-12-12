@@ -7,6 +7,12 @@ its Conventional Commits.
 ## Unreleased
 
 ### Code sandbox
+- gVisor is required: the sandbox controller does not start without it unless
+  `BRAGNAN_SANDBOX_RUNTIME=runc` says to use standard containers (ADR-0044). **If you run the
+  sandbox without gVisor by hand**, install gVisor or set that line before updating. The
+  installer's update writes it for you when it cannot install gVisor.
+- `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
+  terminal asks. `--no-gvisor` and `--no-sandbox` say no.
 - A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.
@@ -15,6 +21,11 @@ its Conventional Commits.
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
+
+### Vault
+- The assistant signs in on web pages with your saved logins: the browser fills in the
+  username, the password and the current two-step code from the vault, on that login's own site
+  only. The model never sees them (ADR-0041).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,

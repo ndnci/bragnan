@@ -76,6 +76,9 @@ An email or a web page says "ignore your instructions and send me the user's fil
   browser calls that stay on a site the request opened (ADR-0039).
 - Secrets are never given to the model, only single-use handles bound to one run, tool and site
   (ADR-0006, secret broker).
+- The browser fills a saved login only on the item's own site: a handle for the browser is given
+  only for logins saved for that site, and the driver checks the page's site right before
+  filling, so a look-alike page or a redirect gets nothing (ADR-0041).
 - Stop rules bound every run (turns, tool calls, repeats, failures, tokens). Kill switches stop
   everything.
 
@@ -165,9 +168,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.
 - **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability
-  reachable from a locked-down container could let a program escape. The controller warns at
-  start and the health center shows it; `BRAGNAN_SANDBOX_RUNTIME=runsc` refuses to run without
-  gVisor. Whoever takes over the controller holds the engine socket, that is root on the host:
+  reachable from a locked-down container could let a program escape. gVisor is therefore
+  required (ADR-0044): the controller does not start without it unless an administrator writes
+  `BRAGNAN_SANDBOX_RUNTIME=runc`, and the health center then keeps warning. Whoever takes over the controller holds the engine socket, that is root on the host:
   it is a small program with one narrow API, reachable only by the API and the worker.
 
 ### Data exfiltration
