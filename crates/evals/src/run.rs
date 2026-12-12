@@ -63,15 +63,13 @@ async fn seed_user(db: &Db, tenant: Uuid, lang: &str, n: usize) -> anyhow::Resul
     .bind(user)
     .execute(pool)
     .await?;
-    sqlx::query(
-        "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)",
-    )
-    .bind(agent)
-    .bind(tenant)
-    .bind(ws)
-    .bind(user)
-    .execute(pool)
-    .await?;
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
+        .bind(agent)
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .execute(pool)
+        .await?;
     Ok((
         Scope {
             tenant_id: tenant,

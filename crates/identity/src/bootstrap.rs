@@ -280,15 +280,13 @@ pub async fn create_personal_space(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    sqlx::query(
-        "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)",
-    )
-    .bind(agent_id)
-    .bind(tenant_id)
-    .bind(workspace_id)
-    .bind(user_id)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
+        .bind(agent_id)
+        .bind(tenant_id)
+        .bind(workspace_id)
+        .bind(user_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
     Ok(())
 }

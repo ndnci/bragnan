@@ -717,14 +717,16 @@ mod tests {
         .execute(pool)
         .await
         .unwrap();
-        sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
-            .bind(Uuid::now_v7())
-            .bind(tenant)
-            .bind(ws)
-            .bind(user)
-            .execute(pool)
-            .await
-            .unwrap();
+        sqlx::query(
+            "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)",
+        )
+        .bind(Uuid::now_v7())
+        .bind(tenant)
+        .bind(ws)
+        .bind(user)
+        .execute(pool)
+        .await
+        .unwrap();
         Scope {
             tenant_id: tenant,
             user_id: user,
