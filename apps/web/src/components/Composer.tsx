@@ -89,6 +89,17 @@ export function Composer({
     latest.current = { text, files, newTopic, busy, canSend, conversation };
   });
 
+  // Words put here from elsewhere (the static demo's suggestions) replace the text.
+  useEffect(
+    () =>
+      useUi.subscribe(({ composerText, setComposerText }) => {
+        if (composerText === null) return;
+        setText(composerText);
+        setComposerText(null);
+      }),
+    [],
+  );
+
   const addFiles = useCallback((list: FileList | File[]) => {
     const incoming = Array.from(list);
     setFiles((prev) => [

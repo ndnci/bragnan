@@ -1,5 +1,6 @@
 # Screenshots of the README and the documentation, in English, light and dark
-# (scripts/screenshots.sh: a fresh demo instance with fictional data). Runs only when the web
+# (scripts/screenshots.sh: a fresh demo instance with fictional data), and the recording of that
+# instance the static demo answers from (ADR-0047). Runs only when the web
 # application or the capture scripts change: on pull requests (previews in the PR description)
 # and after a merge to main (the README and documentation images). Also runs by hand.
 #
@@ -56,6 +57,7 @@ jobs:
           if [ -n "$tree" ] && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
             git archive FETCH_HEAD "pr-$pr/after" | tar -x -C "$RUNNER_TEMP"
             mv "$RUNNER_TEMP/pr-$pr/after/"*.png "$RUNNER_TEMP/screenshots/"
+            mv "$RUNNER_TEMP/pr-$pr/after/demo-data.json" "$RUNNER_TEMP/screenshots/" 2>/dev/null || true
             echo "Reusing the captures of #$pr."
             echo "done=true" >> "$GITHUB_OUTPUT"
           fi
@@ -82,6 +84,8 @@ jobs:
           scripts/screenshots.sh
           mkdir -p "$RUNNER_TEMP/screenshots"
           cp docs/public/screenshots/*.png "$RUNNER_TEMP/screenshots/"
+          # The static demo's recording (ADR-0047), published with the screens.
+          cp apps/web/screenshots/.results/demo-data.json "$RUNNER_TEMP/screenshots/"
       - name: Describe the capture
         run: |
           printf '{"tree": "%s"}\n' "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/screenshots/meta.json"

@@ -92,6 +92,9 @@ interface UiState {
   /** The setup assistant (first visit, or reopened from Settings → Agent). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
+  /** Words to put in the composer (a request the static demo suggests). */
+  composerText: string | null;
+  setComposerText: (text: string | null) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -112,6 +115,8 @@ export const useUi = create<UiState>((set) => ({
   memoryQuery: null,
   inboxOpen: false,
   onboardingOpen: false,
+  composerText: null,
+  setComposerText: (composerText) => set({ composerText }),
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
   setPresence: (presence) => set({ presence }),
