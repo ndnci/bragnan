@@ -546,7 +546,9 @@
       "already_member": "This person is already a member.",
       "last_owner": "A shared space needs at least one owner.",
       "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
-      "needs_internet": "The browser needs internet access for programs."
+      "needs_internet": "The browser needs internet access for programs.",
+      "login_required": "Choose a saved login.",
+      "not_the_login_site": "Use the login's own site (or a subdomain of it)."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1268,6 +1270,19 @@
       "copy": "Copy the {what}",
       "copyShort": "Copy",
       "copied": "Copied"
+    },
+    "signIns": {
+      "title": "Sign-ins it may use",
+      "intro": "Saved logins this automation may fill in on their own site without asking you each time. Only you can give them, here; anything else it does still follows your permissions.",
+      "empty": "None: it asks you before signing in anywhere.",
+      "item": "{name} on {site}",
+      "remove": "Remove",
+      "removeNamed": "Remove {name} on {site}",
+      "noLogin": "Save a login with its site's address in the vault to let this automation use it.",
+      "login": "Saved login",
+      "loginPlaceholder": "Choose a login",
+      "site": "Site",
+      "add": "Allow"
     },
     "history": {
       "title": "Run history",

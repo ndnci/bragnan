@@ -1593,6 +1593,40 @@ export function useRunAutomation() {
   });
 }
 
+export type AutomationSignIn = Schemas["AutomationSignIn"];
+
+const signInKeys = (id: string) => [...automationKeys.all, id, "sign-ins"] as const;
+
+/** Saved logins an automation may use without asking, each on one site (ADR-0043). */
+export function useAutomationSignIns(id: string) {
+  return useQuery({
+    queryKey: signInKeys(id),
+    queryFn: () => unwrap(api.GET("/api/v1/automations/{id}/sign-ins", { params: { path: { id } } })),
+  });
+}
+
+export function useAddAutomationSignIn(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { secret_id: string; site: string }) =>
+      unwrap(api.POST("/api/v1/automations/{id}/sign-ins", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: signInKeys(id) }),
+  });
+}
+
+export function useRemoveAutomationSignIn(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (signInId: string) =>
+      unwrap(
+        api.DELETE("/api/v1/automations/{id}/sign-ins/{sign_in_id}", {
+          params: { path: { id, sign_in_id: signInId } },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: signInKeys(id) }),
+  });
+}
+
 export function useAutomationRunAction() {
   const qc = useQueryClient();
   return useMutation({

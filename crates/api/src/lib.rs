@@ -428,6 +428,14 @@ pub fn router(state: AppState) -> Router {
         .route("/automations/{id}/run", post(routes::automations::run_now))
         .route("/automations/{id}/runs", get(routes::automations::runs))
         .route(
+            "/automations/{id}/sign-ins",
+            get(routes::automations::sign_ins).post(routes::automations::add_sign_in),
+        )
+        .route(
+            "/automations/{id}/sign-ins/{sign_in_id}",
+            delete(routes::automations::remove_sign_in),
+        )
+        .route(
             "/automations/{id}/webhook-secret",
             post(routes::automations::rotate_webhook_secret),
         )
