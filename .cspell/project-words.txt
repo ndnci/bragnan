@@ -353,6 +353,7 @@ wizardback
 wizardfoot
 wizardnext
 wizardsteps
+Wizer
 WKST
 wordmark
 wordmarks
