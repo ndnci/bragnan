@@ -209,9 +209,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CREATE_CREDENTIAL,
     title: "Save a new login",
     description: "Saves a new login in the user's vault for a site, with a strong password made on the \
-                  server, before you sign up there. Give the site's host, the username (often the user's \
-                  email) and, only if the site requires it, the password's length or no symbols. You never \
-                  see the password: you get a handle for browser_act on that site; type with `secret` \
+                  server, before you sign up there. Give the site's host, the username to sign up \
+                  with and, only if the site requires it, the password's length or no symbols. You never \
+                  see the password: you receive a handle for browser_act on that site; type with `secret` \
                   (field password) to fill the sign-up form. Tell the user the login is in their vault.",
     parameters: json!({
         "type": "object",
