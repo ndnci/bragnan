@@ -226,6 +226,10 @@ pub struct ApprovalDto {
     pub remember: Option<String>,
     /// False for critical tools: the answer counts for this call only.
     pub can_remember: bool,
+    /// `outside_content` when asked because the request had read outside content (a web page, an
+    /// email, another service's answer) before this outgoing action, though the person's rules
+    /// would have let it run; absent when the tool's own rule asked.
+    pub reason: Option<String>,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]
@@ -251,6 +255,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         arguments: a.arguments,
         status: a.status,
         remember: a.remember,
+        reason: a.reason,
         expires_at: rfc3339(a.expires_at),
         decided_at: a.decided_at.map(rfc3339),
         created_at: rfc3339(a.created_at),

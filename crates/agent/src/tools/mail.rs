@@ -98,6 +98,10 @@ impl Tool for MailSearch {
         &SEARCH_DEF
     }
 
+    fn outside_content(&self) -> bool {
+        true
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let (account, creds) = open(&ctx, &self.0, &args).await?;
@@ -174,6 +178,10 @@ struct MailRead(Arc<Settings>);
 impl Tool for MailRead {
     fn def(&self) -> &ToolDef {
         &READ_DEF
+    }
+
+    fn outside_content(&self) -> bool {
+        true
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {

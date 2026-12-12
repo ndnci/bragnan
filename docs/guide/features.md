@@ -12,7 +12,9 @@ time. Every tool has a policy per person:
 - **ask first**: the run waits in **Inbox** for your decision;
 - **never**.
 
-Tools with an effect outside ask first by default. An administrator can stop every agent of the
+Tools with an effect outside ask first by default. Once a request has read a web page, an
+email or another service's answer, its actions outside ask you first even if you allowed them,
+because that content could try to steer it; the approval says so. An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 

@@ -31,6 +31,8 @@ export interface PendingApproval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** `outside_content` when asked because the request read outside content (ADR-0039). */
+  reason: string | null;
   /** Unix seconds. */
   expiresAt: number;
   /** `pending` until answered, then the resolution. */
@@ -219,6 +221,7 @@ export function useRunStream(runId: string): RunView {
         risk?: PendingApproval["risk"];
         summary?: string;
         can_remember?: boolean;
+        reason?: string | null;
         expires_at?: number;
       };
       if (!p.approval_id) return;
@@ -229,6 +232,7 @@ export function useRunStream(runId: string): RunView {
         risk: p.risk ?? "sensitive",
         summary: p.summary ?? "",
         canRemember: p.can_remember ?? false,
+        reason: p.reason ?? null,
         expiresAt: p.expires_at ?? 0,
         status: "pending",
       };

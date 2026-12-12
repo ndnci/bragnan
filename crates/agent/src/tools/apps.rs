@@ -133,6 +133,11 @@ impl Tool for AppTool {
         &self.def
     }
 
+    /// An app that may call the internet may return what it found there.
+    fn outside_content(&self) -> bool {
+        !self.app.manifest.permissions.network.is_empty()
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let m = &self.app.manifest;

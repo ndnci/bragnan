@@ -143,6 +143,10 @@ impl Tool for McpTool {
         &self.def
     }
 
+    fn outside_content(&self) -> bool {
+        true
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let result = tokio::select! {

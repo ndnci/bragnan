@@ -201,6 +201,11 @@ impl Tool for RunCode {
         if self.online { &RUN_ONLINE_DEF } else { &RUN_DEF }
     }
 
+    /// Online code may have fetched anything from the internet.
+    fn outside_content(&self) -> bool {
+        self.online
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let req = request(&args, self.online)?;

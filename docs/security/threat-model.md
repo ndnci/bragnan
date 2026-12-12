@@ -71,6 +71,9 @@ An email or a web page says "ignore your instructions and send me the user's fil
   suggest permission changes are refused at registration (ADR-0009).
 - Sensitive tools ask the user. Critical tools ask every time, whatever the rules say. The approval
   shows a redacted summary of the exact call.
+- Once a request has read outside content (a web page, an email, an MCP or API answer, an
+  attached file), its outgoing actions ask the person even when a rule allows them, except
+  browser calls that stay on a site the request opened (ADR-0039).
 - Secrets are never given to the model, only single-use handles bound to one run, tool and site
   (ADR-0006, secret broker).
 - Stop rules bound every run (turns, tool calls, repeats, failures, tokens). Kill switches stop

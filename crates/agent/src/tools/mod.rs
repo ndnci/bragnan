@@ -165,6 +165,20 @@ pub trait Tool: Send + Sync {
     fn reconcile(&self, _ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async { Ok(None) })
     }
+
+    /// Whether what the tool returns comes from outside the person's control (a web page, an
+    /// email, another service's answer). Once a request has read such content, its outgoing
+    /// actions ask the person first, whatever their rules say (ADR-0039). Default: no.
+    fn outside_content(&self) -> bool {
+        false
+    }
+
+    /// For a request that has read outside content: whether this outgoing call stays on a site
+    /// the request already opened (acting on that page, opening it again), so it needs no new
+    /// approval (ADR-0039). Default: no.
+    fn stays_on_site<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async { false })
+    }
 }
 
 /// Validates `args` against the tool's schema; the error lists what is wrong, for the model.
@@ -235,6 +249,15 @@ impl Registry {
 
     pub fn defs(&self) -> impl Iterator<Item = &ToolDef> {
         self.tools.values().map(|t| t.def())
+    }
+
+    /// The tools whose results are outside content (ADR-0039).
+    pub fn outside_content_tools(&self) -> Vec<String> {
+        self.tools
+            .iter()
+            .filter(|(_, t)| t.outside_content())
+            .map(|(name, _)| (*name).to_owned())
+            .collect()
     }
 
     /// Adds the email tools, which need the instance's mail settings.
@@ -400,6 +423,23 @@ mod tests {
         let def = r.get(code::RUN_ONLINE).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Sensitive, Effect::External));
         assert!(r.get(code::RUN).is_some());
+    }
+
+    #[test]
+    fn outside_content_comes_from_mail_the_web_and_other_services() {
+        let client = bragnan_sandbox::client::SandboxClient::new(
+            "http://127.0.0.1:8095",
+            bragnan_core::redact::Secret::new("x".repeat(32)),
+        )
+        .unwrap();
+        let r = Registry::builtin()
+            .with_mail(bragnan_mail::Settings::default())
+            .with_sandbox(Some(client.with_internet(true)));
+        let tools = r.outside_content_tools();
+        assert_eq!(tools.len(), 4, "{tools:?}");
+        let has = |name: &str| tools.iter().any(|t| t == name);
+        assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
+        assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
     }
 
     /// Without an embedder only shared words count: asking for an email must offer the email tools.
