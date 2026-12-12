@@ -150,6 +150,9 @@ function Approvals({ enabled }: { enabled: boolean }) {
             </Badge>
           </div>
           <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{a.summary}</p>
+          {a.reason === "outside_content" && (
+            <p className="m-0 text-[11px] text-muted">{tr("outsideContent")}</p>
+          )}
           <div className="flex justify-end gap-2">
             <Button
               size="compact-xs"

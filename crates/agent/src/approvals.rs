@@ -19,6 +19,9 @@ use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
 pub const EXPIRE_JOB_KIND: &str = "agent.approval_expire";
+/// Why an approval was asked beyond the tool's own rule: the request had read outside content
+/// before an outgoing action (ADR-0039).
+pub const OUTSIDE_CONTENT: &str = "outside_content";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Approval {
@@ -32,6 +35,8 @@ pub struct Approval {
     pub arguments: Value,
     pub status: String,
     pub remember: Option<String>,
+    /// [`OUTSIDE_CONTENT`] when asked because of outside content; `None` for the tool's own rule.
+    pub reason: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -42,7 +47,7 @@ pub struct Approval {
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, status::text AS status,
-     remember, expires_at, decided_at, created_at";
+     remember, reason, expires_at, decided_at, created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -95,6 +100,7 @@ pub fn describe(def: &ToolDef, args: &Value) -> (String, Value) {
 }
 
 /// Creates the approval request for a call, emits `approval.requested` and schedules its expiry.
+#[allow(clippy::too_many_arguments)]
 pub async fn request(
     tx: &mut Tx,
     scope: Scope,
@@ -103,12 +109,13 @@ pub async fn request(
     def: &ToolDef,
     call_id: &str,
     args: &Value,
+    reason: Option<&str>,
 ) -> Result<Approval, Error> {
     let (summary, arguments) = describe(def, args);
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING {COLUMNS}"
     )))
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -121,6 +128,7 @@ pub async fn request(
     .bind(&summary)
     .bind(&arguments)
     .bind(expires_at)
+    .bind(reason)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -132,7 +140,7 @@ pub async fn request(
         EventType::ApprovalRequested,
         json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": def.risk != Risk::Critical }),
+                "can_remember": def.risk != Risk::Critical, "reason": reason }),
     )
     .await?;
     let job = NewJob::new(
