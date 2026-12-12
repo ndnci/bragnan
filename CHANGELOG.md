@@ -12,6 +12,8 @@ its Conventional Commits.
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
 
 ### Vault
+- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
+  own site and the automation fills it in without asking you each time (ADR-0043).
 - The assistant signs in on web pages with your saved logins: the browser fills in the
   username, the password and the current two-step code from the vault, on that login's own site
   only. The model never sees them (ADR-0041).
