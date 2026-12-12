@@ -1,6 +1,7 @@
 # The pull request title becomes the commit message on main (squash merge), so it follows the
 # same rules as every commit: Conventional Commits, in English. The rules live in
-# .github/scripts/check-commit-message.sh, which the local commit-msg hook runs too.
+# .github/scripts/check-commit-message.sh, which the local commit-msg hook runs too. The
+# description carries no tool attribution either (AGENTS.md, working rule 3).
 name: PR title
 
 on:
@@ -31,4 +32,12 @@ jobs:
           # Dependency updates name packages, which are not English words.
           if [ "$AUTHOR" != "dependabot[bot]" ]; then
             printf '%s\n' "$TITLE" | sh .github/scripts/spellcheck.sh -
+          fi
+      - name: No tool attribution in the description
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$BODY" | grep -Eiq '^[[:space:]]*co-authored-by:|^[^[:alnum:]]*generated with \[?(claude|codex)'; then
+            echo "The description has a Co-authored-by or a \"Generated with\" line; remove it (AGENTS.md, working rule 3)." >&2
+            exit 1
           fi
