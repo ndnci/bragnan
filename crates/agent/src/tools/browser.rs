@@ -140,11 +140,7 @@ impl Shared {
     /// The value of a saved login's field for the page open now, and that page's site, which the
     /// driver checks again right before filling (ADR-0041). The handle only works in this run, for
     /// `browser_act`, on the site it was given for.
-    async fn secret(
-        &self,
-        ctx: &ToolCtx,
-        secret: &Value,
-    ) -> Result<(Zeroizing<String>, String), ToolError> {
+    async fn secret(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Zeroizing<String>, String), ToolError> {
         let tabs = self.call(ctx, "tabs", json!({})).await?;
         let current = tabs["current"].as_u64();
         let url = tabs["tabs"]
@@ -154,8 +150,7 @@ impl Shared {
             .find(|t| t["index"].as_u64() == current)
             .and_then(|t| t["url"].as_str())
             .unwrap_or_default();
-        let host = site(url)
-            .ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
+        let host = site(url).ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
         let handle = secret["handle"].as_str().unwrap_or_default();
         let env = &ctx.envelope;
         let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
