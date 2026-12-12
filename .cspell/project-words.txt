@@ -73,6 +73,7 @@ createapp
 creds
 CRET
 ctap
+dateutil
 datname
 Davefx
 DBCONFIG
@@ -187,6 +188,7 @@ Meteo
 mmin
 modalhead
 mountinfo
+MPLBACKEND
 MPLCONFIGDIR
 MPLE
 mrelease
