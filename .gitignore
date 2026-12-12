@@ -34,6 +34,10 @@ test-results/
 /backups/
 *.log
 
+# Coding agents: personal settings stay local (the shared ones are .claude/settings.json and
+# .codex/config.toml)
+.claude/settings.local.json
+
 # Editors / OS
 .DS_Store
 .idea/
