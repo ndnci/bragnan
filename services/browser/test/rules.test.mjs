@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore héllo
+// Sample text in other languages, on purpose. cspell:ignore héllo jbsw ehpk pxpjbswy
 // @ts-check
 import { describe, expect, it } from "vitest";
 import {
@@ -10,8 +10,10 @@ import {
   checkUrl,
   contentType,
   fileName,
+  maskKeys,
   previewHost,
   redact,
+  twoFactorKeys,
 } from "../src/rules.mjs";
 
 describe("rules", () => {
@@ -117,5 +119,34 @@ describe("previews", () => {
     const page = previewHost(v);
     expect(page).not.toContain("</script><script>alert");
     expect(page).toContain('sandbox="allow-scripts"');
+  });
+
+  it("finds two-step keys and hides them from what the model reads", () => {
+    const page = [
+      "Scan the code, or enter this key: JBSW Y3DP EHPK 3PXP",
+      "Key: jbswy3dpehpk3pxpjbswy3dp",
+      '<a href="otpauth://totp/Shop:ada?secret=JBSWY3DPEHPK3PXP&issuer=Shop">',
+    ].join("\n");
+    expect(twoFactorKeys(page)).toEqual([
+      "otpauth://totp/Shop:ada?secret=JBSWY3DPEHPK3PXP&issuer=Shop",
+      "JBSW Y3DP EHPK 3PXP",
+      "jbswy3dpehpk3pxpjbswy3dp",
+    ]);
+    const masked = maskKeys(page);
+    expect(masked).not.toMatch(/JBSW|jbswy3|otpauth/);
+    expect(masked).toContain("enter this key: [two-step key]");
+  });
+
+  it("leaves ordinary words and numbers alone", () => {
+    for (const text of [
+      "internationalization and localization",
+      "this that with from over",
+      "Order 2026-1234-5678",
+      "Read the TERMS and CONDITIONS carefully",
+      "abcdefghijklmnopqrstuvwxyz",
+    ]) {
+      expect(twoFactorKeys(text), text).toEqual([]);
+      expect(maskKeys(text)).toBe(text);
+    }
   });
 });

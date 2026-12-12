@@ -139,6 +139,7 @@ pub async fn issue(tx: &mut Tx, scope: Scope, g: Grant<'_>) -> Result<Zeroizing<
 
 /// A resolved secret: its kind and decrypted fields. Values are wiped when dropped.
 pub struct Resolved {
+    pub id: Uuid,
     pub kind: SecretKind,
     fields: Map<String, Value>,
 }
@@ -171,6 +172,30 @@ impl Drop for Resolved {
             }
         }
     }
+}
+
+/// The item behind a handle of `run_id`, without releasing anything: for the assistant's own
+/// pending logins (`created`), which check the rest. Same answer for any refusal.
+pub async fn secret_of(tx: &mut Tx, handle: &str, run_id: Uuid) -> Result<Uuid, Error> {
+    let refused = || {
+        Error::new(
+            ErrorKind::Forbidden,
+            "This credential handle cannot be used here.",
+        )
+    };
+    if !handle.starts_with(PREFIX) || handle.len() > 100 {
+        return Err(refused());
+    }
+    let id: Option<Uuid> = sqlx::query_scalar(
+        "SELECT secret_id FROM secret_grants WHERE handle_hash = $1 AND user_id = app_user()
+           AND run_id = $2 AND revoked_at IS NULL AND expires_at > now()",
+    )
+    .bind(hash(handle))
+    .bind(run_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    id.ok_or_else(refused)
 }
 
 /// Resolves a handle for `tool` sending to `host` within `run_id`. Any mismatch, an expired or
@@ -222,7 +247,11 @@ pub async fn resolve(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-    Ok(Resolved { kind, fields })
+    Ok(Resolved {
+        id: secret_id,
+        kind,
+        fields,
+    })
 }
 
 /// Revokes every handle of a run (called when it ends).

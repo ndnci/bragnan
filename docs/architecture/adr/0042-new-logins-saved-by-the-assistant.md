@@ -24,6 +24,25 @@ and the history. Asking the person to make the account by hand defeats the reque
 ## Consequences
 - The assistant can sign up on a site and sign in later with the same login, without the model
   ever seeing the password.
-- A sign-up that fails leaves the login in the vault, tagged: the assistant says so, and the
-  person deletes it there. Confirming the login only once the sign-up succeeds, and saving a
-  two-step key a site shows during sign-up without it going through the model, come later.
+- No ghost logins: a sign-up that fails removes its login (see the addendum below).
+
+## Addendum (2026-12-12): pending logins and two-step keys
+- **A new login is pending** until the request that saved it calls `confirm_credential` with
+  the handle: `signed_up: true` keeps it, `false` removes it. The item's metadata names the
+  request (`pending`, `pending_run`); no other request, and no other tool, can confirm or remove
+  it (`bragnan_vault::created`). This tool is low risk: it only acts on what the same request
+  just saved.
+- **A login still pending when the request ends** stays in the vault with a "Not confirmed"
+  badge; the person keeps it (saving the item clears the mark) or deletes it.
+- **Two-step keys never reach the model.** The browser driver hides written-out keys and
+  `otpauth://` addresses from page reads ("[two-step key]") and covers them in screenshots.
+  `browser_act` `save_two_factor` with the new login's handle has the driver read the key on the
+  login's own site and return it to the server only, which adds it to the pending login and
+  marks it as having a code. The model then fills the confirmation code with `secret` field
+  `totp`.
+- Keys are recognized as 16 to 128 base32 characters in one case with a digit, in equal groups
+  when split, so words are left alone; a key without any digit (about 4% of 16-character keys,
+  far fewer for longer ones) is not recognized and would show in page reads. A key shown only
+  as a QR code cannot be read: the site's "enter the key by hand" option is needed.
+- Adding a key is limited to the pending login of the same request: setting up two-step
+  sign-in on an existing account is the person's to do.

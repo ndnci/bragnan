@@ -1748,7 +1748,8 @@
       "expired": "Scaduto",
       "rotate": "Da cambiare",
       "shared": "Condiviso",
-      "sharedWithMe": "Condiviso con te"
+      "sharedWithMe": "Condiviso con te",
+      "pending": "Non confermato"
     },
     "fields": {
       "name": "Nome",
@@ -1789,6 +1790,8 @@
     "delete": "Elimina",
     "confirmDelete": "Eliminare «{name}»? Non potrà essere recuperato.",
     "expired": "Questo elemento è scaduto e non è più utilizzabile. Modificalo per inserire nuovi valori e una nuova data.",
+    "pending": "Bragnan ha salvato queste credenziali per un'iscrizione che non ha confermato. Tienile se l'account esiste, altrimenti eliminale.",
+    "keep": "Tieni",
     "rotate": "È ora di cambiarlo: va fatto entro il {date}.",
     "managedHelp": "Questo segreto appartiene a un fornitore di modelli o a una connessione. Gestiscilo lì; qui non viene mai mostrato.",
     "contents": "Contenuto",

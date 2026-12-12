@@ -28,6 +28,7 @@ use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::{SandboxClient, SandboxSession};
 use bragnan_sandbox::session::SessionRequest;
 use bragnan_vault::broker::{self, Resolved};
+use bragnan_vault::created;
 use bragnan_vault::totp::Totp;
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
@@ -142,6 +143,13 @@ impl Shared {
     /// driver checks again right before filling (ADR-0041). The handle only works in this run, for
     /// `browser_act`, on the site it was given for.
     async fn secret(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Zeroizing<String>, String), ToolError> {
+        let (item, host) = self.login(ctx, secret).await?;
+        let value = fill_value(&item, secret["field"].as_str().unwrap_or_default())?;
+        Ok((value, host))
+    }
+
+    /// The saved login behind a handle, when it is for the site of the page open now.
+    async fn login(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Resolved, String), ToolError> {
         let tabs = self.call(ctx, "tabs", json!({})).await?;
         let current = tabs["current"].as_u64();
         let url = tabs["tabs"]
@@ -159,8 +167,30 @@ impl Shared {
             .await
             .map_err(failed)?;
         tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
-        let value = fill_value(&item, secret["field"].as_str().unwrap_or_default())?;
-        Ok((value, host))
+        Ok((item, host))
+    }
+
+    /// Saves the two-step key the sign-up page shows into the login being created (ADR-0042):
+    /// the driver reads it on the login's site and it goes to the vault, never to the model.
+    async fn save_two_factor(&self, ctx: &ToolCtx, secret: &Value) -> Result<ToolOutput, ToolError> {
+        let (item, host) = self.login(ctx, secret).await?;
+        let id = item.id;
+        drop(item);
+        let r = self.call(ctx, "two_factor_key", json!({ "host": host })).await?;
+        let key = Zeroizing::new(r["key"].as_str().unwrap_or_default().to_owned());
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        created::add_two_factor(&mut tx, &ctx.envelope, ctx.scope, id, ctx.run_id, &key)
+            .await
+            .map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        Ok(ToolOutput {
+            content: format!(
+                "Saved the two-step key shown on {host} to the new login. To confirm it, type with \
+                 `secret` field totp: the current code is filled in."
+            ),
+            summary: format!("Saved a two-step key for {host} in the vault."),
+            subject: self.record(ctx).await,
+        })
     }
 
     /// Remembers the site the page is on, and with `opened` that the request opened it.
@@ -466,12 +496,14 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          give `nth` (from 0). To sign in, never type a password or a code yourself: `type` with \
          `secret` in place of `value`, a handle from find_credentials (for the browser) and the \
          field (`username`, `password`, or `totp` for the current two-step code); it is filled in on \
-         that site only and you never see it. Never type card numbers or other secrets: ask the \
+         that site only and you never see it. During a sign-up, when the site shows a two-step key \
+         (\"[two-step key]\" in the page), `save_two_factor` with the `secret` handle of the new \
+         login saves it to the vault. Never type card numbers or other secrets: ask the \
          person to do that part. Read the page again to see the result.",
         json!({
             "type": "object",
             "properties": {
-                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back"] },
+                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back", "save_two_factor"] },
                 "role": { "type": "string", "pattern": "^[a-z]{2,20}$" },
                 "name": { "type": "string", "minLength": 1, "maxLength": 500 },
                 "text": { "type": "string", "minLength": 1, "maxLength": 500 },
@@ -486,7 +518,7 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                         "handle": { "type": "string", "maxLength": 100 },
                         "field": { "type": "string", "enum": ["username", "password", "totp"] }
                     },
-                    "required": ["handle", "field"],
+                    "required": ["handle"],
                     "additionalProperties": false
                 }
             },
@@ -756,6 +788,14 @@ impl Tool for BrowserTool {
                     ))
                 }
                 Kind::Act => {
+                    if args["action"].as_str() == Some("save_two_factor") {
+                        let Some(secret) = args.get("secret") else {
+                            return Err(ToolError::Invalid(
+                                "save_two_factor needs the secret handle of the new login.".into(),
+                            ));
+                        };
+                        return s.save_two_factor(&ctx, secret).await;
+                    }
                     let (method, params, said) = match args.get("secret") {
                         None => act(&args)?,
                         Some(secret) => {

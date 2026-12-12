@@ -1748,7 +1748,8 @@
       "expired": "Expiré",
       "rotate": "À changer",
       "shared": "Partagé",
-      "sharedWithMe": "Partagé avec vous"
+      "sharedWithMe": "Partagé avec vous",
+      "pending": "Non confirmé"
     },
     "fields": {
       "name": "Nom",
@@ -1789,6 +1790,8 @@
     "delete": "Supprimer",
     "confirmDelete": "Supprimer « {name} » ? Il ne pourra pas être récupéré.",
     "expired": "Cet élément a expiré : il n’est plus utilisable. Modifiez-le pour saisir de nouvelles valeurs et une nouvelle date.",
+    "pending": "Bragnan a enregistré cet identifiant pour une inscription qu'il n'a pas confirmée. Gardez-le si le compte existe ; sinon supprimez-le.",
+    "keep": "Garder",
     "rotate": "Il est temps de le changer : à faire avant le {date}.",
     "managedHelp": "Ce secret appartient à un fournisseur de modèles ou à une connexion. Gérez-le là-bas ; il n’est jamais affiché ici.",
     "contents": "Contenu",
