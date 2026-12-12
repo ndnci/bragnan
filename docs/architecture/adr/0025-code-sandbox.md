@@ -80,6 +80,11 @@ check.
   servers over stdio (C-003) run in this sandbox as sessions (ADR-0027).
 - One container per run costs about a second of start-up (more with gVisor). That is acceptable
   for an assistant's tool call; nothing is reused between runs, which is the point.
+- A program is not thrown away unseen: its step keeps the code (the first 64 KiB, in
+  `run_steps.code`) and Activity shows it. Code that proves useful becomes an app (ADR-0032)
+  through a request the person reads and sends (**Make it an app**), not through a separate
+  "scripts" store with its own sharing and permissions. The code is text the model wrote, already
+  in the run's transcript; vault values never reach the model (ADR-0006), so they are not in it.
 - Tested against the real engine (`crates/sandbox/tests/docker.rs`): files in and out, no network,
   no writes outside `/work`, no privilege gain, time, memory and process limits, cut output, bad
   input refused, wrong token refused, no container left behind.

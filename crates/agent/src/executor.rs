@@ -1601,6 +1601,10 @@ impl AgentLoop<'_> {
                 )
                 .await;
         }
+        if let Some(code) = tool.shown_code(&args) {
+            let saved = steps::set_code(self.db, self.scope, step.id, &code).await;
+            saved.map_err(retry)?;
+        }
 
         let decision = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;

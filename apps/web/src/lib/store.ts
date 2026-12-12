@@ -89,6 +89,10 @@ interface UiState {
   /** The notification inbox in the header (opened from the sphere's approval badge too). */
   inboxOpen: boolean;
   setInboxOpen: (open: boolean) => void;
+  /** A request prepared elsewhere (Activity's "Make it an app"), put in the composer to read and send. */
+  composerDraft: string | null;
+  draftRequest: (text: string) => void;
+  setComposerDraft: (text: null) => void;
   /** The setup assistant (first visit, or reopened from Settings → Agent). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -111,6 +115,9 @@ export const useUi = create<UiState>((set) => ({
   focusRequest: null,
   memoryQuery: null,
   inboxOpen: false,
+  composerDraft: null,
+  draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
+  setComposerDraft: (composerDraft) => set({ composerDraft }),
   onboardingOpen: false,
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),

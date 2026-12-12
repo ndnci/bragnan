@@ -1687,6 +1687,12 @@
       "fit": "Ajuster la carte",
       "minimap": "Vue d’ensemble",
       "nodeHelp": "Appuyez sur Entrée pour voir les détails de cette étape."
+    },
+    "code": {
+      "show": "Voir le code {language}",
+      "truncated": "Le code est trop long pour être montré en entier.",
+      "makeApp": "En faire une app",
+      "request": "Fais de ce programme une app durable que je pourrai relancer depuis Apps. Garde ce qu'il fait, et demande-moi ce qui doit changer d'une exécution à l'autre."
     }
   },
   "vault": {

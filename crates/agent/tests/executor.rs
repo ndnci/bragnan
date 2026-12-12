@@ -600,6 +600,48 @@ async fn invalid_arguments_are_explained_to_the_model() {
 }
 
 #[tokio::test]
+async fn the_program_a_step_runs_is_kept_for_activity() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let job = run_job(
+        &db,
+        ada,
+        r#"Add up [[tool:run_code {"language":"python","code":"print(1 + 2)"}]]"#,
+    )
+    .await;
+    // Nothing listens there: the program cannot run, and its step still shows what it was.
+    let token = bragnan_core::redact::Secret::new("x".repeat(32));
+    let client = bragnan_sandbox::client::SandboxClient::new("http://127.0.0.1:9", token).unwrap();
+    let tools = Registry::builtin().with_sandbox(Some(client));
+    let models = bragnan_agent::memory::Embedders::new(
+        env(),
+        Mode::Test,
+        std::env::temp_dir().join("bragnan-no-models"),
+    );
+    let cancel = CancellationToken::new();
+    let done = execute(&db, &env(), Mode::Test, &tools, &models, &job, &cancel).await;
+    done.unwrap();
+
+    let run = run_state(&db, ada, job.run_id).await;
+    assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
+    assert_eq!(
+        tool_steps(&db, run.id).await,
+        vec![("run_code".into(), "failed".into())]
+    );
+    let mut tx = db.scoped(ada).await.unwrap();
+    let graph = bragnan_agent::activity::graph(&mut tx, run.id).await.unwrap();
+    let code = graph.steps.iter().find_map(|s| s.code.clone()).unwrap();
+    assert_eq!(code.0, steps::StepCode::new("python", "print(1 + 2)"));
+    assert!(!code.0.truncated);
+    tx.commit().await.unwrap();
+
+    // A long program is cut, and says so.
+    let long = "#".repeat(steps::MAX_SHOWN_CODE + 1);
+    let cut = steps::StepCode::new("bash", &long);
+    assert_eq!((cut.source.len(), cut.truncated), (steps::MAX_SHOWN_CODE, true));
+}
+
+#[tokio::test]
 async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;

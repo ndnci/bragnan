@@ -4,6 +4,7 @@ import { CloseButton } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { durationSeconds, type ActivityStep } from "@/lib/activityGraph";
 import { formatMoney } from "@/lib/money";
+import { StepCodeView } from "./StepCode";
 
 /** Details of the selected step (or of every call in a group of repeated tool calls). */
 export function StepInspector({
@@ -85,6 +86,7 @@ export function StepInspector({
                   </>
                 )}
               </dl>
+              {s.code && <StepCodeView code={s.code} />}
             </li>
           );
         })}
