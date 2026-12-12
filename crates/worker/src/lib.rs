@@ -1,5 +1,6 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
+pub mod app_jobs;
 pub mod automation_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
@@ -53,6 +54,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         .max_attempts(1);
         if let Err(e) = queue.enqueue(sources).await {
             tracing::warn!(error = %e, "could not schedule the password manager sync");
+        }
+        // The Python app runtime, kept in step with the administrators' switch (ADR-0049).
+        let python = NewJob::new(
+            DEFAULT_QUEUE,
+            app_jobs::PYTHON_RUNTIME_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("apps.python_runtime:{hour_key}"))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(python).await {
+            tracing::warn!(error = %e, "could not schedule the Python runtime check");
         }
         // Embedding catch-up every two minutes.
         let sweep = NewJob::new(

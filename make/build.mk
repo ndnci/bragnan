@@ -28,3 +28,12 @@ lint: ## Clippy (deny warnings) + ESLint + requirements matrix paths
 .PHONY: apps-examples
 apps-examples: ## Build and package the example apps (examples/apps/dist)
 	@scripts/build-example-apps.sh
+
+# The Python app runtime (ADR-0049), built in a pinned image; the Python app tests load it.
+PYTHON_RUNTIME := target/python-runtime/bragnan-python-runtime.wasm
+$(PYTHON_RUNTIME): runtimes/python/SHA256 runtimes/python/Cargo.toml runtimes/python/Cargo.lock $(wildcard runtimes/python/src/*.rs)
+	@scripts/python-runtime.sh
+
+.PHONY: python-runtime
+python-runtime: ## Build the Python app runtime (needs Docker; checked against runtimes/python/SHA256)
+	@scripts/python-runtime.sh

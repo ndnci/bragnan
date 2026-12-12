@@ -373,6 +373,70 @@
         }
       }
     },
+    "/api/v1/admin/apps/python": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getPythonApps",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PythonApps"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "setPythonApps",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PythonAppsSwitch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PythonApps"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/apps/registries": {
       "get": {
         "tags": [
@@ -23053,6 +23117,56 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "PythonApps": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "state",
+          "changed_at",
+          "file",
+          "downloadable"
+        ],
+        "properties": {
+          "changed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "downloadable": {
+            "type": "boolean",
+            "description": "This server knows where its release is and downloads the runtime itself."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "An administrator turned Python apps on."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last download failed."
+          },
+          "file": {
+            "type": "string",
+            "description": "The runtime's file name in the release, for an instance that cannot download it."
+          },
+          "state": {
+            "type": "string",
+            "description": "What the worker last did with the runtime: `off`, `downloading`, `ready` or `failed`."
+          }
+        }
+      },
+      "PythonAppsSwitch": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
           }
         }
       },

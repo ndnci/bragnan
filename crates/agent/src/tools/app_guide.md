@@ -3,7 +3,8 @@
 An app adds tools the assistant can use, and optionally a small interface shown in Bragnan. Write
 it in **JavaScript**: there is no build, and a draft is checked and tested in seconds. It runs
 sandboxed with only the permissions its manifest declares and the person accepts. Write one only
-when the person asks for an app (or agrees to your suggestion of one). Use Rust only when the
+when the person asks for an app (or agrees to your suggestion of one). Use Python only when the
+person asks for it and the instance has Python apps on (topic `python`), Rust only when the
 person asks for it (topic `rust`).
 
 ## The workflow

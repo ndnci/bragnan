@@ -15,6 +15,7 @@ AKIDEXAMPLE
 AKTEST
 Alfama
 alikes
+altzone
 anchore
 apikey
 appdb
@@ -179,6 +180,7 @@ libgomp
 libonnxruntime
 Libri
 LIMACTL
+listdir
 listrow
 MAKEFLAGS
 Malo
@@ -249,6 +251,8 @@ presentationml
 Pressable
 PROPFIND
 protonpass
+pyfunction
+pymodule
 PYTHONDONTWRITEBYTECODE
 pythonhosted
 PYTHONSTARTUP
@@ -283,6 +287,7 @@ rusqlite
 RUSTDOCFLAGS
 RUSTFLAGS
 rustls
+rustpython
 SAMEORIGIN
 Scaleway
 sccache

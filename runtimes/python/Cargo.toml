@@ -1,0 +1,38 @@
+[package]
+name = "bragnan-python-runtime"
+description = "Runs Bragnan apps written in Python: a Python interpreter (RustPython) behind the app ABI (host API 1)."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+# Built for wasm32-wasip1 by scripts/python-runtime.sh, in a pinned image so that the same
+# sources give the same bytes; servers download it when Python apps are turned on (ADR-0049).
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# The standard library's pure Python modules are frozen in; no threads. `host_env` gives `os`
+# (which much of the standard library imports) over WASI, where the host provides nothing: no
+# files, no environment, no sockets; clocks and randomness work. Pinned: the interpreter is part
+# of the sandbox. The lockfile follows the versions RustPython 0.6.0 was released with.
+rustpython = { version = "=0.6.0", default-features = false, features = ["freeze-stdlib", "host_env"] }
+# Named directly for the `#[pymodule]` macro, which refers to it; the same crate RustPython uses.
+rustpython-vm = { version = "=0.6.0", default-features = false }
+
+# RustPython 0.6.0 freezes the standard library in a HashMap's order, which changes with every
+# build: the vendored copy sorts it (vendor/README.md).
+[patch.crates-io]
+rustpython-derive-impl = { path = "vendor/rustpython-derive-impl" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[lints.rust]
+# The WebAssembly ABI (exports, raw memory handover) needs a few unsafe blocks, all in `abi`.
+unsafe_op_in_unsafe_fn = "deny"

@@ -61,6 +61,9 @@ jobs:
           context: .
           file: deploy/docker/${{ matrix.image }}.Dockerfile
           platforms: linux/${{ matrix.arch }}
+          # The server downloads the Python app runtime from this repository's release (ADR-0049).
+          build-args: |
+            BRAGNAN_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true

@@ -188,6 +188,10 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::apps::unblock),
         )
         .route("/admin/updates", get(routes::updates::status))
+        .route(
+            "/admin/apps/python",
+            get(routes::python_apps::status).put(routes::python_apps::set),
+        )
         .route("/admin/updates/check", post(routes::updates::check_now))
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))

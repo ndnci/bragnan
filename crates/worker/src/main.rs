@@ -80,8 +80,11 @@ async fn serve() -> anyhow::Result<()> {
         cfg.storage_dir.join("models").join("embeddings"),
     );
 
-    let app_runtime =
-        std::sync::Arc::new(bragnan_apps::runtime::Runtime::new().context("cannot start the app sandbox")?);
+    let app_runtime = std::sync::Arc::new(
+        bragnan_apps::runtime::Runtime::new()
+            .context("cannot start the app sandbox")?
+            .with_apps_dir(cfg.apps.data_dir.clone()),
+    );
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
@@ -111,6 +114,10 @@ async fn serve() -> anyhow::Result<()> {
         usage_detail_days: cfg.usage_detail_days,
     })
     .register(bragnan_worker::task_jobs::Reminders)
+    .register(bragnan_worker::app_jobs::PythonRuntime {
+        apps_dir: cfg.apps.data_dir.clone(),
+        production: cfg.mode == bragnan_core::config::Mode::Production,
+    })
     .register(bragnan_worker::updates::Check::from_config(&cfg))
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)

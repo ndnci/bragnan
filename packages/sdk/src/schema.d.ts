@@ -137,6 +137,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/apps/python": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPythonApps"];
+        put: operations["setPythonApps"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/apps/registries": {
         parameters: {
             query?: never;
@@ -7151,6 +7167,23 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        PythonApps: {
+            /** Format: date-time */
+            changed_at: string;
+            /** @description This server knows where its release is and downloads the runtime itself. */
+            downloadable: boolean;
+            /** @description An administrator turned Python apps on. */
+            enabled: boolean;
+            /** @description Why the last download failed. */
+            error?: string | null;
+            /** @description The runtime's file name in the release, for an instance that cannot download it. */
+            file: string;
+            /** @description What the worker last did with the runtime: `off`, `downloading`, `ready` or `failed`. */
+            state: string;
+        };
+        PythonAppsSwitch: {
+            enabled: boolean;
+        };
         Readiness: {
             database: string;
             migrations: string;
@@ -8781,6 +8814,64 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPythonApps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PythonApps"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPythonApps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PythonAppsSwitch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PythonApps"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

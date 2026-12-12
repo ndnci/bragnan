@@ -7,6 +7,7 @@ import { useState } from "react";
 import { appFileUrl, useApps, type App } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { AppAdmin } from "./apps/AppAdmin";
+import { PythonAppsCard } from "./apps/PythonAppsCard";
 import { AppDetails } from "./apps/AppDetails";
 import { DraftsView } from "./apps/DraftsView";
 import { PublishView } from "./apps/PublishView";
@@ -98,6 +99,7 @@ function Apps() {
         )}
       </Card>
       {apps.data.admin && <RegistriesCard />}
+      {apps.data.admin && <PythonAppsCard />}
       {apps.data.admin && <AppAdmin list={apps.data} />}
     </div>
   );

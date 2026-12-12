@@ -796,6 +796,32 @@ export function useSetSandboxSites() {
   });
 }
 
+// ── Python apps (administrators, ADR-0049) ──────────────────────────────────
+
+export const pythonAppsKeys = { status: ["admin", "apps", "python"] as const };
+export type PythonApps = Schemas["PythonApps"];
+
+/** The switch and the runtime's state; asked again every few seconds while it is being fetched. */
+export function usePythonApps() {
+  return useQuery({
+    queryKey: pythonAppsKeys.status,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/apps/python")),
+    refetchInterval: (q) => {
+      const d = q.state.data;
+      const busy = d && (d.enabled ? d.state === "off" || d.state === "downloading" : d.state !== "off");
+      return busy ? 3000 : false;
+    },
+  });
+}
+
+export function useSetPythonApps() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (enabled: boolean) => unwrap(api.PUT("/api/v1/admin/apps/python", { body: { enabled } })),
+    onSuccess: (data) => qc.setQueryData(pythonAppsKeys.status, data),
+  });
+}
+
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({

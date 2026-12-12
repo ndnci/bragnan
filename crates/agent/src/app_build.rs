@@ -1,4 +1,4 @@
-//! Building an app draft (ADR-0032): a JavaScript draft is checked and tested in the app runtime
+//! Building an app draft (ADR-0032): a JavaScript (or Python, ADR-0049) draft is checked and tested in the app runtime
 //! itself, in seconds (ADR-0046); a Rust draft is compiled and tested in the sandbox's build
 //! image, when the instance allows Rust apps. The interface is captured offline in the sandbox's
 //! browser with the draft's sample tool outputs, then the package is assembled, loaded and put
@@ -11,7 +11,7 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_apps::{
-    drafts::{self, BuildReport, Draft, JsTest, Screen},
+    drafts::{self, BuildReport, Draft, Screen, ScriptTest},
     package::Package,
     publish::{self, Check, CheckStatus},
     runtime::{CallError, HttpRequest, HttpResponse, LoadedApp, Runtime, Services},
@@ -195,6 +195,12 @@ async fn run(
             }
             _ => return failed("compile", tail(&format!("{}\n{}", r.stdout, r.stderr))),
         }
+    } else if m.is_python() && !b.runtime.python_available() {
+        return Err(Error::new(
+            ErrorKind::Unavailable,
+            "Python apps are not turned on on this instance. Write the app in JavaScript instead \
+             (app_authoring_guide, topic javascript).",
+        ));
     } else if !m.tools.is_empty() && m.script.is_none() {
         return failed(
             "manifest",
@@ -229,7 +235,7 @@ async fn run(
             Ok(app) => app,
             Err(e) => return failed("module", e.to_string()),
         };
-        let list = match drafts::js_tests(d) {
+        let list = match drafts::script_tests(d) {
             Ok(l) => l,
             Err(e) => return failed("tests", e),
         };
@@ -239,7 +245,7 @@ async fn run(
                 drafts::TESTS
             ));
         } else {
-            let (passed, text) = run_js_tests(&b.runtime, &pkg, &app, &list, cancel).await;
+            let (passed, text) = run_script_tests(&b.runtime, &pkg, &app, &list, cancel).await;
             if !passed {
                 let mut report = BuildReport::failed(rev, "tests", String::new());
                 report.log = None;
@@ -280,7 +286,7 @@ async fn run(
     Ok((report, Some(bytes)))
 }
 
-/// What a JavaScript app's tests get from the host: its own empty database, and nothing else.
+/// What a script app's tests get from the host: its own empty database, and nothing else.
 struct TestServices;
 
 impl Services for TestServices {
@@ -306,13 +312,13 @@ fn quoted(s: &str) -> String {
     format!("{cut}…")
 }
 
-/// Runs a JavaScript draft's tests in order on one empty database: whether all passed, and a
+/// Runs a script draft's tests in order on one empty database: whether all passed, and a
 /// line per test.
-async fn run_js_tests(
+async fn run_script_tests(
     runtime: &Runtime,
     pkg: &Package,
     app: &Arc<LoadedApp>,
-    tests: &[JsTest],
+    tests: &[ScriptTest],
     cancel: &CancellationToken,
 ) -> (bool, String) {
     let dir = std::env::temp_dir().join(format!("bragnan-draft-tests-{}", Uuid::now_v7()));
