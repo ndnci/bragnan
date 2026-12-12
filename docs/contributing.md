@@ -16,6 +16,12 @@ make dev     # API, worker and web app in watch mode
 make help    # every target
 ```
 
+`make dev` builds the API and the worker, starts the three processes and ends on a summary: the
+web app's address and, until the first administrator exists, the one-time setup link (a new one
+at each start if needed). Their logs go to `target/dev-logs/`, which `make dev-logs` follows from
+another terminal; the terminal of `make dev` shows only warnings and errors, or every line with
+`make dev LOGS=1`.
+
 `make dev` runs on your computer in demo mode: the offline model answers, and real models and
 the code sandbox are off. An agent with a real model acts on whatever it can reach, and here that
 would be your files and accounts.
@@ -24,6 +30,7 @@ would be your files and accounts.
 
 ```sh
 make dev-vm      # the same loop inside a disposable VM: real models allowed (http://localhost:3100)
+make dev-vm-logs # follow its logs, from another terminal
 make try         # Bragnan installed in the VM as on a server (http://localhost:3180)
 make vm-shell    # a shell in the VM
 make vm-stop     # stop it; everything in it is kept

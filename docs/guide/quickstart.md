@@ -64,6 +64,7 @@ make setup   # checks prerequisites, writes .env with random secrets, installs J
 make dev     # PostgreSQL, then the API, the worker and the web app in watch mode
 ```
 
-The API prints the setup link; the web app is on `http://localhost:3000`. `make seed-demo` adds a
+`make dev` ends on a summary: the web app's address (`http://localhost:3000`) and, until the first
+administrator exists, the one-time setup link. `make seed-demo` adds a
 clearly fictional demo account to look around; it is refused in production. See
 [Contributing](../contributing.md).

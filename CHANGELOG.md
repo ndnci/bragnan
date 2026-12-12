@@ -13,6 +13,10 @@ its Conventional Commits.
   platform templates and the installer's summary link to it.
 
 ### Development
+- `make dev` and `make dev-vm` end on a summary with the web app's address and, until the first
+  administrator exists, the setup link (issued again at each start when needed). The processes'
+  logs go to `target/dev-logs/` (`make dev-logs`, `make dev-vm-logs`); the terminal shows warnings
+  and errors, or every line with `LOGS=1`.
 - Screenshots are taken again whenever the web application changes, instead of at each release,
   and live on the `screenshots` branch rather than in the repository's history. A pull request
   that changes the interface shows the screens it changes (before, after, pixel difference) in its
