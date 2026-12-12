@@ -7,6 +7,7 @@ pub mod drafts;
 pub mod manifest;
 pub mod package;
 pub mod publish;
+pub mod python;
 pub mod registry;
 pub mod runtime;
 pub mod sources;

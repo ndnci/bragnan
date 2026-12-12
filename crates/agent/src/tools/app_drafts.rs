@@ -26,6 +26,9 @@ pub const SUBMIT: &str = "app_draft_submit";
 
 const OVERVIEW: &str = include_str!("app_guide.md");
 const RUST: &str = include_str!("app_guide_rust.md");
+const PYTHON: &str = include_str!("../../../../docs/apps/python.md");
+const PYTHON_SCRIPT: &str = include_str!("../../../../examples/apps/expenses/app.py");
+const PYTHON_MANIFEST: &str = include_str!("../../../../examples/apps/expenses/manifest.json");
 const MANIFEST: &str = include_str!("../../../../docs/apps/manifest.md");
 const INTERFACE: &str = include_str!("../../../../docs/apps/interfaces.md");
 const JAVASCRIPT: &str = include_str!("../../../../docs/apps/javascript.md");
@@ -97,13 +100,13 @@ static GUIDE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "How to write a Bragnan app (tools in JavaScript, an optional interface) when the person \
                   asks you to make, build or create an app: the workflow, the files, the JavaScript API, the \
                   manifest, interfaces and a complete example. Read `overview` before writing a draft; \
-                  `rust` only when the person asks for an app in Rust.",
+                  `python` or `rust` only when the person asks for an app in that language.",
     parameters: json!({
         "type": "object",
         "properties": {
             "topic": {
                 "type": "string",
-                "enum": ["overview", "javascript", "manifest", "interface", "example", "rust"]
+                "enum": ["overview", "javascript", "manifest", "interface", "example", "python", "rust"]
             }
         },
         "required": ["topic"],
@@ -130,6 +133,9 @@ impl Tool for Guide {
                     format!("{INTERFACE}\n\n## Example page (habits app)\n\n```html\n{EXAMPLE_PAGE}\n```\n")
                 }
                 "javascript" => JAVASCRIPT.to_string(),
+                "python" => format!(
+                    "{PYTHON}\n## Example: the expenses app\n\n### manifest.json\n\n```json\n{PYTHON_MANIFEST}\n```\n\n### app.py\n\n```python\n{PYTHON_SCRIPT}\n```\n"
+                ),
                 "example" => example(),
                 "rust" => format!(
                     "{RUST}\n## Example: src/lib.rs of the habits app\n\nThree tools on the app's SQLite database, with tests.\n\n```rust\n{RUST_CODE}\n```\n"
@@ -588,6 +594,7 @@ mod tests {
             format!("{INTERFACE}{EXAMPLE_PAGE}"),
             example(),
             format!("{RUST}{RUST_CODE}"),
+            format!("{PYTHON}{PYTHON_MANIFEST}{PYTHON_SCRIPT}"),
         ] {
             assert!(
                 text.chars().count() < crate::executor::MAX_TOOL_OUTPUT_CHARS - 500,

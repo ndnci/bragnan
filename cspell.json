@@ -82,6 +82,7 @@
     "crates/evals/src/corpus.rs",
     "crates/notify/src/text.rs",
     "examples/apps/*/app/manifest.json",
-    "examples/apps/*/manifest.json"
+    "examples/apps/*/manifest.json",
+    "runtimes/python/vendor/**"
   ]
 }

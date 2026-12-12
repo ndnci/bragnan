@@ -25,6 +25,8 @@ use crate::{error, routes};
         routes::health_center::diagnostics,
         routes::updates::status,
         routes::updates::check_now,
+        routes::python_apps::status,
+        routes::python_apps::set,
         routes::apps::list,
         routes::app_drafts::list,
         routes::app_drafts::detail,

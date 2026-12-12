@@ -83,6 +83,7 @@ const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: "Writing apps", link: "/apps/" },
         { text: "JavaScript apps", link: "/apps/javascript" },
+        { text: "Python apps", link: "/apps/python" },
         { text: "Manifest", link: "/apps/manifest" },
         { text: "Interfaces", link: "/apps/interfaces" },
         { text: "ABI", link: "/apps/abi" },

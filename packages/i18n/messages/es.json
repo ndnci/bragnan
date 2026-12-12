@@ -2495,6 +2495,17 @@
       "drafts": "Borradores",
       "skills": "Skills",
       "publish": "Publicar"
+    },
+    "python": {
+      "title": "Apps en Python",
+      "intro": "Las apps pueden escribirse en Python además de en JavaScript. Su motor (unos 21 MB) se descarga de la publicación de esta versión cuando las activas, se verifica y se elimina cuando las desactivas.",
+      "label": "Permitir apps escritas en Python",
+      "hint": "Cada llamada de una app Python inicia un intérprete: algo más lenta que en JavaScript. El asistente solo escribe apps en Python cuando alguien lo pide.",
+      "ready": "Listo",
+      "downloading": "Descargando…",
+      "failed": "No disponible",
+      "failedWhy": "No se pudo obtener el motor.",
+      "byHand": "Puedes colocar tú mismo {file}, de la publicación de esta versión, en la carpeta runtimes de la carpeta de apps: se verifica de la misma forma."
     }
   },
   "skills": {

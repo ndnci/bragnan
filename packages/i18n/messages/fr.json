@@ -2495,6 +2495,17 @@
       "drafts": "Brouillons",
       "skills": "Skills",
       "publish": "Publier"
+    },
+    "python": {
+      "title": "Apps Python",
+      "intro": "Les apps peuvent être écrites en Python comme en JavaScript. Leur moteur (environ 21 Mo) est téléchargé depuis la publication de cette version quand vous les activez, vérifié, puis supprimé quand vous les désactivez.",
+      "label": "Autoriser les apps écrites en Python",
+      "hint": "Chaque appel d'une app Python démarre un interpréteur : un peu plus lent qu'en JavaScript. L'assistant n'écrit d'apps Python que si on le lui demande.",
+      "ready": "Prêt",
+      "downloading": "Téléchargement…",
+      "failed": "Indisponible",
+      "failedWhy": "Le moteur n'a pas pu être récupéré.",
+      "byHand": "Vous pouvez placer vous-même {file}, tiré de la publication de cette version, dans le dossier runtimes du dossier des apps : il est vérifié de la même façon."
     }
   },
   "skills": {

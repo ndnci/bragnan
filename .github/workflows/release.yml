@@ -42,6 +42,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Browser extension (Chrome, Firefox and the sources for review)
         run: pnpm --filter @bragnan/extension zip
+      - name: Python app runtime (the server downloads it from here and checks its pinned SHA-256)
+        run: |
+          out="dist/release/$TAG"
+          mkdir -p "$out"
+          scripts/python-runtime.sh --out "$out/bragnan-python-runtime-$(head -c 16 runtimes/python/SHA256).wasm"
       - name: Release files
         env:
           # The project's own addresses (repository variables); without them, GitHub's.

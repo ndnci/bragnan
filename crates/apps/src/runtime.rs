@@ -13,7 +13,9 @@
 //!
 //! An app may instead carry a JavaScript script (`"script"` in the manifest): the host runs it in
 //! its own JavaScript runtime, itself such a module (`runtimes/js`, ADR-0046), which gets the
-//! script with each call's input (`"source"`). Same sandbox, same limits, same broker.
+//! script with each call's input (`"source"`). Same sandbox, same limits, same broker. A Python
+//! script (`.py`) runs the same way in the Python runtime (`runtimes/python`, ADR-0049), which
+//! also gets the app API (`"prelude"`), when the instance has it (see [`crate::python`]).
 //!
 //! Every call gets a fresh instance (no state survives between calls but the app's storage), a
 //! memory ceiling, a fuel budget and a wall-clock deadline. The broker only does what the manifest
@@ -22,6 +24,7 @@
 
 use std::collections::HashMap;
 use std::future::Future;
+use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex, OnceLock, Weak};
 use std::time::Duration;
@@ -144,8 +147,10 @@ pub struct LoadedApp {
     pub manifest: Manifest,
     pub checksum: String,
     module: Module,
-    /// The app's JavaScript, given to the JavaScript runtime with each call.
+    /// The app's script, given to its runtime with each call.
     script: Option<Arc<str>>,
+    /// The script is Python: it runs in the Python runtime, with the app API.
+    python: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -205,6 +210,10 @@ pub struct Runtime {
     cache: Mutex<HashMap<String, Arc<LoadedApp>>>,
     /// The JavaScript runtime, compiled on first use and shared by every JavaScript app.
     js: OnceLock<Module>,
+    /// The apps folder, where the Python runtime is kept when Python apps are on.
+    apps_dir: Option<PathBuf>,
+    /// The Python runtime, compiled on first use while its file is there (ADR-0049).
+    python: Mutex<Option<Module>>,
     _ticker: Arc<()>,
 }
 
@@ -245,8 +254,67 @@ impl Runtime {
             linker,
             cache: Mutex::new(HashMap::new()),
             js: OnceLock::new(),
+            apps_dir: None,
+            python: Mutex::new(None),
             _ticker: alive,
         })
+    }
+
+    /// Runs Python apps with the runtime kept in this apps folder, while it is there.
+    #[must_use]
+    pub fn with_apps_dir(mut self, dir: PathBuf) -> Self {
+        self.apps_dir = Some(dir);
+        self
+    }
+
+    /// Uses these bytes as the Python runtime: only the pinned runtime is accepted.
+    pub fn set_python(&self, wasm: &[u8]) -> Result<(), AppError> {
+        crate::python::check(wasm).map_err(AppError::Runtime)?;
+        let module = self.compile(wasm)?;
+        if let Ok(mut p) = self.python.lock() {
+            *p = Some(module);
+        }
+        Ok(())
+    }
+
+    /// Whether Python apps can run here: the runtime was given, or its file is in the apps
+    /// folder. A runtime whose file was deleted (Python apps turned off) is dropped.
+    pub fn python_available(&self) -> bool {
+        let on_disk = self.apps_dir.as_ref().map(|d| crate::python::path(d).is_file());
+        match on_disk {
+            Some(true) => true,
+            Some(false) => {
+                if let Ok(mut p) = self.python.lock() {
+                    *p = None;
+                }
+                false
+            }
+            None => self.python.lock().is_ok_and(|p| p.is_some()),
+        }
+    }
+
+    /// The Python runtime module (compiled once while its file stays: several seconds).
+    fn python_runtime(&self) -> Result<Module, AppError> {
+        const OFF: &str = "Python apps are not turned on on this instance";
+        if !self.python_available() {
+            return Err(AppError::Runtime(OFF.into()));
+        }
+        if let Some(m) = self.python.lock().ok().and_then(|p| p.clone()) {
+            return Ok(m);
+        }
+        let dir = self
+            .apps_dir
+            .as_ref()
+            .ok_or_else(|| AppError::Runtime(OFF.into()))?;
+        let wasm = crate::python::read(dir)
+            .map_err(AppError::Runtime)?
+            .ok_or_else(|| AppError::Runtime(OFF.into()))?;
+        self.set_python(&wasm)?;
+        self.python
+            .lock()
+            .ok()
+            .and_then(|p| p.clone())
+            .ok_or_else(|| AppError::Runtime(OFF.into()))
     }
 
     /// Compiles (once per checksum) and checks the module's imports and exports; for a JavaScript
@@ -277,7 +345,7 @@ impl Runtime {
         Ok(self.keep(manifest, checksum, module, None))
     }
 
-    /// Readies a JavaScript app: its script runs in the JavaScript runtime.
+    /// Readies an app written as a script: it runs in the JavaScript or the Python runtime.
     pub fn prepare_script(
         &self,
         manifest: &Manifest,
@@ -292,7 +360,11 @@ impl Runtime {
         }
         let source = std::str::from_utf8(script)
             .map_err(|_| AppError::Module("the script is not UTF-8 text".into()))?;
-        let module = self.js_runtime()?;
+        let module = if manifest.is_python() {
+            self.python_runtime()?
+        } else {
+            self.js_runtime()?
+        };
         Ok(self.keep(manifest, checksum, module, Some(source.into())))
     }
 
@@ -306,6 +378,7 @@ impl Runtime {
         let app = Arc::new(LoadedApp {
             manifest: manifest.clone(),
             checksum: checksum.to_string(),
+            python: script.is_some() && manifest.is_python(),
             module,
             script,
         });
@@ -328,10 +401,10 @@ impl Runtime {
     /// its manifest declares. Its top-level code gets no host services. Other apps: [`Self::load`].
     pub async fn verify(&self, package: &Package) -> Result<Arc<LoadedApp>, AppError> {
         let app = self.load(package)?;
-        let Some(script) = &app.script else {
+        if app.script.is_none() {
             return Ok(app);
-        };
-        let input = json!({"check": true, "source": script.as_ref()});
+        }
+        let input = with_script(&app, json!({"check": true}));
         let outcome = self.run(&app, Arc::new(NoServices), None, input).await;
         let found = match outcome.result {
             Ok(r) => serde_json::from_str::<Vec<String>>(&r.content)
@@ -340,8 +413,13 @@ impl Runtime {
         };
         let declared: Vec<&str> = package.manifest.tools.iter().map(|t| t.name.as_str()).collect();
         if let Some(missing) = declared.iter().find(|t| !found.iter().any(|f| f == *t)) {
+            let how = if app.python {
+                format!("@bragnan.tool above def {missing}(...)")
+            } else {
+                format!("bragnan.tools({{ {missing}(args) {{ ... }} }})")
+            };
             return Err(AppError::Module(format!(
-                "the script does not register the tool {missing} (bragnan.tools({{ {missing}(args) {{ ... }} }}))"
+                "the script does not register the tool {missing} ({how})"
             )));
         }
         if let Some(extra) = found.iter().find(|f| !declared.contains(&f.as_str())) {
@@ -401,10 +479,17 @@ impl Runtime {
         tool: &str,
         args: Value,
     ) -> CallOutcome {
-        let mut input = json!({"tool": tool, "args": args});
-        if let Some(script) = &app.script {
-            input["source"] = Value::String(script.to_string());
+        if app.python && !self.python_available() {
+            return CallOutcome {
+                result: Err(CallError::Failed(
+                    "Python apps are turned off on this instance".into(),
+                )),
+                logs: Vec::new(),
+                fuel_used: 0,
+                http_calls: 0,
+            };
         }
+        let input = with_script(app, json!({"tool": tool, "args": args}));
         self.run(app, services, data, input).await
     }
 
@@ -801,6 +886,17 @@ async fn fill_secrets(
     }
     out.push_str(rest);
     Ok(out)
+}
+
+/// A call's input with the app's script, and the app API for Python.
+fn with_script(app: &LoadedApp, mut input: Value) -> Value {
+    if let Some(script) = &app.script {
+        input["source"] = Value::String(script.to_string());
+        if app.python {
+            input["prelude"] = Value::String(crate::python::PRELUDE.into());
+        }
+    }
+    input
 }
 
 #[cfg(test)]

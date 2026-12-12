@@ -1,7 +1,7 @@
 //! Apps written by the assistant (ADR-0032).
 //!
 //! A draft is an app in the making, owned by the person who asked for it: its manifest, its code
-//! (a JavaScript script with its tests in `tests.json`, or Rust sources `src/*.rs`), its
+//! (a JavaScript or Python script with its tests in `tests.json`, or Rust sources `src/*.rs`), its
 //! interface, migrations and texts, and sample tool outputs for screenshots (`preview.json`).
 //! The caller runs builds (a script in the app runtime, Rust in the code sandbox); this module turns their output into a package, keeps the last build for the current revision only,
 //! installs a draft for its author alone, and submits it to the registry this instance serves,
@@ -40,7 +40,7 @@ pub const MAX_BYTES: usize = 1024 * 1024;
 pub const MODULE: &str = "app.wasm";
 pub const BRIDGE: &str = "ui/bragnan-app.js";
 pub const PREVIEW: &str = "preview.json";
-/// Calls that test a JavaScript draft, and what their answers must hold. Not packaged.
+/// Calls that test a script draft (JavaScript or Python), and what their answers must hold. Not packaged.
 pub const TESTS: &str = "tests.json";
 /// Most tests in `tests.json`.
 pub const MAX_TESTS: usize = 50;
@@ -49,7 +49,9 @@ const BRIDGE_JS: &str = include_str!("../../../sdk/js/bragnan-app.js");
 pub const MAX_SCREENS: usize = 4;
 
 /// Text files a draft may hold beside its Rust sources.
-const TEXT_EXTENSIONS: &[&str] = &["json", "html", "js", "mjs", "css", "svg", "sql", "md", "txt"];
+const TEXT_EXTENSIONS: &[&str] = &[
+    "json", "html", "js", "mjs", "py", "css", "svg", "sql", "md", "txt",
+];
 const TEXT_NAMES: &[&str] = &["LICENSE", "NOTICE"];
 
 fn bad(msg: impl Into<String>) -> Error {
@@ -476,11 +478,11 @@ fn packaged(p: &str) -> bool {
     !p.starts_with("src/") && p != PREVIEW && p != TESTS
 }
 
-/// One test of a JavaScript draft: a tool call, and what its answer must hold. The tests of a
+/// One test of a script draft: a tool call, and what its answer must hold. The tests of a
 /// draft run in order on one empty database, so a test sees what the ones before it stored.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct JsTest {
+pub struct ScriptTest {
     /// What it checks, for the report.
     #[serde(default)]
     pub name: Option<String>,
@@ -496,11 +498,11 @@ pub struct JsTest {
 }
 
 /// The tests of a draft (`tests.json`): none when it has no such file.
-pub fn js_tests(d: &Draft) -> Result<Vec<JsTest>, String> {
+pub fn script_tests(d: &Draft) -> Result<Vec<ScriptTest>, String> {
     let Some(text) = d.files.get(TESTS) else {
         return Ok(Vec::new());
     };
-    let tests: Vec<JsTest> = serde_json::from_str(text).map_err(|e| format!("{TESTS}: {e}"))?;
+    let tests: Vec<ScriptTest> = serde_json::from_str(text).map_err(|e| format!("{TESTS}: {e}"))?;
     if tests.len() > MAX_TESTS {
         return Err(format!("{TESTS}: at most {MAX_TESTS} tests"));
     }

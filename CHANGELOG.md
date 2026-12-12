@@ -67,6 +67,10 @@ its Conventional Commits.
   A two-step key the site shows during sign-up is saved to the login without the model seeing it.
 
 ### Apps
+- Apps can be written in Python. Administrators turn Python apps on in **Administration → Apps**:
+  the server then downloads the Python runtime (about 21 MB) from its release and runs only the
+  exact file whose SHA-256 is written in its code. Turning them off deletes it. The new example
+  `examples/apps/expenses` is one. The assistant writes Python apps only when asked (ADR-0049).
 - Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
   module, and the folder is the app, with no build. The server runs it in its own JavaScript
   runtime, inside the same sandbox, limits and permissions as every app. The new example

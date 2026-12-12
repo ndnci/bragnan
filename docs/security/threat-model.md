@@ -225,6 +225,11 @@ changed; it does not say the app is safe.
   module may import only the broker (`bragnan.host`) and an empty WASI (no files, environment,
   arguments or sockets). Each call gets a fresh instance, a memory ceiling, a fuel budget and a
   wall-clock deadline (epoch interruption).
+- **Script runtimes**: JavaScript and Python apps run in runtimes that are themselves such modules
+  (ADR-0046, ADR-0049). The Python runtime is downloaded only when an administrator turns Python
+  apps on. The server runs it only if its SHA-256 matches the one pinned in the code: the build
+  is reproducible and CI checks the pin. A tampered release or mirror is therefore refused, not
+  run. The download goes through the egress guard, which checks every redirect.
 - **Capabilities**: the broker does only what the manifest declared and the user accepted:
   HTTPS to listed hosts through the egress guard (public addresses only, no redirects), the app's
   own SQLite file (no ATTACH, defensive mode, quota, time limit), notifications, and secrets the
