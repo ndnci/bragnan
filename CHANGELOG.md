@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- One assistant, one name: it is Bragnan for everyone. Setup no longer asks you to name your
+  agent, the interface says "Bragnan" where it said "your agent", and Settings → Agent is now
+  Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
+  requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
+  longer takes `--agent-name` (ADR-0038).
+
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
   with GitHub's own beside it in case it does not answer. The release notes lead with it.

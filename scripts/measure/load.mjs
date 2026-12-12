@@ -91,7 +91,6 @@ if (mode === "setup") {
       email: "measure@example.test",
       password,
       display_name: "Measure",
-      agent_name: "Bragnan",
       locale: "en",
       timezone: "UTC",
     },

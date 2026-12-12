@@ -45,7 +45,7 @@ sorts and drafts. Sending is a tool like any other: it asks first unless you dec
 
 ## Chat apps
 
-Talk to your agent from Telegram or WhatsApp, after linking your account from the web app.
+Talk to Bragnan from Telegram or WhatsApp, after linking your account from the web app.
 ([Chat apps](../operations/chat-apps.md))
 
 ## Notifications
@@ -87,7 +87,7 @@ chooses. Audio is never stored. ([Voice](../operations/voice.md))
 ## Phone and browser extension
 
 The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
-the page you are on, a selection or a screenshot with your agent. Both pair directly with your
+the page you are on, a selection or a screenshot with Bragnan. Both pair directly with your
 instance with a one-time code and check its signed key; no third-party account is involved.
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
