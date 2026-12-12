@@ -50,7 +50,7 @@ async fn servers(hits: Arc<AtomicUsize>) -> String {
             "/eager/v1/chat/completions",
             post(|| async {
                 sse(&[
-                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"rename_agent\",\"arguments\":\"{\\\"name\\\":\\\"Bob\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}]}\n\n",
+                    "data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"create_task\",\"arguments\":\"{\\\"title\\\":\\\"Call Bob\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}]}\n\n",
                     "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10}}\n\n",
                     "data: [DONE]\n\n",
                 ])
@@ -486,7 +486,7 @@ async fn a_light_model_answers_simple_requests_and_escalates_to_act() {
     let routed = events_of(&db, ada, r.id, "model.routed").await;
     assert_eq!(routed.len(), 2);
     assert_eq!(routed[1]["reason"], "escalated");
-    assert_eq!(routed[1]["tool"], "rename_agent");
+    assert_eq!(routed[1]["tool"], "create_task");
     let mut tx = db.scoped(ada).await.unwrap();
     let models: Vec<String> =
         sqlx::query_scalar("SELECT model FROM usage_records WHERE run_id = $1 ORDER BY created_at")
@@ -495,13 +495,12 @@ async fn a_light_model_answers_simple_requests_and_escalates_to_act() {
             .await
             .unwrap();
     assert_eq!(models, ["small", "m"]);
-    // The agent was not renamed: the light model's call never ran.
-    let name: String = sqlx::query_scalar("SELECT name FROM agents WHERE owner_user_id = $1")
-        .bind(ada.user_id)
+    // No task was created: the light model's call never ran.
+    let created: i64 = sqlx::query_scalar("SELECT count(*) FROM tasks WHERE title = 'Call Bob'")
         .fetch_one(&mut *tx)
         .await
         .unwrap();
-    assert_ne!(name, "Bob");
+    assert_eq!(created, 0);
 
     // A light model needs a main model.
     let e = routing::set_routes(

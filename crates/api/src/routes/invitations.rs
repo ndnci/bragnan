@@ -228,7 +228,6 @@ pub struct AcceptNewRequest {
     pub token: String,
     pub display_name: String,
     pub password: String,
-    pub agent_name: String,
     pub locale: String,
     pub timezone: String,
 }
@@ -250,7 +249,6 @@ pub async fn accept_new(
             token: req.token,
             display_name: req.display_name,
             password: req.password,
-            agent_name: req.agent_name,
             locale: req.locale,
             timezone: req.timezone,
         },

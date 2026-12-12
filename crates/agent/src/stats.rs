@@ -141,7 +141,8 @@ pub async fn labels(db: &Db, tenant: Uuid, rows: &[UsageRow]) -> Result<Labels, 
         .await?,
         agents: names(
             db,
-            "SELECT id, name FROM agents WHERE tenant_id = $1 AND id = ANY ($2)",
+            "SELECT a.id, u.display_name FROM agents a JOIN users u ON u.id = a.owner_user_id
+             WHERE a.tenant_id = $1 AND a.id = ANY ($2)",
             tenant,
             ids(rows.iter().filter_map(|r| r.agent_id)),
         )

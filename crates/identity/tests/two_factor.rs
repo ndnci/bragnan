@@ -51,7 +51,6 @@ async fn totp_enrolment_login_lockout_and_recovery() {
             email: "ada@example.test".into(),
             password: PW.into(),
             display_name: "Ada".into(),
-            agent_name: "Nova".into(),
             locale: "en".into(),
             timezone: "UTC".into(),
         },

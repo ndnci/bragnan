@@ -34,8 +34,6 @@ pub struct BootstrapRequest {
     pub email: String,
     pub password: String,
     pub display_name: String,
-    /// The name the user gives to their personal agent.
-    pub agent_name: String,
     #[serde(default = "default_locale")]
     pub locale: String,
     #[serde(default = "default_tz")]
@@ -68,7 +66,6 @@ pub async fn bootstrap(
             email: req.email,
             password: req.password,
             display_name: req.display_name,
-            agent_name: req.agent_name,
             locale: req.locale,
             timezone: req.timezone,
         },
