@@ -30,6 +30,7 @@ import {
   refusal,
   twoFactorKeys,
 } from "./rules.mjs";
+import { decodeQr, isKeyCode } from "./qr.mjs";
 
 const ACTION_TIMEOUT = 10_000;
 const VIEWPORT = { width: 1280, height: 800 };
@@ -156,6 +157,79 @@ function keyOf(k) {
   return k.replace(/[ -]/g, "").toUpperCase();
 }
 
+/** Pictures on a page that may hold a QR code: at most this many are looked at. */
+const MAX_PICTURES = 20;
+
+/**
+ * Two-step keys shown as QR codes (ADR-0042): each square-ish picture of the page, then the
+ * visible page as a whole (a code drawn as a background).
+ * @param {Page} p
+ * @returns {Promise<string[]>}
+ */
+async function qrKeys(p) {
+  const keys = [];
+  const pictures = p.locator("img, canvas, svg, [role=img], object, picture");
+  const count = Math.min(await pictures.count(), 200);
+  let looked = 0;
+  for (let i = 0; i < count && looked < MAX_PICTURES; i += 1) {
+    const el = pictures.nth(i);
+    const box = await el.boundingBox().catch(() => null);
+    if (!box || box.width < 40 || box.height < 40) continue;
+    const ratio = box.width / box.height;
+    if (ratio < 0.6 || ratio > 1.7) continue;
+    looked += 1;
+    const png = await el.screenshot({ type: "png", timeout: 3_000 }).catch(() => null);
+    let code = null;
+    try {
+      code = png ? decodeQr(png) : null;
+    } catch {
+      code = null;
+    }
+    if (code && isKeyCode(code.text)) keys.push(code.text.trim());
+  }
+  if (keys.length === 0) {
+    const code = decodeQr(await p.screenshot({ type: "png" }));
+    if (code && isKeyCode(code.text)) keys.push(code.text.trim());
+  }
+  return keys;
+}
+
+const COVER = "data-bragnan-cover";
+
+/**
+ * A screenshot with two-step keys covered: the written ones by Playwright's mask, the QR codes by
+ * a black box drawn over each one found in the picture, until none is left.
+ * @param {Page} p @param {{ fullPage: boolean, type: "png" | "jpeg", quality?: number }} o
+ */
+async function coveredScreenshot(p, o) {
+  const mask = [p.getByText(KEY_TEXT)];
+  try {
+    for (let pass = 0; ; pass += 1) {
+      const png = await p.screenshot({ fullPage: o.fullPage, type: "png", mask });
+      const code = decodeQr(png);
+      if (!code || !isKeyCode(code.text)) {
+        return o.type === "png" ? png : await p.screenshot({ ...o, mask });
+      }
+      if (pass >= 4) throw refusal("The page shows two-step keys that could not be covered.", "secret");
+      // Viewport pictures start at the scroll position, full-page ones at the document's corner.
+      await p.evaluate(([box, attribute, full]) => {
+        const d = document.createElement("div");
+        d.setAttribute(attribute, "");
+        const dx = full ? 0 : window.scrollX;
+        const dy = full ? 0 : window.scrollY;
+        d.style.cssText = `position:absolute;left:${box.x + dx}px;top:${box.y + dy}px;width:${box.width}px;height:${box.height}px;background:#000;z-index:2147483647;pointer-events:none`;
+        document.documentElement.appendChild(d);
+      }, /** @type {const} */ ([code.box, COVER, o.fullPage]));
+    }
+  } finally {
+    await p
+      .evaluate((attribute) => {
+        for (const e of document.querySelectorAll(`[${attribute}]`)) e.remove();
+      }, COVER)
+      .catch(() => undefined);
+  }
+}
+
 /** The lowercase host name of a page's address, or "" when it has none. @param {string} url */
 function hostOf(url) {
   try {
@@ -227,19 +301,31 @@ const methods = {
       throw refusal("The page is on another site: no key was read.", "wrong_site");
     }
     const text = await p.locator("body").innerText();
-    const attributes = await p.$$eval("a[href], input, [data-secret], [data-key], [value]", (els) =>
+    const attributes = await p.$$eval("a[href], img[src], input, [data-secret], [data-key], [value]", (els) =>
       els.flatMap((e) => [
         e.getAttribute("href") ?? "",
+        // A QR code drawn by a chart service carries the address in its own: decoded once.
+        (() => {
+          const src = e.tagName === "IMG" ? (e.getAttribute("src") ?? "") : "";
+          if (!/otpauth%3A/i.test(src)) return "";
+          try {
+            return decodeURIComponent(src);
+          } catch {
+            return "";
+          }
+        })(),
         /** @type {HTMLInputElement} */ (e).value ?? "",
         e.getAttribute("data-secret") ?? "",
         e.getAttribute("data-key") ?? "",
       ]),
     );
-    const found = twoFactorKeys([text, ...attributes].join("\n"));
+    let found = twoFactorKeys([text, ...attributes].join("\n"));
+    // Shown only as a QR code: read from the pictures of the page.
+    if (found.length === 0) found = await qrKeys(p);
     const normalized = new Map(found.map((k) => [keyOf(k), k]));
     if (normalized.size === 0) {
       throw refusal(
-        'No two-step key is written on the page. Open the option to enter the key by hand (often "Can\'t scan?"), then try again.',
+        'No two-step key is on the page, written or as a QR code. Open the option to enter the key by hand (often "Can\'t scan?"), then try again.',
         "not_found",
       );
     }
@@ -284,12 +370,12 @@ const methods = {
   async screenshot(params) {
     const p = await page();
     const fullPage = params.full_page === true;
-    // Two-step keys written on the page are covered, as they are hidden from page reads.
-    const mask = [p.getByText(KEY_TEXT)];
-    let data = await p.screenshot({ fullPage, type: "png", mask });
+    // Two-step keys on the page, written or as QR codes, are covered, as they are hidden from
+    // page reads.
+    let data = await coveredScreenshot(p, { fullPage, type: "png" });
     let type = "image/png";
     if (data.length > MAX_BYTES) {
-      data = await p.screenshot({ fullPage, type: "jpeg", quality: 60, mask });
+      data = await coveredScreenshot(p, { fullPage, type: "jpeg", quality: 60 });
       type = "image/jpeg";
     }
     if (data.length > MAX_BYTES) throw refusal("The page is too large to capture whole.", "too_large");

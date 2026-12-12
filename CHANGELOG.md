@@ -64,7 +64,9 @@ its Conventional Commits.
 - To sign up on a site, the assistant saves a new login with a password made on your server,
   tagged `created-by-bragnan`, and fills it in the same way (ADR-0042). It keeps the login only
   once the sign-up worked; a login it could not confirm is marked "Not confirmed" in the vault.
-  A two-step key the site shows during sign-up is saved to the login without the model seeing it.
+  A two-step key the site shows during sign-up is saved to the login without the model seeing it,
+  also when the site shows it only as a QR code; QR codes holding a key are covered in the
+  screenshots the model sees.
 
 ### Apps
 - Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly

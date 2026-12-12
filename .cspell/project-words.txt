@@ -165,6 +165,7 @@ isready
 iurl
 Jalr
 JBSWY
+jsqr
 Jxpf
 klass
 KLMNOP

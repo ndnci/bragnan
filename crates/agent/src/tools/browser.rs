@@ -501,9 +501,9 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          `secret` in place of `value`, a handle from find_credentials (for the browser) and the \
          field (`username`, `password`, or `totp` for the current two-step code); it is filled in on \
          that site only and you never see it. During a sign-up, when the site shows a two-step key \
-         (\"[two-step key]\" in the page), `save_two_factor` with the `secret` handle of the new \
-         login saves it to the vault. Never type card numbers or other secrets: ask the \
-         person to do that part. Read the page again to see the result.",
+         (\"[two-step key]\" in the page, or a QR code to scan), `save_two_factor` with the \
+         `secret` handle of the new login saves it to the vault. Never type card numbers or other \
+         secrets: ask the person to do that part. Read the page again to see the result.",
         json!({
             "type": "object",
             "properties": {
