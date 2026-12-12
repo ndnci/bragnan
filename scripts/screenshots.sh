@@ -2,7 +2,8 @@
 # Screenshots of the real product for the README and the documentation, in light and dark:
 # a fresh database, the API and the worker in demo mode (the offline model, fictional data), the
 # production web build, then apps/web/screenshots/ in the official Playwright image. The pictures
-# are written to docs/public/screenshots/. Everything else is removed at exit.
+# are written to docs/public/screenshots/, and the static demo's recording (ADR-0047) to
+# apps/web/screenshots/.results/demo-data.json. Everything else is removed at exit.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
@@ -61,6 +62,7 @@ for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && br
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e CI=1 \
+  -e DEMO_DATA=/work/apps/web/screenshots/.results/demo-data.json \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
   node node_modules/@playwright/test/cli.js test --config playwright.screenshots.config.ts "$@"

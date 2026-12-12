@@ -3073,5 +3073,17 @@
     "notes": "Hinweise für die Prüfung",
     "notesHint": "Was die App tut und wie man sie ausprobiert.",
     "reviewed": "Ich habe ihre {files} Dateien gelesen: Sie enthalten keine Geheimnisse und nichts Privates, und ich möchte sie veröffentlichen."
+  },
+  "demo": {
+    "badge": "Demo",
+    "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
+    "account": "Demo-Konto",
+    "accountLived": "Mit Verlauf",
+    "accountFresh": "Neues Konto",
+    "tryAsking": "Probier mal",
+    "install": "Bragnan installieren",
+    "loading": "Demo wird geladen",
+    "failed": "Die Demo wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen.",
+    "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen."
   }
 }

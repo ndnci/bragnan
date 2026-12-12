@@ -13,6 +13,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@mantine/core": "9.9.0",
