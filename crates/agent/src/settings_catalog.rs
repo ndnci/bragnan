@@ -133,7 +133,7 @@ pub fn find(query: &str) -> Vec<&'static Setting> {
     if found.is_empty() {
         return CATALOG.iter().collect();
     }
-    found.sort_by(|a, b| b.0.cmp(&a.0));
+    found.sort_by_key(|a| std::cmp::Reverse(a.0));
     found.into_iter().map(|(_, s)| s).collect()
 }
 
@@ -427,7 +427,7 @@ mod tests {
     fn finding_matches_words_or_lists_everything() {
         assert_eq!(find("quiet hours")[0].id, "notifications.quiet_hours");
         assert_eq!(find("dark theme")[0].id, "theme");
-        assert_eq!(find("xyzzy").len(), CATALOG.len());
+        assert_eq!(find("giraffe").len(), CATALOG.len());
     }
 
     /// The catalog and the web app agree: every section exists there and every label is a message.
