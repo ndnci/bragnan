@@ -17,7 +17,8 @@ able to turn protections off through a setting.
   about: an id, the Settings section that shows it, the label's path in the web app's messages, a
   description in English for the model, and its kind (text, choice, toggle, number, time zone,
   daily hours, or **screen only**).
-- **Two tools, always offered**:
+- **Two tools**, offered like the others when a request is about settings, and found with
+  `find_tools` otherwise (always offering them would push out the tools a request names):
   - `find_settings` (read, low risk) lists the matching settings with their current value, what
     they accept and their section. With one match, the result opens that section.
   - `change_setting` (write, low risk) changes one comfort setting: name, language, theme, time

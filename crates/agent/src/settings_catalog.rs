@@ -120,10 +120,15 @@ pub fn find(query: &str) -> Vec<&'static Setting> {
         .filter(|w| w.len() > 2)
         .map(str::to_lowercase)
         .collect();
+    // A word of the setting's id counts more than a word of its description.
     let score = |s: &Setting| {
         let id = s.id.replace(['.', '_'], " ");
-        let text = format!("{id} {}", s.about).to_lowercase();
-        words.iter().filter(|w| text.contains(w.as_str())).count()
+        let about = s.about.to_lowercase();
+        let mut n = 0;
+        for w in &words {
+            n += 2 * usize::from(id.contains(w.as_str())) + usize::from(about.contains(w.as_str()));
+        }
+        n
     };
     let mut found: Vec<(usize, &'static Setting)> = CATALOG
         .iter()

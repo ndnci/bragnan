@@ -40,7 +40,7 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(10),
     internal: false,
-    core: true,
+    core: false,
 });
 
 fn describe(s: &Setting, now: Option<&Value>) -> String {
@@ -110,7 +110,7 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(10),
     internal: false,
-    core: true,
+    core: false,
 });
 
 impl Tool for ChangeSetting {
