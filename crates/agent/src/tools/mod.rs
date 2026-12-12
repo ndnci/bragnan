@@ -327,7 +327,7 @@ impl Registry {
     /// are offered is the instance's choice (ADR-0045), initially the client's.
     pub fn with_app_authoring(mut self, access: Option<app_drafts::AppAuthoring>) -> Self {
         if let Some(a) = &access {
-            self.sandbox_initial.app_builds = a.builder.sandbox.builds();
+            self.sandbox_initial.app_builds = a.builder.rust_builds();
         }
         for t in access.into_iter().flat_map(app_drafts::all) {
             if let Err(e) = self.register(t) {
