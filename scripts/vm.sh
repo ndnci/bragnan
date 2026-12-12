@@ -5,6 +5,7 @@
 #
 #   scripts/vm.sh try       a production-like install in the VM (make try); resumes by default
 #   scripts/vm.sh dev       the development loop in the VM, real models allowed (make dev-vm)
+#   scripts/vm.sh logs      follow the logs of that loop (make dev-vm-logs)
 #   scripts/vm.sh shell     a shell in the VM (make vm-shell)
 #   scripts/vm.sh stop      stop the VM; everything is kept (make vm-stop)
 #   scripts/vm.sh destroy   delete the VM and its data, after a confirmation (make vm-destroy)
@@ -275,7 +276,14 @@ cmd_dev() {
   ) &
   local syncer=$!
   trap 'kill "$syncer" 2>/dev/null || true' EXIT INT TERM
-  guest "make dev"
+  case "${LOGS:-0}" in 0 | 1) ;; *) die "LOGS is 0 or 1" ;; esac
+  guest "LOGS=${LOGS:-0} make dev"
+}
+
+cmd_logs() {
+  [ -x "$LIMACTL" ] && [ "$(vm_status)" = Running ] || die "the dev VM is not running: make dev-vm starts it"
+  GUEST_HOME="$(lima shell "$NAME" -- printenv HOME)"
+  guest "tail -n 100 -F target/dev-logs/api.log target/dev-logs/worker.log target/dev-logs/web.log"
 }
 
 cmd_shell() {
@@ -322,6 +330,7 @@ cmd_status() {
 case "${1:-}" in
   try) cmd_try ;;
   dev) cmd_dev ;;
+  logs) cmd_logs ;;
   shell) cmd_shell ;;
   stop) cmd_stop ;;
   destroy) cmd_destroy ;;
@@ -331,5 +340,5 @@ case "${1:-}" in
     ensure_lima
     LIMA_HOME="$(mktemp -d)" "$LIMACTL" validate deploy/vm/bragnan.yaml
     ;;
-  *) die "usage: scripts/vm.sh try|dev|shell|stop|destroy|status|lima|validate" ;;
+  *) die "usage: scripts/vm.sh try|dev|logs|shell|stop|destroy|status|lima|validate" ;;
 esac
