@@ -25,6 +25,7 @@ pub mod passkeys;
 pub mod providers;
 pub mod registry;
 pub mod runs;
+pub mod sandbox;
 pub mod setup;
 pub mod skills;
 pub mod stats;

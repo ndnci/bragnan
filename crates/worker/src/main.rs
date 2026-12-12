@@ -84,6 +84,17 @@ async fn serve() -> anyhow::Result<()> {
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
+    // App writing (ADR-0032) whenever the sandbox is set up; offered when the instance turns it on
+    // (ADR-0045).
+    let authoring = |sandbox| bragnan_agent::tools::app_drafts::AppAuthoring {
+        builder: bragnan_agent::app_build::Builder {
+            sandbox,
+            runtime: app_runtime.clone(),
+        },
+        data_dir: cfg.apps.data_dir.clone(),
+        registry: cfg.apps.registry.is_some(),
+    };
+    let app_authoring = bragnan_sandbox::client::SandboxClient::from_config(&cfg).map(authoring);
     let worker = Worker::new(
         queue.clone(),
         WorkerConfig::new(
@@ -139,18 +150,7 @@ async fn serve() -> anyhow::Result<()> {
                 &cfg,
                 stores.clone(),
             ))
-            .with_app_authoring(
-                bragnan_sandbox::client::SandboxClient::from_config(&cfg)
-                    .filter(bragnan_sandbox::client::SandboxClient::builds)
-                    .map(|sandbox| bragnan_agent::tools::app_drafts::AppAuthoring {
-                        builder: bragnan_agent::app_build::Builder {
-                            sandbox,
-                            runtime: app_runtime.clone(),
-                        },
-                        data_dir: cfg.apps.data_dir.clone(),
-                        registry: cfg.apps.registry.is_some(),
-                    }),
-            ),
+            .with_app_authoring(app_authoring),
         embedders,
         files: Some(stores.clone()),
         apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

@@ -72,15 +72,24 @@ the other services.
 
 ## Settings
 
+**Features, in the interface.** Administrators turn the optional features on and off in
+**Administration → Instance → Code sandbox** (ADR-0045): internet access for programs, the
+browser and app writing. The card also shows what the controller can do (gVisor, allowed hosts,
+browser and build images); a feature it cannot offer stays off. Each change applies to the next
+requests and is audited. The assistant has no tool to change them.
+
+The variables below set the **initial** state of those features, until an administrator changes
+one in the interface.
+
 The worker and the API:
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `BRAGNAN_SANDBOX_URL` | — | The controller's base URL. Empty: no sandbox. |
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
-| `BRAGNAN_SANDBOX_INTERNET` | `false` | Also offer **Run code with internet access** (see below). |
-| `BRAGNAN_SANDBOX_BROWSER` | `false` | Offer the browser tools (see [The browser](#the-browser)); needs `BRAGNAN_SANDBOX_INTERNET`. |
-| `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Let the assistant write apps (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
+| `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
+| `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
+| `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant write apps (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 
 The controller (`bragnan-sandbox`):
 
@@ -120,12 +129,11 @@ You read and send that request yourself; nothing is built until you do.
 ## Internet access
 
 By default programs have no network at all. To let the assistant fetch data or install pure
-Python and JavaScript packages, name the destinations on the controller and turn the second tool
-on for the worker and the API (design: ADR-0026):
+Python and JavaScript packages, name the destinations on the controller, then turn **Internet access for
+programs** on in **Administration → Instance → Code sandbox** (design: ADR-0026):
 
 ```
 BRAGNAN_SANDBOX_EGRESS_ALLOW=pypi.org,files.pythonhosted.org,registry.npmjs.org
-BRAGNAN_SANDBOX_INTERNET=true
 ```
 
 - Entries are host names (`pypi.org`), a domain's subdomains (`*.example.com`, not the domain
@@ -159,10 +167,9 @@ access, so the same allowlist applies to every page and to everything a page loa
 # The sandbox service
 BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest
 BRAGNAN_SANDBOX_EGRESS_ALLOW=*
-# The worker and the API
-BRAGNAN_SANDBOX_INTERNET=true
-BRAGNAN_SANDBOX_BROWSER=true
 ```
+
+Then turn **Browser** on in **Administration → Instance → Code sandbox**.
 
 - The image is large (about 2.5 GB); the controller pulls it when it starts. Build it yourself
   with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
@@ -202,9 +209,9 @@ the interface is rendered by the browser with sample data for the screenshots.
 # The sandbox service
 BRAGNAN_SANDBOX_BUILD_IMAGE=ghcr.io/OWNER/bragnan-sandbox-build:latest
 BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # for screenshots
-# The worker
-BRAGNAN_SANDBOX_APP_BUILDS=true
 ```
+
+Then turn **App writing** on in **Administration → Instance → Code sandbox**.
 
 - The image (about 1.2 GB) holds the Rust toolchain, the app SDK and its few dependencies,
   vendored, and a warm build cache. Builds never have network access: an app can only use the
@@ -271,8 +278,8 @@ USER 65534:65534
 
 Here the program would be `some-mcp-server` (or `other-mcp-server`), with its arguments on the
 following lines. Set `BRAGNAN_SANDBOX_IMAGE` to the new image and restart the controller. A
-server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its API's host in
-`BRAGNAN_SANDBOX_EGRESS_ALLOW`.
+server that needs the network also needs internet access for programs on (Administration →
+Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 
 ## Troubleshooting
 
@@ -285,12 +292,12 @@ server that needs the network also needs `BRAGNAN_SANDBOX_INTERNET=true` and its
 - **An MCP program "stopped before it answered"**: start it by hand from the image with the
   same arguments (`docker run --rm -i <image> <program> <args…>`) and send it an
   `initialize` line; its error output is never logged by Bragnan, since it may hold secrets.
-- **"This sandbox has no network access"**: `BRAGNAN_SANDBOX_INTERNET` is on for the worker but
-  the controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
-- **"This sandbox has no browser"** (or the health center says so): `BRAGNAN_SANDBOX_BROWSER` is
-  on for the worker but the controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
-- **"This sandbox does not build apps"**: `BRAGNAN_SANDBOX_APP_BUILDS` is on for the worker but
-  the controller has no `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
+- **"This sandbox has no network access"**: internet access for programs is on but the
+  controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
+- **"This sandbox has no browser"** (or the health center says so): the browser is on but the
+  controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
+- **"This sandbox does not build apps"**: app writing is on but the controller has no
+  `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it
   loads resources from other hosts that are not. Try the image by hand; with no network, it
