@@ -1898,6 +1898,31 @@
           "token": "Un jeton Connect est requis."
         }
       }
+    },
+    "sources": {
+      "open": "Gestionnaires de mots de passe",
+      "title": "Gestionnaires de mots de passe connectés",
+      "help": "Bragnan liste les éléments d'un gestionnaire connecté et ne lit une valeur qu'au moment de s'en servir. Les valeurs ne sont jamais gardées ici : modifiez-les dans le gestionnaire.",
+      "empty": "Aucun gestionnaire de mots de passe n'est connecté.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# élément} other {# éléments}}",
+      "synced": "Synchronisé {when}",
+      "neverSynced": "Pas encore synchronisé",
+      "failed": "La dernière synchronisation a échoué.",
+      "sync": "Synchroniser",
+      "syncDone": "Synchronisé.",
+      "disconnect": "Déconnecter",
+      "confirmDisconnect": "Déconnecter {name} ? Ses éléments quittent Bragnan ; rien ne change dans le gestionnaire.",
+      "connectTitle": "Connecter 1Password",
+      "advice": "Créez dans 1Password un coffre pour Bragnan avec seulement ce dont il a besoin, et un jeton Connect qui ne lit que ce coffre. Le jeton est gardé chiffré.",
+      "name": "Nom",
+      "findVaults": "Trouver les coffres",
+      "noVaults": "Ce jeton ne lit aucun coffre.",
+      "pickVaults": "Coffres lus par Bragnan",
+      "connect": "Connecter",
+      "connected": "Gestionnaire de mots de passe connecté.",
+      "from": "depuis {name}",
+      "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas."
     }
   },
   "security": {
