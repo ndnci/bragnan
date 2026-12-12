@@ -527,7 +527,8 @@ async fn javascript_apps_have_the_same_limits() {
     let fake = Arc::new(Fake::default());
     let script = r#"bragnan.tools({
       forecast() { for (;;) {} },
-      hungry() { const a = []; for (;;) a.push(new Array(100000).fill(1)); },
+      // Doubles what it holds each turn: past the memory limit long before the time limit.
+      hungry() { const a = []; let s = "x"; for (;;) { s = s + s; a.push(s); } },
       globals() {
         return bragnan.output([typeof require, typeof process, typeof fetch, typeof Deno].join(), "ok");
       },
@@ -541,6 +542,8 @@ async fn javascript_apps_have_the_same_limits() {
     let out = run_js(&m, script, fake.clone(), None, "forecast").await;
     assert_eq!(out.result, Err(CallError::OutOfFuel));
     m.limits.fuel = 50_000_000_000;
+    // A slow machine (a debug build in CI) must still reach the memory limit first.
+    m.limits.timeout_ms = 60_000;
     let out = run_js(&m, script, fake.clone(), None, "hungry").await;
     assert_eq!(out.result, Err(CallError::OutOfMemory));
     // No module loader, no process, no network of its own: only the broker.
