@@ -2,6 +2,8 @@
 //!
 //! - `find_credentials` looks items up by name or site and returns opaque handles, each bound to
 //!   this run, to `call_api` and to one site, valid 15 minutes and revoked when the run ends.
+//!   With `for: browser` it returns logins whose saved site is that site, for `browser_act` to
+//!   fill a sign-in form (ADR-0041).
 //! - `call_api` makes one HTTPS request to a public address through the egress guard, inserting
 //!   the credential of a handle (bearer, basic, a header or a query parameter) just in time. The
 //!   response is size-limited and the credential's values are redacted from it.
@@ -69,12 +71,15 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Finds the user's saved credentials (vault logins and API keys) for a site and returns \
                   handles to pass to call_api. You never see the secrets themselves. Give the site's host \
                   (e.g. api.example.com); a handle only works with call_api toward that site or its \
-                  subdomains, during this run.",
+                  subdomains, during this run. To sign in on a web page, give `for: browser`: you get the \
+                  logins saved for that site, whose handles browser_act fills in (username, password, \
+                  two-step code) on that site only.",
     parameters: json!({
         "type": "object",
         "properties": {
             "site": { "type": "string", "minLength": 1, "maxLength": 253, "description": "Host the credential will be sent to." },
-            "query": { "type": "string", "maxLength": 100, "description": "Words of the item's name, when the site is not enough." }
+            "query": { "type": "string", "maxLength": 100, "description": "Words of the item's name, when the site is not enough." },
+            "for": { "type": "string", "enum": ["api", "browser"], "description": "Who uses the handles: call_api (default) or browser_act." }
         },
         "required": ["site"],
         "additionalProperties": false
@@ -96,9 +101,15 @@ impl Tool for FindCredentials {
             let site = str_arg(&args, "site")
                 .and_then(host_of)
                 .ok_or_else(|| ToolError::Invalid("site must be a host such as api.example.com".into()))?;
+            let browser = str_arg(&args, "for") == Some("browser");
+            let (tool, kinds) = if browser {
+                (super::browser::ACT, &[SecretKind::Login][..])
+            } else {
+                (CALL_API, &[SecretKind::Login, SecretKind::ApiKey][..])
+            };
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let mut found = Vec::new();
-            for kind in [SecretKind::Login, SecretKind::ApiKey] {
+            for &kind in kinds {
                 let rows = items::list(
                     &mut tx,
                     &ItemQuery {
@@ -122,7 +133,10 @@ impl Tool for FindCredentials {
                         .meta
                         .expires_at
                         .is_some_and(|e| e <= time::OffsetDateTime::now_utc());
-                    if (by_site || str_arg(&args, "query").is_some()) && !expired {
+                    // A sign-in form only gets the logins saved for its own site: a page cannot
+                    // ask for another site's password by its name.
+                    let by_query = !browser && str_arg(&args, "query").is_some();
+                    if (by_site || by_query) && !expired {
                         found.push(item);
                     }
                 }
@@ -146,27 +160,26 @@ impl Tool for FindCredentials {
                     Grant {
                         secret_id: item.meta.id,
                         run_id: ctx.run_id,
-                        tool: CALL_API,
+                        tool,
                         site: &site,
                         ttl: broker::DEFAULT_TTL,
                     },
                 )
                 .await?;
-                lines.push(format!(
-                    "- {} ({}): handle {}",
-                    item.meta.name,
-                    if item.meta.kind == "login" {
-                        "login: use as basic, or bearer for its password"
-                    } else {
-                        "API key"
-                    },
-                    handle.as_str()
-                ));
+                let usage = if browser {
+                    "login: fill username, password or totp with browser_act"
+                } else if item.meta.kind == "login" {
+                    "login: use as basic, or bearer for its password"
+                } else {
+                    "API key"
+                };
+                let (name, handle) = (&item.meta.name, handle.as_str());
+                lines.push(format!("- {name} ({usage}): handle {handle}"));
             }
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!(
-                    "Saved credentials usable with call_api toward {site} for 15 minutes:\n{}",
+                    "Saved credentials usable with {tool} on {site} for 15 minutes:\n{}",
                     lines.join("\n")
                 ),
                 summary: format!("Got access to {} saved credential(s) for {site}.", found.len()),

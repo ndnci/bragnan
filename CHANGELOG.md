@@ -11,6 +11,11 @@ its Conventional Commits.
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
 
+### Vault
+- The assistant signs in on web pages with your saved logins: the browser fills in the
+  username, the password and the current two-step code from the vault, on that login's own site
+  only. The model never sees them (ADR-0041).
+
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
   with GitHub's own beside it in case it does not answer. The release notes lead with it.

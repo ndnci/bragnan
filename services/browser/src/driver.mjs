@@ -104,7 +104,7 @@ async function page() {
 /** What password fields hold, so it never comes back. @param {Page} p */
 async function secrets(p) {
   try {
-    return await p.$$eval("input[type=password]", (els) =>
+    return await p.$$eval("input[type=password], input[autocomplete=one-time-code]", (els) =>
       els.map((e) => /** @type {HTMLInputElement} */ (e).value).filter((v) => v.length > 0),
     );
   } catch {
@@ -139,6 +139,15 @@ function locate(p, params) {
     ? p.getByRole(/** @type {any} */ (t.role), t.name ? { name: t.name, exact: t.exact } : {})
     : p.getByText(/** @type {string} */ (t.text), { exact: t.exact });
   return { all, nth: t.nth };
+}
+
+/** The lowercase host name of a page's address, or "" when it has none. @param {string} url */
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
 }
 
 /** One element, or a refusal that says how many match. @param {Page} p @param {Record<string, unknown>} params */
@@ -181,6 +190,11 @@ const methods = {
     const value = params.value;
     if (typeof value !== "string" || value.length > MAX_FILL) {
       throw refusal(`The value is text of at most ${MAX_FILL} characters.`, "invalid_value");
+    }
+    // A saved value (ADR-0041) is only for the site it was released for: checked here, right before
+    // filling, so a page that changed site in between never receives it.
+    if (typeof params.host === "string" && hostOf(p.url()) !== params.host) {
+      throw refusal("The page is on another site now: nothing was filled in.", "wrong_site");
     }
     const field = await one(p, params);
     await field.fill(value);
