@@ -274,3 +274,41 @@ pub async fn finish_tool(
     .await?;
     tx.commit().await.map_err(db_err)
 }
+
+/// The program a step ran, shown in Activity. Text the model wrote: vault values never reach it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = StepCode)]
+pub struct StepCode {
+    /// `python`, `node` or `bash`.
+    pub language: String,
+    pub source: String,
+    /// The source was cut (64 KiB at most are kept).
+    pub truncated: bool,
+}
+
+/// Longest source kept with a step.
+pub const MAX_SHOWN_CODE: usize = 64 * 1024;
+
+impl StepCode {
+    pub fn new(language: &str, source: &str) -> Self {
+        let truncated = source.chars().count() > MAX_SHOWN_CODE;
+        let source = source.chars().take(MAX_SHOWN_CODE).collect();
+        Self {
+            language: language.into(),
+            source,
+            truncated,
+        }
+    }
+}
+
+/// Keeps the program a tool step runs with the step.
+pub async fn set_code(db: &Db, scope: Scope, step_id: Uuid, code: &StepCode) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query("UPDATE run_steps SET code = $2 WHERE id = $1")
+        .bind(step_id)
+        .bind(sqlx::types::Json(code))
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)
+}
