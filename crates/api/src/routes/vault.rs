@@ -14,6 +14,7 @@ use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_vault::items::{self, Item, ItemQuery};
+use bragnan_vault::sources;
 use bragnan_vault::store::{self, MetaUpdate, NewSecret, SecretKind};
 use bragnan_vault::totp::Totp;
 use serde::{Deserialize, Serialize};
@@ -53,6 +54,9 @@ pub struct VaultItemDto {
     pub owner_name: Option<String>,
     /// How many people the caller shared it with.
     pub shares: i64,
+    /// Read from a connected password manager (ADR-0048): listed and used here, changed there.
+    pub source_id: Option<Uuid>,
+    pub source_name: Option<String>,
     pub expired: bool,
     /// `rotate_after` is past or within 14 days.
     pub rotation_due: bool,
@@ -89,6 +93,8 @@ impl From<Item> for VaultItemDto {
             shared_with_me: i.shared_with_me,
             owner_name: i.owner_name,
             shares: i.shares,
+            source_id: i.source_id,
+            source_name: i.source_name,
             expired: m.expires_at.is_some_and(|e| e <= now),
             rotation_due: m
                 .rotate_after
@@ -157,7 +163,7 @@ pub struct CreateVaultItem {
     pub rotate_after: Option<OffsetDateTime>,
 }
 
-async fn personal_workspace(tx: &mut Tx) -> Result<Uuid, Error> {
+pub(crate) async fn personal_workspace(tx: &mut Tx) -> Result<Uuid, Error> {
     sqlx::query_scalar(
         "SELECT w.id FROM workspaces w WHERE w.kind = 'personal' AND w.created_by = app_user()
            AND w.id = ANY (app_workspaces())",
@@ -168,7 +174,7 @@ async fn personal_workspace(tx: &mut Tx) -> Result<Uuid, Error> {
     .ok_or_else(|| Error::new(ErrorKind::Internal, "The personal workspace is missing."))
 }
 
-async fn writable_workspace(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+pub(crate) async fn writable_workspace(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
     let ok: Option<bool> = sqlx::query_scalar(
         "SELECT true FROM memberships WHERE workspace_id = $1 AND user_id = app_user() AND role <> 'viewer'",
     )
@@ -482,7 +488,7 @@ pub async fn reveal(
     if !SecretKind::parse(&item.meta.kind).is_some_and(items::user_managed) {
         return Err(Error::forbidden().into());
     }
-    let plain = store::reveal(&mut tx, &state.envelope, ctx.scope(), id, reason).await?;
+    let plain = sources::reveal(&mut tx, &state.envelope, ctx.scope(), id, reason).await?;
     let fields: Map<String, Value> =
         serde_json::from_str(&plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;
     commit(tx).await?;
@@ -511,7 +517,7 @@ pub async fn code(
     let kind = SecretKind::parse(&item.meta.kind)
         .filter(|k| items::user_managed(*k))
         .ok_or_else(Error::not_found)?;
-    let plain = store::reveal(&mut tx, &state.envelope, ctx.scope(), id, "user.totp").await?;
+    let plain = sources::reveal(&mut tx, &state.envelope, ctx.scope(), id, "user.totp").await?;
     let totp = {
         let fields: Value =
             serde_json::from_str(&plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;

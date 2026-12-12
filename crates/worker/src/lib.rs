@@ -9,6 +9,7 @@ pub mod memory_jobs;
 pub mod notify_jobs;
 pub mod task_jobs;
 pub mod updates;
+pub mod vault_jobs;
 
 use std::time::Duration;
 
@@ -41,6 +42,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(3);
         if let Err(e) = queue.enqueue(job).await {
             tracing::warn!(error = %e, "could not schedule maintenance");
+        }
+        // Connected password managers' items, listed again every hour (ADR-0048).
+        let sources = NewJob::new(
+            DEFAULT_QUEUE,
+            vault_jobs::SYNC_SOURCES_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("vault.sources:{hour_key}"))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(sources).await {
+            tracing::warn!(error = %e, "could not schedule the password manager sync");
         }
         // Embedding catch-up every two minutes.
         let sweep = NewJob::new(

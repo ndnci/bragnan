@@ -21,10 +21,10 @@ use zeroize::Zeroizing;
 use crate::transfer::{self, MAX_FILE, MAX_ITEMS, Parsed};
 
 /// Largest single item read from 1Password Connect.
-const MAX_ITEM: usize = 1024 * 1024;
+pub(crate) const MAX_ITEM: usize = 1024 * 1024;
 /// Items read at the same time from 1Password Connect.
 const PARALLEL: usize = 8;
-const TIMEOUT: Duration = Duration::from_secs(30);
+pub(crate) const TIMEOUT: Duration = Duration::from_secs(30);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Source {
@@ -74,7 +74,7 @@ pub fn endpoint(raw: &str, private_origins: &[String]) -> Result<(Url, Policy), 
     Ok((url, policy))
 }
 
-fn net_error(e: bragnan_net::NetError) -> Error {
+pub(crate) fn net_error(e: bragnan_net::NetError) -> Error {
     match e {
         // A private address the administrator did not allow, or HTTP to a public host.
         bragnan_net::NetError::Forbidden | bragnan_net::NetError::HttpsRequired => fail("not_allowed"),
@@ -83,7 +83,7 @@ fn net_error(e: bragnan_net::NetError) -> Error {
     }
 }
 
-async fn get(
+pub(crate) async fn get(
     client: &bragnan_net::reqwest::Client,
     url: Url,
     token: Option<&str>,
@@ -112,12 +112,12 @@ async fn get(
     Ok(body)
 }
 
-fn json(bytes: &[u8]) -> Result<Value, Error> {
+pub(crate) fn json(bytes: &[u8]) -> Result<Value, Error> {
     serde_json::from_slice(bytes).map_err(|_| fail("unreadable"))
 }
 
 /// Ids from the source end up in request paths: only plain identifiers are accepted.
-fn safe_id(v: &Value) -> Result<String, Error> {
+pub(crate) fn safe_id(v: &Value) -> Result<String, Error> {
     let id = v.get("id").and_then(Value::as_str).unwrap_or_default();
     if id.is_empty() || id.len() > 64 || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
         return Err(fail("unreadable"));

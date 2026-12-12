@@ -19,7 +19,7 @@ use zeroize::Zeroizing;
 
 use crate::crypto::Envelope;
 use crate::items;
-use crate::store::{self, SecretKind};
+use crate::store::SecretKind;
 
 pub const DEFAULT_TTL: Duration = Duration::minutes(15);
 pub const MAX_TTL: Duration = Duration::hours(1);
@@ -213,7 +213,8 @@ pub async fn resolve(
     let kind = SecretKind::parse(&item.meta.kind)
         .filter(|k| items::user_managed(*k))
         .ok_or_else(refused)?;
-    let plain = store::reveal(tx, env, scope, secret_id, &format!("broker:{tool}")).await?;
+    // Read from its password manager now when the item comes from one (ADR-0048).
+    let plain = crate::sources::reveal(tx, env, scope, secret_id, &format!("broker:{tool}")).await?;
     let fields: Map<String, Value> =
         serde_json::from_str(&plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;
     sqlx::query("UPDATE secret_grants SET used_at = now(), uses = uses + 1 WHERE id = $1")

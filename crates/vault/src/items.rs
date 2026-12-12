@@ -122,13 +122,18 @@ pub struct Item {
     pub owner_name: Option<String>,
     /// People the caller shared it with (owners only; 0 otherwise).
     pub shares: i64,
+    /// The password manager it is read from (ADR-0048), and that source's name.
+    pub source_id: Option<Uuid>,
+    pub source_name: Option<String>,
 }
 
 const ITEM_SELECT: &str = "SELECT s.id, s.workspace_id, s.owner_user_id, s.kind, s.name, s.metadata, s.tags,
         s.key_version, s.expires_at, s.rotate_after, s.last_used_at, s.created_at, s.updated_at,
         s.owner_user_id <> app_user() AS shared_with_me, u.display_name AS owner_name,
-        (SELECT count(*) FROM secret_shares x WHERE x.secret_id = s.id) AS shares
-     FROM secrets s LEFT JOIN users u ON u.id = s.owner_user_id";
+        (SELECT count(*) FROM secret_shares x WHERE x.secret_id = s.id) AS shares,
+        s.source_id, v.name AS source_name
+     FROM secrets s LEFT JOIN users u ON u.id = s.owner_user_id
+     LEFT JOIN vault_sources v ON v.id = s.source_id";
 
 #[derive(Debug, Clone, Default)]
 pub struct ItemQuery {

@@ -106,8 +106,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   are never followed automatically.
 - Cloud metadata addresses are always blocked. Loopback, private, link-local, CGNAT and ULA ranges
   are blocked unless an administrator approves a specific local service (for example Ollama, or
-  a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports, which are
-  also rate limited per person). Public targets require HTTPS.
+  a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports and
+  connected password managers, which are also rate limited per person). Public targets require HTTPS.
 - Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
   `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
 

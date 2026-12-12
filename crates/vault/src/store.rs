@@ -145,6 +145,22 @@ fn validate_fields(fields: &str) -> Result<(), Error> {
     }
 }
 
+/// Items read from a password manager (ADR-0048) change there, not in Bragnan.
+async fn refuse_linked(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    let linked: Option<bool> = sqlx::query_scalar("SELECT source_id IS NOT NULL FROM secrets WHERE id = $1")
+        .bind(id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if linked == Some(true) {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This item comes from a password manager: change it there.",
+        ));
+    }
+    Ok(())
+}
+
 fn audit_entry<'a>(scope: Scope, action: &'a str, id: Uuid, metadata: Value) -> AuditEntry<'a> {
     AuditEntry {
         tenant_id: Some(scope.tenant_id),
@@ -223,8 +239,9 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<SecretMeta, Error> {
 
 /// Decrypts a secret's fields. `reason` is recorded in the audit log (e.g. "user.reveal",
 /// "provider.call"). Expired secrets are refused.
-/// (key_version, wrapped_dek, ciphertext, expires_at)
-type SealedRow = (i32, Vec<u8>, Vec<u8>, Option<OffsetDateTime>);
+/// An item read from a password manager has no values here: [`crate::sources::reveal`] reads them.
+/// (key_version, wrapped_dek, ciphertext, expires_at, linked)
+type SealedRow = (i32, Vec<u8>, Vec<u8>, Option<OffsetDateTime>, bool);
 
 pub async fn reveal(
     tx: &mut Tx,
@@ -234,12 +251,18 @@ pub async fn reveal(
     reason: &str,
 ) -> Result<Zeroizing<String>, Error> {
     let row: Option<SealedRow> =
-        sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext, expires_at FROM secrets WHERE id = $1")
+        sqlx::query_as("SELECT key_version, wrapped_dek, ciphertext, expires_at, source_id IS NOT NULL FROM secrets WHERE id = $1")
             .bind(id)
             .fetch_optional(&mut **tx)
             .await
             .map_err(db_err)?;
-    let (version, wrapped_dek, ciphertext, expires_at) = row.ok_or_else(Error::not_found)?;
+    let (version, wrapped_dek, ciphertext, expires_at, linked) = row.ok_or_else(Error::not_found)?;
+    if linked {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This item is read from its password manager.",
+        ));
+    }
     if expires_at.is_some_and(|e| e <= OffsetDateTime::now_utc()) {
         return Err(Error::new(ErrorKind::Conflict, "This secret has expired."));
     }
@@ -276,6 +299,7 @@ pub async fn replace_fields(
     fields: Zeroizing<String>,
 ) -> Result<SecretMeta, Error> {
     validate_fields(&fields)?;
+    refuse_linked(tx, id).await?;
     let sealed = env.seal(scope.tenant_id, id, PURPOSE, fields.as_bytes())?;
     let meta = sqlx::query_as::<_, SecretMeta>(sqlx::AssertSqlSafe(format!(
         "UPDATE secrets SET key_version = $2, wrapped_dek = $3, ciphertext = $4, updated_at = now()
@@ -314,6 +338,7 @@ pub async fn update_meta(tx: &mut Tx, scope: Scope, id: Uuid, up: MetaUpdate) ->
     if let Some(m) = &up.metadata {
         validate_metadata(m)?;
     }
+    refuse_linked(tx, id).await?;
     let meta = sqlx::query_as::<_, SecretMeta>(sqlx::AssertSqlSafe(format!(
         "UPDATE secrets SET
             name = coalesce($2, name),
@@ -342,6 +367,7 @@ pub async fn update_meta(tx: &mut Tx, scope: Scope, id: Uuid, up: MetaUpdate) ->
 }
 
 pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
+    refuse_linked(tx, id).await?;
     let n = sqlx::query("DELETE FROM secrets WHERE id = $1 AND owner_user_id = $2")
         .bind(id)
         .bind(scope.user_id)
@@ -361,6 +387,8 @@ pub async fn share(tx: &mut Tx, scope: Scope, id: Uuid, user_id: Uuid) -> Result
     if user_id == scope.user_id {
         return Err(Error::field("user_id", "self"));
     }
+    // Others could not read it: the password manager's token is the owner's.
+    refuse_linked(tx, id).await?;
     let member: Option<(bool,)> = sqlx::query_as(
         "SELECT true FROM secrets s JOIN memberships m ON m.workspace_id = s.workspace_id
          WHERE s.id = $1 AND s.owner_user_id = $2 AND m.user_id = $3",
