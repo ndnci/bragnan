@@ -76,7 +76,10 @@ static RUN_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   printed. Use it to calculate, convert or analyse data, or to check that code works. The \
                   sandbox has no network and no access to the person's files: pass the data the program \
                   needs in `files` (they are in `in/`). Files the program writes in `out/` are returned. \
-                  Nothing is kept between runs. Only the Python and Node.js standard libraries are there.",
+                  Nothing is kept between runs. Python and Node.js have their standard libraries; when the \
+                  administrator chose the data image, Python also has numpy, pandas, scipy, openpyxl, xlrd, \
+                  matplotlib (save charts to out/), pypdf, python-docx (docx), Pillow, lxml, BeautifulSoup \
+                  (bs4), PyYAML, dateutil and tabulate. If an import fails, use the standard library.",
     parameters: parameters(),
     effect: Effect::Read,
     risk: Risk::Low,

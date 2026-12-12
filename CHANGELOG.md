@@ -13,6 +13,9 @@ its Conventional Commits.
   installer's update writes it for you when it cannot install gVisor.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
+- A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
+  and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
+  these libraries may be there.
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to

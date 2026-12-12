@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-browser, sandbox-build, voice]
+        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice]
         arch: [amd64, arm64]
         include:
           - arch: amd64
@@ -169,7 +169,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [server, web, sandbox-runtime, sandbox-browser, sandbox-build, voice, aio]
+        image: [server, web, sandbox-runtime, sandbox-data, sandbox-browser, sandbox-build, voice, aio]
     steps:
       - name: Image name
         env:
