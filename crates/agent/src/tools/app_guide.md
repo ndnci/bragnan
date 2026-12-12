@@ -1,16 +1,18 @@
 # Writing a Bragnan app for the person
 
-An app adds tools the assistant can use, and optionally a small interface shown in Bragnan. Its
-code is Rust compiled to WebAssembly; it runs sandboxed with only the permissions its manifest
-declares and the person accepts. Write one only when the person asks for an app (or agrees to
-your suggestion of one).
+An app adds tools the assistant can use, and optionally a small interface shown in Bragnan. Write
+it in **JavaScript**: there is no build, and a draft is checked and tested in seconds. It runs
+sandboxed with only the permissions its manifest declares and the person accepts. Write one only
+when the person asks for an app (or agrees to your suggestion of one). Use Rust only when the
+person asks for it (topic `rust`).
 
 ## The workflow
 
 1. `app_draft_write`: create the draft with its files (later calls change files by path).
-2. `app_draft_build`: compiles the code and runs its tests in the sandbox, takes screenshots of
-   the interface, packages the app and runs the registry checks. Read the report: fix compiler
-   errors and failing tests with `app_draft_write`, then build again.
+2. `app_draft_build`: runs the script, checks it registers exactly the manifest's tools, runs
+   `tests.json`, takes screenshots of the interface when the server can, packages the app and
+   runs the registry checks. Read the report: fix what failed with `app_draft_write`, then build
+   again.
 3. `app_draft_install`: once it builds, offer to install it for the person. They approve it,
    with its permissions; it is installed for them alone, as a draft version.
 4. `app_draft_submit`: only when the person explicitly asks to publish it. Each submission is
@@ -25,9 +27,9 @@ whose lines look like secrets cannot be published. An app that needs a key decla
 
 | Path                     | What it is                                                                 |
 | ------------------------ | -------------------------------------------------------------------------- |
-| `manifest.json`          | Required. See the `manifest` topic. Leave out `module` and `screenshots`: the build sets them. |
-| `src/lib.rs`             | The tools (required when the manifest declares tools). Unit tests go here, in `#[cfg(test)] mod tests`. |
-| `src/<name>.rs`          | Other modules (`mod name;` in `lib.rs`), lower case, no folders.           |
+| `manifest.json`          | Required. See the `manifest` topic. `"script": "app.js"`; leave out `module` and `screenshots`. |
+| `app.js`                 | The tools (topic `javascript`).                                            |
+| `tests.json`             | Calls that test the tools, run by every build (below). Not packaged.       |
 | `ui/index.html`, `ui/*`  | Optional interface (`"ui": {"entry": "ui/index.html"}`); see `interface`.  |
 | `migrations/0001_*.sql`  | SQLite migrations, with `permissions.storage`.                             |
 | `icon.svg`               | Optional icon.                                                             |
@@ -37,47 +39,25 @@ whose lines look like secrets cannot be published. An app that needs a key decla
 Text files only, 1 MB in all. `ui/bragnan-app.js` (the interface bridge) is added by the build:
 load it with `<script src="bragnan-app.js"></script>` from `ui/index.html`.
 
-## The Rust SDK
+## tests.json
 
-The crate depends on `bragnan-app`, `serde` (with `derive`) and `serde_json`, nothing else.
+A list of calls, run in order on one empty database (with the draft's migrations applied), so a
+test sees what the ones before it stored. There is no network in tests: requests fail, so test
+the logic around them. Each test has a `tool`, its `args`, the texts the answer must contain in
+`expect` (the content as JSON text, or the error message), and `fails: true` when the call must
+fail. Add a test for each tool and for the bad arguments that matter.
 
-```rust
-use bragnan_app::{Error, Output, db, export, json};
-use serde::Deserialize;
-
-#[derive(Deserialize)]
-struct Args { text: String }
-
-fn add_note(args: Args) -> Result<Output, Error> {
-    let text = args.text.trim();
-    if text.is_empty() {
-        return Err(Error::invalid("the note is empty")); // the model may retry
-    }
-    db::execute("INSERT INTO notes (text) VALUES (?1)", &[json!(text)])?; // host errors → failed
-    Ok(Output::text(format!("Saved: {text}"), "Note saved"))
-}
-
-export! {
-    "add_note" => add_note,
-}
+```json
+[
+  { "name": "adds two items", "tool": "add_items",
+    "args": { "items": [{ "name": "Oat milk", "quantity": "2 L" }, { "name": "Bread" }] },
+    "expect": ["Oat milk", "2 L", "Bread"] },
+  { "name": "an empty name is refused", "tool": "add_items",
+    "args": { "items": [{ "name": " " }] }, "fails": true, "expect": ["needs a name"] },
+  { "name": "reports what is not on the list", "tool": "tick_items",
+    "args": { "names": ["Cheese"] }, "expect": ["Cheese"] }
+]
 ```
-
-- `Output::text(content, summary)` or `Output::json(value, summary)`: `content` is what the model
-  reads, `summary` the one line people see in Activity.
-- `Error::invalid(..)` for bad arguments, `Error::failed(..)` otherwise.
-- `db::query::<T>(sql, &[params])` and `db::execute(sql, &[params])`: the app's own SQLite
-  database (`permissions.storage`; tables come from `migrations`).
-- `http::get(url)` / `post` / `put` / `delete`, `.header(..)`, `.json(&v)`, `.send()?`,
-  `response.json::<T>()?`, `response.ok()`; only HTTPS to hosts in `permissions.network`.
-  `http::secret("name")` stands for a secret in a header; `http::encode(s)` for URL parts.
-- `bragnan_app::notify(title, body)` (`permissions.notifications`), `bragnan_app::log(msg)`.
-- Time and randomness work; there are no files, no environment and no threads.
-
-Tests run natively: host calls go to a mock you set with
-`bragnan_app::testing::mock(|req| match req["op"].as_str() { ... })`, and `call_tool(name, args)`
-(made by `export!`) calls a tool and returns `{content, summary}` or `{error, invalid}` as JSON.
-Test the logic that matters: argument checks, parsing, calculations. Keep the `export!` list in
-step with the manifest's tools.
 
 ## preview.json
 

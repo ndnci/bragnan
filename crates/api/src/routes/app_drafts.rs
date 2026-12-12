@@ -101,7 +101,7 @@ pub struct DetailDto {
 #[schema(as = AppDrafts)]
 pub struct DraftsDto {
     pub drafts: Vec<DraftDto>,
-    /// The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`).
+    /// The assistant can build apps in Rust here (ADR-0045); JavaScript apps need nothing.
     pub builds: bool,
     /// This instance serves a registry drafts can be submitted to.
     pub registry: bool,

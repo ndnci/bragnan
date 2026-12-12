@@ -1,9 +1,9 @@
 //! Apps written by the assistant (ADR-0032).
 //!
-//! A draft is an app in the making, owned by the person who asked for it: its manifest, its Rust
-//! sources (`src/*.rs`), its interface, migrations and texts, and sample tool outputs for
-//! screenshots (`preview.json`). Builds happen in the code sandbox (the caller runs them); this
-//! module turns their output into a package, keeps the last build for the current revision only,
+//! A draft is an app in the making, owned by the person who asked for it: its manifest, its code
+//! (a JavaScript script with its tests in `tests.json`, or Rust sources `src/*.rs`), its
+//! interface, migrations and texts, and sample tool outputs for screenshots (`preview.json`).
+//! The caller runs builds (a script in the app runtime, Rust in the code sandbox); this module turns their output into a package, keeps the last build for the current revision only,
 //! installs a draft for its author alone, and submits it to the registry this instance serves,
 //! signed with the author's own publisher key, only when they ask and only once no line of it
 //! looks like a secret.
@@ -40,6 +40,10 @@ pub const MAX_BYTES: usize = 1024 * 1024;
 pub const MODULE: &str = "app.wasm";
 pub const BRIDGE: &str = "ui/bragnan-app.js";
 pub const PREVIEW: &str = "preview.json";
+/// Calls that test a JavaScript draft, and what their answers must hold. Not packaged.
+pub const TESTS: &str = "tests.json";
+/// Most tests in `tests.json`.
+pub const MAX_TESTS: usize = 50;
 const BRIDGE_JS: &str = include_str!("../../../sdk/js/bragnan-app.js");
 /// Screenshots one build takes.
 pub const MAX_SCREENS: usize = 4;
@@ -469,7 +473,38 @@ pub fn interface_files(d: &Draft) -> BTreeMap<String, Vec<u8>> {
 
 /// Whether a draft file goes into the package: not the sources, not the sample outputs.
 fn packaged(p: &str) -> bool {
-    !p.starts_with("src/") && p != PREVIEW
+    !p.starts_with("src/") && p != PREVIEW && p != TESTS
+}
+
+/// One test of a JavaScript draft: a tool call, and what its answer must hold. The tests of a
+/// draft run in order on one empty database, so a test sees what the ones before it stored.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JsTest {
+    /// What it checks, for the report.
+    #[serde(default)]
+    pub name: Option<String>,
+    pub tool: String,
+    #[serde(default)]
+    pub args: Option<Value>,
+    /// Texts the answer (its content as JSON text, or the error message) must contain.
+    #[serde(default)]
+    pub expect: Vec<String>,
+    /// The call must fail: bad arguments or an error the tool throws.
+    #[serde(default)]
+    pub fails: bool,
+}
+
+/// The tests of a draft (`tests.json`): none when it has no such file.
+pub fn js_tests(d: &Draft) -> Result<Vec<JsTest>, String> {
+    let Some(text) = d.files.get(TESTS) else {
+        return Ok(Vec::new());
+    };
+    let tests: Vec<JsTest> = serde_json::from_str(text).map_err(|e| format!("{TESTS}: {e}"))?;
+    if tests.len() > MAX_TESTS {
+        return Err(format!("{TESTS}: at most {MAX_TESTS} tests"));
+    }
+    Ok(tests)
 }
 
 /// The package of a build: the draft's files but sources and samples, the module, the bridge when

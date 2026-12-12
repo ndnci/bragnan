@@ -85,17 +85,16 @@ async fn serve() -> anyhow::Result<()> {
 
     let host = std::env::var("HOSTNAME").unwrap_or_else(|_| "worker".into());
     let worker_id = format!("{host}-{}", std::process::id());
-    // App writing (ADR-0032) whenever the sandbox is set up; offered when the instance turns it on
-    // (ADR-0045).
-    let authoring = |sandbox| bragnan_agent::tools::app_drafts::AppAuthoring {
+    // App writing (ADR-0032): JavaScript apps always (ADR-0046); Rust apps when the sandbox can
+    // build them and the instance allows it (ADR-0045).
+    let app_authoring = Some(bragnan_agent::tools::app_drafts::AppAuthoring {
         builder: bragnan_agent::app_build::Builder {
-            sandbox,
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             runtime: app_runtime.clone(),
         },
         data_dir: cfg.apps.data_dir.clone(),
         registry: cfg.apps.registry.is_some(),
-    };
-    let app_authoring = bragnan_sandbox::client::SandboxClient::from_config(&cfg).map(authoring);
+    });
     let worker = Worker::new(
         queue.clone(),
         WorkerConfig::new(
