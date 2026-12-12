@@ -4,7 +4,8 @@
 #   type(optional-scope)!: summary in English
 #
 # type is one of feat, fix, docs, style, refactor, perf, test, build, ci, chore or revert; the
-# first line is at most 100 characters; the whole message is in English (no accented letters).
+# first line is at most 100 characters; the whole message is in English (no accented letters);
+# no co-author trailer: commits are not attributed to tools or to people who did not write them.
 # Used by the commit-msg hook (.githooks/commit-msg) and by the "PR title" workflow, because the
 # pull request title becomes the commit message on main.
 #
@@ -32,4 +33,7 @@ printf '%s\n' "$subject" |
 if printf '%s\n' "$message" |
   grep -Eq '(à|â|ä|á|ã|ç|é|è|ê|ë|í|ì|î|ï|ñ|ó|ò|ô|ö|õ|ú|ù|û|ü|ý|ÿ|œ|æ|À|Â|Ä|Á|Ç|É|È|Ê|Ë|Î|Ï|Ô|Ö|Ù|Û|Ü|Œ|Æ)'; then
   fail "it contains accented letters; write it in English"
+fi
+if printf '%s\n' "$message" | grep -Eiq '^[[:space:]]*co-authored-by:'; then
+  fail "it has a Co-authored-by trailer; remove it (AGENTS.md, working rule 3)"
 fi
