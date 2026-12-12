@@ -51,6 +51,7 @@ Status: Accepted · Date: 2026-12-04
   lives 15 minutes (1 hour at most) and is revoked when the run finishes or is cancelled. Any
   mismatch, an unknown, expired or revoked handle get the same refusal. Provider keys, connector
   tokens and expired items are never handed out.
+- `browser_act` can fill a sign-in form from a handle given for the browser (ADR-0041).
 - `call_api` (external, sensitive) resolves the handle just before one HTTPS request to a public
   address through the egress guard (resolve-then-check, pinned addresses, no redirects), and
   sends it as bearer, basic, a named header or a query parameter. Authorization and cookie headers
