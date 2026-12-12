@@ -133,6 +133,7 @@ Ghij
 gitc
 glpat
 glsl
+gnupg
 googleusercontent
 GRACETIME
 grapharea
@@ -357,3 +358,4 @@ xyflow
 YTBOI
 YYYYMMDDTHHMMSSZ
 zoomable
+zstd

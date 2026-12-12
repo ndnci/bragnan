@@ -6,8 +6,9 @@
 //! - `BRAGNAN_SANDBOX_IMAGE` (required): the runtime image.
 //! - `BRAGNAN_SANDBOX_BIND` (default `127.0.0.1:8095`).
 //! - `BRAGNAN_SANDBOX_DOCKER_SOCKET` (default `/var/run/docker.sock`).
-//! - `BRAGNAN_SANDBOX_RUNTIME`: `auto` (default: gVisor when the engine has it), `runsc` (required)
-//!   or `runc`.
+//! - `BRAGNAN_SANDBOX_RUNTIME`: `runsc` (the default: gVisor, required, ADR-0044), `runc` (standard
+//!   containers, which share the host's kernel: an explicit choice) or `auto` (gVisor when the
+//!   engine has it; for development).
 //! - `BRAGNAN_SANDBOX_MEMORY_MB` (512), `BRAGNAN_SANDBOX_CPUS` (1), `BRAGNAN_SANDBOX_PIDS` (128),
 //!   `BRAGNAN_SANDBOX_WORK_MB` (256), `BRAGNAN_SANDBOX_MAX_RUNS` (2).
 //! - `BRAGNAN_SANDBOX_EGRESS_ALLOW`: hosts runs may reach when they ask for network (ADR-0026),
@@ -79,6 +80,11 @@ async fn own_container(docker: &Docker) -> Option<String> {
     (v["Id"].as_str() == Some(id.as_str())).then_some(id)
 }
 
+const NO_GVISOR: &str = "gVisor (runsc) is required and the container engine has no runsc runtime. \
+                         Install it (`install.sh install --sandbox` does, or see \
+                         docs/operations/sandbox.md), or set BRAGNAN_SANDBOX_RUNTIME=runc to accept \
+                         standard containers, which share the host's kernel.";
+
 async fn start() -> Result<(), String> {
     let token = token()?;
     let image = var("BRAGNAN_SANDBOX_IMAGE").ok_or("BRAGNAN_SANDBOX_IMAGE is required")?;
@@ -104,10 +110,10 @@ async fn start() -> Result<(), String> {
         .await
         .map_err(|e| format!("container engine: {e}"))?;
     let has_gvisor = docker.has_runtime("runsc").await.map_err(|e| e.to_string())?;
-    let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("auto") {
-        "auto" => has_gvisor.then(|| "runsc".to_owned()),
+    let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("runsc") {
         "runsc" if has_gvisor => Some("runsc".to_owned()),
-        "runsc" => return Err("BRAGNAN_SANDBOX_RUNTIME=runsc but the engine has no runsc runtime".into()),
+        "runsc" => return Err(NO_GVISOR.into()),
+        "auto" => has_gvisor.then(|| "runsc".to_owned()),
         "runc" => None,
         other => return Err(format!("BRAGNAN_SANDBOX_RUNTIME: unknown value {other}")),
     };

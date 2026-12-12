@@ -165,9 +165,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.
 - **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability
-  reachable from a locked-down container could let a program escape. The controller warns at
-  start and the health center shows it; `BRAGNAN_SANDBOX_RUNTIME=runsc` refuses to run without
-  gVisor. Whoever takes over the controller holds the engine socket, that is root on the host:
+  reachable from a locked-down container could let a program escape. gVisor is therefore
+  required (ADR-0044): the controller does not start without it unless an administrator writes
+  `BRAGNAN_SANDBOX_RUNTIME=runc`, and the health center then keeps warning. Whoever takes over the controller holds the engine socket, that is root on the host:
   it is a small program with one narrow API, reachable only by the API and the worker.
 
 ### Data exfiltration
