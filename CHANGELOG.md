@@ -32,6 +32,8 @@ its Conventional Commits.
 - The assistant signs in on web pages with your saved logins: the browser fills in the
   username, the password and the current two-step code from the vault, on that login's own site
   only. The model never sees them (ADR-0041).
+- To sign up on a site, the assistant saves a new login with a password made on your server,
+  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
