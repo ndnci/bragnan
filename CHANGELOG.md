@@ -23,6 +23,9 @@ its Conventional Commits.
 - The assistant signs in on web pages with your saved logins: the browser fills in the
   username, the password and the current two-step code from the vault, on that login's own site
   only. The model never sees them (ADR-0041).
+- Connect a 1Password vault through 1Password Connect: its items appear in the vault and their
+  values are read from 1Password at the moment they are used, never stored. Items are listed
+  again every hour; change them in 1Password (ADR-0048).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,

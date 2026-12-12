@@ -408,6 +408,43 @@ export function useImportVaultLive() {
   );
 }
 
+// ── Connected password managers (ADR-0048) ──────────────────────────────────
+
+export type VaultSource = Schemas["VaultSource"];
+
+export function useVaultSources() {
+  return useQuery({
+    queryKey: ["vault", "sources"],
+    queryFn: () => unwrap(api.GET("/api/v1/vault/sources")),
+  });
+}
+
+/** The vaults a 1Password Connect token reads, to choose the ones Bragnan reads. */
+export function useVaultSourceVaults() {
+  return useMutation({
+    mutationFn: (body: Schemas["VaultSourceAccess"]) =>
+      unwrap(api.POST("/api/v1/vault/sources/vaults", { body })),
+  });
+}
+
+export function useConnectVaultSource() {
+  return useVaultMutation((body: Schemas["ConnectVaultSource"]) =>
+    unwrap(api.POST("/api/v1/vault/sources", { body })),
+  );
+}
+
+export function useSyncVaultSource() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.POST("/api/v1/vault/sources/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useDisconnectVaultSource() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/vault/sources/{id}", { params: { path: { id } } })),
+  );
+}
+
 /** Downloads the person's own items as a plain (unencrypted) file. */
 export function useExportVault() {
   return useMutation({

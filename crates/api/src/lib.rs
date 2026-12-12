@@ -249,6 +249,13 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/vault/import/live/preview", post(routes::vault::live_preview))
         .route("/vault/export", post(routes::vault::export))
+        .route(
+            "/vault/sources",
+            get(routes::vault_sources::list).post(routes::vault_sources::connect),
+        )
+        .route("/vault/sources/vaults", post(routes::vault_sources::vaults))
+        .route("/vault/sources/{id}", delete(routes::vault_sources::disconnect))
+        .route("/vault/sources/{id}/sync", post(routes::vault_sources::sync))
         .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
         .route("/vault/items/{id}/code", post(routes::vault::code))
         .route("/vault/items/{id}/shares", post(routes::vault::share))

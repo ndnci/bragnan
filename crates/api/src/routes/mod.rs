@@ -32,5 +32,6 @@ pub mod tasks;
 pub mod two_factor;
 pub mod updates;
 pub mod vault;
+pub mod vault_sources;
 pub mod voice;
 pub mod workspaces;

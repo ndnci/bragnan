@@ -65,6 +65,8 @@ impl AppState {
     }
 
     pub fn new(cfg: Config, db: Db, envelope: Envelope) -> Self {
+        // Connected password managers on private networks (ADR-0048), as for live imports.
+        bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
         let files = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
         Self {
             queue: Queue::new(db.clone()),

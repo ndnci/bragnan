@@ -515,76 +515,80 @@ pub fn one_password_connect(vaults: &[(String, Vec<Value>)]) -> Result<Parsed, E
     };
     for (vault, items) in vaults {
         for item in items {
-            if s(item.get("state")).eq_ignore_ascii_case("archived") {
-                out.skipped += 1;
-                continue;
-            }
-            let fields: Vec<&Value> = item
-                .get("fields")
-                .and_then(Value::as_array)
-                .into_iter()
-                .flatten()
-                .collect();
-            let by_purpose = |p: &str| {
-                fields
-                    .iter()
-                    .find(|f| s(f.get("purpose")) == p)
-                    .map(|f| s(f.get("value")))
-                    .unwrap_or_default()
-            };
-            let by_id = |id: &str| {
-                fields
-                    .iter()
-                    .find(|f| s(f.get("id")) == id)
-                    .map(|f| s(f.get("value")))
-                    .unwrap_or_default()
-            };
-            let otp = fields
-                .iter()
-                .find(|f| s(f.get("type")) == "OTP")
-                .map(|f| s(f.get("value")))
-                .unwrap_or_default();
-            let urls: Vec<&Value> = item
-                .get("urls")
-                .and_then(Value::as_array)
-                .into_iter()
-                .flatten()
-                .collect();
-            let url = urls
-                .iter()
-                .find(|u| u.get("primary").and_then(Value::as_bool) == Some(true))
-                .or_else(|| urls.first())
-                .map(|u| s(u.get("href")))
-                .unwrap_or_default();
-            let name = s(item.get("title"));
-            let notes = by_purpose("NOTES");
-            let c = match s(item.get("category")).as_str() {
-                "LOGIN" => login(
-                    &name,
-                    &url,
-                    &by_purpose("USERNAME"),
-                    &by_purpose("PASSWORD"),
-                    &otp,
-                    &notes,
-                    vault,
-                ),
-                "PASSWORD" => login(&name, &url, "", &by_purpose("PASSWORD"), &otp, &notes, vault),
-                "API_CREDENTIAL" => login(
-                    &name,
-                    &url,
-                    &by_id("username"),
-                    &by_id("credential"),
-                    "",
-                    &notes,
-                    vault,
-                ),
-                "SECURE_NOTE" => note(&name, &notes, vault),
-                _ => None,
-            };
-            push(&mut out, c)?;
+            push(&mut out, one_password_connect_item(vault, item))?;
         }
     }
     Ok(out)
+}
+
+/// One full item read from 1Password Connect, or `None` when it is archived or of a kind the
+/// vault does not keep (cards, identities...).
+pub fn one_password_connect_item(vault: &str, item: &Value) -> Option<Candidate> {
+    if s(item.get("state")).eq_ignore_ascii_case("archived") {
+        return None;
+    }
+    let fields: Vec<&Value> = item
+        .get("fields")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .collect();
+    let by_purpose = |p: &str| {
+        fields
+            .iter()
+            .find(|f| s(f.get("purpose")) == p)
+            .map(|f| s(f.get("value")))
+            .unwrap_or_default()
+    };
+    let by_id = |id: &str| {
+        fields
+            .iter()
+            .find(|f| s(f.get("id")) == id)
+            .map(|f| s(f.get("value")))
+            .unwrap_or_default()
+    };
+    let otp = fields
+        .iter()
+        .find(|f| s(f.get("type")) == "OTP")
+        .map(|f| s(f.get("value")))
+        .unwrap_or_default();
+    let urls: Vec<&Value> = item
+        .get("urls")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .collect();
+    let url = urls
+        .iter()
+        .find(|u| u.get("primary").and_then(Value::as_bool) == Some(true))
+        .or_else(|| urls.first())
+        .map(|u| s(u.get("href")))
+        .unwrap_or_default();
+    let name = s(item.get("title"));
+    let notes = by_purpose("NOTES");
+    match s(item.get("category")).as_str() {
+        "LOGIN" => login(
+            &name,
+            &url,
+            &by_purpose("USERNAME"),
+            &by_purpose("PASSWORD"),
+            &otp,
+            &notes,
+            vault,
+        ),
+        "PASSWORD" => login(&name, &url, "", &by_purpose("PASSWORD"), &otp, &notes, vault),
+        "API_CREDENTIAL" => login(
+            &name,
+            &url,
+            &by_id("username"),
+            &by_id("credential"),
+            "",
+            &notes,
+            vault,
+        ),
+        "SECURE_NOTE" => note(&name, &notes, vault),
+        _ => None,
+    }
 }
 
 /// Orders items so that a second read of an unchanged source gives the same indexes.
@@ -745,7 +749,8 @@ type SealedRow = (Uuid, String, String, Value, i32, Vec<u8>, Vec<u8>);
 pub async fn existing(tx: &mut Tx, env: &Envelope, scope: Scope) -> Result<HashMap<String, Uuid>, Error> {
     let rows: Vec<SealedRow> = sqlx::query_as(
         "SELECT id, kind, name, metadata, key_version, wrapped_dek, ciphertext FROM secrets
-         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp')",
+         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp')
+           AND source_id IS NULL",
     )
     .fetch_all(&mut **tx)
     .await
@@ -892,6 +897,8 @@ pub async fn export(
     let rows: Vec<SealedRow> = sqlx::query_as(
         "SELECT id, kind, name, metadata, key_version, wrapped_dek, ciphertext FROM secrets
          WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp')
+           -- Items of a connected password manager are already there (ADR-0048).
+           AND source_id IS NULL
          ORDER BY lower(name), created_at",
     )
     .fetch_all(&mut **tx)

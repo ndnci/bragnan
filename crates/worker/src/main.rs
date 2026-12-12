@@ -38,6 +38,7 @@ async fn serve() -> anyhow::Result<()> {
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
+    bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
     let mailer: Option<std::sync::Arc<dyn bragnan_notify::email::Mailer>> = match &cfg.smtp {
         Some(smtp) => Some(std::sync::Arc::new(
             bragnan_notify::email::SmtpMailer::new(smtp).map_err(|e| anyhow::anyhow!(e.message))?,
@@ -118,6 +119,9 @@ async fn serve() -> anyhow::Result<()> {
     .register(bragnan_worker::file_jobs::Purge {
         stores: stores.clone(),
         trash_days: cfg.files.trash_days,
+    })
+    .register(bragnan_worker::vault_jobs::SyncSources {
+        envelope: envelope.clone(),
     })
     .register(bragnan_vault::rewrap::Rewrap {
         envelope: envelope.clone(),

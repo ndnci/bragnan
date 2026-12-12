@@ -68,6 +68,12 @@ password and the current two-step code, computed on your server. The model never
 a page on another site cannot get them.
 ([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md))
 
+A 1Password vault can stay where it is: connect it through 1Password Connect and Bragnan lists
+its items, then reads a value from 1Password only when it is used. Nothing but names and sites is
+kept, and changes are made in 1Password. Give Bragnan a vault of its own with a token that reads
+only that vault.
+([ADR-0048](../architecture/adr/0048-vault-sources.md))
+
 ## Code sandbox and browser
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container

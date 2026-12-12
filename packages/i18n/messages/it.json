@@ -1854,6 +1854,31 @@
           "token": "Serve un token Connect."
         }
       }
+    },
+    "sources": {
+      "open": "Gestori di password",
+      "title": "Gestori di password collegati",
+      "help": "Bragnan elenca gli elementi di un gestore collegato e legge un valore solo quando lo usa. I valori non vengono mai salvati qui: modificali nel gestore.",
+      "empty": "Nessun gestore di password collegato.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# elemento} other {# elementi}}",
+      "synced": "Sincronizzato {when}",
+      "neverSynced": "Non ancora sincronizzato",
+      "failed": "L'ultima sincronizzazione non è riuscita.",
+      "sync": "Sincronizza ora",
+      "syncDone": "Sincronizzato.",
+      "disconnect": "Scollega",
+      "confirmDisconnect": "Scollegare {name}? I suoi elementi escono da Bragnan; nel gestore non cambia nulla.",
+      "connectTitle": "Collega 1Password",
+      "advice": "Crea in 1Password una cassaforte per Bragnan con solo ciò che gli serve, e un token Connect che legge solo quella cassaforte. Il token è conservato cifrato.",
+      "name": "Nome",
+      "findVaults": "Trova le casseforti",
+      "noVaults": "Questo token non legge nessuna cassaforte.",
+      "pickVaults": "Casseforti lette da Bragnan",
+      "connect": "Collega",
+      "connected": "Gestore di password collegato.",
+      "from": "da {name}",
+      "readOnly": "Questo elemento viene da un gestore di password: modificalo lì."
     }
   },
   "security": {

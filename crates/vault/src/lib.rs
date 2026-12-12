@@ -5,6 +5,7 @@
 //!   the DEK with a per-tenant key-encryption key derived from the master key (HKDF-SHA256).
 //! - [`store`] persists ciphertext only, under RLS (owner + explicit shares).
 //! - [`rewrap::Rewrap`] is the background job that moves DEKs to the current master key version.
+//! - [`sources`] connects password managers: items listed in Bragnan, values read at use (ADR-0048).
 //!
 //! Bragnan is not zero-knowledge: the server can decrypt to act for its users. Plaintext is returned in
 //! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
@@ -15,6 +16,7 @@ pub mod items;
 pub mod keyring;
 pub mod live;
 pub mod rewrap;
+pub mod sources;
 pub mod store;
 pub mod totp;
 pub mod transfer;
