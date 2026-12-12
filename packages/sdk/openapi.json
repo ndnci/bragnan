@@ -24407,7 +24407,7 @@
       },
       "StepCode": {
         "type": "object",
-        "description": "The program a step ran, shown in Activity.",
+        "description": "The program a step ran, shown in Activity. Text the model wrote: vault values never reach it.",
         "required": [
           "language",
           "source",

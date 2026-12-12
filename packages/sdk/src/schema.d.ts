@@ -7567,7 +7567,7 @@ export interface components {
             /** @description Extra instruction for the running agent, read at its next step. */
             text: string;
         };
-        /** @description The program a step ran, shown in Activity. */
+        /** @description The program a step ran, shown in Activity. Text the model wrote: vault values never reach it. */
         StepCode: {
             /** @description `python`, `node` or `bash`. */
             language: string;
