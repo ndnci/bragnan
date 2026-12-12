@@ -17,29 +17,35 @@ The sandbox is optional. Without it, the assistant simply has no tool to run cod
 - Programs run in the **runtime image** (`bragnan-sandbox-runtime`): Python 3, Node.js, Bash and
   the core utilities.
 
-## Install gVisor (strongly recommended)
+## gVisor (required)
 
 A plain container shares the host's kernel. gVisor (`runsc`) adds a kernel of its own between the
-program and the host, which is what makes running untrusted code reasonable. The controller uses
-it automatically when the engine has it.
+program and the host, which is what makes running untrusted code reasonable. The controller
+requires it (ADR-0044): without it, it does not start and says why.
 
-On Debian or Ubuntu (see gvisor.dev for other systems):
+**With the installer**, `install.sh install --sandbox` installs gVisor and turns the sandbox on
+(a first install with a terminal asks). It uses gvisor.dev's Debian package where apt is, and its
+release archive, checked against its SHA-512, elsewhere.
+
+**By hand**, on Debian or Ubuntu (see [gvisor.dev](https://gvisor.dev/docs/user_guide/install/)
+for other systems):
 
 ```sh
 curl -fsSL https://gvisor.dev/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" \
   | sudo tee /etc/apt/sources.list.d/gvisor.list
-sudo apt-get update && sudo apt-get install -y runsc
-sudo runsc install          # registers the runsc runtime with Docker
-sudo systemctl reload docker
-docker run --rm --runtime=runsc hello-world   # check
+sudo apt-get update && sudo apt-get install -y runsc   # registers runsc with Docker
+docker run --rm --runtime=runsc hello-world             # check
 ```
 
-Without gVisor the controller starts anyway, logs a warning, and the health center shows the
-**Code sandbox** check as a warning. Set `BRAGNAN_SANDBOX_RUNTIME=runsc` to refuse to run
-without it.
+**Where gVisor cannot run** (an unsupported kernel, some nested virtualization), set
+`BRAGNAN_SANDBOX_RUNTIME=runc` (the installer: `--sandbox --no-gvisor`). Programs then run in
+standard containers, which share the host's kernel; the health center keeps showing the **Code
+sandbox** check as a warning.
 
 ## Turn it on with Docker Compose
+
+The installer does all of this with `--sandbox`. By hand:
 
 1. Create the shared token (at least 32 characters), readable by the server image's user:
 
@@ -93,7 +99,7 @@ The controller (`bragnan-sandbox`):
 | `BRAGNAN_SANDBOX_IMAGE` | — (compose: the published runtime image) | Image programs run in. |
 | `BRAGNAN_SANDBOX_BIND` | `127.0.0.1:8095` | Address it listens on (compose: `0.0.0.0:8095`). |
 | `BRAGNAN_SANDBOX_DOCKER_SOCKET` | `/var/run/docker.sock` | The engine socket. |
-| `BRAGNAN_SANDBOX_RUNTIME` | `auto` | `auto` (gVisor when available), `runsc` (required) or `runc`. |
+| `BRAGNAN_SANDBOX_RUNTIME` | `runsc` | `runsc` (gVisor, required), `runc` (standard containers: an explicit choice) or `auto` (gVisor when available; for development). |
 | `BRAGNAN_SANDBOX_MEMORY_MB` | `512` | Memory per run, no swap. |
 | `BRAGNAN_SANDBOX_CPUS` | `1` | CPUs per run. |
 | `BRAGNAN_SANDBOX_PIDS` | `128` | Processes and threads per run. |

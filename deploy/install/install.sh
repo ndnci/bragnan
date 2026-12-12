@@ -119,8 +119,16 @@ What it installs
   --pull always|missing when to pull images (install: missing, update: always)
 
 What is missing on this machine
-  --install-deps        install Docker, Compose or age when they are missing, without asking
-                        (with a terminal the installer asks; without one it only says what to run)
+  --install-deps        install Docker, Compose, age or gVisor when they are missing, without
+                        asking (with a terminal the installer asks; without one it only says what
+                        to run)
+
+The code sandbox (where Bragnan runs the programs it writes)
+  --sandbox             turn it on: installs gVisor, which gives each program its own kernel
+                        (with a terminal, a first install asks)
+  --no-gvisor           with --sandbox: standard containers instead of gVisor, which share this
+                        server's kernel (weaker; only where gVisor cannot run)
+  --no-sandbox          do not ask; a sandbox already on stays on
 
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
@@ -151,6 +159,7 @@ INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
+SANDBOX=0 NO_GVISOR=0
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -186,6 +195,9 @@ while [ $# -gt 0 ]; do
     --keep) need_value "$@"; KEEP="$2"; shift ;;
     --prune) PRUNE=1 ;;
     --install-deps) INSTALL_DEPS=1 ;;
+    --sandbox) SANDBOX=1 ;;
+    --no-sandbox) SANDBOX=-1 ;;
+    --no-gvisor) NO_GVISOR=1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
     --admin-name) need_value "$@"; ADMIN_NAME="$2"; shift ;;
     --admin-password-file) need_value "$@"; ADMIN_PASSWORD_FILE="$2"; shift ;;
@@ -201,6 +213,7 @@ CMD="${CMD:-install}"
 [ "$CMD" = help ] && { usage; exit 0; }
 
 case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
+[ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || die "--no-gvisor goes with --sandbox"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -848,6 +861,111 @@ master_key() {
   warn "keep a copy of this key outside this machine: encrypted backups include it, plain ones do not"
 }
 
+# ---------------------------------------------------------------------------------------------
+# The code sandbox (docs/operations/sandbox.md, ADR-0044): gVisor unless the person refuses it
+
+has_profile() { [[ ",$(env_get COMPOSE_PROFILES)," == *",$1,"* ]]; }
+add_profile() {
+  local p
+  p="$(env_get COMPOSE_PROFILES)"
+  has_profile "$1" || env_put COMPOSE_PROFILES "${p:+$p,}$1"
+}
+gvisor_ready() { grep -q '"runsc"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"; }
+
+# gVisor from gvisor.dev: its Debian package where apt is (it registers itself with Docker), its
+# release archive checked against its SHA-512 elsewhere. Yes when Docker has it afterwards.
+install_gvisor() {
+  gvisor_ready && return 0
+  [ "$(uname -s)" = Linux ] || return 1
+  if [ "$DRY" = 1 ]; then
+    info "would install gVisor (runsc) from gvisor.dev and register it with Docker"
+    return 1
+  fi
+  may_install "Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel." || return 1
+  [ "$(id -u)" = 0 ] || have sudo || return 1
+  tmpdir
+  if have apt-get && have dpkg; then
+    have gpg || pkg_install gnupg >/dev/null || return 1
+    fetch https://gvisor.dev/archive.key "$TMP/gvisor.key" || return 1
+    as_root gpg --dearmor --yes -o /usr/share/keyrings/gvisor-archive-keyring.gpg "$TMP/gvisor.key" || return 1
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" |
+      as_root tee /etc/apt/sources.list.d/gvisor.list >/dev/null || return 1
+    pkg_install runsc >/dev/null || return 1
+  else
+    local url ext=tar.bz2 opt=-j
+    url="https://storage.googleapis.com/gvisor/releases/release/latest/$(uname -m)"
+    if have zstd; then ext=tar.zstd opt=--zstd; fi
+    fetch "$url/gvisor.$ext" "$TMP/gvisor.$ext" || return 1
+    fetch "$url/gvisor.$ext.sha512" "$TMP/gvisor.$ext.sha512" || return 1
+    if ! (cd "$TMP" && sha512sum -c "gvisor.$ext.sha512" >/dev/null 2>&1); then
+      warn "the gVisor download does not match its checksum: not installed"
+      return 1
+    fi
+    as_root tar "$opt" -xf "$TMP/gvisor.$ext" -C /usr/local/bin || return 1
+  fi
+  if ! gvisor_ready; then
+    as_root /usr/local/bin/runsc install >/dev/null 2>&1 || as_root runsc install >/dev/null 2>&1 || return 1
+    if have systemctl; then as_root systemctl reload docker >/dev/null 2>&1 || true; fi
+    for _ in 1 2 3 4 5 6 7 8 9 10; do gvisor_ready && break; sleep 1; done
+  fi
+  gvisor_ready
+}
+
+sandbox_token() {
+  if [ -s "$DIR/secrets/sandbox.token" ]; then return 0; fi
+  ensure_db_image
+  random_hex >"$DIR/secrets/sandbox.token"
+  chmod 600 "$DIR/secrets/sandbox.token"
+  helper -v "$DIR/secrets:/s" --entrypoint chown "$PG_IMAGE" "$MASTER_KEY_UID:$MASTER_KEY_UID" /s/sandbox.token
+}
+
+sandbox() { # fresh: 1 on a first install, which may ask
+  local fresh="$1" on=0 runtime prefix="" image current
+  if [ "$SANDBOX" = 1 ] || has_profile sandbox; then on=1; fi
+  if [ "$on" = 0 ] && [ "$fresh" = 1 ] && [ "$SANDBOX" = 0 ] && can_ask; then
+    step "The code sandbox"
+    say "  Bragnan can run the programs it writes (calculations, file conversions, its own apps) in"
+    say "  throwaway containers without network, under gVisor. It needs about 1 GB of disk."
+    confirm_yes "  Turn it on?" && on=1
+  fi
+  [ "$on" = 1 ] || return 0
+  step "The code sandbox"
+  runtime="$(env_get BRAGNAN_SANDBOX_RUNTIME)"
+  if [ "$NO_GVISOR" = 1 ]; then
+    runtime=runc
+    warn "without gVisor (--no-gvisor), programs share this server's kernel"
+  elif install_gvisor; then
+    runtime=runsc
+  elif [ "$DRY" = 1 ]; then
+    runtime=runsc
+  elif [ "$runtime" = runc ]; then
+    warn "gVisor is not installed: programs share this server's kernel, as chosen before (BRAGNAN_SANDBOX_RUNTIME=runc)"
+  elif has_profile sandbox; then
+    # An install from before gVisor was required: it keeps running, and says so.
+    runtime=runc
+    warn "gVisor is not installed, so programs keep sharing this server's kernel. Install it: $DIR/install.sh install --sandbox"
+  else
+    warn "the code sandbox stays off: gVisor could not be installed (run this again with --install-deps, see https://gvisor.dev/docs/user_guide/install/, or add --no-gvisor)"
+    return 0
+  fi
+  case "$SERVER_CHOSEN" in */*) prefix="${SERVER_CHOSEN%/*}/" ;; esac
+  image="${prefix}bragnan-sandbox-runtime"
+  current="$(env_get BRAGNAN_SANDBOX_IMAGE)"
+  # The runtime image follows the release, unless .env names another one.
+  case "$current" in "" | "$image":*) env_put BRAGNAN_SANDBOX_IMAGE "$image:$VERSION_CHOSEN" ;; esac
+  env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
+  env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
+  env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
+  env_default BRAGNAN_DOCKER_GID "$(stat -c %g /var/run/docker.sock 2>/dev/null || echo 999)"
+  add_profile sandbox
+  if [ "$DRY" = 1 ]; then
+    info "would create secrets/sandbox.token: random, readable by the server only"
+    return 0
+  fi
+  sandbox_token
+  if [ "$runtime" = runsc ]; then ok "code sandbox on, with gVisor"; else ok "code sandbox on, without gVisor"; fi
+}
+
 # Every container running, and healthy when it has a health check (the worker has none, which
 # `docker compose up --wait` treats as a failure).
 wait_healthy() { # seconds [service...]
@@ -1276,6 +1394,8 @@ cmd_check() {
 
 cmd_install() {
   STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  local fresh=1
+  installed && fresh=0
   choose_version
   ensure_docker
   if [ "$PROBLEMS" -gt 0 ]; then die "$PROBLEMS problem(s) above: nothing was changed"; fi
@@ -1291,6 +1411,7 @@ cmd_install() {
   place_files
   write_env
   master_key
+  sandbox "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
     say ""
@@ -1325,6 +1446,7 @@ cmd_update() {
   place_files
   write_env
   master_key
+  sandbox 0
   start "$(pull_policy always)"
   ok "$(project) now runs $VERSION_CHOSEN"
 }

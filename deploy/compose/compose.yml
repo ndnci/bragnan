@@ -203,7 +203,8 @@ services:
       BRAGNAN_SANDBOX_TOKEN_FILE: /run/secrets/bragnan/sandbox.token
       BRAGNAN_SANDBOX_IMAGE: ${BRAGNAN_SANDBOX_IMAGE:-ghcr.io/OWNER/bragnan-sandbox-runtime:latest}
       BRAGNAN_SANDBOX_BIND: 0.0.0.0:8095
-      BRAGNAN_SANDBOX_RUNTIME: ${BRAGNAN_SANDBOX_RUNTIME:-auto}
+      # runsc (gVisor) is required unless runc is chosen explicitly (ADR-0044).
+      BRAGNAN_SANDBOX_RUNTIME: ${BRAGNAN_SANDBOX_RUNTIME:-runsc}
       BRAGNAN_SANDBOX_MEMORY_MB: ${BRAGNAN_SANDBOX_MEMORY_MB:-512}
       BRAGNAN_SANDBOX_CPUS: ${BRAGNAN_SANDBOX_CPUS:-1}
       BRAGNAN_SANDBOX_PIDS: ${BRAGNAN_SANDBOX_PIDS:-128}
