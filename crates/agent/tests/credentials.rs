@@ -271,8 +271,8 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
     let db = fresh_db().await;
     let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let env = common::env();
-    let key = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
-    let fields = json!({ "username": "ada", "password": "correct-horse-battery", "totp": key });
+    let seed = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+    let fields = json!({ "username": "ada", "password": "correct-horse-battery", "totp": seed });
     let fields = fields.to_string();
     let url = "https://forge.test/login";
     secret(&db, me, SecretKind::Login, "Forge", &fields, url).await;
