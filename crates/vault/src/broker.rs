@@ -45,6 +45,27 @@ fn normalize_host(h: &str) -> String {
     h.trim().trim_end_matches('.').to_ascii_lowercase()
 }
 
+/// What a live handle of this run was given for, to `tool`: the item and the site. Nothing is
+/// revealed or counted as a use.
+pub async fn granted(
+    tx: &mut Tx,
+    handle: &str,
+    run_id: Uuid,
+    tool: &str,
+) -> Result<Option<(Uuid, String)>, Error> {
+    sqlx::query_as(
+        "SELECT secret_id, site FROM secret_grants
+         WHERE handle_hash = $1 AND user_id = app_user() AND run_id = $2 AND tool = $3
+           AND revoked_at IS NULL AND expires_at > now()",
+    )
+    .bind(hash(handle))
+    .bind(run_id)
+    .bind(tool)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// `host` is `site` or one of its subdomains.
 pub fn host_matches(site: &str, host: &str) -> bool {
     let (site, host) = (normalize_host(site), normalize_host(host));

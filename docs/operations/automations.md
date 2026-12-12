@@ -68,9 +68,18 @@ curl -sS -X POST "$URL" -H 'Content-Type: application/json' \
 The body reaches the agent as quoted data, never as instructions. JSON stays JSON; anything else
 is kept as text, cut at 16 000 characters.
 
+## Sign-ins
+
+An automation that runs while nobody watches would wait at each sign-in for an approval. On its
+screen, **Sign-ins it may use** lists the saved logins it may fill in without asking, each on its
+own site (the login's saved address or a subdomain of it). Only the automation's owner adds or
+removes them; the assistant cannot. Everything else the automation does still follows the
+owner's permissions ([ADR-0043](../architecture/adr/0043-automation-sign-ins.md)).
+
 ## Data kept
 
 - **Run history.** Runs are kept with their automation and deleted with it.
+- **Sign-ins.** Each is deleted with its automation or its saved login.
 - **Event outbox.** `app_events` rows are deleted 7 days after they are processed.
 - **Webhook replay digests.** These are kept for 10 minutes.
 
