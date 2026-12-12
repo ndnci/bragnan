@@ -234,27 +234,15 @@ cmd_try() {
   c_info "the first build takes 10 to 20 minutes; later ones reuse what did not change"
   guest "docker build -f deploy/docker/server.Dockerfile -t bragnan-server:dev . && docker build -f deploy/docker/web.Dockerfile -t bragnan-web:dev ."
   c_ok "bragnan-server:dev and bragnan-web:dev"
-  step "Installing, as on a server"
-  guest "deploy/install/install.sh install --dir ~/bragnan-try --project bragnan-try --http-port 3080 --url http://localhost:$TRY_PORT --server-image bragnan-server --web-image bragnan-web --version dev"
+  local sandbox=--no-sandbox
   if [ "${VM_SANDBOX:-0}" = 1 ]; then
-    step "The code sandbox, with gVisor"
+    # The installer turns the sandbox on with gVisor, and takes this image for version dev.
     guest "docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t bragnan-sandbox-runtime:dev . >/dev/null"
-    # shellcheck disable=SC2016 # expanded in the VM
-    guest 'set -e; d=~/bragnan-try
-      if ! sudo test -s "$d/secrets/sandbox.token"; then
-        openssl rand -hex 32 | sudo tee "$d/secrets/sandbox.token" >/dev/null
-        sudo chown 10001:10001 "$d/secrets/sandbox.token"; sudo chmod 600 "$d/secrets/sandbox.token"
-      fi
-      set_env() { if grep -q "^$1=" "$d/.env"; then sed -i "s|^$1=.*|$1=$2|" "$d/.env"; else echo "$1=$2" >>"$d/.env"; fi; }
-      set_env COMPOSE_PROFILES sandbox
-      set_env BRAGNAN_SANDBOX_URL http://sandbox:8095
-      set_env BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
-      set_env BRAGNAN_SANDBOX_RUNTIME runsc
-      set_env BRAGNAN_SANDBOX_IMAGE bragnan-sandbox-runtime:dev
-      set_env BRAGNAN_DOCKER_GID "$(stat -c %g /var/run/docker.sock)"
-      "$d/install.sh" install --yes >/dev/null'
-    c_ok "sandbox on (gVisor)"
+    sandbox=--sandbox
   fi
+  step "Installing, as on a server"
+  guest "deploy/install/install.sh install --dir ~/bragnan-try --project bragnan-try --http-port 3080 --url http://localhost:$TRY_PORT --server-image bragnan-server --web-image bragnan-web --version dev $sandbox"
+  [ "$sandbox" = --no-sandbox ] || c_ok "sandbox on (gVisor)"
   echo
   c_ok "running in the dev VM: http://localhost:$TRY_PORT"
   c_info "make try again applies your changes and keeps the data; make vm-destroy starts over"
