@@ -16,7 +16,8 @@ fn leaks(name: &str) -> bool {
         "CARGO_MAKEFLAGS",
         "CARGO_NET_",
         "CARGO_HTTP_",
-        "CARGO_REGISTR",
+        "CARGO_REGISTRIES_",
+        "CARGO_REGISTRY_",
         "CARGO_TERM_",
     ];
     (name.starts_with("CARGO_") && !kept.iter().any(|k| name.starts_with(k)))

@@ -178,6 +178,7 @@ libonnxruntime
 Libri
 LIMACTL
 listrow
+MAKEFLAGS
 Malo
 MASTERKEY
 mawk
