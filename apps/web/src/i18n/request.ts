@@ -6,6 +6,10 @@ export const LOCALE_COOKIE = "bragnan_locale";
 
 // No locale in URLs: the language is a per-user preference (cookie mirrors the server profile).
 export default getRequestConfig(async () => {
+  // The static demo (ADR-0047) is rendered once, in English; the browser switches it (DemoIntl).
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1") {
+    return { locale: "en", messages: (await import("@bragnan/i18n/messages/en.json")).default };
+  }
   const cookieLocale = (await cookies()).get(LOCALE_COOKIE)?.value;
   const locale: Locale = isLocale(cookieLocale)
     ? cookieLocale

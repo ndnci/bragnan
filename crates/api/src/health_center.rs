@@ -393,9 +393,12 @@ async fn code_sandbox(state: &AppState) -> Check {
     let Some(client) = bragnan_sandbox::client::SandboxClient::from_config(&state.cfg) else {
         return check(ID, Category::Optional, Status::Off, json!({}));
     };
+    let initial = bragnan_agent::sandbox_features::Features::from_config(&state.cfg);
+    let on = bragnan_agent::sandbox_features::for_instance(state.db.system(), initial).await;
+    let browser_on = on.unwrap_or(initial).browser;
     match client.health().await {
         // Browser tools turned on, but the controller has no browser image (ADR-0028).
-        Ok(h) if h.engine && client.browser() && !h.browser => check(
+        Ok(h) if h.engine && browser_on && !h.browser => check(
             ID,
             Category::Optional,
             Status::Warning,

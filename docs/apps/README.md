@@ -134,7 +134,7 @@ back to the previous version, and admins can block an app, a version or a publis
 
 ## Ask your assistant
 
-When the instance has app builds on (`BRAGNAN_SANDBOX_APP_BUILDS`, see
+When the instance has app writing on (Administration → Instance → Code sandbox, see
 [the sandbox guide](../operations/sandbox.md#app-builds)), you can ask your assistant for an app
 instead (design: [ADR-0032](../architecture/adr/0032-agent-authored-apps.md)):
 

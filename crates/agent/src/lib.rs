@@ -27,6 +27,7 @@ pub mod protocol;
 pub mod providers;
 pub mod routing;
 pub mod runs;
+pub mod sandbox_features;
 pub mod settings_catalog;
 pub mod sign_ins;
 pub mod skills;

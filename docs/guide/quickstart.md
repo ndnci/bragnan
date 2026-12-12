@@ -1,5 +1,8 @@
 # Quickstart
 
+<a href="../demo/" target="_blank">Try the demo</a> first, in your browser: the real interface with
+fictional data, nothing to install. What you change there is gone when you leave.
+
 ## Try it in one command
 
 With Docker (or Podman) on any machine, one container holds PostgreSQL, the API, the worker and

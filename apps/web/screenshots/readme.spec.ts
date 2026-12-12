@@ -1,5 +1,6 @@
-import { mkdirSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { listen, recordRuns, visitEverything } from "./record";
 import { fixedDates, showFixedTime } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
@@ -10,6 +11,12 @@ const OUT = process.env.SCREENSHOTS_DIR ?? "../../docs/public/screenshots";
 const email = "demo@example.test";
 const password = `river-${Math.random().toString(36).slice(2)}-passphrase`;
 let page: Page;
+/** Requests sent while capturing, and the ones the static demo answers. */
+const REQUESTS = [
+  "What should I prepare before the trip to Lisbon?",
+  "Summarise where the garden project stands.",
+  "Which tasks are due this week?",
+];
 
 test.beforeAll(async ({ browser }) => {
   mkdirSync(OUT, { recursive: true });
@@ -124,9 +131,7 @@ test("a fresh instance with fictional data", async () => {
   await api("POST", "/people", { name: "Sam Rivera", relationship: "friend" });
 
   // A few requests, so that Activity and Statistics have something to show.
-  await send("What should I prepare before the trip to Lisbon?");
-  await send("Summarise where the garden project stands.");
-  await send("Which tasks are due this week?");
+  for (const text of REQUESTS) await send(text);
 
   // The dates the pictures show, moved onto a fixed moment (see time.ts).
   const runs = (await api("GET", "/activity/runs?limit=40")) as { id: string }[];
@@ -179,4 +184,56 @@ test("statistics", async () => {
       .click();
     await expect(days.getByRole("img", { name: /per day/ })).toBeVisible();
   });
+});
+
+/** A new browser signed in as the given account, with the real dates (no fixed time). */
+async function signedIn(browser: Browser, login: { email: string; password: string }) {
+  const context = await browser.newContext();
+  const res = await context.request.post("/api/v1/auth/login", { data: { ...login, client: "web" } });
+  expect(res.ok(), `login: ${res.status()}`).toBeTruthy();
+  const csrf = (await context.cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  return { page: await context.newPage(), csrf };
+}
+
+// The static demo (ADR-0047): the answers of this instance for an account with history and for a
+// new one, and the runs of the requests it can replay. Written only when DEMO_DATA names a file.
+test("the static demo's recording", async ({ browser }) => {
+  const out = process.env.DEMO_DATA;
+  test.skip(!out, "DEMO_DATA is not set");
+  // Every screen and tab of two accounts, then three runs: longer than one screenshot.
+  test.setTimeout(15 * 60_000);
+  const recordedAt = new Date().toISOString();
+
+  const lived = await signedIn(browser, { email, password });
+  const stopLived = listen(lived.page);
+  await visitEverything(lived.page);
+  const livedAccount = await stopLived();
+
+  // A person invited a moment ago: the first visit, with the setup assistant.
+  const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };
+  const token = /token=([^&]+)/.exec(new URL(invitation.link).hash)?.[1];
+  expect(token, "invitation token").toBeTruthy();
+  const freshPassword = `meadow-${Math.random().toString(36).slice(2)}-passphrase`;
+  // Accepted from a browser of its own: accepting signs that browser in.
+  const accepted = await (
+    await browser.newContext()
+  ).request.post("/api/v1/invitations/accept", {
+    data: {
+      token,
+      display_name: "Sam Rivera",
+      password: freshPassword,
+      locale: "en",
+      timezone: "UTC",
+    },
+  });
+  expect(accepted.ok(), `accept: ${accepted.status()}`).toBeTruthy();
+  const fresh = await signedIn(browser, { email: "sam@example.test", password: freshPassword });
+  const stopFresh = listen(fresh.page);
+  await visitEverything(fresh.page);
+  const freshAccount = await stopFresh();
+
+  // Recorded last, so that the demo's Activity shows the requests sent above, once each.
+  const runs = await recordRuns(lived.page.request, lived.csrf, REQUESTS);
+  const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
+  writeFileSync(out!, JSON.stringify(data));
 });

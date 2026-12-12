@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Documentation
+- **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
+  in your browser, with an account that has history and a new one. It answers from a recording of
+  a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
+
 ### Code sandbox
 - gVisor is required: the sandbox controller does not start without it unless
   `BRAGNAN_SANDBOX_RUNTIME=runc` says to use standard containers (ADR-0044). **If you run the
@@ -13,6 +18,11 @@ its Conventional Commits.
   installer's update writes it for you when it cannot install gVisor.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
+- Administrators turn the sandbox's features on and off in **Administration → Instance → Code
+  sandbox**: internet access for programs, the browser and app writing, with what the sandbox can
+  offer beside each. Changes apply to the next requests, without a restart, and are audited.
+  `BRAGNAN_SANDBOX_INTERNET`, `_BROWSER` and `_APP_BUILDS` now only set the initial state
+  (ADR-0045).
 - A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.

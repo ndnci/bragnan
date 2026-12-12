@@ -93,10 +93,12 @@ async fn tools_view(
     let instance_halted = policy::instance_halted(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let apps = bragnan_agent::tools::apps::tool_defs(&state.db, ctx.scope()).await?;
+    // Tools of sandbox features that are off are not listed (ADR-0045).
+    let off = super::sandbox::features_on(state, ctx.scope()).await?.off_tools();
     let tools = state
         .tools
         .defs()
-        .filter(|d| !d.internal)
+        .filter(|d| !d.internal && !off.contains(&d.name))
         .chain(apps.iter())
         .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name)))
         .collect();
