@@ -10,6 +10,8 @@ interface Action {
   link: string;
   icon?: string;
   theme?: "brand" | "alt";
+  /** `_blank` for a page that is not part of this site (the demo). */
+  target?: string;
 }
 const { frontmatter } = useData();
 const actions = computed(() => (frontmatter.value.heroActions ?? []) as Action[]);
@@ -24,7 +26,7 @@ const external = (link: string) => /^[a-z]+:/i.test(link);
       class="br-hero-action"
       :class="a.theme ?? 'alt'"
       :href="external(a.link) ? a.link : withBase(a.link)"
-      :target="external(a.link) ? '_blank' : undefined"
+      :target="a.target ?? (external(a.link) ? '_blank' : undefined)"
       :rel="external(a.link) ? 'noreferrer' : undefined"
     >
       <component

@@ -186,6 +186,8 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: "Guide", link: "/guide/quickstart" },
+          // The static demo is published next to the site (ADR-0047), not one of its pages.
+          { text: "Demo", link: "/demo/", target: "_blank" },
           { text: "Install", link: "/operations/install" },
           { text: "API", link: "/reference/api" },
           { text: "Architecture", link: "/architecture/overview" },

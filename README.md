@@ -16,6 +16,7 @@
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
 </p>
 
@@ -32,6 +33,9 @@ to the model providers you connect: hosted ones with your own keys, or Ollama on
 hardware. Nothing reports home.
 
 ## Quick start
+
+**[Try the demo](https://docs.bragnan.com/demo/)** first, in your browser: the real interface with
+fictional data, nothing to install.
 
 **Try it in one command**, with Docker on any machine: PostgreSQL, the API, the worker and the
 web app in one container, everything in one volume.

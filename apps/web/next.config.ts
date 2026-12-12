@@ -15,6 +15,22 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// The static demo (ADR-0047): the same app exported as files under a base path, its API answered
+// in the browser by the demo's service worker (packages/demo). No server, so no rewrites or
+// headers: the demo's host sets what it can.
+const demo = process.env.BRAGNAN_DEMO_BUILD === "1";
+const basePath = demo ? (process.env.BRAGNAN_DEMO_BASE_PATH ?? "/demo").replace(/\/$/, "") : "";
+
+const demoConfig: NextConfig = {
+  reactStrictMode: true,
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  transpilePackages: ["@bragnan/i18n", "@bragnan/sdk"],
+  env: { NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
+};
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -34,4 +50,4 @@ const config: NextConfig = {
   },
 };
 
-export default withNextIntl(config);
+export default withNextIntl(demo ? demoConfig : config);

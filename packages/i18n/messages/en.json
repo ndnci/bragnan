@@ -3073,5 +3073,17 @@
     "notes": "Notes for the reviewers",
     "notesHint": "What the app does and how to try it.",
     "reviewed": "I have read its {files} files: they hold no secret and nothing private, and I want to publish it."
+  },
+  "demo": {
+    "badge": "Demo",
+    "notice": "Fictional data. What you change is gone when you leave.",
+    "account": "Demo account",
+    "accountLived": "With history",
+    "accountFresh": "New account",
+    "tryAsking": "Try asking",
+    "install": "Install Bragnan",
+    "loading": "Loading the demo",
+    "failed": "The demo did not load. Reload the page to try again.",
+    "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
   }
 }

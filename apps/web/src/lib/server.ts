@@ -33,6 +33,7 @@ export type Initial =
 
 /** What the home screen needs before it is shown. */
 export async function loadHome(): Promise<Initial> {
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1") return { kind: "unknown" };
   const jar = await cookies();
   const incoming = await headers();
   const sent: Record<string, string> = {

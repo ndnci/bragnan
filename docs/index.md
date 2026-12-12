@@ -15,6 +15,11 @@ heroActions:
     link: /guide/quickstart
     icon: rocket
   - theme: alt
+    text: Try the demo
+    link: /demo/
+    target: _blank
+    icon: play
+  - theme: alt
     text: What it is
     link: /guide/what-is-bragnan
     icon: book

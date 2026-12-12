@@ -3,8 +3,11 @@ import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
+import { DemoGate } from "@/components/demo/DemoGate";
 import { Providers } from "./providers";
 import "./globals.css";
+
+const demo = process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1";
 
 export const metadata: Metadata = {
   title: "Bragnan",
@@ -26,8 +29,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
-  // Set by the proxy with the page's Content-Security-Policy.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  // Set by the proxy with the page's Content-Security-Policy (no proxy in the static demo).
+  const nonce = demo ? undefined : ((await headers()).get("x-nonce") ?? undefined);
   return (
     <html lang={locale} {...mantineHtmlProps}>
       <head>
@@ -35,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers>{demo ? <DemoGate>{children}</DemoGate> : children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

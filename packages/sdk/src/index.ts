@@ -46,7 +46,9 @@ export function createBragnanClient(options: ClientOptions = {}) {
   const client = createClient<paths>({
     baseUrl: options.baseUrl ?? "",
     credentials: "include",
-    ...(options.fetch ? { fetch: options.fetch } : {}),
+    // Looked up on each call, not when the client is made: the static demo answers by replacing
+    // `fetch` once the page has loaded (ADR-0047).
+    fetch: options.fetch ?? ((request: Request) => globalThis.fetch(request)),
   });
   const auth: Middleware = {
     onRequest({ request }) {

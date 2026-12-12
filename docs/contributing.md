@@ -101,6 +101,17 @@ application or the capture scripts change:
 Nothing is committed to `main` by these workflows. `sh scripts/screenshots/fetch.sh` copies the
 current images into `docs/public/screenshots/` (ignored by Git) to preview the site.
 
+The same run records the instance's answers for the **static demo** under `demo/` of this site
+(ADR-0047): `demo-data.json` goes to the `screenshots` branch with the images, and the Docs
+workflow builds the web app around it. To try a recording locally, after `scripts/screenshots.sh`:
+
+```sh
+cp apps/web/screenshots/.results/demo-data.json apps/web/public/
+cd apps/web && BRAGNAN_DEMO_BUILD=1 pnpm exec next build
+mkdir -p ../../.demo-site && rm -rf ../../.demo-site/demo && cp -R out ../../.demo-site/demo
+python3 -m http.server -d ../../.demo-site 8000   # then open http://localhost:8000/demo/
+```
+
 ## Releasing
 
 Versions follow [Semantic Versioning](https://semver.org): the HTTP API, the run events and the

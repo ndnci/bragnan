@@ -3,6 +3,10 @@
 Le reste de la documentation est en anglais ; cette page suffit pour installer Bragnan et s’en
 servir.
 
+<a href="../../demo/" target="_blank">Essayez d’abord la démo</a>, dans votre navigateur : la
+vraie interface avec des données fictives, sans rien installer. Ce que vous y changez disparaît
+quand vous partez. Elle s’ouvre dans la langue de votre navigateur.
+
 ## L’essayer en une commande
 
 Avec Docker (ou Podman), sur n’importe quelle machine, un seul conteneur contient PostgreSQL,

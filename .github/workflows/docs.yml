@@ -2,7 +2,8 @@
 # release commit does: it closes the changelog section), or by hand. Pages must be enabled once in
 # the repository settings, with "GitHub Actions" as the source; its environment deploys from main.
 # The screenshots come from the screenshots branch; "Publish screenshots" starts this workflow
-# when they change.
+# when they change. The static demo (ADR-0047) is built from the web app and the recording stored
+# with them, and published under demo/.
 name: Docs
 
 on:
@@ -13,6 +14,7 @@ on:
       - "CHANGELOG.md"
       - "SECURITY.md"
       - "packages/sdk/openapi.json"
+      - "packages/demo/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -49,6 +51,21 @@ jobs:
           BRAGNAN_DOCS_URL: ${{ vars.BRAGNAN_DOCS_URL }}
           BRAGNAN_INSTALL_URL: ${{ vars.BRAGNAN_INSTALL_URL }}
         run: pnpm --filter @bragnan/docs build
+      - name: Build the static demo
+        env:
+          BRAGNAN_DEMO_BASE_PATH: ${{ steps.pages.outputs.base_path }}/demo
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          set -eu
+          if ! git fetch -q --depth 1 origin screenshots ||
+            ! git show FETCH_HEAD:current/demo-data.json > apps/web/public/demo-data.json; then
+            rm -f apps/web/public/demo-data.json
+            echo "No recording yet: the demo is published after the next capture on main."
+            exit 0
+          fi
+          (cd apps/web && BRAGNAN_DEMO_BUILD=1 pnpm exec next build)
+          rm apps/web/public/demo-data.json
+          cp -R apps/web/out docs/.vitepress/dist/demo
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs/.vitepress/dist

@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Documentation
+- **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
+  in your browser, with an account that has history and a new one. It answers from a recording of
+  a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
+
 ### Code sandbox
 - gVisor is required: the sandbox controller does not start without it unless
   `BRAGNAN_SANDBOX_RUNTIME=runc` says to use standard containers (ADR-0044). **If you run the

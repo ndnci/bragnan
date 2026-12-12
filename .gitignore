@@ -45,6 +45,9 @@ test-results/
 !.vscode/extensions.json
 apps/web/e2e/.results/
 apps/web/screenshots/.results/
+# The static demo's recording, copied in to build the demo (ADR-0047)
+apps/web/public/demo-data.json
+.demo-site/
 
 # Example apps: build outputs
 examples/apps/target/
