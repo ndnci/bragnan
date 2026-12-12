@@ -1,4 +1,4 @@
-.PHONY: setup up down restart ps logs dev dev-api dev-worker dev-web
+.PHONY: setup up down restart ps logs dev dev-logs dev-api dev-worker dev-web
 
 setup: ## Check prerequisites, create .env with random secrets (never overwrites), install JS deps
 	@scripts/setup.sh
@@ -20,8 +20,11 @@ ps: ## Show dev infrastructure status
 logs: ## Follow dev infrastructure logs (SERVICE=postgres to filter)
 	@$(COMPOSE) logs -f --tail=200 $(SERVICE)
 
-dev: up ## Run infra + API + worker + web app in watch mode (Ctrl-C stops the processes, not the infra)
+dev: up ## Run infra + API + worker + web app in watch mode, ends on a summary (LOGS=1 shows every log line)
 	@scripts/dev.sh
+
+dev-logs: ## Follow the logs of make dev (target/dev-logs/)
+	@tail -n 100 -F target/dev-logs/api.log target/dev-logs/worker.log target/dev-logs/web.log
 
 dev-api: ## Run only the API (uses .env)
 	@$(WITH_ENV) $(CARGO) run -p bragnan-api

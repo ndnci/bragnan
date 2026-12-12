@@ -1,4 +1,4 @@
-.PHONY: try dev-vm vm-shell vm-stop vm-destroy vm-status
+.PHONY: try dev-vm dev-vm-logs vm-shell vm-stop vm-destroy vm-status
 
 # The disposable dev VM (ADR-0037, scripts/vm.sh): Lima, downloaded into .tools/, nothing shared.
 
@@ -7,6 +7,9 @@ try: ## Production-like install in the dev VM (http://localhost:3180); resumes, 
 
 dev-vm: ## The make dev loop inside the dev VM, where real models are allowed (http://localhost:3100)
 	@scripts/vm.sh dev
+
+dev-vm-logs: ## Follow the logs of make dev-vm, from another terminal
+	@scripts/vm.sh logs
 
 vm-shell: ## A shell in the dev VM
 	@scripts/vm.sh shell
