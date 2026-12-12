@@ -28,7 +28,7 @@ API_LOCAL="http://${BRAGNAN_BIND_ADDR:-127.0.0.1:8080}"
 API_LOCAL="${API_LOCAL/0.0.0.0/127.0.0.1}"
 # Lines shown in this terminal; every line goes to the log files.
 SHOW_RUST='^[0-9][0-9T:.Z-]* +(WARN|ERROR) |panicked|^Error'
-SHOW_WEB='⨯|⚠|[Ee]rror'
+SHOW_WEB='⨯|⚠|Error|error'
 if [ "${LOGS:-0}" = 1 ]; then
   SHOW_RUST=''
   SHOW_WEB=''
@@ -56,10 +56,10 @@ AWK_LINES=()
 # mawk (Debian, Ubuntu) waits for a full buffer before reading a pipe; this makes it read lines.
 [[ "$(awk -W version 2>&1 || true)" == *mawk* ]] && AWK_LINES=(-W interactive)
 route() { # name pattern
-  awk "${AWK_LINES[@]}" -v name="$1" -v pat="$2" -v out="$LOG_DIR/$1.log" -v linkf="$RUN_DIR/setup-link" '
+  awk "${AWK_LINES[@]}" -v name="$1" -v pat="$2" -v out="$LOG_DIR/$1.log" -v link_file="$RUN_DIR/setup-link" '
     { gsub(/\033\[[0-9;?]*[A-Za-z]/, "") }
     /\/setup#token=/ {
-      sub(/^[ \t]+/, ""); print > linkf; close(linkf)
+      sub(/^[ \t]+/, ""); print > link_file; close(link_file)
       print "    (the setup link is in the summary of make dev)" >> out; fflush(out); next
     }
     { print >> out; fflush(out) }

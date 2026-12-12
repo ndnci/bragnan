@@ -114,6 +114,7 @@ favs
 Fcallback
 feff
 FEMI
+fflush
 filechooser
 Flocalhost
 Foauth
@@ -136,6 +137,7 @@ googleusercontent
 GRACETIME
 grapharea
 greppable
+gsub
 gvisor
 hashtext
 healthz
@@ -178,6 +180,7 @@ LIMACTL
 listrow
 Malo
 MASTERKEY
+mawk
 MAXTIME
 memsize
 Meteo

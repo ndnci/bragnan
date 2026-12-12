@@ -274,8 +274,10 @@ cmd_dev() {
   (
     while sleep 2; do sync_code >/dev/null 2>&1 || true; done
   ) &
-  local syncer=$!
-  trap 'kill "$syncer" 2>/dev/null || true' EXIT INT TERM
+  # Global, not local: the EXIT trap runs after this function has returned.
+  SYNCER=$!
+  trap 'kill "$SYNCER" 2>/dev/null || true' EXIT
+  trap 'exit 130' INT TERM
   case "${LOGS:-0}" in 0 | 1) ;; *) die "LOGS is 0 or 1" ;; esac
   guest "LOGS=${LOGS:-0} make dev"
 }
