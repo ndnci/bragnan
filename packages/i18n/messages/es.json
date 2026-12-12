@@ -1722,7 +1722,8 @@
       "expired": "Caducado",
       "rotate": "Cambiar",
       "shared": "Compartido",
-      "sharedWithMe": "Compartido contigo"
+      "sharedWithMe": "Compartido contigo",
+      "pending": "Sin confirmar"
     },
     "fields": {
       "name": "Nombre",
@@ -1763,6 +1764,8 @@
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar «{name}»? No se podrá recuperar.",
     "expired": "Este elemento ha caducado y ya no se puede usar. Edítalo para poner valores y una fecha nuevos.",
+    "pending": "Bragnan guardó este inicio de sesión para un registro que no confirmó. Consérvalo si la cuenta existe; si no, elimínalo.",
+    "keep": "Conservar",
     "rotate": "Hora de cambiarlo: hay que hacerlo antes del {date}.",
     "managedHelp": "Este secreto pertenece a un proveedor de modelos o a una conexión. Gestiónalo allí; nunca se muestra aquí.",
     "contents": "Contenido",

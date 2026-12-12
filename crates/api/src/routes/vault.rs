@@ -45,6 +45,9 @@ pub struct VaultItemDto {
     pub url: Option<String>,
     /// Has a one-time code key.
     pub has_totp: bool,
+    /// Saved by the assistant for a sign-up it did not confirm (ADR-0042): saving the item keeps
+    /// it, deleting it removes it.
+    pub pending: bool,
     pub tags: Vec<String>,
     /// Managed by Models or Connections: listed only, never revealed or edited here.
     pub managed: bool,
@@ -83,6 +86,7 @@ impl From<Item> for VaultItemDto {
                 .get("two_factor")
                 .and_then(Value::as_bool)
                 .unwrap_or(false),
+            pending: bragnan_vault::created::is_pending(&m.metadata),
             kind: m.kind,
             name: m.name,
             tags: m.tags,

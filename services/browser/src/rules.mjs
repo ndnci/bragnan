@@ -1,4 +1,5 @@
 // @ts-check
+// Sample two-step key in a comment. cspell:ignore jbsw ehpk
 // What the driver accepts and what it gives back, without a browser: addresses, element targets,
 // keys, redaction and size limits (ADR-0028).
 
@@ -108,6 +109,56 @@ export function redact(text, secrets) {
   }
   return out;
 }
+
+// Two-step keys shown during a sign-up (ADR-0042): an `otpauth://` address, or a base32 key
+// written out for typing by hand, often in groups ("JBSW Y3DP EHPK 3PXP").
+const OTPAUTH = /otpauth:\/\/[^\s"'<>]+/gi;
+const KEY_RUN = /(?<![A-Za-z0-9])[A-Za-z2-7]{2,8}(?:[ -]?[A-Za-z2-7]{2,8}){1,31}(?![A-Za-z0-9])/g;
+
+/**
+ * Whether a run of base32 characters looks like a two-step key rather than words: 16 to 128
+ * characters in one case, at least one digit, and groups of one size when it is split.
+ * @param {string} run
+ */
+function looksLikeKey(run) {
+  const groups = run.split(/[ -]/);
+  const key = groups.join("");
+  if (key.length < 16 || key.length > 128 || !/[2-7]/.test(key)) return false;
+  if (key !== key.toUpperCase() && key !== key.toLowerCase()) return false;
+  if (groups.length > 1) {
+    const size = /** @type {string} */ (groups[0]).length;
+    if (size < 3 || groups.slice(0, -1).some((g) => g.length !== size)) return false;
+    if (/** @type {string} */ (groups.at(-1)).length > size) return false;
+  }
+  return true;
+}
+
+/**
+ * The two-step keys in `text`: `otpauth://` addresses and written-out base32 keys.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function twoFactorKeys(text) {
+  const found = [...text.matchAll(OTPAUTH)].map((m) => m[0]);
+  for (const m of text.replace(OTPAUTH, " ").matchAll(KEY_RUN)) {
+    if (looksLikeKey(m[0])) found.push(m[0]);
+  }
+  return found;
+}
+
+/**
+ * Hides two-step keys from what the model reads; the browser saves them to the vault instead.
+ * @param {string} text
+ */
+export function maskKeys(text) {
+  return text
+    .replace(OTPAUTH, "[two-step key]")
+    .replace(KEY_RUN, (run) => (looksLikeKey(run) ? "[two-step key]" : run));
+}
+
+/** For screenshots: elements whose text holds a key. */
+export const KEY_TEXT =
+  /otpauth:\/\/|(?<![A-Za-z0-9])(?:[A-Z2-7]{4}[ -]?){4,}|(?<![A-Za-z0-9])(?:[a-z2-7]{4}[ -]?){4,}/;
 
 /**
  * Cuts long text, saying so.

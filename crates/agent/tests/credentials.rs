@@ -1,4 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+// Sample two-step keys. cspell:ignore jbsw ehpk
 //! Secret broker: handles let one tool of one run use a vault item toward one site; the model
 //! only ever sees the handle.
 
@@ -433,4 +434,100 @@ async fn new_logins_get_a_server_made_password_the_model_never_sees() {
     let args = json!({ "site": "shop.test", "for": "browser" });
     let found = find.call(ctx(), args).await.unwrap();
     assert!(found.content.contains("vh_"), "{}", found.content);
+}
+
+/// A new login stays pending until the request that saved it says how the sign-up went; only
+/// that request may confirm it, remove it or add the site's two-step key (ADR-0042).
+#[tokio::test]
+async fn new_logins_are_pending_until_the_sign_up_is_confirmed() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let env = common::env();
+    let start = |text: &str| StartRun {
+        text: text.into(),
+        ..Default::default()
+    };
+    let (run, _) = runs::start(&db, me, start("Sign me up on the shop"))
+        .await
+        .unwrap();
+    let (other, _) = runs::start(&db, me, start("Something else")).await.unwrap();
+    let registry = Registry::builtin();
+    let create = registry.get("create_credential").expect("registered");
+    let confirm = registry.get("confirm_credential").expect("registered");
+    assert_eq!(confirm.def().risk, Risk::Low);
+    let ctx = |run_id: Uuid, key: &str| ToolCtx {
+        db: db.clone(),
+        scope: me,
+        run_id,
+        step_id: Uuid::now_v7(),
+        idempotency_key: format!("{run_id}:{key}"),
+        cancel: CancellationToken::new(),
+        embedder: None,
+        envelope: env.clone(),
+    };
+    let handle_in = |text: &str| {
+        text.split_whitespace()
+            .find(|w| w.starts_with("vh_"))
+            .expect("a handle")
+            .trim_end_matches(['.', ','])
+            .to_owned()
+    };
+    let pending = || async {
+        let sql = "SELECT name, (metadata->>'pending')::boolean, metadata->>'two_factor'
+                   FROM secrets WHERE owner_user_id = $1 ORDER BY name";
+        sqlx::query_as::<_, (String, Option<bool>, Option<String>)>(sql)
+            .bind(me.user_id)
+            .fetch_all(db.system())
+            .await
+            .unwrap()
+    };
+
+    let args = json!({ "site": "shop.test", "username": "ada@example.test" });
+    let out = create.call(ctx(run.id, "c1"), args).await.unwrap();
+    assert!(out.content.contains("confirm_credential"), "{}", out.content);
+    let handle = handle_in(&out.content);
+    assert_eq!(pending().await, vec![("shop.test".into(), Some(true), None)]);
+
+    // Another request cannot confirm or remove it, even with the handle.
+    let mut tx = db.scoped(me).await.unwrap();
+    let id = broker::secret_of(&mut tx, &handle, run.id).await.unwrap();
+    assert!(broker::secret_of(&mut tx, &handle, other.id).await.is_err());
+    assert!(
+        bragnan_vault::created::discard(&mut tx, me, id, other.id)
+            .await
+            .is_err()
+    );
+    drop(tx);
+    let args = json!({ "handle": handle, "signed_up": false });
+    assert!(confirm.call(ctx(other.id, "x"), args).await.is_err());
+
+    // The site's two-step key goes to the login; a code is then computed from it.
+    let mut tx = db.scoped(me).await.unwrap();
+    bragnan_vault::created::add_two_factor(&mut tx, &env, me, id, run.id, "jbsw y3dp ehpk 3pxp")
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(me).await.unwrap();
+    let item = broker::resolve(&mut tx, &env, me, &handle, run.id, "browser_act", "shop.test")
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(item.field("totp"), Some("JBSWY3DPEHPK3PXP"));
+    assert_eq!(fill_value(&item, "totp").unwrap().len(), 6);
+
+    // Confirmed: kept as an ordinary login, and no longer changeable by the request.
+    let args = json!({ "handle": handle, "signed_up": true });
+    confirm.call(ctx(run.id, "k"), args.clone()).await.unwrap();
+    assert_eq!(
+        pending().await,
+        vec![("shop.test".into(), None, Some("true".into()))]
+    );
+    assert!(confirm.call(ctx(run.id, "k2"), args).await.is_err());
+
+    // A sign-up that did not happen removes its login.
+    let args = json!({ "site": "forum.test", "username": "ada" });
+    let out = create.call(ctx(run.id, "c2"), args).await.unwrap();
+    let args = json!({ "handle": handle_in(&out.content), "signed_up": false });
+    confirm.call(ctx(run.id, "d"), args).await.unwrap();
+    assert_eq!(pending().await.len(), 1);
 }

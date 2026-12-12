@@ -1722,7 +1722,8 @@
       "expired": "Abgelaufen",
       "rotate": "Erneuern",
       "shared": "Geteilt",
-      "sharedWithMe": "Mit dir geteilt"
+      "sharedWithMe": "Mit dir geteilt",
+      "pending": "Nicht bestätigt"
     },
     "fields": {
       "name": "Name",
@@ -1763,6 +1764,8 @@
     "delete": "Löschen",
     "confirmDelete": "„{name}“ löschen? Es kann nicht wiederhergestellt werden.",
     "expired": "Dieser Eintrag ist abgelaufen und nicht mehr nutzbar. Bearbeite ihn, um neue Werte und ein neues Datum einzugeben.",
+    "pending": "Bragnan hat diese Anmeldedaten für eine Registrierung gespeichert, die es nicht bestätigt hat. Behalte sie, wenn das Konto existiert; sonst lösche sie.",
+    "keep": "Behalten",
     "rotate": "Zeit zum Ändern: Erneuerung fällig bis {date}.",
     "managedHelp": "Dieses Geheimnis gehört zu einem Modellanbieter oder einer Verbindung. Verwalte es dort; es wird hier nie angezeigt.",
     "contents": "Inhalt",

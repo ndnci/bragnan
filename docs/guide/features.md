@@ -78,7 +78,8 @@ To sign in on a site, the browser fills in a login saved for that site: the user
 password and the current two-step code, computed on your server. The model never sees them, and
 a page on another site cannot get them. To sign up somewhere, Bragnan saves a new login with a
 password made on your server, tagged `created-by-bragnan` in the vault, and fills it in the same
-way.
+way. If the site shows a two-step key, it goes straight to that login without the model seeing
+it. A login for a sign-up Bragnan could not confirm is marked "Not confirmed": keep or delete it.
 ([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md),
 [ADR-0042](../architecture/adr/0042-new-logins-saved-by-the-assistant.md))
 

@@ -173,6 +173,11 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
             </Badge>
           )
         )}
+        {item.pending && (
+          <Badge size="xs" color="yellow" variant="light">
+            {t("badges.pending")}
+          </Badge>
+        )}
         {(item.shared_with_me || item.shares > 0) && (
           <Badge size="xs" variant="light">
             {item.shared_with_me ? t("badges.sharedWithMe") : t("badges.shared")}

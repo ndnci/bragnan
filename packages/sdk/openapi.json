@@ -26256,6 +26256,7 @@
           "kind",
           "name",
           "has_totp",
+          "pending",
           "tags",
           "managed",
           "shared_with_me",
@@ -26311,6 +26312,10 @@
               "string",
               "null"
             ]
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "Saved by the assistant for a sign-up it did not confirm (ADR-0042): saving the item keeps\nit, deleting it removes it."
           },
           "rotate_after": {
             "type": [

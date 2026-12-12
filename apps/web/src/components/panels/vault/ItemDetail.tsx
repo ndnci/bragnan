@@ -9,6 +9,7 @@ import {
   useRevealVaultItem,
   useShareVaultItem,
   useUnshareVaultItem,
+  useUpdateVaultItem,
   useVaultCode,
   useVaultItem,
   type VaultKind,
@@ -49,6 +50,7 @@ export function ItemDetail({
   const detail = useVaultItem(id);
   const reveal = useRevealVaultItem();
   const remove = useDeleteVaultItem();
+  const keep = useUpdateVaultItem();
   const [shown, setShown] = useState<Record<string, unknown> | null>(null);
 
   // Revealed values disappear on their own.
@@ -137,6 +139,22 @@ export function ItemDetail({
         )}
       </div>
 
+      {item.pending && owner && (
+        <div className="flex flex-col gap-2 rounded-xl border border-line px-3 py-2">
+          <p className="m-0 text-xs" style={{ color: "var(--warn)" }}>
+            {t("pending")}
+          </p>
+          <Button
+            size="xs"
+            variant="default"
+            className="self-start"
+            loading={keep.isPending}
+            onClick={() => keep.mutate({ id, body: {} }, { onError: notify.error })}
+          >
+            {t("keep")}
+          </Button>
+        </div>
+      )}
       {item.expired && (
         <p className="m-0 rounded-xl border border-line px-3 py-2 text-xs" style={{ color: "var(--danger)" }}>
           {t("expired")}
