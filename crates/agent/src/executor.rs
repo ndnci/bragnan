@@ -1649,14 +1649,7 @@ impl AgentLoop<'_> {
                     None => {
                         let reason = outside.then_some(approvals::OUTSIDE_CONTENT);
                         approvals::request(
-                            &mut tx,
-                            self.scope,
-                            run.id,
-                            step.id,
-                            &def,
-                            call_id,
-                            &args,
-                            reason,
+                            &mut tx, self.scope, run.id, step.id, &def, call_id, &args, reason,
                         )
                         .await
                         .map_err(retry)?;

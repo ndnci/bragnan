@@ -63,8 +63,7 @@ impl BrowserSession {
     }
 }
 
-const COLUMNS: &str =
-    "run_id, session_id, control, control_until, created_at, opened_hosts, current_host";
+const COLUMNS: &str = "run_id, session_id, control, control_until, created_at, opened_hosts, current_host";
 
 pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Error> {
     sqlx::query_as::<_, BrowserSession>(sqlx::AssertSqlSafe(format!(
