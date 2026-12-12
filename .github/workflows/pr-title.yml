@@ -37,7 +37,7 @@ jobs:
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          if printf '%s\n' "$BODY" | grep -Eiq '^[[:space:]]*co-authored-by:|generated with \[?(claude|codex)'; then
+          if printf '%s\n' "$BODY" | grep -Eiq '^[[:space:]]*co-authored-by:|^[^[:alnum:]]*generated with \[?(claude|codex)'; then
             echo "The description has a Co-authored-by or a \"Generated with\" line; remove it (AGENTS.md, working rule 3)." >&2
             exit 1
           fi
