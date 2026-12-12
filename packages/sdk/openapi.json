@@ -666,6 +666,79 @@
         }
       }
     },
+    "/api/v1/admin/sandbox": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getSandboxSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setSandboxFeatures",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxFeatures"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage": {
       "get": {
         "tags": [
@@ -13945,6 +14018,206 @@
         }
       }
     },
+    "/api/v1/vault/sources": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listVaultSources",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultSource"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Connects a password manager: checks that the token reads the chosen vaults, saves it, and\nlists their items.",
+        "operationId": "connectVaultSource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectVaultSource"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultSource"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/vaults": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "The vaults a token can read, to choose the ones Bragnan reads.",
+        "operationId": "listVaultSourceVaults",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VaultSourceAccess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultSourceVault"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/{id}": {
+      "delete": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Disconnects a password manager: its token and the items listed from it are removed from\nBragnan; nothing changes in the password manager.",
+        "operationId": "disconnectVaultSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/sources/{id}/sync": {
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "summary": "Lists the password manager's items again (Bragnan also does every hour).",
+        "operationId": "syncVaultSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultSource"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/voice/local": {
       "get": {
         "tags": [
@@ -17265,6 +17538,40 @@
             "description": "Where to keep it (the personal workspace by default)."
           }
         }
+      },
+      "ConnectVaultSource": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VaultSourceAccess"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "vault_ids"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "vault_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The vaults to read (from `vault/sources/vaults`): one made for Bragnan, ideally."
+              },
+              "workspace_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Defaults to the personal workspace."
+              }
+            }
+          }
+        ]
       },
       "Context": {
         "type": "object",
@@ -23920,6 +24227,90 @@
           }
         }
       },
+      "SandboxCapabilities": {
+        "type": "object",
+        "description": "What the sandbox's controller can do, as it says.",
+        "required": [
+          "isolation",
+          "network",
+          "browser",
+          "builds"
+        ],
+        "properties": {
+          "browser": {
+            "type": "boolean",
+            "description": "Browser sessions: the controller has the browser image."
+          },
+          "builds": {
+            "type": "boolean",
+            "description": "App builds: the controller has the build image."
+          },
+          "isolation": {
+            "type": "string",
+            "description": "`gvisor`, or `container` when gVisor was refused (ADR-0044)."
+          },
+          "network": {
+            "type": "boolean",
+            "description": "Runs can be given network: the controller allows some hosts."
+          }
+        }
+      },
+      "SandboxFeatures": {
+        "type": "object",
+        "description": "Which optional features of the code sandbox are on.",
+        "required": [
+          "internet",
+          "browser",
+          "app_builds"
+        ],
+        "properties": {
+          "app_builds": {
+            "type": "boolean",
+            "description": "The assistant writes, builds and installs apps."
+          },
+          "browser": {
+            "type": "boolean",
+            "description": "The browser tools. They reach pages through the same proxy, so they need `internet`."
+          },
+          "internet": {
+            "type": "boolean",
+            "description": "Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs)."
+          }
+        }
+      },
+      "SandboxSettings": {
+        "type": "object",
+        "description": "The code sandbox for administrators: whether it is set up, what its controller can do (absent\nwhen it does not answer) and which features are on.",
+        "required": [
+          "configured",
+          "features",
+          "chosen"
+        ],
+        "properties": {
+          "chosen": {
+            "type": "boolean",
+            "description": "An administrator chose them; until then the environment's values apply."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "The sandbox is set up (`BRAGNAN_SANDBOX_URL`)."
+          },
+          "controller": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxCapabilities"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "features": {
+            "$ref": "#/components/schemas/SandboxFeatures",
+            "description": "The features on now."
+          }
+        }
+      },
       "SearchRequest": {
         "type": "object",
         "required": [
@@ -26337,6 +26728,20 @@
             "format": "int64",
             "description": "How many people the caller shared it with."
           },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Read from a connected password manager (ADR-0048): listed and used here, changed there."
+          },
+          "source_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "tags": {
             "type": "array",
             "items": {
@@ -26529,6 +26934,97 @@
           "user_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "VaultSource": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "url",
+          "vault_ids",
+          "items",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last sync failed: `unreachable`, `unauthorized`, `not_allowed`, `too_many`..."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Items listed from it at the last sync."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`1password_connect`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string"
+          },
+          "vault_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The password manager's vaults Bragnan reads."
+          }
+        }
+      },
+      "VaultSourceAccess": {
+        "type": "object",
+        "description": "How to reach a 1Password Connect server. The token is wiped after the request.",
+        "required": [
+          "url",
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "A Connect token that reads only the vaults meant for Bragnan."
+          },
+          "url": {
+            "type": "string",
+            "description": "Base address of the Connect server, e.g. `https://connect.example.org`."
+          }
+        }
+      },
+      "VaultSourceVault": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

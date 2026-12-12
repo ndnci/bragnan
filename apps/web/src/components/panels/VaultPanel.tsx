@@ -2,13 +2,20 @@
 
 import { ActionIcon, Badge, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
-import { IconArrowLeft, IconArrowsTransferDown, IconPlus, IconSearch } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconArrowsTransferDown,
+  IconPlugConnected,
+  IconPlus,
+  IconSearch,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
 import { ItemEditor } from "./vault/ItemEditor";
+import { Sources } from "./vault/Sources";
 import { Transfer } from "./vault/Transfer";
 import { hostOf, KindIcon, vaultKinds } from "./vault/kinds";
 
@@ -17,7 +24,8 @@ type Mode =
   | { view: "item"; id: string }
   | { view: "new" }
   | { view: "edit"; id: string }
-  | { view: "transfer" };
+  | { view: "transfer" }
+  | { view: "sources" };
 
 /** Vault (W-009): logins, API keys, secure notes and one-time codes, encrypted at rest. */
 export default function VaultPanel() {
@@ -64,6 +72,17 @@ export default function VaultPanel() {
                   onClick={() => setMode({ view: "transfer" })}
                 >
                   <IconArrowsTransferDown size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+              <Tooltip label={t("sources.open")}>
+                <ActionIcon
+                  size="md"
+                  variant="default"
+                  aria-label={t("sources.open")}
+                  aria-pressed={mode.view === "sources"}
+                  onClick={() => setMode({ view: "sources" })}
+                >
+                  <IconPlugConnected size={16} aria-hidden="true" />
                 </ActionIcon>
               </Tooltip>
             </div>
@@ -126,6 +145,7 @@ export default function VaultPanel() {
               />
             )}
             {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
+            {mode.view === "sources" && <Sources />}
             {mode.view === "edit" && (
               <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
             )}
@@ -176,6 +196,11 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
         {item.pending && (
           <Badge size="xs" color="yellow" variant="light">
             {t("badges.pending")}
+          </Badge>
+        )}
+        {item.source_name && (
+          <Badge size="xs" variant="outline" className="max-w-[110px]">
+            {item.source_name}
           </Badge>
         )}
         {(item.shared_with_me || item.shares > 0) && (

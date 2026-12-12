@@ -168,7 +168,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
         servers: all.into_iter().map(dto).collect(),
         endpoint: format!("{}{ENDPOINT}", state.cfg.public_url.trim_end_matches('/')),
         programs: state.sandbox.is_some(),
-        programs_online: online(&state),
+        programs_online: online(&state, ctx.scope()).await?,
     }))
 }
 
@@ -238,9 +238,19 @@ pub async fn create(
     Ok((StatusCode::CREATED, Json(dto(server))))
 }
 
-/// Programs may reach the network: the sandbox is set up with internet access.
-fn online(state: &AppState) -> bool {
-    state.sandbox.as_ref().is_some_and(|s| s.internet())
+/// The sandbox, with network for programs while the instance has internet access on (ADR-0045).
+async fn programs_sandbox(
+    state: &AppState,
+    scope: bragnan_db::Scope,
+) -> Result<Option<bragnan_sandbox::client::SandboxClient>, Error> {
+    let on = super::sandbox::features_on(state, scope).await?;
+    Ok(state.sandbox.clone().map(|c| c.with_internet(on.internet)))
+}
+
+/// Programs may reach the network: the sandbox is set up and internet access is on.
+async fn online(state: &AppState, scope: bragnan_db::Scope) -> Result<bool, Error> {
+    let sandbox = programs_sandbox(state, scope).await?;
+    Ok(sandbox.is_some_and(|s| s.internet()))
 }
 
 /// Adds a server that runs as a program: started in the sandbox, its tools listed, then stopped.
@@ -250,12 +260,12 @@ async fn create_program(
     body: &NewServer,
     command: &[String],
 ) -> ApiResult<(StatusCode, Json<McpServerDto>)> {
-    if state.sandbox.is_none() {
+    let Some(sandbox) = programs_sandbox(state, ctx.scope()).await? else {
         return Err(Error::field("command", "no_sandbox").into());
-    }
+    };
     let env = body.env.clone().unwrap_or_default();
     let network = body.network.unwrap_or(false);
-    if network && !online(state) {
+    if network && !sandbox.internet() {
         return Err(Error::field("network", "not_allowed").into());
     }
     let new = NewStdio {
@@ -267,7 +277,7 @@ async fn create_program(
     servers::validate_stdio(&new)?;
     limit(state, ctx)?;
     let (info, tools) = client::check_stdio(StdioTarget {
-        sandbox: state.sandbox.as_ref(),
+        sandbox: Some(&sandbox),
         command,
         env: env.clone(),
         network,
@@ -330,7 +340,7 @@ pub async fn update(
         .await
         .map_err(|f| Error::field("token", f.code()))?;
     }
-    if body.network == Some(true) && !online(&state) {
+    if body.network == Some(true) && !online(&state, ctx.scope()).await? {
         return Err(Error::field("network", "not_allowed").into());
     }
     // So must a program's new environment.
@@ -348,8 +358,9 @@ pub async fn update(
             env,
             network: false,
         })?;
+        let sandbox = programs_sandbox(&state, ctx.scope()).await?;
         client::check_stdio(StdioTarget {
-            sandbox: state.sandbox.as_ref(),
+            sandbox: sandbox.as_ref(),
             command,
             env: env.clone(),
             network: body.network.unwrap_or(current.network),
@@ -397,8 +408,9 @@ async fn run_check(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Resu
     tx.commit().await.map_err(db_err)?;
     let outcome = if let Some(command) = current.command.as_deref() {
         let env = servers::environment(&state.db, &state.envelope, scope, id).await?;
+        let sandbox = programs_sandbox(state, scope).await?;
         client::check_stdio(StdioTarget {
-            sandbox: state.sandbox.as_ref(),
+            sandbox: sandbox.as_ref(),
             command,
             env,
             network: current.network,

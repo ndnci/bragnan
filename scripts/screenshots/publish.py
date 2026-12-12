@@ -10,7 +10,9 @@ Screens are compared with a tolerance, so anti-aliasing noise is not a change.
     publish.py remove N BRANCH_DIR
 
 Prints `changed=true|false` for GitHub Actions outputs. Captures are untrusted
-data (they may come from a fork): only `<name>-<light|dark>.png` files are read.
+data (they may come from a fork): only `<name>-<light|dark>.png` files are read,
+and `demo-data.json` (the static demo's recording, ADR-0047) when it is a
+recording of the expected shape, of main or of a branch of this repository.
 """
 import argparse
 import importlib.util
@@ -27,6 +29,8 @@ PIXEL_THRESHOLD = 24  # per-channel difference below this is rendering noise
 MIN_PIXELS = 50
 MIN_FRACTION = 0.0002
 MAX_PIXELS = 40_000_000
+DEMO_DATA = "demo-data.json"
+MAX_DEMO_BYTES = 8 * 1024 * 1024
 START, END = "<!-- screenshots:start -->", "<!-- screenshots:end -->"
 
 
@@ -36,6 +40,29 @@ def captures(folder: Path) -> dict:
         if NAME.match(path.name) and path.is_file() and not path.is_symlink():
             found[path.name] = path
     return found
+
+
+def demo_data(folder: Path):
+    """The static demo's recording in `folder`, or None when there is none or it is not one."""
+    path = folder / DEMO_DATA
+    if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_DEMO_BYTES:
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return None
+    accounts = data.get("accounts") if isinstance(data, dict) else None
+    shaped = (
+        data.get("version") == 1
+        and isinstance(data.get("recordedAt"), str)
+        and isinstance(data.get("runs"), list)
+        and isinstance(accounts, dict)
+        and all(isinstance(accounts.get(a, {}).get("responses"), dict) for a in ("fresh", "lived"))
+    )
+    if not shaped:
+        print(f"ignored {DEMO_DATA}: not a recording", file=sys.stderr)
+        return None
+    return path
 
 
 def load(path: Path) -> Image.Image:
@@ -77,6 +104,11 @@ def publish_current(args) -> bool:
         (current / name).unlink()
         changed = True
         print(f"removed {name}", file=sys.stderr)
+    recording = demo_data(Path(args.captures))
+    if recording is not None:
+        shutil.copyfile(recording, current / DEMO_DATA)
+        changed = True
+        print(f"updated {DEMO_DATA}", file=sys.stderr)
     presentation = current / "presentation.png"
     if args.presentation and (changed or not presentation.exists()):
         light, dark = current / f"{args.screen}-light.png", current / f"{args.screen}-dark.png"
@@ -112,6 +144,10 @@ def publish_pr(args) -> bool:
                 diff.save(target / "diff" / name, optimize=True)
             rows.append(name)
     removed = sorted(old.keys() - new.keys())
+    # Kept so that main reuses it with the captures; a fork's is never published.
+    recording = demo_data(Path(args.captures)) if args.trusted else None
+    if recording is not None:
+        shutil.copyfile(recording, target / "after" / DEMO_DATA)
     (target / "meta.json").write_text(
         json.dumps(
             {"sha": args.sha, "tree": args.tree, "trusted": args.trusted, "changed": rows, "added": added, "removed": removed}

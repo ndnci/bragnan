@@ -438,6 +438,31 @@
       "account": "Secciones de la cuenta",
       "settings": "Secciones de ajustes",
       "admin": "Secciones de administración"
+    },
+    "sandbox": {
+      "title": "Sandbox de código",
+      "intro": "Donde el asistente ejecuta los programas que escribe, para todos en esta instancia. Cada función de abajo se puede desactivar en cualquier momento.",
+      "notConfigured": "La sandbox de código no está instalada en este servidor.",
+      "notConfiguredHow": "Para instalarla, ejecute ./install.sh install --sandbox en la carpeta de instalación del servidor.",
+      "gvisor": "Aislada con gVisor",
+      "container": "Sin gVisor",
+      "unreachable": "No responde",
+      "initial": "Estos son los ajustes iniciales del servidor hasta que cambie uno aquí.",
+      "internet": {
+        "label": "Acceso a internet para los programas",
+        "hint": "Los programas y los servidores MCP pueden llegar a los sitios que la sandbox permite. Cada uso pregunta primero a la persona, salvo que lo haya permitido.",
+        "missing": "La sandbox aún no permite ningún sitio (BRAGNAN_SANDBOX_EGRESS_ALLOW en el servidor)."
+      },
+      "browser": {
+        "label": "Navegador",
+        "hint": "El asistente puede abrir, leer y usar páginas web. Necesita el acceso a internet para los programas.",
+        "missing": "La sandbox no tiene imagen de navegador (BRAGNAN_SANDBOX_BROWSER_IMAGE en el servidor)."
+      },
+      "app_builds": {
+        "label": "Escritura de apps",
+        "hint": "El asistente puede escribir, compilar e instalar apps para quienes lo pidan.",
+        "missing": "La sandbox no tiene imagen de compilación (BRAGNAN_SANDBOX_BUILD_IMAGE en el servidor)."
+      }
     }
   },
   "guide": {
@@ -518,6 +543,7 @@
       "already_member": "Esta persona ya es miembro.",
       "last_owner": "Un espacio compartido necesita al menos un propietario.",
       "dev_vm_only": "Los modelos reales solo se ejecutan en la VM de desarrollo (make dev-vm).",
+      "needs_internet": "El navegador necesita el acceso a internet para los programas.",
       "login_required": "Elige una credencial guardada.",
       "not_the_login_site": "Usa el sitio propio de la credencial (o un subdominio)."
     },
@@ -1875,6 +1901,31 @@
           "token": "Se necesita un token de Connect."
         }
       }
+    },
+    "sources": {
+      "open": "Gestores de contraseñas",
+      "title": "Gestores de contraseñas conectados",
+      "help": "Bragnan lista los elementos de un gestor conectado y solo lee un valor cuando lo usa. Los valores nunca se guardan aquí: cámbialos en el gestor.",
+      "empty": "No hay ningún gestor de contraseñas conectado.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# elemento} other {# elementos}}",
+      "synced": "Sincronizado {when}",
+      "neverSynced": "Aún no sincronizado",
+      "failed": "La última sincronización falló.",
+      "sync": "Sincronizar ahora",
+      "syncDone": "Sincronizado.",
+      "disconnect": "Desconectar",
+      "confirmDisconnect": "¿Desconectar {name}? Sus elementos salen de Bragnan; nada cambia en el gestor.",
+      "connectTitle": "Conectar 1Password",
+      "advice": "Crea en 1Password una bóveda para Bragnan con solo lo que necesita, y un token de Connect que solo lea esa bóveda. El token se guarda cifrado.",
+      "name": "Nombre",
+      "findVaults": "Buscar bóvedas",
+      "noVaults": "Este token no lee ninguna bóveda.",
+      "pickVaults": "Bóvedas que lee Bragnan",
+      "connect": "Conectar",
+      "connected": "Gestor de contraseñas conectado.",
+      "from": "de {name}",
+      "readOnly": "Este elemento viene de un gestor de contraseñas: cámbialo allí."
     }
   },
   "security": {
@@ -3050,5 +3101,17 @@
     "notes": "Notas para la revisión",
     "notesHint": "Qué hace la app y cómo probarla.",
     "reviewed": "He leído sus {files} archivos: no contienen secretos ni nada privado, y quiero publicarla."
+  },
+  "demo": {
+    "badge": "Demo",
+    "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
+    "account": "Cuenta de demostración",
+    "accountLived": "Con historial",
+    "accountFresh": "Cuenta nueva",
+    "tryAsking": "Prueba a preguntar",
+    "install": "Instalar Bragnan",
+    "loading": "Cargando la demo",
+    "failed": "La demo no se ha cargado. Recarga la página para volver a intentarlo.",
+    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras."
   }
 }

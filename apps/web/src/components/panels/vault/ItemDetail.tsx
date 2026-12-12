@@ -64,6 +64,8 @@ export function ItemDetail({
   if (!detail.data) return <Empty>{t("gone")}</Empty>;
   const { item, shares, candidates, history } = detail.data;
   const owner = !item.shared_with_me;
+  // Read from a connected password manager (ADR-0048): changed there, not here.
+  const linked = item.source_id != null;
   const fields = item.managed ? [] : (kindFields[item.kind as VaultKind] ?? []);
 
   const copy = (key: string) =>
@@ -87,6 +89,7 @@ export function ItemDetail({
           <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
             <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>
             {item.shared_with_me && <span>· {t("sharedBy", { name: item.owner_name ?? "?" })}</span>}
+            {linked && <span>· {t("sources.from", { name: item.source_name ?? "?" })}</span>}
             {item.last_used_at && (
               <span>· {t("lastUsed", { when: format.relativeTime(new Date(item.last_used_at)) })}</span>
             )}
@@ -112,7 +115,7 @@ export function ItemDetail({
             </div>
           )}
         </div>
-        {owner && !item.managed && (
+        {owner && !item.managed && !linked && (
           <div className="flex gap-2">
             <Button
               size="xs"
@@ -234,7 +237,8 @@ export function ItemDetail({
         </Card>
       )}
 
-      {owner && !item.managed && <Shares id={id} shares={shares} candidates={candidates} />}
+      {linked && <p className="m-0 text-xs text-muted">{t("sources.readOnly")}</p>}
+      {owner && !item.managed && !linked && <Shares id={id} shares={shares} candidates={candidates} />}
 
       <Card
         id="vault-history"

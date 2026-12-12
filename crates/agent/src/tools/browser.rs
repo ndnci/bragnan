@@ -59,9 +59,10 @@ pub struct BrowserAccess {
 }
 
 impl BrowserAccess {
-    /// The browser tools' access when the configuration offers them.
+    /// The browser tools' access when the sandbox is set up; whether they are offered is the
+    /// instance's choice (ADR-0045).
     pub fn from_config(cfg: &bragnan_core::config::Config, stores: Arc<Stores>) -> Option<Self> {
-        let client = SandboxClient::from_config(cfg).filter(SandboxClient::browser)?;
+        let client = SandboxClient::from_config(cfg)?;
         Some(Self {
             client,
             stores,

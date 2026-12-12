@@ -249,6 +249,13 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/vault/import/live/preview", post(routes::vault::live_preview))
         .route("/vault/export", post(routes::vault::export))
+        .route(
+            "/vault/sources",
+            get(routes::vault_sources::list).post(routes::vault_sources::connect),
+        )
+        .route("/vault/sources/vaults", post(routes::vault_sources::vaults))
+        .route("/vault/sources/{id}", delete(routes::vault_sources::disconnect))
+        .route("/vault/sources/{id}/sync", post(routes::vault_sources::sync))
         .route("/vault/items/{id}/reveal", post(routes::vault::reveal))
         .route("/vault/items/{id}/code", post(routes::vault::code))
         .route("/vault/items/{id}/shares", post(routes::vault::share))
@@ -273,6 +280,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/admin/agents/halt",
             axum::routing::put(routes::agent::set_instance_halted),
+        )
+        .route(
+            "/admin/sandbox",
+            get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
         .route("/approvals", get(routes::agent::list_approvals))
         .route("/models/profiles", get(routes::billing::get_profiles))

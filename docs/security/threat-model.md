@@ -106,8 +106,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   are never followed automatically.
 - Cloud metadata addresses are always blocked. Loopback, private, link-local, CGNAT and ULA ranges
   are blocked unless an administrator approves a specific local service (for example Ollama, or
-  a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports, which are
-  also rate limited per person). Public targets require HTTPS.
+  a password manager listed in `BRAGNAN_VAULT_IMPORT_PRIVATE` for live vault imports and
+  connected password managers, which are also rate limited per person). Public targets require HTTPS.
 - Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
   `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
 
@@ -169,6 +169,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
   the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
   over is a critical tool, asked every time.
+- The sandbox's features (internet access for programs, the browser, app writing) are switched by
+  instance administrators only, in the interface (ADR-0045): the database refuses anyone else,
+  every change is audited, and no tool reaches them, so injected content cannot turn one on.
+  A request is not offered the tools of a feature that is off.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.

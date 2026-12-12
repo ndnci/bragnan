@@ -237,6 +237,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSandboxSettings"];
+        put: operations["setSandboxFeatures"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage": {
         parameters: {
             query?: never;
@@ -4258,6 +4274,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listVaultSources"];
+        put?: never;
+        /**
+         * Connects a password manager: checks that the token reads the chosen vaults, saves it, and
+         *     lists their items.
+         */
+        post: operations["connectVaultSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/sources/vaults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The vaults a token can read, to choose the ones Bragnan reads. */
+        post: operations["listVaultSourceVaults"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Disconnects a password manager: its token and the items listed from it are removed from
+         *     Bragnan; nothing changes in the password manager.
+         */
+        delete: operations["disconnectVaultSource"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/sources/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lists the password manager's items again (Bragnan also does every hour). */
+        post: operations["syncVaultSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/voice/local": {
         parameters: {
             query?: never;
@@ -5335,6 +5425,16 @@ export interface components {
             /**
              * Format: uuid
              * @description Where to keep it (the personal workspace by default).
+             */
+            workspace_id?: string | null;
+        };
+        ConnectVaultSource: components["schemas"]["VaultSourceAccess"] & {
+            name: string;
+            /** @description The vaults to read (from `vault/sources/vaults`): one made for Bragnan, ideally. */
+            vault_ids: string[];
+            /**
+             * Format: uuid
+             * @description Defaults to the personal workspace.
              */
             workspace_id?: string | null;
         };
@@ -7418,6 +7518,39 @@ export interface components {
             created: boolean;
             title: string;
         };
+        /** @description What the sandbox's controller can do, as it says. */
+        SandboxCapabilities: {
+            /** @description Browser sessions: the controller has the browser image. */
+            browser: boolean;
+            /** @description App builds: the controller has the build image. */
+            builds: boolean;
+            /** @description `gvisor`, or `container` when gVisor was refused (ADR-0044). */
+            isolation: string;
+            /** @description Runs can be given network: the controller allows some hosts. */
+            network: boolean;
+        };
+        /** @description Which optional features of the code sandbox are on. */
+        SandboxFeatures: {
+            /** @description The assistant writes, builds and installs apps. */
+            app_builds: boolean;
+            /** @description The browser tools. They reach pages through the same proxy, so they need `internet`. */
+            browser: boolean;
+            /** @description Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs). */
+            internet: boolean;
+        };
+        /**
+         * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
+         *     when it does not answer) and which features are on.
+         */
+        SandboxSettings: {
+            /** @description An administrator chose them; until then the environment's values apply. */
+            chosen: boolean;
+            /** @description The sandbox is set up (`BRAGNAN_SANDBOX_URL`). */
+            configured: boolean;
+            controller?: components["schemas"]["SandboxCapabilities"] | null;
+            /** @description The features on now. */
+            features: components["schemas"]["SandboxFeatures"];
+        };
         SearchRequest: {
             /** Format: uuid */
             context_id?: string | null;
@@ -8184,6 +8317,12 @@ export interface components {
              * @description How many people the caller shared it with.
              */
             shares: number;
+            /**
+             * Format: uuid
+             * @description Read from a connected password manager (ADR-0048): listed and used here, changed there.
+             */
+            source_id?: string | null;
+            source_name?: string | null;
             tags: string[];
             /** Format: date-time */
             updated_at: string;
@@ -8247,6 +8386,38 @@ export interface components {
         VaultShareRequest: {
             /** Format: uuid */
             user_id: string;
+        };
+        VaultSource: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why the last sync failed: `unreachable`, `unauthorized`, `not_allowed`, `too_many`... */
+            error?: string | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int32
+             * @description Items listed from it at the last sync.
+             */
+            items: number;
+            /** @description `1password_connect`. */
+            kind: string;
+            name: string;
+            /** Format: date-time */
+            synced_at?: string | null;
+            url: string;
+            /** @description The password manager's vaults Bragnan reads. */
+            vault_ids: string[];
+        };
+        /** @description How to reach a 1Password Connect server. The token is wiped after the request. */
+        VaultSourceAccess: {
+            /** @description A Connect token that reads only the vaults meant for Bragnan. */
+            token: string;
+            /** @description Base address of the Connect server, e.g. `https://connect.example.org`. */
+            url: string;
+        };
+        VaultSourceVault: {
+            id: string;
+            name: string;
         };
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
@@ -8827,6 +8998,72 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSandboxSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSandboxFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SandboxFeatures"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18751,6 +18988,167 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listVaultSources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultSource"][];
+                };
+            };
+        };
+    };
+    connectVaultSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectVaultSource"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultSource"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listVaultSourceVaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VaultSourceAccess"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultSourceVault"][];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disconnectVaultSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    syncVaultSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultSource"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

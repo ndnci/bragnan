@@ -438,6 +438,31 @@
       "account": "Account sections",
       "settings": "Settings sections",
       "admin": "Administration sections"
+    },
+    "sandbox": {
+      "title": "Code sandbox",
+      "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
+      "notConfigured": "The code sandbox is not set up on this server.",
+      "notConfiguredHow": "To set it up, run ./install.sh install --sandbox in the install folder on the server.",
+      "gvisor": "Isolated with gVisor",
+      "container": "Without gVisor",
+      "unreachable": "Not answering",
+      "initial": "These are the server's initial settings until you change one here.",
+      "internet": {
+        "label": "Internet access for programs",
+        "hint": "Programs and MCP servers may reach the sites the sandbox allows. Each use asks the person first unless they allowed it.",
+        "missing": "The sandbox allows no site yet (BRAGNAN_SANDBOX_EGRESS_ALLOW on the server)."
+      },
+      "browser": {
+        "label": "Browser",
+        "hint": "The assistant can open, read and use web pages. Needs internet access for programs.",
+        "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server)."
+      },
+      "app_builds": {
+        "label": "App writing",
+        "hint": "The assistant can write, build and install apps for the people who ask.",
+        "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server)."
+      }
     }
   },
   "guide": {
@@ -518,6 +543,7 @@
       "already_member": "This person is already a member.",
       "last_owner": "A shared space needs at least one owner.",
       "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
+      "needs_internet": "The browser needs internet access for programs.",
       "login_required": "Choose a saved login.",
       "not_the_login_site": "Use the login's own site (or a subdomain of it)."
     },
@@ -1875,6 +1901,31 @@
           "token": "A Connect token is required."
         }
       }
+    },
+    "sources": {
+      "open": "Password managers",
+      "title": "Connected password managers",
+      "help": "Bragnan lists the items of a connected password manager and reads a value only when it is used. Values are never stored here; change them in the password manager.",
+      "empty": "No password manager is connected.",
+      "onepassword": "1Password Connect",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "synced": "Synced {when}",
+      "neverSynced": "Not synced yet",
+      "failed": "The last sync failed.",
+      "sync": "Sync now",
+      "syncDone": "Synced.",
+      "disconnect": "Disconnect",
+      "confirmDisconnect": "Disconnect {name}? Its items leave Bragnan; nothing changes in the password manager.",
+      "connectTitle": "Connect 1Password",
+      "advice": "Create a vault for Bragnan in 1Password with only what it needs, and a Connect token that reads only that vault. The token is kept encrypted.",
+      "name": "Name",
+      "findVaults": "Find vaults",
+      "noVaults": "This token reads no vault.",
+      "pickVaults": "Vaults Bragnan reads",
+      "connect": "Connect",
+      "connected": "Password manager connected.",
+      "from": "from {name}",
+      "readOnly": "This item comes from a password manager: change it there."
     }
   },
   "security": {
@@ -3050,5 +3101,17 @@
     "notes": "Notes for the reviewers",
     "notesHint": "What the app does and how to try it.",
     "reviewed": "I have read its {files} files: they hold no secret and nothing private, and I want to publish it."
+  },
+  "demo": {
+    "badge": "Demo",
+    "notice": "Fictional data. What you change is gone when you leave.",
+    "account": "Demo account",
+    "accountLived": "With history",
+    "accountFresh": "New account",
+    "tryAsking": "Try asking",
+    "install": "Install Bragnan",
+    "loading": "Loading the demo",
+    "failed": "The demo did not load. Reload the page to try again.",
+    "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
   }
 }
