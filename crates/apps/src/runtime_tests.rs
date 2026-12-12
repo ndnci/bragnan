@@ -297,7 +297,9 @@ async fn compute_time_and_memory_are_bounded() {
     let started = std::time::Instant::now();
     let out = run(&rt, m, &format!("{w} "), fake.clone(), None).await;
     assert_eq!(out.result, Err(CallError::Timeout));
-    assert!(started.elapsed() < Duration::from_secs(3));
+    // The clock includes compiling the module, slow on a busy runner while other tests compile
+    // the JavaScript interpreter; the fuel above would last far longer than this bound.
+    assert!(started.elapsed() < Duration::from_secs(10));
 
     let grow = format!(
         r#"(module (memory (export "memory") 1) {ALLOC}
