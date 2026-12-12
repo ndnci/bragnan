@@ -211,6 +211,8 @@ fn valid_name(name: &str) -> bool {
 pub struct Registry {
     tools: BTreeMap<&'static str, Arc<dyn Tool>>,
     vectors: crate::toolset::VectorCache,
+    /// The sandbox features on until an administrator chooses (ADR-0045).
+    sandbox_initial: crate::sandbox_features::Features,
 }
 
 impl Registry {
@@ -251,6 +253,19 @@ impl Registry {
         self.tools.values().map(|t| t.def())
     }
 
+    /// The sandbox features on until an administrator chooses: the environment's values.
+    pub fn sandbox_initial(&self) -> crate::sandbox_features::Features {
+        self.sandbox_initial
+    }
+
+    /// This registry without the named tools: a request's tools once switched-off sandbox
+    /// features are taken away (ADR-0045).
+    pub fn without(&self, names: &[&str]) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|name, _| !names.contains(name));
+        r
+    }
+
     /// The tools whose results are outside content (ADR-0039).
     pub fn outside_content_tools(&self) -> Vec<String> {
         self.tools
@@ -270,9 +285,15 @@ impl Registry {
         self
     }
 
-    /// Adds the code tool, which runs programs in the sandbox controller (X-003).
+    /// Adds the code tools, which run programs in the sandbox controller (X-003). The one with
+    /// internet access is there too; whether it is offered is the instance's choice (ADR-0045),
+    /// initially the client's.
     pub fn with_sandbox(mut self, client: Option<bragnan_sandbox::client::SandboxClient>) -> Self {
-        for t in client.into_iter().flat_map(code::all) {
+        if let Some(c) = &client {
+            self.sandbox_initial.internet = c.internet();
+        }
+        let all = client.map(|c| code::all(c.with_internet(true)));
+        for t in all.into_iter().flatten() {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "code tool rejected");
             }
@@ -280,8 +301,14 @@ impl Registry {
         self
     }
 
-    /// Adds the browser tools, when the sandbox offers browser sessions (BR-001).
+    /// Adds the browser tools, when the sandbox is set up (BR-001). Whether they are offered is
+    /// the instance's choice (ADR-0045), initially the client's.
     pub fn with_browser(mut self, access: Option<browser::BrowserAccess>) -> Self {
+        if let Some(a) = &access {
+            // The browser goes out through the sandbox's internet access.
+            self.sandbox_initial.browser = a.client.browser();
+            self.sandbox_initial.internet |= a.client.internet();
+        }
         for t in access.into_iter().flat_map(browser::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "browser tool rejected");
@@ -290,8 +317,12 @@ impl Registry {
         self
     }
 
-    /// Adds the app writing tools, when the sandbox builds apps (PL-007, ADR-0032).
+    /// Adds the app writing tools, when the sandbox is set up (PL-007, ADR-0032). Whether they
+    /// are offered is the instance's choice (ADR-0045), initially the client's.
     pub fn with_app_authoring(mut self, access: Option<app_drafts::AppAuthoring>) -> Self {
+        if let Some(a) = &access {
+            self.sandbox_initial.app_builds = a.builder.sandbox.builds();
+        }
         for t in access.into_iter().flat_map(app_drafts::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "app writing tool rejected");
@@ -417,12 +448,15 @@ mod tests {
         let r = Registry::builtin().with_sandbox(Some(client.clone()));
         let def = r.get(code::RUN).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Low, Effect::Read));
-        assert!(r.get(code::RUN_ONLINE).is_none());
-        // With internet access: a second, external and sensitive tool.
-        let r = Registry::builtin().with_sandbox(Some(client.with_internet(true)));
+        // The tool with internet access is there, off until internet access is on (ADR-0045).
         let def = r.get(code::RUN_ONLINE).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Sensitive, Effect::External));
-        assert!(r.get(code::RUN).is_some());
+        assert!(!r.sandbox_initial().internet);
+        let off = r.without(&r.sandbox_initial().off_tools());
+        assert!(off.get(code::RUN_ONLINE).is_none());
+        assert!(off.get(code::RUN).is_some());
+        let r = Registry::builtin().with_sandbox(Some(client.with_internet(true)));
+        assert!(r.sandbox_initial().internet);
     }
 
     #[test]

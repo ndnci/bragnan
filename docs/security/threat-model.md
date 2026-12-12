@@ -161,6 +161,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
   the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
   over is a critical tool, asked every time.
+- The sandbox's features (internet access for programs, the browser, app writing) are switched by
+  instance administrators only, in the interface (ADR-0045): the database refuses anyone else,
+  every change is audited, and no tool reaches them, so injected content cannot turn one on.
+  A request is not offered the tools of a feature that is off.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the
   policy asks for approval unless the person allowed it. The controller's API refuses requests
   from the networks of runs in progress.

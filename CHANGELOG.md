@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Code sandbox
+- Administrators turn the sandbox's features on and off in **Administration → Instance → Code
+  sandbox**: internet access for programs, the browser and app writing, with what the sandbox can
+  offer beside each. Changes apply to the next requests, without a restart, and are audited.
+  `BRAGNAN_SANDBOX_INTERNET`, `_BROWSER` and `_APP_BUILDS` now only set the initial state
+  (ADR-0045).
+
 ### Security
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser

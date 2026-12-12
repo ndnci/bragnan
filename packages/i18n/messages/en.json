@@ -441,6 +441,31 @@
       "account": "Account sections",
       "settings": "Settings sections",
       "admin": "Administration sections"
+    },
+    "sandbox": {
+      "title": "Code sandbox",
+      "intro": "Where the assistant runs the programs it writes, for everyone on this instance. Each feature below can be turned off at any time.",
+      "notConfigured": "The code sandbox is not set up on this server.",
+      "notConfiguredHow": "To set it up, run ./install.sh install --sandbox in the install folder on the server.",
+      "gvisor": "Isolated with gVisor",
+      "container": "Without gVisor",
+      "unreachable": "Not answering",
+      "initial": "These are the server's initial settings until you change one here.",
+      "internet": {
+        "label": "Internet access for programs",
+        "hint": "Programs and MCP servers may reach the sites the sandbox allows. Each use asks the person first unless they allowed it.",
+        "missing": "The sandbox allows no site yet (BRAGNAN_SANDBOX_EGRESS_ALLOW on the server)."
+      },
+      "browser": {
+        "label": "Browser",
+        "hint": "The assistant can open, read and use web pages. Needs internet access for programs.",
+        "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server)."
+      },
+      "app_builds": {
+        "label": "App writing",
+        "hint": "The assistant can write, build and install apps for the people who ask.",
+        "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server)."
+      }
     }
   },
   "guide": {
@@ -520,7 +545,8 @@
       "incorrect": "This password is incorrect.",
       "already_member": "This person is already a member.",
       "last_owner": "A shared space needs at least one owner.",
-      "dev_vm_only": "Real models run only in the dev VM (make dev-vm)."
+      "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
+      "needs_internet": "The browser needs internet access for programs."
     },
     "payload_too_large": "This is larger than allowed."
   },

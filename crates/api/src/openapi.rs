@@ -307,6 +307,8 @@ use crate::{error, routes};
         routes::agent::reset_policy,
         routes::agent::set_agent_halted,
         routes::agent::set_instance_halted,
+        routes::sandbox::get_settings,
+        routes::sandbox::set_features,
         routes::agent::list_approvals,
         routes::agent::decide_approval,
         routes::billing::get_profiles,

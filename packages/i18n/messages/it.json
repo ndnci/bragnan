@@ -441,6 +441,31 @@
       "account": "Sezioni dell’account",
       "settings": "Sezioni delle impostazioni",
       "admin": "Sezioni dell’amministrazione"
+    },
+    "sandbox": {
+      "title": "Sandbox del codice",
+      "intro": "Dove l'assistente esegue i programmi che scrive, per tutti su questa istanza. Ogni funzione qui sotto si può disattivare in qualsiasi momento.",
+      "notConfigured": "La sandbox del codice non è installata su questo server.",
+      "notConfiguredHow": "Per installarla, esegui ./install.sh install --sandbox nella cartella di installazione sul server.",
+      "gvisor": "Isolata con gVisor",
+      "container": "Senza gVisor",
+      "unreachable": "Non risponde",
+      "initial": "Queste sono le impostazioni iniziali del server finché non ne cambi una qui.",
+      "internet": {
+        "label": "Accesso a internet per i programmi",
+        "hint": "I programmi e i server MCP possono raggiungere i siti che la sandbox consente. Ogni uso chiede prima alla persona, a meno che non l'abbia consentito.",
+        "missing": "La sandbox non consente ancora alcun sito (BRAGNAN_SANDBOX_EGRESS_ALLOW sul server)."
+      },
+      "browser": {
+        "label": "Browser",
+        "hint": "L'assistente può aprire, leggere e usare pagine web. Richiede l'accesso a internet per i programmi.",
+        "missing": "La sandbox non ha un'immagine del browser (BRAGNAN_SANDBOX_BROWSER_IMAGE sul server)."
+      },
+      "app_builds": {
+        "label": "Scrittura di app",
+        "hint": "L'assistente può scrivere, compilare e installare app per chi lo chiede.",
+        "missing": "La sandbox non ha un'immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server)."
+      }
     }
   },
   "guide": {
@@ -520,7 +545,8 @@
       "incorrect": "Questa password non è corretta.",
       "already_member": "Questa persona è già un membro.",
       "last_owner": "Uno spazio condiviso ha bisogno di almeno un proprietario.",
-      "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm)."
+      "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm).",
+      "needs_internet": "Il browser richiede l'accesso a internet per i programmi."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },

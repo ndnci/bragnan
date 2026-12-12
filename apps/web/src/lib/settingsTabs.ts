@@ -75,7 +75,12 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
   { id: "email", panel: "settings", icon: IconMail, search: ["mail"] },
   { id: "mcp", panel: "settings", icon: IconPlugConnected, search: ["mcp"] },
 
-  { id: "instance", panel: "admin", icon: IconServer2, search: ["settings.permissions.instanceTitle"] },
+  {
+    id: "instance",
+    panel: "admin",
+    icon: IconServer2,
+    search: ["settings.permissions.instanceTitle", "settings.sandbox"],
+  },
   { id: "memory", panel: "admin", icon: IconBrain, search: ["settings.embeddings"] },
   { id: "locations", panel: "admin", icon: IconBuildingWarehouse, search: ["storage"] },
   { id: "updates", panel: "admin", icon: IconRefresh, search: ["updates"] },

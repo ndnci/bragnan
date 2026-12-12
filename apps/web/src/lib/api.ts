@@ -727,6 +727,29 @@ export function useSetHalted(scope: "agent" | "instance") {
   });
 }
 
+// ── Code sandbox features (administrators, ADR-0045) ────────────────────────
+
+export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
+export type SandboxFeatures = Schemas["SandboxFeatures"];
+
+export function useSandboxSettings() {
+  return useQuery({
+    queryKey: sandboxKeys.settings,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/sandbox")),
+  });
+}
+
+export function useSetSandboxFeatures() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: SandboxFeatures) => unwrap(api.PUT("/api/v1/admin/sandbox", { body })),
+    onSuccess: (data) => {
+      qc.setQueryData(sandboxKeys.settings, data);
+      void qc.invalidateQueries({ queryKey: toolKeys.list });
+    },
+  });
+}
+
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({

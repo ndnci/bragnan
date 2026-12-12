@@ -441,6 +441,31 @@
       "account": "Sections du compte",
       "settings": "Sections des paramètres",
       "admin": "Sections de l’administration"
+    },
+    "sandbox": {
+      "title": "Bac à sable de code",
+      "intro": "Là où l'assistant exécute les programmes qu'il écrit, pour tout le monde sur cette instance. Chaque fonction ci-dessous peut être coupée à tout moment.",
+      "notConfigured": "Le bac à sable de code n'est pas installé sur ce serveur.",
+      "notConfiguredHow": "Pour l'installer, lancez ./install.sh install --sandbox dans le dossier d'installation sur le serveur.",
+      "gvisor": "Isolé avec gVisor",
+      "container": "Sans gVisor",
+      "unreachable": "Ne répond pas",
+      "initial": "Ce sont les réglages initiaux du serveur, jusqu'à ce que vous en changiez un ici.",
+      "internet": {
+        "label": "Accès internet pour les programmes",
+        "hint": "Les programmes et les serveurs MCP peuvent joindre les sites que le bac à sable autorise. Chaque usage demande d'abord à la personne, sauf si elle l'a autorisé.",
+        "missing": "Le bac à sable n'autorise encore aucun site (BRAGNAN_SANDBOX_EGRESS_ALLOW sur le serveur)."
+      },
+      "browser": {
+        "label": "Navigateur",
+        "hint": "L'assistant peut ouvrir, lire et utiliser des pages web. Nécessite l'accès internet pour les programmes.",
+        "missing": "Le bac à sable n'a pas d'image de navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE sur le serveur)."
+      },
+      "app_builds": {
+        "label": "Écriture d'apps",
+        "hint": "L'assistant peut écrire, compiler et installer des apps pour les personnes qui le demandent.",
+        "missing": "Le bac à sable n'a pas d'image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur)."
+      }
     }
   },
   "guide": {
@@ -520,7 +545,8 @@
       "incorrect": "Ce mot de passe est incorrect.",
       "already_member": "Cette personne est déjà membre.",
       "last_owner": "Un espace partagé doit garder au moins un propriétaire.",
-      "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm)."
+      "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm).",
+      "needs_internet": "Le navigateur nécessite l'accès internet pour les programmes."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },

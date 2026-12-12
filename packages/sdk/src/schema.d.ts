@@ -237,6 +237,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sandbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSandboxSettings"];
+        put: operations["setSandboxFeatures"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage": {
         parameters: {
             query?: never;
@@ -7364,6 +7380,39 @@ export interface components {
             created: boolean;
             title: string;
         };
+        /** @description What the sandbox's controller can do, as it says. */
+        SandboxCapabilities: {
+            /** @description Browser sessions: the controller has the browser image. */
+            browser: boolean;
+            /** @description App builds: the controller has the build image. */
+            builds: boolean;
+            /** @description `gvisor`, or `container` when gVisor was refused (ADR-0044). */
+            isolation: string;
+            /** @description Runs can be given network: the controller allows some hosts. */
+            network: boolean;
+        };
+        /** @description Which optional features of the code sandbox are on. */
+        SandboxFeatures: {
+            /** @description The assistant writes, builds and installs apps. */
+            app_builds: boolean;
+            /** @description The browser tools. They reach pages through the same proxy, so they need `internet`. */
+            browser: boolean;
+            /** @description Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs). */
+            internet: boolean;
+        };
+        /**
+         * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
+         *     when it does not answer) and which features are on.
+         */
+        SandboxSettings: {
+            /** @description An administrator chose them; until then the environment's values apply. */
+            chosen: boolean;
+            /** @description The sandbox is set up (`BRAGNAN_SANDBOX_URL`). */
+            configured: boolean;
+            controller?: components["schemas"]["SandboxCapabilities"] | null;
+            /** @description The features on now. */
+            features: components["schemas"]["SandboxFeatures"];
+        };
         SearchRequest: {
             /** Format: uuid */
             context_id?: string | null;
@@ -8761,6 +8810,72 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSandboxSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSandboxFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SandboxFeatures"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandboxSettings"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
