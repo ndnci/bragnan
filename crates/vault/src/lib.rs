@@ -12,6 +12,7 @@
 
 pub mod broker;
 pub mod crypto;
+pub mod generate;
 pub mod items;
 pub mod keyring;
 pub mod live;

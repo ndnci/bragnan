@@ -2953,6 +2953,144 @@
         }
       }
     },
+    "/api/v1/automations/{id}/sign-ins": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomationSignIns",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AutomationSignIn"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "addAutomationSignIn",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAutomationSignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationSignIn"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/sign-ins/{sign_in_id}": {
+      "delete": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "removeAutomationSignIn",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sign_in_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/webhook-secret": {
       "post": {
         "tags": [
@@ -14604,14 +14742,10 @@
           "token",
           "display_name",
           "password",
-          "agent_name",
           "locale",
           "timezone"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string"
-          },
           "display_name": {
             "type": "string"
           },
@@ -14852,6 +14986,16 @@
           "created_at"
         ],
         "properties": {
+          "code": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "cost_micros": {
             "type": "integer",
             "format": "int64"
@@ -14982,7 +15126,6 @@
         "type": "object",
         "required": [
           "id",
-          "name",
           "halted"
         ],
         "properties": {
@@ -14993,9 +15136,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "name": {
-            "type": "string"
           }
         }
       },
@@ -16398,6 +16538,44 @@
           "cancelled"
         ]
       },
+      "AutomationSignIn": {
+        "type": "object",
+        "description": "A saved login an automation may use on a site.",
+        "required": [
+          "id",
+          "automation_id",
+          "secret_id",
+          "name",
+          "site",
+          "created_at"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The saved login's name."
+          },
+          "secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "site": {
+            "type": "string",
+            "description": "Where it may be used: this host and its subdomains."
+          }
+        }
+      },
       "AutomationStatus": {
         "type": "string",
         "enum": [
@@ -16500,14 +16678,9 @@
           "token",
           "email",
           "password",
-          "display_name",
-          "agent_name"
+          "display_name"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string",
-            "description": "The name the user gives to their personal agent."
-          },
           "display_name": {
             "type": "string"
           },
@@ -21364,6 +21537,25 @@
           }
         }
       },
+      "NewAutomationSignIn": {
+        "type": "object",
+        "description": "A saved login the automation may use without asking, on one site (ADR-0043).",
+        "required": [
+          "secret_id",
+          "site"
+        ],
+        "properties": {
+          "secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A saved login of the vault."
+          },
+          "site": {
+            "type": "string",
+            "description": "The host where it may be used: the login's own site or a subdomain of it."
+          }
+        }
+      },
       "NewBudgetRequest": {
         "type": "object",
         "required": [
@@ -24629,6 +24821,28 @@
           }
         }
       },
+      "StepCode": {
+        "type": "object",
+        "description": "The program a step ran, shown in Activity. Text the model wrote: vault values never reach it.",
+        "required": [
+          "language",
+          "source",
+          "truncated"
+        ],
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "`python`, `node` or `bash`."
+          },
+          "source": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The source was cut (64 KiB at most are kept)."
+          }
+        }
+      },
       "StorageBackend": {
         "type": "object",
         "description": "A backend as administrators see it: never its credentials.",
@@ -25667,12 +25881,6 @@
       "UpdateMeRequest": {
         "type": "object",
         "properties": {
-          "agent_name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
           "display_name": {
             "type": [
               "string",

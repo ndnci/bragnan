@@ -18,6 +18,14 @@ because that content could try to steer it; the approval says so. An administrat
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+## Settings from the chat
+
+Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
+its value and where it is, and changes it when you ask (name, language, theme, time zone, voice,
+notification channels, quiet hours, daily digest, browser recording). The answer says how to undo.
+Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
+where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
+
 ## Memory
 
 The agent keeps memories in **contexts**, each with where it came from. Search them, correct
@@ -36,8 +44,11 @@ S3-compatible service; an administrator can move the files from one store to the
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. Automations run a request
-on a schedule or when something happens, and each of their runs shows in Activity.
-([Automations](../operations/automations.md))
+on a schedule or when something happens, and each of their runs shows in Activity. On an
+automation's screen you can let it sign in to a site with a saved login without asking you each
+time; only there, and only you can give it.
+([Automations](../operations/automations.md),
+[ADR-0043](../architecture/adr/0043-automation-sign-ins.md))
 
 ## Mail
 
@@ -47,7 +58,7 @@ sorts and drafts. Sending is a tool like any other: it asks first unless you dec
 
 ## Chat apps
 
-Talk to your agent from Telegram or WhatsApp, after linking your account from the web app.
+Talk to Bragnan from Telegram or WhatsApp, after linking your account from the web app.
 ([Chat apps](../operations/chat-apps.md))
 
 ## Notifications
@@ -65,8 +76,11 @@ allowed. Import from other password managers.
 
 To sign in on a site, the browser fills in a login saved for that site: the username, the
 password and the current two-step code, computed on your server. The model never sees them, and
-a page on another site cannot get them.
-([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md))
+a page on another site cannot get them. To sign up somewhere, Bragnan saves a new login with a
+password made on your server, tagged `created-by-bragnan` in the vault, and fills it in the same
+way.
+([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md),
+[ADR-0042](../architecture/adr/0042-new-logins-saved-by-the-assistant.md))
 
 A 1Password vault can stay where it is: connect it through 1Password Connect and Bragnan lists
 its items, then reads a value from 1Password only when it is used. Nothing but names and sites is
@@ -78,7 +92,8 @@ only that vault.
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container
 with no network. It can also read web pages with a browser that only goes out through the egress
-proxy. You can watch the browser live and take it over.
+proxy. You can watch the browser live and take it over. Activity shows the code of each program
+it ran; **Make it an app** turns one you want to keep into an app.
 ([Code sandbox and browser](../operations/sandbox.md))
 
 ## Apps, skills and MCP
@@ -100,7 +115,7 @@ chooses. Audio is never stored. ([Voice](../operations/voice.md))
 ## Phone and browser extension
 
 The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
-the page you are on, a selection or a screenshot with your agent. Both pair directly with your
+the page you are on, a selection or a screenshot with Bragnan. Both pair directly with your
 instance with a one-time code and check its signed key; no third-party account is involved.
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 

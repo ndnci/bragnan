@@ -4,6 +4,8 @@
 //!   this run, to `call_api` and to one site, valid 15 minutes and revoked when the run ends.
 //!   With `for: browser` it returns logins whose saved site is that site, for `browser_act` to
 //!   fill a sign-in form (ADR-0041).
+//! - `create_credential` saves a new login with a password made on the server and returns a
+//!   handle for `browser_act` to fill a sign-up form (ADR-0042).
 //! - `call_api` makes one HTTPS request to a public address through the egress guard, inserting
 //!   the credential of a handle (bearer, basic, a header or a query parameter) just in time. The
 //!   response is size-limited and the credential's values are redacted from it.
@@ -18,14 +20,20 @@ use bragnan_db::db_err;
 use bragnan_net::{Policy, reqwest};
 use bragnan_providers::BoxFuture;
 use bragnan_vault::broker::{self, Grant};
+use bragnan_vault::generate;
 use bragnan_vault::items::{self, ItemQuery};
-use bragnan_vault::store::SecretKind;
+use bragnan_vault::store::{self, NewSecret, SecretKind};
+use serde::Serialize;
 use serde_json::{Value, json};
+use zeroize::Zeroizing;
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const FIND_CREDENTIALS: &str = "find_credentials";
 pub const CALL_API: &str = "call_api";
+pub const CREATE_CREDENTIAL: &str = "create_credential";
+/// Tag of the logins the assistant saved, so the person finds them in the vault.
+pub const CREATED_TAG: &str = "created-by-bragnan";
 
 /// Largest response body given back to the model.
 const MAX_RESPONSE: usize = 16 * 1024;
@@ -42,7 +50,11 @@ const FORBIDDEN_HEADERS: [&str; 6] = [
 ];
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(FindCredentials), Arc::new(CallApi)]
+    vec![
+        Arc::new(FindCredentials),
+        Arc::new(CreateCredential),
+        Arc::new(CallApi),
+    ]
 }
 
 fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
@@ -52,7 +64,8 @@ fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
         .filter(|s| !s.is_empty())
 }
 
-fn host_of(site: &str) -> Option<String> {
+/// The lowercase host of a site given as a host or an address.
+pub(crate) fn host_of(site: &str) -> Option<String> {
     let site = site.trim();
     let url = bragnan_net::Url::parse(site)
         .or_else(|_| bragnan_net::Url::parse(&format!("https://{site}")))
@@ -187,6 +200,139 @@ impl Tool for FindCredentials {
             })
         })
     }
+}
+
+// ── create_credential ────────────────────────────────────────────────────────
+
+struct CreateCredential;
+
+static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: CREATE_CREDENTIAL,
+    title: "Save a new login",
+    description: "Saves a new login in the user's vault for a site, with a strong password made on the \
+                  server, before you sign up there. Give the site's host, the username to sign up \
+                  with and, only if the site requires it, the password's length or no symbols. You never \
+                  see the password: you receive a handle for browser_act on that site; type with `secret` \
+                  (field password) to fill the sign-up form. Tell the user the login is in their vault.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "site": { "type": "string", "minLength": 1, "maxLength": 253, "description": "Host of the site to sign up on." },
+            "username": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "name": { "type": "string", "maxLength": 100, "description": "Name of the item in the vault; the site by default." },
+            "length": { "type": "integer", "minimum": 12, "maximum": 64 },
+            "symbols": { "type": "boolean", "description": "False when the site refuses symbols." }
+        },
+        "required": ["site", "username"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Sensitive,
+    timeout: Duration::from_secs(15),
+    internal: false,
+    core: false,
+});
+
+/// What a new login holds, serialized once into a buffer that is wiped after use.
+#[derive(Serialize)]
+struct LoginFields<'a> {
+    username: &'a str,
+    password: &'a str,
+}
+
+/// The login this call already saved, when the call runs again.
+async fn saved_by(tx: &mut bragnan_db::Tx, call: &str) -> Result<Option<uuid::Uuid>, ToolError> {
+    let id = bragnan_db::sqlx::query_scalar(
+        "SELECT id FROM secrets WHERE owner_user_id = app_user() AND metadata->>'saved_by_call' = $1",
+    )
+    .bind(call)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(id)
+}
+
+impl Tool for CreateCredential {
+    fn def(&self) -> &ToolDef {
+        &CREATE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let site = str_arg(&args, "site")
+                .and_then(host_of)
+                .ok_or_else(|| ToolError::Invalid("site must be a host such as example.com".into()))?;
+            let username = str_arg(&args, "username")
+                .ok_or_else(|| ToolError::Invalid("username is required".into()))?;
+            let name = str_arg(&args, "name").unwrap_or(&site).to_owned();
+            let length = match args["length"].as_u64() {
+                Some(n) => n as usize,
+                None => generate::DEFAULT_LENGTH,
+            };
+            let symbols = args["symbols"].as_bool().unwrap_or(true);
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let id = match saved_by(&mut tx, &ctx.idempotency_key).await? {
+                Some(id) => id,
+                None => {
+                    let password = generate::password(length, symbols)?;
+                    let login = LoginFields {
+                        username,
+                        password: &password,
+                    };
+                    let fields = serde_json::to_string(&login)
+                        .map(Zeroizing::new)
+                        .map_err(|_| ToolError::Failed("Could not save the login.".into()))?;
+                    let url = format!("https://{site}/");
+                    let mut metadata = items::metadata(Some(url.as_str()), false)?;
+                    metadata["saved_by_call"] = json!(ctx.idempotency_key);
+                    let workspace_id = personal_workspace(&mut tx).await?;
+                    let new = NewSecret {
+                        workspace_id,
+                        kind: SecretKind::Login,
+                        name,
+                        metadata,
+                        tags: vec![CREATED_TAG.to_owned()],
+                        fields,
+                        expires_at: None,
+                        rotate_after: None,
+                    };
+                    let meta = store::create(&mut tx, &ctx.envelope, ctx.scope, new).await?;
+                    meta.id
+                }
+            };
+            let grant = Grant {
+                secret_id: id,
+                run_id: ctx.run_id,
+                tool: super::browser::ACT,
+                site: &site,
+                ttl: broker::DEFAULT_TTL,
+            };
+            let handle = broker::issue(&mut tx, ctx.scope, grant).await?;
+            tx.commit().await.map_err(db_err)?;
+            let handle = handle.as_str();
+            Ok(ToolOutput {
+                content: format!(
+                    "Saved a new login for {site} (username {username}) in the vault, tagged {CREATED_TAG}. \
+                     Handle for browser_act on {site} for 15 minutes: {handle} (fields username and \
+                     password)."
+                ),
+                summary: format!("Saved a new login for {site} in the vault."),
+                subject: None,
+            })
+        })
+    }
+}
+
+/// The person's own workspace, where the assistant saves new logins.
+async fn personal_workspace(tx: &mut bragnan_db::Tx) -> Result<uuid::Uuid, ToolError> {
+    bragnan_db::sqlx::query_scalar(
+        "SELECT id FROM workspaces WHERE kind = 'personal' AND created_by = app_user()
+           AND id = ANY (app_workspaces())",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(|| ToolError::Failed("Your personal workspace is missing.".into()))
 }
 
 // ── call_api ─────────────────────────────────────────────────────────────────

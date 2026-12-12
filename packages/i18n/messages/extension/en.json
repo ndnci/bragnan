@@ -29,7 +29,7 @@
     "paired": "Paired. Use the Bragnan button in the toolbar, or right-click a page, to share it."
   },
   "share": {
-    "title": "Share with my agent",
+    "title": "Share with Bragnan",
     "to": "To {name}",
     "what": "What to send",
     "address": "Address and title",

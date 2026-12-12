@@ -1,5 +1,5 @@
 /**
- * The "Share with my agent" menu. A click on it gives the extension access to that tab (activeTab);
+ * The "Share with Bragnan" menu. A click on it gives the extension access to that tab (activeTab);
  * the share window then reads the page only after the person opens it, and sends nothing until
  * they choose.
  */

@@ -1,0 +1,129 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Settings from the chat (ADR-0040), end to end with the offline model.
+
+use bragnan_agent::executor::execute;
+use bragnan_agent::runs::{self, RunJob};
+use bragnan_agent::tools::Registry;
+use bragnan_core::config::Mode;
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use serde_json::{Value, json};
+use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+mod common;
+use common::{env, run_job, seed};
+
+async fn run(db: &Db, scope: Scope, text: &str) -> runs::Run {
+    let job: RunJob = run_job(db, scope, text).await;
+    execute(
+        db,
+        &env(),
+        Mode::Test,
+        &Registry::builtin(),
+        &bragnan_agent::memory::Embedders::new(
+            env(),
+            Mode::Test,
+            std::env::temp_dir().join("bragnan-no-models"),
+        ),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::get(&mut tx, job.run_id).await.unwrap()
+}
+
+async fn change(db: &Db, scope: Scope, id: &str, value: Value) -> runs::Run {
+    let args = json!({ "id": id, "value": value });
+    run(db, scope, &format!("[[tool:change_setting {args}]]")).await
+}
+
+async fn reply(db: &Db, scope: Scope, run: &runs::Run) -> String {
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::messages(&mut tx, run.conversation_id, 50)
+        .await
+        .unwrap()
+        .into_iter()
+        .rfind(|m| m.role == "agent")
+        .map(|m| m.content)
+        .unwrap_or_default()
+}
+
+async fn steps(db: &Db, run: Uuid) -> Vec<(String, String)> {
+    sqlx::query_as(
+        "SELECT tool, status::text FROM run_steps WHERE run_id = $1 AND kind = 'tool' ORDER BY created_at",
+    )
+    .bind(run)
+    .fetch_all(db.system())
+    .await
+    .unwrap()
+}
+
+async fn theme(db: &Db, scope: Scope) -> String {
+    sqlx::query_scalar("SELECT theme FROM users WHERE id = $1")
+        .bind(scope.user_id)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn settings_are_found_and_changed_from_the_chat_but_never_permissions() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+
+    // Finding says what exists, its value and where it is.
+    let r = run(&db, ada, r#"[[tool:find_settings {"query":"dark"}]]"#).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let text = reply(&db, ada, &r).await;
+    assert!(text.contains("- theme:") && text.contains("Now:"), "{text}");
+
+    // Comfort settings change through the same functions as the Settings screens.
+    let r = change(&db, ada, "theme", json!("Dark")).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(theme(&db, ada).await, "dark");
+    assert!(reply(&db, ada, &r).await.contains("To undo"));
+
+    // Listening again needs answers read aloud: both are turned on.
+    change(&db, ada, "voice.conversation", json!(true)).await;
+    let voice: (bool, bool) =
+        sqlx::query_as("SELECT speak_replies, conversation FROM voice_settings WHERE user_id = $1")
+            .bind(ada.user_id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(voice, (true, true));
+
+    change(&db, ada, "notifications.quiet_hours", json!("22:00-07:00")).await;
+    let quiet: (Option<i16>, Option<i16>) =
+        sqlx::query_as("SELECT quiet_start, quiet_end FROM notification_settings WHERE user_id = $1")
+            .bind(ada.user_id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(quiet, (Some(22 * 60), Some(7 * 60)));
+
+    // A wrong value is explained; nothing changes.
+    let r = change(&db, ada, "theme", json!("purple")).await;
+    assert_eq!(steps(&db, r.id).await[0].1, "failed");
+    assert_eq!(theme(&db, ada).await, "dark");
+
+    // Permissions, sign-in and the like are never changed from the chat.
+    for id in ["permissions", "kill_switch", "two_step_sign_in", "api_tokens"] {
+        let r = change(&db, ada, id, json!("off")).await;
+        assert_eq!(steps(&db, r.id).await[0].1, "failed", "{id}");
+    }
+    let rules: i64 = sqlx::query_scalar("SELECT count(*) FROM tool_policies")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(rules, 0);
+    let halted: Option<String> =
+        sqlx::query_scalar("SELECT halted_at::text FROM agents WHERE owner_user_id = $1")
+            .bind(ada.user_id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(halted, None);
+}
