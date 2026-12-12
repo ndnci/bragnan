@@ -7,6 +7,7 @@ use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode},
 };
+use bragnan_agent::sign_ins::{self, SignIn};
 use bragnan_automations::{
     self as automations, Automation, AutomationRun, Definition, Preview, Trigger, webhook,
 };
@@ -171,6 +172,60 @@ pub async fn run_now(
     let r = automations::run_now(&mut tx, id, "manual", OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;
     Ok((StatusCode::ACCEPTED, Json(r)))
+}
+
+#[utoipa::path(get, operation_id = "listAutomationSignIns", path = "/api/v1/automations/{id}/sign-ins",
+    tag = "automations", params(("id" = Uuid, Path)),
+    responses((status = 200, body = [SignIn]), (status = 404, body = Problem)))]
+pub async fn sign_ins(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<SignIn>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = sign_ins::list(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+/// A saved login the automation may use without asking, on one site (ADR-0043).
+#[derive(Deserialize, ToSchema)]
+#[schema(as = NewAutomationSignIn)]
+pub struct NewSignIn {
+    /// A saved login of the vault.
+    pub secret_id: Uuid,
+    /// The host where it may be used: the login's own site or a subdomain of it.
+    pub site: String,
+}
+
+#[utoipa::path(post, operation_id = "addAutomationSignIn", path = "/api/v1/automations/{id}/sign-ins",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = NewSignIn,
+    responses((status = 201, body = SignIn), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn add_sign_in(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<NewSignIn>,
+) -> ApiResult<(StatusCode, Json<SignIn>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let s = sign_ins::add(&mut tx, ctx.scope(), id, req.secret_id, &req.site).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::CREATED, Json(s)))
+}
+
+#[utoipa::path(delete, operation_id = "removeAutomationSignIn",
+    path = "/api/v1/automations/{id}/sign-ins/{sign_in_id}", tag = "automations",
+    params(("id" = Uuid, Path), ("sign_in_id" = Uuid, Path)),
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn remove_sign_in(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, sign_in_id)): Path<(Uuid, Uuid)>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    sign_ins::remove(&mut tx, ctx.scope(), id, sign_in_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize, IntoParams)]

@@ -520,7 +520,9 @@
       "incorrect": "Dieses Passwort ist falsch.",
       "already_member": "Diese Person ist bereits Mitglied.",
       "last_owner": "Ein geteilter Bereich braucht mindestens einen Eigentümer.",
-      "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm)."
+      "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm).",
+      "login_required": "Wähle gespeicherte Zugangsdaten.",
+      "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon)."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -1242,6 +1244,19 @@
       "copy": "{what} kopieren",
       "copyShort": "Kopieren",
       "copied": "Kopiert"
+    },
+    "signIns": {
+      "title": "Anmeldungen, die sie verwenden darf",
+      "intro": "Gespeicherte Zugangsdaten, die diese Automatisierung auf ihrer eigenen Website eintragen darf, ohne dich jedes Mal zu fragen. Nur du kannst sie hier erteilen; alles andere folgt weiter deinen Berechtigungen.",
+      "empty": "Keine: Sie fragt dich, bevor sie sich irgendwo anmeldet.",
+      "item": "{name} auf {site}",
+      "remove": "Entfernen",
+      "removeNamed": "{name} auf {site} entfernen",
+      "noLogin": "Speichere im Tresor Zugangsdaten mit der Adresse ihrer Website, damit diese Automatisierung sie verwenden kann.",
+      "login": "Gespeicherte Zugangsdaten",
+      "loginPlaceholder": "Zugangsdaten wählen",
+      "site": "Website",
+      "add": "Erlauben"
     },
     "history": {
       "title": "Ausführungsverlauf",

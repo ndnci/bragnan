@@ -42,6 +42,7 @@ use crate::memory::{self, Embedders, Recall};
 use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::runs::{self, Outcome, Run, RunJob};
+use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
@@ -1603,7 +1604,14 @@ impl AgentLoop<'_> {
 
         let decision = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
-            let d = policy::decide(&mut tx, self.scope, &def).await.map_err(retry)?;
+            let mut d = policy::decide(&mut tx, self.scope, &def).await.map_err(retry)?;
+            // A sign-in the person gave this run's automation on screen (ADR-0043).
+            if d == Decision::Ask {
+                let covered = sign_ins::covers(&mut tx, run.id, def.name, &args).await;
+                if covered.map_err(retry)? {
+                    d = Decision::Allow;
+                }
+            }
             tx.commit().await.map_err(retry_db)?;
             d
         };

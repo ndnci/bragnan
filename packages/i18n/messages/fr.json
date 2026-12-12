@@ -520,7 +520,9 @@
       "incorrect": "Ce mot de passe est incorrect.",
       "already_member": "Cette personne est déjà membre.",
       "last_owner": "Un espace partagé doit garder au moins un propriétaire.",
-      "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm)."
+      "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm).",
+      "login_required": "Choisissez un identifiant enregistré.",
+      "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines)."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1242,6 +1244,19 @@
       "copy": "Copier : {what}",
       "copyShort": "Copier",
       "copied": "Copié"
+    },
+    "signIns": {
+      "title": "Connexions qu’elle peut utiliser",
+      "intro": "Les identifiants enregistrés que cette automatisation peut remplir sur leur propre site sans vous demander à chaque fois. Vous seul pouvez les donner, ici ; tout le reste suit toujours vos autorisations.",
+      "empty": "Aucune : elle vous demande avant de se connecter où que ce soit.",
+      "item": "{name} sur {site}",
+      "remove": "Retirer",
+      "removeNamed": "Retirer {name} sur {site}",
+      "noLogin": "Enregistrez dans le coffre un identifiant avec l’adresse de son site pour que cette automatisation puisse l’utiliser.",
+      "login": "Identifiant enregistré",
+      "loginPlaceholder": "Choisir un identifiant",
+      "site": "Site",
+      "add": "Autoriser"
     },
     "history": {
       "title": "Historique des exécutions",

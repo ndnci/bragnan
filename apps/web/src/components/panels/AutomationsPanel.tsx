@@ -14,6 +14,7 @@ import {
 import { useUi } from "@/lib/store";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
+import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -43,6 +44,7 @@ export default function AutomationsPanel() {
             setSelected(null);
           }}
         />
+        {current && <SignIns automation={current} />}
         {current && <RunHistory automation={current} />}
       </div>
     );
