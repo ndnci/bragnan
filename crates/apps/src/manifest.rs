@@ -54,9 +54,12 @@ pub struct Manifest {
     pub permissions: Permissions,
     #[serde(default)]
     pub limits: Limits,
-    /// The WebAssembly module, required when the app has tools.
+    /// The WebAssembly module: an app with tools has a module or a script.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub module: Option<String>,
+    /// The JavaScript file, run by the runtime the host carries (ADR-0046), instead of a module.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub script: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tools: Vec<ToolManifest>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -302,11 +305,17 @@ impl Manifest {
         format!("app_{}_{tool}", self.short_name())
     }
 
+    /// Whether the app runs code: a WebAssembly module or a JavaScript script.
+    pub fn has_code(&self) -> bool {
+        self.module.is_some() || self.script.is_some()
+    }
+
     /// Every path the manifest points at, which the package must contain.
     pub fn referenced_files(&self) -> Vec<&str> {
         let mut files: Vec<&str> = Vec::new();
         files.extend(self.icon.as_deref());
         files.extend(self.module.as_deref());
+        files.extend(self.script.as_deref());
         files.extend(self.ui.as_ref().map(|u| u.entry.as_str()));
         files.extend(self.migrations.iter().map(String::as_str));
         files.extend(self.screenshots.iter().map(String::as_str));
@@ -367,6 +376,14 @@ impl Manifest {
             && !m.ends_with(".wasm")
         {
             return Err(bad("\"module\" must be a .wasm file"));
+        }
+        if let Some(s) = &self.script
+            && !s.ends_with(".js")
+        {
+            return Err(bad("\"script\" must be a .js file"));
+        }
+        if self.module.is_some() && self.script.is_some() {
+            return Err(bad("an app has a \"module\" or a \"script\", not both"));
         }
         for s in &self.screenshots {
             if !(s.ends_with(".png") || s.ends_with(".jpg") || s.ends_with(".webp")) {
@@ -443,8 +460,8 @@ impl Manifest {
         if self.tools.len() > MAX_TOOLS {
             return Err(bad(format!("at most {MAX_TOOLS} tools")));
         }
-        if !self.tools.is_empty() && self.module.is_none() {
-            return Err(bad("tools need a \"module\""));
+        if !self.tools.is_empty() && !self.has_code() {
+            return Err(bad("tools need a \"module\" or a \"script\""));
         }
         let mut seen = std::collections::BTreeSet::new();
         for t in &self.tools {
@@ -631,6 +648,30 @@ pub(crate) mod tests {
             "storage",
         );
         rejects(|v| v["author"]["url"] = json!("http://example.org"), "https");
+        rejects(|v| v["script"] = json!("app.js"), "not both");
+        rejects(
+            |v| {
+                v.as_object_mut().unwrap().remove("module");
+                v["script"] = json!("app.ts");
+            },
+            ".js file",
+        );
+        rejects(
+            |v| {
+                v.as_object_mut().unwrap().remove("module");
+            },
+            "\"script\"",
+        );
+    }
+
+    #[test]
+    fn a_script_takes_the_place_of_the_module() {
+        let mut v = sample();
+        v.as_object_mut().unwrap().remove("module");
+        v["script"] = json!("app.js");
+        let m = parse(v).unwrap();
+        assert!(m.has_code());
+        assert!(m.referenced_files().contains(&"app.js"));
     }
 
     #[test]

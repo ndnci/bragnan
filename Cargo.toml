@@ -1,8 +1,9 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
-# The app SDK and the example apps build for WebAssembly on their own (see examples/apps).
-exclude = ["sdk", "examples"]
+# The app SDK, the example apps and the JavaScript app runtime build for WebAssembly on their own
+# (examples/apps; runtimes/js is built by crates/apps/build.rs).
+exclude = ["sdk", "examples", "runtimes"]
 
 [workspace.package]
 version = "0.2.0"

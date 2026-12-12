@@ -5,5 +5,5 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The Bragnan name and logo are not covered by that license; see TRADEMARKS.md.
 
-Third-party components are distributed under their own licenses; Cargo.lock
-and pnpm-lock.yaml list them with their exact versions.
+Third-party components are distributed under their own licenses; Cargo.lock,
+runtimes/js/Cargo.lock and pnpm-lock.yaml list them with their exact versions.

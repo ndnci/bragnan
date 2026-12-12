@@ -606,7 +606,7 @@ pub async fn install(
     let built = package::read(&bytes)?;
     let version = draft_version(&built.manifest.version, d.revision)?;
     let (bytes, pkg) = repack(&built.files, Some(&version), None)?;
-    if pkg.module().is_some() {
+    if pkg.manifest.has_code() {
         runtime.load(&pkg)?;
     }
     let m = &pkg.manifest;

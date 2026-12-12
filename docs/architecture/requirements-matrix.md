@@ -124,6 +124,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | PL-001..005 | App manifest, signed packages, sandbox, installs, SDK, interface bridge | done | `crates/apps`, `sdk/rust`, `sdk/js`, `examples/apps` | `crates/apps/src/runtime_tests.rs`, `crates/api/tests/apps.rs`, `crates/agent/tests/apps.rs`, E2E "apps" | ADR-0018, `docs/apps/README.md` |
 | PL-006 | Registries and submissions; skills | done | `crates/apps/src/registry.rs`, `crates/apps/src/publish.rs`, `crates/apps/src/sources.rs`, `crates/agent/src/skills.rs` | `crates/api/tests/registry.rs`, `crates/api/tests/skills.rs`, `crates/agent/tests/skills.rs`, E2E "registry", "skills" | ADR-0019, ADR-0020, `docs/apps/registry.md` |
 | PL-007 | Apps written by the agent | done | `crates/apps/src/drafts.rs`, `crates/agent/src/app_build.rs`, `crates/agent/src/tools/app_drafts.rs`, `crates/api/src/routes/app_drafts.rs`, `deploy/docker/sandbox-build.Dockerfile` | `crates/api/tests/app_drafts.rs`, `crates/sandbox/tests/docker.rs`, `crates/sandbox/tests/browser.rs`, E2E "app drafts" | ADR-0032, `docs/apps/README.md` |
+| PL-007b | Apps in JavaScript, run without a build (a script in place of the module, in a JavaScript runtime that is itself an app module) | done | `runtimes/js`, `crates/apps/build.rs`, `crates/apps/src/runtime.rs`, `examples/apps/shopping` | `crates/apps/src/runtime_tests.rs`, `crates/apps/tests/javascript_example.rs` | ADR-0046 |
 
 ## Clients
 

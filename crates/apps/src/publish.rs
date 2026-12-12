@@ -199,19 +199,18 @@ pub async fn run_checks(db: &Db, runtime: &Runtime, pkg: &Package, size: usize) 
             ),
         )
     });
-    out.push(match pkg.module() {
-        Some(_) => match runtime.load(pkg) {
-            Ok(_) => check(
-                "module",
-                Pass,
-                format!(
-                    "The WebAssembly module compiles and offers {} tool(s).",
-                    m.tools.len()
-                ),
-            ),
+    let code = if m.script.is_some() {
+        "The JavaScript script runs and registers"
+    } else {
+        "The WebAssembly module compiles and offers"
+    };
+    out.push(if m.has_code() {
+        match runtime.verify(pkg).await {
+            Ok(_) => check("module", Pass, format!("{code} {} tool(s).", m.tools.len())),
             Err(e) => check("module", Fail, e.to_string()),
-        },
-        None => check("module", Pass, "No code: interface only."),
+        }
+    } else {
+        check("module", Pass, "No code: interface only.")
     });
 
     let previous = history(db, &m.id).await?;

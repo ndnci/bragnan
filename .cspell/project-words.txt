@@ -276,6 +276,7 @@ RRULE
 RRULEs
 runsc
 rusqlite
+RUSTDOCFLAGS
 RUSTFLAGS
 rustls
 SAMEORIGIN
@@ -323,6 +324,7 @@ trgm
 tzdb
 Ulimits
 Unconfigured
+Unlicense
 unrun
 urandom
 ustar
@@ -332,6 +334,7 @@ vcard
 Vixie
 voxtral
 wamid
+wasip
 Wasmtime
 webauthn
 webmock

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the example apps for WebAssembly and packages them into examples/apps/dist.
+# Builds the example apps for WebAssembly and packages them into examples/apps/dist. JavaScript
+# apps (shopping) need no build: their folder is packaged as it is.
 # Signs them when BRAGNAN_APP_KEY_FILE points at a key from `bragnan app keygen`.
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
@@ -18,4 +19,6 @@ for app in weather habits; do
   "$CARGO" run -q --manifest-path "$BRAGNAN_ROOT/Cargo.toml" -p bragnan-cli --bin bragnan -- \
     app package "$app/app" --out "dist/$app.bragnan" "${key[@]}"
 done
+"$CARGO" run -q --manifest-path "$BRAGNAN_ROOT/Cargo.toml" -p bragnan-cli --bin bragnan -- \
+  app package shopping --out dist/shopping.bragnan "${key[@]}"
 c_ok "packages in examples/apps/dist"

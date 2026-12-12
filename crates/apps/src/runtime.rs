@@ -11,6 +11,10 @@
 //! any JSON; it reaches the model as text) or
 //! `{"error", "invalid"}`. Results pack a pointer and a length: `(ptr << 32) | len`.
 //!
+//! An app may instead carry a JavaScript script (`"script"` in the manifest): the host runs it in
+//! its own JavaScript runtime, itself such a module (`runtimes/js`, ADR-0046), which gets the
+//! script with each call's input (`"source"`). Same sandbox, same limits, same broker.
+//!
 //! Every call gets a fresh instance (no state survives between calls but the app's storage), a
 //! memory ceiling, a fuel budget and a wall-clock deadline. The broker only does what the manifest
 //! declared: HTTPS to listed hosts through the egress guard, the app's own SQLite file, secrets
@@ -19,7 +23,7 @@
 use std::collections::HashMap;
 use std::future::Future;
 use std::pin::Pin;
-use std::sync::{Arc, Mutex, Weak};
+use std::sync::{Arc, Mutex, OnceLock, Weak};
 use std::time::Duration;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -47,6 +51,10 @@ const MAX_HTTP_CALLS: u32 = 20;
 const MAX_HTTP_BODY: usize = 2 * 1024 * 1024;
 const MAX_NOTIFICATIONS: u32 = 3;
 const STDIO_CAPACITY: usize = 16 * 1024;
+/// Largest script a JavaScript app may carry.
+pub const MAX_SCRIPT: usize = 1024 * 1024;
+/// The JavaScript app runtime, built from `runtimes/js` by `build.rs`.
+const JS_RUNTIME: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/js-runtime.wasm"));
 
 /// An outbound request the app asked for, after the host checked it.
 #[derive(Debug, Clone)]
@@ -72,6 +80,21 @@ pub trait Services: Send + Sync {
     /// A secret the user gave this app, by its manifest name.
     fn secret(&self, name: &str) -> BoxFuture<'_, Option<Zeroizing<String>>>;
     fn notify(&self, title: String, body: String) -> BoxFuture<'_, Result<(), String>>;
+}
+
+/// What a script's top-level code gets while it is checked: nothing.
+struct NoServices;
+
+impl Services for NoServices {
+    fn fetch(&self, _req: HttpRequest) -> BoxFuture<'_, Result<HttpResponse, String>> {
+        Box::pin(async { Err("no requests while the app is checked".to_string()) })
+    }
+    fn secret(&self, _name: &str) -> BoxFuture<'_, Option<Zeroizing<String>>> {
+        Box::pin(async { None })
+    }
+    fn notify(&self, _title: String, _body: String) -> BoxFuture<'_, Result<(), String>> {
+        Box::pin(async { Err("no notifications while the app is checked".to_string()) })
+    }
 }
 
 /// Outbound HTTP through the egress guard: resolve, check every address, pin, no redirects.
@@ -121,6 +144,8 @@ pub struct LoadedApp {
     pub manifest: Manifest,
     pub checksum: String,
     module: Module,
+    /// The app's JavaScript, given to the JavaScript runtime with each call.
+    script: Option<Arc<str>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -178,6 +203,8 @@ pub struct Runtime {
     engine: Engine,
     linker: Linker<State>,
     cache: Mutex<HashMap<String, Arc<LoadedApp>>>,
+    /// The JavaScript runtime, compiled on first use and shared by every JavaScript app.
+    js: OnceLock<Module>,
     _ticker: Arc<()>,
 }
 
@@ -217,12 +244,20 @@ impl Runtime {
             engine,
             linker,
             cache: Mutex::new(HashMap::new()),
+            js: OnceLock::new(),
             _ticker: alive,
         })
     }
 
-    /// Compiles (once per checksum) and checks the module's imports and exports.
+    /// Compiles (once per checksum) and checks the module's imports and exports; for a JavaScript
+    /// app, checks the script is text and readies the JavaScript runtime.
     pub fn load(&self, package: &Package) -> Result<Arc<LoadedApp>, AppError> {
+        if package.manifest.script.is_some() {
+            let script = package
+                .script()
+                .ok_or_else(|| AppError::Runtime("the app has no script".into()))?;
+            return self.prepare_script(&package.manifest, &package.checksum, script);
+        }
         let wasm = package
             .module()
             .ok_or_else(|| AppError::Runtime("the app has no module".into()))?;
@@ -238,13 +273,81 @@ impl Runtime {
         if let Some(app) = self.cache.lock().ok().and_then(|c| c.get(checksum).cloned()) {
             return Ok(app);
         }
+        let module = self.compile(wasm)?;
+        Ok(self.keep(manifest, checksum, module, None))
+    }
+
+    /// Readies a JavaScript app: its script runs in the JavaScript runtime.
+    pub fn prepare_script(
+        &self,
+        manifest: &Manifest,
+        checksum: &str,
+        script: &[u8],
+    ) -> Result<Arc<LoadedApp>, AppError> {
+        if let Some(app) = self.cached(checksum) {
+            return Ok(app);
+        }
+        if script.len() > MAX_SCRIPT {
+            return Err(AppError::Module("the script is larger than 1 MB".into()));
+        }
+        let source = std::str::from_utf8(script)
+            .map_err(|_| AppError::Module("the script is not UTF-8 text".into()))?;
+        let module = self.js_runtime()?;
+        Ok(self.keep(manifest, checksum, module, Some(source.into())))
+    }
+
+    fn keep(
+        &self,
+        manifest: &Manifest,
+        checksum: &str,
+        module: Module,
+        script: Option<Arc<str>>,
+    ) -> Arc<LoadedApp> {
         let app = Arc::new(LoadedApp {
             manifest: manifest.clone(),
             checksum: checksum.to_string(),
-            module: self.compile(wasm)?,
+            module,
+            script,
         });
         if let Ok(mut c) = self.cache.lock() {
             c.insert(checksum.to_string(), app.clone());
+        }
+        app
+    }
+
+    /// The JavaScript runtime module (compiled once: a few seconds).
+    fn js_runtime(&self) -> Result<Module, AppError> {
+        if let Some(m) = self.js.get() {
+            return Ok(m.clone());
+        }
+        let module = self.compile(JS_RUNTIME)?;
+        Ok(self.js.get_or_init(|| module).clone())
+    }
+
+    /// Checks a JavaScript app beyond loading: its script runs and registers exactly the tools
+    /// its manifest declares. Its top-level code gets no host services. Other apps: [`Self::load`].
+    pub async fn verify(&self, package: &Package) -> Result<Arc<LoadedApp>, AppError> {
+        let app = self.load(package)?;
+        let Some(script) = &app.script else {
+            return Ok(app);
+        };
+        let input = json!({"check": true, "source": script.as_ref()});
+        let outcome = self.run(&app, Arc::new(NoServices), None, input).await;
+        let found = match outcome.result {
+            Ok(r) => serde_json::from_str::<Vec<String>>(&r.content)
+                .map_err(|_| AppError::Module("the script check answered in an unexpected format".into()))?,
+            Err(e) => return Err(AppError::Module(format!("the script does not run: {e}"))),
+        };
+        let declared: Vec<&str> = package.manifest.tools.iter().map(|t| t.name.as_str()).collect();
+        if let Some(missing) = declared.iter().find(|t| !found.iter().any(|f| f == *t)) {
+            return Err(AppError::Module(format!(
+                "the script does not register the tool {missing} (bragnan.tools({{ {missing}(args) {{ ... }} }}))"
+            )));
+        }
+        if let Some(extra) = found.iter().find(|f| !declared.contains(&f.as_str())) {
+            return Err(AppError::Module(format!(
+                "the script registers {extra}, which the manifest does not declare"
+            )));
         }
         Ok(app)
     }
@@ -298,6 +401,20 @@ impl Runtime {
         tool: &str,
         args: Value,
     ) -> CallOutcome {
+        let mut input = json!({"tool": tool, "args": args});
+        if let Some(script) = &app.script {
+            input["source"] = Value::String(script.to_string());
+        }
+        self.run(app, services, data, input).await
+    }
+
+    async fn run(
+        &self,
+        app: &LoadedApp,
+        services: Arc<dyn Services>,
+        data: Option<AppDb>,
+        input: Value,
+    ) -> CallOutcome {
         let limits = app.manifest.limits;
         let stdout = MemoryOutputPipe::new(STDIO_CAPACITY);
         let stderr = MemoryOutputPipe::new(STDIO_CAPACITY);
@@ -337,7 +454,7 @@ impl Runtime {
         store.set_epoch_deadline(u64::from(limits.timeout_ms) / EPOCH_TICK.as_millis() as u64 + 1);
         store.epoch_deadline_trap();
 
-        let input = json!({"tool": tool, "args": args}).to_string();
+        let input = input.to_string();
         let deadline = Duration::from_millis(u64::from(limits.timeout_ms) + 1000);
         let result = match tokio::time::timeout(deadline, self.invoke(&mut store, &app.module, input)).await {
             Ok(r) => r,
