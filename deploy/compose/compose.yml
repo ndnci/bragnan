@@ -90,6 +90,8 @@ x-server-env: &server-env
   # the assistant cannot run code without it.
   BRAGNAN_SANDBOX_URL: ${BRAGNAN_SANDBOX_URL:-}
   BRAGNAN_SANDBOX_TOKEN_FILE: ${BRAGNAN_SANDBOX_TOKEN_FILE:-}
+  # Initial state of the sandbox's features; administrators change them in Administration →
+  # Instance → Code sandbox (ADR-0045).
   # Also offer runs with internet access (the sandbox service's BRAGNAN_SANDBOX_EGRESS_* say where).
   BRAGNAN_SANDBOX_INTERNET: ${BRAGNAN_SANDBOX_INTERNET:-false}
   # Also offer the browser tools (ADR-0028); needs BRAGNAN_SANDBOX_INTERNET and the sandbox

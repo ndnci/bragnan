@@ -48,7 +48,8 @@ each tool call starts it again, in a new container, and stops it after the answe
   names are. **Variables** replaces them all: the program must start with the new values before
   they are kept. Arguments are shown in clear: put secrets in variables.
 - Variables the sandbox sets itself are refused (`PATH`, `HOME`, proxies, `LD_*`, …).
-- **Internet access** is offered only when `BRAGNAN_SANDBOX_INTERNET=true`; the program then goes
+- **Internet access** is offered only while internet access for programs is on (Administration →
+  Instance → Code sandbox); the program then goes
   out through the sandbox's egress proxy, to the destinations in `BRAGNAN_SANDBOX_EGRESS_ALLOW`
   only (docs/operations/sandbox.md, "Internet access"). Without it, the program has no network.
 - The program runs from the sandbox's runtime image, as `nobody`, with `/work` not executable.

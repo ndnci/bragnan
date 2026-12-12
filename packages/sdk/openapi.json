@@ -666,6 +666,79 @@
         }
       }
     },
+    "/api/v1/admin/sandbox": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getSandboxSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setSandboxFeatures",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxFeatures"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage": {
       "get": {
         "tags": [
@@ -23917,6 +23990,90 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "SandboxCapabilities": {
+        "type": "object",
+        "description": "What the sandbox's controller can do, as it says.",
+        "required": [
+          "isolation",
+          "network",
+          "browser",
+          "builds"
+        ],
+        "properties": {
+          "browser": {
+            "type": "boolean",
+            "description": "Browser sessions: the controller has the browser image."
+          },
+          "builds": {
+            "type": "boolean",
+            "description": "App builds: the controller has the build image."
+          },
+          "isolation": {
+            "type": "string",
+            "description": "`gvisor`, or `container` when gVisor was refused (ADR-0044)."
+          },
+          "network": {
+            "type": "boolean",
+            "description": "Runs can be given network: the controller allows some hosts."
+          }
+        }
+      },
+      "SandboxFeatures": {
+        "type": "object",
+        "description": "Which optional features of the code sandbox are on.",
+        "required": [
+          "internet",
+          "browser",
+          "app_builds"
+        ],
+        "properties": {
+          "app_builds": {
+            "type": "boolean",
+            "description": "The assistant writes, builds and installs apps."
+          },
+          "browser": {
+            "type": "boolean",
+            "description": "The browser tools. They reach pages through the same proxy, so they need `internet`."
+          },
+          "internet": {
+            "type": "boolean",
+            "description": "Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs)."
+          }
+        }
+      },
+      "SandboxSettings": {
+        "type": "object",
+        "description": "The code sandbox for administrators: whether it is set up, what its controller can do (absent\nwhen it does not answer) and which features are on.",
+        "required": [
+          "configured",
+          "features",
+          "chosen"
+        ],
+        "properties": {
+          "chosen": {
+            "type": "boolean",
+            "description": "An administrator chose them; until then the environment's values apply."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "The sandbox is set up (`BRAGNAN_SANDBOX_URL`)."
+          },
+          "controller": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxCapabilities"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "features": {
+            "$ref": "#/components/schemas/SandboxFeatures",
+            "description": "The features on now."
           }
         }
       },

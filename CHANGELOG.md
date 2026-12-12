@@ -13,6 +13,11 @@ its Conventional Commits.
   installer's update writes it for you when it cannot install gVisor.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
+- Administrators turn the sandbox's features on and off in **Administration → Instance → Code
+  sandbox**: internet access for programs, the browser and app writing, with what the sandbox can
+  offer beside each. Changes apply to the next requests, without a restart, and are audited.
+  `BRAGNAN_SANDBOX_INTERNET`, `_BROWSER` and `_APP_BUILDS` now only set the initial state
+  (ADR-0045).
 - A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.

@@ -94,7 +94,6 @@ fn session_of(state: &AppState, row: &BrowserSession) -> Result<SandboxSession, 
     state
         .sandbox
         .as_ref()
-        .filter(|c| c.browser())
         .and_then(|c| c.session(&row.session_id))
         .ok_or_else(no_browser)
 }
@@ -379,8 +378,9 @@ async fn settings_dto(state: &AppState, scope: Scope) -> Result<BrowserSettingsD
     let mut tx = state.db.scoped(scope).await?;
     let s = recording::settings(&mut tx).await?;
     let (kept, kept_bytes) = recording::kept(&mut tx).await?;
+    let on = super::sandbox::features_on(state, scope).await?;
     Ok(BrowserSettingsDto {
-        available: state.sandbox.as_ref().is_some_and(|c| c.browser()),
+        available: on.browser,
         recording: s.recording,
         retention_days: s.retention_days,
         kept,

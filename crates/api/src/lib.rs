@@ -274,6 +274,10 @@ pub fn router(state: AppState) -> Router {
             "/admin/agents/halt",
             axum::routing::put(routes::agent::set_instance_halted),
         )
+        .route(
+            "/admin/sandbox",
+            get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
+        )
         .route("/approvals", get(routes::agent::list_approvals))
         .route("/models/profiles", get(routes::billing::get_profiles))
         .route(

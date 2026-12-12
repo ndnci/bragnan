@@ -42,6 +42,7 @@ use crate::memory::{self, Embedders, Recall};
 use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::runs::{self, Outcome, Run, RunJob};
+use crate::sandbox_features as features;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
@@ -106,6 +107,13 @@ impl Handler for RunExecutor {
                 tenant_id: payload.tenant_id,
                 user_id: payload.user_id,
             };
+            // MCP programs reach the network only while internet access is on (ADR-0045).
+            let initial = tools.sandbox_initial();
+            let on = features::read(ctx.db(), scope, initial).await.map_err(retry)?;
+            let mcp = mcp.map(|a| crate::tools::mcp::McpAccess {
+                sandbox: a.sandbox.map(|c| c.with_internet(on.internet)),
+                ..a
+            });
             let tools = match &apps {
                 Some(host) => crate::tools::apps::registry_for(ctx.db(), scope, &tools, host).await,
                 None => tools,
@@ -550,6 +558,10 @@ pub async fn execute_with_files(
     if let Some(reason) = halted {
         return fail(db, scope, run.id, "agent_halted", reason).await;
     }
+    // The tools of sandbox features an administrator turned off are not offered (ADR-0045).
+    let initial = tools.sandbox_initial();
+    let on = features::read(db, scope, initial).await.map_err(retry)?;
+    let tools = &tools.without(&on.off_tools());
 
     let models = match resolve_provider(db, env, mode, scope, run.workspace_id).await? {
         Ok(m) => m,

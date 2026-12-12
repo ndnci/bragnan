@@ -168,9 +168,10 @@ fn draft_dto(d: &Draft) -> DraftDto {
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<DraftsDto>> {
     let scope = ctx.scope();
     let list = drafts::list(&state.db, scope).await?;
+    let on = super::sandbox::features_on(&state, scope).await?;
     Ok(Json(DraftsDto {
         drafts: list.iter().map(draft_dto).collect(),
-        builds: state.cfg.sandbox.as_ref().is_some_and(|s| s.app_builds),
+        builds: on.app_builds,
         registry: state.cfg.apps.registry.is_some(),
         publisher_key: drafts::publisher(&state.db, scope).await?,
     }))

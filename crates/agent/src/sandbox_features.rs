@@ -1,0 +1,177 @@
+//! The code sandbox's optional features (ADR-0045): programs with internet access, the browser and
+//! app building. An instance administrator turns them on or off in the interface; until they
+//! choose, the environment's initial values apply (`BRAGNAN_SANDBOX_INTERNET`, `_BROWSER`,
+//! `_APP_BUILDS`). A request is not offered the tools of a feature that is off.
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+
+use crate::tools::{app_drafts, browser, code};
+
+/// Which optional features of the code sandbox are on.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = SandboxFeatures)]
+pub struct Features {
+    /// Programs may reach the hosts the sandbox allows (`run_code_online`, MCP programs).
+    pub internet: bool,
+    /// The browser tools. They reach pages through the same proxy, so they need `internet`.
+    pub browser: bool,
+    /// The assistant writes, builds and installs apps.
+    pub app_builds: bool,
+}
+
+const BROWSER_TOOLS: [&str; 8] = [
+    browser::OPEN,
+    browser::READ,
+    browser::ACT,
+    browser::TABS,
+    browser::SCREENSHOT,
+    browser::DOWNLOADS,
+    browser::CLOSE,
+    browser::HANDOVER,
+];
+const APP_TOOLS: [&str; 6] = [
+    app_drafts::GUIDE,
+    app_drafts::WRITE,
+    app_drafts::READ,
+    app_drafts::BUILD,
+    app_drafts::INSTALL,
+    app_drafts::SUBMIT,
+];
+
+impl Features {
+    /// The environment's values, which apply until an administrator chooses.
+    pub fn from_config(cfg: &bragnan_core::config::Config) -> Self {
+        match &cfg.sandbox {
+            Some(s) => Self {
+                internet: s.internet,
+                browser: s.browser,
+                app_builds: s.app_builds,
+            },
+            None => Self::default(),
+        }
+    }
+
+    /// No internet, no browser: pages are reached through the sandbox's egress proxy.
+    fn consistent(self) -> Self {
+        Self {
+            browser: self.browser && self.internet,
+            ..self
+        }
+    }
+
+    /// The tools of the features that are off.
+    pub fn off_tools(self) -> Vec<&'static str> {
+        let mut off = Vec::new();
+        if !self.internet {
+            off.push(code::RUN_ONLINE);
+        }
+        if !self.browser {
+            off.extend(BROWSER_TOOLS);
+        }
+        if !self.app_builds {
+            off.extend(APP_TOOLS);
+        }
+        off
+    }
+}
+
+type Row = (Option<bool>, Option<bool>, Option<bool>);
+const READ: &str = "SELECT sandbox_internet, sandbox_browser, sandbox_app_builds FROM instance_settings";
+
+async fn load<'e, E>(e: E, initial: Features) -> Result<Features, Error>
+where
+    E: sqlx::Executor<'e, Database = sqlx::Postgres>,
+{
+    let row: Option<Row> = sqlx::query_as(READ).fetch_optional(e).await.map_err(db_err)?;
+    let (internet, browser, app_builds) = row.unwrap_or_default();
+    let f = Features {
+        internet: internet.unwrap_or(initial.internet),
+        browser: browser.unwrap_or(initial.browser),
+        app_builds: app_builds.unwrap_or(initial.app_builds),
+    };
+    Ok(f.consistent())
+}
+
+/// The features on now: the administrator's choice, else `initial`.
+pub async fn current(tx: &mut Tx, initial: Features) -> Result<Features, Error> {
+    load(&mut **tx, initial).await
+}
+
+/// [`current`] for the instance's own checks, which act for no one.
+pub async fn for_instance(pool: &sqlx::PgPool, initial: Features) -> Result<Features, Error> {
+    load(pool, initial).await
+}
+
+/// [`current`], in a transaction of its own.
+pub async fn read(db: &Db, scope: Scope, initial: Features) -> Result<Features, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let f = current(&mut tx, initial).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(f)
+}
+
+/// Whether an administrator has chosen (else the environment's values apply).
+pub async fn chosen(tx: &mut Tx) -> Result<bool, Error> {
+    let row: Option<Row> = sqlx::query_as(READ)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(row.is_some_and(|(i, b, a)| i.is_some() || b.is_some() || a.is_some()))
+}
+
+/// Turns features on or off, for the whole instance: instance administrators only (the database
+/// checks too). Audited.
+pub async fn set(tx: &mut Tx, scope: Scope, f: Features) -> Result<Features, Error> {
+    if f.browser && !f.internet {
+        return Err(Error::field("browser", "needs_internet"));
+    }
+    sqlx::query("SELECT set_sandbox_features($1, $2, $3)")
+        .bind(f.internet)
+        .bind(f.browser)
+        .bind(f.app_builds)
+        .execute(&mut **tx)
+        .await
+        .map_err(|e| match e.as_database_error().and_then(|d| d.code()) {
+            Some(code) if code == "42501" => {
+                Error::new(ErrorKind::Forbidden, "Only instance administrators can do this.")
+            }
+            _ => db_err(e),
+        })?;
+    let entry = AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some("instance"),
+        metadata: json!({ "internet": f.internet, "browser": f.browser, "app_builds": f.app_builds }),
+        ..AuditEntry::new("admin.sandbox.features", "success")
+    };
+    audit(tx, entry).await?;
+    Ok(f)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn features_that_are_off_take_their_tools_away() {
+        let all = Features {
+            internet: true,
+            browser: true,
+            app_builds: true,
+        };
+        assert!(all.off_tools().is_empty());
+        let off = Features::default().off_tools();
+        assert!(off.contains(&code::RUN_ONLINE) && off.contains(&browser::ACT));
+        assert!(off.contains(&app_drafts::BUILD) && !off.contains(&code::RUN));
+        // The browser needs internet access.
+        let browser_only = Features {
+            browser: true,
+            ..Features::default()
+        };
+        assert!(!browser_only.consistent().browser);
+    }
+}

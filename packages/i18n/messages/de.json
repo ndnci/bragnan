@@ -438,6 +438,31 @@
       "account": "Bereiche des Kontos",
       "settings": "Bereiche der Einstellungen",
       "admin": "Bereiche der Verwaltung"
+    },
+    "sandbox": {
+      "title": "Code-Sandbox",
+      "intro": "Hier führt der Assistent die Programme aus, die er schreibt, für alle auf dieser Instanz. Jede Funktion unten lässt sich jederzeit abschalten.",
+      "notConfigured": "Die Code-Sandbox ist auf diesem Server nicht eingerichtet.",
+      "notConfiguredHow": "Zum Einrichten führen Sie ./install.sh install --sandbox im Installationsordner auf dem Server aus.",
+      "gvisor": "Isoliert mit gVisor",
+      "container": "Ohne gVisor",
+      "unreachable": "Antwortet nicht",
+      "initial": "Dies sind die Anfangseinstellungen des Servers, bis Sie hier eine ändern.",
+      "internet": {
+        "label": "Internetzugang für Programme",
+        "hint": "Programme und MCP-Server dürfen die Websites erreichen, die die Sandbox erlaubt. Jede Nutzung fragt die Person zuerst, sofern sie es nicht erlaubt hat.",
+        "missing": "Die Sandbox erlaubt noch keine Website (BRAGNAN_SANDBOX_EGRESS_ALLOW auf dem Server)."
+      },
+      "browser": {
+        "label": "Browser",
+        "hint": "Der Assistent kann Webseiten öffnen, lesen und bedienen. Benötigt den Internetzugang für Programme.",
+        "missing": "Die Sandbox hat kein Browser-Image (BRAGNAN_SANDBOX_BROWSER_IMAGE auf dem Server)."
+      },
+      "app_builds": {
+        "label": "Apps schreiben",
+        "hint": "Der Assistent kann für die Personen, die darum bitten, Apps schreiben, bauen und installieren.",
+        "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server)."
+      }
     }
   },
   "guide": {
@@ -518,6 +543,7 @@
       "already_member": "Diese Person ist bereits Mitglied.",
       "last_owner": "Ein geteilter Bereich braucht mindestens einen Eigentümer.",
       "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm).",
+      "needs_internet": "Der Browser benötigt den Internetzugang für Programme.",
       "login_required": "Wähle gespeicherte Zugangsdaten.",
       "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon)."
     },
