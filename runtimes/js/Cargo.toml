@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # No default features: no Intl data, no extra runtime. Pinned: the engine is part of the sandbox.
-boa_engine = { version = "=0.21.1", default-features = false }
+boa_engine = { version = "=0.22.0", default-features = false }
 
 [profile.release]
 opt-level = "s"
