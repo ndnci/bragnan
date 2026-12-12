@@ -462,6 +462,18 @@
         "label": "Écriture d'apps",
         "hint": "L'assistant peut écrire, compiler et installer des apps pour les personnes qui le demandent.",
         "missing": "Le bac à sable n'a pas d'image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur)."
+      },
+      "sites": {
+        "title": "Sites accessibles aux programmes",
+        "help": "Les programmes, les serveurs MCP et le navigateur n'atteignent que les sites autorisés ici et par le bac à sable.",
+        "ceiling": "Le bac à sable autorise : {sites}. La liste ici ne peut que la restreindre.",
+        "all": "Tout ce que le bac à sable autorise",
+        "only": "Seulement ces sites",
+        "label": "Sites",
+        "format": "Un par ligne : un hôte (pypi.org), ses sous-domaines (*.github.com), ou hôte:port pour un service de votre réseau.",
+        "save": "Enregistrer les sites",
+        "invalid": "L'un d'eux n'est ni un hôte, ni *.domaine, ni hôte:port.",
+        "tooMany": "100 sites au plus."
       }
     }
   },

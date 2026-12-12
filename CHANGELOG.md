@@ -23,6 +23,9 @@ its Conventional Commits.
   offer beside each. Changes apply to the next requests, without a restart, and are audited.
   `BRAGNAN_SANDBOX_INTERNET`, `_BROWSER` and `_APP_BUILDS` now only set the initial state
   (ADR-0045).
+- The sites programs, MCP servers and the browser may reach are listed there too: everything the
+  sandbox allows, or only the sites you list. The list narrows what the sandbox's controller
+  allows (`BRAGNAN_SANDBOX_EGRESS_ALLOW`), never more.
 - A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.

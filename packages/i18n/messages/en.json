@@ -462,6 +462,18 @@
         "label": "App writing",
         "hint": "The assistant can write, build and install apps for the people who ask.",
         "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server)."
+      },
+      "sites": {
+        "title": "Sites programs may reach",
+        "help": "Programs, MCP servers and the browser reach only the sites allowed here and by the sandbox.",
+        "ceiling": "The sandbox allows: {sites}. The list here can only narrow it.",
+        "all": "Everything the sandbox allows",
+        "only": "Only these sites",
+        "label": "Sites",
+        "format": "One per line: a host (pypi.org), its subdomains (*.github.com), or host:port for a service on your network.",
+        "save": "Save sites",
+        "invalid": "One of these is not a host, *.domain or host:port.",
+        "tooMany": "At most 100 sites."
       }
     }
   },

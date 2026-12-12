@@ -86,6 +86,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
         command: vec!["sh".into()],
         env: Default::default(),
         network: true,
+        allow: None,
         browser: true,
     };
     assert_eq!(
@@ -98,6 +99,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             command: Vec::new(),
             env: Default::default(),
             network: true,
+            allow: None,
             browser: true,
         })
         .await
@@ -179,6 +181,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             command: Vec::new(),
             env: Default::default(),
             network: false,
+            allow: None,
             browser: true,
         })
         .await

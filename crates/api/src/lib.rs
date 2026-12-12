@@ -16,7 +16,7 @@ use axum::{
     extract::{Request, State},
     middleware::{self, Next},
     response::{IntoResponse, Response},
-    routing::{delete, get, post},
+    routing::{delete, get, post, put},
 };
 use http::{HeaderName, HeaderValue, header};
 use tower::ServiceBuilder;
@@ -285,6 +285,7 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route("/admin/sandbox/sites", put(routes::sandbox::set_sites))
         .route("/approvals", get(routes::agent::list_approvals))
         .route("/models/profiles", get(routes::billing::get_profiles))
         .route(

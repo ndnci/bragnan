@@ -462,6 +462,18 @@
         "label": "Scrittura di app",
         "hint": "L'assistente può scrivere, compilare e installare app per chi lo chiede.",
         "missing": "La sandbox non ha un'immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server)."
+      },
+      "sites": {
+        "title": "Siti raggiungibili dai programmi",
+        "help": "Programmi, server MCP e browser raggiungono solo i siti consentiti qui e dalla sandbox.",
+        "ceiling": "La sandbox consente: {sites}. L'elenco qui può solo restringerlo.",
+        "all": "Tutto ciò che la sandbox consente",
+        "only": "Solo questi siti",
+        "label": "Siti",
+        "format": "Uno per riga: un host (pypi.org), i suoi sottodomini (*.github.com) o host:porta per un servizio della tua rete.",
+        "save": "Salva i siti",
+        "invalid": "Uno di questi non è un host, *.dominio o host:porta.",
+        "tooMany": "Al massimo 100 siti."
       }
     }
   },

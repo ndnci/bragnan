@@ -739,6 +739,53 @@
         }
       }
     },
+    "/api/v1/admin/sandbox/sites": {
+      "put": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "setSandboxSites",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxSites"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage": {
       "get": {
         "tags": [
@@ -24234,7 +24281,8 @@
           "isolation",
           "network",
           "browser",
-          "builds"
+          "builds",
+          "sites"
         ],
         "properties": {
           "browser": {
@@ -24252,6 +24300,13 @@
           "network": {
             "type": "boolean",
             "description": "Runs can be given network: the controller allows some hosts."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The sites runs with network may reach, as the controller allows them\n(`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow."
           }
         }
       },
@@ -24308,6 +24363,32 @@
           "features": {
             "$ref": "#/components/schemas/SandboxFeatures",
             "description": "The features on now."
+          },
+          "sites": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The sites programs and the browser may reach, inside what the controller allows; `None`:\neverything the controller allows."
+          }
+        }
+      },
+      "SandboxSites": {
+        "type": "object",
+        "description": "The sites programs and the browser may reach (ADR-0045).",
+        "properties": {
+          "sites": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Host names, `*.domain`, `*`, or `host:port` for a service on the local network; at most\n100. `null`: everything the sandbox's controller allows."
           }
         }
       },
