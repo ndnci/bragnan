@@ -6,7 +6,7 @@ mod common;
 
 use bragnan_agent::runs::{self, Outcome, StartRun};
 use bragnan_agent::tools::browser::fill_value;
-use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
+use bragnan_agent::tools::{Effect, Registry, Risk, ToolCtx, ToolError};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Scope, sqlx};
 use bragnan_vault::broker::{self, Grant};
@@ -359,4 +359,78 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
         .unwrap();
     tx.commit().await.unwrap();
     assert!(matches!(fill_value(&item, "totp"), Err(ToolError::Invalid(_))));
+}
+
+/// A new login gets a password made on the server: the model only gets a handle for the browser,
+/// and running the call again saves nothing more (ADR-0042).
+#[tokio::test]
+async fn new_logins_get_a_server_made_password_the_model_never_sees() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let env = common::env();
+    let (run, _) = runs::start(
+        &db,
+        me,
+        StartRun {
+            text: "Sign me up on the shop".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let registry = Registry::builtin();
+    let create = registry.get("create_credential").expect("registered");
+    assert_eq!(create.def().effect, Effect::Write);
+    assert_eq!(create.def().risk, Risk::Sensitive);
+    let ctx = || ToolCtx {
+        db: db.clone(),
+        scope: me,
+        run_id: run.id,
+        step_id: Uuid::now_v7(),
+        idempotency_key: format!("{}:c1", run.id),
+        cancel: CancellationToken::new(),
+        embedder: None,
+        envelope: env.clone(),
+    };
+    let args = json!({ "site": "shop.test", "username": "ada@example.test" });
+    let out = create.call(ctx(), args.clone()).await.unwrap();
+    let handle = out
+        .content
+        .split_whitespace()
+        .find(|w| w.starts_with("vh_"))
+        .expect("a handle")
+        .to_owned();
+
+    let mut tx = db.scoped(me).await.unwrap();
+    let act = "browser_act";
+    let item = broker::resolve(&mut tx, &env, me, &handle, run.id, act, "shop.test")
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(item.field("username"), Some("ada@example.test"));
+    let password = item.field("password").expect("a password").to_owned();
+    assert_eq!(password.len(), 20);
+    assert!(!out.content.contains(&password));
+    assert!(!out.summary.contains(&password));
+
+    // The same call again (a retry) reuses the login it saved.
+    let again = create.call(ctx(), args).await.unwrap();
+    assert!(again.content.contains("vh_"));
+    let sql = "SELECT kind, tags, metadata FROM secrets WHERE owner_user_id = $1";
+    let saved: Vec<(String, Vec<String>, serde_json::Value)> = sqlx::query_as(sql)
+        .bind(me.user_id)
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(saved.len(), 1);
+    let (kind, tags, metadata) = &saved[0];
+    assert_eq!(kind, "login");
+    assert_eq!(tags, &["created-by-bragnan"]);
+    assert_eq!(metadata["url"], "https://shop.test/");
+
+    // It is then found for the browser like any saved login.
+    let find = registry.get("find_credentials").expect("registered");
+    let args = json!({ "site": "shop.test", "for": "browser" });
+    let found = find.call(ctx(), args).await.unwrap();
+    assert!(found.content.contains("vh_"), "{}", found.content);
 }
