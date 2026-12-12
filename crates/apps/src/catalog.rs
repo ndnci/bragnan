@@ -201,7 +201,7 @@ pub async fn add_package(
             },
         ));
     }
-    if pkg.manifest.module.is_some() {
+    if pkg.manifest.has_code() {
         runtime.load(&pkg)?;
     }
     let m = &pkg.manifest;

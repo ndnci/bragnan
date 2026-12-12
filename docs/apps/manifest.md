@@ -49,7 +49,8 @@ error rather than a silent no-op. Localized texts are objects keyed by language 
 | `icon`         | no              | SVG or PNG in the package.                                                               |
 | `permissions`  | no              | What the app may reach (below). Everything is off by default.                            |
 | `limits`       | no              | Per-call resources (below).                                                              |
-| `module`       | with tools      | The WebAssembly module.                                                                  |
+| `module`       | with tools      | The WebAssembly module, or:                                                              |
+| `script`       | with tools      | A JavaScript file instead of a module, at most 1 MB. See [JavaScript](javascript.md).    |
 | `tools`        | no              | Up to 32 tools (below).                                                                  |
 | `ui`           | no              | `entry`: an HTML page shown in a sandboxed frame. See [Interfaces](interfaces.md).        |
 | `migrations`   | no              | SQL files run once each, in order, against the app's database. Needs `storage`.         |

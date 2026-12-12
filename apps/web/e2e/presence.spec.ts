@@ -2082,9 +2082,13 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
   // A sensitive action asked from the chat: Allow / Deny buttons there.
   const bills = await newTask("Pay the bills");
   await control("message", { text: `Delete it [[tool:delete_task {"id":"${bills}"}]]` });
-  await expect.poll(lastText, { timeout: 30_000 }).toContain("Your assistant asks:");
-  const ask = (await sent()).at(-1)!;
-  expect(ask.body.text).toContain("Delete a task");
+  // The question, not the last message: a notification from an earlier test may arrive after it.
+  const asked = async () =>
+    (await sent()).filter((m) => m.body.text.startsWith("Your assistant asks:")).at(-1);
+  await expect
+    .poll(async () => (await asked())?.body.text ?? "", { timeout: 30_000 })
+    .toContain("Delete a task");
+  const ask = (await asked())!;
   const buttons = (ask.body.reply_markup as { inline_keyboard: { text: string; callback_data: string }[][] })
     .inline_keyboard[0]!;
   expect(buttons.map((b) => b.text)).toEqual(["Allow", "Deny"]);

@@ -61,6 +61,12 @@ its Conventional Commits.
 - To sign up on a site, the assistant saves a new login with a password made on your server,
   tagged `created-by-bragnan`, and fills it in the same way (ADR-0042).
 
+### Apps
+- Apps can be written in JavaScript: a manifest names a `script` instead of a WebAssembly
+  module, and the folder is the app, with no build. The server runs it in its own JavaScript
+  runtime, inside the same sandbox, limits and permissions as every app. The new example
+  `examples/apps/shopping` is one (ADR-0046).
+
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
   with GitHub's own beside it in case it does not answer. The release notes lead with it.
