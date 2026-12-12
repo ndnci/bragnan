@@ -1024,6 +1024,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/sign-ins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationSignIns"];
+        put?: never;
+        post: operations["addAutomationSignIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/sign-ins/{sign_in_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeAutomationSignIn"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/webhook-secret": {
         parameters: {
             query?: never;
@@ -4518,6 +4550,7 @@ export interface components {
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
+            code?: components["schemas"]["StepCode"] | null;
             /** Format: int64 */
             cost_micros: number;
             /** Format: date-time */
@@ -4984,6 +5017,21 @@ export interface components {
         };
         /** @enum {string} */
         AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
+        /** @description A saved login an automation may use on a site. */
+        AutomationSignIn: {
+            /** Format: uuid */
+            automation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description The saved login's name. */
+            name: string;
+            /** Format: uuid */
+            secret_id: string;
+            /** @description Where it may be used: this host and its subdomains. */
+            site: string;
+        };
         /** @enum {string} */
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
@@ -6543,6 +6591,16 @@ export interface components {
             /** @description The user's and their workspaces' ordered models per profile. */
             routes: components["schemas"]["RouteDto"][];
         };
+        /** @description A saved login the automation may use without asking, on one site (ADR-0043). */
+        NewAutomationSignIn: {
+            /**
+             * Format: uuid
+             * @description A saved login of the vault.
+             */
+            secret_id: string;
+            /** @description The host where it may be used: the login's own site or a subdomain of it. */
+            site: string;
+        };
         NewBudgetRequest: {
             /** Format: int32 */
             alert_percent?: number | null;
@@ -7561,6 +7619,14 @@ export interface components {
         SteerRequest: {
             /** @description Extra instruction for the running agent, read at its next step. */
             text: string;
+        };
+        /** @description The program a step ran, shown in Activity. Text the model wrote: vault values never reach it. */
+        StepCode: {
+            /** @description `python`, `node` or `bash`. */
+            language: string;
+            source: string;
+            /** @description The source was cut (64 KiB at most are kept). */
+            truncated: boolean;
         };
         /** @description A backend as administrators see it: never its credentials. */
         StorageBackend: {
@@ -10579,6 +10645,104 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AutomationRun"][];
                 };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationSignIns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationSignIn"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addAutomationSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAutomationSignIn"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationSignIn"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeAutomationSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                sign_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             404: {
                 headers: {

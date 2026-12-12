@@ -27,6 +27,7 @@ pub mod protocol;
 pub mod providers;
 pub mod routing;
 pub mod runs;
+pub mod sign_ins;
 pub mod skills;
 pub mod stats;
 pub mod steps;

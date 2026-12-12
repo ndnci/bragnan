@@ -517,7 +517,9 @@
       "incorrect": "This password is incorrect.",
       "already_member": "This person is already a member.",
       "last_owner": "A shared space needs at least one owner.",
-      "dev_vm_only": "Real models run only in the dev VM (make dev-vm)."
+      "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
+      "login_required": "Choose a saved login.",
+      "not_the_login_site": "Use the login's own site (or a subdomain of it)."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1240,6 +1242,19 @@
       "copyShort": "Copy",
       "copied": "Copied"
     },
+    "signIns": {
+      "title": "Sign-ins it may use",
+      "intro": "Saved logins this automation may fill in on their own site without asking you each time. Only you can give them, here; anything else it does still follows your permissions.",
+      "empty": "None: it asks you before signing in anywhere.",
+      "item": "{name} on {site}",
+      "remove": "Remove",
+      "removeNamed": "Remove {name} on {site}",
+      "noLogin": "Save a login with its site's address in the vault to let this automation use it.",
+      "login": "Saved login",
+      "loginPlaceholder": "Choose a login",
+      "site": "Site",
+      "add": "Allow"
+    },
     "history": {
       "title": "Run history",
       "empty": "No run yet.",
@@ -1669,6 +1684,12 @@
       "fit": "Fit the map",
       "minimap": "Overview",
       "nodeHelp": "Press Enter to see this step's details."
+    },
+    "code": {
+      "show": "Show the {language} code",
+      "truncated": "The code is too long to show in full.",
+      "makeApp": "Make it an app",
+      "request": "Make this program a lasting app I can run again from Apps. Keep what it does, and ask me what should change between runs."
     }
   },
   "vault": {

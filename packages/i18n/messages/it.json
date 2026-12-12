@@ -517,7 +517,9 @@
       "incorrect": "Questa password non è corretta.",
       "already_member": "Questa persona è già un membro.",
       "last_owner": "Uno spazio condiviso ha bisogno di almeno un proprietario.",
-      "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm)."
+      "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm).",
+      "login_required": "Scegli una credenziale salvata.",
+      "not_the_login_site": "Usa il sito della credenziale (o un suo sottodominio)."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1240,6 +1242,19 @@
       "copyShort": "Copia",
       "copied": "Copiato"
     },
+    "signIns": {
+      "title": "Accessi che può usare",
+      "intro": "Credenziali salvate che questa automazione può inserire sul loro sito senza chiederti ogni volta. Solo tu puoi concederle, qui; tutto il resto segue i tuoi permessi.",
+      "empty": "Nessuno: ti chiede prima di accedere ovunque.",
+      "item": "{name} su {site}",
+      "remove": "Rimuovi",
+      "removeNamed": "Rimuovi {name} su {site}",
+      "noLogin": "Salva nella cassaforte una credenziale con l’indirizzo del suo sito perché questa automazione possa usarla.",
+      "login": "Credenziale salvata",
+      "loginPlaceholder": "Scegli una credenziale",
+      "site": "Sito",
+      "add": "Consenti"
+    },
     "history": {
       "title": "Cronologia delle esecuzioni",
       "empty": "Ancora nessuna esecuzione.",
@@ -1669,6 +1684,12 @@
       "fit": "Adatta la mappa",
       "minimap": "Panoramica",
       "nodeHelp": "Premi Invio per vedere i dettagli di questo passo."
+    },
+    "code": {
+      "show": "Mostra il codice {language}",
+      "truncated": "Il codice è troppo lungo per essere mostrato per intero.",
+      "makeApp": "Trasformalo in un'app",
+      "request": "Trasforma questo programma in un'app duratura che posso rieseguire da App. Mantieni quello che fa e chiedimi cosa deve cambiare tra un'esecuzione e l'altra."
     }
   },
   "vault": {

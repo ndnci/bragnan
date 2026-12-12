@@ -14,12 +14,18 @@ its Conventional Commits.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
 
+<<<<<<< HEAD
 ### Assistant
 - One assistant, one name: it is Bragnan for everyone. Setup no longer asks you to name your
   agent, the interface says "Bragnan" where it said "your agent", and Settings → Agent is now
   Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
   requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
   longer takes `--agent-name` (ADR-0038).
+=======
+### Activity
+- A step that ran a program shows its code. **Make it an app** puts a request in the composer to
+  turn it into an app you keep and run again from Apps.
+>>>>>>> origin/main
 
 ### Security
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
@@ -27,6 +33,8 @@ its Conventional Commits.
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
 
 ### Vault
+- Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
+  own site and the automation fills it in without asking you each time (ADR-0043).
 - The assistant signs in on web pages with your saved logins: the browser fills in the
   username, the password and the current two-step code from the vault, on that login's own site
   only. The model never sees them (ADR-0041).

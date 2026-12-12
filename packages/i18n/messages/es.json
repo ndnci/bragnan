@@ -517,7 +517,9 @@
       "incorrect": "Esta contraseña es incorrecta.",
       "already_member": "Esta persona ya es miembro.",
       "last_owner": "Un espacio compartido necesita al menos un propietario.",
-      "dev_vm_only": "Los modelos reales solo se ejecutan en la VM de desarrollo (make dev-vm)."
+      "dev_vm_only": "Los modelos reales solo se ejecutan en la VM de desarrollo (make dev-vm).",
+      "login_required": "Elige una credencial guardada.",
+      "not_the_login_site": "Usa el sitio propio de la credencial (o un subdominio)."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -1240,6 +1242,19 @@
       "copyShort": "Copiar",
       "copied": "Copiado"
     },
+    "signIns": {
+      "title": "Inicios de sesión que puede usar",
+      "intro": "Credenciales guardadas que esta automatización puede rellenar en su propio sitio sin preguntarte cada vez. Solo tú puedes darlas, aquí; todo lo demás sigue tus permisos.",
+      "empty": "Ninguno: te pregunta antes de iniciar sesión en cualquier sitio.",
+      "item": "{name} en {site}",
+      "remove": "Quitar",
+      "removeNamed": "Quitar {name} en {site}",
+      "noLogin": "Guarda en la bóveda una credencial con la dirección de su sitio para que esta automatización pueda usarla.",
+      "login": "Credencial guardada",
+      "loginPlaceholder": "Elegir una credencial",
+      "site": "Sitio",
+      "add": "Permitir"
+    },
     "history": {
       "title": "Historial de ejecuciones",
       "empty": "Aún no hay ejecuciones.",
@@ -1669,6 +1684,12 @@
       "fit": "Ajustar el mapa",
       "minimap": "Vista general",
       "nodeHelp": "Pulsa Intro para ver los detalles de este paso."
+    },
+    "code": {
+      "show": "Ver el código {language}",
+      "truncated": "El código es demasiado largo para mostrarlo entero.",
+      "makeApp": "Convertirlo en una app",
+      "request": "Convierte este programa en una app duradera que pueda volver a ejecutar desde Apps. Conserva lo que hace y pregúntame qué debe cambiar entre ejecuciones."
     }
   },
   "vault": {

@@ -166,6 +166,11 @@ pub trait Tool: Send + Sync {
         Box::pin(async { Ok(None) })
     }
 
+    /// The program this call runs, shown with its step in Activity. Default: none.
+    fn shown_code(&self, _args: &Value) -> Option<crate::steps::StepCode> {
+        None
+    }
+
     /// Whether what the tool returns comes from outside the person's control (a web page, an
     /// email, another service's answer). Once a request has read such content, its outgoing
     /// actions ask the person first, whatever their rules say (ADR-0039). Default: no.
