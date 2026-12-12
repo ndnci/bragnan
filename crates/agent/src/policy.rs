@@ -5,6 +5,9 @@
 //! - A user rule for the tool wins: `deny` blocks, `ask` always asks, `allow` runs without asking
 //!   (except `critical` tools, which ask every time whatever the rules say).
 //! - Without a rule: `low` risk runs, `sensitive` and `critical` ask.
+//! - Once the request has read outside content (a web page, an email, another service's answer,
+//!   an attached file), an outgoing (`external`) call asks even when a rule or the risk would let
+//!   it run, unless it stays on a site the request already opened (ADR-0039).
 //!
 //! Rules are written only by the user, through the API (Settings → Permissions) or by answering an
 //! approval with "remember". No tool can write them (see `tools::Registry::register`).
@@ -15,6 +18,7 @@ use bragnan_db::{Scope, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use time::OffsetDateTime;
+use uuid::Uuid;
 
 use crate::events;
 use crate::protocol::EventType;
@@ -100,6 +104,25 @@ async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
     .await
     .map_err(db_err)?;
     Ok(row.as_deref().and_then(Rule::parse))
+}
+
+/// Whether the request rooted at `root` (a run, with its helpers) has taken in outside content
+/// (ADR-0039): a finished call of one of `tools`, or files attached to the message it answers.
+pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (
+                    SELECT 1 FROM run_steps s JOIN runs r ON r.id = s.run_id
+                     WHERE (r.id = $1 OR r.parent_run_id = $1) AND s.kind = 'tool'
+                       AND s.status IN ('succeeded', 'failed') AND s.tool = ANY ($2))
+             OR EXISTS (
+                    SELECT 1 FROM runs r JOIN message_attachments a ON a.message_id = r.input_message_id
+                     WHERE r.id = $1)",
+    )
+    .bind(root)
+    .bind(tools)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Decides whether `def` may run now for the scoped user.

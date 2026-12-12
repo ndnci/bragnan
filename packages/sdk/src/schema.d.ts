@@ -4801,6 +4801,12 @@ export interface components {
             expires_at: string;
             /** Format: uuid */
             id: string;
+            /**
+             * @description `outside_content` when asked because the request had read outside content (a web page, an
+             *     email, another service's answer) before this outgoing action, though the person's rules
+             *     would have let it run; absent when the tool's own rule asked.
+             */
+            reason?: string | null;
             /** @description `once`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */

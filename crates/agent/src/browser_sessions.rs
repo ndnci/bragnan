@@ -47,6 +47,10 @@ pub struct BrowserSession {
     control: String,
     pub control_until: Option<OffsetDateTime>,
     pub created_at: OffsetDateTime,
+    /// The sites the request opened with `browser_open` (ADR-0039).
+    pub opened_hosts: Vec<String>,
+    /// The site of the page the browser is on, as of the agent's last command.
+    pub current_host: Option<String>,
 }
 
 impl BrowserSession {
@@ -59,7 +63,7 @@ impl BrowserSession {
     }
 }
 
-const COLUMNS: &str = "run_id, session_id, control, control_until, created_at";
+const COLUMNS: &str = "run_id, session_id, control, control_until, created_at, opened_hosts, current_host";
 
 pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Error> {
     sqlx::query_as::<_, BrowserSession>(sqlx::AssertSqlSafe(format!(
@@ -110,6 +114,24 @@ pub async fn touch(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    Ok(())
+}
+
+/// Notes the site of the page the browser is on; `opened` also counts it among the sites the
+/// request opened (ADR-0039).
+pub async fn visited(tx: &mut Tx, run_id: Uuid, host: &str, opened: bool) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE browser_sessions SET current_host = $2,
+             opened_hosts = CASE WHEN $3 AND NOT ($2 = ANY (opened_hosts))
+                                 THEN array_append(opened_hosts, $2) ELSE opened_hosts END
+         WHERE run_id = $1",
+    )
+    .bind(run_id)
+    .bind(host)
+    .bind(opened)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     Ok(())
 }
 
@@ -218,6 +240,8 @@ mod tests {
             control: "person".into(),
             control_until: Some(now + time::Duration::minutes(1)),
             created_at: now,
+            opened_hosts: Vec::new(),
+            current_host: None,
         };
         assert_eq!(s.control(now), Control::Person);
         s.control_until = Some(now - time::Duration::seconds(1));
