@@ -18,6 +18,14 @@ because that content could try to steer it; the approval says so. An administrat
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+## Settings from the chat
+
+Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
+its value and where it is, and changes it when you ask (name, language, theme, time zone, voice,
+notification channels, quiet hours, daily digest, browser recording). The answer says how to undo.
+Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
+where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
+
 ## Memory
 
 The agent keeps memories in **contexts**, each with where it came from. Search them, correct
