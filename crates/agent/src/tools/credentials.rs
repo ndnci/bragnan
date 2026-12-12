@@ -249,6 +249,10 @@ impl Tool for CallApi {
         &CALL
     }
 
+    fn outside_content(&self) -> bool {
+        true
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let method = match str_arg(&args, "method").unwrap_or("GET") {

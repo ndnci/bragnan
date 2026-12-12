@@ -566,6 +566,7 @@
       "day": "Durante 24 horas",
       "always": "Siempre",
       "everyTime": "Las acciones críticas preguntan cada vez.",
+      "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "approve": "Permitir",
       "deny": "Rechazar",
       "handover": {

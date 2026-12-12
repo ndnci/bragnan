@@ -154,9 +154,7 @@ impl Shared {
             .find(|t| t["index"].as_u64() == current)
             .and_then(|t| t["url"].as_str())
             .unwrap_or_default();
-        let host = url::Url::parse(url)
-            .ok()
-            .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
+        let host = site(url)
             .ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
         let handle = secret["handle"].as_str().unwrap_or_default();
         let env = &ctx.envelope;
@@ -167,6 +165,18 @@ impl Shared {
         tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
         let value = fill_value(&item, secret["field"].as_str().unwrap_or_default())?;
         Ok((value, host))
+    }
+
+    /// Remembers the site the page is on, and with `opened` that the request opened it.
+    async fn visited(&self, ctx: &ToolCtx, url: Option<&str>, opened: bool) {
+        let Some(h) = url.and_then(site) else {
+            return;
+        };
+        if let Ok(mut tx) = ctx.db.scoped(ctx.scope).await
+            && sessions::visited(&mut tx, ctx.run_id, &h, opened).await.is_ok()
+        {
+            let _ = tx.commit().await;
+        }
     }
 
     /// Forgets a browser that is gone.
@@ -330,6 +340,13 @@ fn host(url: &str) -> String {
         .ok()
         .and_then(|u| u.host_str().map(str::to_owned))
         .unwrap_or_else(|| "a page".into())
+}
+
+/// The site of an address, as compared by the outside-content rule (ADR-0039).
+fn site(url: &str) -> Option<String> {
+    url::Url::parse(url)
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
 }
 
 fn place(r: &Value) -> String {
@@ -663,6 +680,32 @@ impl Tool for BrowserTool {
         }
     }
 
+    /// Pages, tab titles and downloaded file names come from the web.
+    fn outside_content(&self) -> bool {
+        matches!(
+            self.kind,
+            Kind::Open | Kind::Read | Kind::Act | Kind::Tabs | Kind::Downloads
+        )
+    }
+
+    /// Opening a site the request already opened, or acting on a page of one, stays there.
+    fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async move {
+            let Ok(mut tx) = ctx.db.scoped(ctx.scope).await else {
+                return false;
+            };
+            let Ok(Some(row)) = sessions::get(&mut tx, ctx.run_id).await else {
+                return false;
+            };
+            let here = match self.kind {
+                Kind::Open => args["url"].as_str().and_then(site),
+                Kind::Act => row.current_host.clone(),
+                _ => None,
+            };
+            here.is_some_and(|h| row.opened_hosts.contains(&h))
+        })
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let s = &self.shared;
@@ -673,7 +716,10 @@ impl Tool for BrowserTool {
             };
             match self.kind {
                 Kind::Open => {
+                    let asked = args["url"].as_str().map(str::to_owned);
                     let r = s.call(&ctx, "open", args).await?;
+                    s.visited(&ctx, asked.as_deref(), true).await;
+                    s.visited(&ctx, r["url"].as_str(), true).await;
                     let status = r["status"]
                         .as_u64()
                         .map(|c| format!(", HTTP {c}"))
@@ -723,15 +769,16 @@ impl Tool for BrowserTool {
                                 ));
                             }
                             let field = secret["field"].as_str().unwrap_or_default().to_owned();
-                            let (value, site) = s.secret(&ctx, secret).await?;
+                            let (value, page) = s.secret(&ctx, secret).await?;
                             let mut filled = args.clone();
                             filled["value"] = json!(value.as_str());
                             let (method, mut params, _) = act(&filled)?;
-                            params["host"] = json!(site);
+                            params["host"] = json!(page);
                             (method, params, format!("Filled in the saved {field}"))
                         }
                     };
                     let r = s.call(&ctx, method, params).await?;
+                    s.visited(&ctx, r["url"].as_str(), false).await;
                     Ok(ToolOutput {
                         content: format!("{said}. Now on {}. Read the page to see the result.", place(&r)),
                         summary: format!("{said} on {}.", host(r["url"].as_str().unwrap_or_default())),
@@ -741,6 +788,7 @@ impl Tool for BrowserTool {
                 Kind::Tabs => {
                     if let Some(index) = args.get("index") {
                         let r = s.call(&ctx, "tab", json!({ "index": index })).await?;
+                        s.visited(&ctx, r["url"].as_str(), false).await;
                         return Ok(ToolOutput {
                             content: format!("Now on tab {index}: {}.", place(&r)),
                             summary: "Switched tabs.".into(),
