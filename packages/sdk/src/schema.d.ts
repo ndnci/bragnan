@@ -8301,6 +8301,11 @@ export interface components {
             managed: boolean;
             name: string;
             owner_name?: string | null;
+            /**
+             * @description Saved by the assistant for a sign-up it did not confirm (ADR-0042): saving the item keeps
+             *     it, deleting it removes it.
+             */
+            pending: boolean;
             /** Format: date-time */
             rotate_after?: string | null;
             /** @description `rotate_after` is past or within 14 days. */

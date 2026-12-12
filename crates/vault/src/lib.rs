@@ -11,6 +11,7 @@
 //! [`zeroize::Zeroizing`] buffers and must never reach logs, events, prompts, URLs or embeddings.
 
 pub mod broker;
+pub mod created;
 pub mod crypto;
 pub mod generate;
 pub mod items;

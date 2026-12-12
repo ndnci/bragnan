@@ -1748,7 +1748,8 @@
       "expired": "Expired",
       "rotate": "Rotate",
       "shared": "Shared",
-      "sharedWithMe": "Shared with you"
+      "sharedWithMe": "Shared with you",
+      "pending": "Not confirmed"
     },
     "fields": {
       "name": "Name",
@@ -1789,6 +1790,8 @@
     "delete": "Delete",
     "confirmDelete": "Delete “{name}”? It cannot be recovered.",
     "expired": "This item has expired: it can no longer be used. Edit it to set new values and a new date.",
+    "pending": "Bragnan saved this login for a sign-up it did not confirm. Keep it if the account exists; otherwise delete it.",
+    "keep": "Keep",
     "rotate": "Time to change it: rotation is due by {date}.",
     "managedHelp": "This secret belongs to a model provider or a connection. Manage it there; it is never shown here.",
     "contents": "Contents",
