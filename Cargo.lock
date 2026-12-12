@@ -475,6 +475,7 @@ dependencies = [
  "bragnan-core",
  "bragnan-db",
  "bragnan-files",
+ "bragnan-identity",
  "bragnan-mail",
  "bragnan-mcp",
  "bragnan-memory",

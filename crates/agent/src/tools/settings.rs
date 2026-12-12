@@ -1,0 +1,141 @@
+//! Settings from the chat (ADR-0040): `find_settings` says which settings exist, their current
+//! values and where they are in Settings; `change_setting` changes a comfort setting through the
+//! same functions as the Settings screens. Settings that guard the account or the permissions are
+//! found but never changed here (see [`crate::settings_catalog`]).
+
+use std::sync::{Arc, LazyLock};
+use std::time::Duration;
+
+use bragnan_core::error::ErrorKind;
+use bragnan_providers::BoxFuture;
+use serde_json::{Value, json};
+
+use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::settings_catalog::{self as catalog, Kind, Setting};
+
+pub const FIND_SETTINGS: &str = "find_settings";
+pub const CHANGE_SETTING: &str = "change_setting";
+
+pub fn all() -> Vec<Arc<dyn Tool>> {
+    vec![Arc::new(FindSettings), Arc::new(ChangeSetting)]
+}
+
+struct FindSettings;
+
+static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: FIND_SETTINGS,
+    title: "Find settings",
+    description: "Lists the person's settings and preferences (appearance, language, time zone, voice, \
+                  notifications, quiet hours, browser recording, permissions, sign-in...): what each \
+                  does, its current value and where it is in Settings. Use it when they ask whether an \
+                  option exists or want something changed. Search with English words.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "query": { "type": "string", "maxLength": 200, "description": "English words, e.g. dark theme" }
+        },
+        "additionalProperties": false
+    }),
+    effect: Effect::Read,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(10),
+    internal: false,
+    core: false,
+});
+
+fn describe(s: &Setting, now: Option<&Value>) -> String {
+    let (id, about, section) = (s.id, s.about, s.section);
+    let accepts = match s.kind {
+        Kind::Text { max } => format!("text up to {max} characters"),
+        Kind::Choice { values } => values.join(", "),
+        Kind::Toggle => "on or off".into(),
+        Kind::Number { min, max, .. } => format!("{min} to {max}"),
+        Kind::TimeZone => "an IANA time zone such as Europe/Paris".into(),
+        Kind::Hours => "HH:MM-HH:MM, or off".into(),
+        Kind::ScreenOnly => {
+            return format!("- {id}: {about} Changed only by the person, in Settings ({section}).");
+        }
+    };
+    let now = now.map_or_else(|| "unknown".to_owned(), Value::to_string);
+    format!("- {id}: {about} Now: {now}. Accepts: {accepts}. In Settings ({section}).")
+}
+
+impl Tool for FindSettings {
+    fn def(&self) -> &ToolDef {
+        &FIND
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let query = args["query"].as_str().unwrap_or_default();
+            let found = catalog::find(query);
+            let now = catalog::snapshot(&ctx.db, ctx.scope).await?;
+            let lines: Vec<String> = found
+                .iter()
+                .map(|s| describe(s, now.value(s.id).as_ref()))
+                .collect();
+            let subject = match found.as_slice() {
+                [only] => Subject::new("settings", only.section),
+                _ => None,
+            };
+            let list = lines.join("\n");
+            Ok(ToolOutput {
+                content: format!("Settings (change_setting changes those that accept a value):\n{list}"),
+                summary: format!("Looked up {} settings.", found.len()),
+                subject,
+            })
+        })
+    }
+}
+
+struct ChangeSetting;
+
+static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: CHANGE_SETTING,
+    title: "Change a setting",
+    description: "Changes one of the person's settings found with find_settings (appearance, language, \
+                  time zone, name, voice, notifications, quiet hours, browser recording), when they ask \
+                  for it. Settings that guard the account or the permissions cannot be changed here: \
+                  tell the person where they are instead.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "id": { "type": "string", "maxLength": 64, "description": "The setting's id from find_settings" },
+            "value": { "type": ["string", "number", "boolean"], "description": "The new value" }
+        },
+        "required": ["id", "value"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(10),
+    internal: false,
+    core: false,
+});
+
+impl Tool for ChangeSetting {
+    fn def(&self) -> &ToolDef {
+        &CHANGE
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let id = args["id"].as_str().unwrap_or_default();
+            let changed = catalog::change(&ctx.db, ctx.scope, id, &args["value"])
+                .await
+                .map_err(|e| match e.kind {
+                    ErrorKind::Validation => ToolError::Invalid(e.message),
+                    _ => ToolError::Failed(e.message),
+                })?;
+            let (before, after) = (changed.before, changed.after);
+            Ok(ToolOutput {
+                content: format!(
+                    "Changed {id} from {before} to {after}. To undo, set it back to {before}. The \
+                     app shows the change once it reloads its settings."
+                ),
+                summary: format!("Changed the setting {id}."),
+                subject: Subject::new("settings", changed.setting.section),
+            })
+        })
+    }
+}

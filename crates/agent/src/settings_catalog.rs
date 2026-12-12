@@ -1,0 +1,453 @@
+//! The settings catalog (ADR-0040): the settings a person can ask about in the chat, where each
+//! one is in Settings and, for comfort settings, how to read and change it. The `find_settings`
+//! and `change_setting` tools use it. Changes go through the same functions as the Settings
+//! screens, with the same checks.
+//!
+//! Settings that guard the account or other people are listed so Bragnan can say where they are,
+//! but never change from the chat ([`Kind::ScreenOnly`]): tool permissions and the kill switch,
+//! sign-in (password, two-step sign-in, passkeys, sessions, API tokens), model providers and
+//! their keys, spending limits, connected accounts and everything an administrator sets. What the
+//! model writes never widens what it may do (ADR-0009).
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{Db, Scope, db_err};
+use bragnan_identity::profile::{self, ProfileUpdate};
+use bragnan_identity::validate;
+use serde::Serialize;
+use serde_json::{Value, json};
+
+use crate::browser_recording::{self, Recording};
+use crate::voice;
+
+/// What a setting holds, and how the chat may change it.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Kind {
+    /// Free text, from 1 to `max` characters.
+    Text { max: usize },
+    /// One of `values`.
+    Choice { values: &'static [&'static str] },
+    /// On or off.
+    Toggle,
+    /// A number from `min` to `max`; whole numbers only with `whole`.
+    Number { min: f64, max: f64, whole: bool },
+    /// An IANA time zone, such as `Europe/Paris`.
+    TimeZone,
+    /// A daily span `HH:MM-HH:MM` in the person's time zone, or `off`.
+    Hours,
+    /// Changed in Settings by the person, never from the chat.
+    ScreenOnly,
+}
+
+#[derive(Debug, Clone, Copy, Serialize)]
+pub struct Setting {
+    pub id: &'static str,
+    /// The Settings section that shows it (`settings` subject, `settingsTabs` in the web app).
+    pub section: &'static str,
+    /// Path of its label in the web app's messages.
+    pub label: &'static str,
+    /// What it does, in English, for the model.
+    pub about: &'static str,
+    pub kind: Kind,
+}
+
+const fn setting(
+    id: &'static str,
+    section: &'static str,
+    label: &'static str,
+    about: &'static str,
+    kind: Kind,
+) -> Setting {
+    Setting {
+        id,
+        section,
+        label,
+        about,
+        kind,
+    }
+}
+
+const TOGGLE: Kind = Kind::Toggle;
+const SCREEN: Kind = Kind::ScreenOnly;
+
+#[rustfmt::skip]
+pub const CATALOG: &[Setting] = &[
+    // Profile.
+    setting("display_name", "general", "settings.displayName", "The name Bragnan calls the person by.", Kind::Text { max: 120 }),
+    setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
+    setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
+    setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
+    // Voice.
+    setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
+    setting("voice.conversation", "voice", "voice.conversation", "After an answer is read aloud, listen again (needs read_aloud).", TOGGLE),
+    setting("voice.rate", "voice", "voice.rate", "Speaking rate of the voice.", Kind::Number { min: 0.5, max: 2.0, whole: false }),
+    // Notifications.
+    setting("notifications.push", "notifications", "notificationSettings.channels.push", "Push notifications on the person's browsers and phones.", TOGGLE),
+    setting("notifications.email", "notifications", "notificationSettings.channels.email", "Notifications by email.", TOGGLE),
+    setting("notifications.chat", "notifications", "notificationSettings.channels.chat", "Notifications in linked Telegram and WhatsApp chats.", TOGGLE),
+    setting("notifications.quiet_hours", "notifications", "notificationSettings.quiet.title", "Hours when nothing interrupts the person.", Kind::Hours),
+    setting("notifications.quiet_urgent", "notifications", "notificationSettings.quiet.urgent", "Urgent notifications still arrive during quiet hours.", TOGGLE),
+    setting("notifications.digest", "notifications", "notificationSettings.digest.enable", "One email a day instead of one per notification.", TOGGLE),
+    setting("notifications.digest_hour", "notifications", "notificationSettings.digest.hour", "Local hour of the daily digest email.", Kind::Number { min: 0.0, max: 23.0, whole: true }),
+    // Browser.
+    setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
+    setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
+    // In Settings only.
+    setting("permissions", "permissions", "settings.tabs.permissions", "What Bragnan may do on its own, ask first or never do.", SCREEN),
+    setting("kill_switch", "permissions", "settings.permissions.killTitle", "Stop Bragnan at once.", SCREEN),
+    setting("two_step_sign_in", "security", "security.title", "A code after the password at sign-in.", SCREEN),
+    setting("passkeys", "security", "passkeys.title", "Sign in with a fingerprint, face or device PIN.", SCREEN),
+    setting("api_tokens", "security", "apiTokens.title", "Tokens that let a program use Bragnan as the person.", SCREEN),
+    setting("sessions", "sessions", "settings.tabs.sessions", "Signed-in devices and phones.", SCREEN),
+    setting("models", "models", "settings.tabs.models", "Model providers, their keys, and which model answers.", SCREEN),
+    setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
+    setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
+    setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
+    setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
+    setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
+    setting("people", "people", "settings.tabs.people", "People the person shares workspaces with.", SCREEN),
+];
+
+pub fn get(id: &str) -> Option<&'static Setting> {
+    CATALOG.iter().find(|s| s.id == id)
+}
+
+/// Settings matching `query` (words of the id or description), best first; all of them when
+/// nothing matches, the catalog being short.
+pub fn find(query: &str) -> Vec<&'static Setting> {
+    let words: Vec<String> = query
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.len() > 2)
+        .map(str::to_lowercase)
+        .collect();
+    // A word of the setting's id counts more than a word of its description.
+    let score = |s: &Setting| {
+        let id = s.id.replace(['.', '_'], " ");
+        let about = s.about.to_lowercase();
+        let mut n = 0;
+        for w in &words {
+            n += 2 * usize::from(id.contains(w.as_str())) + usize::from(about.contains(w.as_str()));
+        }
+        n
+    };
+    let mut found: Vec<(usize, &'static Setting)> = CATALOG
+        .iter()
+        .map(|s| (score(s), s))
+        .filter(|(n, _)| *n > 0)
+        .collect();
+    if found.is_empty() {
+        return CATALOG.iter().collect();
+    }
+    found.sort_by_key(|a| std::cmp::Reverse(a.0));
+    found.into_iter().map(|(_, s)| s).collect()
+}
+
+/// The person's current values of the comfort settings.
+pub struct Snapshot {
+    me: profile::Me,
+    voice: voice::Settings,
+    notify: bragnan_notify::settings::Settings,
+    browser: browser_recording::Settings,
+}
+
+pub async fn snapshot(db: &Db, scope: Scope) -> Result<Snapshot, Error> {
+    let me = profile::me(db, scope).await?;
+    let mut tx = db.scoped(scope).await?;
+    let voice = voice::settings(&mut tx).await?;
+    let notify = bragnan_notify::settings::get(&mut tx).await?;
+    let browser = browser_recording::settings(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Snapshot {
+        me,
+        voice,
+        notify,
+        browser,
+    })
+}
+
+fn hhmm(minutes: i16) -> String {
+    format!("{:02}:{:02}", minutes / 60, minutes % 60)
+}
+
+impl Snapshot {
+    /// The current value of setting `id`; `None` for settings changed in Settings only.
+    pub fn value(&self, id: &str) -> Option<Value> {
+        let u = &self.me.user;
+        let n = &self.notify;
+        Some(match id {
+            "display_name" => json!(u.display_name),
+            "language" => json!(u.locale),
+            "theme" => json!(u.theme),
+            "timezone" => json!(u.timezone),
+            "voice.read_aloud" => json!(self.voice.speak_replies),
+            "voice.conversation" => json!(self.voice.conversation),
+            "voice.rate" => json!(self.voice.rate),
+            "notifications.push" => json!(n.push_enabled),
+            "notifications.email" => json!(n.email_enabled),
+            "notifications.chat" => json!(n.chat_enabled),
+            "notifications.quiet_hours" => match (n.quiet_start, n.quiet_end) {
+                (Some(start), Some(end)) => json!(format!("{}-{}", hhmm(start), hhmm(end))),
+                _ => json!("off"),
+            },
+            "notifications.quiet_urgent" => json!(n.quiet_allow_urgent),
+            "notifications.digest" => json!(n.digest_enabled),
+            "notifications.digest_hour" => json!(n.digest_hour),
+            "browser.recording" => json!(match self.browser.recording {
+                Recording::Off => "off",
+                Recording::Captures => "captures",
+            }),
+            "browser.retention_days" => json!(self.browser.retention_days),
+            _ => return None,
+        })
+    }
+}
+
+fn invalid(message: String) -> Error {
+    Error::new(ErrorKind::Validation, message)
+}
+
+fn toggle(v: &Value) -> Option<bool> {
+    match v {
+        Value::Bool(b) => Some(*b),
+        Value::String(s) => match s.trim().to_lowercase().as_str() {
+            "on" | "true" | "yes" => Some(true),
+            "off" | "false" | "no" => Some(false),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+fn minutes(text: &str) -> Option<i16> {
+    let (h, m) = text.trim().split_once(':')?;
+    let (h, m): (i16, i16) = (h.parse().ok()?, m.parse().ok()?);
+    if (0..24).contains(&h) && (0..60).contains(&m) {
+        Some(h * 60 + m)
+    } else {
+        None
+    }
+}
+
+/// Checks `value` against the setting's kind and gives it in its stored form.
+pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
+    let id = s.id;
+    let text = value.as_str().map(str::trim);
+    let bad = || invalid(format!("“{value}” is not a valid value for {id}."));
+    match s.kind {
+        Kind::ScreenOnly => Err(Error::new(
+            ErrorKind::Forbidden,
+            format!("{id} is changed by the person in Settings, never from the chat."),
+        )),
+        Kind::Text { max } => {
+            let t = text.ok_or_else(bad)?;
+            if t.is_empty() || t.chars().count() > max || t.chars().any(char::is_control) {
+                return Err(bad());
+            }
+            Ok(json!(t))
+        }
+        Kind::Choice { values } => {
+            let t = text.map(str::to_lowercase).ok_or_else(bad)?;
+            if values.contains(&t.as_str()) {
+                Ok(json!(t))
+            } else {
+                Err(invalid(format!("{id} is one of: {}.", values.join(", "))))
+            }
+        }
+        Kind::Toggle => toggle(value).map(Value::Bool).ok_or_else(bad),
+        Kind::Number { min, max, whole } => {
+            let n = value
+                .as_f64()
+                .or_else(|| text.and_then(|t| t.parse::<f64>().ok()))
+                .ok_or_else(bad)?;
+            if !(min..=max).contains(&n) || (whole && n.fract() != 0.0) {
+                return Err(invalid(format!("{id} goes from {min} to {max}.")));
+            }
+            Ok(if whole { json!(n as i64) } else { json!(n) })
+        }
+        Kind::TimeZone => {
+            let t = text.ok_or_else(bad)?;
+            validate::timezone(t).map(Value::String).map_err(|_| bad())
+        }
+        Kind::Hours => {
+            let t = text.ok_or_else(bad)?;
+            if t.eq_ignore_ascii_case("off") {
+                return Ok(json!("off"));
+            }
+            let (from, to) = t.split_once('-').ok_or_else(bad)?;
+            match (minutes(from), minutes(to)) {
+                (Some(a), Some(b)) if a != b => Ok(json!(format!("{}-{}", hhmm(a), hhmm(b)))),
+                _ => Err(bad()),
+            }
+        }
+    }
+}
+
+/// A change made: the value before and after.
+pub struct Changed {
+    pub setting: &'static Setting,
+    pub before: Value,
+    pub after: Value,
+}
+
+/// Changes setting `id` for the person, through the same functions as the Settings screens.
+pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Changed, Error> {
+    let Some(setting) = get(id) else {
+        return Err(invalid(format!("There is no setting “{id}”.")));
+    };
+    let new = parse(setting, value)?;
+    let before = snapshot(db, scope).await?;
+    let old = before.value(id).unwrap_or(Value::Null);
+    let text = new.as_str().unwrap_or_default().to_owned();
+    let on = new.as_bool().unwrap_or_default();
+    let number = new.as_f64().unwrap_or_default();
+    match id {
+        "display_name" | "language" | "theme" | "timezone" => {
+            let mut u = ProfileUpdate::default();
+            match id {
+                "display_name" => u.display_name = Some(text),
+                "language" => u.locale = Some(text),
+                "theme" => u.theme = Some(text),
+                _ => u.timezone = Some(text),
+            }
+            profile::update(db, scope, u).await?;
+        }
+        "voice.read_aloud" | "voice.conversation" | "voice.rate" => {
+            let mut s = before.voice;
+            match id {
+                "voice.read_aloud" => {
+                    s.speak_replies = on;
+                    // Listening again needs answers read aloud.
+                    s.conversation = s.conversation && on;
+                }
+                "voice.conversation" => {
+                    s.conversation = on;
+                    s.speak_replies = s.speak_replies || on;
+                }
+                _ => s.rate = number as f32,
+            }
+            let mut tx = db.scoped(scope).await?;
+            voice::set(&mut tx, scope, s).await?;
+            tx.commit().await.map_err(db_err)?;
+        }
+        "browser.recording" | "browser.retention_days" => {
+            let mut s = before.browser;
+            if id == "browser.recording" {
+                s.recording = if text == "captures" {
+                    Recording::Captures
+                } else {
+                    Recording::Off
+                };
+            } else {
+                s.retention_days = number as i32;
+            }
+            let mut tx = db.scoped(scope).await?;
+            browser_recording::set(&mut tx, scope, s).await?;
+            tx.commit().await.map_err(db_err)?;
+        }
+        _ => {
+            let mut s = before.notify;
+            match id {
+                "notifications.push" => s.push_enabled = on,
+                "notifications.email" => s.email_enabled = on,
+                "notifications.chat" => s.chat_enabled = on,
+                "notifications.quiet_urgent" => s.quiet_allow_urgent = on,
+                "notifications.digest" => s.digest_enabled = on,
+                "notifications.digest_hour" => s.digest_hour = number as i16,
+                _ => {
+                    let span = text.split_once('-').map(|(a, b)| (minutes(a), minutes(b)));
+                    (s.quiet_start, s.quiet_end) = match span {
+                        Some((Some(a), Some(b))) => (Some(a), Some(b)),
+                        _ => (None, None),
+                    };
+                }
+            }
+            let mut tx = db.scoped(scope).await?;
+            bragnan_notify::settings::put(&mut tx, &s).await?;
+            tx.commit().await.map_err(db_err)?;
+        }
+    }
+    let after = snapshot(db, scope).await?.value(id).unwrap_or(Value::Null);
+    Ok(Changed {
+        setting,
+        before: old,
+        after,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+
+    #[test]
+    fn ids_are_unique_and_values_are_checked() {
+        let mut ids: Vec<&str> = CATALOG.iter().map(|s| s.id).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), CATALOG.len());
+        let p = |id: &str, v: Value| parse(get(id).unwrap(), &v);
+        assert_eq!(p("theme", json!("Dark")).unwrap(), json!("dark"));
+        assert!(p("theme", json!("purple")).is_err());
+        assert_eq!(p("voice.read_aloud", json!("on")).unwrap(), json!(true));
+        assert_eq!(p("voice.rate", json!("1.5")).unwrap(), json!(1.5));
+        assert!(p("voice.rate", json!(3)).is_err());
+        assert_eq!(p("notifications.digest_hour", json!(8)).unwrap(), json!(8));
+        assert!(p("notifications.digest_hour", json!(8.5)).is_err());
+        assert_eq!(
+            p("notifications.quiet_hours", json!("22:00-7:30")).unwrap(),
+            json!("22:00-07:30")
+        );
+        assert!(p("notifications.quiet_hours", json!("25:00-07:00")).is_err());
+        assert!(p("timezone", json!("Europe/Paris")).is_ok());
+    }
+
+    /// Words of what guards the account and the permissions.
+    const GUARDED: [&str; 10] = [
+        "permission",
+        "policy",
+        "approval",
+        "grant",
+        "halt",
+        "kill",
+        "token",
+        "password",
+        "passkey",
+        "security",
+    ];
+
+    #[test]
+    fn security_settings_never_change_from_the_chat() {
+        let screen_only = CATALOG.iter().filter(|s| s.kind == Kind::ScreenOnly);
+        for s in screen_only {
+            let e = parse(s, &json!("off")).unwrap_err();
+            assert_eq!(e.kind, ErrorKind::Forbidden, "{}", s.id);
+        }
+        for s in CATALOG {
+            let guarded = GUARDED.iter().any(|w| s.id.contains(w) || s.section.contains(w));
+            assert!(!guarded || s.kind == Kind::ScreenOnly, "{}", s.id);
+        }
+    }
+
+    #[test]
+    fn finding_matches_words_or_lists_everything() {
+        assert_eq!(find("quiet hours")[0].id, "notifications.quiet_hours");
+        assert_eq!(find("dark theme")[0].id, "theme");
+        assert_eq!(find("giraffe").len(), CATALOG.len());
+    }
+
+    /// The catalog and the web app agree: every section exists there and every label is a message.
+    #[test]
+    fn sections_and_labels_exist_in_the_web_app() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let tabs = read("apps/web/src/lib/settingsTabs.ts");
+        let en = read("packages/i18n/messages/en.json");
+        let en: Value = serde_json::from_str(&en).unwrap();
+        for s in CATALOG {
+            let section = format!("id: \"{}\"", s.section);
+            assert!(tabs.contains(&section), "{section}");
+            let found = s.label.split('.').try_fold(&en, |v, k| v.get(k));
+            assert!(found.is_some_and(Value::is_string), "label {}", s.label);
+        }
+    }
+}
