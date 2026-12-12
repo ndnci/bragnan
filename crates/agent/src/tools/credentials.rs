@@ -52,7 +52,8 @@ fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
         .filter(|s| !s.is_empty())
 }
 
-fn host_of(site: &str) -> Option<String> {
+/// The lowercase host of a site given as a host or an address.
+pub(crate) fn host_of(site: &str) -> Option<String> {
     let site = site.trim();
     let url = bragnan_net::Url::parse(site)
         .or_else(|_| bragnan_net::Url::parse(&format!("https://{site}")))
