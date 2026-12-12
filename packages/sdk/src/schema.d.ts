@@ -4460,7 +4460,6 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptInvitation: {
-            agent_name: string;
             display_name: string;
             locale: string;
             password: string;
@@ -4599,7 +4598,6 @@ export interface components {
             halted: boolean;
             /** Format: uuid */
             id: string;
-            name: string;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -5071,8 +5069,6 @@ export interface components {
             signer?: string | null;
         };
         BootstrapRequest: {
-            /** @description The name the user gives to their personal agent. */
-            agent_name: string;
             display_name: string;
             email: string;
             locale?: string;
@@ -7951,7 +7947,6 @@ export interface components {
             valid_to?: string | null;
         };
         UpdateMeRequest: {
-            agent_name?: string | null;
             display_name?: string | null;
             locale?: string | null;
             onboarding_done?: boolean | null;

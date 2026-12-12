@@ -101,7 +101,7 @@ async fn stats_totals_rollup_budgets_roles_and_exports() {
         public(
             "/api/v1/setup/bootstrap",
             json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                    "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" }),
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;
@@ -129,7 +129,7 @@ async fn stats_totals_rollup_budgets_roles_and_exports() {
         public(
             "/api/v1/invitations/accept",
             json!({ "token": token, "display_name": "=Bob", "password": "another long passphrase",
-                    "agent_name": "Max", "locale": "en", "timezone": "UTC" }),
+                    "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;
@@ -277,7 +277,7 @@ async fn stats_totals_rollup_budgets_roles_and_exports() {
     assert_eq!(year["days"].as_array().unwrap().len(), 365);
     assert!(year["detail_from"].is_null());
     assert_eq!(year["by_provider"][0]["label"], "Main");
-    assert_eq!(year["by_agent"][0]["label"], "Nova");
+    assert_eq!(year["by_agent"][0]["label"], "Ada");
     let month = stats("/api/v1/stats?days=30".into(), ada.clone()).await;
     assert_eq!(month["totals"]["calls"], 3);
 

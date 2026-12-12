@@ -18,6 +18,16 @@ its Conventional Commits.
   installer's update writes it for you when it cannot install gVisor.
 - `install.sh install --sandbox` installs gVisor and turns the sandbox on; a first install with a
   terminal asks. `--no-gvisor` and `--no-sandbox` say no.
+- A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
+  and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
+  these libraries may be there.
+
+### Assistant
+- One assistant, one name: it is Bragnan for everyone. Setup no longer asks you to name your
+  agent, the interface says "Bragnan" where it said "your agent", and Settings → Agent is now
+  Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
+  requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
+  longer takes `--agent-name` (ADR-0038).
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to
@@ -28,12 +38,20 @@ its Conventional Commits.
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
   steps that stay on a site the request opened do not. The approval says why (ADR-0039).
 
+### Assistant
+- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
+  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
+  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
+  spending limits stay on screen only (ADR-0040).
+
 ### Vault
 - Automations can sign in while you sleep: on an automation's screen, allow a saved login on its
   own site and the automation fills it in without asking you each time (ADR-0043).
 - The assistant signs in on web pages with your saved logins: the browser fills in the
   username, the password and the current two-step code from the vault, on that login's own site
   only. The model never sees them (ADR-0041).
+- To sign up on a site, the assistant saves a new login with a password made on your server,
+  tagged `created-by-bragnan`, and fills it in the same way (ADR-0042).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,

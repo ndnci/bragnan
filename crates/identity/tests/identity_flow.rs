@@ -18,7 +18,6 @@ fn input(token: &str) -> BootstrapInput {
         email: "Admin@Example.test".into(),
         password: PW.into(),
         display_name: "Ada".into(),
-        agent_name: "Nova".into(),
         locale: "fr".into(),
         timezone: "Europe/Paris".into(),
     }
@@ -64,7 +63,7 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
     let me = profile::me(&db, ctx.scope()).await.expect("me");
     assert_eq!(me.user.email, "admin@example.test");
     assert_eq!(me.user.locale, "fr");
-    assert_eq!(me.agent.as_ref().map(|a| a.name.as_str()), Some("Nova"));
+    assert!(me.agent.is_some());
     assert_eq!(me.workspaces.len(), 1);
     assert_eq!(me.workspaces[0].kind, "personal");
     assert_eq!(me.workspaces[0].role, "owner");
@@ -73,7 +72,6 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
         &db,
         ctx.scope(),
         ProfileUpdate {
-            agent_name: Some("Orion".into()),
             theme: Some("dark".into()),
             onboarding_done: Some(true),
             ..Default::default()
@@ -81,7 +79,6 @@ async fn bootstrap_is_one_time_and_creates_personal_space() {
     )
     .await
     .expect("update");
-    assert_eq!(me.agent.map(|a| a.name), Some("Orion".into()));
     assert_eq!(me.user.theme, "dark");
     assert!(me.user.onboarding_done);
     assert!(
@@ -201,7 +198,6 @@ fn first_admin(password: &str) -> bootstrap::FirstAdmin {
         email: "Owner@Example.test".into(),
         password: password.into(),
         display_name: "Grace".into(),
-        agent_name: "Nova".into(),
         locale: "en".into(),
         timezone: "UTC".into(),
     }

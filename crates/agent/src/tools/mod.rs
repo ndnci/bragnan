@@ -20,6 +20,7 @@ pub mod credentials;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
+pub mod settings;
 pub mod skills;
 pub mod tasks;
 
@@ -315,6 +316,7 @@ impl Registry {
             .chain(automations::all())
             .chain(credentials::all())
             .chain(skills::all())
+            .chain(settings::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -387,6 +389,7 @@ mod tests {
                 + automations::all().len()
                 + credentials::all().len()
                 + skills::all().len()
+                + settings::all().len()
         );
     }
 

@@ -33,7 +33,6 @@ export default function SetupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
-  const [agentName, setAgentName] = useState("Bragnan");
   const [locale, setLocale] = useState(currentLocale);
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
@@ -66,7 +65,6 @@ export default function SetupPage() {
             email,
             password,
             display_name: displayName,
-            agent_name: agentName,
             locale,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
           },
@@ -130,14 +128,6 @@ export default function SetupPage() {
           error={errs.password}
           required
           autoComplete="new-password"
-        />
-        <TextInput
-          label={t("setup.agentName")}
-          description={t("setup.agentNameHelp")}
-          value={agentName}
-          onChange={(e) => setAgentName(e.currentTarget.value)}
-          error={errs.agent_name}
-          required
         />
         <Select
           label={t("setup.language")}
