@@ -38,7 +38,6 @@ pub struct UserDto {
 #[derive(Serialize, ToSchema)]
 pub struct AgentDto {
     pub id: Uuid,
-    pub name: String,
     /// The user's kill switch is on (Settings → Permissions).
     pub halted: bool,
 }
@@ -69,7 +68,6 @@ impl From<Me> for MeDto {
             },
             agent: m.agent.map(|a| AgentDto {
                 id: a.id,
-                name: a.name,
                 halted: false,
             }),
             workspaces: m
@@ -115,7 +113,6 @@ pub struct UpdateMeRequest {
     pub locale: Option<String>,
     pub theme: Option<String>,
     pub timezone: Option<String>,
-    pub agent_name: Option<String>,
     pub onboarding_done: Option<bool>,
 }
 
@@ -134,7 +131,6 @@ pub async fn update_me(
             locale: req.locale,
             theme: req.theme,
             timezone: req.timezone,
-            agent_name: req.agent_name,
             onboarding_done: req.onboarding_done,
         },
     )

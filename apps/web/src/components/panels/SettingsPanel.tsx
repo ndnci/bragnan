@@ -231,79 +231,40 @@ function Agent() {
   if (!me) return <PanelSkeleton />;
   return (
     <div className="flex flex-col gap-4">
-      <AgentForm key={me.agent?.name ?? ""} initialName={me.agent?.name ?? ""} />
+      <Guide />
       <BrowserSettings />
     </div>
   );
 }
 
-function AgentForm({ initialName }: { initialName: string }) {
+/** Replays the guide or opens the onboarding; not from inside the onboarding, where this is a step. */
+function Guide() {
   const t = useTranslations();
-  const update = useUpdateMe();
   const setGuideStep = useUi((s) => s.setGuideStep);
   const closePanel = useUi((s) => s.closePanel);
   const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
   const onboarding = useUi((s) => s.onboardingOpen);
-  const [name, setName] = useState(initialName);
-  const errs = fieldErrors(update.error, t);
+  if (onboarding) return null;
   return (
-    <section className="max-w-md rounded-2xl border border-line bg-bg p-4">
-      <TextInput
-        label={t("settings.agentName")}
-        value={name}
-        onChange={(e) => setName(e.currentTarget.value)}
-        error={errs.agent_name}
-        mb="sm"
-      />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          loading={update.isPending}
-          onClick={() =>
-            update.mutate(
-              { agent_name: name },
-              {
-                onSuccess: () =>
-                  notifications.show({
-                    message: t("common.saved"),
-                    color: "accent",
-                    closeButtonProps: { "aria-label": t("common.close") },
-                  }),
-                onError: (e) =>
-                  notifications.show({
-                    message: errorMessage(e, t),
-                    color: "red",
-                    closeButtonProps: { "aria-label": t("common.close") },
-                  }),
-              },
-            )
-          }
-        >
-          {t("common.save")}
-        </Button>
-        {/* Not from inside the assistant itself, where this section is a step. */}
-        {!onboarding && (
-          <Button
-            variant="default"
-            onClick={() => {
-              closePanel();
-              setGuideStep(0);
-            }}
-          >
-            {t("settings.replayGuide")}
-          </Button>
-        )}
-        {!onboarding && (
-          <Button
-            variant="default"
-            onClick={() => {
-              closePanel();
-              setOnboardingOpen(true);
-            }}
-          >
-            {t("onboarding.open")}
-          </Button>
-        )}
-      </div>
+    <section className="flex max-w-md flex-wrap gap-2 rounded-2xl border border-line bg-bg p-4">
+      <Button
+        variant="default"
+        onClick={() => {
+          closePanel();
+          setGuideStep(0);
+        }}
+      >
+        {t("settings.replayGuide")}
+      </Button>
+      <Button
+        variant="default"
+        onClick={() => {
+          closePanel();
+          setOnboardingOpen(true);
+        }}
+      >
+        {t("onboarding.open")}
+      </Button>
     </section>
   );
 }

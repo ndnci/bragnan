@@ -30,7 +30,6 @@ pub struct UserProfile {
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct AgentInfo {
     pub id: Uuid,
-    pub name: String,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -52,11 +51,10 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
-    let agent =
-        sqlx::query_as::<_, AgentInfo>("SELECT id, name FROM agents WHERE owner_user_id = app_user()")
-            .fetch_optional(&mut *tx)
-            .await
-            .map_err(db_err)?;
+    let agent = sqlx::query_as::<_, AgentInfo>("SELECT id FROM agents WHERE owner_user_id = app_user()")
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?;
     let workspaces = sqlx::query_as::<_, WorkspaceInfo>(
         "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role
          FROM workspaces w JOIN memberships m ON m.workspace_id = w.id AND m.user_id = app_user()
@@ -79,7 +77,6 @@ pub struct ProfileUpdate {
     pub locale: Option<String>,
     pub theme: Option<String>,
     pub timezone: Option<String>,
-    pub agent_name: Option<String>,
     pub onboarding_done: Option<bool>,
 }
 
@@ -92,7 +89,6 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     let locale = u.locale.as_deref().map(validate::locale).transpose()?;
     let theme = u.theme.as_deref().map(validate::theme).transpose()?;
     let timezone = u.timezone.as_deref().map(validate::timezone).transpose()?;
-    let agent_name = u.agent_name.as_deref().map(validate::agent_name).transpose()?;
 
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
@@ -111,13 +107,6 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
-    if let Some(name) = agent_name {
-        sqlx::query("UPDATE agents SET name = $1, updated_at = now() WHERE owner_user_id = app_user()")
-            .bind(name)
-            .execute(&mut *tx)
-            .await
-            .map_err(db_err)?;
-    }
     tx.commit().await.map_err(db_err)?;
     me(db, scope).await
 }

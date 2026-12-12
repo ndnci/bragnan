@@ -103,7 +103,7 @@ async fn instance() -> Instance {
         public(
             "/api/v1/setup/bootstrap",
             json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                    "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" }),
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;
@@ -131,7 +131,7 @@ async fn instance() -> Instance {
         public(
             "/api/v1/invitations/accept",
             json!({ "token": token, "display_name": "Bob", "password": "another long passphrase",
-                    "agent_name": "Max", "locale": "en", "timezone": "UTC" }),
+                    "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;

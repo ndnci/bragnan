@@ -14542,14 +14542,10 @@
           "token",
           "display_name",
           "password",
-          "agent_name",
           "locale",
           "timezone"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string"
-          },
           "display_name": {
             "type": "string"
           },
@@ -14930,7 +14926,6 @@
         "type": "object",
         "required": [
           "id",
-          "name",
           "halted"
         ],
         "properties": {
@@ -14941,9 +14936,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "name": {
-            "type": "string"
           }
         }
       },
@@ -16486,14 +16478,9 @@
           "token",
           "email",
           "password",
-          "display_name",
-          "agent_name"
+          "display_name"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string",
-            "description": "The name the user gives to their personal agent."
-          },
           "display_name": {
             "type": "string"
           },
@@ -25660,12 +25647,6 @@
       "UpdateMeRequest": {
         "type": "object",
         "properties": {
-          "agent_name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
           "display_name": {
             "type": [
               "string",

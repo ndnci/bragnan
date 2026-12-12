@@ -13,7 +13,6 @@ type Mode = "simple" | "advanced";
 /** Steps are settings sections: whatever is chosen here stays editable in Settings. */
 const STEPS: { id: string; advanced?: boolean; admin?: boolean }[] = [
   { id: "general" },
-  { id: "agent" },
   { id: "models" },
   { id: "voice", advanced: true },
   { id: "memory", advanced: true, admin: true },

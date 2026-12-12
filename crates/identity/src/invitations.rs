@@ -373,7 +373,6 @@ pub struct NewAccount {
     pub token: String,
     pub display_name: String,
     pub password: String,
-    pub agent_name: String,
     pub locale: String,
     pub timezone: String,
 }
@@ -387,7 +386,6 @@ pub async fn accept_new(
     meta: &SessionMeta,
 ) -> Result<IssuedSession, Error> {
     let display_name = validate::display_name(&input.display_name)?;
-    let agent_name = validate::agent_name(&input.agent_name)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
     let mut tx = db.system().begin().await.map_err(db_err)?;
@@ -426,7 +424,6 @@ pub async fn accept_new(
         user,
         bragnan_core::ids::new_id(),
         bragnan_core::ids::new_id(),
-        &agent_name,
     )
     .await?;
     join(&mut tx, tenant, workspace_id, user, &role).await?;

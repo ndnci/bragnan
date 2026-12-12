@@ -15,6 +15,7 @@ use bragnan_channels::{Channel, Clients, Inbound};
 use bragnan_core::config::{Mode, TelegramConfig, WhatsAppConfig};
 use bragnan_core::redact::Secret;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_tasks::{Actor, Fields, NewTask};
 use serde_json::{Value, json};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
@@ -150,10 +151,29 @@ async fn status(db: &Db, scope: Scope, run: Uuid) -> String {
     runs::get(&mut tx, run).await.unwrap().status
 }
 
-async fn agent_name(db: &Db, scope: Scope) -> String {
+/// A task to delete: `delete_task` is the reference sensitive write.
+async fn task(db: &Db, scope: Scope, title: &str) -> Uuid {
     let mut tx = db.scoped(scope).await.unwrap();
-    sqlx::query_scalar("SELECT name FROM agents LIMIT 1")
-        .fetch_one(&mut *tx)
+    let t = bragnan_tasks::create(
+        &mut tx,
+        Actor::user(scope.user_id),
+        NewTask {
+            workspace_id: None,
+            title: title.into(),
+            fields: Fields::default(),
+            proposed: false,
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    t.id
+}
+
+async fn exists(db: &Db, task: Uuid) -> bool {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM tasks WHERE id = $1)")
+        .bind(task)
+        .fetch_one(db.system())
         .await
         .unwrap()
 }
@@ -219,6 +239,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     drop(tx);
 
     // A message starts a run, with "typing…" shown.
+    let rent = task(&db, ada, "Pay the rent").await;
     chat::handle(
         &db,
         &cl,
@@ -226,7 +247,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
         text(
             5,
             "777",
-            r#"Call yourself Orion [[tool:rename_agent {"name":"Orion"}]]"#,
+            &format!(r#"Delete it [[tool:delete_task {{"id":"{rent}"}}]]"#),
         ),
     )
     .await
@@ -249,7 +270,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
     assert_eq!(chat::relay(&db, &cl).await.unwrap(), 0);
     let ask = sent(&calls, "sendMessage").pop().unwrap();
-    assert!(ask["text"].as_str().unwrap().contains("Orion"));
+    assert!(ask["text"].as_str().unwrap().contains("Delete a task"));
     let row = &ask["reply_markup"]["inline_keyboard"][0];
     assert_eq!(
         (row[0]["text"].as_str(), row[1]["text"].as_str()),
@@ -311,7 +332,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     assert_eq!(status(&db, ada, run).await, "queued");
     run_once(&db, ada, run).await;
     assert_eq!(status(&db, ada, run).await, "succeeded");
-    assert_eq!(agent_name(&db, ada).await, "Orion");
+    assert!(!exists(&db, rent).await);
 
     // The answer goes back to the chat, once.
     let before = sent(&calls, "sendMessage").len();
@@ -327,6 +348,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
     let id = links::list(&mut tx).await.unwrap()[0].id;
     links::set_approvals(&mut tx, id, false).await.unwrap();
     tx.commit().await.unwrap();
+    let plants = task(&db, ada, "Water the plants").await;
     chat::handle(
         &db,
         &cl,
@@ -334,7 +356,7 @@ async fn telegram_link_talk_and_approve_from_the_chat() {
         text(
             9,
             "777",
-            r#"Call yourself Vega [[tool:rename_agent {"name":"Vega"}]]"#,
+            &format!(r#"Delete it [[tool:delete_task {{"id":"{plants}"}}]]"#),
         ),
     )
     .await

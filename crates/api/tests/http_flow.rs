@@ -90,7 +90,7 @@ async fn full_web_and_mobile_flow() {
     };
     let body = json!({
         "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
-        "display_name": "Ada", "agent_name": "Nova", "locale": "de", "timezone": "Europe/Berlin"
+        "display_name": "Ada", "locale": "de", "timezone": "Europe/Berlin"
     });
     let (s, h, b) = call(
         &app,
@@ -100,7 +100,7 @@ async fn full_web_and_mobile_flow() {
     )
     .await;
     assert_eq!(s, StatusCode::CREATED, "{b}");
-    assert_eq!(b["agent"]["name"], "Nova");
+    assert!(b["agent"]["id"].is_string() && b["agent"].get("name").is_none());
     assert_eq!(b["user"]["locale"], "de");
     let (session, csrf) = cookies(&h);
     assert!(session.starts_with("bgs_") && !csrf.is_empty());
@@ -130,7 +130,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["workspaces"][0]["kind"], "personal");
 
     // Unsafe method with cookie auth but without CSRF header is rejected.
-    let patch = json!({"agent_name": "Orion"});
+    let patch = json!({"theme": "dark"});
     let (s, _, b) = call(
         &app,
         json_req("PATCH", "/api/v1/me", patch.clone())
@@ -152,7 +152,7 @@ async fn full_web_and_mobile_flow() {
     )
     .await;
     assert_eq!(s, StatusCode::OK);
-    assert_eq!(b["agent"]["name"], "Orion");
+    assert_eq!(b["user"]["theme"], "dark");
 
     // Validation errors are structured.
     let bad = json!({"locale": "pt"});
@@ -294,7 +294,7 @@ async fn signed_in(app: &Router, db: &bragnan_db::Db) -> (String, String) {
     };
     let body = json!({
         "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
-        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC"
+        "display_name": "Ada", "locale": "en", "timezone": "UTC"
     });
     let (s, h, _) = call(
         app,
@@ -721,8 +721,8 @@ async fn permissions_kill_switches_and_run_controls() {
     let (s, _, b) = call(&app, send("GET", "/api/v1/tools".into(), None)).await;
     assert_eq!(s, StatusCode::OK, "{b}");
     assert_eq!(tool(&b, "get_current_time")["effective"], "allow");
-    assert_eq!(tool(&b, "rename_agent")["effective"], "ask");
-    assert_eq!(tool(&b, "rename_agent")["risk"], "sensitive");
+    assert_eq!(tool(&b, "delete_task")["effective"], "ask");
+    assert_eq!(tool(&b, "delete_task")["risk"], "sensitive");
     assert!(tool(&b, "update_plan").is_null());
     assert_eq!(b["halted"], false);
 
@@ -731,14 +731,14 @@ async fn permissions_kill_switches_and_run_controls() {
         &app,
         send(
             "PUT",
-            "/api/v1/tools/rename_agent/policy".into(),
+            "/api/v1/tools/delete_task/policy".into(),
             Some(json!({"decision": "allow"})),
         ),
     )
     .await;
     assert_eq!(s, StatusCode::OK, "{b}");
-    assert_eq!(tool(&b, "rename_agent")["effective"], "allow");
-    assert_eq!(tool(&b, "rename_agent")["rule_origin"], "user");
+    assert_eq!(tool(&b, "delete_task")["effective"], "allow");
+    assert_eq!(tool(&b, "delete_task")["rule_origin"], "user");
     let (_, _, b) = call(
         &app,
         send(
@@ -751,11 +751,11 @@ async fn permissions_kill_switches_and_run_controls() {
     assert_eq!(tool(&b, "get_current_time")["effective"], "deny");
     let (_, _, b) = call(
         &app,
-        send("DELETE", "/api/v1/tools/rename_agent/policy".into(), None),
+        send("DELETE", "/api/v1/tools/delete_task/policy".into(), None),
     )
     .await;
-    assert_eq!(tool(&b, "rename_agent")["effective"], "ask");
-    assert!(tool(&b, "rename_agent")["rule"].is_null());
+    assert_eq!(tool(&b, "delete_task")["effective"], "ask");
+    assert!(tool(&b, "delete_task")["rule"].is_null());
     let (s, _, _) = call(
         &app,
         send(
@@ -770,7 +770,7 @@ async fn permissions_kill_switches_and_run_controls() {
         &app,
         send(
             "PUT",
-            "/api/v1/tools/rename_agent/policy".into(),
+            "/api/v1/tools/delete_task/policy".into(),
             Some(json!({"decision": "sudo"})),
         ),
     )
@@ -2115,7 +2115,7 @@ async fn invitations_accounts_roles_and_leaving() {
 
     let accept = json!({
         "token": token, "display_name": "Bob", "password": "another long passphrase",
-        "agent_name": "Max", "locale": "en", "timezone": "UTC"
+        "locale": "en", "timezone": "UTC"
     });
     let (s, h, body) = call(&app, public("/api/v1/invitations/accept", accept.clone())).await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
@@ -2232,7 +2232,7 @@ async fn invitations_accounts_roles_and_leaving() {
         public(
             "/api/v1/invitations/accept",
             json!({ "token": token, "display_name": "Mallory", "password": "yet another passphrase",
-                    "agent_name": "X", "locale": "en", "timezone": "UTC" }),
+                    "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;

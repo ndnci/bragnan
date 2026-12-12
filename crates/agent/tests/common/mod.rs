@@ -8,7 +8,7 @@ use bragnan_db::{Db, Scope, sqlx};
 use bragnan_vault::{Envelope, Keyring};
 use uuid::Uuid;
 
-/// A user with a personal workspace and an agent named Nova.
+/// A user with a personal workspace and an agent.
 pub async fn seed(db: &Db, tenant: Uuid, email: &str, admin: bool) -> Scope {
     let (user, ws, agent) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
     let pool = db.system();
@@ -43,7 +43,7 @@ pub async fn seed(db: &Db, tenant: Uuid, email: &str, admin: bool) -> Scope {
     .execute(pool)
     .await
     .unwrap();
-    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')")
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
         .bind(agent)
         .bind(tenant)
         .bind(ws)

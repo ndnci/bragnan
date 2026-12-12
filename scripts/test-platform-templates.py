@@ -309,7 +309,7 @@ def deploy(name, render):
         status = http(
             f"{url}/api/v1/setup/bootstrap",
             {"token": token.group(1), "email": "admin@example.org", "password": password, "display_name": "Ada",
-             "agent_name": "Bragnan", "locale": "en", "timezone": "UTC"},
+             "locale": "en", "timezone": "UTC"},
             origin=url,
         )
         if status != 201:

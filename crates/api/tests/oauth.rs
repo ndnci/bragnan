@@ -112,7 +112,7 @@ async fn instance(private: String, google: Option<&FakeAuth>) -> Instance {
             .header(header::CONTENT_TYPE, "application/json")
             .body(Body::from(
                 json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                        "display_name": "Ada", "locale": "en", "timezone": "UTC" })
                 .to_string(),
             ))
             .unwrap(),

@@ -23,7 +23,6 @@ async fn setup() -> bragnan_db::Db {
             email: "ada@example.test".into(),
             password: PW.into(),
             display_name: "Ada".into(),
-            agent_name: "Nova".into(),
             locale: "en".into(),
             timezone: "UTC".into(),
         },

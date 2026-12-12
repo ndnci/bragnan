@@ -131,7 +131,7 @@ async fn instance_with(private: String, sandbox: Option<String>) -> Instance {
             .header(header::CONTENT_TYPE, "application/json")
             .body(Body::from(
                 json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                        "display_name": "Ada", "locale": "en", "timezone": "UTC" })
                 .to_string(),
             ))
             .unwrap(),
@@ -240,7 +240,7 @@ async fn bragnan_serves_its_tools_over_mcp() {
     let (_, _, v) = call(&i.app, rpc(&full, 4, "tools/list", json!({}))).await;
     let full_tools = names(&v);
     assert!(full_tools.contains(&"create_task".to_owned()), "{full_tools:?}");
-    for hidden in ["rename_agent", "update_plan", "delegate", "mail_send"] {
+    for hidden in ["delete_task", "update_plan", "delegate", "mail_send"] {
         assert!(!full_tools.contains(&hidden.to_owned()), "{hidden}");
     }
     let t = v["result"]["tools"]
@@ -320,7 +320,7 @@ async fn bragnan_serves_its_tools_over_mcp() {
             &full,
             8,
             "tools/call",
-            json!({"name": "rename_agent", "arguments": {"name": "Vega"}}),
+            json!({"name": "delete_task", "arguments": {"id": "00000000-0000-4000-8000-000000000000"}}),
         ),
     )
     .await;

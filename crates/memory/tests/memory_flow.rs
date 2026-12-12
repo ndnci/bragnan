@@ -50,7 +50,7 @@ async fn seed(db: &Db, tenant: Uuid, email: &str) -> (Scope, Uuid) {
     .execute(pool)
     .await
     .unwrap();
-    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')")
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
         .bind(agent)
         .bind(tenant)
         .bind(ws)

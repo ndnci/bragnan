@@ -4,8 +4,8 @@
 
 Open the one-time link the installer printed (`https://…/setup#token=…`). The token is in the
 part after `#`, which browsers never send to a server, so it does not end up in access logs. Give
-your email, a passphrase of at least 12 characters, your name, a name for your agent and your
-language. The link then stops working.
+your email, a passphrase of at least 12 characters, your name and your language. The link then
+stops working.
 
 Lost it, or it expired? `./install.sh setup-link` (or `bragnan admin bootstrap-token` in the API
 container) issues a new one and invalidates the old one. Once the instance is set up, no link can
@@ -14,10 +14,9 @@ be issued any more.
 ## The setup assistant
 
 The first time you sign in, the setup assistant opens. Everything it sets stays editable in
-Settings, and you can open it again from **Settings → Agent**.
+Settings, and you can open it again from **Settings → Bragnan**.
 
-- **Simple** covers the essentials: general preferences, your agent, models, notifications and
-  security.
+- **Simple** covers the essentials: general preferences, models, notifications and security.
 - **Advanced** adds voice, memory, budgets, permissions, connections, MCP servers, email,
   storage, network locations and instance settings. Some of these only appear for
   administrators.

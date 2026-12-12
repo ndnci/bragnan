@@ -178,7 +178,7 @@ async fn instance(env: Vec<(&'static str, String)>, with_user: bool) -> Instance
         public(
             "/api/v1/setup/bootstrap",
             json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                    "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC" }),
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
         ),
     )
     .await;
@@ -206,7 +206,7 @@ async fn instance(env: Vec<(&'static str, String)>, with_user: bool) -> Instance
             public(
                 "/api/v1/invitations/accept",
                 json!({ "token": token, "display_name": "Bob", "password": "another long passphrase",
-                        "agent_name": "Max", "locale": "fr", "timezone": "UTC" }),
+                        "locale": "fr", "timezone": "UTC" }),
             ),
         )
         .await;

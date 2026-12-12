@@ -21,7 +21,6 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(CurrentTime),
         Arc::new(SearchConversations),
-        Arc::new(RenameAgent),
         Arc::new(UpdatePlan),
         Arc::new(Delegate),
         Arc::new(FindTools),
@@ -157,60 +156,6 @@ impl Tool for SearchConversations {
             Ok(ToolOutput {
                 content: lines.join("\n"),
                 summary: format!("Searched past conversations: {} match(es).", rows.len()),
-                subject: None,
-            })
-        })
-    }
-}
-
-// ── rename_agent ─────────────────────────────────────────────────────────────
-
-struct RenameAgent;
-
-static RENAME_AGENT: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
-    name: "rename_agent",
-    title: "Change the agent's name",
-    description: "Changes your own name (the name of the user's agent), when the user asks for it.",
-    parameters: json!({
-        "type": "object",
-        "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 60 } },
-        "required": ["name"],
-        "additionalProperties": false
-    }),
-    effect: Effect::Write,
-    risk: Risk::Sensitive,
-    timeout: Duration::from_secs(10),
-    internal: false,
-    core: false,
-});
-
-impl Tool for RenameAgent {
-    fn def(&self) -> &ToolDef {
-        &RENAME_AGENT
-    }
-
-    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
-        Box::pin(async move {
-            let name = str_arg(&args, "name").unwrap_or_default().trim().to_string();
-            if name.is_empty() || name.chars().count() > 60 {
-                return Err(ToolError::Invalid("the name must be 1 to 60 characters".into()));
-            }
-            let mut tx = ctx.db.scoped(ctx.scope).await?;
-            let updated =
-                sqlx::query("UPDATE agents SET name = $2, updated_at = now() WHERE owner_user_id = $1")
-                    .bind(ctx.scope.user_id)
-                    .bind(&name)
-                    .execute(&mut *tx)
-                    .await
-                    .map_err(db_err)?
-                    .rows_affected();
-            tx.commit().await.map_err(db_err)?;
-            if updated == 0 {
-                return Err(ToolError::Failed("the agent was not found".into()));
-            }
-            Ok(ToolOutput {
-                content: format!("Your name is now {name}."),
-                summary: format!("Renamed the agent to {name}."),
                 subject: None,
             })
         })

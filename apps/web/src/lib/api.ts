@@ -34,7 +34,6 @@ export type MeUpdate = {
   locale?: string;
   theme?: string;
   timezone?: string;
-  agent_name?: string;
   onboarding_done?: boolean;
 };
 

@@ -25,7 +25,7 @@ async fn seed(db: &Db, email: &str) -> Scope {
             vec![tenant, ws, user],
         ),
         (
-            "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, 'Nova')",
+            "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)",
             vec![agent, tenant, ws, user],
         ),
     ] {

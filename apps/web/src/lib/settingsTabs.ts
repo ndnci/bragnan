@@ -60,7 +60,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
     id: "agent",
     panel: "settings",
     icon: IconSparkles,
-    search: ["settings.agentName", "settings.replayGuide"],
+    search: ["settings.replayGuide", "onboarding.open"],
   },
   { id: "models", panel: "settings", icon: IconCpu, search: ["settings.models", "settings.profiles"] },
   { id: "voice", panel: "settings", icon: IconMicrophone, search: ["voice"] },

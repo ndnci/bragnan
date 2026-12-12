@@ -25,10 +25,6 @@ pub fn display_name(raw: &str) -> Result<String, Error> {
     bounded("display_name", raw, 1, 120)
 }
 
-pub fn agent_name(raw: &str) -> Result<String, Error> {
-    bounded("agent_name", raw, 1, 60)
-}
-
 pub fn workspace_name(raw: &str) -> Result<String, Error> {
     bounded("name", raw, 1, 120)
 }
@@ -98,9 +94,9 @@ mod tests {
     #[test]
     fn names_and_enums() {
         assert!(display_name("  ").is_err());
-        assert!(agent_name(&"x".repeat(61)).is_err());
-        assert_eq!(agent_name(" Nova ").ok().as_deref(), Some("Nova"));
-        assert!(agent_name("bad\u{7}").is_err());
+        assert!(display_name(&"x".repeat(121)).is_err());
+        assert_eq!(display_name(" Ada ").ok().as_deref(), Some("Ada"));
+        assert!(display_name("bad\u{7}").is_err());
         assert!(locale("FR").is_ok());
         assert!(locale("pt").is_err());
         assert!(theme("dark").is_ok());

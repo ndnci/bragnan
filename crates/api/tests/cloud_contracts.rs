@@ -289,7 +289,7 @@ async fn a_usage_report_is_built_from_the_statistics_export_and_carries_no_names
             .header(header::CONTENT_TYPE, "application/json")
             .body(Body::from(
                 json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-                        "display_name": "Ada Lovelace", "agent_name": "Nova", "locale": "en", "timezone": "UTC" })
+                        "display_name": "Ada Lovelace", "locale": "en", "timezone": "UTC" })
                 .to_string(),
             ))
             .unwrap(),

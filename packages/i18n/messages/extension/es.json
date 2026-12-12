@@ -29,7 +29,7 @@
     "paired": "Vinculado. Usa el botón de Bragnan de la barra de herramientas, o haz clic derecho en una página, para compartirla."
   },
   "share": {
-    "title": "Compartir con mi agente",
+    "title": "Compartir con Bragnan",
     "to": "Para {name}",
     "what": "Qué enviar",
     "address": "Dirección y título",

@@ -17,6 +17,13 @@ its Conventional Commits.
   and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
   these libraries may be there.
 
+### Assistant
+- One assistant, one name: it is Bragnan for everyone. Setup no longer asks you to name your
+  agent, the interface says "Bragnan" where it said "your agent", and Settings → Agent is now
+  Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
+  requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
+  longer takes `--agent-name` (ADR-0038).
+
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to
   turn it into an app you keep and run again from Apps.

@@ -11,6 +11,7 @@ use bragnan_agent::tools::Registry;
 use bragnan_agent::{events, steps};
 use bragnan_core::config::Mode;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_tasks::{Actor, Fields, NewTask};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 use zeroize::Zeroizing;
@@ -28,7 +29,7 @@ async fn model_server() -> String {
                 assert_eq!(h["authorization"], format!("Bearer {KEY}"));
                 let v: serde_json::Value = serde_json::from_str(&body).unwrap();
                 let system = v["messages"][0]["content"].as_str().unwrap();
-                assert!(system.contains("You are Nova") && system.contains("Ada"));
+                assert!(system.contains("You are Bragnan") && system.contains("Ada"));
                 assert_eq!(v["model"], "local-model");
                 let chunks = [
                     "data: {\"choices\":[{\"delta\":{\"content\":\"Hello \"}}]}\n\n",
@@ -539,12 +540,36 @@ async fn tool_steps(db: &Db, run: Uuid) -> Vec<(String, String)> {
     .unwrap()
 }
 
-async fn agent_name(db: &Db, scope: Scope) -> String {
-    sqlx::query_scalar("SELECT name FROM agents WHERE owner_user_id = $1")
-        .bind(scope.user_id)
+/// A task to delete: `delete_task` is the reference sensitive write.
+async fn task(db: &Db, scope: Scope, title: &str) -> Uuid {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let t = bragnan_tasks::create(
+        &mut tx,
+        Actor::user(scope.user_id),
+        NewTask {
+            workspace_id: None,
+            title: title.into(),
+            fields: Fields::default(),
+            proposed: false,
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    t.id
+}
+
+async fn exists(db: &Db, task: Uuid) -> bool {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM tasks WHERE id = $1)")
+        .bind(task)
         .fetch_one(db.system())
         .await
         .unwrap()
+}
+
+/// The fake model's directive to delete a task.
+fn delete(task: Uuid) -> String {
+    format!(r#"[[tool:delete_task {{"id":"{task}"}}]]"#)
 }
 
 async fn pending_approval(db: &Db, scope: Scope) -> approvals::Approval {
@@ -647,19 +672,15 @@ async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
 
     // 1. Ask → the run parks, nothing changes yet.
-    let job = run_job(
-        &db,
-        ada,
-        r#"Call yourself Orion [[tool:rename_agent {"name":"Orion"}]]"#,
-    )
-    .await;
+    let rent = task(&db, ada, "Pay the rent").await;
+    let job = run_job(&db, ada, &format!("Delete it {}", delete(rent))).await;
     run_once(&db, &job).await;
     let run = run_state(&db, ada, job.run_id).await;
     assert_eq!(run.status, "waiting_user");
-    assert_eq!(agent_name(&db, ada).await, "Nova");
+    assert!(exists(&db, rent).await);
     let a = pending_approval(&db, ada).await;
-    assert_eq!((a.tool.as_str(), a.risk.as_str()), ("rename_agent", "sensitive"));
-    assert!(a.summary.contains("Orion"));
+    assert_eq!((a.tool.as_str(), a.risk.as_str()), ("delete_task", "sensitive"));
+    assert!(a.summary.starts_with("Delete a task"));
     assert!(
         event_types(&db, ada, run.id)
             .await
@@ -670,14 +691,14 @@ async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
 
     // 2. Approve once → re-queued, then executed.
-    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("rename_agent")))
+    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("delete_task")))
         .await
         .unwrap();
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "queued");
     run_once(&db, &job).await;
     let run = run_state(&db, ada, job.run_id).await;
     assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
-    assert_eq!(agent_name(&db, ada).await, "Orion");
+    assert!(!exists(&db, rent).await);
     // Answering twice is refused.
     assert!(
         approvals::decide(&db, ada, a.id, false, Remember::Once, None)
@@ -685,46 +706,42 @@ async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
             .is_err()
     );
 
-    // 3. "Once" grants nothing lasting: the next rename asks again; declining is respected.
-    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Vega"}]]"#).await;
+    // 3. "Once" grants nothing lasting: the next deletion asks again; declining is respected.
+    let plants = task(&db, ada, "Water the plants").await;
+    let job = run_job(&db, ada, &delete(plants)).await;
     run_once(&db, &job).await;
     let a = pending_approval(&db, ada).await;
-    approvals::decide(
-        &db,
-        ada,
-        a.id,
-        false,
-        Remember::Always,
-        Some(&def("rename_agent")),
-    )
-    .await
-    .unwrap();
-    run_once(&db, &job).await;
-    let run = run_state(&db, ada, job.run_id).await;
-    assert_eq!(agent_name(&db, ada).await, "Orion");
-    assert!(last_agent_message(&db, ada, &run).await.contains("declined"));
-    assert_eq!(
-        tool_steps(&db, run.id).await,
-        vec![("rename_agent".into(), "cancelled".into())]
-    );
-
-    // 4. "Always" creates a rule: the next rename runs without asking.
-    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Lyra"}]]"#).await;
-    run_once(&db, &job).await;
-    let a = pending_approval(&db, ada).await;
-    approvals::decide(&db, ada, a.id, true, Remember::Always, Some(&def("rename_agent")))
+    approvals::decide(&db, ada, a.id, false, Remember::Always, Some(&def("delete_task")))
         .await
         .unwrap();
     run_once(&db, &job).await;
-    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Atlas"}]]"#).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert!(exists(&db, plants).await);
+    assert!(last_agent_message(&db, ada, &run).await.contains("declined"));
+    assert_eq!(
+        tool_steps(&db, run.id).await,
+        vec![("delete_task".into(), "cancelled".into())]
+    );
+
+    // 4. "Always" creates a rule: the next deletion runs without asking.
+    let job = run_job(&db, ada, &delete(plants)).await;
+    run_once(&db, &job).await;
+    let a = pending_approval(&db, ada).await;
+    approvals::decide(&db, ada, a.id, true, Remember::Always, Some(&def("delete_task")))
+        .await
+        .unwrap();
+    run_once(&db, &job).await;
+    assert!(!exists(&db, plants).await);
+    let mail = task(&db, ada, "Answer the mail").await;
+    let job = run_job(&db, ada, &delete(mail)).await;
     run_once(&db, &job).await;
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
-    assert_eq!(agent_name(&db, ada).await, "Atlas");
+    assert!(!exists(&db, mail).await);
     let mut tx = db.scoped(ada).await.unwrap();
     let rules = policy::list(&mut tx).await.unwrap();
     assert_eq!(
         (rules[0].tool.as_str(), rules[0].origin.as_str()),
-        ("rename_agent", "approval")
+        ("delete_task", "approval")
     );
 }
 
@@ -782,6 +799,7 @@ async fn user_rules_and_kill_switch_block_tools() {
 async fn interrupted_calls_are_replayed_only_when_safe() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let rent = task(&db, ada, "Pay the rent").await;
     let job = run_job(&db, ada, "do two things").await;
     // Simulate a crash: the model asked for two calls, both were started, neither finished.
     turns::push(
@@ -799,8 +817,8 @@ async fn interrupted_calls_are_replayed_only_when_safe() {
                 },
                 Part::ToolCall {
                     id: "c2".into(),
-                    name: "rename_agent".into(),
-                    arguments: serde_json::json!({"name": "Orion"}),
+                    name: "delete_task".into(),
+                    arguments: serde_json::json!({"id": rent}),
                     signature: None,
                 },
             ],
@@ -808,7 +826,7 @@ async fn interrupted_calls_are_replayed_only_when_safe() {
     )
     .await
     .unwrap();
-    for (call, tool) in [("c1", "get_current_time"), ("c2", "rename_agent")] {
+    for (call, tool) in [("c1", "get_current_time"), ("c2", "delete_task")] {
         steps::tool_step(&db, ada, job.run_id, call, "t", tool)
             .await
             .unwrap();
@@ -827,10 +845,10 @@ async fn interrupted_calls_are_replayed_only_when_safe() {
         tool_steps(&db, run.id).await,
         vec![
             ("get_current_time".into(), "succeeded".into()),
-            ("rename_agent".into(), "uncertain".into())
+            ("delete_task".into(), "uncertain".into())
         ]
     );
-    assert_eq!(agent_name(&db, ada).await, "Nova");
+    assert!(exists(&db, rent).await);
     let reply = last_agent_message(&db, ada, &run).await;
     assert!(reply.contains("uncertain"), "{reply}");
 }
@@ -849,22 +867,24 @@ async fn pause_resume_steer_and_cancel_while_waiting() {
     assert!(runs::pause(&db, ada, job.run_id).await.is_err());
 
     // Steering while an approval is pending: the instruction and the result both reach the model.
-    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Orion"}]]"#).await;
+    let rent = task(&db, ada, "Pay the rent").await;
+    let job = run_job(&db, ada, &delete(rent)).await;
     run_once(&db, &job).await;
     runs::steer(&db, ada, job.run_id, "and keep it short")
         .await
         .unwrap();
     let a = pending_approval(&db, ada).await;
-    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("rename_agent")))
+    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("delete_task")))
         .await
         .unwrap();
     run_once(&db, &job).await;
     let run = run_state(&db, ada, job.run_id).await;
     assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
-    assert_eq!(agent_name(&db, ada).await, "Orion");
+    assert!(!exists(&db, rent).await);
 
     // Cancelling a run that waits for approval ends it at once and withdraws the approval.
-    let job = run_job(&db, ada, r#"[[tool:rename_agent {"name":"Vega"}]]"#).await;
+    let plants = task(&db, ada, "Water the plants").await;
+    let job = run_job(&db, ada, &delete(plants)).await;
     run_once(&db, &job).await;
     assert_eq!(
         runs::cancel(&db, ada, job.run_id).await.unwrap().status,
@@ -881,7 +901,7 @@ async fn delegation_runs_a_bounded_helper() {
     let job = run_job(
         &db,
         ada,
-        r#"[[tool:delegate {"task":"check [[tool:get_current_time {}]]","tools":["get_current_time","rename_agent","delegate"]}]]"#,
+        r#"[[tool:delegate {"task":"check [[tool:get_current_time {}]]","tools":["get_current_time","delete_task","delegate"]}]]"#,
     )
     .await;
     run_once(&db, &job).await;
