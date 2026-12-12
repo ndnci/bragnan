@@ -1,0 +1,160 @@
+//! Images downloaded only when a feature is turned on: the app build image (ADR-0032) is large
+//! (about 1.2 GB), and only instances that build apps in Rust need it. The controller knows its
+//! name from the start; an administrator turning "Apps in Rust" on has it pulled, turning it off
+//! has it removed (ADR-0045).
+
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::Duration;
+
+use serde::{Deserialize, Serialize};
+
+use crate::docker::{Docker, DockerError};
+
+/// Time allowed for pulling a large image on a slow connection.
+const PULL_TIMEOUT: Duration = Duration::from_secs(3600);
+
+/// Where an on-demand image stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageState {
+    /// Not on this host.
+    Absent,
+    /// Being pulled.
+    Downloading,
+    /// On this host: the feature works.
+    Ready,
+    /// The last pull failed (see the error).
+    Failed,
+}
+
+/// What [`OnDemandImage::status`] reports.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ImageStatus {
+    pub state: ImageState,
+    /// Why the last pull or removal failed, as the engine said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+}
+
+/// An image pulled and removed on request.
+#[derive(Debug)]
+pub struct OnDemandImage {
+    pub image: String,
+    status: Mutex<ImageStatus>,
+}
+
+impl OnDemandImage {
+    /// The image, ready when the engine already has it.
+    pub async fn new(docker: &Docker, image: String) -> Result<Self, DockerError> {
+        let present = docker.image_exists(&image).await?;
+        Ok(Self::with_state(
+            image,
+            if present {
+                ImageState::Ready
+            } else {
+                ImageState::Absent
+            },
+        ))
+    }
+
+    pub fn with_state(image: String, state: ImageState) -> Self {
+        Self {
+            image,
+            status: Mutex::new(ImageStatus { state, error: None }),
+        }
+    }
+
+    pub fn status(&self) -> ImageStatus {
+        self.status.lock().unwrap_or_else(PoisonError::into_inner).clone()
+    }
+
+    pub fn ready(&self) -> bool {
+        self.status().state == ImageState::Ready
+    }
+
+    fn set(&self, state: ImageState, error: Option<String>) {
+        *self.status.lock().unwrap_or_else(PoisonError::into_inner) = ImageStatus { state, error };
+    }
+
+    /// Wants the image on this host (`on`) or not. A pull runs in the background and the call
+    /// returns at once; asking again while it runs changes nothing. A removal is done before
+    /// returning; the engine refuses it while a build uses the image, and the next call retries.
+    pub async fn want(self: &Arc<Self>, docker: &Docker, on: bool) -> ImageStatus {
+        if on {
+            {
+                let mut s = self.status.lock().unwrap_or_else(PoisonError::into_inner);
+                match s.state {
+                    ImageState::Downloading => return s.clone(),
+                    // Removed by hand meanwhile? Then pull it again.
+                    ImageState::Ready => {}
+                    ImageState::Absent | ImageState::Failed => {
+                        *s = ImageStatus {
+                            state: ImageState::Downloading,
+                            error: None,
+                        };
+                        drop(s);
+                        self.spawn_pull(docker.clone());
+                        return self.status();
+                    }
+                }
+            }
+            match docker.image_exists(&self.image).await {
+                Ok(true) => self.status(),
+                Ok(false) => {
+                    self.set(ImageState::Downloading, None);
+                    self.spawn_pull(docker.clone());
+                    self.status()
+                }
+                Err(_) => self.status(),
+            }
+        } else {
+            if self.status().state == ImageState::Downloading {
+                // The pull finishes first; the next call removes the image.
+                return self.status();
+            }
+            match docker.remove_image(&self.image).await {
+                Ok(()) | Err(DockerError::Refused { status: 404, .. }) => {
+                    tracing::info!(image = %self.image, "removed the on-demand image");
+                    self.set(ImageState::Absent, None);
+                }
+                Err(e) => {
+                    tracing::warn!(image = %self.image, error = %e, "could not remove the on-demand image");
+                    let state = if docker.image_exists(&self.image).await.unwrap_or(true) {
+                        ImageState::Ready
+                    } else {
+                        ImageState::Absent
+                    };
+                    self.set(state, Some(e.to_string()));
+                }
+            }
+            self.status()
+        }
+    }
+
+    fn spawn_pull(self: &Arc<Self>, docker: Docker) {
+        let me = self.clone();
+        tokio::spawn(async move {
+            tracing::info!(image = %me.image, "pulling an on-demand image");
+            let pulled = docker.pull_within(&me.image, PULL_TIMEOUT).await;
+            // The engine may report success without the image (a stream cut short): check.
+            let present = docker.image_exists(&me.image).await.unwrap_or(false);
+            match (pulled, present) {
+                (Ok(()), true) => {
+                    tracing::info!(image = %me.image, "on-demand image ready");
+                    me.set(ImageState::Ready, None);
+                }
+                (Err(e), _) => {
+                    tracing::warn!(image = %me.image, error = %e, "could not pull an on-demand image");
+                    me.set(ImageState::Failed, Some(e.to_string()));
+                }
+                (Ok(()), false) => {
+                    tracing::warn!(image = %me.image, "the pull ended without the image");
+                    me.set(
+                        ImageState::Failed,
+                        Some("The download ended without the image.".into()),
+                    );
+                }
+            }
+        });
+    }
+}

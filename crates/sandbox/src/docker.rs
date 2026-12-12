@@ -146,16 +146,74 @@ impl Docker {
         Ok(status.is_success())
     }
 
-    /// Pulls an image (`name:tag` or `name@digest`).
+    /// Pulls an image (`name:tag` or `name@digest`), within 15 minutes.
     pub async fn pull(&self, image: &str) -> Result<(), DockerError> {
-        self.call_within(
-            Method::POST,
-            &format!("/images/create?fromImage={}", encode(image)),
-            None,
-            Duration::from_secs(900),
-        )
-        .await
-        .map(|_| ())
+        self.pull_within(image, Duration::from_secs(900)).await
+    }
+
+    /// Pulls an image within `timeout`. The engine reports progress as a stream of JSON lines,
+    /// long for a large image, and a failure on the way as a line with an `error`: the stream is
+    /// read to its end, only its last lines kept.
+    pub async fn pull_within(&self, image: &str, timeout: Duration) -> Result<(), DockerError> {
+        let path = format!("/images/create?fromImage={}", encode(image));
+        let call = async {
+            let stream = self.connect().await?;
+            let (mut sender, conn) = hyper::client::conn::http1::handshake(TokioIo::new(stream))
+                .await
+                .map_err(|e| DockerError::Unreachable(e.to_string()))?;
+            tokio::spawn(async move {
+                let _ = conn.await;
+            });
+            let req = Request::builder()
+                .method(Method::POST)
+                .uri(path)
+                .header(header::HOST, "docker")
+                .body(Full::new(Bytes::new()))
+                .map_err(|_| DockerError::Protocol)?;
+            let res = sender
+                .send_request(req)
+                .await
+                .map_err(|e| DockerError::Unreachable(e.to_string()))?;
+            let status = res.status();
+            let mut body = res.into_body();
+            let mut tail: Vec<u8> = Vec::new();
+            while let Some(frame) = body.frame().await {
+                let frame = frame.map_err(|e| DockerError::Unreachable(e.to_string()))?;
+                if let Some(data) = frame.data_ref() {
+                    tail.extend_from_slice(data);
+                    if tail.len() > PULL_TAIL {
+                        tail.drain(..tail.len() - PULL_TAIL);
+                    }
+                }
+            }
+            if !status.is_success() {
+                let message = serde_json::from_slice::<Value>(&tail)
+                    .ok()
+                    .and_then(|v| v["message"].as_str().map(str::to_owned))
+                    .unwrap_or_default();
+                return Err(DockerError::Refused {
+                    status: status.as_u16(),
+                    message: message.chars().take(300).collect(),
+                });
+            }
+            match pull_error(&tail) {
+                Some(message) => Err(DockerError::Refused {
+                    status: status.as_u16(),
+                    message,
+                }),
+                None => Ok(()),
+            }
+        };
+        tokio::time::timeout(timeout, call)
+            .await
+            .map_err(|_| DockerError::Timeout)?
+    }
+
+    /// Removes an image; the engine refuses while a container uses it.
+    pub async fn remove_image(&self, image: &str) -> Result<(), DockerError> {
+        self.call(Method::DELETE, &format!("/images/{}", image_ref(image)?), None)
+            .await
+            .map(|_| ())
     }
 
     /// Creates a container; returns its ID.
@@ -344,6 +402,18 @@ impl Docker {
     }
 }
 
+/// How much of a pull's progress stream is kept: its last lines, where a failure shows.
+const PULL_TAIL: usize = 16 * 1024;
+
+/// The error a pull's progress stream ends with, if any.
+fn pull_error(tail: &[u8]) -> Option<String> {
+    String::from_utf8_lossy(tail)
+        .lines()
+        .rev()
+        .filter_map(|l| serde_json::from_str::<Value>(l.trim()).ok())
+        .find_map(|v| v["error"].as_str().map(|e| e.chars().take(300).collect()))
+}
+
 /// Whether an image reference is plain: `registry/name:tag` or `name@sha256:…`.
 pub fn valid_image(image: &str) -> bool {
     !image.is_empty()
@@ -438,6 +508,16 @@ mod tests {
         assert_eq!(d.stdout, b"hello wo");
         assert_eq!(d.stderr, b"warn");
         assert!(d.overflow);
+    }
+
+    #[test]
+    fn a_pull_fails_when_its_stream_ends_with_an_error() {
+        let ok = b"{\"status\":\"Pulling fs layer\"}\r\n{\"status\":\"Status: Downloaded newer image\"}\r\n";
+        assert_eq!(pull_error(ok), None);
+        let failed = b"{\"status\":\"Downloading\"}\n{\"errorDetail\":{\"message\":\"no space left\"},\"error\":\"no space left\"}\n";
+        assert_eq!(pull_error(failed).as_deref(), Some("no space left"));
+        // A tail cut in the middle of a line still finds the last complete one.
+        assert_eq!(pull_error(&failed[5..]).as_deref(), Some("no space left"));
     }
 
     #[test]

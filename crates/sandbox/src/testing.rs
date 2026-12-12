@@ -85,7 +85,12 @@ pub fn build_image() -> Option<String> {
 }
 
 fn builds_settings() -> Option<crate::runner::Builds> {
+    // Tests build the image themselves (it takes minutes): it is there.
     build_image().map(|image| crate::runner::Builds {
+        on_demand: Arc::new(crate::images::OnDemandImage::with_state(
+            image.clone(),
+            crate::images::ImageState::Ready,
+        )),
         image,
         memory_bytes: 2048 << 20,
         nano_cpus: 2_000_000_000,
@@ -96,6 +101,63 @@ fn builds_settings() -> Option<crate::runner::Builds> {
 /// A running controller: its client, its base URL, and the engine.
 pub async fn controller(memory_mb: i64, egress: Option<Egress>) -> (SandboxClient, String, Docker) {
     controller_with(memory_mb, egress, false).await
+}
+
+/// Gives the runtime image another name, `repo:tag`, as if that image had been pulled.
+pub async fn copy_of_runtime(docker: &Docker, repo: &str, tag: &str) {
+    let runtime = image();
+    ensure_image(docker, &runtime).await;
+    docker
+        .call(
+            hyper::Method::POST,
+            &format!("/images/{runtime}/tag?repo={repo}&tag={tag}"),
+            None,
+        )
+        .await
+        .unwrap();
+}
+
+/// A running controller whose app build image is `build_image`, pulled on demand (ADR-0045) as
+/// in production: ready when the engine already has it, absent otherwise.
+pub async fn controller_on_demand(build_image: &str) -> (SandboxClient, Docker) {
+    let docker = Docker::new("/var/run/docker.sock");
+    let image = image();
+    ensure_image(&docker, &image).await;
+    let on_demand = crate::images::OnDemandImage::new(&docker, build_image.to_owned())
+        .await
+        .unwrap();
+    let settings = Settings {
+        image,
+        runtime: None,
+        memory_bytes: 256 << 20,
+        nano_cpus: 1_000_000_000,
+        pids: 64,
+        work_bytes: 32 << 20,
+        egress: None,
+        browser: None,
+        builds: Some(crate::runner::Builds {
+            image: build_image.to_owned(),
+            on_demand: Arc::new(on_demand),
+            memory_bytes: 768 << 20,
+            nano_cpus: 1_000_000_000,
+            work_bytes: 512 << 20,
+        }),
+    };
+    let c = Arc::new(Controller::new(
+        docker.clone(),
+        settings,
+        Zeroizing::new(TOKEN.into()),
+        2,
+    ));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, router(c)).await.unwrap();
+    });
+    (
+        SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap(),
+        docker,
+    )
 }
 
 /// The same, with browser sessions when `browser` is true.

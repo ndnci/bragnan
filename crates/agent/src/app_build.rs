@@ -127,10 +127,26 @@ async fn run(
             ));
         };
         if !health.as_ref().is_some_and(|h| h.builds) {
-            return Err(Error::new(
-                ErrorKind::Unavailable,
-                "The sandbox cannot build apps right now (it needs BRAGNAN_SANDBOX_BUILD_IMAGE).",
-            ));
+            use bragnan_sandbox::images::ImageState;
+            let why = match health
+                .as_ref()
+                .and_then(|h| h.build_image.as_ref())
+                .map(|i| i.state)
+            {
+                Some(ImageState::Downloading | ImageState::Absent) => {
+                    "The sandbox is still downloading its Rust build image (about 1.2 GB, a few \
+                     minutes). Try again later, or write the app in JavaScript."
+                }
+                Some(ImageState::Failed) => {
+                    "The sandbox could not download its Rust build image; an administrator sees \
+                     why in Settings → Code sandbox. Write the app in JavaScript instead."
+                }
+                _ => {
+                    "The sandbox cannot build Rust apps (it has no build image). Write the app in \
+                      JavaScript instead."
+                }
+            };
+            return Err(Error::new(ErrorKind::Unavailable, why));
         }
         if others.len() > bragnan_sandbox::MAX_INPUT_FILES {
             return failed(

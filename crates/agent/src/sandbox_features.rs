@@ -96,6 +96,32 @@ pub async fn for_instance(pool: &sqlx::PgPool, initial: Features) -> Result<Feat
     load(pool, initial).await
 }
 
+/// The job that keeps the app build image in step with the switch (ADR-0045): queued when an
+/// administrator changes the features, and every hour.
+pub const BUILD_IMAGE_KIND: &str = "sandbox.build_image";
+
+/// Has the sandbox's controller pull the app build image when apps in Rust are on, and remove it
+/// when they are off. Nothing to do without a sandbox, or when its controller has no build image.
+pub async fn reconcile_build_image(
+    pool: &sqlx::PgPool,
+    initial: Features,
+    sandbox: Option<&bragnan_sandbox::client::SandboxClient>,
+) -> Result<(), Error> {
+    let Some(sandbox) = sandbox else {
+        return Ok(());
+    };
+    let on = for_instance(pool, initial).await?.app_builds;
+    match sandbox.want_build_image(on).await {
+        Ok(s) => {
+            tracing::info!(on, state = ?s.state, "app build image");
+            Ok(())
+        }
+        // The controller has no build image configured: apps in Rust cannot be built there.
+        Err(e) if e.kind == ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e),
+    }
+}
+
 /// [`current`], in a transaction of its own.
 pub async fn read(db: &Db, scope: Scope, initial: Features) -> Result<Features, Error> {
     let mut tx = db.scoped(scope).await?;
