@@ -13,6 +13,11 @@ its Conventional Commits.
   requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
   longer takes `--agent-name` (ADR-0038).
 
+### Security
+- Once a request has read outside content (a web page, an email, an MCP or API answer, an
+  attached file), its outgoing actions ask you first even when you allowed them "always"; browser
+  steps that stay on a site the request opened do not. The approval says why (ADR-0039).
+
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
   with GitHub's own beside it in case it does not answer. The release notes lead with it.

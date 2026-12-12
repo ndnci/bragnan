@@ -563,6 +563,7 @@
       "day": "For 24 hours",
       "always": "Always",
       "everyTime": "Critical actions ask every time.",
+      "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "approve": "Allow",
       "deny": "Refuse",
       "handover": {

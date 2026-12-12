@@ -563,6 +563,7 @@
       "day": "Pendant 24 heures",
       "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
+      "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "approve": "Autoriser",
       "deny": "Refuser",
       "handover": {

@@ -1602,6 +1602,13 @@ impl AgentLoop<'_> {
             tx.commit().await.map_err(retry_db)?;
             d
         };
+        // Outside content in the request: an outgoing action asks first (ADR-0039).
+        let outside = decision == Decision::Allow
+            && def.effect == Effect::External
+            && !def.internal
+            && self.read_outside_content(run).await?
+            && !tool.stays_on_site(&ctx, &args).await;
+        let decision = if outside { Decision::Ask } else { decision };
         match decision {
             Decision::Deny(reason) => {
                 return self
@@ -1635,9 +1642,12 @@ impl AgentLoop<'_> {
                     .map_err(retry)?;
                 match existing.as_ref().map(|a| a.status.as_str()) {
                     None => {
-                        approvals::request(&mut tx, self.scope, run.id, step.id, &def, call_id, &args)
-                            .await
-                            .map_err(retry)?;
+                        let reason = outside.then_some(approvals::OUTSIDE_CONTENT);
+                        approvals::request(
+                            &mut tx, self.scope, run.id, step.id, &def, call_id, &args, reason,
+                        )
+                        .await
+                        .map_err(retry)?;
                         tx.commit().await.map_err(retry_db)?;
                         steps::set_status(
                             self.db,
@@ -1767,6 +1777,18 @@ impl AgentLoop<'_> {
                 .await
             }
         }
+    }
+
+    /// Whether the request (this run, its parent and their helpers) has read outside content.
+    async fn read_outside_content(&self, run: &Run) -> Result<bool, JobError> {
+        let tools = self.registry.outside_content_tools();
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let root = run.parent_run_id.unwrap_or(run.id);
+        let read = policy::read_outside_content(&mut tx, root, &tools)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Ok(read)
     }
 
     /// Runs a helper agent inline on a child run, with at most the parent's tools.

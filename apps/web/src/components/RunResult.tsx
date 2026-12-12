@@ -389,6 +389,11 @@ function ApprovalCard({ approval, onLive }: { approval: PendingApproval; onLive?
       <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">
         {handover ? handoverReason(approval.summary) : approval.summary}
       </p>
+      {approval.reason === "outside_content" && (
+        <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
+          {t("outsideContent")}
+        </p>
+      )}
       {handover && (
         <div className="flex flex-wrap items-center gap-2">
           <Button size="compact-sm" leftSection={<IconBrowser size={16} />} onClick={onLive}>

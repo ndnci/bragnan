@@ -15613,6 +15613,13 @@
             "type": "string",
             "format": "uuid"
           },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; absent when the tool's own rule asked."
+          },
           "remember": {
             "type": [
               "string",
