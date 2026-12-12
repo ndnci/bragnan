@@ -50,7 +50,7 @@ unchanged if something in the browser answers those requests.
   `demo-data.json` on the `screenshots` branch (`current/` for main, the PR preview for a branch of
   this repository, never a fork's) after checking its shape and size. The Docs workflow builds the
   demo with the Pages base path and publishes it under `demo/` of the documentation site. The
-  README, the documentation's home page, its navigation and both quickstarts link to it, with
+  README, the documentation's home page, its navigation and both quickstart pages link to it, with
   relative links in the documentation so no domain is written in it.
 
 ## Consequences

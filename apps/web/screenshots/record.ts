@@ -75,37 +75,66 @@ async function closeDialogs(page: Page) {
 
 /** Lets the screen's reads finish (live streams stay open, so "network idle" never comes). */
 async function settle(page: Page) {
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(400);
 }
+
+/** A new account's first visit opens the setup assistant, then the guide: both are closed. */
+async function leaveFirstVisit(page: Page) {
+  const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
+  if (await wizard.isVisible().catch(() => false)) {
+    for (let i = 0; i < 8; i++) {
+      const finish = wizard.getByRole("button", { name: "Finish" });
+      if (await finish.isVisible().catch(() => false)) {
+        await finish.click({ timeout: CLICK });
+        break;
+      }
+      await wizard.getByRole("button", { name: "Next" }).click({ timeout: CLICK });
+    }
+  }
+  const guide = page.getByRole("dialog", { name: /^Meet / });
+  if (await guide.isVisible({ timeout: 2_000 }).catch(() => false)) {
+    await guide.getByRole("button", { name: "Dismiss" }).click({ timeout: CLICK });
+  }
+  await closeDialogs(page);
+}
+
+/** Clicks that wait longer than this are skipped: the recording goes on without that view. */
+const CLICK = 5_000;
 
 /** Opens every screen of the menu and every tab in it, so their reads are recorded. */
 export async function visitEverything(page: Page) {
   await page.goto("/");
   await settle(page);
+  await leaveFirstVisit(page);
   const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
   await expect(orb).toBeVisible();
   for (const name of SCREENS) {
-    if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click();
-    const item = page.getByRole("menuitem", { name: new RegExp(`^${name}`) }).first();
-    // Administration is shown to administrators only.
-    if (!(await item.isVisible())) {
-      await closeDialogs(page);
-      continue;
-    }
-    await item.click();
-    const dialog = page.getByRole("dialog").last();
-    await expect(dialog).toBeVisible();
-    await settle(page);
-    // Every tab, and the first item of each list of runs (Activity's details).
-    const tabs = dialog.getByRole("tab");
-    for (let i = 0; i < (await tabs.count()); i++) {
-      await tabs.nth(i).click();
+    try {
+      if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click({ timeout: CLICK });
+      const item = page.getByRole("menuitem", { name: new RegExp(`^${name}`) }).first();
+      // Administration is shown to administrators only.
+      if (!(await item.isVisible())) {
+        await closeDialogs(page);
+        continue;
+      }
+      await item.click({ timeout: CLICK });
+      const dialog = page.getByRole("dialog").last();
+      await expect(dialog).toBeVisible();
       await settle(page);
-    }
-    const runs = dialog.getByRole("list", { name: "Runs" }).getByRole("button");
-    for (let i = 0; i < Math.min(await runs.count(), 6); i++) {
-      await runs.nth(i).click();
-      await settle(page);
+      // Every tab, and the first runs of Activity (their details).
+      const tabs = dialog.getByRole("tab");
+      for (let i = 0; i < (await tabs.count()); i++) {
+        await tabs.nth(i).click({ timeout: CLICK });
+        await settle(page);
+      }
+      const runs = dialog.getByRole("list", { name: "Runs" }).getByRole("button");
+      for (let i = 0; i < Math.min(await runs.count(), 6); i++) {
+        await runs.nth(i).click({ timeout: CLICK });
+        await settle(page);
+      }
+    } catch (e) {
+      // One screen that does not open leaves it out of the demo, not the whole recording.
+      console.warn(`recording ${name}: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
     }
     await closeDialogs(page);
   }

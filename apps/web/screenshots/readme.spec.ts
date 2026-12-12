@@ -201,6 +201,8 @@ async function signedIn(browser: Browser, login: { email: string; password: stri
 test("the static demo's recording", async ({ browser }) => {
   const out = process.env.DEMO_DATA;
   test.skip(!out, "DEMO_DATA is not set");
+  // Every screen and tab of two accounts, then three runs: longer than one screenshot.
+  test.setTimeout(15 * 60_000);
   const recordedAt = new Date().toISOString();
 
   const lived = await signedIn(browser, { email, password });
