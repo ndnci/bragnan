@@ -59,7 +59,10 @@ fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error>
     if ctx.is_instance_admin {
         Ok(())
     } else {
-        Err(Error::new(ErrorKind::Forbidden, "Only instance administrators can do this."))
+        Err(Error::new(
+            ErrorKind::Forbidden,
+            "Only instance administrators can do this.",
+        ))
     }
 }
 
