@@ -53,6 +53,12 @@ Debian slim with Python 3, Node.js, Bash and the core utilities, nothing of Brag
 point. Administrators who want libraries build their own image `FROM` it and set
 `BRAGNAN_SANDBOX_IMAGE`. Published as `bragnan-sandbox-runtime` next to the server image.
 
+A **data image** (`deploy/docker/sandbox-data.Dockerfile`, published as `bragnan-sandbox-data`)
+is the same image plus Debian's Python packages for tables, spreadsheets, PDFs, Word files,
+images, charts and numerical work, so administrators need not build one for everyday analysis.
+Debian packages rather than pip: they come with the base image's security updates, and the build
+fails if one of them does not import.
+
 ### The `run_code` tool
 - Python, Node.js or Bash, up to 200,000 characters of code, up to 20 text input files and a
   time limit of 1 to 300 seconds (30 by default).

@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Code sandbox
+- A data image, `bragnan-sandbox-data`, adds numpy, pandas, scipy, spreadsheet, PDF, Word, image
+  and chart libraries to the code sandbox. Set `BRAGNAN_SANDBOX_IMAGE` to it; the assistant knows
+  these libraries may be there.
+
 ### Security
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser
