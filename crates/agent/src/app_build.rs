@@ -1,7 +1,9 @@
-//! Building an app draft (ADR-0032): its Rust code compiled and tested in the sandbox's build
-//! image, its interface captured offline in the sandbox's browser with the draft's sample tool
-//! outputs, then the package assembled, loaded in the WebAssembly runtime and put through the
-//! checks a registry runs. The outcome is kept with the draft revision it was built from.
+//! Building an app draft (ADR-0032): a JavaScript draft is checked and tested in the app runtime
+//! itself, in seconds (ADR-0046); a Rust draft is compiled and tested in the sandbox's build
+//! image, when the instance allows Rust apps. The interface is captured offline in the sandbox's
+//! browser with the draft's sample tool outputs, then the package is assembled, loaded and put
+//! through the checks a registry runs. The outcome is kept with the draft revision it was built
+//! from.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -9,12 +11,15 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_apps::{
-    drafts::{self, BuildReport, Draft, Screen},
+    drafts::{self, BuildReport, Draft, JsTest, Screen},
+    package::Package,
     publish::{self, Check, CheckStatus},
-    runtime::Runtime,
+    runtime::{CallError, HttpRequest, HttpResponse, LoadedApp, Runtime, Services},
+    store::AppDb,
 };
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope};
+use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::session::SessionRequest;
 use bragnan_sandbox::{InputFile, Language, Outcome, RunRequest};
@@ -22,6 +27,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use zeroize::Zeroizing;
 
 use crate::browser_sessions::{self, DriverError};
 
@@ -32,11 +38,20 @@ const RENDER_WAIT: Duration = Duration::from_secs(60);
 /// Output kept in a report: the end of the tests' and the compiler's messages.
 const KEPT: usize = 12_000;
 
-/// What building needs: the sandbox (build image, browser) and the WebAssembly runtime.
+/// What building needs: the app runtime, and the sandbox for Rust apps and screenshots (absent
+/// when the server has none: JavaScript apps still build).
 #[derive(Clone)]
 pub struct Builder {
-    pub sandbox: SandboxClient,
+    pub sandbox: Option<SandboxClient>,
     pub runtime: Arc<Runtime>,
+}
+
+impl Builder {
+    /// Whether this server can build Rust apps at all (the sandbox has the build image): the
+    /// initial value of the instance's switch (ADR-0045).
+    pub fn rust_builds(&self) -> bool {
+        self.sandbox.as_ref().is_some_and(SandboxClient::builds)
+    }
 }
 
 fn tail(s: &str) -> String {
@@ -61,7 +76,14 @@ pub async fn build(
     cancel: &CancellationToken,
 ) -> Result<BuildReport, Error> {
     let d = drafts::get(db, scope, id).await?;
-    let (report, package) = run(db, b, &d, cancel).await?;
+    let initial = crate::sandbox_features::Features {
+        app_builds: b.rust_builds(),
+        ..Default::default()
+    };
+    let rust = crate::sandbox_features::read(db, scope, initial)
+        .await?
+        .app_builds;
+    let (report, package) = run(db, b, &d, rust, cancel).await?;
     if !drafts::save_build(db, scope, id, &report, package.as_deref()).await? {
         return Err(Error::new(
             ErrorKind::Conflict,
@@ -75,6 +97,7 @@ async fn run(
     db: &Db,
     b: &Builder,
     d: &Draft,
+    rust: bool,
     cancel: &CancellationToken,
 ) -> Result<(BuildReport, Option<Vec<u8>>), Error> {
     let rev = d.revision;
@@ -87,12 +110,22 @@ async fn run(
         Ok(s) => s,
         Err(e) => return failed("manifest", e),
     };
-    let health = b.sandbox.health().await.ok();
+    let health = match &b.sandbox {
+        Some(s) => s.health().await.ok(),
+        None => None,
+    };
     let mut notes = Vec::new();
 
     let mut module = None;
     let mut tests = None;
     if let Some((lib, others)) = drafts::sources(d) {
+        let Some(sandbox) = b.sandbox.as_ref().filter(|_| rust) else {
+            return Err(Error::new(
+                ErrorKind::Unavailable,
+                "Rust apps are not built on this instance. Write the app in JavaScript instead \
+                 (app_authoring_guide, topic javascript).",
+            ));
+        };
         if !health.as_ref().is_some_and(|h| h.builds) {
             return Err(Error::new(
                 ErrorKind::Unavailable,
@@ -122,7 +155,7 @@ async fn run(
             network: false,
         };
         let r = tokio::select! {
-            r = b.sandbox.run(&req) => r?,
+            r = sandbox.run(&req) => r?,
             () = cancel.cancelled() => return Err(Error::new(ErrorKind::Unavailable, "Cancelled.")),
         };
         match (r.outcome, r.exit_code) {
@@ -161,10 +194,10 @@ async fn run(
             }
             _ => return failed("compile", tail(&format!("{}\n{}", r.stdout, r.stderr))),
         }
-    } else if !m.tools.is_empty() {
+    } else if !m.tools.is_empty() && m.script.is_none() {
         return failed(
             "manifest",
-            "The manifest declares tools but there is no src/lib.rs.".into(),
+            "The manifest declares tools but has no \"script\" (app.js) and there is no src/lib.rs.".into(),
         );
     }
 
@@ -172,13 +205,17 @@ async fn run(
     if let Some(ui) = &m.ui {
         if screens.is_empty() {
             notes.push("No preview.json, so no screenshots: registries ask for at least one.".to_string());
-        } else if !health.as_ref().is_some_and(|h| h.browser) {
-            notes.push("No screenshots: the sandbox has no browser (BRAGNAN_SANDBOX_BROWSER_IMAGE).".into());
-        } else {
-            match capture(&b.sandbox, d, &m.id, &ui.entry, &screens, cancel).await {
+        } else if let Some(sandbox) = b
+            .sandbox
+            .as_ref()
+            .filter(|_| health.as_ref().is_some_and(|h| h.browser))
+        {
+            match capture(sandbox, d, &m.id, &ui.entry, &screens, cancel).await {
                 Ok(s) => shots = s,
                 Err(e) => notes.push(format!("No screenshots: {e}")),
             }
+        } else {
+            notes.push("No screenshots: this server's code sandbox has no browser.".into());
         }
     }
 
@@ -186,7 +223,31 @@ async fn run(
         Ok(p) => p,
         Err(e) => return failed("package", e),
     };
-    if pkg.manifest.has_code()
+    if pkg.manifest.script.is_some() {
+        let app = match b.runtime.verify(&pkg).await {
+            Ok(app) => app,
+            Err(e) => return failed("module", e.to_string()),
+        };
+        let list = match drafts::js_tests(d) {
+            Ok(l) => l,
+            Err(e) => return failed("tests", e),
+        };
+        if list.is_empty() {
+            notes.push(format!(
+                "No {}: add a few calls and what their answers hold, so the next change is checked.",
+                drafts::TESTS
+            ));
+        } else {
+            let (passed, text) = run_js_tests(&b.runtime, &pkg, &app, &list, cancel).await;
+            if !passed {
+                let mut report = BuildReport::failed(rev, "tests", String::new());
+                report.log = None;
+                report.tests = Some(text);
+                return Ok((report, None));
+            }
+            tests = Some(text);
+        }
+    } else if pkg.manifest.has_code()
         && let Err(e) = b.runtime.load(&pkg)
     {
         return failed("module", e.to_string());
@@ -216,6 +277,110 @@ async fn run(
         at: OffsetDateTime::now_utc(),
     };
     Ok((report, Some(bytes)))
+}
+
+/// What a JavaScript app's tests get from the host: its own empty database, and nothing else.
+struct TestServices;
+
+impl Services for TestServices {
+    fn fetch(&self, _req: HttpRequest) -> BoxFuture<'_, Result<HttpResponse, String>> {
+        Box::pin(async { Err("tests have no network: test the logic around requests".to_string()) })
+    }
+    fn secret(&self, _name: &str) -> BoxFuture<'_, Option<Zeroizing<String>>> {
+        Box::pin(async { None })
+    }
+    fn notify(&self, _title: String, _body: String) -> BoxFuture<'_, Result<(), String>> {
+        Box::pin(async { Ok(()) })
+    }
+}
+
+/// Longest answer quoted in a failed test.
+const QUOTED: usize = 400;
+
+fn quoted(s: &str) -> String {
+    if s.chars().count() <= QUOTED {
+        return s.to_owned();
+    }
+    let cut: String = s.chars().take(QUOTED).collect();
+    format!("{cut}…")
+}
+
+/// Runs a JavaScript draft's tests in order on one empty database: whether all passed, and a
+/// line per test.
+async fn run_js_tests(
+    runtime: &Runtime,
+    pkg: &Package,
+    app: &Arc<LoadedApp>,
+    tests: &[JsTest],
+    cancel: &CancellationToken,
+) -> (bool, String) {
+    let dir = std::env::temp_dir().join(format!("bragnan-draft-tests-{}", Uuid::now_v7()));
+    let data = match &pkg.manifest.permissions.storage {
+        Some(s) => match AppDb::new(&dir, "draft", "tests", &pkg.manifest.id, s.max_mb) {
+            Ok(db) => {
+                let mut list = Vec::new();
+                for name in &pkg.manifest.migrations {
+                    let sql = pkg
+                        .file(name)
+                        .and_then(|b| std::str::from_utf8(b).ok())
+                        .unwrap_or_default();
+                    list.push((name.clone(), sql.to_owned()));
+                }
+                if let Err(e) = db.migrate(list).await {
+                    let _ = std::fs::remove_dir_all(&dir);
+                    return (false, format!("The migrations do not apply: {e}"));
+                }
+                Some(db)
+            }
+            Err(e) => return (false, format!("No database for the tests: {e}")),
+        },
+        None => None,
+    };
+    let services: Arc<dyn Services> = Arc::new(TestServices);
+    let mut lines = Vec::new();
+    let mut passed = 0;
+    for (i, t) in tests.iter().enumerate() {
+        if cancel.is_cancelled() {
+            lines.push("Cancelled.".to_owned());
+            break;
+        }
+        let label = t.name.clone().unwrap_or_else(|| format!("test {}", i + 1));
+        let args = t.args.clone().unwrap_or_else(|| json!({}));
+        let outcome = runtime
+            .call(app, services.clone(), data.clone(), &t.tool, args)
+            .await;
+        let (failed_call, text) = match &outcome.result {
+            Ok(r) => (false, r.content.clone()),
+            Err(CallError::Invalid(m) | CallError::Failed(m)) => (true, m.clone()),
+            Err(e) => (true, e.to_string()),
+        };
+        let missing: Vec<&String> = t.expect.iter().filter(|x| !text.contains(x.as_str())).collect();
+        let verdict = match (t.fails, failed_call) {
+            (false, true) => Some(format!("the call failed: {}", quoted(&text))),
+            (true, false) => Some(format!("the call should fail but answered: {}", quoted(&text))),
+            _ if !missing.is_empty() => Some(format!(
+                "{} not found in: {}",
+                missing
+                    .iter()
+                    .map(|m| format!("{m:?}"))
+                    .collect::<Vec<_>>()
+                    .join(", "),
+                quoted(&text)
+            )),
+            _ => None,
+        };
+        match verdict {
+            None => {
+                passed += 1;
+                lines.push(format!("ok   {label} ({})", t.tool));
+            }
+            Some(why) => lines.push(format!("FAIL {label} ({}): {why}", t.tool)),
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    let all = passed == tests.len();
+    lines.push(format!("{passed} of {} tests passed.", tests.len()));
+    (all, lines.join("\n"))
 }
 
 /// Takes the screenshots in one browser session without network.

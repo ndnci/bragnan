@@ -459,8 +459,8 @@
         "missing": "The sandbox has no browser image (BRAGNAN_SANDBOX_BROWSER_IMAGE on the server)."
       },
       "app_builds": {
-        "label": "App writing",
-        "hint": "The assistant can write, build and install apps for the people who ask.",
+        "label": "Apps in Rust",
+        "hint": "The assistant writes apps in JavaScript, with no build. On, it can also build apps in Rust when someone asks: each build takes minutes and up to 2 GB of memory in the sandbox.",
         "missing": "The sandbox has no build image (BRAGNAN_SANDBOX_BUILD_IMAGE on the server)."
       }
     }
@@ -3045,7 +3045,6 @@
     "title": "Apps your assistant wrote",
     "intro": "Ask your assistant to make an app: it writes the code, tests it in the sandbox and takes screenshots. You decide whether to install it for yourself or to publish it.",
     "empty": "No drafts yet. Ask your assistant, for example: “Make me an app to track my reading.”",
-    "noBuilds": "Your administrator has not enabled app building on this instance, so your assistant cannot test apps yet.",
     "untitled": "Untitled app",
     "line": "{id} · revision {revision} · {when}",
     "detailLine": "{id} {version} · revision {revision}",

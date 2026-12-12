@@ -134,15 +134,16 @@ back to the previous version, and admins can block an app, a version or a publis
 
 ## Ask your assistant
 
-When the instance has app writing on (Administration → Instance → Code sandbox, see
-[the sandbox guide](../operations/sandbox.md#app-builds)), you can ask your assistant for an app
-instead (design: [ADR-0032](../architecture/adr/0032-agent-authored-apps.md)):
+You can ask your assistant for an app instead (design:
+[ADR-0032](../architecture/adr/0032-agent-authored-apps.md),
+[ADR-0046](../architecture/adr/0046-javascript-apps.md)):
 
-1. It writes a draft: the manifest, the Rust tools with their unit tests, an optional interface and
-   `preview.json`, sample tool outputs for the screenshots.
-2. It builds the draft in the sandbox, with no network: `cargo test`, then the WebAssembly module,
-   then screenshots of the interface and the registry's checks. It reads the report and fixes the
-   draft until everything passes.
+1. It writes a draft: the manifest, the tools in [JavaScript](javascript.md), their tests in
+   `tests.json`, an optional interface and `preview.json`, sample tool outputs for the
+   screenshots.
+2. It builds the draft in seconds: it checks the script, runs the tests on an empty database
+   with no network, then takes screenshots of the interface when the sandbox has a browser and
+   runs the registry's checks. It reads the report and fixes the draft until everything passes.
 3. **Apps → Drafts** shows each draft with its files, test output, screenshots and checks. *Install
    for me* installs it for you alone, as a version like `1.0.0-draft.3`, after the usual
    permission review; the assistant can offer this too, and asks you each time.
@@ -151,6 +152,10 @@ instead (design: [ADR-0032](../architecture/adr/0032-agent-authored-apps.md)):
    then review it. A draft whose lines look like a key or a password cannot be published. *Download
    signed* gives the package, to submit elsewhere.
 
-Drafts use only the SDK, `serde` and `serde_json`: the build image holds no other crate.
+If you ask for an app in Rust, the assistant writes the tools in Rust with their unit tests and
+builds them in the sandbox: `cargo test`, then the WebAssembly module. This needs **Apps in
+Rust** on (Administration → Instance → Code sandbox, see
+[the sandbox guide](../operations/sandbox.md#app-builds)). Such drafts use only the SDK, `serde`
+and `serde_json`: the build image holds no other crate.
 
 [`Output`]: ../../sdk/rust/src/lib.rs

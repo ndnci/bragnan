@@ -459,8 +459,8 @@
         "missing": "La sandbox non ha un'immagine del browser (BRAGNAN_SANDBOX_BROWSER_IMAGE sul server)."
       },
       "app_builds": {
-        "label": "Scrittura di app",
-        "hint": "L'assistente può scrivere, compilare e installare app per chi lo chiede.",
+        "label": "App in Rust",
+        "hint": "L'assistente scrive le app in JavaScript, senza compilazione. Se attivo, può anche compilare app in Rust quando gli viene chiesto: ogni compilazione richiede alcuni minuti e fino a 2 GB di memoria nella sandbox.",
         "missing": "La sandbox non ha un'immagine di compilazione (BRAGNAN_SANDBOX_BUILD_IMAGE sul server)."
       }
     }
@@ -3045,7 +3045,6 @@
     "title": "App scritte dal tuo assistente",
     "intro": "Chiedi un’app al tuo assistente: scrive il codice, lo prova nella sandbox e fa gli screenshot. Decidi tu se installarla per te o pubblicarla.",
     "empty": "Ancora nessuna bozza. Chiedi al tuo assistente, per esempio: «Fammi un’app per seguire le mie letture».",
-    "noBuilds": "L’amministrazione non ha attivato la compilazione delle app su questa istanza, quindi il tuo assistente non può ancora provare app.",
     "untitled": "App senza titolo",
     "line": "{id} · revisione {revision} · {when}",
     "detailLine": "{id} {version} · revisione {revision}",

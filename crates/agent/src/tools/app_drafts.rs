@@ -25,9 +25,14 @@ pub const INSTALL: &str = "app_draft_install";
 pub const SUBMIT: &str = "app_draft_submit";
 
 const OVERVIEW: &str = include_str!("app_guide.md");
+const RUST: &str = include_str!("app_guide_rust.md");
 const MANIFEST: &str = include_str!("../../../../docs/apps/manifest.md");
 const INTERFACE: &str = include_str!("../../../../docs/apps/interfaces.md");
-const EXAMPLE_CODE: &str = include_str!("../../../../examples/apps/habits/src/lib.rs");
+const JAVASCRIPT: &str = include_str!("../../../../docs/apps/javascript.md");
+const EXAMPLE_SCRIPT: &str = include_str!("../../../../examples/apps/shopping/app.js");
+const EXAMPLE_MANIFEST: &str = include_str!("../../../../examples/apps/shopping/manifest.json");
+const EXAMPLE_MIGRATION: &str = include_str!("../../../../examples/apps/shopping/migrations/0001_items.sql");
+const RUST_CODE: &str = include_str!("../../../../examples/apps/habits/src/lib.rs");
 const EXAMPLE_PAGE: &str = include_str!("../../../../examples/apps/habits/app/ui/index.html");
 
 /// What the app tools need: the sandbox and runtime to build, where app data lives to install,
@@ -89,13 +94,17 @@ struct Guide;
 static GUIDE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: GUIDE,
     title: "Read the app writing guide",
-    description: "How to write a Bragnan app (tools in Rust, an optional interface) when the person asks \
-                  you to make, build or create an app: the workflow, the files, the SDK, the manifest, \
-                  interfaces and a complete example. Read `overview` before writing a draft.",
+    description: "How to write a Bragnan app (tools in JavaScript, an optional interface) when the person \
+                  asks you to make, build or create an app: the workflow, the files, the JavaScript API, the \
+                  manifest, interfaces and a complete example. Read `overview` before writing a draft; \
+                  `rust` only when the person asks for an app in Rust.",
     parameters: json!({
         "type": "object",
         "properties": {
-            "topic": { "type": "string", "enum": ["overview", "manifest", "interface", "example"] }
+            "topic": {
+                "type": "string",
+                "enum": ["overview", "javascript", "manifest", "interface", "example", "rust"]
+            }
         },
         "required": ["topic"],
         "additionalProperties": false
@@ -120,8 +129,10 @@ impl Tool for Guide {
                 "interface" => {
                     format!("{INTERFACE}\n\n## Example page (habits app)\n\n```html\n{EXAMPLE_PAGE}\n```\n")
                 }
-                "example" => format!(
-                    "# Example: src/lib.rs of the habits app\n\nThree tools on the app's SQLite database, with tests.\n\n```rust\n{EXAMPLE_CODE}\n```\n"
+                "javascript" => JAVASCRIPT.to_string(),
+                "example" => example(),
+                "rust" => format!(
+                    "{RUST}\n## Example: src/lib.rs of the habits app\n\nThree tools on the app's SQLite database, with tests.\n\n```rust\n{RUST_CODE}\n```\n"
                 ),
                 _ => OVERVIEW.to_string(),
             };
@@ -132,6 +143,15 @@ impl Tool for Guide {
             })
         })
     }
+}
+
+fn example() -> String {
+    format!(
+        "# Example: the shopping list app\n\nFour tools on the app's SQLite database, in JavaScript.\n\n\
+         ## manifest.json\n\n```json\n{EXAMPLE_MANIFEST}\n```\n\n\
+         ## migrations/0001_items.sql\n\n```sql\n{EXAMPLE_MIGRATION}\n```\n\n\
+         ## app.js\n\n```js\n{EXAMPLE_SCRIPT}\n```\n"
+    )
 }
 
 struct Write;
@@ -152,7 +172,7 @@ static WRITE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "path": { "type": "string", "description": "e.g. manifest.json, src/lib.rs, ui/index.html" },
+                        "path": { "type": "string", "description": "e.g. manifest.json, app.js, tests.json, ui/index.html" },
                         "content": { "type": "string" }
                     },
                     "required": ["path", "content"],
@@ -345,10 +365,11 @@ struct Build(Arc<AppAuthoring>);
 static BUILD_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: BUILD,
     title: "Build and test an app draft",
-    description: "Compiles an app draft's code to WebAssembly and runs its tests in the sandbox (no \
-                  network), takes screenshots of its interface from preview.json, packages it and runs \
-                  the checks a registry would. Returns the compiler messages, the test output and the \
-                  checks: fix the draft and build again until it passes.",
+    description: "Checks an app draft and runs its tests: a JavaScript app is loaded and its tests.json \
+                  run in seconds; a Rust app is compiled to WebAssembly and tested in the sandbox. Takes \
+                  screenshots of its interface from preview.json when the server can, packages it and \
+                  runs the checks a registry would. Returns the errors, the test output and the checks: \
+                  fix the draft and build again until it passes.",
     parameters: json!({
         "type": "object",
         "properties": { "draft_id": { "type": "string" } },
@@ -562,9 +583,11 @@ mod tests {
     fn the_guide_fits_in_a_tool_result() {
         for text in [
             OVERVIEW.to_string(),
+            JAVASCRIPT.to_string(),
             MANIFEST.to_string(),
             format!("{INTERFACE}{EXAMPLE_PAGE}"),
-            EXAMPLE_CODE.to_string(),
+            example(),
+            format!("{RUST}{RUST_CODE}"),
         ] {
             assert!(
                 text.chars().count() < crate::executor::MAX_TOOL_OUTPUT_CHARS - 500,

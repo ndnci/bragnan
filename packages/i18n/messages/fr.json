@@ -459,8 +459,8 @@
         "missing": "Le bac à sable n'a pas d'image de navigateur (BRAGNAN_SANDBOX_BROWSER_IMAGE sur le serveur)."
       },
       "app_builds": {
-        "label": "Écriture d'apps",
-        "hint": "L'assistant peut écrire, compiler et installer des apps pour les personnes qui le demandent.",
+        "label": "Apps en Rust",
+        "hint": "L'assistant écrit les apps en JavaScript, sans compilation. Activé, il peut aussi compiler des apps en Rust quand on le lui demande : chaque compilation prend plusieurs minutes et jusqu'à 2 Go de mémoire dans le bac à sable.",
         "missing": "Le bac à sable n'a pas d'image de compilation (BRAGNAN_SANDBOX_BUILD_IMAGE sur le serveur)."
       }
     }
@@ -3045,7 +3045,6 @@
     "title": "Apps écrites par votre assistant",
     "intro": "Demandez une app à votre assistant : il écrit le code, le teste dans le bac à sable et fait des captures d’écran. C’est vous qui décidez de l’installer pour vous ou de la publier.",
     "empty": "Aucun brouillon pour l’instant. Demandez par exemple à votre assistant : « Fais-moi une app pour suivre mes lectures. »",
-    "noBuilds": "Votre administrateur n’a pas activé la compilation d’apps sur cette instance : votre assistant ne peut pas encore tester d’apps.",
     "untitled": "App sans titre",
     "line": "{id} · révision {revision} · {when}",
     "detailLine": "{id} {version} · révision {revision}",

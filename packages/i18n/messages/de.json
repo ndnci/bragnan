@@ -459,8 +459,8 @@
         "missing": "Die Sandbox hat kein Browser-Image (BRAGNAN_SANDBOX_BROWSER_IMAGE auf dem Server)."
       },
       "app_builds": {
-        "label": "Apps schreiben",
-        "hint": "Der Assistent kann für die Personen, die darum bitten, Apps schreiben, bauen und installieren.",
+        "label": "Apps in Rust",
+        "hint": "Der Assistent schreibt Apps in JavaScript, ohne Build. Eingeschaltet kann er auf Wunsch auch Apps in Rust bauen: Jeder Build dauert einige Minuten und braucht bis zu 2 GB Speicher in der Sandbox.",
         "missing": "Die Sandbox hat kein Build-Image (BRAGNAN_SANDBOX_BUILD_IMAGE auf dem Server)."
       }
     }
@@ -3045,7 +3045,6 @@
     "title": "Apps, die dein Assistent geschrieben hat",
     "intro": "Bitte deinen Assistenten um eine App: Er schreibt den Code, testet ihn in der Sandbox und macht Screenshots. Du entscheidest, ob du sie für dich installierst oder veröffentlichst.",
     "empty": "Noch keine Entwürfe. Frag deinen Assistenten zum Beispiel: „Mach mir eine App, um meine Lektüre zu verfolgen.“",
-    "noBuilds": "Deine Administration hat das Bauen von Apps auf dieser Instanz nicht aktiviert, daher kann dein Assistent noch keine Apps testen.",
     "untitled": "App ohne Titel",
     "line": "{id} · Revision {revision} · {when}",
     "detailLine": "{id} {version} · Revision {revision}",

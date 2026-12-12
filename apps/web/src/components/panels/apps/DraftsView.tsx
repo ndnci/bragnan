@@ -43,7 +43,6 @@ function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
   if (!drafts.data) return <PanelSkeleton rows={2} />;
   return (
     <Card id="drafts" title={t("title")} intro={t("intro")}>
-      {!drafts.data.builds && <Alert color="gray">{t("noBuilds")}</Alert>}
       {drafts.data.drafts.length === 0 ? (
         <Empty>{t("empty")}</Empty>
       ) : (

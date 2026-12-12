@@ -1,5 +1,5 @@
 //! The code sandbox's optional features (ADR-0045): programs with internet access, the browser and
-//! app building. An instance administrator turns them on or off in the interface; until they
+//! building apps in Rust (JavaScript apps need no build, ADR-0046). An instance administrator turns them on or off in the interface; until they
 //! choose, the environment's initial values apply (`BRAGNAN_SANDBOX_INTERNET`, `_BROWSER`,
 //! `_APP_BUILDS`). A request is not offered the tools of a feature that is off.
 
@@ -8,7 +8,7 @@ use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::tools::{app_drafts, browser, code};
+use crate::tools::{browser, code};
 
 /// Which optional features of the code sandbox are on.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -18,7 +18,8 @@ pub struct Features {
     pub internet: bool,
     /// The browser tools. They reach pages through the same proxy, so they need `internet`.
     pub browser: bool,
-    /// The assistant writes, builds and installs apps.
+    /// The assistant may also write apps in Rust, compiled in the sandbox. Apps in JavaScript
+    /// need no build and are always offered.
     pub app_builds: bool,
 }
 
@@ -31,14 +32,6 @@ const BROWSER_TOOLS: [&str; 8] = [
     browser::DOWNLOADS,
     browser::CLOSE,
     browser::HANDOVER,
-];
-const APP_TOOLS: [&str; 6] = [
-    app_drafts::GUIDE,
-    app_drafts::WRITE,
-    app_drafts::READ,
-    app_drafts::BUILD,
-    app_drafts::INSTALL,
-    app_drafts::SUBMIT,
 ];
 
 impl Features {
@@ -71,9 +64,7 @@ impl Features {
         if !self.browser {
             off.extend(BROWSER_TOOLS);
         }
-        if !self.app_builds {
-            off.extend(APP_TOOLS);
-        }
+        // Rust apps off: app_draft_build refuses a Rust draft, and writing JavaScript apps stays.
         off
     }
 }
@@ -155,6 +146,7 @@ pub async fn set(tx: &mut Tx, scope: Scope, f: Features) -> Result<Features, Err
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tools::app_drafts;
 
     #[test]
     fn features_that_are_off_take_their_tools_away() {
@@ -166,7 +158,7 @@ mod tests {
         assert!(all.off_tools().is_empty());
         let off = Features::default().off_tools();
         assert!(off.contains(&code::RUN_ONLINE) && off.contains(&browser::ACT));
-        assert!(off.contains(&app_drafts::BUILD) && !off.contains(&code::RUN));
+        assert!(!off.contains(&app_drafts::BUILD) && !off.contains(&code::RUN));
         // The browser needs internet access.
         let browser_only = Features {
             browser: true,

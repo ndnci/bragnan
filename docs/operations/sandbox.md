@@ -74,7 +74,7 @@ the other services.
 
 **Features, in the interface.** Administrators turn the optional features on and off in
 **Administration → Instance → Code sandbox** (ADR-0045): internet access for programs, the
-browser and app writing. The card also shows what the controller can do (gVisor, allowed hosts,
+browser and apps in Rust. The card also shows what the controller can do (gVisor, allowed hosts,
 browser and build images); a feature it cannot offer stays off. Each change applies to the next
 requests and is audited. The assistant has no tool to change them.
 
@@ -89,7 +89,7 @@ The worker and the API:
 | `BRAGNAN_SANDBOX_TOKEN` / `_FILE` | — | The shared token, at least 32 characters. |
 | `BRAGNAN_SANDBOX_INTERNET` | `false` | Initially offer **Run code with internet access** (see below). |
 | `BRAGNAN_SANDBOX_BROWSER` | `false` | Initially offer the browser tools (see [The browser](#the-browser)); needs internet access. |
-| `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant write apps (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
+| `BRAGNAN_SANDBOX_APP_BUILDS` | `false` | Initially let the assistant build apps in Rust (see [App builds](#app-builds)); needs the controller's `BRAGNAN_SANDBOX_BUILD_IMAGE`. |
 
 The controller (`bragnan-sandbox`):
 
@@ -201,9 +201,10 @@ Then turn **Browser** on in **Administration → Instance → Code sandbox**.
 
 ## App builds
 
-The assistant can write an app on request (design: ADR-0032; the format: [`docs/apps`](../apps/)). Its Rust
-code is compiled to WebAssembly and its tests are run by the controller in a dedicated image, then
-the interface is rendered by the browser with sample data for the screenshots.
+The assistant writes apps on request in JavaScript, which needs no build and no sandbox
+(design: ADR-0032, ADR-0046; the format: [`docs/apps`](../apps/)). With a browser image, the
+sandbox takes screenshots of their interface. Apps in Rust are optional: their code is compiled
+to WebAssembly and its tests are run by the controller in a dedicated image.
 
 ```
 # The sandbox service
@@ -211,7 +212,7 @@ BRAGNAN_SANDBOX_BUILD_IMAGE=ghcr.io/OWNER/bragnan-sandbox-build:latest
 BRAGNAN_SANDBOX_BROWSER_IMAGE=ghcr.io/OWNER/bragnan-sandbox-browser:latest   # for screenshots
 ```
 
-Then turn **App writing** on in **Administration → Instance → Code sandbox**.
+Then turn **Apps in Rust** on in **Administration → Instance → Code sandbox**.
 
 - The image (about 1.2 GB) holds the Rust toolchain, the app SDK and its few dependencies,
   vendored, and a warm build cache. Builds never have network access: an app can only use the
@@ -296,7 +297,7 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
   controller has no `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 - **"This sandbox has no browser"** (or the health center says so): the browser is on but the
   controller has no `BRAGNAN_SANDBOX_BROWSER_IMAGE`.
-- **"This sandbox does not build apps"**: app writing is on but the controller has no
+- **"This sandbox does not build apps"**: apps in Rust are on but the controller has no
   `BRAGNAN_SANDBOX_BUILD_IMAGE`. A build that ends "killed" needs more
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
 - **The browser cannot open a page**: the site is not in `BRAGNAN_SANDBOX_EGRESS_ALLOW`, or it

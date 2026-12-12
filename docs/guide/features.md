@@ -99,8 +99,8 @@ it ran; **Make it an app** turns one you want to keep into an app.
 ## Apps, skills and MCP
 
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
-  and you see them before you install it. The agent can also write apps for you, built and tested
-  offline. ([Writing apps](../apps/README.md))
+  and you see them before you install it. The agent can also write apps for you in JavaScript,
+  tested in seconds with no build. ([Writing apps](../apps/README.md))
 - **Skills** are reusable instructions.
   ([ADR-0019](../architecture/adr/0019-skills.md))
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.

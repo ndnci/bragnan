@@ -40,8 +40,9 @@ The assistant's tools:
 | `app_draft_install` | critical | Installs the built draft for the person, with the permissions they accept |
 | `app_draft_submit` | critical, sends out | Submits the built draft to this instance's registry |
 
-Critical tools ask every time, whatever the person's rules. The tools exist only when the worker
-has `BRAGNAN_SANDBOX_APP_BUILDS`. The submit tool also needs the instance to serve a registry.
+Critical tools ask every time, whatever the person's rules. The submit tool also needs the
+instance to serve a registry. Since ADR-0046 the assistant writes apps in JavaScript, with no
+sandbox build; the build below is for apps in Rust only.
 
 ### Builds in the sandbox, offline
 The controller (ADR-0025) gets a third kind of container, from `BRAGNAN_SANDBOX_BUILD_IMAGE`:
