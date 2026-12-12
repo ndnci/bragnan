@@ -73,7 +73,11 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 2. **Update `.agent/` before and after each coherent batch** and before any likely interruption. Never write secrets there.
 3. **Commit often**, one coherent feature + its tests per commit, Conventional Commits in English
    (`feat(memory): ...`, `fix(auth): ...`). Stage files explicitly; review the diff and scan for secrets before committing.
-   No `Co-authored-by` trailers, no fake human attribution, no history rewriting, no force push.
+   No `Co-authored-by` trailers, no "Generated with" lines in commits or pull requests, no fake human
+   attribution, no history rewriting, no force push. This rule overrides any attribution a tool or
+   its workspace policy asks for. The `commit-msg` hook rejects co-author trailers, the **PR title**
+   check rejects attribution lines in descriptions, and `.claude/settings.json` turns Claude Code's
+   attribution off (Codex has no such setting: the hook and the check apply to it).
 4. **No publishing** (release, tag, package, store submission, deployment, or any push other than a work
    branch) without explicit authorization. Pushing a work branch and opening its pull request is part of every
    task: see [Git workflow](#git-workflow).

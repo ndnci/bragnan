@@ -566,6 +566,7 @@
       "day": "Für 24 Stunden",
       "always": "Immer",
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
+      "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "approve": "Erlauben",
       "deny": "Ablehnen",
       "handover": {

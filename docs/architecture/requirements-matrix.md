@@ -48,6 +48,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 |---|---|---|---|---|---|
 | A-001..002 | Typed run protocol, event store, SSE with resume | done | `crates/agent/src/runs.rs`, `crates/api/src/routes/runs.rs` | `crates/agent/tests/runs.rs`, E2E "agent run" | ADR-0005 |
 | A-003..006 | Tools, policy (deny by default), approvals, kill switch, bounded loop, checkpoints | done | `crates/agent/src/executor.rs`, `crates/agent/src/tools` | `crates/agent/tests/executor.rs`, `crates/agent/tests/adversarial.rs`, E2E "tools" | ADR-0009 |
+| A-008 | Outside content (web, email, MCP, API answers, attachments) makes outgoing actions ask, except browser steps on a site the request opened | done | `crates/agent/src/policy.rs`, `crates/agent/src/executor.rs`, `crates/agent/src/tools/browser.rs` | `crates/agent/tests/executor.rs` (outside_content_makes_outgoing_actions_ask), `crates/agent/src/tools/mod.rs` unit tests | ADR-0039 |
 | A-009 | Settings from the chat: find_settings and change_setting over one catalog; security and permission settings screen only | done | `crates/agent/src/settings_catalog.rs`, `crates/agent/src/tools/settings.rs` | `crates/agent/tests/settings.rs`, `crates/agent/src/settings_catalog.rs` unit tests | ADR-0040 |
 | P-001..002 | Provider trait and adapters | done | `crates/providers` | `crates/providers/tests/adapters.rs`, E2E "models" | — |
 | P-003..006 | Catalogue, prices, profiles, usage, budgets | done | `crates/agent/src/usage.rs` | `crates/agent/tests/billing.rs`, E2E "budgets" | ADR-0010 |

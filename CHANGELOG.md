@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Security
+- Once a request has read outside content (a web page, an email, an MCP or API answer, an
+  attached file), its outgoing actions ask you first even when you allowed them "always"; browser
+  steps that stay on a site the request opened do not. The approval says why (ADR-0039).
+
 ### Assistant
 - Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
   and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
