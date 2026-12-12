@@ -42,7 +42,13 @@ and the history. Asking the person to make the account by hand defeats the reque
   `totp`.
 - Keys are recognized as 16 to 128 base32 characters in one case with a digit, in equal groups
   when split, so words are left alone; a key without any digit (about 4% of 16-character keys,
-  far fewer for longer ones) is not recognized and would show in page reads. A key shown only
-  as a QR code cannot be read: the site's "enter the key by hand" option is needed.
+  far fewer for longer ones) is not recognized and would show in page reads.
+- A key shown only as a QR code is read from the page's pictures: each square-ish picture, then
+  the visible page (a code drawn as a background), decoded in the driver (jsQR, pure
+  JavaScript). Only codes holding an `otpauth://` address with a secret count. Screenshots
+  for the model are decoded before they leave the driver: each key code found is covered with
+  a black box and the page captured again, until none is left; a full-page capture too long to
+  decode is refused rather than sent unchecked. Recordings and the live view, which only the
+  person sees, are not covered.
 - Adding a key is limited to the pending login of the same request: setting up two-step
   sign-in on an existing account is the person's to do.

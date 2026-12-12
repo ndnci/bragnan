@@ -7,8 +7,10 @@
 ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright:v1.65.2-noble
 FROM ${PLAYWRIGHT_IMAGE}
 WORKDIR /opt/bragnan-browser
-# The driver's only dependency, at the exact version of the browsers in the base image.
-RUN npm install --omit=dev --no-audit --no-fund --ignore-scripts playwright-core@1.65.2 \
+# The driver's dependencies: Playwright at the exact version of the browsers in the base image,
+# and the QR code reader for two-step keys (ADR-0042), at the versions of services/browser.
+RUN npm install --omit=dev --no-audit --no-fund --ignore-scripts \
+        playwright-core@1.65.2 jsqr@1.4.0 pngjs@7.0.0 \
     && rm -rf /root/.npm
 COPY services/browser/src/ ./src/
 COPY deploy/docker/sandbox-node-proxy.cjs /usr/local/lib/bragnan/node-proxy.cjs
