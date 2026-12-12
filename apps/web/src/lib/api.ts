@@ -786,6 +786,16 @@ export function useSetSandboxFeatures() {
   });
 }
 
+/** The sites programs and the browser may reach; `null`: everything the sandbox allows. */
+export function useSetSandboxSites() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (sites: string[] | null) =>
+      unwrap(api.PUT("/api/v1/admin/sandbox/sites", { body: { sites } })),
+    onSuccess: (data) => qc.setQueryData(sandboxKeys.settings, data),
+  });
+}
+
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({

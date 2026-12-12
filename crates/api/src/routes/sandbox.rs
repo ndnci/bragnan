@@ -6,7 +6,7 @@ use bragnan_agent::sandbox_features::{self as features, Features};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Scope, db_err};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::{
@@ -39,6 +39,9 @@ pub struct Capabilities {
     pub browser: bool,
     /// App builds: the controller has the build image.
     pub builds: bool,
+    /// The sites runs with network may reach, as the controller allows them
+    /// (`BRAGNAN_SANDBOX_EGRESS_ALLOW`, `_PRIVATE`): the most the instance's own list can allow.
+    pub sites: Vec<String>,
 }
 
 /// The code sandbox for administrators: whether it is set up, what its controller can do (absent
@@ -53,6 +56,18 @@ pub struct SandboxDto {
     pub features: Features,
     /// An administrator chose them; until then the environment's values apply.
     pub chosen: bool,
+    /// The sites programs and the browser may reach, inside what the controller allows; `None`:
+    /// everything the controller allows.
+    pub sites: Option<Vec<String>>,
+}
+
+/// The sites programs and the browser may reach (ADR-0045).
+#[derive(Deserialize, ToSchema)]
+#[schema(as = SandboxSites)]
+pub struct SitesBody {
+    /// Host names, `*.domain`, `*`, or `host:port` for a service on the local network; at most
+    /// 100. `null`: everything the sandbox's controller allows.
+    pub sites: Option<Vec<String>>,
 }
 
 fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
@@ -70,6 +85,7 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
     let on = features_on(state, scope).await?;
     let mut tx = state.db.scoped(scope).await?;
     let chosen = features::chosen(&mut tx).await?;
+    let sites = features::sites(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let health = match &state.sandbox {
         Some(c) => c.health().await.ok(),
@@ -80,12 +96,14 @@ async fn view(state: &AppState, scope: Scope) -> Result<SandboxDto, Error> {
         network: h.network,
         browser: h.browser,
         builds: h.builds,
+        sites: h.sites,
     });
     Ok(SandboxDto {
         configured: state.sandbox.is_some(),
         controller,
         features: on,
         chosen,
+        sites,
     })
 }
 
@@ -114,5 +132,21 @@ pub async fn set_features(
         app_builds = req.app_builds,
         "code sandbox features changed"
     );
+    Ok(Json(view(&state, ctx.scope()).await?))
+}
+
+#[utoipa::path(put, operation_id = "setSandboxSites", path = "/api/v1/admin/sandbox/sites", tag = "agent",
+    request_body = SitesBody,
+    responses((status = 200, body = SandboxDto), (status = 400, body = Problem), (status = 403, body = Problem)))]
+pub async fn set_sites(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<SitesBody>,
+) -> ApiResult<Json<SandboxDto>> {
+    admin_only(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let sites = features::set_sites(&mut tx, ctx.scope(), req.sites).await?;
+    tx.commit().await.map_err(db_err)?;
+    tracing::warn!(sites = ?sites, "code sandbox sites changed");
     Ok(Json(view(&state, ctx.scope()).await?))
 }

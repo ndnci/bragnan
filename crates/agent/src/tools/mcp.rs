@@ -102,11 +102,17 @@ impl McpTool {
             Endpoint::Http(url) => url,
             Endpoint::Stdio { command, network } => {
                 let env = servers::environment(&ctx.db, &ctx.envelope, ctx.scope, self.server_id).await?;
+                let allow = if *network {
+                    crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?
+                } else {
+                    None
+                };
                 let target = StdioTarget {
                     sandbox: self.access.sandbox.as_ref(),
                     command,
                     env,
                     network: *network,
+                    allow,
                 };
                 let mut session = Session::open_stdio(target, CALL_TIMEOUT)
                     .await

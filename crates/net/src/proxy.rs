@@ -41,7 +41,12 @@ pub struct Rules {
     any_public: bool,
     hosts: Vec<HostPattern>,
     private: Vec<(String, u16)>,
+    /// Rules a destination must also pass: an instance's own list inside the controller's.
+    within: Option<Box<Rules>>,
 }
+
+/// Most entries in a list of allowed sites.
+pub const MAX_SITES: usize = 100;
 
 /// Why a destination was refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -147,13 +152,71 @@ impl Rules {
         Ok(rules)
     }
 
+    /// Rules from one list of sites: host names, `*.domain`, `*`, or `host:port` for a private
+    /// destination. At most [`MAX_SITES`].
+    pub fn from_sites(sites: &[String]) -> Result<Self, String> {
+        if sites.len() > MAX_SITES {
+            return Err(format!("at most {MAX_SITES} sites"));
+        }
+        let (private, public): (Vec<&String>, Vec<&String>) = sites.iter().partition(|s| {
+            s.trim()
+                .rsplit_once(':')
+                .is_some_and(|(_, p)| p.parse::<u16>().is_ok())
+        });
+        let join = |v: Vec<&String>| v.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(",");
+        Self::parse(&join(public), &join(private))
+    }
+
+    /// These rules, with every destination also checked against `inner`: a narrower list never
+    /// allows more than these rules do.
+    pub fn narrowed(&self, inner: Rules) -> Self {
+        let mut r = self.clone();
+        r.within = Some(Box::new(inner));
+        r
+    }
+
+    /// The entries, as they would be written: for an administrator to see what is allowed.
+    pub fn sites(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        if self.any_public {
+            out.push("*".to_owned());
+        }
+        for h in &self.hosts {
+            out.push(match h {
+                HostPattern::Exact(h) => h.clone(),
+                HostPattern::Subdomains(s) => format!("*{s}"),
+            });
+        }
+        out.extend(self.private.iter().map(|(h, p)| {
+            if h.contains(':') {
+                format!("[{h}]:{p}")
+            } else {
+                format!("{h}:{p}")
+            }
+        }));
+        out
+    }
+
     /// Whether any destination at all is allowed.
     pub fn is_empty(&self) -> bool {
-        !self.any_public && self.hosts.is_empty() && self.private.is_empty()
+        (!self.any_public && self.hosts.is_empty() && self.private.is_empty())
+            || self.within.as_ref().is_some_and(|w| w.is_empty())
     }
 
     /// The egress policy for a destination, or why it is refused before any lookup.
     pub fn decide(&self, host: &str, port: u16) -> Result<Policy, Refusal> {
+        let outer = self.decide_own(host, port)?;
+        let Some(inner) = &self.within else {
+            return Ok(outer);
+        };
+        // Private destinations need both lists to name them.
+        match (outer, inner.decide(host, port)?) {
+            (Policy::AllowPrivate, Policy::AllowPrivate) => Ok(Policy::AllowPrivate),
+            _ => Ok(Policy::PublicOnly),
+        }
+    }
+
+    fn decide_own(&self, host: &str, port: u16) -> Result<Policy, Refusal> {
         let host = normalize(host);
         if !valid_name(&host) {
             return Err(Refusal::BadRequest);
@@ -443,6 +506,32 @@ mod tests {
         assert!(Rules::parse("a b", "").is_err());
         assert!(Rules::parse("", "nas.lan").is_err());
         assert!(Rules::parse("", "nas.lan:0").is_err());
+
+        // An instance's own list narrows the controller's, never widens it.
+        let sites = |v: &[&str]| v.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        let inner = Rules::from_sites(&sites(&["pypi.org", "github.com", "nas.lan:8080"])).unwrap();
+        let n = r.narrowed(inner);
+        assert_eq!(n.decide("pypi.org", 443), Ok(Policy::PublicOnly));
+        assert_eq!(n.decide("files.pythonhosted.org", 443), Err(Refusal::NotAllowed));
+        assert_eq!(n.decide("github.com", 443), Err(Refusal::NotAllowed));
+        assert_eq!(n.decide("nas.lan", 8080), Ok(Policy::AllowPrivate));
+        let public_only = Rules::from_sites(&sites(&["*"])).unwrap();
+        assert_eq!(
+            r.narrowed(public_only).decide("nas.lan", 8080),
+            Err(Refusal::Port)
+        );
+        assert!(any.narrowed(Rules::default()).is_empty());
+        assert_eq!(
+            r.sites(),
+            sites(&[
+                "pypi.org",
+                "*.pythonhosted.org",
+                "example.com",
+                "nas.lan:8080",
+                "[fd00::1]:9000"
+            ])
+        );
+        assert!(Rules::from_sites(&vec!["a.example".to_owned(); MAX_SITES + 1]).is_err());
     }
 
     #[test]

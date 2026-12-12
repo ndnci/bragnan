@@ -212,6 +212,7 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
             command: Vec::new(),
             env: Default::default(),
             network: true,
+            allow: None,
             browser: true,
         })
         .await
