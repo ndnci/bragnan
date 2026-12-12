@@ -971,10 +971,10 @@ test("storage: add a bucket, then move every file there with checks, a switch an
 test("activity: find a past run, follow its map and timeline, inspect a step", async () => {
   await openMenuItem("Activity");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("textbox", { name: "Search runs" }).fill("Vega");
+  await dialog.getByRole("textbox", { name: "Search runs" }).fill("old draft");
   const runs = dialog.getByRole("list", { name: "Runs" });
   await expect(runs.getByRole("button")).toHaveCount(1);
-  await expect(runs).toContainText("Call yourself Vega");
+  await expect(runs).toContainText("Delete the old draft");
   await dialog
     .locator("label")
     .filter({ hasText: /^Failed$/ })
