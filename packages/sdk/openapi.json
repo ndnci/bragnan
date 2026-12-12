@@ -15483,7 +15483,7 @@
         "properties": {
           "builds": {
             "type": "boolean",
-            "description": "The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`)."
+            "description": "The assistant can build apps in Rust here (ADR-0045); JavaScript apps need nothing."
           },
           "drafts": {
             "type": "array",
@@ -24032,7 +24032,7 @@
         "properties": {
           "app_builds": {
             "type": "boolean",
-            "description": "The assistant writes, builds and installs apps."
+            "description": "The assistant may also write apps in Rust, compiled in the sandbox. Apps in JavaScript\nneed no build and are always offered."
           },
           "browser": {
             "type": "boolean",

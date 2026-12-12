@@ -87,7 +87,22 @@ Top-level code that calls the host fails the check. Host calls belong in tools.
   waits for its compilation (about 3 s).
 - Rust apps work as before; the build image is only needed for them.
 - **Next** (separate changes):
-  - the assistant writes JavaScript apps by default, with no build in the sandbox, and Rust apps
-    only when builds are on;
   - Python is a runtime the administrator downloads when they turn it on;
   - a ready-made snapshot of the engine could take the start time down further.
+
+## Addendum: the assistant writes JavaScript apps
+
+The assistant's app tools (ADR-0032) write JavaScript by default:
+- **Always offered.** The draft tools no longer depend on the code sandbox. A JavaScript draft
+  is checked by `Runtime::verify`, then its tests run in the worker's app runtime, with the same
+  limits as an installed app.
+- **Tests in `tests.json`.** It holds a list of calls (tool, arguments, expected texts, or a
+  call that must fail). They run in order on one temporary database with the draft's migrations
+  applied. In tests, web requests fail, no secret is available and notifications go nowhere.
+  The file is not packaged.
+- **Screenshots** of the interface are taken only when the sandbox has a browser; otherwise the
+  report says so and the build still passes.
+- **Rust** stays possible when the person asks for it. It needs the sandbox's build image and
+  the instance's switch, now labelled *Apps in Rust* (ADR-0045); otherwise the build is refused
+  with a pointer to JavaScript. The writing guide has a `rust` topic for it, and its example is
+  the shopping list app.

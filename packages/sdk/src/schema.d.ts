@@ -4741,7 +4741,7 @@ export interface components {
             notes?: string;
         };
         AppDrafts: {
-            /** @description The assistant can build apps here (`BRAGNAN_SANDBOX_APP_BUILDS`). */
+            /** @description The assistant can build apps in Rust here (ADR-0045); JavaScript apps need nothing. */
             builds: boolean;
             drafts: components["schemas"]["AppDraft"][];
             /** @description The caller's publisher key (base64), once they have submitted or downloaded a signed app. */
@@ -7447,7 +7447,10 @@ export interface components {
         };
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
-            /** @description The assistant writes, builds and installs apps. */
+            /**
+             * @description The assistant may also write apps in Rust, compiled in the sandbox. Apps in JavaScript
+             *     need no build and are always offered.
+             */
             app_builds: boolean;
             /** @description The browser tools. They reach pages through the same proxy, so they need `internet`. */
             browser: boolean;

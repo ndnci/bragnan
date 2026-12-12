@@ -63,6 +63,9 @@ its Conventional Commits.
   module, and the folder is the app, with no build. The server runs it in its own JavaScript
   runtime, inside the same sandbox, limits and permissions as every app. The new example
   `examples/apps/shopping` is one (ADR-0046).
+- The assistant writes its apps in JavaScript, with no build and no code sandbox: a draft is
+  checked and its tests (`tests.json`) run in seconds. Apps in Rust remain for when you ask for
+  them; the sandbox switch for them is now called **Apps in Rust** (ADR-0046).
 
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
