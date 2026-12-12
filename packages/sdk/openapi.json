@@ -14615,14 +14615,10 @@
           "token",
           "display_name",
           "password",
-          "agent_name",
           "locale",
           "timezone"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string"
-          },
           "display_name": {
             "type": "string"
           },
@@ -14863,6 +14859,16 @@
           "created_at"
         ],
         "properties": {
+          "code": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "cost_micros": {
             "type": "integer",
             "format": "int64"
@@ -14993,7 +14999,6 @@
         "type": "object",
         "required": [
           "id",
-          "name",
           "halted"
         ],
         "properties": {
@@ -15004,9 +15009,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "name": {
-            "type": "string"
           }
         }
       },
@@ -16549,14 +16551,9 @@
           "token",
           "email",
           "password",
-          "display_name",
-          "agent_name"
+          "display_name"
         ],
         "properties": {
-          "agent_name": {
-            "type": "string",
-            "description": "The name the user gives to their personal agent."
-          },
           "display_name": {
             "type": "string"
           },
@@ -24747,6 +24744,28 @@
           }
         }
       },
+      "StepCode": {
+        "type": "object",
+        "description": "The program a step ran, shown in Activity. Text the model wrote: vault values never reach it.",
+        "required": [
+          "language",
+          "source",
+          "truncated"
+        ],
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "`python`, `node` or `bash`."
+          },
+          "source": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The source was cut (64 KiB at most are kept)."
+          }
+        }
+      },
       "StorageBackend": {
         "type": "object",
         "description": "A backend as administrators see it: never its credentials.",
@@ -25785,12 +25804,6 @@
       "UpdateMeRequest": {
         "type": "object",
         "properties": {
-          "agent_name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
           "display_name": {
             "type": [
               "string",

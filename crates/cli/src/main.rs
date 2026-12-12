@@ -141,9 +141,6 @@ enum AdminAction {
         /// Their name, as shown in the app
         #[arg(long)]
         name: String,
-        /// Name of their assistant
-        #[arg(long, default_value = "Bragnan")]
-        agent_name: String,
         /// Language of the interface: en, fr, de, es or it
         #[arg(long, default_value = "en")]
         locale: String,
@@ -642,7 +639,6 @@ async fn main() -> anyhow::Result<()> {
                 AdminAction::Create {
                     email,
                     name,
-                    agent_name,
                     locale,
                     timezone,
                     password_stdin,
@@ -659,7 +655,6 @@ async fn main() -> anyhow::Result<()> {
                 email,
                 password,
                 display_name: name,
-                agent_name,
                 locale,
                 timezone,
             };
@@ -753,7 +748,6 @@ async fn main() -> anyhow::Result<()> {
                     email: "demo@bragnan.invalid".into(),
                     password: password.clone(),
                     display_name: "Demo User (fictional)".into(),
-                    agent_name: "Bragnan".into(),
                     locale: "en".into(),
                     timezone: "UTC".into(),
                 },

@@ -156,7 +156,7 @@ async fn ada(app: &Router, db: &bragnan_db::Db) -> (String, String) {
     };
     let body = json!({
         "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
-        "display_name": "Ada", "agent_name": "Nova", "locale": "en", "timezone": "UTC"
+        "display_name": "Ada", "locale": "en", "timezone": "UTC"
     });
     let (s, h, _) = call(
         app,
@@ -391,7 +391,7 @@ async fn link_then_sign_in_with_the_provider() {
         .unwrap()
         .to_owned();
     let accept = json!({ "token": token, "display_name": "Bob", "password": "another long passphrase",
-                         "agent_name": "Max", "locale": "en", "timezone": "UTC" });
+                         "locale": "en", "timezone": "UTC" });
     let (s, h, _) = call(
         &app,
         Request::post("/api/v1/invitations/accept")

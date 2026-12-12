@@ -57,7 +57,6 @@ pub struct FirstAdmin {
     pub email: String,
     pub password: String,
     pub display_name: String,
-    pub agent_name: String,
     pub locale: String,
     pub timezone: String,
 }
@@ -74,7 +73,6 @@ pub async fn create_first_admin(
 ) -> Result<BootstrapOutcome, Error> {
     let email = validate::email(&admin.email)?;
     validate::display_name(&admin.display_name)?;
-    validate::agent_name(&admin.agent_name)?;
     validate::locale(&admin.locale)?;
     validate::timezone(&admin.timezone)?;
     password::check_policy(&admin.password, &email)?;
@@ -94,7 +92,6 @@ pub async fn create_first_admin(
             email: admin.email,
             password: admin.password,
             display_name: admin.display_name,
-            agent_name: admin.agent_name,
             locale: admin.locale,
             timezone: admin.timezone,
         },
@@ -139,7 +136,6 @@ pub struct BootstrapInput {
     pub email: String,
     pub password: String,
     pub display_name: String,
-    pub agent_name: String,
     pub locale: String,
     pub timezone: String,
 }
@@ -162,7 +158,6 @@ pub async fn complete(
 ) -> Result<BootstrapOutcome, Error> {
     let email = validate::email(&input.email)?;
     let display_name = validate::display_name(&input.display_name)?;
-    let agent_name = validate::agent_name(&input.agent_name)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
     password::check_policy(&input.password, &email)?;
@@ -232,7 +227,7 @@ pub async fn complete(
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
-    create_personal_space(&mut tx, tenant_id, user_id, workspace_id, agent_id, &agent_name).await?;
+    create_personal_space(&mut tx, tenant_id, user_id, workspace_id, agent_id).await?;
     sqlx::query("UPDATE bootstrap_tokens SET used_at = now() WHERE id = $1")
         .bind(token_id)
         .execute(&mut *tx)
@@ -268,7 +263,6 @@ pub async fn create_personal_space(
     user_id: Uuid,
     workspace_id: Uuid,
     agent_id: Uuid,
-    agent_name: &str,
 ) -> Result<(), Error> {
     sqlx::query("INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'Personal', $3)")
         .bind(workspace_id)
@@ -286,16 +280,13 @@ pub async fn create_personal_space(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    sqlx::query(
-        "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id, name) VALUES ($1, $2, $3, $4, $5)",
-    )
-    .bind(agent_id)
-    .bind(tenant_id)
-    .bind(workspace_id)
-    .bind(user_id)
-    .bind(agent_name)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    sqlx::query("INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id) VALUES ($1, $2, $3, $4)")
+        .bind(agent_id)
+        .bind(tenant_id)
+        .bind(workspace_id)
+        .bind(user_id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
     Ok(())
 }
