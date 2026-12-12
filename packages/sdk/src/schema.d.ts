@@ -4519,6 +4519,7 @@ export interface components {
         };
         /** @description One step of a run, as public as the run log. */
         ActivityStep: {
+            code?: components["schemas"]["StepCode"] | null;
             /** Format: int64 */
             cost_micros: number;
             /** Format: date-time */
@@ -7565,6 +7566,14 @@ export interface components {
         SteerRequest: {
             /** @description Extra instruction for the running agent, read at its next step. */
             text: string;
+        };
+        /** @description The program a step ran, shown in Activity. */
+        StepCode: {
+            /** @description `python`, `node` or `bash`. */
+            language: string;
+            source: string;
+            /** @description The source was cut (64 KiB at most are kept). */
+            truncated: boolean;
         };
         /** @description A backend as administrators see it: never its credentials. */
         StorageBackend: {

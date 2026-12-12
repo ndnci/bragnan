@@ -1672,6 +1672,12 @@
       "fit": "Adatta la mappa",
       "minimap": "Panoramica",
       "nodeHelp": "Premi Invio per vedere i dettagli di questo passo."
+    },
+    "code": {
+      "show": "Mostra il codice {language}",
+      "truncated": "Il codice è troppo lungo per essere mostrato per intero.",
+      "makeApp": "Trasformalo in un'app",
+      "request": "Trasforma questo programma in un'app duratura che posso rieseguire da App. Mantieni quello che fa e chiedimi cosa deve cambiare tra un'esecuzione e l'altra."
     }
   },
   "vault": {

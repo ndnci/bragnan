@@ -67,7 +67,8 @@ allowed. Import from other password managers.
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container
 with no network. It can also read web pages with a browser that only goes out through the egress
-proxy. You can watch the browser live and take it over.
+proxy. You can watch the browser live and take it over. Activity shows the code of each program
+it ran; **Make it an app** turns one you want to keep into an app.
 ([Code sandbox and browser](../operations/sandbox.md))
 
 ## Apps, skills and MCP

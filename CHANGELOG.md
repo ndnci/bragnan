@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Activity
+- A step that ran a program shows its code. **Make it an app** puts a request in the composer to
+  turn it into an app you keep and run again from Apps.
+
 ### Security
 - Once a request has read outside content (a web page, an email, an MCP or API answer, an
   attached file), its outgoing actions ask you first even when you allowed them "always"; browser

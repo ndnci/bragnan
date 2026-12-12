@@ -14652,6 +14652,16 @@
           "created_at"
         ],
         "properties": {
+          "code": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "cost_micros": {
             "type": "integer",
             "format": "int64"
@@ -24392,6 +24402,28 @@
           "text": {
             "type": "string",
             "description": "Extra instruction for the running agent, read at its next step."
+          }
+        }
+      },
+      "StepCode": {
+        "type": "object",
+        "description": "The program a step ran, shown in Activity.",
+        "required": [
+          "language",
+          "source",
+          "truncated"
+        ],
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "`python`, `node` or `bash`."
+          },
+          "source": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The source was cut (64 KiB at most are kept)."
           }
         }
       },

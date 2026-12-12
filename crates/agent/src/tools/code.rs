@@ -201,6 +201,12 @@ impl Tool for RunCode {
         if self.online { &RUN_ONLINE_DEF } else { &RUN_DEF }
     }
 
+    fn shown_code(&self, args: &Value) -> Option<crate::steps::StepCode> {
+        let language = args.get("language").and_then(Value::as_str)?;
+        let code = args.get("code").and_then(Value::as_str)?;
+        Some(crate::steps::StepCode::new(language, code))
+    }
+
     /// Online code may have fetched anything from the internet.
     fn outside_content(&self) -> bool {
         self.online
