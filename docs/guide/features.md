@@ -63,6 +63,11 @@ a secret through the broker, never sees it in clear text, and asks before each u
 allowed. Import from other password managers.
 ([ADR-0006](../architecture/adr/0006-vault-envelope-encryption.md))
 
+To sign in on a site, the browser fills in a login saved for that site: the username, the
+password and the current two-step code, computed on your server. The model never sees them, and
+a page on another site cannot get them.
+([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md))
+
 ## Code sandbox and browser
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container

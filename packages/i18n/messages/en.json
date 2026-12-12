@@ -2165,7 +2165,7 @@
       "code_sandbox": {
         "title": "Code sandbox",
         "ok": "Code runs in a gVisor sandbox, with no network.",
-        "container": "Code runs in a locked-down container without gVisor. Install gVisor (runsc) on the sandbox host for a stronger boundary.",
+        "container": "Code runs in standard containers without gVisor, because BRAGNAN_SANDBOX_RUNTIME=runc says so. They share the host's kernel: install gVisor (install.sh install --sandbox) and remove that line.",
         "engine": "The sandbox controller answers, but its container engine does not. Code cannot run until it does.",
         "unreachable": "The sandbox controller does not answer at its address. Code cannot run until it does.",
         "off": "No code sandbox is set up; the assistant cannot run code. Set BRAGNAN_SANDBOX_URL to enable it.",
