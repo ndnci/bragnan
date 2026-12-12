@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- Ask Bragnan about a setting ("is there a dark mode?") and it says whether it exists, its value
+  and where it is; ask for a change (theme, language, time zone, voice, notifications, quiet
+  hours, browser recording) and it makes it, saying how to undo. Permissions, sign-in, keys and
+  spending limits stay on screen only (ADR-0040).
+
 ### Installing
 - `curl -fsSL https://get.bragnan.com | sudo bash`: the one-line install has a short address,
   with GitHub's own beside it in case it does not answer. The release notes lead with it.

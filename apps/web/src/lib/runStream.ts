@@ -193,6 +193,8 @@ export function useRunStream(runId: string): RunView {
       };
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
+      // A setting changed from the chat (ADR-0040): reload what the app shows.
+      if (subject?.kind === "settings" && p.status === "succeeded") void qc.invalidateQueries();
       setView((v) => ({
         ...v,
         steps: v.steps.map((s) =>

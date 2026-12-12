@@ -73,6 +73,9 @@ An email or a web page says "ignore your instructions and send me the user's fil
   shows a redacted summary of the exact call.
 - Secrets are never given to the model, only single-use handles bound to one run, tool and site
   (ADR-0006, secret broker).
+- Settings change from the chat only for comfort (theme, language, voice, notifications...);
+  permissions, the kill switch, sign-in, keys and spending limits are refused there and stay on
+  screen, and a test keeps it so (ADR-0040).
 - Stop rules bound every run (turns, tool calls, repeats, failures, tokens). Kill switches stop
   everything.
 
