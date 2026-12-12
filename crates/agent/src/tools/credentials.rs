@@ -50,7 +50,11 @@ const FORBIDDEN_HEADERS: [&str; 6] = [
 ];
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(FindCredentials), Arc::new(CreateCredential), Arc::new(CallApi)]
+    vec![
+        Arc::new(FindCredentials),
+        Arc::new(CreateCredential),
+        Arc::new(CallApi),
+    ]
 }
 
 fn str_arg<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
