@@ -2484,7 +2484,9 @@ test("settings: sections, theme and language", async () => {
   await page.getByRole("tab", { name: "Bragnan" }).click();
   // One name for everyone: nothing to rename, only the guide and the setup assistant.
   await expect(page.getByRole("textbox", { name: "Agent name" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Replay the guide" })).toBeVisible();
+  await expect(
+    page.getByRole("tabpanel", { name: "Bragnan" }).getByRole("button", { name: "Replay the guide" }),
+  ).toBeVisible();
   // Settings hold how the assistant works; what is about you is in Your account.
   const sections = page.getByRole("tablist", { name: "Settings sections" });
   await expect(sections.getByRole("tab")).toHaveText([
