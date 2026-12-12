@@ -40,9 +40,7 @@ async fn login(db: &Db, scope: Scope, name: &str, url: &str) -> Uuid {
         expires_at: None,
         rotate_after: None,
     };
-    let meta = store::create(&mut tx, &common::env(), scope, new)
-        .await
-        .unwrap();
+    let meta = store::create(&mut tx, &common::env(), scope, new).await.unwrap();
     tx.commit().await.unwrap();
     meta.id
 }
@@ -112,13 +110,11 @@ async fn run_automation(db: &Db, scope: Scope, automation_id: Uuid) -> Uuid {
 }
 
 async fn find_status(db: &Db, run: Uuid) -> String {
-    sqlx::query_scalar(
-        "SELECT status::text FROM run_steps WHERE run_id = $1 AND tool = 'find_credentials'",
-    )
-    .bind(run)
-    .fetch_one(db.system())
-    .await
-    .unwrap()
+    sqlx::query_scalar("SELECT status::text FROM run_steps WHERE run_id = $1 AND tool = 'find_credentials'")
+        .bind(run)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
 }
 
 async fn approvals_of(db: &Db, run: Uuid) -> i64 {
@@ -179,9 +175,8 @@ async fn an_automation_signs_in_without_asking_only_where_it_was_allowed() {
     let ok = broker::issue(&mut tx, me, g(forge, run)).await.unwrap();
     let wrong = broker::issue(&mut tx, me, g(bank, run)).await.unwrap();
     let elsewhere = broker::issue(&mut tx, me, g(forge, waiting)).await.unwrap();
-    let fill = |handle: &str| {
-        json!({ "action": "type", "secret": { "handle": handle, "field": "password" } })
-    };
+    let fill =
+        |handle: &str| json!({ "action": "type", "secret": { "handle": handle, "field": "password" } });
     let act = "browser_act";
     assert!(covered(&mut tx, run, act, fill(&ok)).await);
     assert!(!covered(&mut tx, run, act, fill(&wrong)).await);

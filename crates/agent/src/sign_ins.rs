@@ -86,8 +86,7 @@ pub async fn add(
     if item.meta.kind != "login" {
         return Err(Error::field("secret_id", "login_required"));
     }
-    let site = credentials::host_of(site)
-        .ok_or_else(|| Error::field("site", "invalid"))?;
+    let site = credentials::host_of(site).ok_or_else(|| Error::field("site", "invalid"))?;
     let saved = item
         .meta
         .metadata
