@@ -10,3 +10,7 @@ eb13d4ed227523b4b6d809c99b8901e4d09a669d:crates/api/tests/http_flow.rs:generic-a
 eb13d4ed227523b4b6d809c99b8901e4d09a669d:crates/vault/src/totp.rs:generic-api-key:208
 196a683b4f5b95bd8f3210c23f2ace39fe8878cc:crates/core/src/config.rs:generic-api-key:1528
 100c0c10615a5ee93733bce709c7c3e60d2799b4:crates/agent/tests/credentials.rs:generic-api-key:274
+d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/cloud_contracts.rs:generic-api-key:175
+d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/core/src/config.rs:generic-api-key:1784
+d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/managed_provider.rs:generic-api-key:156
+d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/managed_provider.rs:generic-api-key:176
