@@ -63,11 +63,34 @@ Two shapes were weighed:
   statistics and budgets (ADR-0010) work as for any provider, with prices the instance knows.
 - The host's API sees the prompts sent to it, like any model provider. A customer who does not
   want that adds their own provider or a local one; the managed provider does not prevent it.
-- Without `BRAGNAN_MANAGED_PROVIDER_MODEL` the first run fails with "choose a model" until the
-  model list has been fetched, and nobody inside the instance can pick the model of a managed
-  provider: a host should set it.
+- Without `BRAGNAN_MANAGED_PROVIDER_MODEL` (or a model for the profile, see the addendum) the
+  first run fails with "choose a model" until the model list has been fetched, and nobody inside
+  the instance can pick the model of a managed provider: a host should set it.
 - Someone who hosts their own instance can use the same settings to give a family or a team one
   provider nobody can break from the interface.
+
+## Addendum: a model for each profile
+A host that supplies the models wants people to choose nothing at all, and still get a cheaper or
+a more capable model when they pick another profile (ADR-0010) and a light model for simple
+requests (ADR-0012).
+
+- **Settings.** `BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`, `_MODEL_BALANCED` and
+  `_MODEL_PERFORMANCE` name the model of each profile; one left out uses
+  `BRAGNAN_MANAGED_PROVIDER_MODEL`. `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT` names the light model.
+  All are optional, and the cloud contract lets a control plane set them.
+- **Kept on the managed row** (`model_providers.profile_models`, written by `ensure_managed`),
+  not copied into anyone's routes. Unlike the default model, they follow the settings exactly:
+  a model removed from the settings is gone at the next start, and removing the provider leaves
+  nothing behind.
+- **Used last.** The order is unchanged: a person's own list for the profile, else the
+  workspace's, else the default provider. Only at that last step, and only when the default
+  provider is the managed one, the profile's model and the light model come from the host. A
+  person's or a workspace's list replaces them entirely, light model included, and a provider of
+  their own still comes first.
+- **Never in private mode.** The managed provider is not a local provider, whatever its address:
+  `local_private` neither falls back to it nor accepts it in a list.
+- **Shown, not editable.** `GET /providers` returns `profile_models` for the managed provider
+  (each profile with the default applied), and Settings → Models lists them.
 
 ## Not in this decision
 - The host's model API, its keys, its prices and its metering.
