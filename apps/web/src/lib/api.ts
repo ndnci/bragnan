@@ -45,6 +45,19 @@ export function useUpdateMe() {
   });
 }
 
+/** Changes the password, or chooses the first one of an account made by the sign-in provider. */
+export function useSetPassword() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { current_password?: string; new_password: string }) =>
+      unwrap(api.PUT("/api/v1/me/password", { body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.me });
+      void qc.invalidateQueries({ queryKey: keys.sessions });
+    },
+  });
+}
+
 export function useSessions() {
   return useQuery({
     queryKey: keys.sessions,

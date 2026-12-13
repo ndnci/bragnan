@@ -201,6 +201,11 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
         ("https://models.hosted.example.org/v1/", Some("vendor/model-1"))
     );
     assert_eq!(managed.api_key.expose(), "a-mounted-secret-0123456789");
+    // The customer signs in with the host's provider: no setup link, and the people the host
+    // lets in get their account at their first visit.
+    let oidc = cfg.oidc.expect("sign-in with the host's provider");
+    assert_eq!(oidc.owner_subject.as_deref(), Some("u1842"));
+    assert!(oidc.create_accounts && !oidc.link_by_email);
     assert_eq!(
         (
             managed.profiles.economical.as_deref(),

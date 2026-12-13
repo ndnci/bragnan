@@ -142,7 +142,10 @@
     "language": "Language",
     "submit": "Create my instance",
     "alreadyInitialized": "This instance is already set up. Sign in instead.",
-    "goToLogin": "Go to sign in"
+    "goToLogin": "Go to sign in",
+    "ownerIntro": "This instance was created for you. Sign in to open it.",
+    "useLink": "Use a setup link instead",
+    "notTheOwner": "This account is not the one this instance was created for. Sign in with the account it was created for."
   },
   "login": {
     "title": "Sign in",
@@ -163,7 +166,7 @@
     "wrongRecovery": "This recovery code is not right or was already used.",
     "expired": "This sign-in has expired. Enter your email and password again.",
     "continueWith": "Continue with {name}",
-    "oidcNoAccount": "No account here is linked to that sign-in. Sign in with your password, then link it in Your account, Security. New people need an invitation.",
+    "oidcNoAccount": "No account here is linked to that sign-in. If you already have an account, sign in with your password, then link it in Your account, Security. Otherwise ask for an invitation or for access.",
     "oidcFailed": "Signing in with the provider did not work. Try again.",
     "or": "or",
     "withPasskey": "Sign in with a passkey",
@@ -1944,6 +1947,18 @@
       "from": "from {name}",
       "readOnly": "This item comes from a password manager: change it there."
     }
+  },
+  "password": {
+    "title": "Password",
+    "intro": "The password you sign in with. Changing it signs your other browsers and devices out.",
+    "none": "You have no password yet: you sign in through your sign-in provider. Choose one to turn on two-step sign-in, add a passkey or create API tokens.",
+    "current": "Current password",
+    "new": "New password",
+    "change": "Change password",
+    "choose": "Choose a password",
+    "saved": "Password saved.",
+    "signInAgain": "For your safety, sign out, sign in again, then choose your password within ten minutes.",
+    "needed": "You have no password yet. Choose one first, at the top of Security."
   },
   "security": {
     "title": "Two-step sign-in",

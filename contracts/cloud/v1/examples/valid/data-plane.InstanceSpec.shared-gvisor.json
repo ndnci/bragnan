@@ -28,6 +28,11 @@
     "BRAGNAN_SMTP_PORT": "587",
     "BRAGNAN_SMTP_USERNAME": "bragnan",
     "BRAGNAN_SMTP_FROM": "Bragnan <bragnan@example.org>",
+    "BRAGNAN_OIDC_ISSUER": "https://accounts.hosted.example.org/oidc",
+    "BRAGNAN_OIDC_CLIENT_ID": "instance-01937a3e",
+    "BRAGNAN_OIDC_NAME": "Example Hosting",
+    "BRAGNAN_OIDC_OWNER_SUBJECT": "u1842",
+    "BRAGNAN_OIDC_CREATE_ACCOUNTS": "true",
     "BRAGNAN_MANAGED_PROVIDER_URL": "https://models.hosted.example.org/v1/",
     "BRAGNAN_MANAGED_PROVIDER_NAME": "Included models",
     "BRAGNAN_MANAGED_PROVIDER_MODEL": "vendor/model-1",
@@ -39,6 +44,10 @@
     {
       "setting": "BRAGNAN_SMTP_PASSWORD_FILE",
       "ref": "instances/01937a3e/smtp-password"
+    },
+    {
+      "setting": "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
+      "ref": "instances/01937a3e/sign-in-secret"
     },
     {
       "setting": "BRAGNAN_MANAGED_PROVIDER_KEY_FILE",

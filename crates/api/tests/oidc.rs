@@ -101,6 +101,16 @@ async fn idp() -> Arc<Idp> {
 }
 
 async fn app(idp: &Idp, link_by_email: bool) -> (Router, bragnan_db::Db) {
+    let link = link_by_email.to_string();
+    app_with(idp, &[("BRAGNAN_OIDC_LINK_BY_EMAIL", &link)]).await
+}
+
+/// An instance whose sign-in settings also carry `extra`.
+async fn app_with(idp: &Idp, extra: &[(&str, &str)]) -> (Router, bragnan_db::Db) {
+    let extra: HashMap<String, String> = extra
+        .iter()
+        .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+        .collect();
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-oidc-{}", uuid::Uuid::now_v7()));
     let issuer = idp.issuer.clone();
@@ -113,8 +123,7 @@ async fn app(idp: &Idp, link_by_email: bool) -> (Router, bragnan_db::Db) {
         "BRAGNAN_OIDC_CLIENT_ID" => Some(CLIENT_ID.into()),
         "BRAGNAN_OIDC_CLIENT_SECRET" => Some(CLIENT_SECRET.into()),
         "BRAGNAN_OIDC_NAME" => Some("Example ID".into()),
-        "BRAGNAN_OIDC_LINK_BY_EMAIL" => Some(link_by_email.to_string()),
-        _ => None,
+        other => extra.get(other).cloned(),
     })
     .expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
@@ -247,7 +256,10 @@ async fn link_then_sign_in_with_the_provider() {
         Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap(),
     )
     .await;
-    assert_eq!(st, json!({ "enabled": true, "name": "Example ID" }));
+    assert_eq!(
+        st,
+        json!({ "enabled": true, "name": "Example ID", "owner_sign_in": false })
+    );
     let (ada_cookie, csrf) = ada(&app, &db).await;
     let authed = |method: &str, uri: &str, body: Value| {
         Request::builder()
@@ -522,4 +534,361 @@ async fn verified_email_links_and_two_step_sign_in_still_applies() {
     .await;
     assert_eq!(s, StatusCode::OK);
     assert!(cookie(&h, "bragnan_session").is_some());
+}
+
+/// One whole sign-in at the provider for `claims`: where the browser lands, and the answer's headers.
+async fn sign_in(app: &Router, idp: &Idp, claims: Value) -> (String, HeaderMap) {
+    let (url, binding) = start(app).await;
+    let (state, code) = authorize(idp, &url, claims);
+    callback(app, &state, &code, &format!("bragnan_oidc={binding}")).await
+}
+
+/// The cookie header and CSRF token of the session an answer opened.
+fn session_of(h: &HeaderMap) -> (String, String) {
+    let (session, csrf) = (
+        cookie(h, "bragnan_session").expect("session cookie"),
+        cookie(h, "bragnan_csrf").expect("csrf cookie"),
+    );
+    (format!("bragnan_session={session}; bragnan_csrf={csrf}"), csrf)
+}
+
+async fn me(app: &Router, cookies: &str) -> Value {
+    let (s, _, me) = call(
+        app,
+        Request::get("/api/v1/me")
+            .header(header::COOKIE, cookies)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    me
+}
+
+async fn count(db: &bragnan_db::Db, sql: &'static str) -> i64 {
+    bragnan_db::sqlx::query_scalar(sql)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+async fn set_password(app: &Router, session: &(String, String), body: Value) -> StatusCode {
+    let (s, _, _) = call(
+        app,
+        Request::put("/api/v1/me/password")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(header::COOKIE, &session.0)
+            .header("x-csrf-token", &session.1)
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    s
+}
+
+const OWNER: (&str, &str) = ("BRAGNAN_OIDC_OWNER_SUBJECT", "owner-at-idp");
+const CREATE: (&str, &str) = ("BRAGNAN_OIDC_CREATE_ACCOUNTS", "true");
+
+#[tokio::test]
+async fn the_expected_subject_becomes_the_first_administrator() {
+    let idp = idp().await;
+    let (app, db) = app_with(&idp, &[OWNER]).await;
+    let (_, _, st) = call(
+        &app,
+        Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(st["owner_sign_in"], true);
+    // A setup link was handed out earlier: it stops working once the owner is in.
+    bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap();
+
+    // Anyone else the provider lets through gets nothing on an instance nobody set up.
+    let stranger = json!({ "sub": "someone-else", "email": "eve@example.test", "email_verified": true });
+    let (to, h) = sign_in(&app, &idp, stranger).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert!(cookie(&h, "bragnan_session").is_none());
+    // Without an address there is no account to create.
+    let (to, _) = sign_in(&app, &idp, json!({ "sub": "owner-at-idp" })).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 0);
+    assert_eq!(count(&db, "SELECT count(*) FROM tenants").await, 0);
+
+    let owner = json!({ "sub": "owner-at-idp", "email": "Grace@Example.test", "name": " Grace Hopper ", "locale": "fr-FR" });
+    let (to, h) = sign_in(&app, &idp, owner.clone()).await;
+    assert_eq!(to, "http://localhost:3000/");
+    let session = session_of(&h);
+    let me_ = me(&app, &session.0).await;
+    assert_eq!(me_["user"]["email"], "grace@example.test");
+    assert_eq!(me_["user"]["display_name"], "Grace Hopper");
+    assert_eq!(me_["user"]["locale"], "fr");
+    assert_eq!(me_["user"]["is_instance_admin"], true);
+    assert_eq!(me_["user"]["has_password"], false);
+    assert_eq!(me_["workspaces"].as_array().unwrap().len(), 1);
+    assert!(me_["agent"]["id"].is_string());
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM bootstrap_tokens WHERE used_at IS NULL AND expires_at > now()"
+        )
+        .await,
+        0
+    );
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM audit_log WHERE action = 'bootstrap.complete' AND outcome = 'success'
+               AND metadata->>'reason' = 'oidc_owner'"
+        )
+        .await,
+        1
+    );
+    let (_, _, st) = call(
+        &app,
+        Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(st["owner_sign_in"], false, "only while nobody is set up");
+
+    // Later sign-ins find the same person; the stranger is still nobody.
+    let (to, _) = sign_in(&app, &idp, owner).await;
+    assert_eq!(to, "http://localhost:3000/");
+    let stranger = json!({ "sub": "someone-else", "email": "eve@example.test", "email_verified": true });
+    let (to, _) = sign_in(&app, &idp, stranger).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+}
+
+#[tokio::test]
+async fn the_expected_subject_gets_nothing_on_an_instance_already_set_up() {
+    let idp = idp().await;
+    let (app, db) = app_with(&idp, &[OWNER]).await;
+    ada(&app, &db).await;
+    for email in ["grace@example.test", "ada@example.test"] {
+        let claims = json!({ "sub": "owner-at-idp", "email": email, "email_verified": true });
+        let (to, h) = sign_in(&app, &idp, claims).await;
+        assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+        assert!(cookie(&h, "bragnan_session").is_none());
+    }
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+    assert_eq!(count(&db, "SELECT count(*) FROM user_identities").await, 0);
+}
+
+#[tokio::test]
+async fn two_first_sign_ins_at_once_create_one_instance() {
+    let idp = idp().await;
+    let (app, db) = app_with(&idp, &[OWNER]).await;
+    let owner = json!({ "sub": "owner-at-idp", "email": "grace@example.test" });
+    let (url_a, binding_a) = start(&app).await;
+    let (url_b, binding_b) = start(&app).await;
+    let (state_a, code_a) = authorize(&idp, &url_a, owner.clone());
+    let (state_b, code_b) = authorize(&idp, &url_b, owner);
+    let (cookie_a, cookie_b) = (
+        format!("bragnan_oidc={binding_a}"),
+        format!("bragnan_oidc={binding_b}"),
+    );
+    let ((to_a, _), (to_b, _)) = tokio::join!(
+        callback(&app, &state_a, &code_a, &cookie_a),
+        callback(&app, &state_b, &code_b, &cookie_b),
+    );
+    assert_eq!(to_a, "http://localhost:3000/");
+    assert_eq!(to_b, "http://localhost:3000/");
+    assert_eq!(count(&db, "SELECT count(*) FROM tenants").await, 1);
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+    assert_eq!(count(&db, "SELECT count(*) FROM user_identities").await, 1);
+}
+
+#[tokio::test]
+async fn the_provider_creates_accounts_only_when_the_operator_allows_it() {
+    let idp = idp().await;
+    let bob =
+        json!({ "sub": "bob-at-idp", "email": "bob@example.test", "email_verified": true, "name": "Bob" });
+
+    // Off by default: a person the instance does not know stays out.
+    let (app, db) = app(&idp, false).await;
+    ada(&app, &db).await;
+    let (to, _) = sign_in(&app, &idp, bob.clone()).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+
+    // Allowed, but nobody set the instance up: there is no instance to join yet.
+    let (app, db) = app_with(&idp, &[CREATE]).await;
+    let (to, _) = sign_in(&app, &idp, bob.clone()).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 0);
+
+    ada(&app, &db).await;
+    // An address the provider did not verify, or gave none: no account.
+    let unverified = json!({ "sub": "carol-at-idp", "email": "carol@example.test", "email_verified": false });
+    let (to, _) = sign_in(&app, &idp, unverified).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    let (to, _) = sign_in(&app, &idp, json!({ "sub": "carol-at-idp" })).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    // An address that already has an account is not taken over (linking by email is off).
+    let ada_twin = json!({ "sub": "not-ada", "email": "ada@example.test", "email_verified": true });
+    let (to, _) = sign_in(&app, &idp, ada_twin).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+
+    let (to, h) = sign_in(&app, &idp, bob.clone()).await;
+    assert_eq!(to, "http://localhost:3000/");
+    let session = session_of(&h);
+    let me_ = me(&app, &session.0).await;
+    assert_eq!(me_["user"]["email"], "bob@example.test");
+    assert_eq!(me_["user"]["display_name"], "Bob");
+    assert_eq!(me_["user"]["is_instance_admin"], false);
+    assert_eq!(me_["user"]["has_password"], false);
+    assert_eq!(me_["workspaces"].as_array().unwrap().len(), 1);
+    assert_eq!(me_["workspaces"][0]["kind"], "personal");
+    assert_eq!(count(&db, "SELECT count(*) FROM tenants").await, 1);
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM audit_log WHERE action = 'auth.oidc.account_created'"
+        )
+        .await,
+        1
+    );
+    // The second visit signs the same person in.
+    let (to, _) = sign_in(&app, &idp, bob).await;
+    assert_eq!(to, "http://localhost:3000/");
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 2);
+
+    // A disabled account stays out, and is not created again.
+    bragnan_db::sqlx::query("UPDATE users SET disabled_at = now() WHERE email = 'bob@example.test'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let bob = json!({ "sub": "bob-at-idp", "email": "bob@example.test", "email_verified": true });
+    let (to, h) = sign_in(&app, &idp, bob).await;
+    assert_eq!(to, "http://localhost:3000/login#oidc=failed");
+    assert!(cookie(&h, "bragnan_session").is_none());
+    assert_eq!(count(&db, "SELECT count(*) FROM users").await, 2);
+}
+
+#[tokio::test]
+async fn an_account_made_by_the_provider_sets_its_first_password() {
+    let idp = idp().await;
+    let (app, db) = app_with(&idp, &[CREATE]).await;
+    let ada_session = ada(&app, &db).await;
+    let bob = json!({ "sub": "bob-at-idp", "email": "bob@example.test", "email_verified": true });
+    let (_, h) = sign_in(&app, &idp, bob.clone()).await;
+    let session = session_of(&h);
+    let (_, h) = sign_in(&app, &idp, bob.clone()).await;
+    let other_session = session_of(&h);
+
+    // The usual rules apply to the first password too.
+    assert_eq!(
+        set_password(&app, &session, json!({ "new_password": "short" })).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    // A session that has been open for a while proves less: sign in again first.
+    bragnan_db::sqlx::query(
+        "UPDATE sessions SET created_at = now() - interval '11 minutes'
+         WHERE user_id = (SELECT id FROM users WHERE email = 'bob@example.test')",
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+    assert_eq!(
+        set_password(&app, &session, json!({ "new_password": PASSWORD })).await,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(me(&app, &session.0).await["user"]["has_password"], false);
+
+    let (_, h) = sign_in(&app, &idp, bob).await;
+    let session = session_of(&h);
+    assert_eq!(
+        set_password(&app, &session, json!({ "new_password": PASSWORD })).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(me(&app, &session.0).await["user"]["has_password"], true);
+    // The other browsers are signed out; this one stays.
+    let (s, _, _) = call(
+        &app,
+        Request::get("/api/v1/me")
+            .header(header::COOKIE, &other_session.0)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+
+    // From now on the current password is asked.
+    let next = "another correct horse staple";
+    assert_eq!(
+        set_password(&app, &session, json!({ "new_password": next })).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        set_password(
+            &app,
+            &session,
+            json!({ "current_password": "not the password", "new_password": next })
+        )
+        .await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        set_password(
+            &app,
+            &session,
+            json!({ "current_password": PASSWORD, "new_password": next })
+        )
+        .await,
+        StatusCode::NO_CONTENT
+    );
+    let login = |password: &str| {
+        Request::post("/api/v1/auth/login")
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(
+                json!({ "email": "bob@example.test", "password": password }).to_string(),
+            ))
+            .unwrap()
+    };
+    let (s, _, _) = call(&app, login(PASSWORD)).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (s, _, body) = call(&app, login(next)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert_eq!(
+        count(
+            &db,
+            "SELECT count(*) FROM audit_log WHERE action IN ('auth.password.set', 'auth.password.change')
+               AND outcome = 'success'"
+        )
+        .await,
+        2
+    );
+
+    // An API token acts for scripts: it never changes the password.
+    let (s, _, token) = call(
+        &app,
+        Request::post("/api/v1/me/tokens")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(header::COOKIE, &ada_session.0)
+            .header("x-csrf-token", &ada_session.1)
+            .body(Body::from(
+                json!({ "name": "script", "access": "full", "expires_in_days": 1, "password": PASSWORD })
+                    .to_string(),
+            ))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{token}");
+    let (s, _, _) = call(
+        &app,
+        Request::put("/api/v1/me/password")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(
+                header::AUTHORIZATION,
+                format!("Bearer {}", token["token"].as_str().unwrap()),
+            )
+            .body(Body::from(
+                json!({ "current_password": PASSWORD, "new_password": next }).to_string(),
+            ))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
 }
