@@ -148,11 +148,14 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
             config_source.contains(&format!("\"{key}\"")),
             "{key} is not a setting Bragnan reads"
         );
-        for word in [
-            "PASSWORD", "SECRET", "TOKEN", "KEY", "DATABASE", "MODE", "PRIVATE",
-        ] {
+        for word in ["PASSWORD", "SECRET", "TOKEN", "KEY", "DATABASE", "PRIVATE"] {
             assert!(!key.contains(word), "{key} must not be set by the control plane");
         }
+        // The mode of the instance; a name such as `…_MODEL` is something else.
+        assert!(
+            !key.ends_with("MODE"),
+            "{key} must not be set by the control plane"
+        );
     }
     for setting in schema["$defs"]["SecretRef"]["properties"]["setting"]["enum"]
         .as_array()
@@ -169,7 +172,7 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
     // the real parser accepts in production.
     let spec = read(&contracts().join("examples/valid/data-plane.InstanceSpec.shared-gvisor.json"));
     let secret = std::env::temp_dir().join(format!("bragnan-contract-{}", Uuid::now_v7()));
-    std::fs::write(&secret, "smtp password\n").unwrap();
+    std::fs::write(&secret, "a-mounted-secret-0123456789\n").unwrap();
     let mut env: BTreeMap<String, String> = spec["settings"]
         .as_object()
         .unwrap()
@@ -192,6 +195,26 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
     let cfg = cfg.unwrap_or_else(|e| panic!("the real configuration refuses the contract's settings: {e}"));
     assert_eq!(cfg.public_url, "https://ada.hosted.example.org");
     assert!(cfg.secure_cookies());
+    let managed = cfg.managed_provider.expect("the provider the host supplies");
+    assert_eq!(
+        (managed.base_url.as_str(), managed.model.as_deref()),
+        ("https://models.hosted.example.org/v1/", Some("vendor/model-1"))
+    );
+    assert_eq!(managed.api_key.expose(), "a-mounted-secret-0123456789");
+    assert_eq!(
+        (
+            managed.profiles.economical.as_deref(),
+            managed.profiles.balanced.as_deref(),
+            managed.profiles.performance.as_deref(),
+            managed.profiles.light.as_deref()
+        ),
+        (
+            Some("vendor/model-small"),
+            None,
+            Some("vendor/model-large"),
+            Some("vendor/model-tiny")
+        )
+    );
 }
 
 // --- Against a running API --------------------------------------------------------------------

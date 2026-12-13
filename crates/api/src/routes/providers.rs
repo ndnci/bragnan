@@ -115,6 +115,10 @@ pub struct ProviderDto {
     pub default_model: Option<String>,
     pub enabled: bool,
     pub is_default: bool,
+    /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
+    pub managed: bool,
+    /// For the provider the host supplies: the model each profile uses for people who chose none.
+    pub profile_models: Option<ProfileModelsDto>,
     /// Models from the last successful connection test.
     pub models: Vec<ModelDto>,
     #[schema(format = DateTime)]
@@ -123,19 +127,41 @@ pub struct ProviderDto {
     pub editable: bool,
 }
 
+/// The models of the host's provider. A profile the host left out uses the default model.
+#[derive(Serialize, ToSchema)]
+#[schema(as = ProviderProfileModels)]
+pub struct ProfileModelsDto {
+    pub economical: Option<String>,
+    pub balanced: Option<String>,
+    pub performance: Option<String>,
+    /// Answers simple requests that change nothing.
+    pub light: Option<String>,
+}
+
 fn rfc3339(t: time::OffsetDateTime) -> String {
     t.format(&time::format_description::well_known::Rfc3339)
         .unwrap_or_default()
 }
 
 fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
+    let profile_models = p.managed.then(|| {
+        let of = |key: &str| p.profile_model(key).or_else(|| p.default_model.clone());
+        ProfileModelsDto {
+            economical: of("economical"),
+            balanced: of("balanced"),
+            performance: of("performance"),
+            light: p.profile_model("light"),
+        }
+    });
     let models = p
         .models
         .and_then(|m| serde_json::from_value::<Vec<ModelDto>>(m).ok())
         .unwrap_or_default();
     ProviderDto {
         id: p.id,
-        editable: p.owner_user_id.is_some() || is_admin,
+        profile_models,
+        editable: !p.managed && (p.owner_user_id.is_some() || is_admin),
+        managed: p.managed,
         shared: p.owner_user_id.is_none(),
         kind: p.kind,
         label: p.label,
@@ -235,7 +261,8 @@ pub struct UpdateProviderRequest {
 
 #[utoipa::path(patch, operation_id = "updateProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
     request_body = UpdateProviderRequest,
-    responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem)))]
+    responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
 pub async fn update(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -264,7 +291,8 @@ pub async fn update(
 }
 
 #[utoipa::path(delete, operation_id = "deleteProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
-    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
 pub async fn delete(
     State(state): State<AppState>,
     Authed(ctx): Authed,

@@ -7,7 +7,8 @@
 //! when none is available the request fails instead of leaving the user's infrastructure.
 //!
 //! Precedence: the user's profile, else the workspace's, else `balanced`. Routes: the user's own for
-//! that profile, else the workspace's, else the default provider.
+//! that profile, else the workspace's, else the default provider. When that provider is the one the
+//! instance's host supplies (ADR-0050), it brings a model for each profile and a light model.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -54,7 +55,8 @@ impl Profile {
 /// Runs on this machine or the local network: an Ollama-type provider, or a server an
 /// administrator explicitly allowed on a private address.
 pub fn is_local(row: &ProviderRow) -> bool {
-    ProviderKind::parse(&row.kind).is_some_and(ProviderKind::is_local) || row.allow_private
+    // The provider of the instance's host is somebody else's service, whatever its address.
+    !row.managed && (ProviderKind::parse(&row.kind).is_some_and(ProviderKind::is_local) || row.allow_private)
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -316,7 +318,10 @@ async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolv
     if profile == Profile::LocalPrivate && !is_local(&row) {
         return Ok((profile, Err(NO_LOCAL), None));
     }
-    let Some(model) = default_model(&row) else {
+    // The host's provider names a model for each profile, and a light one (ADR-0050); a profile
+    // it left out uses the provider's default model.
+    let hosted = row.managed.then(|| row.profile_model(profile.as_str())).flatten();
+    let Some(model) = hosted.or_else(|| default_model(&row)) else {
         return Ok((
             profile,
             Err(NoModel {
@@ -326,7 +331,15 @@ async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolv
             None,
         ));
     };
-    Ok((profile, Ok(Some(vec![Choice { provider: row, model }])), None))
+    let light = row
+        .managed
+        .then(|| row.profile_model("light"))
+        .flatten()
+        .map(|model| Choice {
+            provider: row.clone(),
+            model,
+        });
+    Ok((profile, Ok(Some(vec![Choice { provider: row, model }])), light))
 }
 
 const NO_LOCAL: NoModel = NoModel {

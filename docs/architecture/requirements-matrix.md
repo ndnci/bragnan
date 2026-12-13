@@ -55,6 +55,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | P-003..006 | Catalogue, prices, profiles, usage, budgets | done | `crates/agent/src/usage.rs` | `crates/agent/tests/billing.rs`, E2E "budgets" | ADR-0010 |
 | P-007 | Fake provider only in test/demo | done | `crates/providers` | unit tests | ADR-0007 |
 | P-008 | Encrypted provider keys, connectivity test | done | `crates/api/src/routes/providers.rs` | E2E "models" | — |
+| P-009 | A model provider supplied by the host from settings: one shared read-only provider, written at start and after setup, key sealed and replaced when it changes, removed with the setting; a model for each profile and a light model for people who chose none | done | `crates/core/src/config.rs`, `crates/agent/src/providers.rs`, `apps/web/src/components/panels/ModelsSettings.tsx`, `contracts/cloud/v1/data-plane.schema.json` | `crates/agent/tests/managed_provider.rs`, `crates/api/tests/managed_provider.rs`, `crates/api/tests/cloud_contracts.rs` | ADR-0050 |
 
 ## Memory and evaluation
 

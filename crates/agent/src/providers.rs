@@ -1,11 +1,15 @@
 //! Configured model providers (table `model_providers`). Personal providers belong to one user;
 //! shared ones (owner NULL) are managed by instance administrators and usable by everyone in the
 //! tenant. API keys are envelope-encrypted; only a 4-character hint is ever shown again.
+//!
+//! One shared provider may be **managed**: the host of the instance supplies it through settings
+//! (ADR-0050). It is written on the system path by [`ensure_managed`] and nobody edits or removes
+//! it from inside the instance.
 
-use bragnan_core::config::Mode;
+use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
-use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_providers::{ModelInfo, ProviderConfig, ProviderKind};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
@@ -29,6 +33,10 @@ pub struct ProviderRow {
     pub default_model: Option<String>,
     pub enabled: bool,
     pub is_default: bool,
+    /// Supplied by the host of the instance: read-only here.
+    pub managed: bool,
+    /// The host's model per profile and its light model (managed provider only).
+    pub profile_models: Option<Value>,
     pub models: Option<Value>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub models_fetched_at: Option<OffsetDateTime>,
@@ -38,7 +46,7 @@ pub struct ProviderRow {
 
 const COLUMNS: &str =
     "id, owner_user_id, kind, label, base_url, allow_private, key_hint, ciphertext IS NOT NULL AS has_key,
-     default_model, enabled, is_default, models, models_fetched_at, created_at";
+     default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at";
 
 #[derive(Debug, Default)]
 pub struct NewProvider {
@@ -243,6 +251,15 @@ pub async fn update(
     up: ProviderUpdate,
 ) -> Result<ProviderRow, Error> {
     let current = get(tx, id).await?;
+    // The host's provider keeps the host's settings; choosing it as the default is all that is left.
+    let settings_touched = up.label.is_some()
+        || up.base_url.is_some()
+        || up.api_key.is_some()
+        || up.default_model.is_some()
+        || up.enabled.is_some();
+    if current.managed && settings_touched {
+        return Err(managed_is_fixed());
+    }
     let kind = ProviderKind::parse(&current.kind).ok_or_else(Error::not_found)?;
     let label = up.label.map(|l| l.trim().to_string());
     if label
@@ -318,7 +335,9 @@ pub async fn update(
 }
 
 pub async fn delete(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
-    get(tx, id).await?;
+    if get(tx, id).await?.managed {
+        return Err(managed_is_fixed());
+    }
     let n = sqlx::query("DELETE FROM model_providers WHERE id = $1")
         .bind(id)
         .execute(&mut **tx)
@@ -402,6 +421,256 @@ pub async fn resolve(tx: &mut Tx) -> Result<Option<ProviderRow>, Error> {
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+fn managed_is_fixed() -> Error {
+    Error::new(
+        ErrorKind::Conflict,
+        "This provider comes with your hosting: it cannot be changed or removed here.",
+    )
+}
+
+/// What [`ensure_managed`] found or did.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Managed {
+    /// No managed provider in the settings; a leftover one was removed.
+    Off,
+    /// Configured, but the instance has no administrator yet: it is written once setup is done.
+    Waiting,
+    /// Configured, but real models are not allowed here (development outside the dev VM).
+    Unavailable,
+    /// In place for every tenant; `changed` counts the rows created or updated by this call.
+    Ready { changed: usize },
+}
+
+/// (id, label, base_url, default_model, profile_models, allow_private, enabled, key_version,
+/// wrapped_dek, ciphertext)
+type ManagedRow = (
+    Uuid,
+    String,
+    Option<String>,
+    Option<String>,
+    Option<Value>,
+    bool,
+    bool,
+    Option<i32>,
+    Option<Vec<u8>>,
+    Option<Vec<u8>>,
+);
+
+/// The host's per-profile models as stored: only the keys that are set, `None` when there are none.
+fn profile_models_json(models: &ManagedProfileModels) -> Result<Option<Value>, Error> {
+    let mut out = serde_json::Map::new();
+    for (key, model) in [
+        ("economical", &models.economical),
+        ("balanced", &models.balanced),
+        ("performance", &models.performance),
+        ("light", &models.light),
+    ] {
+        if let Some(m) = model {
+            out.insert(key.into(), Value::String(validate_model(m)?));
+        }
+    }
+    Ok((!out.is_empty()).then_some(Value::Object(out)))
+}
+
+impl ProviderRow {
+    /// The model the host chose under `key` (a profile's name, or `light`); managed provider only.
+    pub fn profile_model(&self, key: &str) -> Option<String> {
+        self.profile_models
+            .as_ref()?
+            .get(key)?
+            .as_str()
+            .map(str::to_owned)
+    }
+}
+
+fn managed_audit<'a>(tenant: Uuid, action: &'a str, id: Uuid, meta: Value) -> AuditEntry<'a> {
+    AuditEntry {
+        tenant_id: Some(tenant),
+        target_type: Some("model_provider"),
+        target_id: Some(id.to_string()),
+        metadata: meta,
+        ..AuditEntry::new(action, "success")
+    }
+}
+
+/// Brings the managed provider in line with the instance's settings (ADR-0050). Runs on the
+/// system path when a process starts and right after the first administrator is created; calling
+/// it again changes nothing, and the key is sealed again only when it differs from the stored one.
+///
+/// With settings, each tenant that has an administrator gets one shared `openai_compatible`
+/// provider; it becomes the shared default only when there is none, so an administrator's own
+/// choice is kept. Without settings, a managed provider left from before is deleted.
+pub async fn ensure_managed(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    cfg: Option<&ManagedProviderConfig>,
+) -> Result<Managed, Error> {
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    // The API and the worker start together: one of them writes, the other finds it done.
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtext('bragnan.managed_provider'))")
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let Some(cfg) = cfg else {
+        let gone: Vec<(Uuid, Uuid)> =
+            sqlx::query_as("DELETE FROM model_providers WHERE managed RETURNING tenant_id, id")
+                .fetch_all(&mut *tx)
+                .await
+                .map_err(db_err)?;
+        for (tenant, id) in gone {
+            audit(
+                &mut tx,
+                managed_audit(tenant, "provider.managed.remove", id, serde_json::json!({})),
+            )
+            .await?;
+        }
+        tx.commit().await.map_err(db_err)?;
+        return Ok(Managed::Off);
+    };
+    if !bragnan_core::isolation::real_models_allowed(mode, bragnan_core::isolation::current()) {
+        return Ok(Managed::Unavailable);
+    }
+    let kind = ProviderKind::OpenaiCompatible;
+    let base_url = validate_base_url(kind, Some(&cfg.base_url))?;
+    let key = cfg.api_key.expose().trim();
+    validate_key(key)?;
+    let model = cfg.model.as_deref().map(validate_model).transpose()?;
+    let profile_models = profile_models_json(&cfg.profiles)?;
+    // Plain http only passes the configuration for a loopback address outside production.
+    let allow_private = cfg.base_url.starts_with("http://");
+
+    let admins: Vec<(Uuid, Uuid)> = sqlx::query_as(
+        "SELECT DISTINCT ON (tenant_id) tenant_id, id FROM users
+         WHERE is_instance_admin AND disabled_at IS NULL ORDER BY tenant_id, created_at, id",
+    )
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    if admins.is_empty() {
+        return Ok(Managed::Waiting);
+    }
+    let mut changed = 0;
+    for (tenant, admin) in admins {
+        let current: Option<ManagedRow> = sqlx::query_as(
+            "SELECT id, label, base_url, default_model, profile_models, allow_private, enabled,
+                    key_version, wrapped_dek, ciphertext
+             FROM model_providers WHERE tenant_id = $1 AND managed FOR UPDATE",
+        )
+        .bind(tenant)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        let Some((id, label, url, stored_model, stored_profiles, private, enabled, version, dek, ct)) =
+            current
+        else {
+            let id = new_id();
+            let sealed = env.seal(tenant, id, KEY_PURPOSE, key.as_bytes())?;
+            sqlx::query(
+                "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, base_url, allow_private,
+                     key_version, wrapped_dek, ciphertext, key_hint, default_model, is_default, created_by, managed,
+                     profile_models)
+                 VALUES ($1, $2, NULL, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+                     NOT EXISTS (SELECT 1 FROM model_providers
+                                 WHERE tenant_id = $2 AND is_default AND owner_user_id IS NULL),
+                     $12, true, $13)",
+            )
+            .bind(id)
+            .bind(tenant)
+            .bind(kind.as_str())
+            .bind(&cfg.name)
+            .bind(&base_url)
+            .bind(allow_private)
+            .bind(sealed.key_version as i32)
+            .bind(&sealed.wrapped_dek)
+            .bind(&sealed.ciphertext)
+            .bind(key_hint(key))
+            .bind(&model)
+            .bind(admin)
+            .bind(&profile_models)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+            audit(
+                &mut tx,
+                managed_audit(tenant, "provider.managed.create", id, serde_json::json!({})),
+            )
+            .await?;
+            changed += 1;
+            continue;
+        };
+        // A stored key that no longer opens is replaced like a different one.
+        let same_key = match (version, dek, ct) {
+            (Some(v), Some(wrapped_dek), Some(ciphertext)) => env
+                .open(
+                    tenant,
+                    id,
+                    KEY_PURPOSE,
+                    &Sealed {
+                        key_version: v as u32,
+                        wrapped_dek,
+                        ciphertext,
+                    },
+                )
+                .is_ok_and(|plain| plain.as_slice() == key.as_bytes()),
+            _ => false,
+        };
+        let model_differs = model.is_some() && model != stored_model;
+        let same_settings = label == cfg.name
+            && url == base_url
+            && private == allow_private
+            && enabled
+            && !model_differs
+            && stored_profiles == profile_models;
+        if same_key && same_settings {
+            continue;
+        }
+        let sealed = if same_key {
+            None
+        } else {
+            Some(env.seal(tenant, id, KEY_PURPOSE, key.as_bytes())?)
+        };
+        sqlx::query(
+            "UPDATE model_providers SET
+                label = $2, base_url = $3, allow_private = $4, enabled = true,
+                default_model = coalesce($5, default_model),
+                key_version = coalesce($6, key_version),
+                wrapped_dek = coalesce($7, wrapped_dek),
+                ciphertext = coalesce($8, ciphertext),
+                key_hint = coalesce($9, key_hint),
+                profile_models = $10,
+                updated_at = now()
+             WHERE id = $1",
+        )
+        .bind(id)
+        .bind(&cfg.name)
+        .bind(&base_url)
+        .bind(allow_private)
+        .bind(&model)
+        .bind(sealed.as_ref().map(|s| s.key_version as i32))
+        .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
+        .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
+        .bind(sealed.as_ref().map(|_| key_hint(key)))
+        .bind(&profile_models)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        audit(
+            &mut tx,
+            managed_audit(
+                tenant,
+                "provider.managed.update",
+                id,
+                serde_json::json!({ "key_changed": !same_key }),
+            ),
+        )
+        .await?;
+        changed += 1;
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Managed::Ready { changed })
 }
 
 #[cfg(test)]

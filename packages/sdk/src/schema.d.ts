@@ -7132,12 +7132,23 @@ export interface components {
             key_hint?: string | null;
             kind: string;
             label: string;
+            /** @description Supplied by the host of the instance: it can be chosen as the default, never edited or removed. */
+            managed: boolean;
             /** @description Models from the last successful connection test. */
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
             models_fetched_at?: string | null;
+            profile_models?: components["schemas"]["ProviderProfileModels"] | null;
             /** @description Shared with every user of the instance (managed by administrators). */
             shared: boolean;
+        };
+        /** @description The models of the host's provider. A profile the host left out uses the default model. */
+        ProviderProfileModels: {
+            balanced?: string | null;
+            economical?: string | null;
+            /** @description Answers simple requests that change nothing. */
+            light?: string | null;
+            performance?: string | null;
         };
         /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
         PushDevice: {
@@ -16310,6 +16321,14 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     updateProvider: {
@@ -16344,6 +16363,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
