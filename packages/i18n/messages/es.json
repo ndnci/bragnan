@@ -142,7 +142,10 @@
     "language": "Idioma",
     "submit": "Crear mi instancia",
     "alreadyInitialized": "Esta instancia ya está configurada. Inicia sesión.",
-    "goToLogin": "Ir a iniciar sesión"
+    "goToLogin": "Ir a iniciar sesión",
+    "ownerIntro": "Esta instancia se creó para ti. Inicia sesión para abrirla.",
+    "useLink": "Usar un enlace de configuración en su lugar",
+    "notTheOwner": "Esta cuenta no es aquella para la que se creó esta instancia. Inicia sesión con la cuenta para la que se creó."
   },
   "login": {
     "title": "Iniciar sesión",
@@ -163,7 +166,7 @@
     "wrongRecovery": "Este código de recuperación no es correcto o ya se usó.",
     "expired": "Este inicio de sesión ha caducado. Introduce de nuevo tu correo y tu contraseña.",
     "continueWith": "Continuar con {name}",
-    "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Inicia sesión con tu contraseña y vincúlalo en Tu cuenta, Seguridad. Las personas nuevas necesitan una invitación.",
+    "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Si ya tienes una cuenta, inicia sesión con tu contraseña y vincúlalo en Tu cuenta, Seguridad. Si no, pide una invitación o acceso.",
     "oidcFailed": "El inicio de sesión con el proveedor no funcionó. Inténtalo de nuevo.",
     "or": "o",
     "withPasskey": "Iniciar sesión con una llave de acceso",
@@ -1944,6 +1947,18 @@
       "from": "de {name}",
       "readOnly": "Este elemento viene de un gestor de contraseñas: cámbialo allí."
     }
+  },
+  "password": {
+    "title": "Contraseña",
+    "intro": "La contraseña con la que inicias sesión. Cambiarla cierra la sesión en tus otros navegadores y dispositivos.",
+    "none": "Aún no tienes contraseña: inicias sesión a través de tu proveedor de inicio de sesión. Elige una para activar el inicio de sesión en dos pasos, añadir una llave de acceso o crear tokens de API.",
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "change": "Cambiar contraseña",
+    "choose": "Elegir una contraseña",
+    "saved": "Contraseña guardada.",
+    "signInAgain": "Por seguridad, cierra sesión, vuelve a iniciarla y elige tu contraseña en los diez minutos siguientes.",
+    "needed": "Aún no tienes contraseña. Elige una primero, al principio de Seguridad."
   },
   "security": {
     "title": "Inicio de sesión en dos pasos",

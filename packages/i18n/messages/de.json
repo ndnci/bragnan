@@ -142,7 +142,10 @@
     "language": "Sprache",
     "submit": "Meine Instanz erstellen",
     "alreadyInitialized": "Diese Instanz ist bereits eingerichtet. Melde dich an.",
-    "goToLogin": "Zur Anmeldung"
+    "goToLogin": "Zur Anmeldung",
+    "ownerIntro": "Diese Instanz wurde für dich erstellt. Melde dich an, um sie zu öffnen.",
+    "useLink": "Stattdessen einen Einrichtungslink verwenden",
+    "notTheOwner": "Dieses Konto ist nicht das, für das diese Instanz erstellt wurde. Melde dich mit dem Konto an, für das sie erstellt wurde."
   },
   "login": {
     "title": "Anmelden",
@@ -163,7 +166,7 @@
     "wrongRecovery": "Dieser Wiederherstellungscode stimmt nicht oder wurde schon benutzt.",
     "expired": "Diese Anmeldung ist abgelaufen. Gib deine E-Mail und dein Passwort erneut ein.",
     "continueWith": "Weiter mit {name}",
-    "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Melde dich mit deinem Passwort an und verknüpfe sie unter Dein Konto, Sicherheit. Neue Personen brauchen eine Einladung.",
+    "oidcNoAccount": "Mit dieser Anmeldung ist hier kein Konto verknüpft. Wenn du schon ein Konto hast, melde dich mit deinem Passwort an und verknüpfe sie unter Dein Konto, Sicherheit. Bitte sonst um eine Einladung oder um Zugang.",
     "oidcFailed": "Die Anmeldung beim Anbieter hat nicht funktioniert. Versuche es erneut.",
     "or": "oder",
     "withPasskey": "Mit einem Passkey anmelden",
@@ -1944,6 +1947,18 @@
       "from": "aus {name}",
       "readOnly": "Dieser Eintrag stammt aus einem Passwortmanager: Ändere ihn dort."
     }
+  },
+  "password": {
+    "title": "Passwort",
+    "intro": "Das Passwort, mit dem du dich anmeldest. Wenn du es änderst, werden deine anderen Browser und Geräte abgemeldet.",
+    "none": "Du hast noch kein Passwort: Du meldest dich über deinen Anmeldeanbieter an. Wähle eines, um die Anmeldung in zwei Schritten einzuschalten, einen Passkey hinzuzufügen oder API-Tokens zu erstellen.",
+    "current": "Aktuelles Passwort",
+    "new": "Neues Passwort",
+    "change": "Passwort ändern",
+    "choose": "Passwort wählen",
+    "saved": "Passwort gespeichert.",
+    "signInAgain": "Melde dich zur Sicherheit ab und wieder an und wähle dein Passwort dann innerhalb von zehn Minuten.",
+    "needed": "Du hast noch kein Passwort. Wähle zuerst eines, oben unter Sicherheit."
   },
   "security": {
     "title": "Anmeldung in zwei Schritten",

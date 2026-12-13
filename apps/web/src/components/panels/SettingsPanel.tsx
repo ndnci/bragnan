@@ -22,6 +22,7 @@ import { ModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
+import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { ApiTokens } from "./ApiTokens";
 import { Passkeys } from "./Passkeys";
@@ -114,6 +115,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
 function Security() {
   return (
     <div className="flex flex-col gap-4">
+      <PasswordSettings />
       <SecuritySettings />
       <Passkeys />
       <SingleSignOn />

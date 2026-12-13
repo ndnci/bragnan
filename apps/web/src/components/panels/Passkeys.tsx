@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useAddPasskey, usePasskeys, useRemovePasskey } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useNoPasswordNote } from "./PasswordSettings";
 import { useNotify, ListSkeleton } from "./ui";
 
 const noopSubscribe = () => () => {};
@@ -86,6 +87,7 @@ export function Passkeys() {
 }
 
 function AddForm({ onDone }: { onDone: () => void }) {
+  const noPassword = useNoPasswordNote();
   const t = useTranslations("passkeys");
   const tc = useTranslations();
   const add = useAddPasskey();
@@ -122,7 +124,7 @@ function AddForm({ onDone }: { onDone: () => void }) {
       <PasswordInput
         size="xs"
         label={t("password")}
-        description={t("passwordHelp")}
+        description={noPassword ?? t("passwordHelp")}
         autoComplete="current-password"
         required
         value={password}

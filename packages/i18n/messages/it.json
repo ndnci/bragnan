@@ -142,7 +142,10 @@
     "language": "Lingua",
     "submit": "Crea la mia istanza",
     "alreadyInitialized": "Questa istanza è già configurata. Accedi.",
-    "goToLogin": "Vai all’accesso"
+    "goToLogin": "Vai all’accesso",
+    "ownerIntro": "Questa istanza è stata creata per te. Accedi per aprirla.",
+    "useLink": "Usa invece un link di configurazione",
+    "notTheOwner": "Questo account non è quello per cui è stata creata questa istanza. Accedi con l’account per cui è stata creata."
   },
   "login": {
     "title": "Accedi",
@@ -163,7 +166,7 @@
     "wrongRecovery": "Questo codice di recupero non è corretto o è già stato usato.",
     "expired": "Questo accesso è scaduto. Inserisci di nuovo email e password.",
     "continueWith": "Continua con {name}",
-    "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Accedi con la password, poi collegalo in Il tuo account, Sicurezza. Le nuove persone hanno bisogno di un invito.",
+    "oidcNoAccount": "Nessun account qui è collegato a questo accesso. Se hai già un account, accedi con la password, poi collegalo in Il tuo account, Sicurezza. Altrimenti chiedi un invito o un accesso.",
     "oidcFailed": "L’accesso con il fornitore non ha funzionato. Riprova.",
     "or": "oppure",
     "withPasskey": "Accedi con una passkey",
@@ -1944,6 +1947,18 @@
       "from": "da {name}",
       "readOnly": "Questo elemento viene da un gestore di password: modificalo lì."
     }
+  },
+  "password": {
+    "title": "Password",
+    "intro": "La password con cui accedi. Cambiarla disconnette gli altri tuoi browser e dispositivi.",
+    "none": "Non hai ancora una password: accedi tramite il tuo provider di accesso. Scegline una per attivare l’accesso in due passaggi, aggiungere una passkey o creare token API.",
+    "current": "Password attuale",
+    "new": "Nuova password",
+    "change": "Cambia password",
+    "choose": "Scegli una password",
+    "saved": "Password salvata.",
+    "signInAgain": "Per sicurezza, esci, accedi di nuovo e scegli la password entro dieci minuti.",
+    "needed": "Non hai ancora una password. Scegline una prima, in cima a Sicurezza."
   },
   "security": {
     "title": "Accesso in due passaggi",

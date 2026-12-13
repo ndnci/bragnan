@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useLinkIdentity, useLinkedIdentities, useOidcStatus, useUnlinkIdentity } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useNoPasswordNote } from "./PasswordSettings";
 import { useNotify, ListSkeleton } from "./ui";
 
 /** Accounts at the instance's sign-in provider linked to this person (B-009). */
@@ -83,6 +84,7 @@ export function SingleSignOn() {
 }
 
 function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
+  const noPassword = useNoPasswordNote();
   const t = useTranslations("sso");
   const tc = useTranslations();
   const link = useLinkIdentity();
@@ -98,7 +100,7 @@ function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
       <PasswordInput
         size="xs"
         label={t("password")}
-        description={t("passwordHelp", { name })}
+        description={noPassword ?? t("passwordHelp", { name })}
         autoComplete="current-password"
         required
         value={password}

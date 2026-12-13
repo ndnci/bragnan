@@ -1,24 +1,35 @@
 "use client";
 
-import { Alert, Button, PasswordInput, Select, TextInput } from "@mantine/core";
+import { Alert, Anchor, Button, PasswordInput, Select, TextInput } from "@mantine/core";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell } from "@/components/AuthShell";
-import { api, useSetupStatus } from "@/lib/api";
+import { api, useOidcStatus, useSetupStatus } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 
 let capturedToken: string | undefined;
-/** Reads the one-time token from the URL fragment once (the fragment is never sent to servers). */
+let capturedOutcome: string | undefined;
+/**
+ * Reads the URL fragment once (the fragment is never sent to servers): the one-time token of a
+ * setup link, or how a sign-in at the provider ended.
+ */
+function capture() {
+  if (capturedToken !== undefined) return;
+  const p = new URLSearchParams(window.location.hash.slice(1));
+  capturedToken = p.get("token") ?? "";
+  capturedOutcome = p.get("oidc") ?? "";
+}
 function fragmentToken(): string {
-  if (capturedToken === undefined) {
-    const match = window.location.hash.match(/token=([^&]+)/);
-    capturedToken = match?.[1] ? decodeURIComponent(match[1]) : "";
-  }
-  return capturedToken;
+  capture();
+  return capturedToken ?? "";
+}
+function fragmentOutcome(): string {
+  capture();
+  return capturedOutcome ?? "";
 }
 const noopSubscribe = () => () => {};
 
@@ -27,6 +38,9 @@ export default function SetupPage() {
   const router = useRouter();
   const currentLocale = useLocale();
   const status = useSetupStatus();
+  const oidc = useOidcStatus();
+  const outcome = useSyncExternalStore(noopSubscribe, fragmentOutcome, () => "");
+  const [withLink, setWithLink] = useState(false);
   const initialToken = useSyncExternalStore(noopSubscribe, fragmentToken, () => "");
   const [tokenInput, setToken] = useState<string | null>(null);
   const token = tokenInput ?? initialToken;
@@ -37,10 +51,11 @@ export default function SetupPage() {
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
 
-  // Remove the token from the address bar once captured.
+  // Remove the token, or the provider's answer, from the address bar once captured.
   useEffect(() => {
-    if (initialToken && window.location.hash) history.replaceState(null, "", window.location.pathname);
-  }, [initialToken]);
+    if ((initialToken || outcome) && window.location.hash)
+      history.replaceState(null, "", window.location.pathname);
+  }, [initialToken, outcome]);
 
   if (status.data?.initialized) {
     return (
@@ -48,6 +63,28 @@ export default function SetupPage() {
         <Button fullWidth onClick={() => router.replace("/login")}>
           {t("setup.goToLogin")}
         </Button>
+      </AuthShell>
+    );
+  }
+
+  // The instance was created for someone who signs in at the provider: no form, no setup link.
+  if (oidc.data?.owner_sign_in && !withLink && !initialToken) {
+    return (
+      <AuthShell title={t("setup.title")} subtitle={t("setup.ownerIntro")}>
+        <div className="flex flex-col gap-3">
+          {outcome && (
+            <Alert color="red" variant="light">
+              {t(outcome === "no_account" ? "setup.notTheOwner" : "login.oidcFailed")}
+            </Alert>
+          )}
+          {/* A full navigation: the provider's page, then back through the API. */}
+          <Button component="a" href="/api/v1/auth/oidc/start" fullWidth>
+            {t("login.continueWith", { name: oidc.data.name ?? "" })}
+          </Button>
+          <Anchor component="button" type="button" size="sm" c="dimmed" onClick={() => setWithLink(true)}>
+            {t("setup.useLink")}
+          </Anchor>
+        </div>
       </AuthShell>
     );
   }
