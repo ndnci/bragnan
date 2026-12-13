@@ -1155,7 +1155,9 @@ fn managed_provider_from(
     )?
     .map(|k| k.trim().to_owned())
     .ok_or(ConfigError::Missing("BRAGNAN_MANAGED_PROVIDER_KEY"))?;
-    if api_key.len() < 8 || api_key.len() > 512 || api_key.chars().any(|c| c.is_control() || c.is_whitespace())
+    if api_key.len() < 8
+        || api_key.len() > 512
+        || api_key.chars().any(|c| c.is_control() || c.is_whitespace())
     {
         return Err(ConfigError::Invalid {
             key: "BRAGNAN_MANAGED_PROVIDER_KEY",
@@ -1751,10 +1753,7 @@ mod tests {
             with(&[URL]),
             Err(ConfigError::Missing("BRAGNAN_MANAGED_PROVIDER_KEY"))
         ));
-        let m = with(&[URL, KEY])
-            .expect("valid")
-            .managed_provider
-            .expect("on");
+        let m = with(&[URL, KEY]).expect("valid").managed_provider.expect("on");
         assert_eq!(
             (m.base_url.as_str(), m.name.as_str(), m.model.as_deref()),
             ("https://models.example/v1/", "Included models", None)
@@ -1782,7 +1781,10 @@ mod tests {
             "https://user:pw@models.example/v1",
             "http://localhost:8080/v1",
         ] {
-            assert!(with(&[("BRAGNAN_MANAGED_PROVIDER_URL", url), KEY]).is_err(), "{url}");
+            assert!(
+                with(&[("BRAGNAN_MANAGED_PROVIDER_URL", url), KEY]).is_err(),
+                "{url}"
+            );
         }
         assert!(
             with(&[
