@@ -236,6 +236,8 @@
       "delete": "Remove",
       "confirmDelete": "Click again to remove",
       "readOnly": "Managed by an administrator.",
+      "managedBadge": "Included",
+      "managed": "Comes with your hosting: there is nothing to set up.",
       "noModels": "Test the connection to load the available models.",
       "replaceKey": "Replace key",
       "saveKey": "Save key",

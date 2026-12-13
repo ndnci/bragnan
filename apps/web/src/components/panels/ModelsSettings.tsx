@@ -83,6 +83,8 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
   const update = useUpdateProvider();
   const refresh = useRefreshModels();
   const remove = useDeleteProvider();
+  const me = useMe();
+  const isAdmin = me.data?.user.is_instance_admin ?? false;
   const [confirm, setConfirm] = useState(false);
   const [newKey, setNewKey] = useState("");
   const modelOptions = p.models.map((m) => ({
@@ -108,24 +110,43 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
             {t("default")}
           </Badge>
         )}
-        {p.shared && (
-          <Badge variant="outline" color="gray">
-            {t("sharedBadge")}
+        {p.managed ? (
+          <Badge variant="outline" color="accent">
+            {t("managedBadge")}
           </Badge>
+        ) : (
+          p.shared && (
+            <Badge variant="outline" color="gray">
+              {t("sharedBadge")}
+            </Badge>
+          )
         )}
         {entry?.local && (
           <Badge variant="outline" color="teal">
             {t("local")}
           </Badge>
         )}
-        <span className="ml-auto text-xs text-muted">
-          {p.has_key ? t("keyHint", { hint: p.key_hint ?? "" }) : entry?.requires_key ? t("noKey") : null}
-        </span>
+        {!p.managed && (
+          <span className="ml-auto text-xs text-muted">
+            {p.has_key ? t("keyHint", { hint: p.key_hint ?? "" }) : entry?.requires_key ? t("noKey") : null}
+          </span>
+        )}
       </div>
-      {p.base_url && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
+      {p.base_url && !p.managed && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
       <CapabilityList entry={entry} />
 
-      {!p.editable ? (
+      {p.managed ? (
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <p className="m-0 text-xs text-muted">
+            {t("managed")} {p.default_model && `· ${p.default_model}`}
+          </p>
+          {isAdmin && !p.is_default && (
+            <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+              {t("makeDefault")}
+            </Button>
+          )}
+        </div>
+      ) : !p.editable ? (
         <p className="m-0 mt-2 text-xs text-muted">
           {t("readOnly")} {p.default_model && `· ${p.default_model}`}
         </p>
