@@ -95,6 +95,21 @@
         "BRAGNAN_OIDC_ISSUER": { "type": "string", "pattern": "^https://" },
         "BRAGNAN_OIDC_CLIENT_ID": { "type": "string", "maxLength": 255 },
         "BRAGNAN_OIDC_NAME": { "type": "string", "maxLength": 80 },
+        "BRAGNAN_OIDC_OWNER_SUBJECT": {
+          "description": "The provider's subject of the customer the instance is for. While nobody is set up, their first sign-in creates the first administrator, so no setup link is handed out. No effect afterwards.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\s]+$"
+        },
+        "BRAGNAN_OIDC_CREATE_ACCOUNTS": {
+          "description": "true: a first sign-in by someone the instance does not know creates their account, when the provider says the address is verified. Only for a provider that itself limits who may sign in to this instance.",
+          "enum": ["true", "false"]
+        },
+        "BRAGNAN_OIDC_LINK_BY_EMAIL": {
+          "description": "true: a first sign-in is linked to the account with the same address, when the provider says it is verified.",
+          "enum": ["true", "false"]
+        },
         "BRAGNAN_MANAGED_PROVIDER_URL": {
           "description": "Base URL of an OpenAI-compatible API the host supplies, so that people need no key of their own. Needs the BRAGNAN_MANAGED_PROVIDER_KEY_FILE secret.",
           "type": "string",
