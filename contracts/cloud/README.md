@@ -1,7 +1,8 @@
 # Cloud contracts
 
-Contracts between this repository and a hosted service. The hosted service is a control plane
-kept in a private repository, plus the agents that run instances. Nothing in Bragnan calls these
+Contracts between this repository and a hosted service. The hosted service,
+[Bragnan Cloud](https://bragnan.com), is a control plane kept in a private repository, plus the
+agents that run instances. Nothing in Bragnan calls these
 APIs, and self-hosting never needs them. [ADR-0035](../../docs/architecture/adr/0035-cloud-contracts.md)
 explains the decisions; ADR-0008 the boundary.
 

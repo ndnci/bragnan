@@ -7,10 +7,12 @@ import { findRelease, releaseFiles } from "./release-files.mts";
 
 // Where the site is served and which repository it documents come from the environment, so the
 // same sources build for any fork: DOCS_BASE (e.g. /bragnan/ on GitHub Pages) and
-// DOCS_REPOSITORY_URL (e.g. https://github.com/<owner>/bragnan). BRAGNAN_DOCS_URL and
-// BRAGNAN_INSTALL_URL, when set, are the project's own addresses (release-files.mts).
+// DOCS_REPOSITORY_URL (e.g. https://github.com/<owner>/bragnan). BRAGNAN_DOCS_URL,
+// BRAGNAN_INSTALL_URL and BRAGNAN_CLOUD_URL, when set, are the project's own addresses.
 const base = process.env.DOCS_BASE ?? "/";
 const repo = process.env.DOCS_REPOSITORY_URL?.replace(/\/$/, "");
+// The project's managed hosting (BRAGNAN_CLOUD_URL, e.g. https://bragnan.com): a menu entry when set.
+const cloudUrl = process.env.BRAGNAN_CLOUD_URL?.trim().replace(/\/$/, "") || undefined;
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // The latest release: deployment files and commands are shown as it published them.
 const release = findRelease(resolve(docsDir, ".."), repo);
@@ -193,6 +195,7 @@ export default defineConfig({
           { text: "Install", link: "/operations/install" },
           { text: "API", link: "/reference/api" },
           { text: "Architecture", link: "/architecture/overview" },
+          ...(cloudUrl ? [{ text: "Managed hosting", link: cloudUrl }] : []),
         ],
         sidebar,
       },
