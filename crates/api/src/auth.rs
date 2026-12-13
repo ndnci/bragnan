@@ -24,6 +24,7 @@ pub const CSRF_HEADER: &str = "x-csrf-token";
 /// out, read their secrets or take over the instance.
 const TOKEN_FORBIDDEN: &[&str] = &[
     "/auth/",
+    "/me/password",
     "/me/two-factor",
     "/me/passkeys",
     "/me/identities",

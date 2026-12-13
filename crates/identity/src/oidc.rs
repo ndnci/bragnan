@@ -7,6 +7,10 @@
 //! expiry and nonce. A person is recognised by the provider's (issuer, subject) pair; the email is
 //! only used once, to link a first sign-in, when the operator allows it and the provider says the
 //! address is verified. Two-step sign-in still applies after the provider.
+//!
+//! The provider creates an account in two cases only, both chosen by the operator: the subject
+//! named as the owner becomes the first administrator of an instance nobody has set up, and, when
+//! accounts may be created, a person the instance does not know gets a regular one.
 
 use std::time::{Duration as StdDuration, Instant};
 
@@ -25,6 +29,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::session::{self, IssuedSession, SessionKind, SessionMeta, SessionTtls};
+use crate::{bootstrap, validate};
 
 const STATE_PREFIX: &str = "bgo_";
 const ATTEMPT_TTL: time::Duration = time::Duration::minutes(10);
@@ -83,6 +88,8 @@ pub enum Completed {
     SignedIn {
         session: IssuedSession,
         kind: SessionKind,
+        /// This sign-in created the first administrator: the instance has just been set up.
+        first_admin: bool,
     },
     /// The account has two-step sign-in: continue with this challenge (see [`crate::mfa`]).
     SecondFactor {
@@ -122,6 +129,8 @@ struct Claims {
     email: Option<String>,
     #[serde(default, deserialize_with = "bool_or_string")]
     email_verified: Option<bool>,
+    name: Option<String>,
+    locale: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -190,6 +199,11 @@ impl Provider {
 
     pub fn redirect_uri(&self) -> &str {
         &self.redirect_uri
+    }
+
+    /// Whether a subject is named whose first sign-in sets up an instance nobody has set up.
+    pub fn names_an_owner(&self) -> bool {
+        self.cfg.owner_subject.is_some()
     }
 
     fn checked_url(&self, raw: &str) -> Result<url::Url, Error> {
@@ -599,7 +613,7 @@ pub async fn complete(
         return Ok(Completed::Linked);
     }
 
-    let (tenant, user) = match linked {
+    let (tenant, user, first_admin) = match linked {
         Some((id, tenant, user)) => {
             sqlx::query("UPDATE user_identities SET last_used_at = now(), email = $2 WHERE id = $1")
                 .bind(id)
@@ -607,20 +621,18 @@ pub async fn complete(
                 .execute(&mut *tx)
                 .await
                 .map_err(db_err)?;
-            (tenant, user)
+            (tenant, user, false)
         }
         None => {
-            let by_email = match (&email, claims.email_verified) {
-                (Some(e), Some(true)) if provider.cfg.link_by_email => {
-                    sqlx::query_as::<_, (Uuid, Uuid)>("SELECT tenant_id, id FROM users WHERE email = $1")
-                        .bind(e)
-                        .fetch_optional(&mut *tx)
-                        .await
-                        .map_err(db_err)?
-                }
-                _ => None,
+            let who = Newcomer {
+                issuer: &issuer,
+                subject: &claims.sub,
+                email: email.as_deref(),
+                email_verified: claims.email_verified == Some(true),
+                name: claims.name.as_deref(),
+                locale: claims.locale.as_deref(),
             };
-            let Some((tenant, user)) = by_email else {
+            let Some(found) = admit(&mut tx, &provider.cfg, &who, meta_req).await? else {
                 audit_entry(
                     &mut tx,
                     None,
@@ -634,18 +646,7 @@ pub async fn complete(
                 tx.commit().await.map_err(db_err)?;
                 return Ok(Completed::NoAccount);
             };
-            insert_identity(&mut tx, tenant, user, &issuer, &claims.sub, email.as_deref()).await?;
-            audit_entry(
-                &mut tx,
-                Some(tenant),
-                Some(user),
-                "auth.oidc.link",
-                "success",
-                meta_req,
-                "verified_email",
-            )
-            .await?;
-            (tenant, user)
+            found
         }
     };
 
@@ -699,7 +700,185 @@ pub async fn complete(
     )
     .await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(Completed::SignedIn { session, kind })
+    Ok(Completed::SignedIn {
+        session,
+        kind,
+        first_admin,
+    })
+}
+
+/// What the provider said about someone no account is linked to.
+struct Newcomer<'a> {
+    issuer: &'a str,
+    subject: &'a str,
+    /// Trimmed and lower case.
+    email: Option<&'a str>,
+    email_verified: bool,
+    name: Option<&'a str>,
+    locale: Option<&'a str>,
+}
+
+/// Finds or creates the account of someone no account is linked to yet: `(tenant, user, whether
+/// they were just made the first administrator)`, or `None` when they have no account here.
+///
+/// In order: an existing account with the same verified address, when the operator allows linking
+/// by email; the first administrator, on an instance nobody set up, for the subject the operator
+/// named; a regular account, on an instance that is set up, when the operator lets the provider
+/// create them and the address is verified and free.
+async fn admit(
+    tx: &mut Tx,
+    cfg: &OidcConfig,
+    who: &Newcomer<'_>,
+    meta: &SessionMeta,
+) -> Result<Option<(Uuid, Uuid, bool)>, Error> {
+    if let (Some(email), true, true) = (who.email, who.email_verified, cfg.link_by_email) {
+        let existing: Option<(Uuid, Uuid)> =
+            sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = $1")
+                .bind(email)
+                .fetch_optional(&mut **tx)
+                .await
+                .map_err(db_err)?;
+        if let Some((tenant, user)) = existing {
+            insert_identity(tx, tenant, user, who.issuer, who.subject, Some(email)).await?;
+            audit_entry(
+                tx,
+                Some(tenant),
+                Some(user),
+                "auth.oidc.link",
+                "success",
+                meta,
+                "verified_email",
+            )
+            .await?;
+            return Ok(Some((tenant, user, false)));
+        }
+    }
+
+    let is_owner = cfg.owner_subject.as_deref() == Some(who.subject);
+    if !is_owner && !cfg.create_accounts {
+        return Ok(None);
+    }
+    // users.email is required: without a usable address there is no account to create.
+    let Some(email) = who.email.and_then(|e| validate::email(e).ok()) else {
+        return Ok(None);
+    };
+    // One at a time, with setup: two first sign-ins at once must not create two instances.
+    bootstrap::lock(tx).await?;
+    let raced: Option<(Uuid, Uuid)> =
+        sqlx::query_as("SELECT tenant_id, user_id FROM user_identities WHERE issuer = $1 AND subject = $2")
+            .bind(who.issuer)
+            .bind(who.subject)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    if let Some((tenant, user)) = raced {
+        return Ok(Some((tenant, user, false)));
+    }
+    let display_name = display_name_of(who.name, &email);
+    let locale = who
+        .locale
+        .and_then(|l| l.split(['-', '_']).next())
+        .and_then(|l| validate::locale(l).ok())
+        .unwrap_or_else(|| "en".to_owned());
+    // The instance's tenant is the one of its first administrator, as for an invitation.
+    let home: Option<Uuid> = sqlx::query_scalar(
+        "SELECT tenant_id FROM users ORDER BY is_instance_admin DESC, created_at, id LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+
+    let Some(tenant) = home else {
+        // Nobody is set up: only the subject the operator named may come in, as the administrator.
+        if !is_owner {
+            return Ok(None);
+        }
+        // A setup link handed out earlier must not create a second administrator's instance.
+        sqlx::query(
+            "UPDATE bootstrap_tokens SET expires_at = now() WHERE used_at IS NULL AND expires_at > now()",
+        )
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        let ids = bootstrap::insert_first_admin(tx, &email, &display_name, &locale, "UTC", None).await?;
+        insert_identity(
+            tx,
+            ids.tenant_id,
+            ids.user_id,
+            who.issuer,
+            who.subject,
+            Some(&email),
+        )
+        .await?;
+        audit_entry(
+            tx,
+            Some(ids.tenant_id),
+            Some(ids.user_id),
+            "bootstrap.complete",
+            "success",
+            meta,
+            "oidc_owner",
+        )
+        .await?;
+        return Ok(Some((ids.tenant_id, ids.user_id, true)));
+    };
+
+    // The instance is set up: being the named owner gives nothing any more.
+    if !cfg.create_accounts || !who.email_verified {
+        return Ok(None);
+    }
+    let taken: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE email = $1)")
+        .bind(&email)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if taken {
+        return Ok(None);
+    }
+    let user = bragnan_core::ids::new_id();
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone)
+         VALUES ($1, $2, $3, $4, $5, 'UTC')",
+    )
+    .bind(user)
+    .bind(tenant)
+    .bind(&email)
+    .bind(&display_name)
+    .bind(&locale)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    bootstrap::create_personal_space(
+        tx,
+        tenant,
+        user,
+        bragnan_core::ids::new_id(),
+        bragnan_core::ids::new_id(),
+    )
+    .await?;
+    insert_identity(tx, tenant, user, who.issuer, who.subject, Some(&email)).await?;
+    audit_entry(
+        tx,
+        Some(tenant),
+        Some(user),
+        "auth.oidc.account_created",
+        "success",
+        meta,
+        "",
+    )
+    .await?;
+    Ok(Some((tenant, user, false)))
+}
+
+/// The name shown for a new account: the provider's, else the part of the address before the @.
+fn display_name_of(name: Option<&str>, email: &str) -> String {
+    let fit = |raw: &str| {
+        let kept: String = raw.trim().chars().filter(|c| !c.is_control()).take(120).collect();
+        validate::display_name(&kept).ok()
+    };
+    name.and_then(fit)
+        .or_else(|| fit(email.split('@').next().unwrap_or_default()))
+        .unwrap_or_else(|| email.chars().take(120).collect())
 }
 
 async fn insert_identity(

@@ -176,10 +176,7 @@ pub async fn complete(
 
     let mut tx = db.system().begin().await.map_err(db_err)?;
     // Serialize concurrent bootstrap attempts.
-    sqlx::query("SELECT pg_advisory_xact_lock(hashtext('bragnan.bootstrap'))")
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    lock(&mut tx).await?;
     let token_id: Option<Uuid> = sqlx::query_scalar(
         "SELECT id FROM bootstrap_tokens WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now() FOR UPDATE",
     )
@@ -203,31 +200,20 @@ pub async fn complete(
         ));
     }
 
-    let tenant_id = bragnan_core::ids::new_id();
-    let user_id = bragnan_core::ids::new_id();
-    let workspace_id = bragnan_core::ids::new_id();
-    let agent_id = bragnan_core::ids::new_id();
-    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, $2)")
-        .bind(tenant_id)
-        .bind(format!("{display_name}'s instance"))
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, is_instance_admin)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, true)",
+    let FirstAdminIds {
+        tenant_id,
+        user_id,
+        workspace_id,
+        agent_id,
+    } = insert_first_admin(
+        &mut tx,
+        &email,
+        &display_name,
+        &locale,
+        &timezone,
+        Some(&password_hash),
     )
-    .bind(user_id)
-    .bind(tenant_id)
-    .bind(&email)
-    .bind(&display_name)
-    .bind(&locale)
-    .bind(&timezone)
-    .bind(&password_hash)
-    .execute(&mut *tx)
-    .await
-    .map_err(db_err)?;
-    create_personal_space(&mut tx, tenant_id, user_id, workspace_id, agent_id).await?;
+    .await?;
     sqlx::query("UPDATE bootstrap_tokens SET used_at = now() WHERE id = $1")
         .bind(token_id)
         .execute(&mut *tx)
@@ -254,6 +240,64 @@ pub async fn complete(
         agent_id,
         session,
     })
+}
+
+pub struct FirstAdminIds {
+    pub tenant_id: Uuid,
+    pub user_id: Uuid,
+    pub workspace_id: Uuid,
+    pub agent_id: Uuid,
+}
+
+/// Takes the lock that serializes everything that creates the first administrator, until the
+/// transaction ends.
+pub async fn lock(tx: &mut bragnan_db::Tx) -> Result<(), Error> {
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtext('bragnan.bootstrap'))")
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// Creates the tenant, its first administrator, their personal workspace and agent. The caller
+/// holds [`lock`], has checked that no user exists, and passes values that are already validated.
+/// `password_hash` is `None` for an administrator who signs in with the provider only.
+pub async fn insert_first_admin(
+    tx: &mut bragnan_db::Tx,
+    email: &str,
+    display_name: &str,
+    locale: &str,
+    timezone: &str,
+    password_hash: Option<&str>,
+) -> Result<FirstAdminIds, Error> {
+    let ids = FirstAdminIds {
+        tenant_id: bragnan_core::ids::new_id(),
+        user_id: bragnan_core::ids::new_id(),
+        workspace_id: bragnan_core::ids::new_id(),
+        agent_id: bragnan_core::ids::new_id(),
+    };
+    sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, $2)")
+        .bind(ids.tenant_id)
+        .bind(format!("{display_name}'s instance"))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, is_instance_admin)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, true)",
+    )
+    .bind(ids.user_id)
+    .bind(ids.tenant_id)
+    .bind(email)
+    .bind(display_name)
+    .bind(locale)
+    .bind(timezone)
+    .bind(password_hash)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    create_personal_space(tx, ids.tenant_id, ids.user_id, ids.workspace_id, ids.agent_id).await?;
+    Ok(ids)
 }
 
 /// Creates the personal workspace, owner membership and personal agent for a new user.

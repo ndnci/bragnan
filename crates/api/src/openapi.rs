@@ -131,6 +131,7 @@ use crate::{error, routes};
         routes::auth::revoke_session,
         routes::me::get_me,
         routes::me::update_me,
+        routes::me::set_password,
         routes::workspaces::create,
         routes::invitations::create,
         routes::invitations::list_sent,
