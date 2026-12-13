@@ -7132,6 +7132,8 @@ export interface components {
             key_hint?: string | null;
             kind: string;
             label: string;
+            /** @description Supplied by the host of the instance: it can be chosen as the default, never edited or removed. */
+            managed: boolean;
             /** @description Models from the last successful connection test. */
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
@@ -16310,6 +16312,14 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     updateProvider: {
@@ -16344,6 +16354,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

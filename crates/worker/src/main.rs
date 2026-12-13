@@ -39,6 +39,13 @@ async fn serve() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
+    // The model provider the host supplies, if any (ADR-0050); the API does the same at its start.
+    match bragnan_agent::providers::ensure_managed(&db, &envelope, cfg.mode, cfg.managed_provider.as_ref())
+        .await
+    {
+        Ok(outcome) => tracing::info!(?outcome, "managed model provider"),
+        Err(e) => tracing::error!(error = %e.message, "the managed model provider could not be set up"),
+    }
     let mailer: Option<std::sync::Arc<dyn bragnan_notify::email::Mailer>> = match &cfg.smtp {
         Some(smtp) => Some(std::sync::Arc::new(
             bragnan_notify::email::SmtpMailer::new(smtp).map_err(|e| anyhow::anyhow!(e.message))?,

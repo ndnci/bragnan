@@ -115,6 +115,8 @@ pub struct ProviderDto {
     pub default_model: Option<String>,
     pub enabled: bool,
     pub is_default: bool,
+    /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
+    pub managed: bool,
     /// Models from the last successful connection test.
     pub models: Vec<ModelDto>,
     #[schema(format = DateTime)]
@@ -135,7 +137,8 @@ fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
         .unwrap_or_default();
     ProviderDto {
         id: p.id,
-        editable: p.owner_user_id.is_some() || is_admin,
+        editable: !p.managed && (p.owner_user_id.is_some() || is_admin),
+        managed: p.managed,
         shared: p.owner_user_id.is_none(),
         kind: p.kind,
         label: p.label,
@@ -235,7 +238,8 @@ pub struct UpdateProviderRequest {
 
 #[utoipa::path(patch, operation_id = "updateProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
     request_body = UpdateProviderRequest,
-    responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem)))]
+    responses((status = 200, body = ProviderDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
 pub async fn update(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -264,7 +268,8 @@ pub async fn update(
 }
 
 #[utoipa::path(delete, operation_id = "deleteProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
-    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
 pub async fn delete(
     State(state): State<AppState>,
     Authed(ctx): Authed,

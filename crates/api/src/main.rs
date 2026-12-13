@@ -36,6 +36,19 @@ async fn main() -> anyhow::Result<()> {
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(keyring));
     let state = AppState::new(cfg, db, envelope);
+    // The model provider the host supplies, if any (ADR-0050). A failure here must not keep the
+    // instance down: people can still add their own provider.
+    match bragnan_agent::providers::ensure_managed(
+        &state.db,
+        &state.envelope,
+        state.cfg.mode,
+        state.cfg.managed_provider.as_ref(),
+    )
+    .await
+    {
+        Ok(outcome) => tracing::info!(?outcome, "managed model provider"),
+        Err(e) => tracing::error!(error = %e.message, "the managed model provider could not be set up"),
+    }
     // Script runtimes compiled now, not on an app's first call (ADR-0049).
     match state.app_runtime() {
         Ok(rt) => rt.keep_warm(),

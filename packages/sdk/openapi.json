@@ -10203,6 +10203,15 @@
                 }
               }
             }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -10252,6 +10261,15 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22964,6 +22982,7 @@
           "has_key",
           "enabled",
           "is_default",
+          "managed",
           "models",
           "editable"
         ],
@@ -23012,6 +23031,10 @@
           },
           "label": {
             "type": "string"
+          },
+          "managed": {
+            "type": "boolean",
+            "description": "Supplied by the host of the instance: it can be chosen as the default, never edited or removed."
           },
           "models": {
             "type": "array",
