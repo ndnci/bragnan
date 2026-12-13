@@ -83,6 +83,18 @@ pub async fn bootstrap(
     )
     .await?;
     tracing::info!(user = %out.user_id, "instance bootstrapped");
+    // The provider the host supplies needs an administrator to exist: it is written now, so the
+    // first conversation works without a restart (ADR-0050). Setup itself has already succeeded.
+    if let Err(e) = bragnan_agent::providers::ensure_managed(
+        &state.db,
+        &state.envelope,
+        state.cfg.mode,
+        state.cfg.managed_provider.as_ref(),
+    )
+    .await
+    {
+        tracing::error!(error = %e.message, "the managed model provider could not be set up");
+    }
     Ok((StatusCode::CREATED, jar, Json(me.into())))
 }
 

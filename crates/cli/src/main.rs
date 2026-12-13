@@ -667,6 +667,10 @@ async fn main() -> anyhow::Result<()> {
                 user_id: out.user_id,
             };
             bragnan_identity::session::revoke(&db, scope, out.session.id).await?;
+            // The provider the host supplies, if any, is ready before the first sign-in (ADR-0050).
+            if cfg.managed_provider.is_some() {
+                admin::managed_provider(&cfg, &db).await;
+            }
             println!("Administrator created. Sign in at {}", cfg.public_url);
         }
         Command::Admin {

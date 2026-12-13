@@ -236,6 +236,8 @@
       "delete": "Quitar",
       "confirmDelete": "Haz clic de nuevo para quitar",
       "readOnly": "Gestionado por un administrador.",
+      "managedBadge": "Incluido",
+      "managed": "Viene con tu alojamiento: no hay nada que configurar.",
       "noModels": "Prueba la conexión para cargar los modelos disponibles.",
       "replaceKey": "Reemplazar clave",
       "saveKey": "Guardar clave",

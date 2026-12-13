@@ -12,6 +12,24 @@ Each kind declares what it can do (tools, images, embeddings, audio). A request 
 something a model cannot do is refused before it is sent, with the reason. Calls go through the
 egress guard. A server on a private address is reached only if an administrator allowed it.
 
+### A provider included by your host
+
+Whoever hosts your instance can include model access. Settings → Models then shows a provider
+marked **Included**: it works without a key of yours, and nobody changes or removes it from the
+interface. You can still add your own provider, which is then used for you instead.
+
+If you host for others, or want one provider for a whole family or team, set
+`BRAGNAN_MANAGED_PROVIDER_URL` (the base URL of an OpenAI-compatible API, `https://`),
+`BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, and preferably `BRAGNAN_MANAGED_PROVIDER_MODEL`; the name
+shown comes from `BRAGNAN_MANAGED_PROVIDER_NAME`. The provider appears when the server starts,
+follows the settings at each start, and goes away when the URL is removed.
+
+To spare people the choice of a model, name one for each profile below with
+`BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`, `BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED` and
+`BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE` (one left out uses `BRAGNAN_MANAGED_PROVIDER_MODEL`),
+and a light model for simple requests with `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT`. They apply to
+everyone who chose no models of their own; Settings → Models shows them.
+
 ## Profiles and fallbacks
 
 Four profiles say how the agent trades cost against quality:

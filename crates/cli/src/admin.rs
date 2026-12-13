@@ -269,6 +269,26 @@ fn mark(s: Status) -> &'static str {
     }
 }
 
+/// Writes the model provider the host supplies (ADR-0050). The administrator exists either way:
+/// a failure is reported and the API tries again when it starts.
+pub async fn managed_provider(cfg: &Config, db: &Db) {
+    let outcome = match bragnan_vault::Keyring::load(&cfg.master_key_file) {
+        Ok(ring) => {
+            let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(ring));
+            bragnan_agent::providers::ensure_managed(db, &envelope, cfg.mode, cfg.managed_provider.as_ref())
+                .await
+                .map(|_| ())
+        }
+        Err(e) => Err(e),
+    };
+    if let Err(e) = outcome {
+        eprintln!(
+            "The model provider of your hosting could not be set up now ({}); it is set up when the server starts.",
+            e.message
+        );
+    }
+}
+
 /// Runs the health center's instance checks. False when one of them is critical.
 pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
     let ring = match bragnan_vault::Keyring::load(&cfg.master_key_file) {

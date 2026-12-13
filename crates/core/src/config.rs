@@ -110,6 +110,9 @@ pub struct Config {
     pub files: FilesConfig,
     /// Sign-in with an OpenID Connect provider; off when `BRAGNAN_OIDC_ISSUER` is unset.
     pub oidc: Option<OidcConfig>,
+    /// A model provider handed to the instance by its host; off when
+    /// `BRAGNAN_MANAGED_PROVIDER_URL` is unset.
+    pub managed_provider: Option<ManagedProviderConfig>,
     /// Apps: where their data lives and which publishers are trusted.
     pub apps: AppsConfig,
     /// Origins (`scheme://host:port`) on private networks that live vault imports may read, such
@@ -287,6 +290,36 @@ pub struct OidcConfig {
     pub link_by_email: bool,
 }
 
+/// A model provider the host of the instance supplies, so people need no key of their own
+/// (ADR-0050). It speaks the OpenAI-compatible protocol.
+#[derive(Debug, Clone)]
+pub struct ManagedProviderConfig {
+    /// Base URL of the API (`BRAGNAN_MANAGED_PROVIDER_URL`).
+    pub base_url: String,
+    /// The key the instance presents (`BRAGNAN_MANAGED_PROVIDER_KEY` or `_KEY_FILE`).
+    pub api_key: Secret<String>,
+    /// Shown in Settings → Models (`BRAGNAN_MANAGED_PROVIDER_NAME`, default "Included models").
+    pub name: String,
+    /// The model used until someone picks another (`BRAGNAN_MANAGED_PROVIDER_MODEL`).
+    pub model: Option<String>,
+    /// The models for the cost and quality profiles (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`).
+    pub profiles: ManagedProfileModels,
+}
+
+/// Which of the host's models each profile uses (ADR-0010), for people who chose none of their
+/// own. A profile left unset uses the provider's default model.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ManagedProfileModels {
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`.
+    pub economical: Option<String>,
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED`.
+    pub balanced: Option<String>,
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE`.
+    pub performance: Option<String>,
+    /// The light model for simple requests (ADR-0012, `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT`).
+    pub light: Option<String>,
+}
+
 #[derive(Debug, Clone)]
 pub struct FilesConfig {
     /// Largest single upload (`BRAGNAN_MAX_UPLOAD_MB`, default 512).
@@ -451,6 +484,7 @@ impl Config {
         };
 
         let oidc = oidc_from(&get, mode)?;
+        let managed_provider = managed_provider_from(&get, mode)?;
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
@@ -537,6 +571,7 @@ impl Config {
             push_contact,
             files,
             oidc,
+            managed_provider,
             apps,
             vault_import_private,
             mail_private_hosts,
@@ -1109,6 +1144,92 @@ fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
     }))
 }
 
+fn managed_provider_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<ManagedProviderConfig>, ConfigError> {
+    const URL: &str = "BRAGNAN_MANAGED_PROVIDER_URL";
+    let Some(base_url) = get(URL).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty()) else {
+        return Ok(None);
+    };
+    let https = base_url.starts_with("https://");
+    let local = base_url.starts_with("http://") && is_loopback_url(&base_url);
+    let parsed = url::Url::parse(&base_url).ok();
+    let plain = parsed
+        .as_ref()
+        .is_some_and(|u| u.query().is_none() && u.fragment().is_none() && u.username().is_empty());
+    if !(https || (local && mode != Mode::Production)) || !plain {
+        return Err(ConfigError::Invalid {
+            key: URL,
+            reason: "must be an https:// URL without a query or credentials".into(),
+        });
+    }
+    let api_key = secret_from(
+        get,
+        "BRAGNAN_MANAGED_PROVIDER_KEY",
+        "BRAGNAN_MANAGED_PROVIDER_KEY_FILE",
+    )?
+    .map(|k| k.trim().to_owned())
+    .ok_or(ConfigError::Missing("BRAGNAN_MANAGED_PROVIDER_KEY"))?;
+    if api_key.len() < 8
+        || api_key.len() > 512
+        || api_key.chars().any(|c| c.is_control() || c.is_whitespace())
+    {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MANAGED_PROVIDER_KEY",
+            reason: "must be 8 to 512 characters without spaces".into(),
+        });
+    }
+    let name = get("BRAGNAN_MANAGED_PROVIDER_NAME")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| "Included models".into());
+    if name.chars().count() > 80 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MANAGED_PROVIDER_NAME",
+            reason: "must be at most 80 characters".into(),
+        });
+    }
+    let model = get("BRAGNAN_MANAGED_PROVIDER_MODEL")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty());
+    if model
+        .as_deref()
+        .is_some_and(|m| m.len() > 200 || m.chars().any(char::is_control))
+    {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MANAGED_PROVIDER_MODEL",
+            reason: "must be at most 200 characters".into(),
+        });
+    }
+    let model_for = |key: &'static str| -> Result<Option<String>, ConfigError> {
+        let model = get(key).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+        if model
+            .as_deref()
+            .is_some_and(|m| m.len() > 200 || m.chars().any(char::is_control))
+        {
+            return Err(ConfigError::Invalid {
+                key,
+                reason: "must be at most 200 characters".into(),
+            });
+        }
+        Ok(model)
+    };
+    let profiles = ManagedProfileModels {
+        economical: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL")?,
+        balanced: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED")?,
+        performance: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE")?,
+        light: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT")?,
+    };
+    Ok(Some(ManagedProviderConfig {
+        base_url,
+        api_key: Secret::new(api_key),
+        name,
+        model,
+        profiles,
+    }))
+}
+
 /// A comma-separated list of `http(s)://host[:port]` origins (no path, query or credentials),
 /// normalized like a browser origin (default ports dropped).
 fn origins_from(
@@ -1650,6 +1771,99 @@ mod tests {
             ])
             .is_err()
         );
+    }
+
+    #[test]
+    fn managed_provider_is_optional_and_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://bragnan.example"),
+            ("DATABASE_URL", "postgres://x"),
+        ];
+        let with = |extra: &[(&str, &str)]| cfg(&[&base[..], extra].concat());
+        const URL: (&str, &str) = ("BRAGNAN_MANAGED_PROVIDER_URL", "https://models.example/v1/");
+        const KEY: (&str, &str) = ("BRAGNAN_MANAGED_PROVIDER_KEY", "key-0123456789");
+        assert!(with(&[]).expect("valid").managed_provider.is_none());
+        // A key alone turns nothing on; a URL alone is a mistake.
+        assert!(with(&[KEY]).expect("valid").managed_provider.is_none());
+        assert!(matches!(
+            with(&[URL]),
+            Err(ConfigError::Missing("BRAGNAN_MANAGED_PROVIDER_KEY"))
+        ));
+        let m = with(&[URL, KEY]).expect("valid").managed_provider.expect("on");
+        assert_eq!(
+            (m.base_url.as_str(), m.name.as_str(), m.model.as_deref()),
+            ("https://models.example/v1/", "Included models", None)
+        );
+        assert_eq!(m.api_key.expose(), "key-0123456789");
+        assert!(!format!("{m:?}").contains("key-0123456789"));
+        let m = with(&[
+            URL,
+            KEY,
+            ("BRAGNAN_MANAGED_PROVIDER_NAME", " Hosted models "),
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL", "vendor/model-1"),
+        ])
+        .expect("valid")
+        .managed_provider
+        .expect("on");
+        assert_eq!(
+            (m.name.as_str(), m.model.as_deref()),
+            ("Hosted models", Some("vendor/model-1"))
+        );
+        assert_eq!(m.profiles, ManagedProfileModels::default());
+        // One model per profile, and a light one; each is optional.
+        let m = with(&[
+            URL,
+            KEY,
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL", " vendor/small "),
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE", "vendor/large"),
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT", "vendor/tiny"),
+        ])
+        .expect("valid")
+        .managed_provider
+        .expect("on");
+        assert_eq!(
+            m.profiles,
+            ManagedProfileModels {
+                economical: Some("vendor/small".into()),
+                balanced: None,
+                performance: Some("vendor/large".into()),
+                light: Some("vendor/tiny".into()),
+            }
+        );
+        let long_model = "m".repeat(201);
+        for key in [
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT",
+        ] {
+            assert!(with(&[URL, KEY, (key, &long_model)]).is_err(), "{key}");
+        }
+        // Plain http only on loopback, and never in production.
+        for url in [
+            "http://models.example/v1",
+            "ftp://models.example",
+            "https://models.example/v1?x=1",
+            "https://user:pw@models.example/v1",
+            "http://localhost:8080/v1",
+        ] {
+            assert!(
+                with(&[("BRAGNAN_MANAGED_PROVIDER_URL", url), KEY]).is_err(),
+                "{url}"
+            );
+        }
+        assert!(
+            with(&[
+                ("BRAGNAN_MODE", "development"),
+                ("BRAGNAN_MANAGED_PROVIDER_URL", "http://localhost:8080/v1"),
+                KEY
+            ])
+            .is_ok()
+        );
+        assert!(with(&[URL, ("BRAGNAN_MANAGED_PROVIDER_KEY", "short")]).is_err());
+        assert!(with(&[URL, ("BRAGNAN_MANAGED_PROVIDER_KEY", "has a space in it")]).is_err());
+        let long = "n".repeat(81);
+        assert!(with(&[URL, KEY, ("BRAGNAN_MANAGED_PROVIDER_NAME", &long)]).is_err());
     }
 
     #[test]

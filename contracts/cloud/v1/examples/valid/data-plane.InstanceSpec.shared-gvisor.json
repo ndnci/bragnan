@@ -27,12 +27,22 @@
     "BRAGNAN_SMTP_HOST": "smtp.example.org",
     "BRAGNAN_SMTP_PORT": "587",
     "BRAGNAN_SMTP_USERNAME": "bragnan",
-    "BRAGNAN_SMTP_FROM": "Bragnan <bragnan@example.org>"
+    "BRAGNAN_SMTP_FROM": "Bragnan <bragnan@example.org>",
+    "BRAGNAN_MANAGED_PROVIDER_URL": "https://models.hosted.example.org/v1/",
+    "BRAGNAN_MANAGED_PROVIDER_NAME": "Included models",
+    "BRAGNAN_MANAGED_PROVIDER_MODEL": "vendor/model-1",
+    "BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL": "vendor/model-small",
+    "BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE": "vendor/model-large",
+    "BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT": "vendor/model-tiny"
   },
   "secrets": [
     {
       "setting": "BRAGNAN_SMTP_PASSWORD_FILE",
       "ref": "instances/01937a3e/smtp-password"
+    },
+    {
+      "setting": "BRAGNAN_MANAGED_PROVIDER_KEY_FILE",
+      "ref": "instances/01937a3e/model-key"
     }
   ],
   "backups": {

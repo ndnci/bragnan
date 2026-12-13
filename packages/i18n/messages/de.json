@@ -236,6 +236,8 @@
       "delete": "Entfernen",
       "confirmDelete": "Zum Entfernen erneut klicken",
       "readOnly": "Von einem Administrator verwaltet.",
+      "managedBadge": "Inklusive",
+      "managed": "Gehört zu deinem Hosting: Es gibt nichts einzurichten.",
       "noModels": "Teste die Verbindung, um die verfügbaren Modelle zu laden.",
       "replaceKey": "Schlüssel ersetzen",
       "saveKey": "Schlüssel speichern",
