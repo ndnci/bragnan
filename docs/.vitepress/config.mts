@@ -11,7 +11,7 @@ import { findRelease, releaseFiles } from "./release-files.mts";
 // BRAGNAN_INSTALL_URL and BRAGNAN_CLOUD_URL, when set, are the project's own addresses.
 const base = process.env.DOCS_BASE ?? "/";
 const repo = process.env.DOCS_REPOSITORY_URL?.replace(/\/$/, "");
-// The project's managed hosting (BRAGNAN_CLOUD_URL, e.g. https://bragnan.com): a menu entry when set.
+// The project's managed hosting (BRAGNAN_CLOUD_URL, e.g. https://www.bragnan.com): a menu entry when set.
 const cloudUrl = process.env.BRAGNAN_CLOUD_URL?.trim().replace(/\/$/, "") || undefined;
 const docsDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // The latest release: deployment files and commands are shown as it published them.
