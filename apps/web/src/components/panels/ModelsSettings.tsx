@@ -138,8 +138,28 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
       {p.managed ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="m-0 text-xs text-muted">
-            {t("managed")} {p.default_model && `· ${p.default_model}`}
+            {t("managed")} {!p.profile_models && p.default_model && `· ${p.default_model}`}
           </p>
+          {p.profile_models && (
+            <dl className="m-0 flex w-full flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+              {(
+                [
+                  ["economical", tAll("settings.profiles.names.economical")],
+                  ["balanced", tAll("settings.profiles.names.balanced")],
+                  ["performance", tAll("settings.profiles.names.performance")],
+                  ["light", tAll("settings.profiles.light.label")],
+                ] as const
+              ).map(
+                ([key, label]) =>
+                  p.profile_models?.[key] && (
+                    <div key={key} className="flex gap-1">
+                      <dt>{label}:</dt>
+                      <dd className="m-0 break-all">{p.profile_models[key]}</dd>
+                    </div>
+                  ),
+              )}
+            </dl>
+          )}
           {isAdmin && !p.is_default && (
             <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
               {t("makeDefault")}
