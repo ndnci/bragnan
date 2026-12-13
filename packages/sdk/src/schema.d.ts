@@ -7138,8 +7138,17 @@ export interface components {
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
             models_fetched_at?: string | null;
+            profile_models?: components["schemas"]["ProviderProfileModels"] | null;
             /** @description Shared with every user of the instance (managed by administrators). */
             shared: boolean;
+        };
+        /** @description The models of the host's provider. A profile the host left out uses the default model. */
+        ProviderProfileModels: {
+            balanced?: string | null;
+            economical?: string | null;
+            /** @description Answers simple requests that change nothing. */
+            light?: string | null;
+            performance?: string | null;
         };
         /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
         PushDevice: {

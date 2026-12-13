@@ -201,6 +201,20 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
         ("https://models.hosted.example.org/v1/", Some("vendor/model-1"))
     );
     assert_eq!(managed.api_key.expose(), "a-mounted-secret-0123456789");
+    assert_eq!(
+        (
+            managed.profiles.economical.as_deref(),
+            managed.profiles.balanced.as_deref(),
+            managed.profiles.performance.as_deref(),
+            managed.profiles.light.as_deref()
+        ),
+        (
+            Some("vendor/model-small"),
+            None,
+            Some("vendor/model-large"),
+            Some("vendor/model-tiny")
+        )
+    );
 }
 
 // --- Against a running API --------------------------------------------------------------------

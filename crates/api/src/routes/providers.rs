@@ -117,6 +117,8 @@ pub struct ProviderDto {
     pub is_default: bool,
     /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
     pub managed: bool,
+    /// For the provider the host supplies: the model each profile uses for people who chose none.
+    pub profile_models: Option<ProfileModelsDto>,
     /// Models from the last successful connection test.
     pub models: Vec<ModelDto>,
     #[schema(format = DateTime)]
@@ -125,18 +127,39 @@ pub struct ProviderDto {
     pub editable: bool,
 }
 
+/// The models of the host's provider. A profile the host left out uses the default model.
+#[derive(Serialize, ToSchema)]
+#[schema(as = ProviderProfileModels)]
+pub struct ProfileModelsDto {
+    pub economical: Option<String>,
+    pub balanced: Option<String>,
+    pub performance: Option<String>,
+    /// Answers simple requests that change nothing.
+    pub light: Option<String>,
+}
+
 fn rfc3339(t: time::OffsetDateTime) -> String {
     t.format(&time::format_description::well_known::Rfc3339)
         .unwrap_or_default()
 }
 
 fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
+    let profile_models = p.managed.then(|| {
+        let of = |key: &str| p.profile_model(key).or_else(|| p.default_model.clone());
+        ProfileModelsDto {
+            economical: of("economical"),
+            balanced: of("balanced"),
+            performance: of("performance"),
+            light: p.profile_model("light"),
+        }
+    });
     let models = p
         .models
         .and_then(|m| serde_json::from_value::<Vec<ModelDto>>(m).ok())
         .unwrap_or_default();
     ProviderDto {
         id: p.id,
+        profile_models,
         editable: !p.managed && (p.owner_user_id.is_some() || is_admin),
         managed: p.managed,
         shared: p.owner_user_id.is_none(),

@@ -23050,9 +23050,51 @@
             ],
             "format": "date-time"
           },
+          "profile_models": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProviderProfileModels",
+                "description": "For the provider the host supplies: the model each profile uses for people who chose none."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "shared": {
             "type": "boolean",
             "description": "Shared with every user of the instance (managed by administrators)."
+          }
+        }
+      },
+      "ProviderProfileModels": {
+        "type": "object",
+        "description": "The models of the host's provider. A profile the host left out uses the default model.",
+        "properties": {
+          "balanced": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "economical": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "light": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Answers simple requests that change nothing."
+          },
+          "performance": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },

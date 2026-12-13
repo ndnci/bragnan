@@ -51,6 +51,8 @@ async fn setup_brings_the_hosts_provider_and_the_api_keeps_it_as_given() {
         "BRAGNAN_MANAGED_PROVIDER_URL" => Some("https://models.example.test/v1/".into()),
         "BRAGNAN_MANAGED_PROVIDER_KEY" => Some("host-key-0123456789SECRET".into()),
         "BRAGNAN_MANAGED_PROVIDER_MODEL" => Some("vendor/model-1".into()),
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL" => Some("vendor/small".into()),
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT" => Some("vendor/tiny".into()),
         _ => None,
     })
     .expect("config");
@@ -109,6 +111,14 @@ async fn setup_brings_the_hosts_provider_and_the_api_keeps_it_as_given() {
         ),
         (Some(true), Some(false), Some(true), Some(true)),
         "{p}"
+    );
+    // People see which model each profile uses; a profile the host left out uses the default.
+    assert_eq!(
+        p["profile_models"],
+        json!({
+            "economical": "vendor/small", "balanced": "vendor/model-1",
+            "performance": "vendor/model-1", "light": "vendor/tiny"
+        })
     );
     assert_eq!(
         (
