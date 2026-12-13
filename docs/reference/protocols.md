@@ -40,3 +40,4 @@ refuses an app it cannot serve. Packages are signed; registries publish a signed
 `contracts/cloud/v1` holds JSON Schemas and OpenAPI documents for a hosted service built on
 Bragnan: an instance directory, a data plane to run instances, and usage reports. They are tested
 against the code that produces or consumes them; no hosted service is part of this repository.
+The managed hosting [Bragnan Cloud](https://bragnan.com) implements them in a private repository.
