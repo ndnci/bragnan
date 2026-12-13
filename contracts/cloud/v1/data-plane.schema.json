@@ -102,7 +102,21 @@
           "maxLength": 500
         },
         "BRAGNAN_MANAGED_PROVIDER_NAME": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "BRAGNAN_MANAGED_PROVIDER_MODEL": { "type": "string", "minLength": 1, "maxLength": 200 }
+        "BRAGNAN_MANAGED_PROVIDER_MODEL": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL": {
+          "description": "The model of the economical profile for people who chose none; BRAGNAN_MANAGED_PROVIDER_MODEL when left out. The same holds for the two profiles below.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT": {
+          "description": "An optional lighter model for simple requests that change nothing.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
       }
     },
     "SecretRef": {
