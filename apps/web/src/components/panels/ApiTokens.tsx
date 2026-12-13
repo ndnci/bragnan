@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useApiTokens, useCreateApiToken, useRevokeApiToken } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useNoPasswordNote } from "./PasswordSettings";
 import { useNotify, ListSkeleton } from "./ui";
 
 const LIFETIMES = ["7", "30", "90", "180", "366"] as const;
@@ -129,6 +130,7 @@ function CreateForm({
   onCancel: () => void;
   onCreated: (name: string, token: string) => void;
 }) {
+  const noPassword = useNoPasswordNote();
   const t = useTranslations("apiTokens");
   const tc = useTranslations();
   const create = useCreateApiToken();
@@ -187,6 +189,7 @@ function CreateForm({
       <PasswordInput
         size="xs"
         label={t("password")}
+        description={noPassword}
         autoComplete="current-password"
         required
         value={password}

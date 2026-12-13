@@ -7008,6 +7008,55 @@
         }
       }
     },
+    "/api/v1/me/password": {
+      "put": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Changes the caller's password, or chooses the first one. Their other sessions are signed out.",
+        "operationId": "setPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/tokens": {
       "get": {
         "tags": [
@@ -22386,7 +22435,8 @@
       "OidcStatus": {
         "type": "object",
         "required": [
-          "enabled"
+          "enabled",
+          "owner_sign_in"
         ],
         "properties": {
           "enabled": {
@@ -22398,6 +22448,10 @@
               "null"
             ],
             "description": "Shown on the button: \"Continue with {name}\"."
+          },
+          "owner_sign_in": {
+            "type": "boolean",
+            "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
           }
         }
       },
@@ -24735,6 +24789,24 @@
           }
         }
       },
+      "SetPasswordRequest": {
+        "type": "object",
+        "required": [
+          "new_password"
+        ],
+        "properties": {
+          "current_password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The password in use. Left out by an account that has none yet (made by the sign-in\nprovider), which may choose its first one in the ten minutes after signing in."
+          },
+          "new_password": {
+            "type": "string"
+          }
+        }
+      },
       "SetPaused": {
         "type": "object",
         "required": [
@@ -26643,6 +26715,7 @@
           "timezone",
           "is_instance_admin",
           "mfa_enabled",
+          "has_password",
           "onboarding_done"
         ],
         "properties": {
@@ -26651,6 +26724,10 @@
           },
           "email": {
             "type": "string"
+          },
+          "has_password": {
+            "type": "boolean",
+            "description": "`false` for an account made by the sign-in provider that has not chosen a password yet:\nthe changes that ask for the password need one first (`PUT /me/password`)."
           },
           "id": {
             "type": "string",

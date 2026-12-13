@@ -142,7 +142,10 @@
     "language": "Langue",
     "submit": "Créer mon instance",
     "alreadyInitialized": "Cette instance est déjà configurée. Connectez-vous.",
-    "goToLogin": "Aller à la connexion"
+    "goToLogin": "Aller à la connexion",
+    "ownerIntro": "Cette instance a été créée pour vous. Connectez-vous pour l’ouvrir.",
+    "useLink": "Utiliser plutôt un lien de configuration",
+    "notTheOwner": "Ce compte n’est pas celui pour lequel cette instance a été créée. Connectez-vous avec le compte pour lequel elle a été créée."
   },
   "login": {
     "title": "Connexion",
@@ -163,7 +166,7 @@
     "wrongRecovery": "Ce code de secours n'est pas bon ou a déjà servi.",
     "expired": "Cette connexion a expiré. Saisissez à nouveau votre e-mail et votre mot de passe.",
     "continueWith": "Continuer avec {name}",
-    "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Connectez-vous avec votre mot de passe, puis liez-la dans Votre compte, Sécurité. Les nouvelles personnes ont besoin d’une invitation.",
+    "oidcNoAccount": "Aucun compte ici n’est lié à cette connexion. Si vous avez déjà un compte, connectez-vous avec votre mot de passe, puis liez-la dans Votre compte, Sécurité. Sinon, demandez une invitation ou un accès.",
     "oidcFailed": "La connexion avec le fournisseur n’a pas fonctionné. Réessayez.",
     "or": "ou",
     "withPasskey": "Se connecter avec une clé d’accès",
@@ -1944,6 +1947,18 @@
       "from": "depuis {name}",
       "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas."
     }
+  },
+  "password": {
+    "title": "Mot de passe",
+    "intro": "Le mot de passe avec lequel vous vous connectez. Le changer déconnecte vos autres navigateurs et appareils.",
+    "none": "Vous n’avez pas encore de mot de passe : vous vous connectez par votre fournisseur de connexion. Choisissez-en un pour activer la connexion en deux étapes, ajouter une clé d’accès ou créer des jetons d’API.",
+    "current": "Mot de passe actuel",
+    "new": "Nouveau mot de passe",
+    "change": "Changer le mot de passe",
+    "choose": "Choisir un mot de passe",
+    "saved": "Mot de passe enregistré.",
+    "signInAgain": "Par sécurité, déconnectez-vous, reconnectez-vous, puis choisissez votre mot de passe dans les dix minutes.",
+    "needed": "Vous n’avez pas encore de mot de passe. Choisissez-en un d’abord, en haut de Sécurité."
   },
   "security": {
     "title": "Connexion en deux étapes",

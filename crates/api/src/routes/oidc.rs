@@ -8,7 +8,7 @@ use axum::{
 };
 use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
 use bragnan_core::{Error, ErrorKind};
-use bragnan_identity::{SessionKind, oidc, password};
+use bragnan_identity::{SessionKind, bootstrap, oidc, password};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
@@ -44,14 +44,22 @@ pub struct StatusDto {
     pub enabled: bool,
     /// Shown on the button: "Continue with {name}".
     pub name: Option<String>,
+    /// Nobody has set this instance up, and it expects its owner to arrive through the provider:
+    /// the setup page offers the button instead of asking for a setup link.
+    pub owner_sign_in: bool,
 }
 
 #[utoipa::path(get, operation_id = "oidcStatus", path = "/api/v1/auth/oidc", tag = "auth",
     responses((status = 200, body = StatusDto)))]
 pub async fn status(State(state): State<AppState>) -> Json<StatusDto> {
+    let owner_sign_in = match state.oidc.as_deref() {
+        Some(p) if p.names_an_owner() => !bootstrap::is_initialized(&state.db).await.unwrap_or(true),
+        _ => false,
+    };
     Json(StatusDto {
         enabled: state.oidc.is_some(),
         name: state.oidc.as_ref().map(|p| p.name().to_owned()),
+        owner_sign_in,
     })
 }
 
@@ -143,7 +151,24 @@ pub async fn callback(
         device: state.cfg.device_ttl,
     };
     match oidc::complete(&state.db, p, &st, binding.as_deref(), &code, ttls, &meta).await {
-        Ok(oidc::Completed::SignedIn { session, .. }) => {
+        Ok(oidc::Completed::SignedIn {
+            session, first_admin, ..
+        }) => {
+            if first_admin {
+                tracing::info!("instance set up by its owner through the sign-in provider");
+                // As after setup with a link: the provider the host supplies needs an
+                // administrator to exist, and is written now (ADR-0050).
+                if let Err(e) = bragnan_agent::providers::ensure_managed(
+                    &state.db,
+                    &state.envelope,
+                    state.cfg.mode,
+                    state.cfg.managed_provider.as_ref(),
+                )
+                .await
+                {
+                    tracing::error!(error = %e.message, "the managed model provider could not be set up");
+                }
+            }
             let jar = session_cookies(jar, &session, state.cfg.secure_cookies());
             (jar, Redirect::to(&format!("{base}/"))).into_response()
         }

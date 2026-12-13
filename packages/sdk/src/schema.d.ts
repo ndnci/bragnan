@@ -2199,6 +2199,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes the caller's password, or chooses the first one. Their other sessions are signed out. */
+        put: operations["setPassword"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/tokens": {
         parameters: {
             query?: never;
@@ -6953,6 +6970,11 @@ export interface components {
             enabled: boolean;
             /** @description Shown on the button: "Continue with {name}". */
             name?: string | null;
+            /**
+             * @description Nobody has set this instance up, and it expects its owner to arrive through the provider:
+             *     the setup page offers the button instead of asking for a setup link.
+             */
+            owner_sign_in: boolean;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -7679,6 +7701,14 @@ export interface components {
             last_seen_at: string;
             user_agent?: string | null;
         };
+        SetPasswordRequest: {
+            /**
+             * @description The password in use. Left out by an account that has none yet (made by the sign-in
+             *     provider), which may choose its first one in the ten minutes after signing in.
+             */
+            current_password?: string | null;
+            new_password: string;
+        };
         SetPaused: {
             paused: boolean;
         };
@@ -8283,6 +8313,11 @@ export interface components {
         UserDto: {
             display_name: string;
             email: string;
+            /**
+             * @description `false` for an account made by the sign-in provider that has not chosen a password yet:
+             *     the changes that ask for the password need one first (`PUT /me/password`).
+             */
+            has_password: boolean;
             /** Format: uuid */
             id: string;
             is_instance_admin: boolean;
@@ -13970,6 +14005,51 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPasswordRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

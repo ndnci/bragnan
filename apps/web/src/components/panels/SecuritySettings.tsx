@@ -14,6 +14,7 @@ import {
   type TwoFactorProof,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useNoPasswordNote } from "./PasswordSettings";
 import { PanelSkeleton, useNotify } from "./ui";
 
 /** Security (B-008): two-step sign-in with an authenticator app and recovery codes. */
@@ -86,6 +87,7 @@ export function SecuritySettings() {
 }
 
 function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCancel: () => void }) {
+  const noPassword = useNoPasswordNote();
   const t = useTranslations("security");
   const tc = useTranslations();
   const setup = useTwoFactorSetup();
@@ -131,7 +133,7 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         <PasswordInput
           size="xs"
           label={t("password")}
-          description={t("passwordHelp")}
+          description={noPassword ?? t("passwordHelp")}
           autoComplete="current-password"
           required
           value={password}

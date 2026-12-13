@@ -34,6 +34,7 @@ exist. Update a row in the same commit as the change. E2E stories are in
 | B-007 | Bootstrap token, Argon2id, sessions, CSRF, audit | done | `crates/identity` | `crates/identity/tests/identity_flow.rs`, E2E "first run" | ADR-0017 |
 | B-008 | Two-step sign-in (TOTP, recovery codes) | done | `crates/identity/src/mfa.rs` | `crates/identity/tests/two_factor.rs`, E2E "security" | ADR-0017 |
 | B-009 | OIDC sign-in | done | `crates/identity/src/oidc.rs` | `crates/identity/tests/oidc_tokens.rs`, `crates/api/tests/oidc.rs`, E2E "single sign-on" | ADR-0017 |
+| B-009b | Accounts from the sign-in provider: the named subject becomes the first administrator of an instance nobody set up; a regular account for people the provider lets in, when allowed; first password and password change | done | `crates/identity/src/oidc.rs`, `crates/identity/src/bootstrap.rs`, `crates/identity/src/password.rs`, `crates/api/src/routes/me.rs`, `apps/web/src/app/setup/page.tsx`, `apps/web/src/components/panels/PasswordSettings.tsx` | `crates/api/tests/oidc.rs`, `crates/api/tests/cloud_contracts.rs`, `crates/core/src/config.rs` | ADR-0051 |
 | B-010 | Passkeys (WebAuthn) | done | `crates/identity/src/passkeys.rs` | `crates/api/tests/passkeys.rs`, E2E "passkeys" | ADR-0017 |
 | B-011 | Device tokens with rotating refresh and reuse detection | done | `crates/identity/src/session.rs` | `crates/identity/tests/device_tokens.rs` | ADR-0017 |
 | B-012 | Workspaces, roles, invitations | done | `crates/identity/src/invitations.rs` | E2E "people" | — |

@@ -63,8 +63,10 @@ export default function LoginPage() {
   const [code, setCode] = useState("");
 
   useEffect(() => {
-    if (status.data && !status.data.initialized) router.replace("/setup");
-  }, [status.data, router]);
+    // What the provider answered goes along: the setup page explains it.
+    if (status.data && !status.data.initialized)
+      router.replace(fragment.oidc ? `/setup#oidc=${fragment.oidc}` : "/setup");
+  }, [status.data, router, fragment.oidc]);
 
   const signedIn = async () => {
     captured = undefined;

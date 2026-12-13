@@ -24,6 +24,8 @@ pub struct UserProfile {
     pub timezone: String,
     pub is_instance_admin: bool,
     pub mfa_enabled: bool,
+    /// `false` for an account made by the sign-in provider that has not chosen a password yet.
+    pub has_password: bool,
     pub onboarding_done: bool,
 }
 
@@ -45,6 +47,7 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     let user = sqlx::query_as::<_, UserProfile>(
         "SELECT id, email::text AS email, display_name, locale, theme, timezone, is_instance_admin,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
+                password_hash IS NOT NULL AS has_password,
                 onboarding_done_at IS NOT NULL AS onboarding_done
          FROM users WHERE id = app_user()",
     )
