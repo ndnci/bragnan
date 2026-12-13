@@ -206,6 +206,20 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
     let oidc = cfg.oidc.expect("sign-in with the host's provider");
     assert_eq!(oidc.owner_subject.as_deref(), Some("u1842"));
     assert!(oidc.create_accounts && !oidc.link_by_email);
+    assert_eq!(
+        (
+            managed.profiles.economical.as_deref(),
+            managed.profiles.balanced.as_deref(),
+            managed.profiles.performance.as_deref(),
+            managed.profiles.light.as_deref()
+        ),
+        (
+            Some("vendor/model-small"),
+            None,
+            Some("vendor/model-large"),
+            Some("vendor/model-tiny")
+        )
+    );
 }
 
 // --- Against a running API --------------------------------------------------------------------

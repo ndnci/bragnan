@@ -24,7 +24,8 @@ its Conventional Commits.
 - A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
   `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at
   once and that nobody edits or removes from the interface. People can still add their own
-  (ADR-0050).
+  (ADR-0050). The host can name a model for each profile and a light model
+  (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
 
 ### Code sandbox
 - gVisor is required: the sandbox controller does not start without it unless

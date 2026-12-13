@@ -310,6 +310,22 @@ pub struct ManagedProviderConfig {
     pub name: String,
     /// The model used until someone picks another (`BRAGNAN_MANAGED_PROVIDER_MODEL`).
     pub model: Option<String>,
+    /// The models for the cost and quality profiles (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`).
+    pub profiles: ManagedProfileModels,
+}
+
+/// Which of the host's models each profile uses (ADR-0010), for people who chose none of their
+/// own. A profile left unset uses the provider's default model.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ManagedProfileModels {
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`.
+    pub economical: Option<String>,
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED`.
+    pub balanced: Option<String>,
+    /// `BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE`.
+    pub performance: Option<String>,
+    /// The light model for simple requests (ADR-0012, `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT`).
+    pub light: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -1209,11 +1225,31 @@ fn managed_provider_from(
             reason: "must be at most 200 characters".into(),
         });
     }
+    let model_for = |key: &'static str| -> Result<Option<String>, ConfigError> {
+        let model = get(key).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+        if model
+            .as_deref()
+            .is_some_and(|m| m.len() > 200 || m.chars().any(char::is_control))
+        {
+            return Err(ConfigError::Invalid {
+                key,
+                reason: "must be at most 200 characters".into(),
+            });
+        }
+        Ok(model)
+    };
+    let profiles = ManagedProfileModels {
+        economical: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL")?,
+        balanced: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED")?,
+        performance: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE")?,
+        light: model_for("BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT")?,
+    };
     Ok(Some(ManagedProviderConfig {
         base_url,
         api_key: Secret::new(api_key),
         name,
         model,
+        profiles,
     }))
 }
 
@@ -1827,6 +1863,36 @@ mod tests {
             (m.name.as_str(), m.model.as_deref()),
             ("Hosted models", Some("vendor/model-1"))
         );
+        assert_eq!(m.profiles, ManagedProfileModels::default());
+        // One model per profile, and a light one; each is optional.
+        let m = with(&[
+            URL,
+            KEY,
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL", " vendor/small "),
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE", "vendor/large"),
+            ("BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT", "vendor/tiny"),
+        ])
+        .expect("valid")
+        .managed_provider
+        .expect("on");
+        assert_eq!(
+            m.profiles,
+            ManagedProfileModels {
+                economical: Some("vendor/small".into()),
+                balanced: None,
+                performance: Some("vendor/large".into()),
+                light: Some("vendor/tiny".into()),
+            }
+        );
+        let long_model = "m".repeat(201);
+        for key in [
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE",
+            "BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT",
+        ] {
+            assert!(with(&[URL, KEY, (key, &long_model)]).is_err(), "{key}");
+        }
         // Plain http only on loopback, and never in production.
         for url in [
             "http://models.example/v1",

@@ -2,8 +2,8 @@
 //! The model provider supplied by the host of the instance (ADR-0050), against PostgreSQL.
 
 use bragnan_agent::providers::{self, Managed, NewProvider, ProviderUpdate};
-use bragnan_agent::routing;
-use bragnan_core::config::{ManagedProviderConfig, Mode};
+use bragnan_agent::routing::{self, Profile, RouteOwner};
+use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::ErrorKind;
 use bragnan_core::redact::Secret;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
@@ -19,7 +19,28 @@ fn settings(key: &str, model: Option<&str>) -> ManagedProviderConfig {
         api_key: Secret::new(key.into()),
         name: "Included models".into(),
         model: model.map(Into::into),
+        profiles: ManagedProfileModels::default(),
     }
+}
+
+/// The main models and the light model a person gets for work in their own space.
+async fn models_of(db: &Db, who: Scope) -> (Result<Vec<String>, &'static str>, Option<String>) {
+    let ws = personal_workspace(db, who).await;
+    let mut tx = db.scoped(who).await.unwrap();
+    let choices = routing::choices(&mut tx, who, ws).await.unwrap();
+    let main = match choices.main {
+        Ok(found) => Ok(found.unwrap_or_default().into_iter().map(|c| c.model).collect()),
+        Err(e) => Err(e.code),
+    };
+    (main, choices.light.map(|c| c.model))
+}
+
+async fn choose_profile(db: &Db, who: Scope, profile: Profile) {
+    let mut tx = db.scoped(who).await.unwrap();
+    routing::set_user_profile(&mut tx, who, Some(profile))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
 }
 
 async fn ciphertext(db: &Db) -> Vec<u8> {
@@ -304,4 +325,151 @@ async fn development_on_a_workstation_never_gets_a_real_provider() {
         .await
         .unwrap();
     assert_eq!(n, 0);
+}
+
+fn with_profiles(model: Option<&str>, profiles: ManagedProfileModels) -> ManagedProviderConfig {
+    ManagedProviderConfig {
+        profiles,
+        ..settings("key-first-0001", model)
+    }
+}
+
+#[tokio::test]
+async fn each_profile_uses_the_model_the_host_chose_for_it() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    seed(&db, tenant, "ada@example.test", true).await;
+    let bob = seed(&db, tenant, "bob@example.test", false).await;
+    let cfg = with_profiles(
+        Some("vendor/default"),
+        ManagedProfileModels {
+            economical: Some("vendor/small".into()),
+            balanced: None,
+            performance: Some("vendor/large".into()),
+            light: Some("vendor/tiny".into()),
+        },
+    );
+    providers::ensure_managed(&db, &env(), Mode::Production, Some(&cfg))
+        .await
+        .unwrap();
+
+    // Nothing chosen: the balanced profile, which the host left to the default model.
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/default".into()]), Some("vendor/tiny".into()))
+    );
+    choose_profile(&db, bob, Profile::Economical).await;
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/small".into()]), Some("vendor/tiny".into()))
+    );
+    choose_profile(&db, bob, Profile::Performance).await;
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/large".into()]), Some("vendor/tiny".into()))
+    );
+    // Private mode never leaves the person's own machines: the host's models are not offered.
+    choose_profile(&db, bob, Profile::LocalPrivate).await;
+    assert_eq!(models_of(&db, bob).await, (Err("no_local_model"), None));
+
+    // The settings are the truth: changed, they apply to everyone; removed, the default is back.
+    let next = with_profiles(
+        Some("vendor/default"),
+        ManagedProfileModels {
+            performance: Some("vendor/larger".into()),
+            ..ManagedProfileModels::default()
+        },
+    );
+    let out = providers::ensure_managed(&db, &env(), Mode::Production, Some(&next))
+        .await
+        .unwrap();
+    assert_eq!(out, Managed::Ready { changed: 1 });
+    choose_profile(&db, bob, Profile::Performance).await;
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/larger".into()]), None)
+    );
+    choose_profile(&db, bob, Profile::Economical).await;
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/default".into()]), None)
+    );
+    let out = providers::ensure_managed(&db, &env(), Mode::Production, Some(&next))
+        .await
+        .unwrap();
+    assert_eq!(out, Managed::Ready { changed: 0 });
+}
+
+#[tokio::test]
+async fn a_persons_own_choices_replace_the_hosts() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    seed(&db, tenant, "ada@example.test", true).await;
+    let bob = seed(&db, tenant, "bob@example.test", false).await;
+    let cfg = with_profiles(
+        None,
+        ManagedProfileModels {
+            economical: Some("vendor/small".into()),
+            light: Some("vendor/tiny".into()),
+            ..ManagedProfileModels::default()
+        },
+    );
+    providers::ensure_managed(&db, &env(), Mode::Production, Some(&cfg))
+        .await
+        .unwrap();
+
+    // No model for the profile and no default: the light model never answers alone.
+    assert_eq!(models_of(&db, bob).await, (Err("no_model_selected"), None));
+    choose_profile(&db, bob, Profile::Economical).await;
+    assert_eq!(
+        models_of(&db, bob).await,
+        (Ok(vec!["vendor/small".into()]), Some("vendor/tiny".into()))
+    );
+
+    // Their own list for the profile replaces the host's entirely, light model included.
+    let mut tx = db.scoped(bob).await.unwrap();
+    let managed = providers::list(&mut tx).await.unwrap()[0].id;
+    routing::set_routes(
+        &mut tx,
+        bob,
+        RouteOwner::User,
+        Profile::Economical,
+        &[(managed, "vendor/mine".into())],
+        None,
+    )
+    .await
+    .unwrap();
+    // The host's provider is not a local one, whatever its address.
+    let refused = routing::set_routes(
+        &mut tx,
+        bob,
+        RouteOwner::User,
+        Profile::LocalPrivate,
+        &[(managed, "vendor/mine".into())],
+        None,
+    )
+    .await;
+    assert!(refused.is_err());
+    tx.commit().await.unwrap();
+    assert_eq!(models_of(&db, bob).await, (Ok(vec!["vendor/mine".into()]), None));
+
+    // A provider of their own comes before any shared one: the host's models are not used.
+    let mut tx = db.scoped(bob).await.unwrap();
+    providers::create(
+        &mut tx,
+        &env(),
+        bob,
+        Mode::Production,
+        NewProvider {
+            kind: "openai".into(),
+            api_key: Some(Zeroizing::new("sk-own-key-0002".into())),
+            default_model: Some("own/model".into()),
+            ..NewProvider::default()
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    choose_profile(&db, bob, Profile::Performance).await;
+    assert_eq!(models_of(&db, bob).await, (Ok(vec!["own/model".into()]), None));
 }

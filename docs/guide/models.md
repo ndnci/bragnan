@@ -24,6 +24,12 @@ If you host for others, or want one provider for a whole family or team, set
 shown comes from `BRAGNAN_MANAGED_PROVIDER_NAME`. The provider appears when the server starts,
 follows the settings at each start, and goes away when the URL is removed.
 
+To spare people the choice of a model, name one for each profile below with
+`BRAGNAN_MANAGED_PROVIDER_MODEL_ECONOMICAL`, `BRAGNAN_MANAGED_PROVIDER_MODEL_BALANCED` and
+`BRAGNAN_MANAGED_PROVIDER_MODEL_PERFORMANCE` (one left out uses `BRAGNAN_MANAGED_PROVIDER_MODEL`),
+and a light model for simple requests with `BRAGNAN_MANAGED_PROVIDER_MODEL_LIGHT`. They apply to
+everyone who chose no models of their own; Settings → Models shows them.
+
 ## Profiles and fallbacks
 
 Four profiles say how the agent trades cost against quality:
