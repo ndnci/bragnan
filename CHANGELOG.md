@@ -11,6 +11,15 @@ its Conventional Commits.
   in your browser, with an account that has history and a new one. It answers from a recording of
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
+### Accounts
+- Change your password in **Settings → Security**; your other browsers and devices are signed out.
+- A sign-in provider can now open an instance without a setup link or an invitation, when the
+  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
+  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
+  the provider lets in with a verified address. Only turn the second one on for a provider that
+  itself limits who may sign in to your instance. Accounts made this way choose a password in
+  Security when they want one (ADR-0051).
+
 ### Models
 - A host can include model access: with `BRAGNAN_MANAGED_PROVIDER_URL` and
   `BRAGNAN_MANAGED_PROVIDER_KEY_FILE`, an instance starts with a shared provider that works at

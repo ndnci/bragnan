@@ -92,8 +92,10 @@ same flow and are recorded when they land.
   their password again; the provider is asked for a fresh sign-in (`prompt=login`). An identity
   belongs to one person. Linking a first sign-in by email is off unless the operator sets
   `BRAGNAN_OIDC_LINK_BY_EMAIL=true`, and even then only for addresses the provider marks verified.
-- **No accounts are created** by the provider: new people still need an invitation. Two-step
-  sign-in still applies after the provider; disabled accounts are refused.
+- **No accounts are created** by the provider unless the operator says so: new people still need
+  an invitation. ADR-0051 adds the two settings that change this, for a provider that itself
+  decides who may use the instance. Two-step sign-in still applies after the provider; disabled
+  accounts are refused.
 - **The outcome** travels back in the URL fragment of a redirect (`/login#challenge=…`,
   `/login#oidc=no_account`), never in a query string, and the page removes it from the address bar.
 

@@ -57,7 +57,8 @@ The control plane applies an `InstanceSpec` (idempotent `PUT`) and follows the r
   database and keys. Tenancy inside an instance stays the product's own: RLS with non-bypass
   roles (ADR-0003). Hosts are shared; processes, networks, credentials and volumes are not.
 - **Settings are an allow-list.** The control plane may set the public URL, quotas, limits, mail
-  and single sign-on, a model provider it supplies (ADR-0050), and a few others. It may not set
+  and single sign-on (with who the instance is for and whether its provider creates accounts,
+  ADR-0051), a model provider it supplies (ADR-0050), and a few others. It may not set
   the database, the key files, the mode or private-network exceptions. Secrets are references to the data plane's secret store, mounted
   as `*_FILE` settings. Their values never cross this API.
 - **Images by digest.** Images are pinned by digest. Upgrades take a backup first by default.
