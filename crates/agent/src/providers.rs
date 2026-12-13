@@ -6,7 +6,7 @@
 //! (ADR-0050). It is written on the system path by [`ensure_managed`] and nobody edits or removes
 //! it from inside the instance.
 
-use bragnan_core::config::{ManagedProviderConfig, Mode};
+use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -35,6 +35,8 @@ pub struct ProviderRow {
     pub is_default: bool,
     /// Supplied by the host of the instance: read-only here.
     pub managed: bool,
+    /// The host's model per profile and its light model (managed provider only).
+    pub profile_models: Option<Value>,
     pub models: Option<Value>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub models_fetched_at: Option<OffsetDateTime>,
@@ -44,7 +46,7 @@ pub struct ProviderRow {
 
 const COLUMNS: &str =
     "id, owner_user_id, kind, label, base_url, allow_private, key_hint, ciphertext IS NOT NULL AS has_key,
-     default_model, enabled, is_default, managed, models, models_fetched_at, created_at";
+     default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at";
 
 #[derive(Debug, Default)]
 pub struct NewProvider {
@@ -441,18 +443,47 @@ pub enum Managed {
     Ready { changed: usize },
 }
 
-/// (id, label, base_url, default_model, allow_private, enabled, key_version, wrapped_dek, ciphertext)
+/// (id, label, base_url, default_model, profile_models, allow_private, enabled, key_version,
+/// wrapped_dek, ciphertext)
 type ManagedRow = (
     Uuid,
     String,
     Option<String>,
     Option<String>,
+    Option<Value>,
     bool,
     bool,
     Option<i32>,
     Option<Vec<u8>>,
     Option<Vec<u8>>,
 );
+
+/// The host's per-profile models as stored: only the keys that are set, `None` when there are none.
+fn profile_models_json(models: &ManagedProfileModels) -> Result<Option<Value>, Error> {
+    let mut out = serde_json::Map::new();
+    for (key, model) in [
+        ("economical", &models.economical),
+        ("balanced", &models.balanced),
+        ("performance", &models.performance),
+        ("light", &models.light),
+    ] {
+        if let Some(m) = model {
+            out.insert(key.into(), Value::String(validate_model(m)?));
+        }
+    }
+    Ok((!out.is_empty()).then_some(Value::Object(out)))
+}
+
+impl ProviderRow {
+    /// The model the host chose under `key` (a profile's name, or `light`); managed provider only.
+    pub fn profile_model(&self, key: &str) -> Option<String> {
+        self.profile_models
+            .as_ref()?
+            .get(key)?
+            .as_str()
+            .map(str::to_owned)
+    }
+}
 
 fn managed_audit<'a>(tenant: Uuid, action: &'a str, id: Uuid, meta: Value) -> AuditEntry<'a> {
     AuditEntry {
@@ -507,6 +538,7 @@ pub async fn ensure_managed(
     let key = cfg.api_key.expose().trim();
     validate_key(key)?;
     let model = cfg.model.as_deref().map(validate_model).transpose()?;
+    let profile_models = profile_models_json(&cfg.profiles)?;
     // Plain http only passes the configuration for a loopback address outside production.
     let allow_private = cfg.base_url.starts_with("http://");
 
@@ -523,23 +555,27 @@ pub async fn ensure_managed(
     let mut changed = 0;
     for (tenant, admin) in admins {
         let current: Option<ManagedRow> = sqlx::query_as(
-            "SELECT id, label, base_url, default_model, allow_private, enabled, key_version, wrapped_dek, ciphertext
+            "SELECT id, label, base_url, default_model, profile_models, allow_private, enabled,
+                    key_version, wrapped_dek, ciphertext
              FROM model_providers WHERE tenant_id = $1 AND managed FOR UPDATE",
         )
         .bind(tenant)
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-        let Some((id, label, url, stored_model, private, enabled, version, dek, ct)) = current else {
+        let Some((id, label, url, stored_model, stored_profiles, private, enabled, version, dek, ct)) =
+            current
+        else {
             let id = new_id();
             let sealed = env.seal(tenant, id, KEY_PURPOSE, key.as_bytes())?;
             sqlx::query(
                 "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, base_url, allow_private,
-                     key_version, wrapped_dek, ciphertext, key_hint, default_model, is_default, created_by, managed)
+                     key_version, wrapped_dek, ciphertext, key_hint, default_model, is_default, created_by, managed,
+                     profile_models)
                  VALUES ($1, $2, NULL, $3, $4, $5, $6, $7, $8, $9, $10, $11,
                      NOT EXISTS (SELECT 1 FROM model_providers
                                  WHERE tenant_id = $2 AND is_default AND owner_user_id IS NULL),
-                     $12, true)",
+                     $12, true, $13)",
             )
             .bind(id)
             .bind(tenant)
@@ -553,6 +589,7 @@ pub async fn ensure_managed(
             .bind(key_hint(key))
             .bind(&model)
             .bind(admin)
+            .bind(&profile_models)
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -581,8 +618,12 @@ pub async fn ensure_managed(
             _ => false,
         };
         let model_differs = model.is_some() && model != stored_model;
-        let same_settings =
-            label == cfg.name && url == base_url && private == allow_private && enabled && !model_differs;
+        let same_settings = label == cfg.name
+            && url == base_url
+            && private == allow_private
+            && enabled
+            && !model_differs
+            && stored_profiles == profile_models;
         if same_key && same_settings {
             continue;
         }
@@ -599,6 +640,7 @@ pub async fn ensure_managed(
                 wrapped_dek = coalesce($7, wrapped_dek),
                 ciphertext = coalesce($8, ciphertext),
                 key_hint = coalesce($9, key_hint),
+                profile_models = $10,
                 updated_at = now()
              WHERE id = $1",
         )
@@ -611,6 +653,7 @@ pub async fn ensure_managed(
         .bind(sealed.as_ref().map(|s| s.wrapped_dek.clone()))
         .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
         .bind(sealed.as_ref().map(|_| key_hint(key)))
+        .bind(&profile_models)
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
