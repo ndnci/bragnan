@@ -37,6 +37,10 @@ hardware. Nothing reports home.
 **[Try the demo](https://docs.bragnan.com/demo/)** first, in your browser: the real interface with
 fictional data, nothing to install.
 
+**Rather not run a server?** [Bragnan Cloud](https://bragnan.com) is the managed hosting of this
+same open-source software: installed, updated and backed up for you. Self-hosting stays free and
+complete; nothing in this repository depends on the hosted service.
+
 **Try it in one command**, with Docker on any machine: PostgreSQL, the API, the worker and the
 web app in one container, everything in one volume.
 
