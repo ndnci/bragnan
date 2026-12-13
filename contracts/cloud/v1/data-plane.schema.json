@@ -94,7 +94,15 @@
         "BRAGNAN_SMTP_FROM": { "type": "string", "maxLength": 255 },
         "BRAGNAN_OIDC_ISSUER": { "type": "string", "pattern": "^https://" },
         "BRAGNAN_OIDC_CLIENT_ID": { "type": "string", "maxLength": 255 },
-        "BRAGNAN_OIDC_NAME": { "type": "string", "maxLength": 80 }
+        "BRAGNAN_OIDC_NAME": { "type": "string", "maxLength": 80 },
+        "BRAGNAN_MANAGED_PROVIDER_URL": {
+          "description": "Base URL of an OpenAI-compatible API the host supplies, so that people need no key of their own. Needs the BRAGNAN_MANAGED_PROVIDER_KEY_FILE secret.",
+          "type": "string",
+          "pattern": "^https://[^?#@\\s]+$",
+          "maxLength": 500
+        },
+        "BRAGNAN_MANAGED_PROVIDER_NAME": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "BRAGNAN_MANAGED_PROVIDER_MODEL": { "type": "string", "minLength": 1, "maxLength": 200 }
       }
     },
     "SecretRef": {
@@ -108,6 +116,7 @@
           "enum": [
             "BRAGNAN_SMTP_PASSWORD_FILE",
             "BRAGNAN_OIDC_CLIENT_SECRET_FILE",
+            "BRAGNAN_MANAGED_PROVIDER_KEY_FILE",
             "BRAGNAN_EXPO_ACCESS_TOKEN_FILE"
           ]
         },
