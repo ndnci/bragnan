@@ -288,6 +288,14 @@ pub struct OidcConfig {
     /// Link a first sign-in to the account with the same email when the provider says the address
     /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from Your account → Security).
     pub link_by_email: bool,
+    /// The provider's subject of the person this instance is for (`BRAGNAN_OIDC_OWNER_SUBJECT`):
+    /// while nobody is set up, their first sign-in creates the first administrator, so no setup
+    /// link is needed. It has no effect once the instance is set up.
+    pub owner_subject: Option<String>,
+    /// A first sign-in by someone the instance does not know creates their account, when the
+    /// provider says their address is verified (`BRAGNAN_OIDC_CREATE_ACCOUNTS`, default off). The
+    /// provider then decides who gets an account: only for one that limits who may sign in here.
+    pub create_accounts: bool,
 }
 
 /// A model provider the host of the instance supplies, so people need no key of their own
@@ -1115,6 +1123,19 @@ fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
             reason: "must include openid".into(),
         });
     }
+    // Compared byte for byte with the token's `sub`, so it is not trimmed beyond the line end.
+    let owner_subject = get("BRAGNAN_OIDC_OWNER_SUBJECT")
+        .map(|v| v.trim().to_owned())
+        .filter(|v| !v.is_empty());
+    if owner_subject
+        .as_deref()
+        .is_some_and(|v| v.chars().count() > 255 || v.chars().any(char::is_control))
+    {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_OIDC_OWNER_SUBJECT",
+            reason: "must be at most 255 characters, without control characters".into(),
+        });
+    }
     Ok(Some(OidcConfig {
         issuer,
         client_id,
@@ -1125,6 +1146,8 @@ fn oidc_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
             .unwrap_or_else(|| "single sign-on".into()),
         scopes,
         link_by_email: parse_or(get, "BRAGNAN_OIDC_LINK_BY_EMAIL", false)?,
+        owner_subject,
+        create_accounts: parse_or(get, "BRAGNAN_OIDC_CREATE_ACCOUNTS", false)?,
     }))
 }
 
@@ -1708,6 +1731,37 @@ mod tests {
             ("single sign-on", "openid email profile")
         );
         assert!(!o.link_by_email && o.client_secret.is_none());
+        // Nobody gets an account from the provider unless the operator says so.
+        assert!(o.owner_subject.is_none() && !o.create_accounts);
+        let on = [
+            ("BRAGNAN_OIDC_ISSUER", "https://id.example"),
+            ("BRAGNAN_OIDC_CLIENT_ID", "b"),
+        ];
+        let o = with(
+            &[
+                &on[..],
+                &[
+                    ("BRAGNAN_OIDC_OWNER_SUBJECT", " u42 "),
+                    ("BRAGNAN_OIDC_CREATE_ACCOUNTS", "true"),
+                ],
+            ]
+            .concat(),
+        )
+        .expect("valid")
+        .oidc
+        .expect("oidc on");
+        assert_eq!(o.owner_subject.as_deref(), Some("u42"));
+        assert!(o.create_accounts);
+        let long = "s".repeat(256);
+        assert!(with(&[&on[..], &[("BRAGNAN_OIDC_OWNER_SUBJECT", long.as_str())]].concat()).is_err());
+        assert!(with(&[&on[..], &[("BRAGNAN_OIDC_CREATE_ACCOUNTS", "maybe")]].concat()).is_err());
+        // Without a provider the two settings mean nothing and are not read.
+        assert!(
+            with(&[("BRAGNAN_OIDC_OWNER_SUBJECT", "u42")])
+                .expect("valid")
+                .oidc
+                .is_none()
+        );
         // Plain http only for a local provider, and never in production.
         for issuer in ["http://id.example", "ftp://id.example"] {
             assert!(with(&[("BRAGNAN_OIDC_ISSUER", issuer), ("BRAGNAN_OIDC_CLIENT_ID", "b")]).is_err());
