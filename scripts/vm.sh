@@ -322,6 +322,11 @@ cmd_status() {
   echo "Ports:    make dev-vm on http://localhost:$DEV_PORT, make try on http://localhost:$TRY_PORT"
 }
 
+# Run from a shell in the VM (make vm-shell), this would try to start a VM inside the VM.
+if [ -f /etc/bragnan/dev-vm ]; then
+  die "this is already the dev VM (make vm-shell): type exit to return to your computer, and run this command there"
+fi
+
 case "${1:-}" in
   try) cmd_try ;;
   dev) cmd_dev ;;
