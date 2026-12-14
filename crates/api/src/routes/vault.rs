@@ -39,13 +39,16 @@ const ROTATION_NOTICE_DAYS: i64 = 14;
 pub struct VaultItemDto {
     pub id: Uuid,
     pub workspace_id: Uuid,
-    /// `login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`.
+    /// `login`, `api_key`, `note`, `totp`, `card`, or (managed elsewhere) `provider_key`,
+    /// `connector_token`.
     pub kind: String,
     pub name: String,
     /// Site address, without credentials or query.
     pub url: Option<String>,
     /// Has a one-time code key.
     pub has_totp: bool,
+    /// A card's brand and last four digits (ADR-0054); nothing else of it is in clear.
+    pub card: Option<CardSummary>,
     /// Saved by the assistant for a sign-up it did not confirm (ADR-0042): saving the item keeps
     /// it, deleting it removes it.
     pub pending: bool,
@@ -75,6 +78,15 @@ pub struct VaultItemDto {
     pub updated_at: OffsetDateTime,
 }
 
+/// What a card shows in clear.
+#[derive(Serialize, ToSchema)]
+#[schema(as = VaultCardSummary)]
+pub struct CardSummary {
+    /// `visa`, `mastercard`, `amex`, `discover`, `jcb`, `diners`, `unionpay`, `maestro` or `card`.
+    pub brand: String,
+    pub last4: String,
+}
+
 impl From<Item> for VaultItemDto {
     fn from(i: Item) -> Self {
         let now = OffsetDateTime::now_utc();
@@ -91,6 +103,10 @@ impl From<Item> for VaultItemDto {
                 .and_then(Value::as_bool)
                 .unwrap_or(false),
             pending: bragnan_vault::created::is_pending(&m.metadata),
+            card: m.metadata.get("card").map(|c| CardSummary {
+                brand: c["brand"].as_str().unwrap_or("card").to_owned(),
+                last4: c["last4"].as_str().unwrap_or_default().to_owned(),
+            }),
             kind: m.kind,
             name: m.name,
             tags: m.tags,
@@ -208,8 +224,7 @@ pub async fn create(
         return Err(Error::field("kind", "managed").into());
     }
     let fields = items::check_fields(kind, &req.fields)?;
-    let has_totp = items::totp_of(kind, &Value::Object(fields.clone())).is_some();
-    let metadata = items::metadata(req.url.as_deref(), has_totp)?;
+    let metadata = items::metadata_of(kind, req.url.as_deref(), &fields)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let workspace_id = match req.workspace_id {
         Some(w) => {
@@ -394,6 +409,8 @@ pub async fn update(
         .get("two_factor")
         .and_then(Value::as_bool)
         .unwrap_or(false);
+    // A card's brand and last digits, kept unless its number changes.
+    let mut card = item.meta.metadata.get("card").cloned();
     if let Some(changes) = req.fields {
         // An expired item cannot be decrypted: its new fields replace the old ones entirely.
         let expired = item
@@ -411,6 +428,7 @@ pub async fn update(
         }
         let fields = items::check_fields(kind, &Value::Object(merged))?;
         has_totp = items::totp_of(kind, &Value::Object(fields.clone())).is_some();
+        card = items::metadata_of(kind, None, &fields)?.get("card").cloned();
         store::replace_fields(&mut tx, &state.envelope, ctx.scope(), id, sealed_fields(&fields)?).await?;
     }
     let url = match req.url {
@@ -422,7 +440,10 @@ pub async fn update(
             .and_then(Value::as_str)
             .map(str::to_owned),
     };
-    let metadata = items::metadata(url.as_deref(), has_totp)?;
+    let mut metadata = items::metadata(url.as_deref(), has_totp)?;
+    if let (Some(card), Value::Object(m)) = (card, &mut metadata) {
+        m.insert("card".into(), card);
+    }
     store::update_meta(
         &mut tx,
         ctx.scope(),
@@ -615,12 +636,15 @@ pub struct ImportItemDto {
     pub username: Option<String>,
     pub has_password: bool,
     pub has_totp: bool,
+    /// A card's brand and last four digits (ADR-0054).
+    pub card: Option<CardSummary>,
     pub tags: Vec<String>,
     /// Already in the vault.
     pub duplicate_of: Option<Uuid>,
     /// Earlier in the same file.
     pub repeated: bool,
-    /// Fixes made while reading: `totp_dropped`.
+    /// Fixes made while reading: `totp_dropped`, and for cards `expiry_dropped`, `cvc_dropped`,
+    /// `country_dropped`.
     pub notes: Vec<String>,
 }
 
@@ -628,7 +652,7 @@ pub struct ImportItemDto {
 #[schema(as = VaultImportPreview)]
 pub struct ImportPreviewDto {
     pub format: String,
-    /// Entries left out (cards, identities, empty entries…).
+    /// Entries left out (identities, empty entries, cards without a valid number…).
     pub skipped: usize,
     pub items: Vec<ImportItemDto>,
     /// Live imports: pass it back to the import, which is refused if the source changed.
@@ -666,6 +690,10 @@ async fn preview_of(
             username: p.username,
             has_password: p.has_password,
             has_totp: p.has_totp,
+            card: p.card.map(|c| CardSummary {
+                brand: c["brand"].as_str().unwrap_or("card").to_owned(),
+                last4: c["last4"].as_str().unwrap_or_default().to_owned(),
+            }),
             tags: p.tags,
             duplicate_of: p.duplicate_of,
             repeated: p.repeated,

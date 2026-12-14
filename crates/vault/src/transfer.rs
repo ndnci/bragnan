@@ -102,7 +102,7 @@ impl Drop for Candidate {
 pub struct Parsed {
     pub format: Format,
     pub items: Vec<Candidate>,
-    /// Entries left out (cards, identities, empty entries…).
+    /// Entries left out (identities, empty entries, cards without a valid number…).
     pub skipped: usize,
 }
 
@@ -288,6 +288,95 @@ fn note(name: &str, text: &str, folder: &str) -> Option<Candidate> {
     })
 }
 
+/// What a card item of an export holds, as read.
+#[derive(Default)]
+struct CardIn {
+    number: String,
+    expiry: String,
+    cvc: String,
+    holder: String,
+    address_line1: String,
+    address_line2: String,
+    city: String,
+    postal_code: String,
+    region: String,
+    country: String,
+    notes: String,
+}
+
+/// A card (ADR-0054), or `None` without a valid number. An unreadable expiry, code or country is
+/// left out and said.
+fn card(name: &str, c: CardIn, folder: &str) -> Option<Candidate> {
+    let number = crate::cards::number(&c.number)?;
+    let mut fields = Map::new();
+    let mut fixes = Vec::new();
+    fields.insert("number".into(), Value::String(number));
+    let mut put = |k: &str, v: String| {
+        if !v.trim().is_empty() {
+            fields.insert(k.into(), Value::String(v.trim().to_owned()));
+        }
+    };
+    put("holder", c.holder);
+    put("address_line1", c.address_line1);
+    put("address_line2", c.address_line2);
+    put("city", c.city);
+    put("postal_code", c.postal_code);
+    put("region", c.region);
+    put("notes", c.notes);
+    if !c.expiry.trim().is_empty() {
+        match crate::cards::expiry(&c.expiry) {
+            Some(e) => put("expiry", e),
+            None => fixes.push("expiry_dropped"),
+        }
+    }
+    if !c.cvc.trim().is_empty() {
+        put("cvc", c.cvc);
+    }
+    if !c.country.trim().is_empty() {
+        put("country", c.country);
+    }
+    let mut checked = fields.clone();
+    if let Err((field, _)) = crate::cards::normalize(&mut checked) {
+        // Leave out what does not check and keep the card.
+        let key = field.trim_start_matches("fields.");
+        fields.remove(key);
+        fixes.push(match key {
+            "cvc" => "cvc_dropped",
+            "country" => "country_dropped",
+            _ => "expiry_dropped",
+        });
+        checked = fields.clone();
+        crate::cards::normalize(&mut checked).ok()?;
+    }
+    let name: String = name.trim().chars().take(200).collect();
+    Some(Candidate {
+        kind: SecretKind::Card,
+        name: if name.is_empty() { "Card".into() } else { name },
+        url: None,
+        tags: tag(folder),
+        fields: checked,
+        notes: fixes,
+    })
+}
+
+/// A field value of a 1Password item, whatever its type (`{"string": …}`, `{"concealed": …}`,
+/// `{"creditCardNumber": …}`, `{"monthYear": 202912}`…).
+fn one_password_value(v: Option<&Value>) -> String {
+    match v {
+        Some(Value::String(s)) => s.trim().to_owned(),
+        Some(Value::Number(n)) => n.to_string(),
+        Some(Value::Object(m)) => m
+            .values()
+            .find_map(|x| match x {
+                Value::String(s) => Some(s.trim().to_owned()),
+                Value::Number(n) => Some(n.to_string()),
+                _ => None,
+            })
+            .unwrap_or_default(),
+        _ => String::new(),
+    }
+}
+
 fn push(out: &mut Parsed, c: Option<Candidate>) -> Result<(), Error> {
     match c {
         Some(c) => {
@@ -344,6 +433,24 @@ fn bitwarden_json(bytes: &[u8]) -> Result<Parsed, Error> {
                 )
             }
             Some(2) => note(&name, &notes, &folder),
+            Some(3) => {
+                let k = item.get("card").cloned().unwrap_or(Value::Null);
+                card(
+                    &name,
+                    CardIn {
+                        number: s(k.get("number")),
+                        expiry: match (s(k.get("expMonth")), s(k.get("expYear"))) {
+                            (m, y) if m.is_empty() || y.is_empty() => String::new(),
+                            (m, y) => format!("{m}/{y}"),
+                        },
+                        cvc: s(k.get("code")),
+                        holder: s(k.get("cardholderName")),
+                        notes: notes.clone(),
+                        ..CardIn::default()
+                    },
+                    &folder,
+                )
+            }
             _ => None,
         };
         push(&mut out, c)?;
@@ -404,6 +511,19 @@ fn proton_json(bytes: &[u8]) -> Result<Parsed, Error> {
                     )
                 }
                 Some("note") => note(&name, &notes, &folder),
+                // The card's PIN is never kept: no checkout asks for it.
+                Some("creditCard") => card(
+                    &name,
+                    CardIn {
+                        number: s(content.get("number")),
+                        expiry: s(content.get("expirationDate")),
+                        cvc: s(content.get("verificationNumber")),
+                        holder: s(content.get("cardholderName")),
+                        notes: notes.clone(),
+                        ..CardIn::default()
+                    },
+                    &folder,
+                ),
                 _ => None,
             };
             push(&mut out, c)?;
@@ -463,6 +583,44 @@ fn one_password_1pux(bytes: &[u8]) -> Result<Parsed, Error> {
                     &folder,
                 ),
                 "003" => note(&name, &notes, &folder),
+                "002" => {
+                    let fields: Vec<&Value> = details
+                        .get("sections")
+                        .and_then(Value::as_array)
+                        .into_iter()
+                        .flatten()
+                        .flat_map(|sec| sec.get("fields").and_then(Value::as_array).into_iter().flatten())
+                        .collect();
+                    let by_id = |id: &str| {
+                        fields
+                            .iter()
+                            .find(|f| s(f.get("id")) == id)
+                            .map(|f| one_password_value(f.get("value")))
+                            .unwrap_or_default()
+                    };
+                    let address = fields
+                        .iter()
+                        .find_map(|f| f.get("value").and_then(|v| v.get("address")))
+                        .cloned()
+                        .unwrap_or(Value::Null);
+                    card(
+                        &name,
+                        CardIn {
+                            number: by_id("ccnum"),
+                            expiry: by_id("expiry"),
+                            cvc: by_id("cvv"),
+                            holder: by_id("cardholder"),
+                            address_line1: s(address.get("street")),
+                            city: s(address.get("city")),
+                            postal_code: s(address.get("zip")),
+                            region: s(address.get("state")),
+                            country: s(address.get("country")),
+                            notes: notes.clone(),
+                            ..CardIn::default()
+                        },
+                        &folder,
+                    )
+                }
                 // Passwords (005) and API credentials (112) as logins without a username.
                 "005" | "112" => {
                     let secret = details
@@ -506,7 +664,7 @@ pub fn bitwarden_serve(items: &[u8], folders: &[u8]) -> Result<Parsed, Error> {
 }
 
 /// Full items read from 1Password Connect (`GET /v1/vaults/{vault}/items/{item}`), with the name of
-/// their vault. Logins, passwords, API credentials and secure notes are kept.
+/// their vault. Logins, passwords, API credentials, secure notes and cards are kept.
 pub fn one_password_connect(vaults: &[(String, Vec<Value>)]) -> Result<Parsed, Error> {
     let mut out = Parsed {
         format: Format::OnePasswordConnect,
@@ -522,7 +680,7 @@ pub fn one_password_connect(vaults: &[(String, Vec<Value>)]) -> Result<Parsed, E
 }
 
 /// One full item read from 1Password Connect, or `None` when it is archived or of a kind the
-/// vault does not keep (cards, identities...).
+/// vault does not keep (identities, documents...).
 pub fn one_password_connect_item(vault: &str, item: &Value) -> Option<Candidate> {
     if s(item.get("state")).eq_ignore_ascii_case("archived") {
         return None;
@@ -587,6 +745,18 @@ pub fn one_password_connect_item(vault: &str, item: &Value) -> Option<Candidate>
             vault,
         ),
         "SECURE_NOTE" => note(&name, &notes, vault),
+        "CREDIT_CARD" => card(
+            &name,
+            CardIn {
+                number: by_id("ccnum"),
+                expiry: by_id("expiry"),
+                cvc: by_id("cvv"),
+                holder: by_id("cardholder"),
+                notes,
+                ..CardIn::default()
+            },
+            vault,
+        ),
         _ => None,
     }
 }
@@ -738,6 +908,13 @@ fn key_of(kind: SecretKind, name: &str, url: Option<&str>, fields: &Map<String, 
                 String::new()
             }
         ),
+        // The same card under another name is the same card.
+        SecretKind::Card => {
+            let n = fields.get("number").and_then(Value::as_str).unwrap_or_default();
+            let last4 = n.get(n.len().saturating_sub(4)..).unwrap_or_default();
+            let expiry = fields.get("expiry").and_then(Value::as_str).unwrap_or_default();
+            format!("card|{last4}|{expiry}")
+        }
         k => format!("{}|{}", k.as_str(), name.trim().to_lowercase()),
     }
 }
@@ -749,7 +926,7 @@ type SealedRow = (Uuid, String, String, Value, i32, Vec<u8>, Vec<u8>);
 pub async fn existing(tx: &mut Tx, env: &Envelope, scope: Scope) -> Result<HashMap<String, Uuid>, Error> {
     let rows: Vec<SealedRow> = sqlx::query_as(
         "SELECT id, kind, name, metadata, key_version, wrapped_dek, ciphertext FROM secrets
-         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp')
+         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp', 'card')
            AND source_id IS NULL",
     )
     .fetch_all(&mut **tx)
@@ -785,6 +962,8 @@ pub struct PreviewItem {
     pub username: Option<String>,
     pub has_password: bool,
     pub has_totp: bool,
+    /// A card's brand and last four digits (ADR-0054).
+    pub card: Option<Value>,
     pub tags: Vec<String>,
     /// Already in the vault (that item's id) …
     pub duplicate_of: Option<Uuid>,
@@ -815,6 +994,9 @@ pub fn preview(parsed: &Parsed, existing: &HashMap<String, Uuid>) -> Vec<Preview
                     .map(str::to_owned),
                 has_password: c.fields.contains_key("password"),
                 has_totp: c.fields.contains_key("totp"),
+                card: (c.kind == SecretKind::Card)
+                    .then(|| crate::cards::summary(&c.fields))
+                    .flatten(),
                 tags: c.tags.clone(),
                 duplicate_of: existing.get(&key).copied(),
                 repeated,
@@ -845,7 +1027,7 @@ pub async fn import(
                 format!("Item {} could not be imported.", index + 1),
             )
         })?;
-        let has_totp = items::totp_of(c.kind, &Value::Object(fields.clone())).is_some();
+        let metadata = items::metadata_of(c.kind, c.url.as_deref(), &fields)?;
         let text = Zeroizing::new(serde_json::to_string(&fields).map_err(|_| bad("unreadable"))?);
         store::create(
             tx,
@@ -855,7 +1037,7 @@ pub async fn import(
                 workspace_id,
                 kind: c.kind,
                 name: c.name.clone(),
-                metadata: items::metadata(c.url.as_deref(), has_totp)?,
+                metadata,
                 tags: c.tags.clone(),
                 fields: text,
                 expires_at: None,
@@ -881,6 +1063,21 @@ pub async fn import(
 
 // ── Export ──────────────────────────────────────────────────────────────────
 
+/// A card network as Bitwarden names it.
+fn bitwarden_brand(brand: &str) -> &'static str {
+    match brand {
+        "visa" => "Visa",
+        "mastercard" => "Mastercard",
+        "amex" => "Amex",
+        "discover" => "Discover",
+        "jcb" => "JCB",
+        "diners" => "Diners Club",
+        "unionpay" => "UnionPay",
+        "maestro" => "Maestro",
+        _ => "Other",
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ExportFormat {
     BitwardenJson,
@@ -896,7 +1093,7 @@ pub async fn export(
 ) -> Result<Zeroizing<String>, Error> {
     let rows: Vec<SealedRow> = sqlx::query_as(
         "SELECT id, kind, name, metadata, key_version, wrapped_dek, ciphertext FROM secrets
-         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp')
+         WHERE owner_user_id = app_user() AND kind IN ('login', 'api_key', 'note', 'totp', 'card')
            -- Items of a connected password manager are already there (ADR-0048).
            AND source_id IS NULL
          ORDER BY lower(name), created_at",
@@ -954,6 +1151,55 @@ pub async fn export(
             .position(|x| *x == folder)
             .filter(|_| !folder.is_empty())
             .map(|i| format!("folder-{i}"));
+        // A card (ADR-0054) as Bitwarden's type 3; CSV files have no card columns.
+        if kind == "card" {
+            let (month, year) = get("expiry")
+                .split_once('/')
+                .map(|(m, y)| (m.trim_start_matches('0').to_owned(), y.to_owned()))
+                .unwrap_or_default();
+            let address: Vec<String> = [
+                "address_line1",
+                "address_line2",
+                "city",
+                "postal_code",
+                "region",
+                "country",
+            ]
+            .iter()
+            .map(|k| get(k))
+            .filter(|v| !v.is_empty())
+            .collect();
+            let mut notes = get("notes");
+            if !address.is_empty() {
+                let line = format!("Billing address: {}", address.join(", "));
+                notes = if notes.is_empty() {
+                    line
+                } else {
+                    format!("{notes}\n{line}")
+                };
+            }
+            let n = get("number");
+            items_json.push(json!({
+                "id": id,
+                "folderId": folder_id,
+                "type": 3,
+                "name": name,
+                "notes": if notes.is_empty() { Value::Null } else { Value::String(notes) },
+                "favorite": false,
+                "fields": [],
+                "login": null,
+                "secureNote": null,
+                "card": {
+                    "cardholderName": get("holder"),
+                    "brand": bitwarden_brand(crate::cards::brand(&n)),
+                    "number": n,
+                    "expMonth": month,
+                    "expYear": year,
+                    "code": get("cvc"),
+                },
+            }));
+            continue;
+        }
         // Bitwarden has logins and notes: an API key becomes a note with the key as a hidden field.
         let (login, notes, fields, password, username, totp) = match kind.as_str() {
             "login" => (
@@ -1195,6 +1441,89 @@ mod tests {
                 .code,
             "encrypted_export"
         );
+    }
+
+    /// Cards are kept as cards (ADR-0054) by every format that has them, normalized, and the
+    /// preview shows their brand and last digits only.
+    #[test]
+    fn cards_are_kept_from_every_format_that_has_them() {
+        let bw = json!({ "encrypted": false, "items": [
+            { "type": 3, "name": "Visa", "notes": "virtual",
+              "card": { "cardholderName": "Ada Lovelace", "brand": "Visa", "number": "4111 1111 1111 1111",
+                        "expMonth": "1", "expYear": "2030", "code": "123" } },
+            { "type": 3, "name": "Broken", "card": { "number": "4111 1111 1111 1112" } }
+        ] });
+        let p = parse(bw.to_string().as_bytes(), None).unwrap();
+        assert_eq!((p.items.len(), p.skipped), (1, 1));
+        let c = &p.items[0];
+        assert_eq!(c.kind, SecretKind::Card);
+        assert_eq!(
+            (
+                field(c, "number"),
+                field(c, "expiry"),
+                field(c, "cvc"),
+                field(c, "holder"),
+                field(c, "notes")
+            ),
+            ("4111111111111111", "01/2030", "123", "Ada Lovelace", "virtual")
+        );
+
+        let data = json!({ "accounts": [{ "vaults": [{ "attrs": { "name": "Private" }, "items": [
+            { "categoryUuid": "002", "overview": { "title": "Master" },
+              "details": { "sections": [
+                  { "fields": [
+                      { "id": "cardholder", "value": { "string": "Ada Lovelace" } },
+                      { "id": "ccnum", "value": { "creditCardNumber": "5555555555554444" } },
+                      { "id": "cvv", "value": { "concealed": "321" } },
+                      { "id": "expiry", "value": { "monthYear": 202911 } }
+                  ] },
+                  { "name": "address", "fields": [
+                      { "id": "address", "value": { "address": { "street": "1 Main St", "city": "Paris", "zip": "75001", "state": "", "country": "fr" } } }
+                  ] }
+              ] } }
+        ] }] }] });
+        let p = parse(&zipped("export.data", data.to_string().as_bytes()), None).unwrap();
+        let c = &p.items[0];
+        assert_eq!(c.kind, SecretKind::Card);
+        assert_eq!(
+            (
+                field(c, "number"),
+                field(c, "expiry"),
+                field(c, "cvc"),
+                field(c, "city"),
+                field(c, "country")
+            ),
+            ("5555555555554444", "11/2029", "321", "Paris", "FR")
+        );
+
+        let proton = json!({ "encrypted": false, "vaults": { "v1": { "name": "Personal", "items": [
+            { "data": { "type": "creditCard", "metadata": { "name": "Amex", "note": "" },
+                        "content": { "cardholderName": "Ada", "number": "378282246310005",
+                                     "verificationNumber": "1234", "expirationDate": "2031-04", "pin": "0000" } } }
+        ] } } });
+        let p = parse(proton.to_string().as_bytes(), None).unwrap();
+        let c = &p.items[0];
+        assert_eq!(
+            (c.kind, field(c, "number"), field(c, "expiry"), field(c, "cvc")),
+            (SecretKind::Card, "378282246310005", "04/2031", "1234")
+        );
+        assert!(!c.fields.contains_key("pin"), "a PIN is never kept");
+
+        let connect = json!({ "title": "Work card", "category": "CREDIT_CARD", "fields": [
+            { "id": "cardholder", "value": "Ada" },
+            { "id": "ccnum", "type": "CREDIT_CARD_NUMBER", "value": "4111111111111111" },
+            { "id": "cvv", "type": "CONCEALED", "value": "999" },
+            { "id": "expiry", "type": "MONTH_YEAR", "value": "203002" }
+        ] });
+        let c = one_password_connect_item("Work", &connect).unwrap();
+        assert_eq!(
+            (c.kind, field(&c, "expiry"), field(&c, "cvc")),
+            (SecretKind::Card, "02/2030", "999")
+        );
+
+        let pv = preview(&p, &HashMap::new());
+        assert_eq!(pv[0].card, Some(json!({ "brand": "amex", "last4": "0005" })));
+        assert!(!serde_json::to_string(&pv).unwrap().contains("378282246310005"));
     }
 
     #[test]
