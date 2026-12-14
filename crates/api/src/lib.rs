@@ -652,6 +652,15 @@ pub fn router(state: AppState) -> Router {
             get(routes::imports::get).delete(routes::imports::cancel),
         )
         .route("/imports/{id}/run", post(routes::imports::run))
+        .route("/imports/{id}/digest/pause", post(routes::imports::pause_digest))
+        .route(
+            "/imports/{id}/digest/resume",
+            post(routes::imports::resume_digest),
+        )
+        .route(
+            "/imports/{id}/digest/cancel",
+            post(routes::imports::cancel_digest),
+        )
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),

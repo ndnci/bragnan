@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Imports from other agents over HTTP (ADR-0055): a ChatGPT export is uploaded, previewed,
-//! private to its person, imported, and its conversations listed as imported and read only.
+//! private to its person, imported, and its conversations listed as imported and read only; the
+//! reading of what was imported (ADR-0056) is estimated, started, paused, resumed and cancelled.
 
 use std::io::Write;
 use std::sync::Arc;
@@ -184,6 +185,11 @@ async fn an_export_is_previewed_imported_and_kept_private() {
     assert_eq!(preview["file_name"], "chatgpt-export.zip");
     assert_eq!(preview["preview"]["conversations"][0]["conversations"], 2);
     assert_eq!(preview["preview"]["files_total"], 4);
+    // What reading it would cost: one estimate per conversation, newest first.
+    let estimates = preview["preview"]["digest"]["conversations"].as_array().unwrap();
+    assert_eq!(estimates.len(), 2);
+    assert!(estimates[0]["tokens_in"].as_u64().unwrap() > 0);
+    assert_eq!(preview["digest"]["status"], "none");
     let id = preview["id"].as_str().unwrap().to_owned();
 
     // Bob sees neither the import nor can run it.
@@ -204,13 +210,41 @@ async fn an_export_is_previewed_imported_and_kept_private() {
             "POST",
             &format!("/api/v1/imports/{id}/run"),
             &i.ada,
-            json!({ "secrets": [] }),
+            json!({ "secrets": [], "digest": { "documents": true, "conversations": 1 } }),
         ),
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{body}");
     let done: Value = serde_json::from_str(&body).unwrap();
     assert_eq!(done["status"], "done");
+    // Only the most recent conversation is to be read; the worker reads it in the background.
+    assert_eq!(done["digest"]["status"], "running");
+    assert_eq!(done["digest"]["total"], 1);
+    let control = |who: &(String, String), action: &str| {
+        req(
+            "POST",
+            &format!("/api/v1/imports/{id}/digest/{action}"),
+            who,
+            Value::Null,
+        )
+    };
+    let (status, _, _) = call(&i.app, control(&i.bob, "pause")).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _, body) = call(&i.app, control(&i.ada, "pause")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let paused: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(
+        (&paused["digest"]["status"], &paused["digest"]["reason"]),
+        (&json!("paused"), &json!("person"))
+    );
+    let (status, _, body) = call(&i.app, control(&i.ada, "resume")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let (status, _, body) = call(&i.app, control(&i.ada, "cancel")).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let cancelled: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(cancelled["digest"]["status"], "cancelled");
+    let (status, _, _) = call(&i.app, control(&i.ada, "resume")).await;
+    assert_eq!(status, StatusCode::CONFLICT);
     assert_eq!(done["report"]["conversations"], 2);
     assert_eq!(done["report"]["files_copied"], 4);
     let stored: (String, bool) =

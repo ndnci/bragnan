@@ -1800,6 +1800,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/{id}/digest/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stops the reading for good; what was learned stays in Memory. */
+        post: operations["cancelAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/digest/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pauses the reading of an import (the part being read is finished first). */
+        post: operations["pauseAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/digest/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resumes a paused reading. */
+        post: operations["resumeAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{id}/run": {
         parameters: {
             query?: never;
@@ -1809,7 +1860,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Imports a previewed archive, then deletes its files. */
+        /** Imports a previewed archive, then deletes its files and starts reading what was chosen. */
         post: operations["runAgentImport"];
         delete?: never;
         options?: never;
@@ -4816,6 +4867,8 @@ export interface components {
         AgentImport: {
             /** Format: date-time */
             created_at: string;
+            /** @description The reading of what was imported (ADR-0056). */
+            digest: components["schemas"]["AgentImportDigest"];
             file_name?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
@@ -4823,6 +4876,7 @@ export interface components {
             id: string;
             platform: components["schemas"]["Platform"];
             preview: components["schemas"]["AgentImportPreview"];
+            price?: components["schemas"]["AgentImportPrice"] | null;
             report?: components["schemas"]["AgentImportReport"] | null;
             /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
             status: string;
@@ -4835,24 +4889,121 @@ export interface components {
             as_provider?: boolean;
             id: string;
         };
+        /** @description A context the reading filed things in. */
+        AgentImportContext: {
+            /** @description Made for this import. */
+            created: boolean;
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         AgentImportConversations: {
             conversations: number;
             messages: number;
             path: string;
         };
+        /** @description Estimated tokens to read some imported text, by pieces (ADR-0056). */
+        AgentImportCost: {
+            /** Format: int32 */
+            pieces: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+        };
+        /** @description Where the reading stands, shown with the import. */
+        AgentImportDigest: {
+            choice?: components["schemas"]["AgentImportDigestChoice"] | null;
+            /** @description The piece being read now. */
+            current?: string | null;
+            /** Format: int64 */
+            done: number;
+            /** Format: int64 */
+            failed: number;
+            /** @description Why it is paused: `person`, `private_mode`, `budget`, `no_model` or `failing`. */
+            reason?: string | null;
+            report?: components["schemas"]["AgentImportDigestReport"] | null;
+            /** Format: int64 */
+            skipped: number;
+            /** @description `none`, `running`, `paused`, `done` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            total: number;
+        };
+        /** @description What the person chose to have read. */
+        AgentImportDigestChoice: {
+            /**
+             * Format: int32
+             * @description The most recent conversations to read (0: none).
+             */
+            conversations?: number;
+            /** @description The instructions and memory files. */
+            documents?: boolean;
+            /** @description The other documents that became memory documents. */
+            files?: boolean;
+        };
+        /**
+         * @description What reading the import would cost, about (ADR-0056): the instructions and memory files, the
+         *     other documents, and each conversation, newest first.
+         */
+        AgentImportDigestPlan: {
+            /** @description One per conversation, newest first (at most 5,000). */
+            conversations: components["schemas"]["AgentImportCost"][];
+            documents: components["schemas"]["AgentImportCost"];
+            files: components["schemas"]["AgentImportCost"];
+        };
+        /** @description What the reading learned. Counts, and the learned items themselves (the person's own data). */
+        AgentImportDigestReport: {
+            /** Format: int64 */
+            conflicts: number;
+            contexts: components["schemas"]["AgentImportContext"][];
+            /**
+             * Format: int64
+             * @description Unknown when a model has no price.
+             */
+            cost_micros?: number | null;
+            currency?: string | null;
+            /** Format: int64 */
+            entities: number;
+            learned: components["schemas"]["AgentImportLearned"][];
+            /** Format: int64 */
+            memories: number;
+            /** @description Pieces only partly read (too long) or not read, with why. */
+            not_read: components["schemas"]["AgentImportNote"][];
+            /** Format: int64 */
+            people: number;
+            /** Format: int64 */
+            relations: number;
+            /** Format: int64 */
+            runs: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /** Format: int64 */
+            updated: number;
+        };
         AgentImportDoc: {
+            /** @description Its length in characters. */
+            chars: number;
             instructions: boolean;
-            items: number;
-            /** @description The memory layer its items go to. */
+            /** @description What kind of memory it holds, as the other agent filed it. */
             layer: string;
             path: string;
-            /** @description Items left out because they look like a secret. */
-            withheld: number;
         };
         AgentImportFile: {
             /** Format: int64 */
             bytes: number;
             path: string;
+        };
+        /** @description One thing the reading learned. */
+        AgentImportLearned: {
+            content: string;
+            /** Format: uuid */
+            id: string;
+            layer: string;
+            /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
+            outcome: string;
         };
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
@@ -4865,6 +5016,7 @@ export interface components {
         };
         AgentImportPreview: {
             conversations: components["schemas"]["AgentImportConversations"][];
+            digest: components["schemas"]["AgentImportDigestPlan"];
             /** @description Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed). */
             files: components["schemas"]["AgentImportFile"][];
             /** Format: int64 */
@@ -4879,10 +5031,26 @@ export interface components {
             secrets: components["schemas"]["AgentImportSecret"][];
             skills: components["schemas"]["AgentImportSkill"][];
         };
+        /** @description The model's price, to turn an estimate into money (none: the price is not known). */
+        AgentImportPrice: {
+            currency: string;
+            /**
+             * Format: int64
+             * @description Millionths of the currency per million tokens.
+             */
+            input_per_mtok: number;
+            model: string;
+            /** Format: int64 */
+            output_per_mtok: number;
+        };
         /** @description What an import did. Names, paths and counts only. */
         AgentImportReport: {
             conversation_duplicates: number;
             conversations: number;
+            /** @description Other documents copied to Files that also became memory documents. */
+            documents: number;
+            /** @description Documents memory already had (the same content). */
+            documents_known: number;
             /** @description Why the import stopped, when it failed. */
             error?: string | null;
             /** Format: int64 */
@@ -4893,12 +5061,11 @@ export interface components {
              * @description `Imports/<platform>` in Files.
              */
             folder_id?: string | null;
+            /** @description Instructions files that became memory documents. */
             instructions: number;
             logins: components["schemas"]["AgentImportNote"][];
-            memory_duplicates: number;
-            memory_items: number;
-            memory_skipped: number;
-            memory_sources: number;
+            /** @description Memory files that became memory documents. */
+            memory_documents: number;
             messages: number;
             not_imported: components["schemas"]["AgentImportNote"][];
             secrets: components["schemas"]["AgentImportSecretResult"][];
@@ -7726,6 +7893,8 @@ export interface components {
             provider_id: string;
         };
         RunAgentImport: {
+            /** @description What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default. */
+            digest?: components["schemas"]["AgentImportDigestChoice"];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
         };
@@ -13128,6 +13297,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pauseAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resumeAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             409: {

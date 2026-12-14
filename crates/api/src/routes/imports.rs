@@ -1,5 +1,6 @@
 //! Imports from other agents (ADR-0055): upload an archive of OpenClaw, Hermes Agent, Claude Code
-//! or a ChatGPT export, read the preview, then import it with the secrets ticked one by one.
+//! or a ChatGPT export, read the preview, then import it with the secrets ticked one by one and
+//! what Bragnan should read of it (ADR-0056); the reading can be paused, resumed and cancelled.
 
 use axum::{
     Json,
@@ -7,7 +8,7 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, digest};
 use bragnan_files::Limits;
 use serde::Deserialize;
 use utoipa::{IntoParams, ToSchema};
@@ -65,8 +66,15 @@ pub async fn create(
 #[utoipa::path(get, operation_id = "listAgentImports", path = "/api/v1/imports", tag = "imports",
     responses((status = 200, body = Vec<AgentImport>)))]
 pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<AgentImport>>> {
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let rows = imports::list(&imports_of(&state), &mut tx).await?;
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let mut rows = imports::list(&imports_of(&state), &mut tx).await?;
+    if rows.iter().any(|r| r.status == "previewed") {
+        let price = digest::price(&mut tx, scope).await?;
+        for r in rows.iter_mut().filter(|r| r.status == "previewed") {
+            r.price = price.clone();
+        }
+    }
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok(Json(rows))
 }
@@ -78,8 +86,14 @@ pub async fn get(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<AgentImport>> {
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    Ok(Json(imports::get(&mut tx, id).await?))
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let mut out = imports::get(&mut tx, id).await?;
+    if out.status == "previewed" {
+        out.price = digest::price(&mut tx, scope).await?;
+    }
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(out))
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -88,9 +102,12 @@ pub struct RunRequest {
     /// The secrets to import, by their id in the preview; the others are left out.
     #[serde(default)]
     pub secrets: Vec<Choice>,
+    /// What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default.
+    #[serde(default)]
+    pub digest: digest::Choice,
 }
 
-/// Imports a previewed archive, then deletes its files.
+/// Imports a previewed archive, then deletes its files and starts reading what was chosen.
 #[utoipa::path(post, operation_id = "runAgentImport", path = "/api/v1/imports/{id}/run", tag = "imports",
     params(("id" = Uuid, Path)), request_body = RunRequest,
     responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
@@ -101,7 +118,7 @@ pub async fn run(
     Json(req): Json<RunRequest>,
 ) -> ApiResult<Json<AgentImport>> {
     Ok(Json(
-        imports::run(&imports_of(&state), ctx.scope(), id, &req.secrets).await?,
+        imports::run(&imports_of(&state), ctx.scope(), id, &req.secrets, &req.digest).await?,
     ))
 }
 
@@ -114,4 +131,51 @@ pub async fn cancel(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<AgentImport>> {
     Ok(Json(imports::cancel(&imports_of(&state), ctx.scope(), id).await?))
+}
+
+async fn current(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    id: Uuid,
+) -> ApiResult<Json<AgentImport>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let out = imports::get(&mut tx, id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(out))
+}
+
+/// Pauses the reading of an import (the part being read is finished first).
+#[utoipa::path(post, operation_id = "pauseAgentImportDigest", path = "/api/v1/imports/{id}/digest/pause", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn pause_digest(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AgentImport>> {
+    digest::pause(&state.db, ctx.scope(), id).await?;
+    current(&state, &ctx, id).await
+}
+
+/// Resumes a paused reading.
+#[utoipa::path(post, operation_id = "resumeAgentImportDigest", path = "/api/v1/imports/{id}/digest/resume", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn resume_digest(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AgentImport>> {
+    digest::resume(&state.db, ctx.scope(), id).await?;
+    current(&state, &ctx, id).await
+}
+
+/// Stops the reading for good; what was learned stays in Memory.
+#[utoipa::path(post, operation_id = "cancelAgentImportDigest", path = "/api/v1/imports/{id}/digest/cancel", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn cancel_digest(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AgentImport>> {
+    digest::cancel(&state.db, ctx.scope(), id).await?;
+    current(&state, &ctx, id).await
 }

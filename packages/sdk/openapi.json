@@ -5727,12 +5727,159 @@
         }
       }
     },
+    "/api/v1/imports/{id}/digest/cancel": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Stops the reading for good; what was learned stays in Memory.",
+        "operationId": "cancelAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/digest/pause": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Pauses the reading of an import (the part being read is finished first).",
+        "operationId": "pauseAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/digest/resume": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Resumes a paused reading.",
+        "operationId": "resumeAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/imports/{id}/run": {
       "post": {
         "tags": [
           "imports"
         ],
-        "summary": "Imports a previewed archive, then deletes its files.",
+        "summary": "Imports a previewed archive, then deletes its files and starts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -15665,12 +15812,17 @@
           "platform",
           "status",
           "preview",
+          "digest",
           "created_at"
         ],
         "properties": {
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigest",
+            "description": "The reading of what was imported (ADR-0056)."
           },
           "file_name": {
             "type": [
@@ -15694,6 +15846,17 @@
           },
           "preview": {
             "$ref": "#/components/schemas/AgentImportPreview"
+          },
+          "price": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportPrice",
+                "description": "The price of the model that would read it, when known (for the estimate)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "report": {
             "oneOf": [
@@ -15726,6 +15889,28 @@
           }
         }
       },
+      "AgentImportContext": {
+        "type": "object",
+        "description": "A context the reading filed things in.",
+        "required": [
+          "id",
+          "title",
+          "created"
+        ],
+        "properties": {
+          "created": {
+            "type": "boolean",
+            "description": "Made for this import."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "AgentImportConversations": {
         "type": "object",
         "required": [
@@ -15747,34 +15932,255 @@
           }
         }
       },
+      "AgentImportCost": {
+        "type": "object",
+        "description": "Estimated tokens to read some imported text, by pieces (ADR-0056).",
+        "required": [
+          "pieces",
+          "tokens_in",
+          "tokens_out"
+        ],
+        "properties": {
+          "pieces": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "AgentImportDigest": {
+        "type": "object",
+        "description": "Where the reading stands, shown with the import.",
+        "required": [
+          "status",
+          "total",
+          "done",
+          "failed",
+          "skipped"
+        ],
+        "properties": {
+          "choice": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportDigestChoice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The piece being read now."
+          },
+          "done": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it is paused: `person`, `private_mode`, `budget`, `no_model` or `failing`."
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportDigestReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string",
+            "description": "`none`, `running`, `paused`, `done` or `cancelled`."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AgentImportDigestChoice": {
+        "type": "object",
+        "description": "What the person chose to have read.",
+        "properties": {
+          "conversations": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The most recent conversations to read (0: none).",
+            "minimum": 0
+          },
+          "documents": {
+            "type": "boolean",
+            "description": "The instructions and memory files."
+          },
+          "files": {
+            "type": "boolean",
+            "description": "The other documents that became memory documents."
+          }
+        }
+      },
+      "AgentImportDigestPlan": {
+        "type": "object",
+        "description": "What reading the import would cost, about (ADR-0056): the instructions and memory files, the\nother documents, and each conversation, newest first.",
+        "required": [
+          "documents",
+          "files",
+          "conversations"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportCost"
+            },
+            "description": "One per conversation, newest first (at most 5,000)."
+          },
+          "documents": {
+            "$ref": "#/components/schemas/AgentImportCost"
+          },
+          "files": {
+            "$ref": "#/components/schemas/AgentImportCost"
+          }
+        }
+      },
+      "AgentImportDigestReport": {
+        "type": "object",
+        "description": "What the reading learned. Counts, and the learned items themselves (the person's own data).",
+        "required": [
+          "memories",
+          "updated",
+          "conflicts",
+          "people",
+          "entities",
+          "relations",
+          "contexts",
+          "runs",
+          "tokens_in",
+          "tokens_out",
+          "not_read",
+          "learned"
+        ],
+        "properties": {
+          "conflicts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "contexts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportContext"
+            }
+          },
+          "cost_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unknown when a model has no price."
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entities": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "learned": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportLearned"
+            }
+          },
+          "memories": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "not_read": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            },
+            "description": "Pieces only partly read (too long) or not read, with why."
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "relations": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "runs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "AgentImportDoc": {
         "type": "object",
         "required": [
           "path",
           "layer",
           "instructions",
-          "items",
-          "withheld"
+          "chars"
         ],
         "properties": {
+          "chars": {
+            "type": "integer",
+            "description": "Its length in characters.",
+            "minimum": 0
+          },
           "instructions": {
             "type": "boolean"
           },
-          "items": {
-            "type": "integer",
-            "minimum": 0
-          },
           "layer": {
             "type": "string",
-            "description": "The memory layer its items go to."
+            "description": "What kind of memory it holds, as the other agent filed it."
           },
           "path": {
             "type": "string"
-          },
-          "withheld": {
-            "type": "integer",
-            "description": "Items left out because they look like a secret.",
-            "minimum": 0
           }
         }
       },
@@ -15792,6 +16198,32 @@
           },
           "path": {
             "type": "string"
+          }
+        }
+      },
+      "AgentImportLearned": {
+        "type": "object",
+        "description": "One thing the reading learned.",
+        "required": [
+          "id",
+          "content",
+          "layer",
+          "outcome"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`new`, `updated` (a newer value of a known fact) or `conflict` (the person decides)."
           }
         }
       },
@@ -15825,7 +16257,8 @@
           "files",
           "files_total",
           "files_bytes",
-          "not_imported"
+          "not_imported",
+          "digest"
         ],
         "properties": {
           "conversations": {
@@ -15833,6 +16266,9 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportConversations"
             }
+          },
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigestPlan"
           },
           "files": {
             "type": "array",
@@ -15892,15 +16328,41 @@
           }
         }
       },
+      "AgentImportPrice": {
+        "type": "object",
+        "description": "The model's price, to turn an estimate into money (none: the price is not known).",
+        "required": [
+          "model",
+          "currency",
+          "input_per_mtok",
+          "output_per_mtok"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "input_per_mtok": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Millionths of the currency per million tokens."
+          },
+          "model": {
+            "type": "string"
+          },
+          "output_per_mtok": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "AgentImportReport": {
         "type": "object",
         "description": "What an import did. Names, paths and counts only.",
         "required": [
           "instructions",
-          "memory_items",
-          "memory_sources",
-          "memory_duplicates",
-          "memory_skipped",
+          "memory_documents",
+          "documents",
+          "documents_known",
           "skills",
           "conversations",
           "conversation_duplicates",
@@ -15918,6 +16380,16 @@
           },
           "conversations": {
             "type": "integer",
+            "minimum": 0
+          },
+          "documents": {
+            "type": "integer",
+            "description": "Other documents copied to Files that also became memory documents.",
+            "minimum": 0
+          },
+          "documents_known": {
+            "type": "integer",
+            "description": "Documents memory already had (the same content).",
             "minimum": 0
           },
           "error": {
@@ -15946,6 +16418,7 @@
           },
           "instructions": {
             "type": "integer",
+            "description": "Instructions files that became memory documents.",
             "minimum": 0
           },
           "logins": {
@@ -15954,20 +16427,9 @@
               "$ref": "#/components/schemas/AgentImportNote"
             }
           },
-          "memory_duplicates": {
+          "memory_documents": {
             "type": "integer",
-            "minimum": 0
-          },
-          "memory_items": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "memory_skipped": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "memory_sources": {
-            "type": "integer",
+            "description": "Memory files that became memory documents.",
             "minimum": 0
           },
           "messages": {
@@ -25053,6 +25515,10 @@
       "RunAgentImport": {
         "type": "object",
         "properties": {
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigestChoice",
+            "description": "What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default."
+          },
           "secrets": {
             "type": "array",
             "items": {

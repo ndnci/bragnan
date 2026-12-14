@@ -328,9 +328,20 @@ pub async fn start(
     Ok(())
 }
 
+/// The reading's status, locked; not found for anyone but its person.
+async fn locked_status(tx: &mut Tx, import_id: Uuid) -> Result<String, Error> {
+    sqlx::query_scalar("SELECT digest_status FROM agent_imports WHERE id = $1 FOR UPDATE")
+        .bind(import_id)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .ok_or_else(Error::not_found)
+}
+
 /// The person pauses the reading; the segment being read is finished first.
 pub async fn pause(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
+    locked_status(&mut tx, import_id).await?;
     let n = sqlx::query(
         "UPDATE agent_imports SET digest_status = 'paused', digest_reason = 'person'
          WHERE id = $1 AND digest_status = 'running'",
@@ -350,16 +361,8 @@ pub async fn pause(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error> 
 /// The person resumes a paused reading.
 pub async fn resume(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
-    let status: Option<String> =
-        sqlx::query_scalar("SELECT digest_status FROM agent_imports WHERE id = $1 FOR UPDATE")
-            .bind(import_id)
-            .fetch_optional(&mut *tx)
-            .await
-            .map_err(db_err)?;
-    match status.as_deref() {
-        None => return Err(Error::not_found()),
-        Some("paused") => {}
-        Some(_) => return Err(invalid_state("The reading is not paused.")),
+    if locked_status(&mut tx, import_id).await? != "paused" {
+        return Err(invalid_state("The reading is not paused."));
     }
     if bragnan_memory::store::private_mode(&mut tx).await? {
         return Err(invalid_state(
@@ -393,6 +396,7 @@ pub async fn resume(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error>
 /// The person stops the reading for good. What was learned stays (it is in Memory).
 pub async fn cancel(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
+    locked_status(&mut tx, import_id).await?;
     let n = sqlx::query(
         "UPDATE agent_imports SET digest_status = 'cancelled', digest_reason = NULL
          WHERE id = $1 AND digest_status IN ('running', 'paused')",
