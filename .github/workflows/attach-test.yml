@@ -1,0 +1,47 @@
+# Temporary: checks whether the workflow's GITHUB_TOKEN can upload an image with gh --attach,
+# and which permissions it needs. Never merged.
+name: Attach test
+
+on:
+  pull_request:
+    paths: [.github/workflows/attach-test.yml]
+
+jobs:
+  attach:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pull-requests-write
+            contents: read
+          - name: contents-write
+            contents: write
+    name: attach (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: ${{ matrix.contents }}
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Upload with gh pr comment --attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          NAME: ${{ matrix.name }}
+        run: |
+          set -u
+          gh --version | head -1
+          cp apps/extension/public/icon/128.png "$RUNNER_TEMP/icon.png"
+          cd "$RUNNER_TEMP"
+          printf 'Attach test (%s): ![icon](./icon.png)\n' "$NAME" > body.md
+          gh pr comment "$PR" --body-file body.md --attach ./icon.png; echo "gh exit status: $?"
+          url=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq "[.[] | select(.body | startswith(\"Attach test ($NAME)\"))] | last | .body" \
+            | grep -o 'https://[^)" ]*' | head -n 1)
+          echo "uploaded url: ${url:-none}"
+          if [ -n "$url" ]; then
+            echo "anonymous fetch:"
+            curl -sS -o /dev/null -L -w '%{http_code} %{content_type} %{size_download} bytes\n' "$url"
+          fi
