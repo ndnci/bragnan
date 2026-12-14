@@ -259,6 +259,40 @@ export function ItemEditor({
           autoComplete="off"
         />
       )}
+      {kind === "card" && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {secret("number", t("fields.number"))}
+          <div className="grid grid-cols-2 gap-3">
+            <TextInput
+              size="xs"
+              label={t("fields.expiry")}
+              description={keep}
+              placeholder={t("editor.expiryPlaceholder")}
+              value={fields.expiry ?? ""}
+              onChange={(e) => set("expiry")(e.currentTarget.value)}
+              error={errors["fields.expiry"]}
+              autoComplete="off"
+            />
+            {secret("cvc", t("fields.cvc"))}
+          </div>
+          {(
+            ["holder", "address_line1", "address_line2", "city", "postal_code", "region", "country"] as const
+          ).map((k) => (
+            <TextInput
+              key={k}
+              size="xs"
+              label={t(`fields.${k}`)}
+              description={k === "country" ? t("editor.countryHelp") : keep}
+              value={fields[k] ?? ""}
+              onChange={(e) => set(k)(e.currentTarget.value)}
+              error={errors[`fields.${k}`]}
+              autoComplete="off"
+              maxLength={k === "country" ? 2 : undefined}
+            />
+          ))}
+          <p className="m-0 text-xs text-muted sm:col-span-2">{t("editor.cardHelp")}</p>
+        </div>
+      )}
       {kind !== "note" && notes}
 
       <div className="grid gap-3 sm:grid-cols-3">

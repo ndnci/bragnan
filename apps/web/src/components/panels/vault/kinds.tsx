@@ -1,4 +1,5 @@
 import {
+  IconCreditCard,
   IconKey,
   IconLogin2,
   IconNote,
@@ -8,13 +9,14 @@ import {
 } from "@tabler/icons-react";
 import type { VaultKind } from "@/lib/api";
 
-export const vaultKinds: VaultKind[] = ["login", "api_key", "note", "totp"];
+export const vaultKinds: VaultKind[] = ["login", "api_key", "note", "totp", "card"];
 
 const icons: Record<string, Icon> = {
   login: IconLogin2,
   api_key: IconKey,
   note: IconNote,
   totp: IconShieldLock,
+  card: IconCreditCard,
 };
 
 /** The icon of a kind; secrets managed by connections share one icon. */
@@ -36,7 +38,28 @@ export const kindFields: Record<VaultKind, { key: string; secret: boolean; multi
   ],
   note: [{ key: "text", secret: true, multiline: true }],
   totp: [{ key: "notes", secret: false, multiline: true }],
+  card: [
+    { key: "number", secret: true },
+    { key: "expiry", secret: true },
+    { key: "cvc", secret: true },
+    { key: "holder", secret: false },
+    { key: "address_line1", secret: false },
+    { key: "address_line2", secret: false },
+    { key: "city", secret: false },
+    { key: "postal_code", secret: false },
+    { key: "region", secret: false },
+    { key: "country", secret: false },
+    { key: "notes", secret: false, multiline: true },
+  ],
 };
+
+/** A card as it shows in clear: its brand and last four digits (ADR-0054). */
+export function cardLabel(
+  card: { brand: string; last4: string } | null | undefined,
+  brandName: string,
+): string | null {
+  return card ? `${brandName} •••• ${card.last4}` : null;
+}
 
 export function hostOf(url: string | null | undefined): string | null {
   if (!url) return null;

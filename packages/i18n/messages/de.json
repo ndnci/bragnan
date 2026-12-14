@@ -565,7 +565,11 @@
       "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm).",
       "needs_internet": "Der Browser benötigt den Internetzugang für Programme.",
       "login_required": "Wähle gespeicherte Zugangsdaten.",
-      "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon)."
+      "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon).",
+      "invalid_card_number": "Das ist keine gültige Kartennummer.",
+      "invalid_expiry": "Schreibe das Ablaufdatum als MM/JJ.",
+      "invalid_cvc": "Der Sicherheitscode hat 3 oder 4 Ziffern.",
+      "invalid_country": "Schreibe das Land mit zwei Buchstaben, etwa DE."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -1755,14 +1759,16 @@
       "login": "Logins",
       "api_key": "Schlüssel",
       "note": "Notizen",
-      "totp": "Codes"
+      "totp": "Codes",
+      "card": "Karten"
     },
     "kinds": {
       "login": "Login",
       "api_key": "API-Schlüssel",
       "note": "Sichere Notiz",
       "totp": "Einmalcode",
-      "managed": "Von einer Verbindung verwaltet"
+      "managed": "Von einer Verbindung verwaltet",
+      "card": "Zahlungskarte"
     },
     "badges": {
       "expired": "Abgelaufen",
@@ -1784,7 +1790,17 @@
       "code": "Code",
       "tags": "Schlagwörter",
       "expires": "Läuft ab am",
-      "rotate": "Erneuern bis"
+      "rotate": "Erneuern bis",
+      "number": "Kartennummer",
+      "expiry": "Ablaufdatum",
+      "cvc": "Sicherheitscode",
+      "holder": "Name auf der Karte",
+      "address_line1": "Rechnungsadresse",
+      "address_line2": "Adresszusatz",
+      "city": "Stadt",
+      "postal_code": "Postleitzahl",
+      "region": "Region oder Bundesland",
+      "country": "Land"
     },
     "editor": {
       "new": "Neuer Eintrag",
@@ -1796,7 +1812,10 @@
       "totpHelp": "Optional: der Einrichtungsschlüssel oder otpauth://-Link der Website.",
       "generate": "Starkes Passwort erzeugen",
       "dropCode": "Einmalcode entfernen",
-      "save": "Speichern"
+      "save": "Speichern",
+      "expiryPlaceholder": "MM/JJ",
+      "countryHelp": "Zwei Buchstaben, etwa DE oder US.",
+      "cardHelp": "Der Assistent sieht diese Karte nie: Er füllt damit einen Bezahlvorgang aus und bezahlt nur, wenn du zustimmst oder eine Kaufregel es erlaubt. Eine virtuelle Karte mit Ausgabelimit, die viele Banken anbieten, ist die sicherste Wahl."
     },
     "show": "Anzeigen",
     "hide": "Verbergen",
@@ -1861,7 +1880,7 @@
       "plainWarning": "Exportdateien anderer Manager enthalten deine Passwörter im Klartext. Lösche die Datei nach dem Import.",
       "reading": "Datei wird gelesen…",
       "found": "{count, plural, one {# Eintrag} other {# Einträge}} in diesem {format}-Export gefunden.",
-      "skipped": "{count, plural, one {# Eintrag wurde} other {# Einträge wurden}} ausgelassen (Karten, Identitäten oder leere Einträge).",
+      "skipped": "{count, plural, one {# Eintrag wurde} other {# Einträge wurden}} ausgelassen (Identitäten, leere Einträge oder Karten ohne gültige Nummer).",
       "previewTable": "Einträge in der Datei",
       "selectAll": "Alle auswählen",
       "name": "Name",
@@ -1946,6 +1965,61 @@
       "connected": "Passwortmanager verbunden.",
       "from": "aus {name}",
       "readOnly": "Dieser Eintrag stammt aus einem Passwortmanager: Ändere ihn dort."
+    },
+    "brands": {
+      "visa": "Visa",
+      "mastercard": "Mastercard",
+      "amex": "American Express",
+      "discover": "Discover",
+      "jcb": "JCB",
+      "diners": "Diners Club",
+      "unionpay": "UnionPay",
+      "maestro": "Maestro",
+      "card": "Karte"
+    },
+    "purchases": {
+      "open": "Käufe",
+      "rulesTitle": "Kaufregeln",
+      "rulesHelp": "Der Assistent fragt dich vor jeder Zahlung, außer bei denen, die eine Regel hier erlaubt: auf der Website eines Shops, bis zu einem Betrag, optional für ein Produkt, unter einem Monatslimit und bis zu einem Datum. Die Seite muss den gezahlten Betrag zeigen. Die Bestätigung deiner Bank (3-D Secure) bleibt immer bei dir.",
+      "virtualCard": "Nutze für die Käufe des Assistenten eine virtuelle Karte mit Ausgabelimit und so enge Regeln wie nötig.",
+      "noRules": "Keine Regel: Jede Zahlung wird erfragt.",
+      "ruleLine": "{merchant}: bis zu {amount} {currency}",
+      "product": "nur „{product}“",
+      "anyProduct": "jedes Produkt",
+      "cap": "{spent} von {cap} {currency} in diesem Monat",
+      "spent": "{spent} {currency} in diesem Monat",
+      "until": "bis {date}",
+      "expired": "Abgelaufen",
+      "delete": "Entfernen",
+      "deleteRule": "Regel für {merchant} entfernen",
+      "newRule": "Neue Regel",
+      "merchant": "Website des Shops",
+      "merchantHelp": "Ihre Adresse oder ihr Host; Subdomains sind eingeschlossen.",
+      "productLabel": "Produkt",
+      "productHelp": "Wörter, die die Bezahlseite zeigen muss. Leer lassen für jedes Produkt.",
+      "maxAmount": "Höchste Zahlung",
+      "currency": "Währung",
+      "monthlyCap": "Monatslimit",
+      "monthlyCapHelp": "Was diese Regel in einem Kalendermonat zahlen darf.",
+      "expires": "Bis",
+      "add": "Regel hinzufügen",
+      "historyTitle": "Käufe",
+      "historyHelp": "Jede Zahlung, die der Assistent versucht hat, mit dem, was sie erlaubt hat.",
+      "noPurchases": "Noch kein Kauf.",
+      "attemptLine": "{amount} {currency} bei {merchant}",
+      "byRule": "durch eine Regel erlaubt",
+      "byRemovedRule": "durch eine inzwischen entfernte Regel erlaubt",
+      "byYou": "bei dir angefragt",
+      "status": {
+        "asked": "Wartet auf dich",
+        "approved": "Genehmigt",
+        "submitted": "Bezahlt",
+        "bank_confirmation": "Bankbestätigung",
+        "failed": "Nicht bezahlt",
+        "denied": "Abgelehnt",
+        "expired": "Unbeantwortet",
+        "cancelled": "Abgebrochen"
+      }
     }
   },
   "password": {
