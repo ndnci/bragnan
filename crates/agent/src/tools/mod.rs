@@ -17,6 +17,7 @@ pub mod browser;
 pub mod builtin;
 pub mod code;
 pub mod credentials;
+pub mod files;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
@@ -367,6 +368,7 @@ impl Registry {
             .chain(tasks::all())
             .chain(automations::all())
             .chain(credentials::all())
+            .chain(files::all())
             .chain(skills::all())
             .chain(settings::all())
         {
@@ -440,6 +442,7 @@ mod tests {
                 + tasks::all().len()
                 + automations::all().len()
                 + credentials::all().len()
+                + files::all().len()
                 + skills::all().len()
                 + settings::all().len()
         );
