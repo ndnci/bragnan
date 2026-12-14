@@ -263,6 +263,34 @@
         "finished_at": { "type": "string", "format": "date-time" },
         "error": { "type": "string", "maxLength": 1000 }
       }
+    },
+    "ImportPlatform": {
+      "description": "Another agent a person moves from (ADR-0055).",
+      "enum": ["openclaw", "hermes", "claude_code", "chatgpt"]
+    },
+    "ImportLinkRequest": {
+      "description": "Asks for the instance's import page. Never an archive or any of its content: the person uploads the archive to the instance from their browser.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": { "$ref": "#/$defs/ImportPlatform" }
+      }
+    },
+    "ImportLink": {
+      "description": "Where the person imports from another agent: the instance's own import page, behind its sign-in.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance_id", "url"],
+      "properties": {
+        "instance_id": { "$ref": "#/$defs/InstanceId" },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^/?#]+/import$",
+          "maxLength": 2048
+        },
+        "platform": { "$ref": "#/$defs/ImportPlatform" }
+      }
     }
   }
 }
