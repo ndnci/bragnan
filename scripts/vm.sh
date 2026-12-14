@@ -256,6 +256,11 @@ cmd_dev() {
     step "Preparing the checkout in the VM (its own .env and secrets)"
     guest "scripts/setup.sh"
     guest "sed -i -e 's|^BRAGNAN_PUBLIC_URL=.*|BRAGNAN_PUBLIC_URL=http://localhost:$DEV_PORT|' .env"
+  else
+    # node_modules/ is not copied: the VM keeps its own, and a workspace package or dependency
+    # added since it was prepared is missing from it until pnpm installs again.
+    step "Installing the JS dependencies in the VM"
+    guest "pnpm install --frozen-lockfile"
   fi
   step "Development in the VM: http://localhost:$DEV_PORT (real models allowed); Ctrl-C stops"
   c_info "your edits here are copied into the VM every 2 seconds"
