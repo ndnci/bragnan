@@ -1,8 +1,8 @@
-# Screenshots of the README and the documentation, in English, light and dark
-# (scripts/screenshots.sh: a fresh demo instance with fictional data), and the recording of that
-# instance the static demo answers from (ADR-0047). Runs only when the web
-# application or the capture scripts change: on pull requests (previews in the PR description)
-# and after a merge to main (the README and documentation images). Also runs by hand.
+# Screenshots of the README and the documentation, and of every screen and tab of the menu, in
+# English, light and dark (scripts/screenshots.sh: a fresh demo instance with fictional data), and
+# the recording of that instance the static demo answers from (ADR-0047). Runs only when the web
+# application, its texts or the capture scripts change: on pull requests (previews in the PR
+# description) and after a merge to main (the README and documentation images). Also runs by hand.
 #
 # This workflow has no write access, so it is safe for pull requests from forks: it uploads the
 # images as an artifact and "Publish screenshots" (screenshots-publish.yml) stores them on the
@@ -13,6 +13,7 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      - "packages/i18n/messages/**"
       - "scripts/screenshots.sh"
       - "scripts/screenshots/**"
       - ".github/workflows/screenshots*.yml"
@@ -20,6 +21,7 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
+      - "packages/i18n/messages/**"
       - "scripts/screenshots.sh"
       - "scripts/screenshots/**"
       - ".github/workflows/screenshots*.yml"

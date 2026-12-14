@@ -106,6 +106,7 @@ export function Memories() {
         {search.data && <SearchResults hits={search.data.hits} onWhy={setWhy} />}
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl
+            data-views
             size="xs"
             value={view}
             onChange={(v) => setView(v as "all" | "review")}

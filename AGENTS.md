@@ -144,6 +144,11 @@ demo data and stored on the `screenshots` branch. Never commit generated screens
 branch and never push to the `screenshots` branch by hand; `scripts/screenshots.sh` may run
 locally to look at a change, its pictures stay out of Git.
 
+Pull requests also show every screen of the menus, every tab and every view in them, read from the
+page (`apps/web/screenshots/record.ts`). A control that switches between views of a screen gets
+`data-views`; a menu item the capture must never open (signing out) gets `data-tour="skip"`. A
+control that changes a setting gets neither: the capture must not change anything.
+
 ## Handoff procedure
 
 Before stopping: update `.agent/HANDOFF.md` (branch, last commit, work in progress, exact commands,

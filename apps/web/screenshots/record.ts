@@ -1,4 +1,4 @@
-import { expect, type APIRequestContext, type Page, type Response } from "@playwright/test";
+import { expect, type APIRequestContext, type Locator, type Page, type Response } from "@playwright/test";
 import { key } from "../../../packages/demo/src/api";
 import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/src/types";
 
@@ -52,22 +52,6 @@ export function listen(page: Page) {
   };
 }
 
-/** The menu's screens (menu.items in the English catalog). */
-const SCREENS = [
-  "Activity",
-  "Files",
-  "Memory",
-  "Vault",
-  "Tasks",
-  "Automations",
-  "Statistics",
-  "Apps",
-  "Health",
-  "Settings",
-  "Your account",
-  "Administration",
-];
-
 async function closeDialogs(page: Page) {
   for (let i = 0; i < 4 && (await page.getByRole("dialog").count()) > 0; i++)
     await page.keyboard.press("Escape");
@@ -101,43 +85,108 @@ async function leaveFirstVisit(page: Page) {
 /** Clicks that wait longer than this are skipped: the recording goes on without that view. */
 const CLICK = 5_000;
 
-/** Opens every screen of the menu and every tab in it, so their reads are recorded. */
-export async function visitEverything(page: Page) {
+/** The menus that open screens: the round menu, and the account menu in the header. */
+const MENUS = [/^(Open menu|Close menu)$/, /^Account menu for /];
+
+/** Opens a menu; false when this account does not have it. */
+async function openMenu(page: Page, menu: RegExp) {
+  const button = page.getByRole("button", { name: menu }).first();
+  if (!(await button.isVisible().catch(() => false))) return false;
+  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click({ timeout: CLICK });
+  await expect(page.getByRole("menuitem").first()).toBeVisible();
+  return true;
+}
+
+/**
+ * The screens the menus open, read from the menus themselves: a screen added to a menu is visited
+ * too. An item marked `data-tour="skip"` (signing out) is never clicked.
+ */
+async function menuScreens(page: Page): Promise<{ menu: RegExp; name: string }[]> {
+  const screens: { menu: RegExp; name: string }[] = [];
+  for (const menu of MENUS) {
+    if (!(await openMenu(page, menu))) continue;
+    const names = await page.getByRole("menuitem").evaluateAll((els) =>
+      els
+        .filter((el) => el.getAttribute("data-tour") !== "skip")
+        .map((el) => (el.getAttribute("aria-label") ?? (el as HTMLElement).innerText ?? "").trim())
+        .filter(Boolean),
+    );
+    for (const name of names) if (!screens.some((s) => s.name === name)) screens.push({ menu, name });
+    await closeDialogs(page);
+    await page.keyboard.press("Escape");
+  }
+  return screens;
+}
+
+/** Where a view is: the screen, then the tab open in it, then the view chosen in it, if any. */
+export type ViewPath = string[];
+
+/**
+ * The views of the part of a screen shown now: one per choice of a control marked `data-views`
+ * (a control that switches between views, as opposed to a setting the tour must not change).
+ */
+async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit) {
+  const control = dialog.locator("[data-views]").first();
+  if (!(await control.isVisible().catch(() => false))) return view(path, dialog);
+  const choices = control.locator("label");
+  for (let i = 0; i < (await choices.count()); i++) {
+    const choice = choices.nth(i);
+    const name = (await choice.innerText()).trim();
+    await choice.click({ timeout: CLICK });
+    await settle(page);
+    await view([...path, name], dialog);
+  }
+  // Back to the first view, as the screen opens.
+  await choices.first().click({ timeout: CLICK });
+}
+
+type Visit = (path: ViewPath, dialog: Locator) => Promise<void>;
+
+/**
+ * Opens every screen of the menus and every tab in it, calling `view` on each view: a screen
+ * without tabs once, a screen with tabs once per tab, and once per choice of a view switch. All
+ * of it is read from the page, so a new screen, tab or view is visited without changing this
+ * file. A view that does not open is reported and skipped.
+ */
+export async function tour(page: Page, view: Visit) {
   await page.goto("/");
   await settle(page);
   await leaveFirstVisit(page);
-  const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
-  await expect(orb).toBeVisible();
-  for (const name of SCREENS) {
+  for (const { menu, name: screen } of await menuScreens(page)) {
     try {
-      if ((await orb.getAttribute("aria-expanded")) !== "true") await orb.click({ timeout: CLICK });
-      const item = page.getByRole("menuitem", { name: new RegExp(`^${name}`) }).first();
-      // Administration is shown to administrators only.
-      if (!(await item.isVisible())) {
-        await closeDialogs(page);
-        continue;
-      }
-      await item.click({ timeout: CLICK });
+      await openMenu(page, menu);
+      await page.getByRole("menuitem", { name: screen, exact: true }).first().click({ timeout: CLICK });
       const dialog = page.getByRole("dialog").last();
       await expect(dialog).toBeVisible();
       await settle(page);
-      // Every tab, and the first runs of Activity (their details).
       const tabs = dialog.getByRole("tab");
-      for (let i = 0; i < (await tabs.count()); i++) {
-        await tabs.nth(i).click({ timeout: CLICK });
+      const count = await tabs.count();
+      if (count === 0) await eachView(page, dialog, [screen], view);
+      for (let i = 0; i < count; i++) {
+        const tab = tabs.nth(i);
+        const name = ((await tab.getAttribute("aria-label")) ?? (await tab.innerText())).trim();
+        await tab.click({ timeout: CLICK });
         await settle(page);
-      }
-      const runs = dialog.getByRole("list", { name: "Runs" }).getByRole("button");
-      for (let i = 0; i < Math.min(await runs.count(), 6); i++) {
-        await runs.nth(i).click({ timeout: CLICK });
-        await settle(page);
+        await eachView(page, dialog, [screen, name], view);
       }
     } catch (e) {
-      // One screen that does not open leaves it out of the demo, not the whole recording.
-      console.warn(`recording ${name}: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
+      console.warn(`${screen}: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
     }
     await closeDialogs(page);
   }
+}
+
+/** Opens every screen of the menu and every tab in it, so their reads are recorded. */
+export async function visitEverything(page: Page) {
+  await tour(page, async ([screen], dialog) => {
+    if (screen !== "Activity") return;
+    // The first runs of Activity: their details are read too.
+    const runs = dialog.getByRole("list", { name: "Runs" }).getByRole("button");
+    for (let i = 0; i < Math.min(await runs.count(), 6); i++) {
+      await runs.nth(i).click({ timeout: CLICK });
+      await settle(page);
+    }
+  });
 }
 
 /** Runs `requests` and records, for each, the run's creation and its whole event stream. */

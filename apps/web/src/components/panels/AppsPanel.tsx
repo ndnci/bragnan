@@ -39,6 +39,7 @@ export default function AppsPanel() {
   return (
     <div className="flex flex-col gap-4">
       <SegmentedControl
+        data-views
         value={view}
         onChange={(v) => setView(v as View)}
         data={[

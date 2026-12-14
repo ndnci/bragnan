@@ -111,6 +111,7 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
   return (
     <Card id="agent-import" title={t("title")} intro={t("intro")}>
       <SegmentedControl
+        data-views
         className="self-start"
         value={method}
         onChange={(v) => setMethod(v === "ssh" ? "ssh" : "archive")}

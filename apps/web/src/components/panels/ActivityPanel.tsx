@@ -168,6 +168,7 @@ function RunDetail({ id }: { id: string }) {
       <Plan graph={g} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SegmentedControl
+          data-views
           size="xs"
           value={view}
           onChange={(v) => setView(v as "map" | "timeline")}

@@ -71,6 +71,7 @@ export default function TasksPanel() {
           onChange={(e) => setQ(e.currentTarget.value)}
         />
         <SegmentedControl
+          data-views
           size="xs"
           value={view}
           onChange={(v) => setView(v as View)}
