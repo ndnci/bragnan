@@ -278,3 +278,113 @@ async fn an_export_is_previewed_imported_and_kept_private() {
     let (status, _, _) = call(&i.app, upload(&i.ada, z.finish().unwrap().into_inner())).await;
     assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
 }
+
+/// Imports over SSH (ADR-0057): the key and the line come back, the key is the person's own, a
+/// server on a private network is refused unless listed, and cancelling deletes the key. The
+/// fetch itself is tested against a real SSH server in `bragnan-agent` (`tests/import_ssh.rs`).
+#[tokio::test]
+async fn an_import_over_ssh_gives_a_restricted_key_and_stays_private() {
+    let i = instance().await;
+    let (status, _, body) = call(
+        &i.app,
+        req(
+            "POST",
+            "/api/v1/imports/remote",
+            &i.ada,
+            json!({ "host": "127.0.0.1", "port": 1, "user": "ada", "folder": "claude_code" }),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED, "{body}");
+    let r: Value = serde_json::from_str(&body).unwrap();
+    let id = r["id"].as_str().unwrap().to_owned();
+    assert_eq!(r["path"], "~/.claude");
+    assert_eq!(r["command"], "tar -czf - '.claude'");
+    assert!(r["public_key"].as_str().unwrap().starts_with("ssh-ed25519 "));
+    assert!(
+        r["authorized_key"]
+            .as_str()
+            .unwrap()
+            .starts_with("restrict,expiry-time=\"")
+    );
+    assert!(
+        !body.contains("PRIVATE KEY"),
+        "the private key never leaves the instance"
+    );
+
+    let (_, _, list) = call(&i.app, get("/api/v1/imports/remote", &i.ada)).await;
+    assert_eq!(
+        serde_json::from_str::<Value>(&list)
+            .unwrap()
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    let (_, _, list) = call(&i.app, get("/api/v1/imports/remote", &i.bob)).await;
+    assert_eq!(list, "[]");
+    let (status, _, _) = call(
+        &i.app,
+        req(
+            "DELETE",
+            &format!("/api/v1/imports/remote/{id}"),
+            &i.bob,
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    // 127.0.0.1 is not listed in BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS.
+    let (status, _, body) = call(
+        &i.app,
+        req(
+            "POST",
+            &format!("/api/v1/imports/remote/{id}/host-key"),
+            &i.ada,
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+    assert!(body.contains("not_allowed"), "{body}");
+
+    let (status, _, body) = call(
+        &i.app,
+        req(
+            "POST",
+            "/api/v1/imports/remote",
+            &i.ada,
+            json!({ "host": "old.example.com", "user": "ada", "folder": "path", "path": "~/a/../../etc" }),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+
+    let (status, _, body) = call(
+        &i.app,
+        req(
+            "DELETE",
+            &format!("/api/v1/imports/remote/{id}"),
+            &i.ada,
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(
+        serde_json::from_str::<Value>(&body).unwrap()["status"],
+        "cancelled"
+    );
+    let (status, _, _) = call(
+        &i.app,
+        req(
+            "POST",
+            &format!("/api/v1/imports/remote/{id}/fetch"),
+            &i.ada,
+            json!({ "host_key": "SHA256:x" }),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "a cancelled import has no key left");
+}

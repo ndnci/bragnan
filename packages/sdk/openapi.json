@@ -5650,6 +5650,259 @@
         }
       }
     },
+    "/api/v1/imports/remote": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The caller's imports over SSH still waiting for their folder (keys expire after a day).",
+        "operationId": "listAgentImportRemotes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentImportRemote"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Starts an import over SSH (ADR-0057): makes a key pair for it alone and returns the line to\nadd to `authorized_keys` on the old server. Nothing is contacted yet; no password is asked.",
+        "operationId": "createAgentImportRemote",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAgentImportRemote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportRemote"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}": {
+      "delete": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Stops waiting for the folder and deletes the import's key.",
+        "operationId": "cancelAgentImportRemote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportRemote"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}/fetch": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Fetches the folder over SSH from the server with the confirmed host key, deletes the import's\nkey and returns the preview, as for an uploaded archive.",
+        "operationId": "fetchAgentImportRemote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchAgentImportRemote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}/host-key": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Connects to the old server and returns its host key fingerprint, for the person to compare\nwith the server's own (`ssh-keygen -lf`). Nothing else is sent.",
+        "operationId": "getAgentImportHostKey",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportHostKey"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/imports/{id}": {
       "get": {
         "tags": [
@@ -16201,6 +16454,34 @@
           }
         }
       },
+      "AgentImportFolder": {
+        "type": "string",
+        "description": "The folder read on the old server.",
+        "enum": [
+          "openclaw",
+          "hermes",
+          "claude_code",
+          "path"
+        ]
+      },
+      "AgentImportHostKey": {
+        "type": "object",
+        "description": "The key the server presents, for the person to compare with the old server's.",
+        "required": [
+          "algorithm",
+          "fingerprint"
+        ],
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "description": "`ssh-ed25519`, `ecdsa-sha2-nistp256`, …"
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "OpenSSH SHA-256 fingerprint (`SHA256:…`), as `ssh-keygen -lf` prints it."
+          }
+        }
+      },
       "AgentImportLearned": {
         "type": "object",
         "description": "One thing the reading learned.",
@@ -16352,6 +16633,94 @@
           "output_per_mtok": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "AgentImportRemote": {
+        "type": "object",
+        "description": "An import over SSH waiting for its folder, or what became of it.",
+        "required": [
+          "id",
+          "host",
+          "port",
+          "user",
+          "folder",
+          "path",
+          "public_key",
+          "authorized_key",
+          "command",
+          "status",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "authorized_key": {
+            "type": "string",
+            "description": "The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command."
+          },
+          "command": {
+            "type": "string",
+            "description": "The only command the key can run."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last attempt failed (a code the web app translates)."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "folder": {
+            "$ref": "#/components/schemas/AgentImportFolder"
+          },
+          "host": {
+            "type": "string"
+          },
+          "host_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The host key fingerprint the person confirmed."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "import_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The import made from the fetched folder."
+          },
+          "path": {
+            "type": "string",
+            "description": "The folder read, as shown to the person (`~/.openclaw`)."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "public_key": {
+            "type": "string",
+            "description": "The public key to allow on the old server (OpenSSH format)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `fetched`, `failed`, `cancelled` or `expired`."
+          },
+          "user": {
+            "type": "string"
           }
         }
       },
@@ -20275,6 +20644,18 @@
           }
         }
       },
+      "FetchAgentImportRemote": {
+        "type": "object",
+        "required": [
+          "host_key"
+        ],
+        "properties": {
+          "host_key": {
+            "type": "string",
+            "description": "The host key fingerprint the person confirmed (`SHA256:…`)."
+          }
+        }
+      },
       "FileEntry": {
         "type": "object",
         "required": [
@@ -23001,6 +23382,39 @@
               "$ref": "#/components/schemas/RouteDto"
             },
             "description": "The user's and their workspaces' ordered models per profile."
+          }
+        }
+      },
+      "NewAgentImportRemote": {
+        "type": "object",
+        "description": "Where to read from.",
+        "required": [
+          "host",
+          "user",
+          "folder"
+        ],
+        "properties": {
+          "folder": {
+            "$ref": "#/components/schemas/AgentImportFolder"
+          },
+          "host": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "With `folder: path`: the folder, absolute or from the home directory (`~/…`)."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "user": {
+            "type": "string",
+            "description": "The account on the old server."
           }
         }
       },
@@ -28960,7 +29374,7 @@
     },
     {
       "name": "imports",
-      "description": "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, previewed, then imported with the secrets ticked one by one"
+      "description": "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, uploaded or fetched by the instance over SSH, previewed, then imported with the secrets ticked one by one"
     },
     {
       "name": "chats",

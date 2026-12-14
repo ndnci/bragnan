@@ -652,6 +652,16 @@ pub fn router(state: AppState) -> Router {
             get(routes::imports::get).delete(routes::imports::cancel),
         )
         .route("/imports/{id}/run", post(routes::imports::run))
+        .route(
+            "/imports/remote",
+            get(routes::imports::list_remotes).post(routes::imports::create_remote),
+        )
+        .route("/imports/remote/{id}", delete(routes::imports::cancel_remote))
+        .route(
+            "/imports/remote/{id}/host-key",
+            post(routes::imports::remote_host_key),
+        )
+        .route("/imports/remote/{id}/fetch", post(routes::imports::fetch_remote))
         .route("/imports/{id}/digest/pause", post(routes::imports::pause_digest))
         .route(
             "/imports/{id}/digest/resume",

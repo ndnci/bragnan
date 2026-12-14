@@ -1,6 +1,8 @@
 //! Imports from other agents (ADR-0055): upload an archive of OpenClaw, Hermes Agent, Claude Code
 //! or a ChatGPT export, read the preview, then import it with the secrets ticked one by one and
 //! what Bragnan should read of it (ADR-0056); the reading can be paused, resumed and cancelled.
+//! The instance can also fetch the folder itself over SSH with a key made for the import
+//! (ADR-0057).
 
 use axum::{
     Json,
@@ -8,7 +10,9 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
+use bragnan_agent::imports::remote::{self, HostKey, NewRemote, Remote};
 use bragnan_agent::imports::{self, AgentImport, Choice, Imports, digest};
+use bragnan_core::error::{Error, ErrorKind};
 use bragnan_files::Limits;
 use serde::Deserialize;
 use utoipa::{IntoParams, ToSchema};
@@ -178,4 +182,108 @@ pub async fn cancel_digest(
 ) -> ApiResult<Json<AgentImport>> {
     digest::cancel(&state.db, ctx.scope(), id).await?;
     current(&state, &ctx, id).await
+}
+
+fn remote_settings(state: &AppState) -> remote::Settings {
+    remote::Settings {
+        private_hosts: state.cfg.import_ssh_private_hosts.clone(),
+        max_bytes: state.cfg.files.max_upload_bytes,
+    }
+}
+
+/// Each attempt reaches another server: limited like sign-in attempts.
+fn limit(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error> {
+    if !state.auth_limiter.check(&format!("import-ssh|{}", ctx.user_id)) {
+        return Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ));
+    }
+    Ok(())
+}
+
+/// Starts an import over SSH (ADR-0057): makes a key pair for it alone and returns the line to
+/// add to `authorized_keys` on the old server. Nothing is contacted yet; no password is asked.
+#[utoipa::path(post, operation_id = "createAgentImportRemote", path = "/api/v1/imports/remote", tag = "imports",
+    request_body = NewRemote,
+    responses((status = 201, body = Remote), (status = 422, body = Problem)))]
+pub async fn create_remote(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<NewRemote>,
+) -> ApiResult<(StatusCode, Json<Remote>)> {
+    let out = remote::create(&state.db, &state.envelope, ctx.scope(), &req).await?;
+    Ok((StatusCode::CREATED, Json(out)))
+}
+
+/// The caller's imports over SSH still waiting for their folder (keys expire after a day).
+#[utoipa::path(get, operation_id = "listAgentImportRemotes", path = "/api/v1/imports/remote", tag = "imports",
+    responses((status = 200, body = Vec<Remote>)))]
+pub async fn list_remotes(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<Remote>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let out = remote::list(&mut tx).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(out))
+}
+
+/// Connects to the old server and returns its host key fingerprint, for the person to compare
+/// with the server's own (`ssh-keygen -lf`). Nothing else is sent.
+#[utoipa::path(post, operation_id = "getAgentImportHostKey", path = "/api/v1/imports/remote/{id}/host-key", tag = "imports",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = HostKey), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn remote_host_key(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<HostKey>> {
+    limit(&state, &ctx)?;
+    Ok(Json(
+        remote::host_key(&state.db, &remote_settings(&state), ctx.scope(), id).await?,
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = FetchAgentImportRemote)]
+pub struct FetchRequest {
+    /// The host key fingerprint the person confirmed (`SHA256:…`).
+    pub host_key: String,
+}
+
+/// Fetches the folder over SSH from the server with the confirmed host key, deletes the import's
+/// key and returns the preview, as for an uploaded archive.
+#[utoipa::path(post, operation_id = "fetchAgentImportRemote", path = "/api/v1/imports/remote/{id}/fetch", tag = "imports",
+    params(("id" = Uuid, Path)), request_body = FetchRequest,
+    responses((status = 201, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 413, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn fetch_remote(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<FetchRequest>,
+) -> ApiResult<(StatusCode, Json<AgentImport>)> {
+    limit(&state, &ctx)?;
+    let out = remote::fetch(
+        &imports_of(&state),
+        &remote_settings(&state),
+        ctx.scope(),
+        id,
+        &req.host_key,
+    )
+    .await?;
+    Ok((StatusCode::CREATED, Json(out)))
+}
+
+/// Stops waiting for the folder and deletes the import's key.
+#[utoipa::path(delete, operation_id = "cancelAgentImportRemote", path = "/api/v1/imports/remote/{id}", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 200, body = Remote), (status = 404, body = Problem)))]
+pub async fn cancel_remote(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Remote>> {
+    Ok(Json(remote::cancel(&state.db, ctx.scope(), id).await?))
 }

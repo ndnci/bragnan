@@ -1783,6 +1783,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/remote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's imports over SSH still waiting for their folder (keys expire after a day). */
+        get: operations["listAgentImportRemotes"];
+        put?: never;
+        /**
+         * Starts an import over SSH (ADR-0057): makes a key pair for it alone and returns the line to
+         *     add to `authorized_keys` on the old server. Nothing is contacted yet; no password is asked.
+         */
+        post: operations["createAgentImportRemote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops waiting for the folder and deletes the import's key. */
+        delete: operations["cancelAgentImportRemote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}/fetch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fetches the folder over SSH from the server with the confirmed host key, deletes the import's
+         *     key and returns the preview, as for an uploaded archive.
+         */
+        post: operations["fetchAgentImportRemote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}/host-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connects to the old server and returns its host key fingerprint, for the person to compare
+         *     with the server's own (`ssh-keygen -lf`). Nothing else is sent.
+         */
+        post: operations["getAgentImportHostKey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{id}": {
         parameters: {
             query?: never;
@@ -4996,6 +5074,18 @@ export interface components {
             bytes: number;
             path: string;
         };
+        /**
+         * @description The folder read on the old server.
+         * @enum {string}
+         */
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "path";
+        /** @description The key the server presents, for the person to compare with the old server's. */
+        AgentImportHostKey: {
+            /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
+            algorithm: string;
+            /** @description OpenSSH SHA-256 fingerprint (`SHA256:…`), as `ssh-keygen -lf` prints it. */
+            fingerprint: string;
+        };
         /** @description One thing the reading learned. */
         AgentImportLearned: {
             content: string;
@@ -5042,6 +5132,39 @@ export interface components {
             model: string;
             /** Format: int64 */
             output_per_mtok: number;
+        };
+        /** @description An import over SSH waiting for its folder, or what became of it. */
+        AgentImportRemote: {
+            /** @description The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command. */
+            authorized_key: string;
+            /** @description The only command the key can run. */
+            command: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why the last attempt failed (a code the web app translates). */
+            error?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            folder: components["schemas"]["AgentImportFolder"];
+            host: string;
+            /** @description The host key fingerprint the person confirmed. */
+            host_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The import made from the fetched folder.
+             */
+            import_id?: string | null;
+            /** @description The folder read, as shown to the person (`~/.openclaw`). */
+            path: string;
+            /** Format: int32 */
+            port: number;
+            /** @description The public key to allow on the old server (OpenSSH format). */
+            public_key: string;
+            /** @description `waiting`, `fetched`, `failed`, `cancelled` or `expired`. */
+            status: string;
+            user: string;
         };
         /** @description What an import did. Names, paths and counts only. */
         AgentImportReport: {
@@ -6272,6 +6395,10 @@ export interface components {
         FavoriteRequest: {
             favorite: boolean;
         };
+        FetchAgentImportRemote: {
+            /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
+            host_key: string;
+        };
         FileEntry: {
             can_edit: boolean;
             /** Format: date-time */
@@ -7116,6 +7243,17 @@ export interface components {
             profile?: string | null;
             /** @description The user's and their workspaces' ordered models per profile. */
             routes: components["schemas"]["RouteDto"][];
+        };
+        /** @description Where to read from. */
+        NewAgentImportRemote: {
+            folder: components["schemas"]["AgentImportFolder"];
+            host: string;
+            /** @description With `folder: path`: the folder, absolute or from the home directory (`~/…`). */
+            path?: string | null;
+            /** Format: int32 */
+            port?: number;
+            /** @description The account on the old server. */
+            user: string;
         };
         /** @description A saved login the automation may use without asking, on one site (ADR-0043). */
         NewAutomationSignIn: {
@@ -13242,6 +13380,203 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAgentImportRemotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"][];
+                };
+            };
+        };
+    };
+    createAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    fetchAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FetchAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAgentImportHostKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportHostKey"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
