@@ -150,6 +150,9 @@ impl From<Message> for MessageDto {
 pub struct ConversationDto {
     pub id: Uuid,
     pub title: Option<String>,
+    /// The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
+    /// imported conversation is read only.
+    pub imported_from: Option<String>,
     #[schema(format = DateTime)]
     pub created_at: String,
     #[schema(format = DateTime)]
@@ -161,6 +164,7 @@ impl From<Conversation> for ConversationDto {
         ConversationDto {
             id: c.id,
             title: c.title,
+            imported_from: c.imported_from,
             created_at: rfc3339(c.created_at),
             updated_at: rfc3339(c.updated_at),
         }

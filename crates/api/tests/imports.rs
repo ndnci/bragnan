@@ -1,0 +1,246 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Imports from other agents over HTTP (ADR-0055): a ChatGPT export is uploaded, previewed,
+//! private to its person, imported, and its conversations listed as imported and read only.
+
+use std::io::Write;
+use std::sync::Arc;
+
+use axum::{Router, body::Body};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::testing::fresh_db;
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use http::{HeaderMap, Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+const PASSWORD: &str = "correct horse battery staple";
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, String) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let status = res.status();
+    let headers = res.headers().clone();
+    let bytes = res.into_body().collect().await.expect("body").to_bytes();
+    (status, headers, String::from_utf8_lossy(&bytes).into_owned())
+}
+
+fn cookies(headers: &HeaderMap) -> (String, String) {
+    let get = |name: &str| {
+        headers
+            .get_all(header::SET_COOKIE)
+            .iter()
+            .find_map(|v| {
+                let pair = v.to_str().ok()?.split(';').next()?;
+                pair.strip_prefix(&format!("{name}="))
+                    .filter(|v| !v.is_empty())
+                    .map(str::to_owned)
+            })
+            .unwrap()
+    };
+    (get("bragnan_session"), get("bragnan_csrf"))
+}
+
+fn req(method: &str, uri: &str, who: &(String, String), body: Value) -> Request<Body> {
+    Request::builder()
+        .method(method)
+        .uri(uri)
+        .header(header::CONTENT_TYPE, "application/json")
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", who.0, who.1),
+        )
+        .header("x-csrf-token", &who.1)
+        .body(if body.is_null() {
+            Body::empty()
+        } else {
+            Body::from(body.to_string())
+        })
+        .unwrap()
+}
+
+fn public(uri: &str, body: Value) -> Request<Body> {
+    Request::post(uri)
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(body.to_string()))
+        .unwrap()
+}
+
+fn get(uri: &str, who: &(String, String)) -> Request<Body> {
+    req("GET", uri, who, Value::Null)
+}
+
+struct Instance {
+    db: bragnan_db::Db,
+    app: Router,
+    ada: (String, String),
+    bob: (String, String),
+}
+
+async fn instance() -> Instance {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-imports-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&storage).unwrap();
+    let storage_s = storage.to_string_lossy().into_owned();
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage_s.clone()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let (_, h, _) = call(
+        &app,
+        public(
+            "/api/v1/setup/bootstrap",
+            json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    let ada = cookies(&h);
+    let (_, _, inv) = call(
+        &app,
+        req(
+            "POST",
+            "/api/v1/invitations",
+            &ada,
+            json!({ "email": "bob@example.test" }),
+        ),
+    )
+    .await;
+    let inv: Value = serde_json::from_str(&inv).unwrap();
+    let token = inv["link"]
+        .as_str()
+        .unwrap()
+        .split("token=")
+        .nth(1)
+        .unwrap()
+        .to_owned();
+    let (_, h, _) = call(
+        &app,
+        public(
+            "/api/v1/invitations/accept",
+            json!({ "token": token, "display_name": "Bob", "password": "another long passphrase",
+                    "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    let bob = cookies(&h);
+    Instance { db, app, ada, bob }
+}
+
+fn upload(who: &(String, String), bytes: Vec<u8>) -> Request<Body> {
+    Request::post("/api/v1/imports?name=chatgpt-export.zip")
+        .header(header::CONTENT_TYPE, "application/octet-stream")
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", who.0, who.1),
+        )
+        .header("x-csrf-token", &who.1)
+        .body(Body::from(bytes))
+        .unwrap()
+}
+
+/// The ChatGPT export of the agent crate's fixtures, zipped.
+fn chatgpt_export() -> Vec<u8> {
+    let dir =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../agent/tests/fixtures/imports/chatgpt");
+    let mut names: Vec<_> = std::fs::read_dir(&dir)
+        .unwrap()
+        .flatten()
+        .map(|e| e.path())
+        .collect();
+    names.sort();
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for p in names {
+        z.start_file(
+            p.file_name().unwrap().to_string_lossy(),
+            zip::write::SimpleFileOptions::default(),
+        )
+        .unwrap();
+        z.write_all(&std::fs::read(&p).unwrap()).unwrap();
+    }
+    z.finish().unwrap().into_inner()
+}
+
+#[tokio::test]
+async fn an_export_is_previewed_imported_and_kept_private() {
+    let i = instance().await;
+    let (status, _, body) = call(&i.app, upload(&i.ada, chatgpt_export())).await;
+    assert_eq!(status, StatusCode::CREATED, "{body}");
+    let preview: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(preview["platform"], "chatgpt");
+    assert_eq!(preview["status"], "previewed");
+    assert_eq!(preview["file_name"], "chatgpt-export.zip");
+    assert_eq!(preview["preview"]["conversations"][0]["conversations"], 2);
+    assert_eq!(preview["preview"]["files_total"], 4);
+    let id = preview["id"].as_str().unwrap().to_owned();
+
+    // Bob sees neither the import nor can run it.
+    let (status, _, _) = call(&i.app, get(&format!("/api/v1/imports/{id}"), &i.bob)).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (_, _, list) = call(&i.app, get("/api/v1/imports", &i.bob)).await;
+    assert_eq!(list, "[]");
+    let (status, _, _) = call(
+        &i.app,
+        req("POST", &format!("/api/v1/imports/{id}/run"), &i.bob, json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    let (status, _, body) = call(
+        &i.app,
+        req(
+            "POST",
+            &format!("/api/v1/imports/{id}/run"),
+            &i.ada,
+            json!({ "secrets": [] }),
+        ),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let done: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(done["status"], "done");
+    assert_eq!(done["report"]["conversations"], 2);
+    assert_eq!(done["report"]["files_copied"], 4);
+    let stored: (String, bool) =
+        bragnan_db::sqlx::query_as("SELECT status, finished_at IS NOT NULL FROM agent_imports")
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(stored, ("done".to_owned(), true));
+
+    let (_, _, convs) = call(&i.app, get("/api/v1/conversations", &i.ada)).await;
+    let convs: Value = serde_json::from_str(&convs).unwrap();
+    let imported: Vec<&Value> = convs
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| c["imported_from"] == "chatgpt")
+        .collect();
+    assert_eq!(imported.len(), 2);
+    let (status, _, _) = call(
+        &i.app,
+        req("POST", &format!("/api/v1/imports/{id}/run"), &i.ada, json!({})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "an import runs once");
+
+    // Something that is not from another agent is refused.
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    z.start_file("todo.txt", zip::write::SimpleFileOptions::default())
+        .unwrap();
+    z.write_all(b"milk").unwrap();
+    let (status, _, _) = call(&i.app, upload(&i.ada, z.finish().unwrap().into_inner())).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+}

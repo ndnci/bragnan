@@ -5562,6 +5562,230 @@
         }
       }
     },
+    "/api/v1/imports": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The caller's imports, newest first (previews older than a day are cancelled).",
+        "operationId": "listAgentImports",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentImport"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and\nreturns its preview. Nothing is imported yet; the archive is unpacked and deleted.",
+        "operationId": "createAgentImport",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The archive's file name, kept to name the import.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "operationId": "getAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Cancels a preview and deletes its files.",
+        "operationId": "cancelAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/run": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Imports a previewed archive, then deletes its files.",
+        "operationId": "runAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAgentImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/invitations": {
       "get": {
         "tags": [
@@ -15434,6 +15658,485 @@
           }
         }
       },
+      "AgentImport": {
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "status",
+          "preview",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "file_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/AgentImportPreview"
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+          }
+        }
+      },
+      "AgentImportChoice": {
+        "type": "object",
+        "description": "A secret the person ticked: into the vault, or into a model provider when it is a key of\none Bragnan supports.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "as_provider": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportConversations": {
+        "type": "object",
+        "required": [
+          "path",
+          "conversations",
+          "messages"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportDoc": {
+        "type": "object",
+        "required": [
+          "path",
+          "layer",
+          "instructions",
+          "items",
+          "withheld"
+        ],
+        "properties": {
+          "instructions": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "layer": {
+            "type": "string",
+            "description": "The memory layer its items go to."
+          },
+          "path": {
+            "type": "string"
+          },
+          "withheld": {
+            "type": "integer",
+            "description": "Items left out because they look like a secret.",
+            "minimum": 0
+          }
+        }
+      },
+      "AgentImportFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportNote": {
+        "type": "object",
+        "description": "A file (or part of one) that is not imported, and why.",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,\n`derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, …."
+          }
+        }
+      },
+      "AgentImportPreview": {
+        "type": "object",
+        "required": [
+          "platform",
+          "instructions",
+          "memory",
+          "skills",
+          "conversations",
+          "secrets",
+          "logins",
+          "files",
+          "files_total",
+          "files_bytes",
+          "not_imported"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportConversations"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportFile"
+            },
+            "description": "Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed)."
+          },
+          "files_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "files_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportDoc"
+            }
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            },
+            "description": "Subscription logins and login state: never imported."
+          },
+          "memory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportDoc"
+            }
+          },
+          "not_imported": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSecret"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSkill"
+            }
+          }
+        }
+      },
+      "AgentImportReport": {
+        "type": "object",
+        "description": "What an import did. Names, paths and counts only.",
+        "required": [
+          "instructions",
+          "memory_items",
+          "memory_sources",
+          "memory_duplicates",
+          "memory_skipped",
+          "skills",
+          "conversations",
+          "conversation_duplicates",
+          "messages",
+          "secrets",
+          "files_copied",
+          "files_bytes",
+          "logins",
+          "not_imported"
+        ],
+        "properties": {
+          "conversation_duplicates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "conversations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the import stopped, when it failed."
+          },
+          "files_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "files_copied": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "`Imports/<platform>` in Files."
+          },
+          "instructions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "memory_duplicates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "memory_items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "memory_skipped": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "memory_sources": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_imported": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSecretResult"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSkillResult"
+            }
+          }
+        }
+      },
+      "AgentImportSecret": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "source",
+          "kind",
+          "masked"
+        ],
+        "properties": {
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A chat bot token (`telegram`, `discord`, `slack`)."
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SecretKind"
+          },
+          "masked": {
+            "type": "string",
+            "description": "`••••` and the last four characters."
+          },
+          "name": {
+            "type": "string",
+            "description": "The setting's name (`OPENROUTER_API_KEY`, `channels.telegram.botToken`)."
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A model provider this key can become."
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportSecretResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "outcome"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A model provider could not be made from it (it went to the vault instead)."
+          },
+          "id": {
+            "type": "string"
+          },
+          "item_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`vault`, `provider`, `not_chosen` or `failed`."
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AgentImportSkill": {
+        "type": "object",
+        "required": [
+          "path",
+          "files"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it cannot be imported as a skill (its files go to Files)."
+          },
+          "files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportSkillResult": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "skill_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
       "ApiToken": {
         "type": "object",
         "required": [
@@ -17954,6 +18657,13 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "imported_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an\nimported conversation is read only."
           },
           "title": {
             "type": [
@@ -22874,6 +23584,15 @@
           }
         }
       },
+      "Platform": {
+        "type": "string",
+        "enum": [
+          "openclaw",
+          "hermes",
+          "claude_code",
+          "chatgpt"
+        ]
+      },
       "PriceDto": {
         "type": "object",
         "required": [
@@ -24331,6 +25050,18 @@
           }
         }
       },
+      "RunAgentImport": {
+        "type": "object",
+        "properties": {
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportChoice"
+            },
+            "description": "The secrets to import, by their id in the preview; the others are left out."
+          }
+        }
+      },
       "RunDto": {
         "type": "object",
         "required": [
@@ -24784,6 +25515,14 @@
             "description": "Or one of the recovery codes (each works once)."
           }
         }
+      },
+      "SecretKind": {
+        "type": "string",
+        "enum": [
+          "api_key",
+          "login",
+          "note"
+        ]
       },
       "SessionDto": {
         "type": "object",
@@ -27752,6 +28491,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "imports",
+      "description": "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, previewed, then imported with the secrets ticked one by one"
     },
     {
       "name": "chats",

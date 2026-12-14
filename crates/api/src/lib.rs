@@ -640,6 +640,28 @@ pub fn router(state: AppState) -> Router {
         ));
     let api = api.merge(uploads);
 
+    // Imports from other agents (ADR-0055): archives are streamed like file uploads, and a run
+    // copies many files, so both may take long.
+    let agent_imports = Router::new()
+        .route(
+            "/imports",
+            get(routes::imports::list).post(routes::imports::create),
+        )
+        .route(
+            "/imports/{id}",
+            get(routes::imports::get).delete(routes::imports::cancel),
+        )
+        .route("/imports/{id}/run", post(routes::imports::run))
+        .layer(axum::extract::DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(
+            usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(3600),
+        ));
+    let api = api.merge(agent_imports);
+
     // What the browser extension shares: text and a screenshot as base64 JSON.
     let clips = Router::new()
         .route("/clips", post(routes::clips::create))
