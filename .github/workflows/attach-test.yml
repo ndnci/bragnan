@@ -27,11 +27,10 @@ jobs:
           cp apps/extension/public/icon/128.png "$RUNNER_TEMP/icon.png"
           cp apps/extension/public/icon/96.png "$RUNNER_TEMP/icon96.png"
           cd "$RUNNER_TEMP"
-          printf 'Attach test (bot comment): ![icon](./icon.png)\n' > comment.md
-          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body-file comment.md --attach ./icon.png
-          echo "comment exit status: $?"
+          cp ./icon.png ./unused.png
+          cp apps/extension/public/icon/48.png "$RUNNER_TEMP/icon48.png"
           gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body --jq .body > body.md
-          printf '\n\n| Screen | After |\n|---|---|\n| icon | <img src="./icon96.png" width="96"> |\n' >> body.md
-          gh pr edit "$PR" -R "$GITHUB_REPOSITORY" --body-file body.md --attach ./icon96.png
+          printf '\n\n| Screen | After |\n|---|---|\n| icon | <a href="./icon96.png"><img src="./icon96.png" width="96"></a> |\n| markdown | ![icon48](./icon48.png) |\n' >> body.md
+          gh pr edit "$PR" -R "$GITHUB_REPOSITORY" --body-file body.md --attach ./icon96.png --attach ./icon48.png
           echo "edit exit status: $?"
-          gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body --jq .body | tail -n 3
+          gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body --jq .body | tail -n 6
