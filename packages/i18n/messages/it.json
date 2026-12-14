@@ -2530,8 +2530,8 @@
   },
   "skills": {
     "title": "Le tue skill",
-    "intro": "Procedure che Bragnan segue quando servono: passi scritti, senza codice. Non gli danno mai più permessi.",
-    "empty": "Nessuna skill per ora. Scrivine una, importa un file SKILL.md o chiedi a Bragnan di ricordare come fai qualcosa.",
+    "intro": "Procedure che Bragnan segue quando sono adatte: passaggi, a volte con file di riferimento e script. Non gli danno mai più permessi, e gli script vengono eseguiti solo nella sandbox, dopo che hai approvato ogni esecuzione.",
+    "empty": "Nessuna abilità per ora. Scrivine una, importa un file SKILL.md o una cartella di abilità (.zip), oppure chiedi a Bragnan di ricordare come fai qualcosa.",
     "new": "Nuova skill",
     "import": "Importa un file",
     "imported": "{name} importata: controllala prima che Bragnan possa usarla.",
@@ -2569,7 +2569,7 @@
       "activeHint": "Se disattivata, Bragnan non la vede."
     },
     "create": "Crea",
-    "export": "Esporta SKILL.md",
+    "export": "Esporta",
     "delete": "Elimina",
     "originTitle": "Provenienza",
     "originSource": "Origine",
@@ -2578,9 +2578,16 @@
       "author": "Autore",
       "license": "Licenza",
       "version": "Versione nel file",
-      "url": "Link"
+      "url": "Link",
+      "skipped": "Escluso dall'importazione"
     },
-    "originVersion": "Revisione"
+    "originVersion": "Revisione",
+    "filesTitle": "File",
+    "filesIntro": "Riferimenti che Bragnan può leggere e script che può eseguire nella sandbox, senza rete, dopo che hai approvato ogni esecuzione. Leggi gli script prima di approvare l'abilità.",
+    "fileKind": {
+      "reference": "Riferimento",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "Registro di app",

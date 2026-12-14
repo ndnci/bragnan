@@ -2530,8 +2530,8 @@
   },
   "skills": {
     "title": "Your skills",
-    "intro": "Procedures Bragnan follows when they fit: written as steps, with no code. They never give it more permissions.",
-    "empty": "No skill yet. Write one, import a SKILL.md file, or ask Bragnan to remember how you do something.",
+    "intro": "Procedures Bragnan follows when they fit: steps, sometimes with reference files and scripts. They never give it more permissions, and scripts run only in the sandbox, after you approve each run.",
+    "empty": "No skill yet. Write one, import a SKILL.md file or a skill folder (.zip), or ask Bragnan to remember how you do something.",
     "new": "New skill",
     "import": "Import a file",
     "imported": "{name} imported: review it before Bragnan can use it.",
@@ -2569,7 +2569,7 @@
       "activeHint": "When off, Bragnan does not see it."
     },
     "create": "Create",
-    "export": "Export SKILL.md",
+    "export": "Export",
     "delete": "Delete",
     "originTitle": "Where it comes from",
     "originSource": "Source",
@@ -2578,9 +2578,16 @@
       "author": "Author",
       "license": "License",
       "version": "Version in the file",
-      "url": "Link"
+      "url": "Link",
+      "skipped": "Left out of the import"
     },
-    "originVersion": "Revision"
+    "originVersion": "Revision",
+    "filesTitle": "Files",
+    "filesIntro": "References Bragnan can read and scripts it can run in the sandbox, without network, after you approve each run. Read the scripts before approving the skill.",
+    "fileKind": {
+      "reference": "Reference",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "App registry",

@@ -2530,8 +2530,8 @@
   },
   "skills": {
     "title": "Deine Skills",
-    "intro": "Abläufe, denen Bragnan folgt, wenn sie passen: Schritte als Text, ohne Code. Sie geben ihm nie mehr Berechtigungen.",
-    "empty": "Noch kein Skill. Schreibe einen, importiere eine SKILL.md-Datei oder bitte Bragnan, sich zu merken, wie du etwas machst.",
+    "intro": "Abläufe, denen Bragnan folgt, wenn sie passen: Schritte, manchmal mit Referenzdateien und Skripten. Sie geben ihm nie mehr Berechtigungen, und Skripte laufen nur in der Sandbox, nachdem Sie jeden Lauf freigegeben haben.",
+    "empty": "Noch keine Fähigkeit. Schreiben Sie eine, importieren Sie eine SKILL.md-Datei oder einen Fähigkeitsordner (.zip), oder bitten Sie Bragnan, sich Ihre Vorgehensweise zu merken.",
     "new": "Neuer Skill",
     "import": "Datei importieren",
     "imported": "{name} importiert: prüfe ihn, bevor Bragnan ihn nutzen kann.",
@@ -2569,7 +2569,7 @@
       "activeHint": "Ausgeschaltet sieht Bragnan ihn nicht."
     },
     "create": "Erstellen",
-    "export": "Als SKILL.md exportieren",
+    "export": "Exportieren",
     "delete": "Löschen",
     "originTitle": "Herkunft",
     "originSource": "Quelle",
@@ -2578,9 +2578,16 @@
       "author": "Autor",
       "license": "Lizenz",
       "version": "Version in der Datei",
-      "url": "Link"
+      "url": "Link",
+      "skipped": "Beim Import ausgelassen"
     },
-    "originVersion": "Revision"
+    "originVersion": "Revision",
+    "filesTitle": "Dateien",
+    "filesIntro": "Referenzen, die Bragnan lesen kann, und Skripte, die es in der Sandbox ohne Netzwerk ausführen kann, nachdem Sie jeden Lauf freigegeben haben. Lesen Sie die Skripte, bevor Sie die Fähigkeit freigeben.",
+    "fileKind": {
+      "reference": "Referenz",
+      "script": "Skript"
+    }
   },
   "registry": {
     "title": "App-Registry",

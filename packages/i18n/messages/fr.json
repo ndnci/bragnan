@@ -2530,8 +2530,8 @@
   },
   "skills": {
     "title": "Vos skills",
-    "intro": "Des procédures que Bragnan suit quand elles s’appliquent : des étapes écrites, sans code. Elles ne lui donnent jamais plus de permissions.",
-    "empty": "Aucun skill pour l’instant. Écrivez-en un, importez un fichier SKILL.md, ou demandez à Bragnan de retenir comment vous faites quelque chose.",
+    "intro": "Des procédures que Bragnan suit quand elles conviennent : des étapes, parfois avec des fichiers de référence et des scripts. Elles ne lui donnent jamais plus de permissions, et les scripts ne s'exécutent que dans le bac à sable, après votre accord pour chaque exécution.",
+    "empty": "Aucune compétence pour l'instant. Écrivez-en une, importez un fichier SKILL.md ou un dossier de compétence (.zip), ou demandez à Bragnan de retenir votre façon de faire.",
     "new": "Nouveau skill",
     "import": "Importer un fichier",
     "imported": "{name} importé : vérifiez-le avant que Bragnan puisse l’utiliser.",
@@ -2569,7 +2569,7 @@
       "activeHint": "Désactivé, Bragnan ne le voit pas."
     },
     "create": "Créer",
-    "export": "Exporter en SKILL.md",
+    "export": "Exporter",
     "delete": "Supprimer",
     "originTitle": "Provenance",
     "originSource": "Source",
@@ -2578,9 +2578,16 @@
       "author": "Auteur",
       "license": "Licence",
       "version": "Version du fichier",
-      "url": "Lien"
+      "url": "Lien",
+      "skipped": "Laissé de côté à l'import"
     },
-    "originVersion": "Révision"
+    "originVersion": "Révision",
+    "filesTitle": "Fichiers",
+    "filesIntro": "Des références que Bragnan peut lire et des scripts qu'il peut exécuter dans le bac à sable, sans réseau, après votre accord pour chaque exécution. Lisez les scripts avant d'approuver la compétence.",
+    "fileKind": {
+      "reference": "Référence",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "Registre d'apps",

@@ -2530,8 +2530,8 @@
   },
   "skills": {
     "title": "Tus skills",
-    "intro": "Procedimientos que Bragnan sigue cuando encajan: pasos escritos, sin código. Nunca le dan más permisos.",
-    "empty": "Todavía no hay skills. Escribe uno, importa un archivo SKILL.md o pide a Bragnan que recuerde cómo haces algo.",
+    "intro": "Procedimientos que Bragnan sigue cuando encajan: pasos, a veces con archivos de referencia y scripts. Nunca le dan más permisos, y los scripts solo se ejecutan en el entorno aislado, después de que apruebes cada ejecución.",
+    "empty": "Aún no hay ninguna habilidad. Escribe una, importa un archivo SKILL.md o una carpeta de habilidad (.zip), o pide a Bragnan que recuerde cómo haces algo.",
     "new": "Nuevo skill",
     "import": "Importar un archivo",
     "imported": "{name} importado: revísalo antes de que Bragnan pueda usarlo.",
@@ -2569,7 +2569,7 @@
       "activeHint": "Desactivado, Bragnan no lo ve."
     },
     "create": "Crear",
-    "export": "Exportar SKILL.md",
+    "export": "Exportar",
     "delete": "Eliminar",
     "originTitle": "Procedencia",
     "originSource": "Origen",
@@ -2578,9 +2578,16 @@
       "author": "Autor",
       "license": "Licencia",
       "version": "Versión en el archivo",
-      "url": "Enlace"
+      "url": "Enlace",
+      "skipped": "Omitido en la importación"
     },
-    "originVersion": "Revisión"
+    "originVersion": "Revisión",
+    "filesTitle": "Archivos",
+    "filesIntro": "Referencias que Bragnan puede leer y scripts que puede ejecutar en el entorno aislado, sin red, después de que apruebes cada ejecución. Lee los scripts antes de aprobar la habilidad.",
+    "fileKind": {
+      "reference": "Referencia",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "Registro de apps",

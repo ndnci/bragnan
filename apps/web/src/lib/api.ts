@@ -2550,17 +2550,30 @@ export function useDeleteSkill() {
 }
 
 /** Imports a SKILL.md file; it waits for review. */
+/** Imports a SKILL.md, or a skill folder as a zip archive (ADR-0053). */
 export function useImportSkill() {
-  return useSkillsMutation(async (file: File) =>
-    unwrap(
+  return useSkillsMutation(async (file: File) => {
+    const zip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+    return unwrap(
       api.POST("/api/v1/skills/import", {
         params: { query: { file_name: file.name } },
-        body: (await file.text()) as never,
+        body: (zip ? await file.arrayBuffer() : await file.text()) as never,
         bodySerializer: (b: unknown) => b as BodyInit,
-        headers: { "content-type": "text/markdown" },
+        headers: { "content-type": zip ? "application/zip" : "text/markdown" },
       }),
-    ),
-  );
+    );
+  });
+}
+
+export type SkillFile = Schemas["SkillFileDto"];
+
+/** A skill's files with their content, for the review (ADR-0053). */
+export function useSkillFiles(id: string | null) {
+  return useQuery({
+    queryKey: [...skillsKey, id, "files"],
+    enabled: id !== null,
+    queryFn: () => unwrap(api.GET("/api/v1/skills/{id}/files", { params: { path: { id: id ?? "" } } })),
+  });
 }
 
 // Email accounts (C-001)
