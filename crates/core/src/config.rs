@@ -122,6 +122,9 @@ pub struct Config {
     /// Mail servers (`host:port`) on private networks that email accounts may use, also without
     /// TLS (`BRAGNAN_MAIL_PRIVATE_HOSTS`, comma-separated). Other servers must be public and use TLS.
     pub mail_private_hosts: Vec<String>,
+    /// SSH servers (`host:port`) on private networks that imports over SSH may read from
+    /// (`BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`, comma-separated). Other servers must be public.
+    pub import_ssh_private_hosts: Vec<String>,
     /// Origins (`scheme://host:port`) on private networks that MCP servers people add may use,
     /// also over HTTP (`BRAGNAN_MCP_PRIVATE`, comma-separated). Other servers must be public HTTPS.
     pub mcp_private: Vec<String>,
@@ -496,6 +499,7 @@ impl Config {
         let apps = apps_from(&get, &storage_dir, mode)?;
         let vault_import_private = origins_from(&get, "BRAGNAN_VAULT_IMPORT_PRIVATE")?;
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
+        let import_ssh_private_hosts = host_ports_from(&get, "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS")?;
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
@@ -583,6 +587,7 @@ impl Config {
             apps,
             vault_import_private,
             mail_private_hosts,
+            import_ssh_private_hosts,
             mcp_private,
             oauth_google,
             oauth_microsoft,
@@ -1377,6 +1382,32 @@ mod tests {
             vec!["http://127.0.0.1:8087", "http://connect.lan"]
         );
         for bad in ["ftp://x", "http://x/path", "http://u:p@x", "http://x/?q", "nope"] {
+            assert!(cfg(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn private_ssh_hosts_for_imports_are_checked() {
+        let cfg = |v: &str| {
+            Config::from_lookup(|k| match k {
+                "BRAGNAN_PUBLIC_URL" => Some("https://b.example.test".into()),
+                "DATABASE_URL" => Some("postgres://localhost/x".into()),
+                "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS" => Some(v.into()),
+                _ => None,
+            })
+        };
+        let c = cfg("Old-Box.lan:22, 127.0.0.1:2222").unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.import_ssh_private_hosts,
+            vec!["old-box.lan:22", "127.0.0.1:2222"]
+        );
+        assert!(
+            cfg("")
+                .unwrap_or_else(|e| panic!("{e}"))
+                .import_ssh_private_hosts
+                .is_empty()
+        );
+        for bad in ["old-box.lan", "old-box.lan:0", "a b:22"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
     }
