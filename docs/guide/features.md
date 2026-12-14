@@ -36,7 +36,8 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 
 Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
-what you choose to learn from it like it learns from you.
+what you choose to learn from it like it learns from you. It can also fetch the folder itself from
+the server the other assistant runs on, over SSH, with a key made for that import only.
 ([Moving from another assistant](import-from-another-assistant.md))
 
 ## Files

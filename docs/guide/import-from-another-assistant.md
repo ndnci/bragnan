@@ -6,7 +6,10 @@ memory, its skills, your past conversations and the keys it used. It reads **Ope
 before anything is imported, and you choose the secrets one by one.
 ([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md))
 
-## 1. Make an archive
+## 1. Make an archive, or let Bragnan fetch the folder
+
+If the other assistant runs on a server you reach with SSH, you do not need an archive: see
+[From a server over SSH](#from-a-server-over-ssh) below. Otherwise:
 
 | From | What to archive |
 |---|---|
@@ -72,6 +75,27 @@ topics, the tokens and cost) and what it could not read. It uses your spending l
 when one is reached, when you turn on private mode, or when no model can read; resume it from the
 same place.
 
+## From a server over SSH
+
+In **Settings → Import**, choose **From a server (SSH)**, then give the server, its SSH port, the
+account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`, or
+another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
+
+1. **Allow the key.** Bragnan makes a key for this import only and shows one line. Add it, as one
+   line, to `~/.ssh/authorized_keys` of that account on the server. The line lets the key do one
+   thing, archive that folder, for one day: no terminal, no forwarding, no other command. No
+   password is asked for.
+2. **Check the server.** Press **Show the server's fingerprint**, then run on the server the
+   `ssh-keygen -lf` command shown and compare the `SHA256:` value. Tick the box only if they are
+   the same: Bragnan then refuses any other server.
+3. **Fetch.** Bragnan connects, the folder is archived on the server and comes straight to your
+   instance, then you see the same preview as for an archive (steps 2 to 4 above). The key is
+   deleted from Bragnan once the folder is here; remove the line from `authorized_keys` too.
+
+A server on your own network (a `192.168.…` address, for example) is refused unless the
+administrator lists it in `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`. Links in the folder are left out. A
+key you do not use is deleted after a day; **Delete this key** does it at once.
+
 ## Good to know
 
 - The preview and the report never contain a secret's value, and neither do the server's logs.
@@ -79,5 +103,6 @@ same place.
   waits until you set one up.
 - OpenClaw's newer session database (`openclaw-agent.sqlite`) is not read yet: export the
   sessions as transcripts if you need them.
-- On a hosted instance, the import still happens between your browser and your instance: the
-  archive never goes through the hosting service.
+- On a hosted instance, the import still happens between your browser, or your old server, and
+  your instance: the archive never goes through the hosting service. A link from the hosting
+  service may open the SSH tab directly.

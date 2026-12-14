@@ -1,6 +1,6 @@
 # ADR-0055: Imports from other agents
 
-Status: Accepted, amended by [ADR-0056](0056-reading-what-was-imported.md) (instructions and memory become documents read by a digest) · Date: 2026-12-14
+Status: Accepted, amended by [ADR-0056](0056-reading-what-was-imported.md) (instructions and memory become documents read by a digest) and [ADR-0057](0057-imports-over-ssh.md) (the instance can fetch the folder over SSH) · Date: 2026-12-14
 
 ## Context
 People arrive with years of context in another assistant: instructions they wrote, memory the

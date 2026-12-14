@@ -39,6 +39,11 @@ its Conventional Commits.
   memory tools only, filing them under your topics and remembering facts, people, links and
   follow-ups with the import as their source. Pause, resume or stop it; the report lists what it
   learned. Private mode and spending limits apply (ADR-0056).
+- **Import over SSH**: instead of uploading an archive, let your instance fetch the folder from
+  the server the other assistant runs on. It makes a key for that import only, shows one
+  `authorized_keys` line that can only archive the folder for a day, asks you to confirm the
+  server's fingerprint, then previews the folder as an archive. No password, nothing through the
+  hosting service; the cloud contract's import link can open this tab (ADR-0057).
 
 ### Skills
 - Skills can be folders, as they are commonly shared: `SKILL.md` with `references/` that Bragnan
