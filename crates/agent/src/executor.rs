@@ -295,7 +295,8 @@ fn system_prompt(c: &PromptContext, tools: bool) -> Prompt {
          the conversation: to call a service with the user's saved credentials, get a handle with \
          find_credentials and pass it to call_api; to sign in on a page, get one for the browser and \
          fill it with browser_act. To sign up somewhere, save the new login with create_credential: \
-         the server makes the password."
+         the server makes the password. To pay, get a card handle with find_credentials (for \
+         payment), fill it with browser_act and pay with its pay action; never type a card number."
     } else {
         ""
     };
@@ -1627,6 +1628,10 @@ impl AgentLoop<'_> {
                 }
             }
             tx.commit().await.map_err(retry_db)?;
+            // A purchase rule of the person (ADR-0054).
+            if d == Decision::Ask && tool.standing_approval(&ctx, &args).await {
+                d = Decision::Allow;
+            }
             d
         };
         // Outside content in the request: an outgoing action asks first (ADR-0039).

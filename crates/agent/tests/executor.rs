@@ -1217,3 +1217,76 @@ async fn a_call_can_be_riskier_than_its_tool_and_is_then_asked_every_time() {
     run_with(&db, &tools, &job).await;
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
 }
+
+/// A critical tool whose calls a standing rule of the person may cover (ADR-0054).
+struct Payer {
+    def: ToolDef,
+}
+
+impl Tool for Payer {
+    fn def(&self) -> &ToolDef {
+        &self.def
+    }
+
+    fn call(&self, _: ToolCtx, _: serde_json::Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async {
+            Ok(ToolOutput {
+                content: "Paid.".into(),
+                summary: "Paid.".into(),
+                subject: None,
+            })
+        })
+    }
+
+    fn standing_approval<'a>(&'a self, _: &'a ToolCtx, args: &'a serde_json::Value) -> BoxFuture<'a, bool> {
+        Box::pin(async move { args["amount"].as_i64().is_some_and(|a| a <= 30) })
+    }
+}
+
+#[tokio::test]
+async fn a_standing_approval_covers_a_call_that_would_ask_but_never_a_blocked_one() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut tools = Registry::builtin();
+    tools
+        .register(Arc::new(Payer {
+            def: ToolDef {
+                name: "pay",
+                description: "A test tool.",
+                title: "Pay",
+                parameters: serde_json::json!({"type": "object"}),
+                effect: Effect::External,
+                risk: Risk::Critical,
+                timeout: Duration::from_secs(5),
+                internal: false,
+                core: true,
+            },
+        }))
+        .unwrap();
+    let pay = tools.get("pay").unwrap().def().clone();
+
+    // Covered: it goes through although it is critical.
+    let job = run_job(&db, ada, r#"[[tool:pay {"amount":20}]]"#).await;
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+
+    // Not covered: the person is asked.
+    let job = run_job(&db, ada, r#"[[tool:pay {"amount":40}]]"#).await;
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
+    assert_eq!(pending_approval(&db, ada).await.risk, "critical");
+
+    // A tool the person blocked stays blocked, covered or not.
+    let mut tx = db.scoped(ada).await.unwrap();
+    policy::set(&mut tx, ada, &pay, Rule::Deny, Origin::User, None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let job = run_job(&db, ada, r#"[[tool:pay {"amount":10}]]"#).await;
+    run_with(&db, &tools, &job).await;
+    let run = run_state(&db, ada, job.run_id).await;
+    assert!(
+        last_agent_message(&db, ada, &run).await.contains("Not allowed"),
+        "blocked by rule"
+    );
+}
