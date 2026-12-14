@@ -34,6 +34,11 @@ its Conventional Commits.
   read only, the secrets you tick go to your vault or become model providers, and every other
   file is copied into Files, except files holding a secret. Subscription sign-ins are never
   imported (ADR-0055).
+- **Bragnan reads what you imported** to learn from it: you choose the documents and how many
+  conversations, see the estimated tokens and cost, then it reads them in the background with its
+  memory tools only, filing them under your topics and remembering facts, people, links and
+  follow-ups with the import as their source. Pause, resume or stop it; the report lists what it
+  learned. Private mode and spending limits apply (ADR-0056).
 
 ### Skills
 - Skills can be folders, as they are commonly shared: `SKILL.md` with `references/` that Bragnan

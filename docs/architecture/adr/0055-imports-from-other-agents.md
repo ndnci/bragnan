@@ -1,6 +1,6 @@
 # ADR-0055: Imports from other agents
 
-Status: Accepted · Date: 2026-12-14
+Status: Accepted, amended by [ADR-0056](0056-reading-what-was-imported.md) (instructions and memory become documents read by a digest) · Date: 2026-12-14
 
 ## Context
 People arrive with years of context in another assistant: instructions they wrote, memory the
@@ -45,6 +45,9 @@ review (ADR-0019, ADR-0053).
   `GET /api/v1/imports`.
 
 ### Where each thing goes
+Amended by ADR-0056: instruction and memory files are now kept as memory documents and learned
+from by reading them in runs with the memory tools only, not cut into memory items here.
+
 - **Instructions** (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `TOOLS.md`, `HEARTBEAT.md`, `BOOT.md`,
   `CLAUDE.md`). Bragnan has no free-form instruction setting: the system prompt is Bragnan's
   own, and what a person wants remembered about how to work for them is **procedural memory**,

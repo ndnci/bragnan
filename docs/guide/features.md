@@ -35,7 +35,8 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 [evaluation](../operations/evaluation.md))
 
 Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
-instructions, memory, skills, conversations and the keys you choose, after a preview.
+instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
+what you choose to learn from it like it learns from you.
 ([Moving from another assistant](import-from-another-assistant.md))
 
 ## Files
