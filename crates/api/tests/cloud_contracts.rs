@@ -296,8 +296,7 @@ fn an_import_link_is_the_instances_own_page_and_carries_no_content() {
         });
         assert_valid("data-plane", "ImportLink", &ssh);
         assert_eq!(
-            ssh["ssh_url"],
-            "https://ada.bragnan.example/import?method=ssh",
+            ssh["ssh_url"], "https://ada.bragnan.example/import?method=ssh",
             "the page opens on the SSH tab"
         );
         assert_eq!(
