@@ -434,6 +434,65 @@ async fn age_messages(db: &Db) {
         .unwrap();
 }
 
+/// A document that is not a message (an imported one, ADR-0056) is routed by the same rules: a
+/// context it names, else similarity, else a new context named after the document.
+#[tokio::test]
+async fn a_document_is_routed_to_the_context_it_belongs_to() {
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "doc@example.org").await;
+    let embedder = HashEmbedder::new(Mode::Test).unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    let kitchen = contexts::create(
+        &mut tx,
+        scope,
+        ws,
+        "Kitchen renovation",
+        "topic",
+        "english",
+        "user",
+    )
+    .await
+    .unwrap();
+
+    let named = router::route_text(
+        &mut tx,
+        scope,
+        Some(&embedder),
+        ws,
+        "tiles.md",
+        "Notes for the kitchen renovation: tiles from the shop on Main Street.",
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        (named.context_id, named.decision),
+        (kitchen.id, Decision::Mention)
+    );
+    assert!(!named.created);
+
+    let other = router::route_text(
+        &mut tx,
+        scope,
+        Some(&embedder),
+        ws,
+        "Garden plans",
+        "Plant tomatoes and basil in April along the south fence.",
+    )
+    .await
+    .unwrap();
+    assert!(other.created);
+    assert_eq!(other.title, "Garden plans");
+    let events: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM context_events WHERE kind = 'document_routed' AND context_id = ANY($1)",
+    )
+    .bind(vec![kitchen.id, other.context_id])
+    .fetch_one(&mut *tx)
+    .await
+    .unwrap();
+    assert_eq!(events, 2);
+    tx.commit().await.unwrap();
+}
+
 #[tokio::test]
 async fn routing_merge_and_split() {
     let db = fresh_db().await;
