@@ -54,6 +54,24 @@ scripts/e2e.sh       # browser end-to-end tests (needs Docker)
 - Never commit secrets, real personal data or `.env` files.
 - Lasting design decisions get an ADR in `docs/architecture/adr/`.
 
+## AI assistance
+
+Using AI tools is welcome. Say how you used them, so that reviewers know what to look at:
+
+- **In the pull request description**, the **AI assistance** section of the template is required:
+  write `None`, or each tool **and model** you used and what it did, for example
+  `Claude Code with Claude Opus 5.5: wrote the first version of the parser and its tests, which I
+  reviewed.` The **PR title** check fails while the section is missing or empty.
+- **In commits**, AI help is an `Assisted-by:` trailer, never `Co-authored-by:`. GitHub lists every
+  co-author as a contributor of the repository, and a tool is not one. You do not have to write it
+  by hand: tools such as Claude Code, Cursor, aider or GitHub Copilot add a `Co-authored-by` trailer
+  with their name and model, and the `commit-msg` hook (enabled by `pnpm install`) turns it into
+  `Assisted-by:` with the same name, for example `Assisted-by: Claude Opus 5.5`. A tool that adds
+  nothing gets a line written by you, in the same form. The **PR title** check fails on an AI
+  co-author trailer left in a commit; people who wrote a commit with you stay `Co-authored-by`.
+- **You remain the author.** Read, understand and test everything the tool wrote before you open
+  the pull request, as for your own code: the rules above (tests, security, English) apply to it.
+
 ## Translations
 
 Catalogs live in `packages/i18n/messages/{en,fr,it,es,de}.json`. Keep placeholders such as

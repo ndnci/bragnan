@@ -70,6 +70,10 @@ make test-install        # the installer, when deploy/ changed (needs make docke
   in every language.
 - **Conventional Commits.**
 - **Lasting decisions get an ADR** in `docs/architecture/adr/`.
+- **AI assistance is welcome and disclosed**: the description's **AI assistance** section names
+  each tool and model used, and commits carry an `Assisted-by:` trailer instead of
+  `Co-authored-by:` (the `commit-msg` hook converts it). See
+  [CONTRIBUTING.md](../CONTRIBUTING.md#ai-assistance).
 
 ## This documentation
 
