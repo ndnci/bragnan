@@ -565,7 +565,11 @@
       "dev_vm_only": "I modelli reali funzionano solo nella VM di sviluppo (make dev-vm).",
       "needs_internet": "Il browser richiede l'accesso a internet per i programmi.",
       "login_required": "Scegli una credenziale salvata.",
-      "not_the_login_site": "Usa il sito della credenziale (o un suo sottodominio)."
+      "not_the_login_site": "Usa il sito della credenziale (o un suo sottodominio).",
+      "invalid_card_number": "Non è un numero di carta valido.",
+      "invalid_expiry": "Scrivi la scadenza come MM/AA.",
+      "invalid_cvc": "Il codice di sicurezza ha 3 o 4 cifre.",
+      "invalid_country": "Scrivi il paese con due lettere, come IT."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1755,14 +1759,16 @@
       "login": "Accessi",
       "api_key": "Chiavi",
       "note": "Note",
-      "totp": "Codici"
+      "totp": "Codici",
+      "card": "Carte"
     },
     "kinds": {
       "login": "Accesso",
       "api_key": "Chiave API",
       "note": "Nota sicura",
       "totp": "Codice monouso",
-      "managed": "Gestito da una connessione"
+      "managed": "Gestito da una connessione",
+      "card": "Carta di pagamento"
     },
     "badges": {
       "expired": "Scaduto",
@@ -1784,7 +1790,17 @@
       "code": "Codice",
       "tags": "Etichette",
       "expires": "Scade il",
-      "rotate": "Da cambiare entro il"
+      "rotate": "Da cambiare entro il",
+      "number": "Numero della carta",
+      "expiry": "Scadenza",
+      "cvc": "Codice di sicurezza",
+      "holder": "Nome sulla carta",
+      "address_line1": "Indirizzo di fatturazione",
+      "address_line2": "Riga indirizzo 2",
+      "city": "Città",
+      "postal_code": "CAP",
+      "region": "Regione o stato",
+      "country": "Paese"
     },
     "editor": {
       "new": "Nuovo elemento",
@@ -1796,7 +1812,10 @@
       "totpHelp": "Facoltativo: la chiave di configurazione o il link otpauth:// del sito.",
       "generate": "Genera una password robusta",
       "dropCode": "Rimuovi il codice monouso",
-      "save": "Salva"
+      "save": "Salva",
+      "expiryPlaceholder": "MM/AA",
+      "countryHelp": "Due lettere, come IT o US.",
+      "cardHelp": "L’assistente non vede mai questa carta: compila un pagamento con essa e paga solo quando approvi o una regola di acquisto lo consente. Una carta virtuale con limite di spesa, offerta da molte banche, è la scelta più sicura."
     },
     "show": "Mostra",
     "hide": "Nascondi",
@@ -1861,7 +1880,7 @@
       "plainWarning": "I file esportati da altri gestori contengono le password in chiaro. Elimina il file dopo l'importazione.",
       "reading": "Lettura del file…",
       "found": "{count, plural, one {# elemento trovato} other {# elementi trovati}} in questa esportazione {format}.",
-      "skipped": "{count, plural, one {# voce è stata esclusa} other {# voci sono state escluse}} (carte, identità o voci vuote).",
+      "skipped": "{count, plural, one {# voce è stata esclusa} other {# voci sono state escluse}} (identità, voci vuote o carte senza numero valido).",
       "previewTable": "Elementi nel file",
       "selectAll": "Seleziona tutto",
       "name": "Nome",
@@ -1946,6 +1965,61 @@
       "connected": "Gestore di password collegato.",
       "from": "da {name}",
       "readOnly": "Questo elemento viene da un gestore di password: modificalo lì."
+    },
+    "brands": {
+      "visa": "Visa",
+      "mastercard": "Mastercard",
+      "amex": "American Express",
+      "discover": "Discover",
+      "jcb": "JCB",
+      "diners": "Diners Club",
+      "unionpay": "UnionPay",
+      "maestro": "Maestro",
+      "card": "Carta"
+    },
+    "purchases": {
+      "open": "Acquisti",
+      "rulesTitle": "Regole di acquisto",
+      "rulesHelp": "L’assistente ti chiede prima di ogni pagamento, tranne quelli consentiti da una regola qui: sul sito di un negozio, fino a un importo, facoltativamente per un prodotto, sotto un tetto mensile e fino a una data. La pagina deve mostrare l’importo pagato. La conferma della tua banca (3-D Secure) torna sempre a te.",
+      "virtualCard": "Usa una carta virtuale con limite di spesa per gli acquisti dell’assistente, e regole strette quanto serve.",
+      "noRules": "Nessuna regola: ogni pagamento ti viene chiesto.",
+      "ruleLine": "{merchant}: fino a {amount} {currency}",
+      "product": "solo «{product}»",
+      "anyProduct": "qualsiasi prodotto",
+      "cap": "{spent} di {cap} {currency} questo mese",
+      "spent": "{spent} {currency} questo mese",
+      "until": "fino al {date}",
+      "expired": "Scaduta",
+      "delete": "Rimuovi",
+      "deleteRule": "Rimuovi la regola per {merchant}",
+      "newRule": "Nuova regola",
+      "merchant": "Sito del negozio",
+      "merchantHelp": "Il suo indirizzo o host; i sottodomini sono inclusi.",
+      "productLabel": "Prodotto",
+      "productHelp": "Parole che la pagina di pagamento deve mostrare. Lascia vuoto per qualsiasi prodotto.",
+      "maxAmount": "Pagamento massimo",
+      "currency": "Valuta",
+      "monthlyCap": "Tetto mensile",
+      "monthlyCapHelp": "Quanto questa regola può pagare in un mese solare.",
+      "expires": "Fino al",
+      "add": "Aggiungi la regola",
+      "historyTitle": "Acquisti",
+      "historyHelp": "Ogni pagamento tentato dall’assistente, con ciò che lo ha consentito.",
+      "noPurchases": "Ancora nessun acquisto.",
+      "attemptLine": "{amount} {currency} su {merchant}",
+      "byRule": "consentito da una regola",
+      "byRemovedRule": "consentito da una regola poi rimossa",
+      "byYou": "chiesto a te",
+      "status": {
+        "asked": "In attesa di te",
+        "approved": "Approvato",
+        "submitted": "Pagato",
+        "bank_confirmation": "Conferma bancaria",
+        "failed": "Non pagato",
+        "denied": "Rifiutato",
+        "expired": "Senza risposta",
+        "cancelled": "Annullato"
+      }
     }
   },
   "password": {

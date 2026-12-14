@@ -436,3 +436,165 @@ export function checkUpload(p) {
     target,
   };
 }
+
+// ── Payments (ADR-0054) ─────────────────────────────────────────────────────
+
+/** Numbers written with thousands separators: `1 234,50`, `1,234.50`, `1.234,50`, `1'234.50`. */
+const GROUPED = /(?<![\d.,'])\d{1,3}(?:[   '.,]\d{3})+(?:[.,]\d{1,2})?(?![\d])/g;
+/** Other numbers, with at most two decimals: `12`, `4,99`, `49.9`. */
+const PLAIN = /(?<![\d])\d+(?:[.,]\d{1,2}(?!\d))?/g;
+
+/** @param {string} n the digits after any separators @returns {number | null} */
+function hundredths(n) {
+  const m = /^(.*?)(?:[.,](\d{1,2}))?$/.exec(n);
+  if (!m) return null;
+  const whole = (m[1] ?? "").replace(/[^\d]/g, "");
+  if (whole.length === 0 || whole.length > 12) return null;
+  const frac = (m[2] ?? "").padEnd(2, "0");
+  return Number(whole) * 100 + Number(frac || "0");
+}
+
+/**
+ * Whether the page shows this amount (in hundredths), written in any usual way.
+ * @param {string} text @param {number} amount
+ */
+export function showsAmount(text, amount) {
+  const found = new Set();
+  const rest = text.replace(GROUPED, (g) => {
+    const v = hundredths(g);
+    if (v !== null) found.add(v);
+    return " ";
+  });
+  for (const m of rest.matchAll(PLAIN)) {
+    const v = hundredths(m[0]);
+    if (v !== null) found.add(v);
+  }
+  return found.has(amount);
+}
+
+/** Symbols of common currencies; the ISO code is always accepted. */
+const SYMBOLS = /** @type {Record<string, string[]>} */ ({
+  EUR: ["€"],
+  USD: ["$"],
+  GBP: ["£"],
+  JPY: ["¥", "円"],
+  CNY: ["¥", "元"],
+  CHF: ["Fr."],
+  CAD: ["$"],
+  AUD: ["$"],
+  NZD: ["$"],
+  INR: ["₹"],
+  KRW: ["₩"],
+  BRL: ["R$"],
+  PLN: ["zł"],
+  SEK: ["kr"],
+  NOK: ["kr"],
+  DKK: ["kr"],
+  RUB: ["₽"],
+  TRY: ["₺"],
+  ILS: ["₪"],
+  UAH: ["₴"],
+  MXN: ["$"],
+});
+
+/**
+ * Whether the page shows the currency, by its code or its symbol.
+ * @param {string} text @param {string} code
+ */
+export function showsCurrency(text, code) {
+  if (new RegExp(`(?<![A-Za-z])${code}(?![A-Za-z])`).test(text)) return true;
+  return (SYMBOLS[code] ?? []).some((s) => text.includes(s));
+}
+
+const BANK_FRAME_URL =
+  /(?:^|[^a-z0-9])(?:acs|3ds2?|threeds|three-?ds(?:-?2)?)(?:[^a-z0-9]|$)|challenge|authenticat|securecode/i;
+const BANK_FRAME_NAME = /3ds|three-?d|threeds|challenge|authenticat|(?:^|[^a-z])acs(?:[^a-z]|$)/i;
+const BANK_TEXT =
+  /3-?D[ -]?Secure|\b3DS\b|Verified by Visa|Visa Secure|Mastercard (?:Identity Check|ID Check|SecureCode)|SafeKey|ProtectBuy|J\/Secure|(?:confirm|approve|authori[sz]e)[^.\n]{0,40}\b(?:in|with|using|on) your (?:bank|banking|mobile banking)/i;
+
+/**
+ * Whether the page shows a bank's confirmation (3-D Secure, an approval in a banking app), by
+ * the frames it holds or its wording. A heuristic: what it misses, the model is told to hand over.
+ * @param {{ text: string, frames: { url: string, name: string }[] }} page
+ */
+export function bankCheck(page) {
+  if (page.frames.some((f) => BANK_FRAME_URL.test(f.url) || BANK_FRAME_NAME.test(f.name))) return true;
+  return BANK_TEXT.test(page.text);
+}
+
+/** Runs of 12 to 19 digits, spaces or dashes between them. */
+const CARD_RUN = /(?<!\d)\d(?:[ -]?\d){11,18}(?!\d)/g;
+
+/** @param {string} digits */
+function luhn(digits) {
+  let sum = 0;
+  for (let i = 0; i < digits.length; i += 1) {
+    let d = Number(digits[digits.length - 1 - i]);
+    if (i % 2 === 1) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+  }
+  return digits.length > 0 && sum % 10 === 0;
+}
+
+/** @param {string} s */
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Lines of a page read that describe a form field and its value. */
+const FIELD_LINE = /^\s*- (?:textbox|spinbutton|combobox|searchbox)\b/;
+
+/**
+ * A page read without the card values filled in it (ADR-0054): each value wherever it appears
+ * (short ones, a security code, only as the value of a field), and any card number the page
+ * shows, by the Luhn check, whatever its spacing.
+ * @param {string} text @param {Iterable<string>} values
+ */
+export function hideCardValues(text, values) {
+  const list = [...values].filter((v) => v.length > 0).sort((a, b) => b.length - a.length);
+  let out = text.replace(CARD_RUN, (run) => (luhn(run.replace(/[ -]/g, "")) ? "[hidden]" : run));
+  for (const v of list) {
+    if (v.length >= 4) out = out.split(v).join("[hidden]");
+  }
+  const short = list.filter((v) => v.length < 4);
+  if (short.length === 0) return out;
+  return out
+    .split("\n")
+    .map((line) => {
+      if (!FIELD_LINE.test(line)) return line;
+      for (const v of short) {
+        line = line.replace(new RegExp(`(:\\s*"?)${escapeRe(v)}("?\\s*)$`), "$1[hidden]$2");
+      }
+      return line;
+    })
+    .join("\n");
+}
+
+/**
+ * A payment (ADR-0054): the site the page must be on, the amount in hundredths and the currency
+ * it must show, and the element that pays.
+ * @param {Record<string, unknown>} p
+ */
+export function checkPay(p) {
+  if (typeof p.host !== "string" || p.host.length === 0) {
+    throw refusal("The site the payment is for is missing.", "invalid_payment");
+  }
+  const amount = p.amount;
+  if (
+    !Number.isInteger(amount) ||
+    /** @type {number} */ (amount) < 1 ||
+    /** @type {number} */ (amount) > 100_000_000_000
+  ) {
+    throw refusal("The amount is a positive number of hundredths.", "invalid_payment");
+  }
+  if (typeof p.currency !== "string" || !/^[A-Z]{3}$/.test(p.currency)) {
+    throw refusal("The currency is a three-letter code.", "invalid_payment");
+  }
+  return {
+    host: p.host,
+    amount: /** @type {number} */ (amount),
+    currency: p.currency,
+    target: checkTarget(p),
+  };
+}

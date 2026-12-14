@@ -27,6 +27,8 @@ pub enum SecretKind {
     Totp,
     ProviderKey,
     ConnectorToken,
+    /// A payment card (ADR-0054).
+    Card,
 }
 
 impl SecretKind {
@@ -38,6 +40,7 @@ impl SecretKind {
             SecretKind::Totp => "totp",
             SecretKind::ProviderKey => "provider_key",
             SecretKind::ConnectorToken => "connector_token",
+            SecretKind::Card => "card",
         }
     }
 
@@ -49,6 +52,7 @@ impl SecretKind {
             "totp" => SecretKind::Totp,
             "provider_key" => SecretKind::ProviderKey,
             "connector_token" => SecretKind::ConnectorToken,
+            "card" => SecretKind::Card,
             _ => return None,
         })
     }

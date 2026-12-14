@@ -565,7 +565,11 @@
       "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm).",
       "needs_internet": "Le navigateur nécessite l'accès internet pour les programmes.",
       "login_required": "Choisissez un identifiant enregistré.",
-      "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines)."
+      "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines).",
+      "invalid_card_number": "Ce n’est pas un numéro de carte valide.",
+      "invalid_expiry": "Écrivez l’expiration au format MM/AA.",
+      "invalid_cvc": "Le code de sécurité a 3 ou 4 chiffres.",
+      "invalid_country": "Écrivez le pays en deux lettres, comme FR."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1755,14 +1759,16 @@
       "login": "Identifiants",
       "api_key": "Clés",
       "note": "Notes",
-      "totp": "Codes"
+      "totp": "Codes",
+      "card": "Cartes"
     },
     "kinds": {
       "login": "Identifiant",
       "api_key": "Clé d’API",
       "note": "Note sécurisée",
       "totp": "Code à usage unique",
-      "managed": "Géré par une connexion"
+      "managed": "Géré par une connexion",
+      "card": "Carte de paiement"
     },
     "badges": {
       "expired": "Expiré",
@@ -1784,7 +1790,17 @@
       "code": "Code",
       "tags": "Étiquettes",
       "expires": "Expire le",
-      "rotate": "À changer avant le"
+      "rotate": "À changer avant le",
+      "number": "Numéro de carte",
+      "expiry": "Expiration",
+      "cvc": "Code de sécurité",
+      "holder": "Nom sur la carte",
+      "address_line1": "Adresse de facturation",
+      "address_line2": "Complément d’adresse",
+      "city": "Ville",
+      "postal_code": "Code postal",
+      "region": "Région ou État",
+      "country": "Pays"
     },
     "editor": {
       "new": "Nouvel élément",
@@ -1796,7 +1812,10 @@
       "totpHelp": "Facultatif : la clé de configuration ou le lien otpauth:// fourni par le site.",
       "generate": "Générer un mot de passe robuste",
       "dropCode": "Retirer le code à usage unique",
-      "save": "Enregistrer"
+      "save": "Enregistrer",
+      "expiryPlaceholder": "MM/AA",
+      "countryHelp": "Deux lettres, comme FR ou US.",
+      "cardHelp": "L’assistant ne voit jamais cette carte : il remplit un paiement avec, et ne paie que si vous l’approuvez ou si une règle d’achat le permet. Une carte virtuelle avec un plafond, que beaucoup de banques proposent, est le choix le plus sûr."
     },
     "show": "Afficher",
     "hide": "Masquer",
@@ -1861,7 +1880,7 @@
       "plainWarning": "Les fichiers exportés par les autres gestionnaires contiennent vos mots de passe en clair. Supprimez le fichier une fois importé.",
       "reading": "Lecture du fichier…",
       "found": "{count, plural, one {# élément trouvé} other {# éléments trouvés}} dans cet export {format}.",
-      "skipped": "{count, plural, one {# entrée a été ignorée} other {# entrées ont été ignorées}} (cartes, identités ou entrées vides).",
+      "skipped": "{count, plural, one {# entrée a été laissée} other {# entrées ont été laissées}} de côté (identités, entrées vides ou cartes sans numéro valide).",
       "previewTable": "Éléments du fichier",
       "selectAll": "Tout sélectionner",
       "name": "Nom",
@@ -1946,6 +1965,61 @@
       "connected": "Gestionnaire de mots de passe connecté.",
       "from": "depuis {name}",
       "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas."
+    },
+    "brands": {
+      "visa": "Visa",
+      "mastercard": "Mastercard",
+      "amex": "American Express",
+      "discover": "Discover",
+      "jcb": "JCB",
+      "diners": "Diners Club",
+      "unionpay": "UnionPay",
+      "maestro": "Maestro",
+      "card": "Carte"
+    },
+    "purchases": {
+      "open": "Achats",
+      "rulesTitle": "Règles d’achat",
+      "rulesHelp": "L’assistant vous demande avant chaque paiement, sauf ceux qu’une règle ici permet : sur le site d’une boutique, jusqu’à un montant, éventuellement pour un produit, sous un plafond mensuel et jusqu’à une date. La page doit afficher le montant payé. La confirmation de votre banque (3-D Secure) vous revient toujours.",
+      "virtualCard": "Utilisez une carte virtuelle avec un plafond pour les achats de l’assistant, et des règles aussi étroites que nécessaire.",
+      "noRules": "Aucune règle : chaque paiement vous est demandé.",
+      "ruleLine": "{merchant} : jusqu’à {amount} {currency}",
+      "product": "seulement « {product} »",
+      "anyProduct": "tout produit",
+      "cap": "{spent} sur {cap} {currency} ce mois-ci",
+      "spent": "{spent} {currency} ce mois-ci",
+      "until": "jusqu’au {date}",
+      "expired": "Expirée",
+      "delete": "Supprimer",
+      "deleteRule": "Supprimer la règle pour {merchant}",
+      "newRule": "Nouvelle règle",
+      "merchant": "Site de la boutique",
+      "merchantHelp": "Son adresse ou son hôte ; ses sous-domaines sont inclus.",
+      "productLabel": "Produit",
+      "productHelp": "Des mots que la page de paiement doit afficher. Laissez vide pour tout produit.",
+      "maxAmount": "Paiement maximal",
+      "currency": "Devise",
+      "monthlyCap": "Plafond mensuel",
+      "monthlyCapHelp": "Ce que cette règle peut payer en un mois civil.",
+      "expires": "Jusqu’au",
+      "add": "Ajouter la règle",
+      "historyTitle": "Achats",
+      "historyHelp": "Chaque paiement tenté par l’assistant, avec ce qui l’a permis.",
+      "noPurchases": "Aucun achat pour l’instant.",
+      "attemptLine": "{amount} {currency} sur {merchant}",
+      "byRule": "permis par une règle",
+      "byRemovedRule": "permis par une règle supprimée depuis",
+      "byYou": "demandé à vous",
+      "status": {
+        "asked": "En attente de vous",
+        "approved": "Approuvé",
+        "submitted": "Payé",
+        "bank_confirmation": "Confirmation bancaire",
+        "failed": "Non payé",
+        "denied": "Refusé",
+        "expired": "Sans réponse",
+        "cancelled": "Annulé"
+      }
     }
   },
   "password": {

@@ -565,7 +565,11 @@
       "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
       "needs_internet": "The browser needs internet access for programs.",
       "login_required": "Choose a saved login.",
-      "not_the_login_site": "Use the login's own site (or a subdomain of it)."
+      "not_the_login_site": "Use the login's own site (or a subdomain of it).",
+      "invalid_card_number": "This is not a valid card number.",
+      "invalid_expiry": "Write the expiry as MM/YY.",
+      "invalid_cvc": "The security code has 3 or 4 digits.",
+      "invalid_country": "Write the country as two letters, such as FR."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1755,14 +1759,16 @@
       "login": "Logins",
       "api_key": "Keys",
       "note": "Notes",
-      "totp": "Codes"
+      "totp": "Codes",
+      "card": "Cards"
     },
     "kinds": {
       "login": "Login",
       "api_key": "API key",
       "note": "Secure note",
       "totp": "One-time code",
-      "managed": "Managed by a connection"
+      "managed": "Managed by a connection",
+      "card": "Payment card"
     },
     "badges": {
       "expired": "Expired",
@@ -1784,7 +1790,17 @@
       "code": "Code",
       "tags": "Tags",
       "expires": "Expires on",
-      "rotate": "Rotate by"
+      "rotate": "Rotate by",
+      "number": "Card number",
+      "expiry": "Expiry",
+      "cvc": "Security code",
+      "holder": "Name on card",
+      "address_line1": "Billing address",
+      "address_line2": "Address line 2",
+      "city": "City",
+      "postal_code": "Postal code",
+      "region": "Region or state",
+      "country": "Country"
     },
     "editor": {
       "new": "New item",
@@ -1796,7 +1812,10 @@
       "totpHelp": "Optional: the setup key or otpauth:// link from the site.",
       "generate": "Generate a strong password",
       "dropCode": "Remove the one-time code",
-      "save": "Save"
+      "save": "Save",
+      "expiryPlaceholder": "MM/YY",
+      "countryHelp": "Two letters, such as FR or US.",
+      "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice."
     },
     "show": "Show",
     "hide": "Hide",
@@ -1861,7 +1880,7 @@
       "plainWarning": "Export files from other managers hold your passwords in plain text. Delete the file once it is imported.",
       "reading": "Reading the file…",
       "found": "{count, plural, one {# item} other {# items}} found in this {format} export.",
-      "skipped": "{count, plural, one {# entry was} other {# entries were}} left out (cards, identities or empty entries).",
+      "skipped": "{count, plural, one {# entry was} other {# entries were}} left out (identities, empty entries or cards without a valid number).",
       "previewTable": "Items in the file",
       "selectAll": "Select all",
       "name": "Name",
@@ -1946,6 +1965,61 @@
       "connected": "Password manager connected.",
       "from": "from {name}",
       "readOnly": "This item comes from a password manager: change it there."
+    },
+    "brands": {
+      "visa": "Visa",
+      "mastercard": "Mastercard",
+      "amex": "American Express",
+      "discover": "Discover",
+      "jcb": "JCB",
+      "diners": "Diners Club",
+      "unionpay": "UnionPay",
+      "maestro": "Maestro",
+      "card": "Card"
+    },
+    "purchases": {
+      "open": "Purchases",
+      "rulesTitle": "Purchase rules",
+      "rulesHelp": "The assistant asks you before every payment, except those a rule here allows: on one shop’s site, up to an amount, optionally for one product, under a monthly cap and until a date. The page must show the amount paid. Your bank’s confirmation (3-D Secure) always comes back to you.",
+      "virtualCard": "Use a virtual card with a spending limit for the assistant’s purchases, and rules as narrow as you need.",
+      "noRules": "No rule: every payment is asked.",
+      "ruleLine": "{merchant}: up to {amount} {currency}",
+      "product": "only “{product}”",
+      "anyProduct": "any product",
+      "cap": "{spent} of {cap} {currency} this month",
+      "spent": "{spent} {currency} this month",
+      "until": "until {date}",
+      "expired": "Expired",
+      "delete": "Remove",
+      "deleteRule": "Remove the rule for {merchant}",
+      "newRule": "New rule",
+      "merchant": "Shop site",
+      "merchantHelp": "Its address or host; its subdomains are included.",
+      "productLabel": "Product",
+      "productHelp": "Words the checkout page must show. Leave empty for any product.",
+      "maxAmount": "Largest payment",
+      "currency": "Currency",
+      "monthlyCap": "Monthly cap",
+      "monthlyCapHelp": "What this rule may pay in a calendar month.",
+      "expires": "Until",
+      "add": "Add the rule",
+      "historyTitle": "Purchases",
+      "historyHelp": "Every payment the assistant tried, with what allowed it.",
+      "noPurchases": "No purchase yet.",
+      "attemptLine": "{amount} {currency} on {merchant}",
+      "byRule": "allowed by a rule",
+      "byRemovedRule": "allowed by a rule since removed",
+      "byYou": "asked you",
+      "status": {
+        "asked": "Waiting for you",
+        "approved": "Approved",
+        "submitted": "Paid",
+        "bank_confirmation": "Bank confirmation",
+        "failed": "Not paid",
+        "denied": "Declined",
+        "expired": "Not answered",
+        "cancelled": "Cancelled"
+      }
     }
   },
   "password": {

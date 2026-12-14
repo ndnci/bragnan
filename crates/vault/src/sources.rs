@@ -125,6 +125,8 @@ pub struct Listed {
     pub name: String,
     pub url: Option<String>,
     pub two_factor: bool,
+    /// A card's brand and last four digits (ADR-0054).
+    pub card: Option<Value>,
     pub tags: Vec<String>,
 }
 
@@ -145,6 +147,9 @@ fn listed(reference: String, c: &Candidate) -> Listed {
         name: c.name.clone(),
         url: c.url.clone(),
         two_factor,
+        card: (c.kind == SecretKind::Card)
+            .then(|| crate::cards::summary(&c.fields))
+            .flatten(),
         tags: c.tags.clone(),
     }
 }
@@ -398,8 +403,11 @@ pub async fn apply(
 ) -> Result<usize, Error> {
     let mut kept: Vec<String> = Vec::with_capacity(found.len());
     for item in found {
-        let metadata = items::metadata(item.url.as_deref(), item.two_factor)
+        let mut metadata = items::metadata(item.url.as_deref(), item.two_factor)
             .unwrap_or_else(|_| Value::Object(Map::new()));
+        if let (Some(card), Value::Object(m)) = (&item.card, &mut metadata) {
+            m.insert("card".into(), card.clone());
+        }
         let name: String = item.name.trim().chars().take(200).collect();
         let name = if name.is_empty() { "Item".to_owned() } else { name };
         let tags: Vec<String> = item
