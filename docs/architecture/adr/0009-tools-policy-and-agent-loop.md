@@ -1,6 +1,6 @@
 # ADR-0009: Agent tools, permission policy and the bounded agent loop
 
-Status: Accepted · Date: 2026-12-05
+Status: Accepted, amended by ADR-0054 (standing approvals from purchase rules) · Date: 2026-12-05
 
 ## Context
 The agent must act (read data, change it, act on outside services) without ever doing more than the
