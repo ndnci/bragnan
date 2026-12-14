@@ -836,15 +836,25 @@ impl Digester {
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-        let Some((piece_id, kind, title, source_id, conv_id, context_id, segs, done, pstatus, current)) =
-            piece
+        let Some((
+            piece_id,
+            kind,
+            title,
+            source_id,
+            conv_id,
+            context_id,
+            segment_count,
+            done,
+            piece_status,
+            current,
+        )) = piece
         else {
             tx.commit().await.map_err(db_err)?;
             Self::finish(db, scope, import_id).await?;
             return Ok(Next::Stop);
         };
         // Another job is on it, unless this one is the interrupted job taking over.
-        if pstatus == "running"
+        if piece_status == "running"
             && let Some(run_id) = current
         {
             let fresh: bool = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
@@ -861,7 +871,7 @@ impl Digester {
             }
         }
         tx.commit().await.map_err(db_err)?;
-        if let Some(run_id) = current.filter(|_| pstatus == "running") {
+        if let Some(run_id) = current.filter(|_| piece_status == "running") {
             let _ = runs::finish(
                 db,
                 scope,
@@ -892,7 +902,8 @@ impl Digester {
         let index = usize::try_from(done).unwrap_or(0);
         if index >= total {
             let note = (parts.len() > MAX_SEGMENTS).then_some("partly_read");
-            self.close_piece(db, scope, piece_id, "done", note, segs).await?;
+            self.close_piece(db, scope, piece_id, "done", note, segment_count)
+                .await?;
             return Ok(Next::Continue);
         }
 
