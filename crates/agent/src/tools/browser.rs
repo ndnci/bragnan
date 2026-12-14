@@ -13,9 +13,14 @@
 //! five idle minutes or at thirty minutes. Each person has at most two at once. The database knows
 //! which session is the run's (any worker may carry on the request) and who drives it: the person
 //! can watch it live and take over (BR-002, ADR-0029); `browser_handover` asks them to, for what
-//! only they should do (signing in, a CAPTCHA, a payment). When the person records their browser
-//! steps (BR-003), a picture of the page is kept in Files after each opening, action and tab
-//! switch of the assistant.
+//! only they should do (signing in, a CAPTCHA, a bank's confirmation of a payment). When the
+//! person records their browser steps (BR-003), a picture of the page is kept in Files after each
+//! opening, action and tab switch of the assistant.
+//!
+//! Payments (ADR-0054): a saved card is filled from a handle like a login, never seen by the
+//! model; once it is in a page, only `pay` may click, which names the amount the page must show
+//! and is asked every time unless a purchase rule of the person covers it. A bank's confirmation
+//! is handed over to the person.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -37,6 +42,7 @@ use zeroize::Zeroizing;
 
 use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
+use crate::purchases;
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -150,13 +156,149 @@ impl Shared {
         Ok(session)
     }
 
-    /// The value of a saved login's field for the page open now, and that page's site, which the
-    /// driver checks again right before filling (ADR-0041). The handle only works in this run, for
-    /// `browser_act`, on the site it was given for.
-    async fn secret(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Zeroizing<String>, String), ToolError> {
-        let (item, host) = self.login(ctx, secret).await?;
-        let value = fill_value(&item, secret["field"].as_str().unwrap_or_default())?;
-        Ok((value, host))
+    /// A payment, as the model describes it: what is bought, for how much, where (ADR-0054).
+    async fn payment(
+        &self,
+        ctx: &ToolCtx,
+        args: &Value,
+    ) -> Result<(purchases::NewAttempt, Value), ToolError> {
+        let req = pay_request(args)?;
+        let merchant = self
+            .current_site(ctx)
+            .await?
+            .ok_or_else(|| ToolError::Invalid("Open the checkout page first.".into()))?;
+        let attempt = purchases::NewAttempt {
+            run_id: ctx.run_id,
+            call_key: ctx.idempotency_key.clone(),
+            merchant,
+            product: req.product,
+            amount: req.amount,
+            currency: req.currency,
+        };
+        Ok((attempt, req.target))
+    }
+
+    /// What the person approves for a payment: the amount, the product and the site.
+    async fn pay_note(&self, ctx: &ToolCtx, args: &Value) -> Option<String> {
+        let (a, _) = self.payment(ctx, args).await.ok()?;
+        Some(format!(
+            "Pay {} {} on {} for “{}”",
+            purchases::format_amount(a.amount),
+            a.currency,
+            a.merchant,
+            a.product
+        ))
+    }
+
+    /// Whether a purchase rule covers this payment, on the page as it is now: the page must show
+    /// the amount and the currency, and the rule's product. Not covered, it is recorded as asked.
+    async fn pay_covered(&self, ctx: &ToolCtx, args: &Value) -> Result<bool, ToolError> {
+        let (a, _) = self.payment(ctx, args).await?;
+        let products = {
+            let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+            let p = purchases::products(&mut tx, &a.merchant, &a.currency, a.amount)
+                .await
+                .map_err(failed)?;
+            tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+            p
+        };
+        let shown = self
+            .call(
+                ctx,
+                "checkout",
+                json!({ "amount": a.amount, "currency": a.currency, "products": products }),
+            )
+            .await?;
+        let on_page = shown["host"].as_str() == Some(a.merchant.as_str())
+            && shown["amount_shown"].as_bool() == Some(true)
+            && shown["currency_shown"].as_bool() == Some(true);
+        let seen: std::collections::HashSet<String> = products
+            .iter()
+            .zip(shown["products"].as_array().into_iter().flatten())
+            .filter(|(_, ok)| ok.as_bool() == Some(true))
+            .map(|(p, _)| p.to_lowercase())
+            .collect();
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        let rule = if on_page {
+            purchases::reserve(&mut tx, ctx.scope, &a, &|p: &str| {
+                seen.contains(&p.to_lowercase())
+            })
+            .await
+            .map_err(failed)?
+        } else {
+            purchases::ask(&mut tx, ctx.scope, &a).await.map_err(failed)?;
+            None
+        };
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        Ok(rule.is_some())
+    }
+
+    /// A card fill on a site a purchase rule is for.
+    async fn card_fill_covered(&self, ctx: &ToolCtx, args: &Value) -> Result<bool, ToolError> {
+        let Some(handle) = args["secret"]["handle"].as_str() else {
+            return Ok(false);
+        };
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        let Some((secret_id, site)) = broker::granted(&mut tx, handle, ctx.run_id, ACT)
+            .await
+            .map_err(failed)?
+        else {
+            return Ok(false);
+        };
+        let item = bragnan_vault::items::get(&mut tx, secret_id)
+            .await
+            .map_err(failed)?;
+        let covered =
+            item.meta.kind == "card" && purchases::covers_site(&mut tx, &site).await.map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        Ok(covered)
+    }
+
+    /// Pays (ADR-0054): records the attempt, has the driver check the amount on the page and click,
+    /// and says what happened; a bank's confirmation goes to the person.
+    async fn pay(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
+        let (a, target) = self.payment(ctx, args).await?;
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        purchases::begin(&mut tx, ctx.scope, &a).await.map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        let mut params = target;
+        params["host"] = json!(a.merchant);
+        params["amount"] = json!(a.amount);
+        params["currency"] = json!(a.currency);
+        let r = self.call(ctx, "pay", params).await;
+        let (status, reason) = match &r {
+            Ok(v) if v["bank_check"].as_bool() == Some(true) => (purchases::Status::BankConfirmation, None),
+            Ok(_) => (purchases::Status::Submitted, None),
+            Err(e) => (purchases::Status::Failed, Some(pay_failure(e))),
+        };
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        purchases::finish(&mut tx, &a.call_key, status, reason)
+            .await
+            .map_err(failed)?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        let r = r?;
+        self.visited(ctx, r["url"].as_str(), false).await;
+        let amount = format!("{} {}", purchases::format_amount(a.amount), a.currency);
+        let content = if status == purchases::Status::BankConfirmation {
+            format!(
+                "Clicked to pay {amount} on {}. The bank asks the person to confirm this payment (3-D \
+                 Secure or their banking app): call browser_handover now, with a reason saying so. \
+                 Nothing else can be done on this page until they have.",
+                a.merchant
+            )
+        } else {
+            format!(
+                "Clicked to pay {amount} on {}. Now on {}. Read the page to check that the order went \
+                 through; if it asks for a code or a confirmation, call browser_handover.",
+                a.merchant,
+                place(&r)
+            )
+        };
+        Ok(ToolOutput {
+            content,
+            summary: format!("Paid {amount} on {} for “{}”.", a.merchant, a.product),
+            subject: None,
+        })
     }
 
     /// The site of the page open now, when it has one.
@@ -173,7 +315,8 @@ impl Shared {
         Ok(site(url))
     }
 
-    /// The saved login behind a handle, when it is for the site of the page open now.
+    /// The saved login or card behind a handle, when it is for the site of the page open now; the
+    /// driver checks the site again right before filling (ADR-0041, ADR-0054).
     async fn login(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Resolved, String), ToolError> {
         let host = self
             .current_site(ctx)
@@ -627,15 +770,20 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          field (`username`, `password`, or `totp` for the current two-step code); it is filled in on \
          that site only and you never see it. During a sign-up, when the site shows a two-step key \
          (\"[two-step key]\" in the page, or a QR code to scan), `save_two_factor` with the \
-         `secret` handle of the new login saves it to the vault. Never type card numbers or other \
-         secrets: ask the person to do that part. To attach a file of the person's Files to a form \
+         `secret` handle of the new login saves it to the vault. To pay, get a card handle from \
+         find_credentials (for payment), `type` its fields with `secret` (number, expiry or \
+         expiry_month and expiry_year, cvc, holder, billing address), fill the card last, then \
+         `pay` on the button that pays, with the `amount` and `currency` the page shows and the \
+         `product` bought: the person approves it unless a rule of theirs covers it, and when the \
+         bank asks them to confirm, call browser_handover. Never type a card number, a code from \
+         a bank or another secret yourself. To attach a file of the person's Files to a form \
          (a CV, a scan), `upload` with its `file_id` (from find_files or an attached file) and the \
          upload button or file field as target (none when the page has one file field); the person \
          approves each file sent, at most 10 MB. Read the page again to see the result.",
         json!({
             "type": "object",
             "properties": {
-                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back", "save_two_factor", "upload"] },
+                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back", "save_two_factor", "upload", "pay"] },
                 "role": { "type": "string", "pattern": "^[a-z]{2,20}$" },
                 "name": { "type": "string", "minLength": 1, "maxLength": 500 },
                 "text": { "type": "string", "minLength": 1, "maxLength": 500 },
@@ -645,11 +793,14 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "submit": { "type": "boolean" },
                 "key": { "type": "string", "maxLength": 40 },
                 "file_id": { "type": "string", "maxLength": 40 },
+                "amount": { "type": "string", "pattern": "^[0-9]{1,12}([.,][0-9]{1,2})?$", "description": "For pay: the total the page shows, e.g. 24.90." },
+                "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "For pay: ISO 4217 code, e.g. EUR." },
+                "product": { "type": "string", "minLength": 1, "maxLength": 200, "description": "For pay: what is bought, in words." },
                 "secret": {
                     "type": "object",
                     "properties": {
                         "handle": { "type": "string", "maxLength": 100 },
-                        "field": { "type": "string", "enum": ["username", "password", "totp"] }
+                        "field": { "type": "string", "enum": ["username", "password", "totp", "number", "expiry", "expiry_month", "expiry_year", "cvc", "holder", "address_line1", "address_line2", "city", "postal_code", "region", "country"] }
                     },
                     "required": ["handle"],
                     "additionalProperties": false
@@ -724,7 +875,8 @@ static HANDOVER_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         HANDOVER,
         "Hand the browser to the person",
         "Asks the person to take over this request's browser in the live view, for a step only they \
-         should do: signing in, a CAPTCHA, a payment, a choice that is theirs. Say in `reason` what \
+         should do: signing in, a CAPTCHA, a bank's confirmation of a payment (3-D Secure, their \
+         banking app), a choice that is theirs. Say in `reason` what \
          they should do (they see it). The request waits until they say they are done, then you get \
          the page as they left it. Open the page first with browser_open.",
         json!({
@@ -744,6 +896,9 @@ static HANDOVER_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
 /// current two-step code, computed on the server from the item's key (ADR-0041).
 pub fn fill_value(item: &Resolved, field: &str) -> Result<Zeroizing<String>, ToolError> {
     let missing = || ToolError::Invalid(format!("This saved item has no {field}."));
+    if item.kind == bragnan_vault::store::SecretKind::Card {
+        return item.card_value(field).ok_or_else(missing);
+    }
     match field {
         "username" | "password" => {
             let value = item.field(field).ok_or_else(missing)?;
@@ -762,6 +917,11 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
     if args.get("file_id").is_some() {
         return Err(ToolError::Invalid("file_id is only for upload.".into()));
+    }
+    if args.get("amount").is_some() || args.get("currency").is_some() || args.get("product").is_some() {
+        return Err(ToolError::Invalid(
+            "amount, currency and product are only for pay.".into(),
+        ));
     }
     let mut target = serde_json::Map::new();
     for k in ["role", "name", "text", "exact", "nth"] {
@@ -865,6 +1025,76 @@ fn upload_request(args: &Value) -> Result<(uuid::Uuid, Option<Value>), ToolError
     Ok((id, Some(Value::Object(target))))
 }
 
+/// A payment's arguments (ADR-0054).
+struct PayRequest {
+    amount: i64,
+    currency: String,
+    product: String,
+    target: Value,
+}
+
+fn pay_request(args: &Value) -> Result<PayRequest, ToolError> {
+    if args.get("value").is_some() || args.get("secret").is_some() || args.get("file_id").is_some() {
+        return Err(ToolError::Invalid(
+            "pay takes the amount, the currency, the product and the button that pays.".into(),
+        ));
+    }
+    let amount = args["amount"]
+        .as_str()
+        .and_then(purchases::parse_amount)
+        .ok_or_else(|| ToolError::Invalid("pay needs the amount the page shows, such as 24.90.".into()))?;
+    let currency = args["currency"]
+        .as_str()
+        .filter(|c| c.len() == 3 && c.bytes().all(|b| b.is_ascii_uppercase()))
+        .ok_or_else(|| ToolError::Invalid("pay needs the currency's code, such as EUR.".into()))?
+        .to_owned();
+    let product = args["product"]
+        .as_str()
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .ok_or_else(|| ToolError::Invalid("pay needs the product bought, in words.".into()))?
+        .chars()
+        .take(200)
+        .collect();
+    let mut target = serde_json::Map::new();
+    for k in ["role", "name", "text", "exact", "nth"] {
+        if let Some(v) = args.get(k) {
+            target.insert(k.into(), v.clone());
+        }
+    }
+    if !target.contains_key("role") && !target.contains_key("text") {
+        return Err(ToolError::Invalid(
+            "pay needs the button that pays, by role (with a name) or by text.".into(),
+        ));
+    }
+    Ok(PayRequest {
+        amount,
+        currency,
+        product,
+        target: Value::Object(target),
+    })
+}
+
+/// A short code for a failed payment, from the driver's refusal.
+fn pay_failure(e: &ToolError) -> &'static str {
+    let m = match e {
+        ToolError::Invalid(m) | ToolError::Failed(m) => m.as_str(),
+    };
+    if m.contains("does not show this amount") {
+        "amount_not_shown"
+    } else if m.contains("does not show this currency") {
+        "currency_not_shown"
+    } else if m.contains("another site") {
+        "wrong_site"
+    } else if m.contains("bank asks") {
+        "bank_confirmation"
+    } else if m.contains("match") {
+        "not_found"
+    } else {
+        "failed"
+    }
+}
+
 /// The driver messages that carry a file, in order.
 fn upload_parts(bytes: &[u8]) -> impl Iterator<Item = Value> + '_ {
     bytes
@@ -873,10 +1103,10 @@ fn upload_parts(bytes: &[u8]) -> impl Iterator<Item = Value> + '_ {
         .map(|(seq, part)| json!({ "seq": seq, "data": STANDARD.encode(part) }))
 }
 
-/// The risk of a `browser_act` call: an upload sends a file of the person's out, and is asked
-/// every time (ADR-0052).
+/// The risk of a `browser_act` call: an upload sends a file of the person's out (ADR-0052) and a
+/// payment spends their money (ADR-0054); both are asked every time.
 fn act_risk(args: &Value) -> Risk {
-    if args["action"].as_str() == Some("upload") {
+    if matches!(args["action"].as_str(), Some("upload" | "pay")) {
         Risk::Critical
     } else {
         ACT_DEF.risk
@@ -918,7 +1148,23 @@ impl Tool for BrowserTool {
                 Kind::Act if args["action"].as_str() == Some("upload") => {
                     self.shared.upload_note(ctx, args).await
                 }
+                Kind::Act if args["action"].as_str() == Some("pay") => self.shared.pay_note(ctx, args).await,
                 _ => None,
+            }
+        })
+    }
+
+    /// A purchase rule of the person (ADR-0054) covers a payment it allows on this page, and the
+    /// card fills on its site.
+    fn standing_approval<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async move {
+            if !matches!(self.kind, Kind::Act) {
+                return false;
+            }
+            match args["action"].as_str() {
+                Some("pay") => self.shared.pay_covered(ctx, args).await.unwrap_or(false),
+                Some("type") => self.shared.card_fill_covered(ctx, args).await.unwrap_or(false),
+                _ => false,
             }
         })
     }
@@ -1006,6 +1252,9 @@ impl Tool for BrowserTool {
                     if args["action"].as_str() == Some("upload") {
                         return s.upload(&ctx, &args).await;
                     }
+                    if args["action"].as_str() == Some("pay") {
+                        return s.pay(&ctx, &args).await;
+                    }
                     let (method, params, said) = match args.get("secret") {
                         None => act(&args)?,
                         Some(secret) => {
@@ -1015,12 +1264,26 @@ impl Tool for BrowserTool {
                                 ));
                             }
                             let field = secret["field"].as_str().unwrap_or_default().to_owned();
-                            let (value, page) = s.secret(&ctx, secret).await?;
+                            let (item, page) = s.login(&ctx, secret).await?;
+                            let is_card = item.kind == bragnan_vault::store::SecretKind::Card;
+                            // A card is never sent by a keystroke: `pay` is the step that pays.
+                            if is_card && args["submit"].as_bool() == Some(true) {
+                                return Err(ToolError::Invalid(
+                                    "A card field is filled without submit: pay with `pay`.".into(),
+                                ));
+                            }
+                            let value = fill_value(&item, &field)?;
+                            drop(item);
                             let mut filled = args.clone();
                             filled["value"] = json!(value.as_str());
                             let (method, mut params, _) = act(&filled)?;
                             params["host"] = json!(page);
-                            (method, params, format!("Filled in the saved {field}"))
+                            if is_card {
+                                params["card"] = json!(field);
+                                (method, params, format!("Filled in the card's {field}"))
+                            } else {
+                                (method, params, format!("Filled in the saved {field}"))
+                            }
                         }
                     };
                     let r = s.call(&ctx, method, params).await?;

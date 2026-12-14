@@ -200,6 +200,14 @@ pub trait Tool: Send + Sync {
     fn approval_note<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
         Box::pin(async { None })
     }
+
+    /// Whether a standing approval the person wrote on screen covers this very call, when the
+    /// policy would ask: a purchase rule for a payment (ADR-0054). It may record the call. It is
+    /// asked only when the answer would be "ask", so a blocked tool stays blocked; only rules the
+    /// person wrote may say yes, never something a tool wrote. Default: no.
+    fn standing_approval<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async { false })
+    }
 }
 
 /// The definition the policy decides on for one call: the tool's, with the risk the arguments

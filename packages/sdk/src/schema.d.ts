@@ -4527,6 +4527,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vault/purchase-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPurchaseRules"];
+        put?: never;
+        post: operations["createPurchaseRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/purchase-rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePurchaseRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vault/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPurchases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/sources": {
         parameters: {
             query?: never;
@@ -7344,6 +7392,24 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        /** @description A purchase rule: payments the assistant may make without asking. */
+        NewPurchaseRule: {
+            /** @description ISO 4217 code, such as EUR. */
+            currency: string;
+            /**
+             * Format: date-time
+             * @description After this time the rule covers nothing.
+             */
+            expires_at?: string | null;
+            /** @description The largest payment, a decimal number such as 30 or 24.90. */
+            max_amount: string;
+            /** @description The shop's site (a host or an address); its subdomains are included. */
+            merchant: string;
+            /** @description What the rule may pay in a calendar month (UTC), at least the largest payment. */
+            monthly_cap?: string | null;
+            /** @description Words the checkout page or its address must show; any product when absent. */
+            product?: string | null;
+        };
         NewS3Backend: {
             access_key: string;
             /** @description Allow a private-network endpoint (e.g. MinIO on the LAN). */
@@ -7688,6 +7754,47 @@ export interface components {
             /** @description Answers simple requests that change nothing. */
             light?: string | null;
             performance?: string | null;
+        };
+        /** @description One purchase attempt as the person sees it. */
+        PurchaseAttempt: {
+            /** @description A decimal number. */
+            amount: string;
+            /** @description The person's answer when they were asked: `pending`, `approved`, `denied` or `expired`. */
+            approval?: string | null;
+            /** @description A rule covered it (it may have been removed since). */
+            by_rule: boolean;
+            /** Format: date-time */
+            created_at: string;
+            currency: string;
+            /** Format: uuid */
+            id: string;
+            merchant: string;
+            product: string;
+            reason?: string | null;
+            /** Format: uuid */
+            rule_id?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** @description `asked`, `approved`, `submitted`, `bank_confirmation` or `failed`. */
+            status: string;
+        };
+        /** @description A rule as listed, its amounts as decimal numbers. */
+        PurchaseRule: {
+            /** Format: date-time */
+            created_at: string;
+            currency: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            max_amount: string;
+            /** @description The site (and its subdomains). */
+            merchant: string;
+            monthly_cap?: string | null;
+            /** @description Words the page or its address must show. */
+            product?: string | null;
+            /** @description Covered by this rule since the start of the month (UTC). */
+            spent_this_month: string;
         };
         /** @description A browser that receives Web Push. The endpoint is a bearer capability: only its host is shown. */
         PushDevice: {
@@ -8878,6 +8985,12 @@ export interface components {
             /** @description For reveals: `user.reveal`, `user.copy`, `user.totp`, or what used it (`provider.call`, …). */
             reason?: string | null;
         };
+        /** @description What a card shows in clear. */
+        VaultCardSummary: {
+            /** @description `visa`, `mastercard`, `amex`, `discover`, `jcb`, `diners`, `unionpay`, `maestro` or `card`. */
+            brand: string;
+            last4: string;
+        };
         VaultCode: {
             code: string;
             /** Format: int64 */
@@ -8909,6 +9022,7 @@ export interface components {
             format?: string | null;
         };
         VaultImportItem: {
+            card?: components["schemas"]["VaultCardSummary"] | null;
             /**
              * Format: uuid
              * @description Already in the vault.
@@ -8919,7 +9033,10 @@ export interface components {
             index: number;
             kind: string;
             name: string;
-            /** @description Fixes made while reading: `totp_dropped`. */
+            /**
+             * @description Fixes made while reading: `totp_dropped`, and for cards `expiry_dropped`, `cvc_dropped`,
+             *     `country_dropped`.
+             */
             notes: string[];
             /** @description Earlier in the same file. */
             repeated: boolean;
@@ -8930,7 +9047,7 @@ export interface components {
         VaultImportPreview: {
             format: string;
             items: components["schemas"]["VaultImportItem"][];
-            /** @description Entries left out (cards, identities, empty entries…). */
+            /** @description Entries left out (identities, empty entries, cards without a valid number…). */
             skipped: number;
             /** @description Live imports: pass it back to the import, which is refused if the source changed. */
             snapshot?: string | null;
@@ -8948,6 +9065,7 @@ export interface components {
             created: number;
         };
         VaultItem: {
+            card?: components["schemas"]["VaultCardSummary"] | null;
             /** Format: date-time */
             created_at: string;
             expired: boolean;
@@ -8957,7 +9075,10 @@ export interface components {
             has_totp: boolean;
             /** Format: uuid */
             id: string;
-            /** @description `login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`. */
+            /**
+             * @description `login`, `api_key`, `note`, `totp`, `card`, or (managed elsewhere) `provider_key`,
+             *     `connector_token`.
+             */
             kind: string;
             /** Format: date-time */
             last_used_at?: string | null;
@@ -20313,6 +20434,113 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPurchaseRules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRule"][];
+                };
+            };
+        };
+    };
+    createPurchaseRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPurchaseRule"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRule"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePurchaseRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPurchases: {
+        parameters: {
+            query?: {
+                /** @description At most 500 (default 100). */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseAttempt"][];
                 };
             };
         };

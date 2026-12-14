@@ -149,6 +149,13 @@ impl Resolved {
         self.fields.get(key).and_then(Value::as_str)
     }
 
+    /// The value of a card's field to fill in a checkout (ADR-0054), when this is a card.
+    pub fn card_value(&self, field: &str) -> Option<Zeroizing<String>> {
+        (self.kind == SecretKind::Card)
+            .then(|| crate::cards::fill(&self.fields, field))
+            .flatten()
+    }
+
     /// Every value of the secret, longest first, to redact from what a tool returns.
     pub fn values(&self) -> Vec<&str> {
         let mut v: Vec<&str> = self

@@ -1,6 +1,6 @@
 # ADR-0006 — Vault envelope encryption and secret broker
 
-Status: Accepted · Date: 2026-12-04
+Status: Accepted, amended by ADR-0054 (payment cards) · Date: 2026-12-04
 
 ## Decision
 - AEAD: XChaCha20-Poly1305 (RustCrypto `chacha20poly1305`), random 192-bit nonces (safe for random generation).
@@ -67,8 +67,9 @@ Status: Accepted · Date: 2026-12-04
 
 - **Import** reads unencrypted exports from Bitwarden (JSON, CSV), 1Password (1PUX, CSV), Proton
   Pass (JSON or its ZIP, CSV) and LastPass (CSV). The format is detected from the content when not
-  given. Files are capped at 10 MiB (50 MiB per archive entry, 5,000 items); cards, identities and
-  empty entries are counted as skipped, and an unreadable one-time code key is dropped with a note
+  given. Files are capped at 10 MiB (50 MiB per archive entry, 5,000 items); identities, empty entries
+  and cards without a valid number are counted as skipped (cards are kept as `card` items since
+  ADR-0054), and an unreadable one-time code key is dropped with a note
   rather than failing the item.
 - Import is two steps: `POST /vault/import/preview` parses the file and returns names, usernames,
   sites and flags only, never passwords; nothing is stored. `POST /vault/import` sends the same

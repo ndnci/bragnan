@@ -28,7 +28,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useNotify } from "../ui";
-import { KindIcon } from "./kinds";
+import { cardLabel, KindIcon } from "./kinds";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -343,6 +343,7 @@ function PreviewTable({
   label: string;
 }) {
   const t = useTranslations("vault.transfer");
+  const tv = useTranslations("vault");
   const all = items.length > 0 && picked.size === items.length;
   function toggle(index: number, on: boolean) {
     setPicked((prev) => {
@@ -390,9 +391,11 @@ function PreviewTable({
                   </span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm text-ink">{i.name}</span>
-                    {(i.username || i.url) && (
+                    {(i.username || i.url || i.card) && (
                       <span className="truncate text-xs text-muted">
-                        {[i.username, i.url].filter(Boolean).join(" · ")}
+                        {[i.username, i.url, cardLabel(i.card, tv(`brands.${i.card?.brand ?? "card"}`))]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </span>
                     )}
                   </span>

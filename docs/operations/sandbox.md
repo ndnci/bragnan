@@ -191,6 +191,12 @@ Then turn **Browser** on in **Administration → Instance → Code sandbox**.
   browser actions; the answer cannot be remembered. Files of at most 10 MB; trashed and
   quarantined files are refused. The file goes to the page from memory and is not written in the
   browser's container.
+- **Payments** (ADR-0054): with a card saved in the vault, the assistant fills a checkout (also in
+  the payment provider's frame) without seeing the card, and pays with a step that names the
+  amount the page must show. It asks you every time, unless a purchase rule you wrote in
+  **Vault → Purchases** covers the payment. While card details are in the page, reads hide them,
+  pictures are refused and only that payment step may click. When your bank asks you to confirm,
+  the assistant hands the browser to you. Use a virtual card with a spending limit.
 - Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
   type passwords; sites that need a sign-in, a CAPTCHA or block automated browsers are left to
   you.

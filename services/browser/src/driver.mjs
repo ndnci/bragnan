@@ -11,6 +11,11 @@
 import { createInterface } from "node:readline";
 import { chromium } from "playwright-core";
 import {
+  bankCheck,
+  checkPay,
+  hideCardValues,
+  showsAmount,
+  showsCurrency,
   MAX_BYTES,
   MAX_FILL,
   MAX_TABS,
@@ -67,6 +72,13 @@ let current = null;
 const downloads = [];
 /** The file being sent for an upload (ADR-0052), part by part, in memory only. */
 const uploadParts = new UploadParts();
+/** Card values filled in pages (ADR-0054): hidden from every read while the browser lives. */
+const cardValues = new Set();
+/** Of those, the ones that mean a payment is ready (number, code, expiry): while one is in a
+ * field of the page, only `pay` may click. */
+const cardGate = new Set();
+/** A payment was clicked: until the page shows no bank confirmation, the assistant waits. */
+let payPending = false;
 
 /** @param {Page} page */
 function track(page) {
@@ -140,13 +152,14 @@ async function settle(p) {
   }
 }
 
-/** @param {Page} p @param {Record<string, unknown>} params */
-function locate(p, params) {
-  const t = checkTarget(params);
-  const all = t.role
-    ? p.getByRole(/** @type {any} */ (t.role), t.name ? { name: t.name, exact: t.exact } : {})
-    : p.getByText(/** @type {string} */ (t.text), { exact: t.exact });
-  return { all, nth: t.nth };
+/**
+ * The elements a target names in one frame.
+ * @param {import("playwright-core").Frame} f @param {ReturnType<typeof checkTarget>} t
+ */
+function locate(f, t) {
+  return t.role
+    ? f.getByRole(/** @type {any} */ (t.role), t.name ? { name: t.name, exact: t.exact } : {})
+    : f.getByText(/** @type {string} */ (t.text), { exact: t.exact });
 }
 
 /** A key's base32 secret, to tell whether two finds are the same key. @param {string} k */
@@ -243,17 +256,103 @@ function hostOf(url) {
   }
 }
 
-/** One element, or a refusal that says how many match. @param {Page} p @param {Record<string, unknown>} params */
+/**
+ * One element, or a refusal that says how many match. The page itself first; when nothing in it
+ * matches, its frames (a payment provider's card fields live in one, ADR-0054).
+ * @param {Page} p @param {Record<string, unknown>} params
+ */
 async function one(p, params) {
-  const { all, nth } = locate(p, params);
-  const count = await all.count();
-  if (count === 0) throw refusal("No element matches.", "not_found");
-  if (nth !== undefined) {
-    if (nth >= count) throw refusal(`Only ${count} elements match.`, "not_found");
-    return all.nth(nth);
+  const t = checkTarget(params);
+  const main = p.mainFrame();
+  for (const f of [main, ...p.frames().filter((x) => x !== main)]) {
+    const all = locate(f, t);
+    const count = await all.count().catch(() => 0);
+    if (count === 0) continue;
+    if (t.nth !== undefined) {
+      if (t.nth >= count) throw refusal(`Only ${count} elements match.`, "not_found");
+      return all.nth(t.nth);
+    }
+    if (count > 1) throw refusal(`${count} elements match: give nth (from 0).`, "ambiguous");
+    return all;
   }
-  if (count > 1) throw refusal(`${count} elements match: give nth (from 0).`, "ambiguous");
-  return all;
+  throw refusal("No element matches.", "not_found");
+}
+
+/** The visible text of the page and of its frames. @param {Page} p */
+async function pageText(p) {
+  const parts = [];
+  for (const f of p.frames().slice(0, 10)) {
+    parts.push(
+      await f
+        .locator("body")
+        .innerText({ timeout: 2_000 })
+        .catch(() => ""),
+    );
+  }
+  return parts.join("\n");
+}
+
+/** The accessibility tree or text of the frames of a page, each under its site. @param {Page} p @param {"aria" | "text"} mode */
+async function framesContent(p, mode) {
+  const main = p.mainFrame();
+  const parts = [];
+  for (const f of p
+    .frames()
+    .filter((x) => x !== main)
+    .slice(0, 5)) {
+    const body = f.locator("body");
+    const content =
+      mode === "text"
+        ? await body.innerText({ timeout: 2_000 }).catch(() => "")
+        : await body.ariaSnapshot({ timeout: 2_000 }).catch(() => "");
+    if (content.trim().length > 0) parts.push(`- frame from ${hostOf(f.url()) || "this page"}:\n${content}`);
+  }
+  return parts.join("\n");
+}
+
+/** Whether a card value that makes a payment ready is still in a field of the page. @param {Page} p */
+async function cardFilled(p) {
+  if (cardGate.size === 0) return false;
+  const wanted = [...cardGate].map((v) => v.replace(/[\s-]/g, ""));
+  for (const f of p.frames()) {
+    const values = await f
+      .$$eval("input, textarea", (els) => els.map((e) => /** @type {HTMLInputElement} */ (e).value))
+      .catch(() => /** @type {string[]} */ ([]));
+    if (values.some((v) => wanted.includes(v.replace(/[\s-]/g, "")))) return true;
+  }
+  return false;
+}
+
+/** Refuses an action that could pay while card details are filled in: that is `pay`'s. @param {Page} p */
+async function refuseWithCard(p) {
+  if (await cardFilled(p)) {
+    throw refusal(
+      "Card details are filled in on this page: the step that pays is `pay`, with the amount. Nothing was done.",
+      "card_filled",
+    );
+  }
+}
+
+/** Whether the page shows a bank's confirmation. @param {Page} p */
+async function bankShown(p) {
+  const frames = p.frames().map((f) => ({ url: f.url(), name: f.name() }));
+  const text = await p
+    .locator("body")
+    .innerText({ timeout: 2_000 })
+    .catch(() => "");
+  return bankCheck({ text: text.slice(0, 20_000), frames });
+}
+
+/** After a payment, the assistant waits while the bank asks the person to confirm. @param {Page} p */
+async function refuseWhileBankAsks(p) {
+  if (!payPending) return;
+  if (await bankShown(p)) {
+    throw refusal(
+      "The bank asks the person to confirm this payment: call browser_handover so they do it. Nothing was done.",
+      "bank_confirmation",
+    );
+  }
+  payPending = false;
 }
 
 /** @type {Record<string, (params: Record<string, unknown>) => Promise<unknown>>} */
@@ -267,13 +366,17 @@ const methods = {
   async read(params) {
     const p = await page();
     const mode = params.mode === "text" ? "text" : "aria";
-    const raw =
+    const own =
       mode === "text" ? await p.locator("body").innerText() : await p.locator("body").ariaSnapshot();
-    const { text, truncated } = bounded(maskKeys(redact(raw, await secrets(p))));
+    const frames = await framesContent(p, mode);
+    const raw = frames ? `${own}\n${frames}` : own;
+    const { text, truncated } = bounded(hideCardValues(maskKeys(redact(raw, await secrets(p))), cardValues));
     return { ...(await where(p)), mode, content: text, truncated };
   },
   async click(params) {
     const p = await page();
+    await refuseWhileBankAsks(p);
+    await refuseWithCard(p);
     await (await one(p, params)).click();
     await settle(p);
     return where(/** @type {Page} */ (current ?? p));
@@ -289,8 +392,21 @@ const methods = {
     if (typeof params.host === "string" && hostOf(p.url()) !== params.host) {
       throw refusal("The page is on another site now: nothing was filled in.", "wrong_site");
     }
+    await refuseWhileBankAsks(p);
+    if (params.submit === true) await refuseWithCard(p);
     const field = await one(p, params);
     await field.fill(value);
+    // A card value (ADR-0054): hidden from reads from now on; the number, code and expiry mean
+    // the page is ready to pay.
+    if (typeof params.card === "string") {
+      cardValues.add(value);
+      if (
+        ["number", "cvc", "expiry", "expiry_month", "expiry_year"].includes(params.card) &&
+        value.length >= 3
+      ) {
+        cardGate.add(value);
+      }
+    }
     if (params.submit === true) {
       await field.press("Enter");
       await settle(p);
@@ -350,6 +466,8 @@ const methods = {
     if (hostOf(p.url()) !== u.host) {
       throw refusal("The page is on another site now: no file was sent.", "wrong_site");
     }
+    await refuseWhileBankAsks(p);
+    await refuseWithCard(p);
     const payload = { name: u.name, mimeType: u.mime, buffer: file };
     if (u.target === null) {
       const inputs = p.locator("input[type=file]");
@@ -376,23 +494,77 @@ const methods = {
     await settle(p);
     return { ...(await where(p)), name: u.name, size: u.size };
   },
+  // What a checkout shows (ADR-0054), for the server to tell whether a purchase rule covers a
+  // payment: the amount, the currency and the products named by the rules for this site.
+  async checkout(params) {
+    const p = await page();
+    const text = await pageText(p);
+    const lower = `${text}\n${p.url()}`.toLowerCase();
+    const products = Array.isArray(params.products) ? params.products.slice(0, 50) : [];
+    return {
+      ...(await where(p)),
+      host: hostOf(p.url()),
+      amount_shown:
+        Number.isInteger(params.amount) && showsAmount(text, /** @type {number} */ (params.amount)),
+      currency_shown: typeof params.currency === "string" && showsCurrency(text, params.currency),
+      products: products.map((x) => typeof x === "string" && x.length > 0 && lower.includes(x.toLowerCase())),
+    };
+  },
+  // A payment (ADR-0054): on the approved site only, when the page shows its amount and currency,
+  // by a click on the element that pays. Then the bank may ask the person to confirm.
+  async pay(params) {
+    const v = checkPay(params);
+    const p = await page();
+    if (hostOf(p.url()) !== v.host) {
+      throw refusal("The page is on another site now: nothing was paid.", "wrong_site");
+    }
+    await refuseWhileBankAsks(p);
+    const text = await pageText(p);
+    if (!showsAmount(text, v.amount)) {
+      throw refusal(
+        "The page does not show this amount: nothing was paid. Read the page again.",
+        "amount_not_shown",
+      );
+    }
+    if (!showsCurrency(text, v.currency)) {
+      throw refusal("The page does not show this currency: nothing was paid.", "currency_not_shown");
+    }
+    const el = await one(p, /** @type {Record<string, unknown>} */ (v.target));
+    await el.click();
+    await settle(p);
+    payPending = true;
+    // A bank's check takes a moment to appear.
+    let bank = false;
+    for (let i = 0; i < 6 && !bank; i += 1) {
+      await p.waitForTimeout(500);
+      bank = await bankShown(/** @type {Page} */ (current ?? p));
+    }
+    return { ...(await where(/** @type {Page} */ (current ?? p))), bank_check: bank };
+  },
   async select(params) {
     const p = await page();
     const value = params.value;
     if (typeof value !== "string" || value.length === 0 || value.length > 500) {
       throw refusal("The option is text of 1 to 500 characters.", "invalid_value");
     }
+    await refuseWhileBankAsks(p);
+    await refuseWithCard(p);
     await (await one(p, params)).selectOption({ label: value });
     return where(p);
   },
   async press(params) {
     const p = await page();
-    await p.keyboard.press(checkKey(params.key));
+    const key = checkKey(params.key);
+    await refuseWhileBankAsks(p);
+    await refuseWithCard(p);
+    await p.keyboard.press(key);
     await settle(p);
     return where(/** @type {Page} */ (current ?? p));
   },
   async back() {
     const p = await page();
+    await refuseWhileBankAsks(p);
+    await refuseWithCard(p);
     await p.goBack({ waitUntil: "domcontentloaded" });
     return where(p);
   },
@@ -413,6 +585,9 @@ const methods = {
   },
   async screenshot(params) {
     const p = await page();
+    if (await cardFilled(p)) {
+      throw refusal("Card details are filled in on this page: no picture is taken of it.", "secret");
+    }
     const fullPage = params.full_page === true;
     // Two-step keys on the page, written or as QR codes, are covered, as they are hidden from
     // page reads.
@@ -477,7 +652,8 @@ const methods = {
   // field holds something.
   async capture() {
     const p = await page();
-    if ((await secrets(p)).length > 0) return { ...(await where(p)), skipped: "secret" };
+    if ((await secrets(p)).length > 0 || (await cardFilled(p)))
+      return { ...(await where(p)), skipped: "secret" };
     const data = await p.screenshot({ type: "jpeg", quality: 60 });
     return { ...(await where(p)), type: "image/jpeg", data: data.toString("base64") };
   },

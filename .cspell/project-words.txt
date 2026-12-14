@@ -23,7 +23,9 @@ apikey
 appdb
 asimd
 assignables
+authenticat
 AUTHENTICATIONFAILED
+authori
 Authserv
 autopush
 averylongservern
@@ -54,6 +56,7 @@ BYWEEKNO
 BYYEARDAY
 cand
 cardnumber
+ccnum
 cdef
 cdylib
 CGNAT
@@ -110,6 +113,7 @@ ERRCODE
 evals
 evilexample
 evilpypi
+evilshop
 examplebucket
 exposable
 extversion
@@ -197,6 +201,7 @@ MAXTIME
 memsize
 Meteo
 mmin
+MMYY
 modalhead
 mountinfo
 MPLBACKEND
@@ -303,6 +308,7 @@ Scaleway
 sccache
 seccomp
 sectiontitle
+securecode
 serror
 serviceworker
 setcookie
@@ -333,6 +339,7 @@ tabler
 targz
 teamnotes
 thiserror
+threeds
 timedatectl
 tini
 tmpfs
@@ -345,6 +352,7 @@ trgm
 tzdb
 Ulimits
 Unconfigured
+unionpay
 Unlicense
 unrun
 urandom

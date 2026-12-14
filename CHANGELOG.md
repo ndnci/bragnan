@@ -27,6 +27,16 @@ its Conventional Commits.
   (ADR-0050). The host can name a model for each profile and a light model
   (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
 
+### Vault
+- Keep payment cards in the vault: only their brand and last four digits are shown until you
+  reveal them, and imports from Bitwarden, 1Password and Proton Pass keep them as cards.
+- The assistant can pay at a checkout with a saved card it never sees. It asks you before each
+  payment, naming the amount, the product and the site, unless a purchase rule you wrote in
+  **Vault → Purchases** allows it (one shop, a largest amount, optionally a product, a monthly cap
+  and an end date). The page must show the amount paid, and your bank's confirmation always comes
+  back to you. Every payment it tried is listed with what allowed it. Use a virtual card with a
+  spending limit (ADR-0054).
+
 ### Imports
 - **Move from another assistant** in **Settings → Import**: upload an archive of OpenClaw,
   Hermes Agent or Claude Code, or a ChatGPT export. A preview shows where each part goes; then

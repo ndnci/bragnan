@@ -75,7 +75,7 @@ phone. Phone notifications say only that something is waiting, never what.
 
 ## The vault
 
-Passwords, API keys and one-time codes, encrypted with the instance's master key. The agent uses
+Passwords, API keys, one-time codes and payment cards, encrypted with the instance's master key. The agent uses
 a secret through the broker, never sees it in clear text, and asks before each use you have not
 allowed. Import from other password managers.
 ([ADR-0006](../architecture/adr/0006-vault-envelope-encryption.md))
@@ -88,6 +88,18 @@ way. If the site shows a two-step key, it goes straight to that login without th
 it. A login for a sign-up Bragnan could not confirm is marked "Not confirmed": keep or delete it.
 ([ADR-0041](../architecture/adr/0041-credentials-in-the-browser.md),
 [ADR-0042](../architecture/adr/0042-new-logins-saved-by-the-assistant.md))
+
+Payment cards live in the vault too, encrypted like the rest: only their brand and last four
+digits are kept in clear. At a checkout, the browser fills the card in (often in the payment
+provider's frame) without the model seeing it, and the assistant pays with a dedicated step that
+names the amount, the currency and the product; the page must show that amount. Each payment is
+asked first, unless a **purchase rule** you wrote under **Vault → Purchases** allows it: one shop's
+site, a largest amount in one currency, optionally a product the page must show, a monthly cap
+and an end date. When your bank asks you to confirm (3-D Secure, your banking app), the browser is
+handed to you. Every payment the assistant tried is listed there, with what allowed it. Give the
+assistant a **virtual card with a spending limit** (many banks offer them) and rules as narrow as
+you need. Cards are kept when you import from Bitwarden, 1Password or Proton Pass.
+([ADR-0054](../architecture/adr/0054-payment-cards-and-purchase-rules.md))
 
 A 1Password vault can stay where it is: connect it through 1Password Connect and Bragnan lists
 its items, then reads a value from 1Password only when it is used. Nothing but names and sites is
