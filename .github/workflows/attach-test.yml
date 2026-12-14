@@ -1,0 +1,37 @@
+# Temporary: checks that SCREENSHOTS_UPLOAD_TOKEN uploads with gh --attach, in a comment and
+# in the pull request body (a local path rewritten to the uploaded URL). Never merged.
+name: Attach test
+
+on:
+  pull_request:
+    paths: [.github/workflows/attach-test.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Upload with the bot token
+        env:
+          GH_TOKEN: ${{ secrets.SCREENSHOTS_UPLOAD_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set +e -u
+          gh --version | head -1
+          gh api user --jq '"token user: " + .login'
+          cp apps/extension/public/icon/128.png "$RUNNER_TEMP/icon.png"
+          cp apps/extension/public/icon/96.png "$RUNNER_TEMP/icon96.png"
+          cd "$RUNNER_TEMP"
+          printf 'Attach test (bot comment): ![icon](./icon.png)\n' > comment.md
+          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body-file comment.md --attach ./icon.png
+          echo "comment exit status: $?"
+          gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body --jq .body > body.md
+          printf '\n\n| Screen | After |\n|---|---|\n| icon | <img src="./icon96.png" width="96"> |\n' >> body.md
+          gh pr edit "$PR" -R "$GITHUB_REPOSITORY" --body-file body.md --attach ./icon96.png
+          echo "edit exit status: $?"
+          gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body --jq .body | tail -n 3
