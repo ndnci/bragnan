@@ -89,14 +89,16 @@ pub async fn for_call(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Option
     .map_err(db_err)
 }
 
-/// Readable description of a call for the approval card (arguments are redacted and bounded).
-pub fn describe(def: &ToolDef, args: &Value) -> (String, Value) {
+/// Readable description of a call for the approval card (arguments are redacted and bounded),
+/// followed by the tool's note for the person when it has one (ADR-0052).
+pub fn describe(def: &ToolDef, args: &Value, note: Option<&str>) -> (String, Value) {
     let redacted = bragnan_core::redact::redact_json(args);
     let mut shown = redacted.to_string();
     if shown.chars().count() > 600 {
         shown = shown.chars().take(600).collect::<String>() + "…";
     }
-    (format!("{}: {shown}", def.title), redacted)
+    let note = note.map(|n| format!(" — {n}")).unwrap_or_default();
+    (format!("{}: {shown}{note}", def.title), redacted)
 }
 
 /// Creates the approval request for a call, emits `approval.requested` and schedules its expiry.
@@ -110,8 +112,9 @@ pub async fn request(
     call_id: &str,
     args: &Value,
     reason: Option<&str>,
+    note: Option<&str>,
 ) -> Result<Approval, Error> {
-    let (summary, arguments) = describe(def, args);
+    let (summary, arguments) = describe(def, args, note);
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason)
