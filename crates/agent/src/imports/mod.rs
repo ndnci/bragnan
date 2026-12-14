@@ -8,6 +8,7 @@
 pub mod archive;
 pub mod conv;
 pub mod digest;
+pub mod remote;
 pub mod scan;
 pub mod text;
 
@@ -256,6 +257,17 @@ pub async fn create(
     staged: &Staged,
     file_name: Option<String>,
 ) -> Result<AgentImport, Error> {
+    create_with(x, scope, staged, file_name, archive::Links::Refuse).await
+}
+
+/// Like [`create`], with the rule for links (a folder fetched over SSH leaves them out).
+pub(crate) async fn create_with(
+    x: &Imports,
+    scope: Scope,
+    staged: &Staged,
+    file_name: Option<String>,
+    links: archive::Links,
+) -> Result<AgentImport, Error> {
     {
         let mut tx = x.db.scoped(scope).await?;
         sweep(x, &mut tx).await?;
@@ -264,7 +276,7 @@ pub async fn create(
     let id = Uuid::now_v7();
     let dir = dir_of(&x.stores, id);
     let (archive, target) = (staged.path.clone(), dir.clone());
-    let unpacked = tokio::task::spawn_blocking(move || archive::unpack(&archive, &target))
+    let unpacked = tokio::task::spawn_blocking(move || archive::unpack_with(&archive, &target, links))
         .await
         .map_err(Error::internal);
     staged.discard().await;

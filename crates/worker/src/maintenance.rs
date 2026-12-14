@@ -99,6 +99,10 @@ impl Handler for Purge {
                     .await
                     .map_err(|e| JobError::Retryable(e.to_string()))?
                     .rows_affected();
+            // Keys of imports over SSH that were never used (ADR-0057).
+            let ssh_import_keys = bragnan_agent::imports::remote::expire(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
             // Statistics: old calls become daily totals; budgets and statistics read both.
             let usage_rolled_up = bragnan_agent::stats::rollup(ctx.db(), usage_detail_days)
                 .await
@@ -113,6 +117,7 @@ impl Handler for Purge {
                 ephemeral,
                 notifications,
                 oauth_attempts,
+                ssh_import_keys,
                 "maintenance purge done"
             );
             Ok(())
