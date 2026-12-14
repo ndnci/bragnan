@@ -14,3 +14,6 @@ d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/cloud_contracts.rs:gen
 d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/core/src/config.rs:generic-api-key:1784
 d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/managed_provider.rs:generic-api-key:156
 d0bfaebf3ffebf31eee160d16a4f97eca091adef:crates/api/tests/managed_provider.rs:generic-api-key:176
+bb7613f06fad31ee1582d92c7fd49529c8ffe7df:crates/agent/src/imports/conv.rs:generic-api-key:398
+bb7613f06fad31ee1582d92c7fd49529c8ffe7df:crates/agent/src/imports/text.rs:generic-api-key:493
+723293d6fc26f15000d70d713b980ec15f542b6c:docs/architecture/adr/0057-imports-over-ssh.md:generic-api-key:47
