@@ -27,6 +27,14 @@ its Conventional Commits.
   (ADR-0050). The host can name a model for each profile and a light model
   (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
 
+### Imports
+- **Move from another assistant** in **Settings → Import**: upload an archive of OpenClaw,
+  Hermes Agent or Claude Code, or a ChatGPT export. A preview shows where each part goes; then
+  instructions and memory become memories, skills wait for your review, conversations are kept
+  read only, the secrets you tick go to your vault or become model providers, and every other
+  file is copied into Files, except files holding a secret. Subscription sign-ins are never
+  imported (ADR-0055).
+
 ### Skills
 - Skills can be folders, as they are commonly shared: `SKILL.md` with `references/` that Bragnan
   reads when the steps need them and `scripts/` it runs in the code sandbox, asking you before

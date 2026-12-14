@@ -34,6 +34,10 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
+Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
+instructions, memory, skills, conversations and the keys you choose, after a preview.
+([Moving from another assistant](import-from-another-assistant.md))
+
 ## Files
 
 Upload files and folders, share them in workspaces, attach them to a request. The trash keeps
