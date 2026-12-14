@@ -23,12 +23,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          set -u
+          set +e -u
           gh --version | head -1
           cp apps/extension/public/icon/128.png "$RUNNER_TEMP/icon.png"
           cd "$RUNNER_TEMP"
           printf 'Attach test (%s): ![icon](./icon.png)\n' "$NAME" > body.md
-          gh pr comment "$PR" --body-file body.md --attach ./icon.png; echo "gh exit status: $?"
+          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body-file body.md --attach ./icon.png; echo "gh exit status: $?"
           url=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
             --jq "[.[] | select(.body | startswith(\"Attach test ($NAME)\"))] | last | .body" \
             | grep -o 'https://[^)" ]*' | head -n 1)
@@ -54,12 +54,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          set -u
+          set +e -u
           gh --version | head -1
           cp apps/extension/public/icon/128.png "$RUNNER_TEMP/icon.png"
           cd "$RUNNER_TEMP"
           printf 'Attach test (%s): ![icon](./icon.png)\n' "$NAME" > body.md
-          gh pr comment "$PR" --body-file body.md --attach ./icon.png; echo "gh exit status: $?"
+          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body-file body.md --attach ./icon.png; echo "gh exit status: $?"
           url=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
             --jq "[.[] | select(.body | startswith(\"Attach test ($NAME)\"))] | last | .body" \
             | grep -o 'https://[^)" ]*' | head -n 1)
