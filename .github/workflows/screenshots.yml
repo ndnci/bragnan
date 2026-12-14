@@ -38,12 +38,15 @@ jobs:
   capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read # the pull request's artifact, reused after a merge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # After a merge, the pull request's preview already shows this exact tree when the branch
-      # was up to date: reuse it instead of building again.
+      # After a merge, the pull request's last capture already shows this exact tree when the
+      # branch was up to date: reuse its artifact (kept 7 days) instead of building again.
       - name: Reuse the pull request's captures
         id: reuse
         if: github.event_name == 'push'
@@ -51,16 +54,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/screenshots"
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty' || true)
-          [ -n "$pr" ] && git fetch -q --depth 1 origin screenshots || exit 0
-          # Only previews captured from a branch of this repository are reused, never a fork's.
-          tree=$(git show "FETCH_HEAD:pr-$pr/meta.json" 2>/dev/null |
-            python3 -c 'import json, sys; m = json.load(sys.stdin); print(m["tree"] if m.get("trusted") else "")' || true)
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq '.[0] | select(.head.repo.full_name == env.GITHUB_REPOSITORY) | .head.sha' || true)
+          [ -n "$head" ] || exit 0
+          # Only captures of a branch of this repository are reused, never a fork's.
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/screenshots.yml/runs?head_sha=$head&event=pull_request&status=success" \
+            --jq '[.workflow_runs[] | select(.head_repository.full_name == env.GITHUB_REPOSITORY)][0].id // empty' || true)
+          [ -n "$run" ] || exit 0
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n screenshots -D "$RUNNER_TEMP/reused" || exit 0
+          tree=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["tree"])' "$RUNNER_TEMP/reused/meta.json" || true)
           if [ -n "$tree" ] && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
-            git archive FETCH_HEAD "pr-$pr/after" | tar -x -C "$RUNNER_TEMP"
-            mv "$RUNNER_TEMP/pr-$pr/after/"*.png "$RUNNER_TEMP/screenshots/"
-            mv "$RUNNER_TEMP/pr-$pr/after/demo-data.json" "$RUNNER_TEMP/screenshots/" 2>/dev/null || true
-            echo "Reusing the captures of #$pr."
+            find "$RUNNER_TEMP/reused" -maxdepth 1 -type f \( -name '*.png' -o -name demo-data.json \) \
+              -exec mv {} "$RUNNER_TEMP/screenshots/" \;
+            echo "Reusing the captures of run $run."
             echo "done=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.reuse.outputs.done != 'true'

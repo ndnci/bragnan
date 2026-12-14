@@ -1,12 +1,11 @@
-# Stores the images captured by "Screenshots" on the `screenshots` branch, which the README
-# and the documentation site read from. Runs from main's own code with write access, but never
-# executes code from the pull request: it only reads the uploaded PNG files.
+# Publishes the images captured by "Screenshots". Runs from main's own code with write access,
+# but never executes code from the pull request: it only reads the uploaded PNG files.
 #
-# - Pull request: pr-<n>/ gets the captures, and the PR description shows the screens that are
-#   new or changed (before / after / pixel difference). Nothing appears when nothing changed.
-# - main: current/ gets the screens that changed and the documentation site is republished.
-# - Every run removes the previews of pull requests that are no longer open. A merged one keeps
-#   its preview until then, so that main's capture can reuse it.
+# - Pull request: the description shows the screens that are new or changed (before / after /
+#   pixel difference), uploaded to the pull request as attachments by the account whose token is
+#   the SCREENSHOTS_UPLOAD_TOKEN secret (ADR-0058). Nothing is stored on the screenshots branch.
+# - main: current/ of the `screenshots` branch, which the README, the documentation site and the
+#   static demo read from, gets the screens that changed, and the site is republished.
 name: Publish screenshots
 
 on:
@@ -54,15 +53,6 @@ jobs:
           captures="$RUNNER_TEMP/captures"
           branch="$RUNNER_TEMP/branch"
           tree=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["tree"])' "$captures/meta.json")
-          scripts/screenshots/branch.sh clone "$branch"
-          # Previews of pull requests that are no longer open (merged or closed).
-          prune() {
-            for dir in "$branch"/pr-*; do
-              [ -d "$dir" ] || continue
-              state=$(gh pr view "${dir##*/pr-}" -R "$GITHUB_REPOSITORY" --json state --jq .state || echo OPEN)
-              [ "$state" = OPEN ] || rm -rf "$dir"
-            done
-          }
           if [ "$EVENT" = pull_request ]; then
             pr=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
               --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | .number" | head -n 1)
@@ -70,27 +60,31 @@ jobs:
               echo "No open pull request for $HEAD_SHA."
               exit 0
             fi
-            trusted=""
-            [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] && trusted="--trusted"
+            # The screens of main, read only.
+            mkdir -p "$RUNNER_TEMP/main/current"
+            if git fetch -q --depth 1 origin screenshots; then
+              git archive FETCH_HEAD current | tar -x -C "$RUNNER_TEMP/main"
+            fi
             # The files it changes: interface changes that no captured screen shows are named.
             gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename' \
               > "$RUNNER_TEMP/files.txt" || : > "$RUNNER_TEMP/files.txt"
-            python3 scripts/screenshots/publish.py pr "$pr" "$captures" "$branch" --repo "$GITHUB_REPOSITORY" \
-              --sha "$HEAD_SHA" --tree "$tree" --summary "$RUNNER_TEMP/section.md" $trusted \
-              --changed-files "$RUNNER_TEMP/files.txt"
-            prune
-            scripts/screenshots/branch.sh store "$branch" "Previews of #$pr at ${HEAD_SHA%"${HEAD_SHA#???????}"}"
+            python3 scripts/screenshots/publish.py pr "$captures" "$RUNNER_TEMP/main/current" "$RUNNER_TEMP/preview" \
+              --sha "$HEAD_SHA" --summary "$RUNNER_TEMP/section.md" --changed-files "$RUNNER_TEMP/files.txt"
             echo "pr=$pr" >> "$GITHUB_OUTPUT"
           elif [ "$HEAD_BRANCH" = main ] && [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ]; then
+            scripts/screenshots/branch.sh clone "$branch"
             python3 scripts/screenshots/publish.py current "$captures" "$branch" --sha "$HEAD_SHA" --tree "$tree" >> "$GITHUB_OUTPUT"
-            prune
+            # Pull request previews were stored here before ADR-0058: drop any that are left.
+            rm -rf "$branch"/pr-*
             scripts/screenshots/branch.sh store "$branch" "Screens of main at ${HEAD_SHA%"${HEAD_SHA#???????}"}"
           fi
       - name: Show the changed screens in the pull request
         if: steps.store.outputs.pr != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/screenshots/pr-body.py "$GITHUB_REPOSITORY" "${{ steps.store.outputs.pr }}" "$RUNNER_TEMP/section.md"
+          UPLOAD_TOKEN: ${{ secrets.SCREENSHOTS_UPLOAD_TOKEN }}
+          PR: ${{ steps.store.outputs.pr }}
+        run: python3 scripts/screenshots/pr-body.py "$GITHUB_REPOSITORY" "$PR" "$RUNNER_TEMP/section.md" "$RUNNER_TEMP/preview"
       - name: Republish the documentation site
         if: steps.store.outputs.changed == 'true' && steps.store.outputs.pr == ''
         env:

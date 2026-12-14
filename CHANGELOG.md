@@ -156,7 +156,7 @@ its Conventional Commits.
 - Screenshots are taken again whenever the web application changes, instead of at each release,
   and live on the `screenshots` branch rather than in the repository's history. A pull request
   that changes the interface shows the screens it changes (before, after, pixel difference) in its
-  description.
+  description, as images attached to the pull request that stay after it is merged.
 
 ## 0.2.0 — 2026-12-11
 
