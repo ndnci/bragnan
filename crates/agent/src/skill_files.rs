@@ -180,6 +180,12 @@ pub fn read_archive(bytes: &[u8]) -> Result<Folder, Error> {
         }
         raw.insert(name, buf);
     }
+    from_entries(raw)
+}
+
+/// Reads a skill folder from its files by path (an empty content stands for a file too large to
+/// keep): `SKILL.md` at the root or in one top folder, as in an archive.
+pub fn from_entries(mut raw: BTreeMap<String, Vec<u8>>) -> Result<Folder, Error> {
     // The folder: where SKILL.md is, at the root or in one top folder.
     let roots: Vec<&String> = raw
         .keys()

@@ -53,6 +53,7 @@ BYWEEKNO
 BYYEARDAY
 cand
 cardnumber
+cdef
 cdylib
 CGNAT
 chacha
@@ -101,6 +102,7 @@ DTSTART
 dups
 DWHISPER
 eddsa
+efgh
 Efmt
 EICAR
 ERRCODE
@@ -117,8 +119,10 @@ favs
 Fcallback
 feff
 FEMI
+fffd
 fflush
 filechooser
+flate
 Flocalhost
 Foauth
 fract
@@ -231,6 +235,7 @@ oneline
 onepassword
 oneshot
 onmicrosoft
+openclaw
 opendocument
 openrouter
 openship
@@ -302,6 +307,7 @@ setsid
 setuidgid
 setweight
 SHASUMS
+sidechain
 Sigstore
 siwis
 SMTPS
@@ -321,6 +327,7 @@ swould
 Syft
 syncer
 tabler
+targz
 teamnotes
 thiserror
 timedatectl

@@ -20,6 +20,7 @@ pub mod chat;
 pub mod events;
 pub mod executor;
 pub mod hub;
+pub mod imports;
 pub mod mcp_server;
 pub mod memory;
 pub mod policy;

@@ -1,0 +1,596 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Imports from other agents (ADR-0055): realistic OpenClaw, Hermes Agent and Claude Code folders
+//! and a ChatGPT export (`tests/fixtures/imports`) are archived, previewed and imported. Every
+//! secret in the fixtures is made up. The repository ignores `.env` files, so the fixtures keep
+//! them as `dot.env`; Hermes Agent's SQLite store is kept as SQL (`state.sql`) and built here.
+
+mod common;
+
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
+use bragnan_agent::runs::{self, StartRun};
+use bragnan_core::config::Mode;
+use bragnan_core::error::ErrorKind;
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, sqlx};
+use bragnan_files::{Limits, Stores};
+use bragnan_storage::stage::stage_bytes;
+use uuid::Uuid;
+
+const SECRET_VALUES: [&str; 7] = [
+    "fixture-openrouter-value-0001",
+    "fixture-telegram-value-0002",
+    "fixture-anthropic-value-0003",
+    "fixture-openai-value-0004",
+    "fixture-telegram-value-0005",
+    "fixture-mail-value-0006",
+    "fixture-anthropic-value-0007",
+];
+
+fn fixture(name: &str) -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/imports")
+        .join(name)
+}
+
+fn walk(dir: &Path, base: &Path, out: &mut Vec<(String, PathBuf)>) {
+    let mut entries: Vec<_> = std::fs::read_dir(dir).unwrap().flatten().collect();
+    entries.sort_by_key(|e| e.path());
+    for e in entries {
+        let p = e.path();
+        if p.is_dir() {
+            walk(&p, base, out);
+        } else {
+            let rel = p.strip_prefix(base).unwrap().to_string_lossy().replace('\\', "/");
+            out.push((rel, p));
+        }
+    }
+}
+
+fn sqlite_from(sql_file: &Path) -> Vec<u8> {
+    let path = std::env::temp_dir().join(format!("bragnan-state-{}.db", Uuid::now_v7()));
+    let conn = rusqlite::Connection::open(&path).unwrap();
+    conn.execute_batch(&std::fs::read_to_string(sql_file).unwrap())
+        .unwrap();
+    drop(conn);
+    let bytes = std::fs::read(&path).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    bytes
+}
+
+/// A fixture tree as a zip archive, the way a person would pack the folder.
+fn archive(name: &str) -> Vec<u8> {
+    let mut files = Vec::new();
+    walk(&fixture(name), &fixture(name), &mut files);
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for (rel, path) in files {
+        let (rel, bytes) = if rel.ends_with("/dot.env") {
+            (rel.replace("/dot.env", "/.env"), std::fs::read(&path).unwrap())
+        } else if rel.ends_with("/state.sql") {
+            (rel.replace("/state.sql", "/state.db"), sqlite_from(&path))
+        } else {
+            (rel, std::fs::read(&path).unwrap())
+        };
+        z.start_file(rel, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        z.write_all(&bytes).unwrap();
+    }
+    z.finish().unwrap().into_inner()
+}
+
+struct World {
+    db: Db,
+    x: Imports,
+    me: Scope,
+}
+
+async fn world() -> World {
+    let db = fresh_db().await;
+    let dir = std::env::temp_dir().join(format!("bragnan-imports-{}", Uuid::now_v7()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let stores: Arc<Stores> = Stores::new(common::env(), dir);
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let x = Imports {
+        db: db.clone(),
+        stores,
+        env: common::env(),
+        mode: Mode::Test,
+        limits: Limits {
+            default_quota: None,
+            scanning: false,
+        },
+    };
+    World { db, x, me }
+}
+
+async fn upload(w: &World, name: &str) -> AgentImport {
+    let staged = stage_bytes(&w.x.stores.staging_dir(), &archive(name))
+        .await
+        .unwrap();
+    let archive_path = staged.path.clone();
+    let preview = imports::create(&w.x, w.me, &staged, Some(format!("{name}.zip")))
+        .await
+        .unwrap();
+    assert!(!archive_path.exists(), "the archive is deleted once unpacked");
+    preview
+}
+
+fn no_secret_in(what: &str, text: &str) {
+    for v in SECRET_VALUES {
+        assert!(!text.contains(v), "{what} holds a secret value");
+    }
+    for v in ["fixture-access", "fixture-refresh", "fixture-password-not-real"] {
+        assert!(!text.contains(v), "{what} holds a login");
+    }
+}
+
+async fn memory_of(w: &World, origin_prefix: &str) -> Vec<(String, String, String)> {
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    sqlx::query_as(
+        "SELECT m.layer::text, m.status::text, m.content FROM memory_items m JOIN sources s ON s.id = m.source_id
+         WHERE s.origin LIKE $1 AND m.author = 'import' ORDER BY m.content",
+    )
+    .bind(format!("{origin_prefix}%"))
+    .fetch_all(&mut *tx)
+    .await
+    .unwrap()
+}
+
+async fn file_paths(w: &World) -> Vec<String> {
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    sqlx::query_scalar(
+        "WITH RECURSIVE tree(id, path) AS (
+             SELECT id, name FROM folders WHERE parent_id IS NULL AND deleted_at IS NULL
+             UNION ALL SELECT f.id, t.path || '/' || f.name FROM folders f JOIN tree t ON f.parent_id = t.id
+         )
+         SELECT t.path || '/' || fi.name FROM files fi JOIN tree t ON t.id = fi.folder_id ORDER BY 1",
+    )
+    .fetch_all(&mut *tx)
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs() {
+    let w = world().await;
+    let p = upload(&w, "openclaw").await;
+    assert_eq!(p.platform, Platform::Openclaw);
+    assert_eq!(p.status, "previewed");
+    let preview = serde_json::to_string(&p.preview).unwrap();
+    no_secret_in("the preview", &preview);
+
+    // The preview says what goes where.
+    let instr: Vec<&str> = p.preview.instructions.iter().map(|d| d.path.as_str()).collect();
+    assert_eq!(
+        instr,
+        [
+            ".openclaw/workspace/AGENTS.md",
+            ".openclaw/workspace/IDENTITY.md",
+            ".openclaw/workspace/SOUL.md"
+        ]
+    );
+    let mem: Vec<(&str, &str)> = p
+        .preview
+        .memory
+        .iter()
+        .map(|d| (d.path.as_str(), d.layer.as_str()))
+        .collect();
+    assert_eq!(
+        mem,
+        [
+            (".openclaw/workspace/MEMORY.md", "semantic"),
+            (".openclaw/workspace/USER.md", "profile"),
+            (".openclaw/workspace/memory/2026-11-01.md", "episodic"),
+        ]
+    );
+    assert_eq!(p.preview.skills.len(), 1);
+    assert_eq!(p.preview.skills[0].name.as_deref(), Some("weekly-review"));
+    assert_eq!(p.preview.conversations[0].conversations, 1);
+    assert_eq!(p.preview.conversations[0].messages, 2);
+    let secrets: Vec<(&str, &str, Option<&str>, Option<&str>)> = p
+        .preview
+        .secrets
+        .iter()
+        .map(|s| {
+            (
+                s.name.as_str(),
+                s.masked.as_str(),
+                s.provider.as_deref(),
+                s.channel.as_deref(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        secrets,
+        [
+            (
+                "profiles.anthropic:default.key",
+                "••••0003",
+                Some("anthropic"),
+                None
+            ),
+            ("channels.telegram.botToken", "••••0002", None, Some("telegram")),
+            ("OPENROUTER_API_KEY", "••••0001", Some("openrouter"), None),
+        ]
+    );
+    let logins: Vec<(&str, &str)> = p
+        .preview
+        .logins
+        .iter()
+        .map(|n| (n.path.as_str(), n.reason.as_str()))
+        .collect();
+    assert_eq!(
+        logins,
+        [
+            (
+                ".openclaw/agents/main/agent/auth-profiles.json#profiles.openai-codex:default",
+                "subscription_login"
+            ),
+            (".openclaw/credentials/oauth.json", "login_state"),
+        ]
+    );
+    let not: Vec<(&str, &str)> = p
+        .preview
+        .not_imported
+        .iter()
+        .map(|n| (n.path.as_str(), n.reason.as_str()))
+        .collect();
+    for expected in [
+        (".openclaw/agents/main/agent/auth-profiles.json", "holds_secret"),
+        (".openclaw/openclaw.json", "holds_secret"),
+        (".openclaw/memory/main.sqlite", "derived_index"),
+        (".openclaw/workspace/notes/server.md", "holds_secret"),
+    ] {
+        assert!(not.contains(&expected), "{expected:?} in {not:?}");
+    }
+    let files: Vec<&str> = p.preview.files.iter().map(|f| f.path.as_str()).collect();
+    assert_eq!(
+        files,
+        [
+            ".openclaw/agents/main/sessions/sessions.json",
+            ".openclaw/workspace/AGENTS.md",
+            ".openclaw/workspace/IDENTITY.md",
+            ".openclaw/workspace/SOUL.md",
+            ".openclaw/workspace/notes/ideas.md",
+            ".openclaw/workspace/skills/weekly-review/assets/template.txt",
+        ]
+    );
+
+    // Nothing is imported by the preview.
+    assert!(memory_of(&w, "import:openclaw").await.is_empty());
+
+    // The run: the OpenRouter key becomes a model provider, the bot token goes to the vault,
+    // the Anthropic key is left out.
+    let done = imports::run(
+        &w.x,
+        w.me,
+        p.id,
+        &[
+            Choice {
+                id: "s2".into(),
+                as_provider: false,
+            },
+            Choice {
+                id: "s3".into(),
+                as_provider: true,
+            },
+        ],
+    )
+    .await
+    .unwrap();
+    assert_eq!(done.status, "done");
+    assert!(
+        !imports::dir_of(&w.x.stores, p.id).exists(),
+        "the unpacked files are deleted"
+    );
+    let r = done.report.clone().unwrap();
+    no_secret_in("the report", &serde_json::to_string(&r).unwrap());
+    assert_eq!(r.error, None);
+    assert_eq!(r.instructions, 7);
+    assert_eq!(r.memory_items, 7);
+    assert_eq!(r.conversations, 1);
+    assert_eq!(r.messages, 2);
+    assert_eq!(r.files_copied, 6);
+    let outcomes: Vec<(&str, &str)> = r
+        .secrets
+        .iter()
+        .map(|s| (s.id.as_str(), s.outcome.as_str()))
+        .collect();
+    assert_eq!(
+        outcomes,
+        [("s1", "not_chosen"), ("s2", "vault"), ("s3", "provider")]
+    );
+
+    let memory = memory_of(&w, "import:openclaw/").await;
+    assert!(memory.contains(&(
+        "procedural".into(),
+        "confirmed".into(),
+        "Never send an email without asking first.".into()
+    )));
+    assert!(memory.contains(&(
+        "profile".into(),
+        "confirmed".into(),
+        "Prefers tea over coffee.".into()
+    )));
+    assert!(memory.contains(&(
+        "episodic".into(),
+        "inferred".into(),
+        "Ada asked to be reminded to call the bank on Monday.".into()
+    )));
+
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let skill: (String, String) = sqlx::query_as("SELECT name, status::text FROM skills")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(skill, ("weekly-review".into(), "review".into()));
+    let provider: (String, String) =
+        sqlx::query_as("SELECT kind, label FROM model_providers WHERE owner_user_id = $1")
+            .bind(w.me.user_id)
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+    assert_eq!(provider, ("openrouter".into(), "OpenRouter (OpenClaw)".into()));
+    let item: (String, String, Vec<String>) =
+        sqlx::query_as("SELECT kind::text, name, tags FROM secrets WHERE kind = 'api_key'")
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+    assert_eq!(
+        item,
+        (
+            "api_key".into(),
+            "channels.telegram.botToken (OpenClaw)".into(),
+            vec!["imported".into(), "openclaw".into()]
+        )
+    );
+    let stored: String = sqlx::query_scalar("SELECT report::text FROM agent_imports WHERE id = $1")
+        .bind(p.id)
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    no_secret_in("the stored report", &stored);
+    let conv: (Option<String>, Option<String>, i64) = sqlx::query_as(
+        "SELECT c.imported_from, c.title, (SELECT count(*) FROM messages m WHERE m.conversation_id = c.id)
+         FROM conversations c WHERE c.import_key IS NOT NULL",
+    )
+    .fetch_one(&mut *tx)
+    .await
+    .unwrap();
+    assert_eq!(
+        conv,
+        (
+            Some("openclaw".into()),
+            Some("Can you plan my week? Gym on Tuesday and Thursday.".into()),
+            2
+        )
+    );
+    drop(tx);
+
+    let files = file_paths(&w).await;
+    assert!(
+        files.contains(&"Imports/OpenClaw/openclaw/workspace/notes/ideas.md".to_owned()),
+        "{files:?}"
+    );
+    assert!(
+        !files
+            .iter()
+            .any(|f| f.ends_with("server.md") || f.ends_with("openclaw.json"))
+    );
+
+    // An import runs once.
+    let again = imports::run(&w.x, w.me, p.id, &[]).await.unwrap_err();
+    assert_eq!(again.kind, ErrorKind::Conflict);
+}
+
+#[tokio::test]
+async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
+    let w = world().await;
+
+    let hermes = upload(&w, "hermes").await;
+    assert_eq!(hermes.platform, Platform::Hermes);
+    assert_eq!(hermes.preview.conversations[0].conversations, 2);
+    let names: Vec<(&str, Option<&str>)> = hermes
+        .preview
+        .secrets
+        .iter()
+        .map(|s| (s.name.as_str(), s.provider.as_deref()))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            ("OPENAI_API_KEY", Some("openai")),
+            ("TELEGRAM_BOT_TOKEN", None),
+            ("MAIL_PASSWORD", None)
+        ]
+    );
+    assert_eq!(hermes.preview.secrets[2].kind, imports::SecretKind::Login);
+    assert!(
+        hermes
+            .preview
+            .logins
+            .iter()
+            .any(|l| l.path == ".hermes/auth.json")
+    );
+    assert!(
+        hermes
+            .preview
+            .files
+            .iter()
+            .any(|f| f.path == ".hermes/config.yaml"),
+        "no secret in it"
+    );
+    let r = imports::run(
+        &w.x,
+        w.me,
+        hermes.id,
+        &[Choice {
+            id: "s3".into(),
+            as_provider: false,
+        }],
+    )
+    .await
+    .unwrap()
+    .report
+    .unwrap();
+    assert_eq!((r.conversations, r.messages), (2, 4));
+    assert_eq!(r.skills[0].name.as_deref(), Some("inbox-zero"));
+    assert!(r.skills[0].skill_id.is_some());
+    assert_eq!(r.secrets[2].outcome, "vault");
+    let memory = memory_of(&w, "import:hermes/").await;
+    assert!(memory.contains(&(
+        "profile".into(),
+        "confirmed".into(),
+        "Ada's time zone is Europe/Paris.".into()
+    )));
+    assert!(memory.contains(&(
+        "semantic".into(),
+        "inferred".into(),
+        "The team stand-up is at 9:30 on weekdays.".into()
+    )));
+
+    let claude = upload(&w, "claude-code").await;
+    assert_eq!(claude.platform, Platform::ClaudeCode);
+    assert!(
+        claude
+            .preview
+            .logins
+            .iter()
+            .any(|l| l.path == ".claude/.credentials.json" && l.reason == "subscription_login")
+    );
+    assert_eq!(claude.preview.secrets.len(), 1);
+    let r = imports::run(&w.x, w.me, claude.id, &[])
+        .await
+        .unwrap()
+        .report
+        .unwrap();
+    assert_eq!(r.secrets[0].outcome, "not_chosen");
+    assert_eq!((r.conversations, r.messages), (1, 3));
+    assert_eq!(r.instructions, 3);
+    let memory = memory_of(&w, "import:claude_code/").await;
+    assert!(memory.contains(&(
+        "procedural".into(),
+        "confirmed".into(),
+        "Write the failing test before fixing a bug. **Why:** a fix without a test came back twice.".into()
+    )));
+    assert!(
+        memory
+            .iter()
+            .any(|(layer, _, c)| layer == "profile" && c.starts_with("Ada is a backend developer"))
+    );
+    let files = file_paths(&w).await;
+    for f in [
+        "Imports/Claude Code/claude/agents/reviewer.md",
+        "Imports/Claude Code/claude/commands/ship.md",
+    ] {
+        assert!(files.contains(&f.to_owned()), "{f} in {files:?}");
+    }
+    assert!(
+        !files
+            .iter()
+            .any(|f| f.ends_with("settings.json") || f.ends_with("credentials.json"))
+    );
+
+    // ChatGPT, twice: the second time adds nothing.
+    let chatgpt = upload(&w, "chatgpt").await;
+    assert_eq!(chatgpt.platform, Platform::Chatgpt);
+    let r = imports::run(&w.x, w.me, chatgpt.id, &[])
+        .await
+        .unwrap()
+        .report
+        .unwrap();
+    assert_eq!((r.conversations, r.messages), (2, 5));
+    assert_eq!(r.files_copied, 4);
+    let again = upload(&w, "chatgpt").await;
+    let r = imports::run(&w.x, w.me, again.id, &[])
+        .await
+        .unwrap()
+        .report
+        .unwrap();
+    assert_eq!((r.conversations, r.conversation_duplicates), (0, 2));
+}
+
+#[tokio::test]
+async fn imported_conversations_are_read_only_and_never_continued() {
+    let w = world().await;
+    let p = upload(&w, "chatgpt").await;
+    imports::run(&w.x, w.me, p.id, &[]).await.unwrap();
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let imported: Uuid =
+        sqlx::query_scalar("SELECT id FROM conversations WHERE imported_from = 'chatgpt' LIMIT 1")
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+    // Even when it is the most recent conversation.
+    sqlx::query("UPDATE conversations SET updated_at = now() + interval '1 hour' WHERE id = $1")
+        .bind(imported)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    let refused = runs::start(
+        &w.db,
+        w.me,
+        StartRun {
+            text: "Continue".into(),
+            conversation_id: Some(imported),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::Conflict);
+
+    let (run, _) = runs::start(
+        &w.db,
+        w.me,
+        StartRun {
+            text: "Hello".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert_ne!(run.conversation_id, imported);
+    let listed = {
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        runs::conversations(&mut tx, 50).await.unwrap()
+    };
+    let marked: Vec<Option<&str>> = listed.iter().map(|c| c.imported_from.as_deref()).collect();
+    assert!(marked.contains(&Some("chatgpt")) && marked.contains(&None));
+}
+
+#[tokio::test]
+async fn unknown_archives_are_refused_and_previews_can_be_cancelled() {
+    let w = world().await;
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    z.start_file("notes/todo.txt", zip::write::SimpleFileOptions::default())
+        .unwrap();
+    z.write_all(b"buy milk").unwrap();
+    let bytes = z.finish().unwrap().into_inner();
+    let staged = stage_bytes(&w.x.stores.staging_dir(), &bytes).await.unwrap();
+    let e = imports::create(&w.x, w.me, &staged, None).await.unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Validation);
+    let left: Vec<_> = std::fs::read_dir(w.x.stores.staging_dir().join("imports"))
+        .unwrap()
+        .flatten()
+        .collect();
+    assert!(left.is_empty(), "nothing is left behind");
+
+    let p = upload(&w, "claude-code").await;
+    assert!(imports::dir_of(&w.x.stores, p.id).exists());
+    let other = common::seed(&w.db, Uuid::now_v7(), "bob@example.test", false).await;
+    let theirs = imports::cancel(&w.x, other, p.id).await.unwrap_err();
+    assert_eq!(theirs.kind, ErrorKind::NotFound, "an import is its person's only");
+    let cancelled = imports::cancel(&w.x, w.me, p.id).await.unwrap();
+    assert_eq!(cancelled.status, "cancelled");
+    assert!(!imports::dir_of(&w.x.stores, p.id).exists());
+    assert_eq!(
+        imports::run(&w.x, w.me, p.id, &[]).await.unwrap_err().kind,
+        ErrorKind::Conflict
+    );
+}

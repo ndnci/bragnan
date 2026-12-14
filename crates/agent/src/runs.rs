@@ -88,6 +88,9 @@ const MESSAGE_COLUMNS: &str =
 pub struct Conversation {
     pub id: Uuid,
     pub title: Option<String>,
+    /// The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`): read only
+    /// (ADR-0055).
+    pub imported_from: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
@@ -174,16 +177,27 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let existing = match (input.conversation_id, input.new_topic) {
         (_, true) => None,
-        (Some(id), false) => Some(
-            sqlx::query_scalar::<_, Uuid>("SELECT id FROM conversations WHERE id = $1 AND archived_at IS NULL")
-                .bind(id)
-                .fetch_optional(&mut *tx)
-                .await
-                .map_err(db_err)?
-                .ok_or_else(Error::not_found)?,
-        ),
+        (Some(id), false) => {
+            let (id, imported): (Uuid, bool) = sqlx::query_as(
+                "SELECT id, imported_from IS NOT NULL FROM conversations WHERE id = $1 AND archived_at IS NULL",
+            )
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(Error::not_found)?;
+            // Another assistant's words are never replayed as the person's context (ADR-0055).
+            if imported {
+                return Err(Error::new(
+                    ErrorKind::Conflict,
+                    "An imported conversation is read only: start a new one.",
+                ));
+            }
+            Some(id)
+        }
         (None, false) => sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM conversations WHERE user_id = $1 AND archived_at IS NULL ORDER BY updated_at DESC LIMIT 1",
+            "SELECT id FROM conversations WHERE user_id = $1 AND archived_at IS NULL AND imported_from IS NULL
+             ORDER BY updated_at DESC LIMIT 1",
         )
         .bind(scope.user_id)
         .fetch_optional(&mut *tx)
@@ -373,7 +387,7 @@ pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec
 
 pub async fn conversations(tx: &mut Tx, limit: i64) -> Result<Vec<Conversation>, Error> {
     sqlx::query_as::<_, Conversation>(
-        "SELECT id, title, created_at, updated_at FROM conversations WHERE archived_at IS NULL
+        "SELECT id, title, imported_from, created_at, updated_at FROM conversations WHERE archived_at IS NULL
          ORDER BY updated_at DESC LIMIT $1",
     )
     .bind(limit.clamp(1, 200))

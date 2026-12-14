@@ -1,0 +1,1028 @@
+//! What an unpacked archive holds and where each part goes (ADR-0055): the platform, from marker
+//! files; instructions, memory, skills, conversations and secrets, by where each platform keeps
+//! them; every other file to Files, unless it holds a secret. Reading the same directory twice
+//! gives the same result, so the preview and the run agree.
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use bragnan_core::redact::looks_like_secret;
+use bragnan_providers::ProviderKind;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use time::Date;
+use zeroize::Zeroizing;
+
+use super::conv::{self, Format};
+use super::text;
+use crate::skill_files::{self, Folder};
+
+/// Files copied into Files, at most.
+pub const MAX_COPIED: usize = 10_000;
+/// Larger text files are not checked for secrets, so not copied.
+const MAX_CHECKED: u64 = 20 * 1024 * 1024;
+/// Files listed by name in a preview (the rest are counted).
+const MAX_LISTED: usize = 2_000;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Platform {
+    Openclaw,
+    Hermes,
+    ClaudeCode,
+    Chatgpt,
+}
+
+impl Platform {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Platform::Openclaw => "openclaw",
+            Platform::Hermes => "hermes",
+            Platform::ClaudeCode => "claude_code",
+            Platform::Chatgpt => "chatgpt",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        [Self::Openclaw, Self::Hermes, Self::ClaudeCode, Self::Chatgpt]
+            .into_iter()
+            .find(|p| p.as_str() == s)
+    }
+
+    /// The folder name under `Imports/` in Files.
+    pub fn label(self) -> &'static str {
+        match self {
+            Platform::Openclaw => "OpenClaw",
+            Platform::Hermes => "Hermes Agent",
+            Platform::ClaudeCode => "Claude Code",
+            Platform::Chatgpt => "ChatGPT",
+        }
+    }
+}
+
+/// A Markdown document turned into memory items.
+#[derive(Debug, Clone)]
+pub struct Doc {
+    pub path: String,
+    pub layer: &'static str,
+    pub status: &'static str,
+    /// An instruction file (also copied into Files as written).
+    pub instructions: bool,
+    pub date: Option<Date>,
+    pub items: Vec<String>,
+    pub withheld: usize,
+    pub text: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct SkillDir {
+    pub path: String,
+    pub folder: Result<Folder, String>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ConvFile {
+    pub path: String,
+    pub format: Format,
+    pub conversations: usize,
+    pub messages: usize,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SecretKind {
+    ApiKey,
+    Login,
+    Note,
+}
+
+/// A secret found in a settings file. The value stays here; previews and reports show it masked.
+#[derive(Clone)]
+pub struct Secret {
+    pub id: String,
+    pub name: String,
+    pub source: String,
+    pub kind: SecretKind,
+    pub value: Zeroizing<String>,
+    pub provider: Option<ProviderKind>,
+    pub channel: Option<&'static str>,
+}
+
+impl std::fmt::Debug for Secret {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Secret")
+            .field("id", &self.id)
+            .field("name", &self.name)
+            .field("source", &self.source)
+            .finish_non_exhaustive()
+    }
+}
+
+/// A file (or part of one) that is not imported, and why.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportNote)]
+pub struct Noted {
+    pub path: String,
+    /// `holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,
+    /// `derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, ….
+    pub reason: String,
+}
+
+fn noted(path: &str, reason: &str) -> Noted {
+    Noted {
+        path: path.to_owned(),
+        reason: reason.to_owned(),
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct Scan {
+    pub platform: Platform,
+    pub docs: Vec<Doc>,
+    pub skills: Vec<SkillDir>,
+    pub conversations: Vec<ConvFile>,
+    pub secrets: Vec<Secret>,
+    pub logins: Vec<Noted>,
+    /// Files to copy into Files, with their sizes.
+    pub copy: Vec<(String, u64)>,
+    pub not_imported: Vec<Noted>,
+}
+
+// ── Detection ───────────────────────────────────────────────────────────────
+
+/// The platform and the folder of the archive that is its home (`""` for the archive's root).
+pub fn detect(files: &[String]) -> Option<(Platform, String)> {
+    let dir_of = |p: &str, marker: &str| p.strip_suffix(marker).map(str::to_owned);
+    let shallow = |d: &String| d.matches('/').count() <= 3;
+    let find = |pred: &dyn Fn(&str) -> Option<String>| -> Option<String> {
+        let mut found: Vec<String> = files.iter().filter_map(|f| pred(f)).filter(shallow).collect();
+        found.sort_by_key(|d| (d.matches('/').count(), d.clone()));
+        found.into_iter().next()
+    };
+    let at_root = |name: &'static str| {
+        move |f: &str| {
+            if f == name {
+                Some(String::new())
+            } else {
+                dir_of(f, &format!("/{name}")).map(|d| format!("{d}/"))
+            }
+        }
+    };
+    if let Some(root) = find(&at_root("conversations.json")) {
+        return Some((Platform::Chatgpt, root));
+    }
+    if let Some(root) = find(&at_root("openclaw.json")) {
+        return Some((Platform::Openclaw, root));
+    }
+    let hermes = |f: &str| {
+        at_root("state.db")(f)
+            .or_else(|| at_root("memories/MEMORY.md")(f))
+            .or_else(|| at_root("memories/USER.md")(f))
+    };
+    if let Some(root) = find(&hermes) {
+        return Some((Platform::Hermes, root));
+    }
+    let claude = |f: &str| {
+        at_root(".credentials.json")(f).or_else(|| {
+            // projects/<project>/<session>.jsonl
+            let parts: Vec<&str> = f.split('/').collect();
+            let n = parts.len();
+            (n >= 3 && parts[n - 3] == "projects" && parts[n - 1].ends_with(".jsonl"))
+                .then(|| parts[..n - 3].iter().map(|p| format!("{p}/")).collect())
+        })
+    };
+    if let Some(root) = find(&claude) {
+        return Some((Platform::ClaudeCode, root));
+    }
+    // A Claude Code folder with only CLAUDE.md and settings.json.
+    if let Some(root) = find(&at_root("settings.json"))
+        && files.iter().any(|f| *f == format!("{root}CLAUDE.md"))
+    {
+        return Some((Platform::ClaudeCode, root));
+    }
+    // An OpenClaw workspace on its own (or its home without openclaw.json).
+    let workspace = |f: &str| {
+        at_root("IDENTITY.md")(f)
+            .or_else(|| at_root("HEARTBEAT.md")(f))
+            .filter(|d| {
+                files
+                    .iter()
+                    .any(|x| *x == format!("{d}SOUL.md") || *x == format!("{d}AGENTS.md"))
+            })
+    };
+    if let Some(root) = find(&workspace) {
+        let home = root.strip_suffix("workspace/").map(str::to_owned).unwrap_or(root);
+        return Some((Platform::Openclaw, home));
+    }
+    None
+}
+
+// ── Roles of files ──────────────────────────────────────────────────────────
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum SecretsFormat {
+    Env,
+    Json,
+    Json5,
+    Yaml,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Role {
+    Instructions,
+    Memory(&'static str, &'static str),
+    /// Claude Code's memory files: one statement, with a `type` in its front matter.
+    TypedMemory,
+    Conversations(Format),
+    Secrets(SecretsFormat),
+    Logins(&'static str),
+    Skip(&'static str),
+    Consumed,
+    Copy,
+}
+
+fn name_of(rel: &str) -> &str {
+    rel.rsplit('/').next().unwrap_or(rel)
+}
+
+fn database(rel: &str) -> bool {
+    let n = name_of(rel).to_ascii_lowercase();
+    [
+        ".db",
+        ".sqlite",
+        ".sqlite3",
+        ".db-wal",
+        ".db-shm",
+        ".sqlite-wal",
+        ".sqlite-shm",
+        ".sqlite3-wal",
+        ".sqlite3-shm",
+    ]
+    .iter()
+    .any(|e| n.ends_with(e))
+}
+
+fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
+    let name = name_of(rel);
+    if name == ".env" || name.starts_with(".env.") {
+        return Role::Secrets(SecretsFormat::Env);
+    }
+    let parts: Vec<&str> = rel.split('/').collect();
+    match platform {
+        Platform::Openclaw => {
+            let ws = if has_workspace {
+                rel.strip_prefix("workspace/")
+            } else {
+                Some(rel)
+            };
+            if rel == "openclaw.json" {
+                return Role::Secrets(SecretsFormat::Json5);
+            }
+            if rel.starts_with("credentials/") {
+                return Role::Logins("login_state");
+            }
+            if parts.len() == 4 && parts[0] == "agents" && parts[2] == "agent" && name == "auth-profiles.json"
+            {
+                return Role::Secrets(SecretsFormat::Json);
+            }
+            if parts.len() == 4 && parts[0] == "agents" && parts[2] == "sessions" && name.ends_with(".jsonl")
+            {
+                return Role::Conversations(Format::OpenclawJsonl);
+            }
+            if name.starts_with("openclaw-agent.sqlite") {
+                return Role::Skip("session_database");
+            }
+            if parts.first() == Some(&"memory") && database(rel) {
+                return Role::Skip("derived_index");
+            }
+            if let Some(ws) = ws {
+                match ws {
+                    "SOUL.md" | "AGENTS.md" | "IDENTITY.md" | "TOOLS.md" | "HEARTBEAT.md" | "BOOT.md"
+                    | "BOOTSTRAP.md" => {
+                        return Role::Instructions;
+                    }
+                    "USER.md" => return Role::Memory("profile", "confirmed"),
+                    "MEMORY.md" => return Role::Memory("semantic", "inferred"),
+                    w if w.starts_with("memory/") && w.ends_with(".md") && w.matches('/').count() == 1 => {
+                        return Role::Memory("episodic", "inferred");
+                    }
+                    _ => {}
+                }
+            }
+        }
+        Platform::Hermes => match rel {
+            "SOUL.md" => return Role::Instructions,
+            "memories/MEMORY.md" => return Role::Memory("semantic", "inferred"),
+            "memories/USER.md" => return Role::Memory("profile", "confirmed"),
+            "state.db" => return Role::Conversations(Format::HermesDb),
+            "state.db-wal" | "state.db-shm" => return Role::Consumed,
+            "config.yaml" => return Role::Secrets(SecretsFormat::Yaml),
+            "auth.json" => return Role::Logins("subscription_login"),
+            _ => {}
+        },
+        Platform::ClaudeCode => {
+            if rel == "CLAUDE.md" {
+                return Role::Instructions;
+            }
+            if name == ".credentials.json" {
+                return Role::Logins("subscription_login");
+            }
+            if matches!(name, "settings.json" | "settings.local.json" | ".claude.json") {
+                return Role::Secrets(SecretsFormat::Json);
+            }
+            if parts.len() == 3 && parts[0] == "projects" && name.ends_with(".jsonl") {
+                return Role::Conversations(Format::ClaudeJsonl);
+            }
+            if parts.len() == 4
+                && parts[0] == "projects"
+                && parts[2] == "memory"
+                && name.ends_with(".md")
+                && name != "MEMORY.md"
+            {
+                return Role::TypedMemory;
+            }
+        }
+        Platform::Chatgpt => {
+            if rel == "conversations.json" {
+                return Role::Conversations(Format::ChatgptJson);
+            }
+        }
+    }
+    if database(rel) {
+        return Role::Skip("database");
+    }
+    Role::Copy
+}
+
+// ── Secrets ─────────────────────────────────────────────────────────────────
+
+fn provider_of(words: &[String]) -> Option<ProviderKind> {
+    words.iter().find_map(|w| match w.as_str() {
+        "openai" => Some(ProviderKind::Openai),
+        "anthropic" | "claude" => Some(ProviderKind::Anthropic),
+        "gemini" | "google" => Some(ProviderKind::Gemini),
+        "deepseek" => Some(ProviderKind::Deepseek),
+        "mistral" => Some(ProviderKind::Mistral),
+        "openrouter" => Some(ProviderKind::Openrouter),
+        _ => None,
+    })
+}
+
+fn channel_of(words: &[String]) -> Option<&'static str> {
+    words.iter().find_map(|w| match w.as_str() {
+        "telegram" => Some("telegram"),
+        "discord" => Some("discord"),
+        "slack" => Some("slack"),
+        _ => None,
+    })
+}
+
+struct Found {
+    name: String,
+    source: String,
+    value: Zeroizing<String>,
+    hint: String,
+}
+
+fn push_secret(out: &mut Vec<Found>, source: &str, name: &str, value: &str, hint: &str) {
+    if text::secret_name(name) && !text::placeholder(value) {
+        out.push(Found {
+            name: name.chars().take(200).collect(),
+            source: source.to_owned(),
+            value: Zeroizing::new(value.to_owned()),
+            hint: hint.to_owned(),
+        });
+    }
+}
+
+const LOGIN_MARKERS: [&str; 6] = [
+    "refresh",
+    "refreshToken",
+    "refresh_token",
+    "accessToken",
+    "access_token",
+    "oauth",
+];
+
+/// Walks a JSON settings file: string values under secret names are secrets; an object that
+/// holds a subscription login (OAuth tokens) is reported, not offered.
+fn walk(
+    v: &Value,
+    path: &mut Vec<String>,
+    hint: &str,
+    source: &str,
+    out: &mut Vec<Found>,
+    logins: &mut Vec<Noted>,
+) {
+    if path.len() > 20 {
+        return;
+    }
+    match v {
+        Value::Object(map) => {
+            let login = map.keys().any(|k| LOGIN_MARKERS.contains(&k.as_str()))
+                || matches!(map.get("type").and_then(Value::as_str), Some("oauth" | "token"));
+            if login {
+                let at = if path.is_empty() {
+                    source.to_owned()
+                } else {
+                    format!("{source}#{}", path.join("."))
+                };
+                logins.push(noted(&at, "subscription_login"));
+                return;
+            }
+            let hint = map
+                .get("provider")
+                .and_then(Value::as_str)
+                .map(|p| format!("{hint} {p}"))
+                .unwrap_or_else(|| hint.to_owned());
+            for (k, val) in map {
+                path.push(k.clone());
+                match val {
+                    Value::String(s) => {
+                        let name = if path.len() >= 2 && path[path.len() - 2] == "env" {
+                            k.clone()
+                        } else {
+                            path.join(".")
+                        };
+                        if text::secret_name(k) {
+                            push_secret(out, source, &name, s, &format!("{hint} {}", path.join(" ")));
+                        }
+                    }
+                    other => walk(other, path, &hint, source, out, logins),
+                }
+                path.pop();
+            }
+        }
+        Value::Array(items) => {
+            for (i, item) in items.iter().enumerate().take(1000) {
+                path.push(i.to_string());
+                walk(item, path, hint, source, out, logins);
+                path.pop();
+            }
+        }
+        _ => {}
+    }
+}
+
+fn secrets_of(
+    format: &SecretsFormat,
+    source: &str,
+    text: &str,
+    out: &mut Vec<Found>,
+    logins: &mut Vec<Noted>,
+) -> bool {
+    match format {
+        SecretsFormat::Env => {
+            for (k, v) in text::dotenv(text) {
+                push_secret(out, source, &k, &v, "");
+            }
+            true
+        }
+        SecretsFormat::Yaml => {
+            for (k, v) in text::yaml_pairs(text) {
+                push_secret(out, source, &k, &v, "");
+            }
+            true
+        }
+        SecretsFormat::Json | SecretsFormat::Json5 => {
+            let parsed = if *format == SecretsFormat::Json5 {
+                text::json5(text)
+            } else {
+                serde_json::from_str(text).ok().or_else(|| text::json5(text))
+            };
+            match parsed {
+                Some(v) => {
+                    walk(&v, &mut Vec::new(), "", source, out, logins);
+                    true
+                }
+                None => false,
+            }
+        }
+    }
+}
+
+fn finish_secrets(found: Vec<Found>) -> Vec<Secret> {
+    let mut seen: Vec<Zeroizing<String>> = Vec::new();
+    let mut out = Vec::new();
+    for f in found {
+        if seen.iter().any(|s| **s == *f.value) {
+            continue;
+        }
+        seen.push(f.value.clone());
+        let kind = if text::password_name(&f.name) {
+            SecretKind::Login
+        } else if f.value.contains('\n') || f.value.contains("PRIVATE KEY") {
+            SecretKind::Note
+        } else {
+            SecretKind::ApiKey
+        };
+        let words = text::words(&format!("{} {}", f.name, f.hint));
+        let channel = (kind == SecretKind::ApiKey).then(|| channel_of(&words)).flatten();
+        let provider = (kind == SecretKind::ApiKey && channel.is_none())
+            .then(|| provider_of(&words))
+            .flatten();
+        out.push(Secret {
+            id: format!("s{}", out.len() + 1),
+            name: f.name,
+            source: f.source,
+            kind,
+            value: f.value,
+            provider,
+            channel,
+        });
+    }
+    out
+}
+
+// ── Reading ─────────────────────────────────────────────────────────────────
+
+fn read_text(path: &Path) -> Option<String> {
+    let meta = std::fs::metadata(path).ok()?;
+    if meta.len() > MAX_CHECKED {
+        return None;
+    }
+    let bytes = std::fs::read(path).ok()?;
+    String::from_utf8(bytes).ok().filter(|t| !t.contains('\0'))
+}
+
+/// Whether a file is text (by its first bytes).
+fn is_text(path: &Path) -> bool {
+    use std::io::Read;
+    let mut head = [0u8; 8192];
+    let Ok(mut f) = std::fs::File::open(path) else {
+        return false;
+    };
+    let n = f.read(&mut head).unwrap_or(0);
+    let head = &head[..n];
+    !head.contains(&0) && (std::str::from_utf8(head).is_ok() || n == head.len())
+}
+
+fn date_of(rel: &str) -> Option<Date> {
+    let stem = name_of(rel).strip_suffix(".md")?;
+    let fmt = time::macros::format_description!("[year]-[month]-[day]");
+    Date::parse(stem.get(..10)?, &fmt).ok()
+}
+
+/// Whether a file's text holds what looks like a secret. Times in milliseconds (13 digits,
+/// between 2000 and 2100), which every JSON log carries, are not taken for card numbers.
+fn holds_secret(text: &str) -> bool {
+    let mut cleaned = String::with_capacity(text.len());
+    let mut digits = String::new();
+    let flush = |digits: &mut String, out: &mut String| {
+        let millis = digits.len() == 13
+            && digits
+                .parse::<u64>()
+                .is_ok_and(|n| (946_684_800_000..4_102_444_800_000).contains(&n));
+        out.push_str(if millis { "0" } else { digits.as_str() });
+        digits.clear();
+    };
+    for c in text.chars() {
+        if c.is_ascii_digit() {
+            digits.push(c);
+        } else {
+            flush(&mut digits, &mut cleaned);
+            cleaned.push(c);
+        }
+    }
+    flush(&mut digits, &mut cleaned);
+    looks_like_secret(&cleaned)
+}
+
+/// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`.
+pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
+    let (platform, root) = detect(files)?;
+    let has_workspace = files.iter().any(|f| f.starts_with(&format!("{root}workspace/")));
+    let mut s = Scan {
+        platform,
+        docs: Vec::new(),
+        skills: Vec::new(),
+        conversations: Vec::new(),
+        secrets: Vec::new(),
+        logins: Vec::new(),
+        copy: Vec::new(),
+        not_imported: Vec::new(),
+    };
+    let mut found: Vec<Found> = Vec::new();
+
+    // Skill folders: every SKILL.md under a `skills/` folder; the files below it belong to it.
+    let skill_dirs: Vec<String> = files
+        .iter()
+        .filter(|f| name_of(f) == "SKILL.md" && f.split('/').any(|p| p == "skills"))
+        .map(|f| f.strip_suffix("SKILL.md").unwrap_or_default().to_owned())
+        .collect();
+    let skill_of = |f: &str| -> Option<&String> {
+        skill_dirs
+            .iter()
+            .filter(|d| f.starts_with(d.as_str()))
+            .max_by_key(|d| d.len())
+    };
+    let mut skill_files: BTreeMap<String, BTreeMap<String, Vec<u8>>> = BTreeMap::new();
+    let mut candidates: Vec<String> = Vec::new();
+
+    for f in files {
+        let full = dir.join(f);
+        if let Some(d) = skill_of(f) {
+            let rel = f[d.len()..].to_owned();
+            let size = std::fs::metadata(&full).map(|m| m.len()).unwrap_or(0);
+            let bytes = if size > skill_files::MAX_FILE as u64 {
+                Vec::new()
+            } else {
+                std::fs::read(&full).unwrap_or_default()
+            };
+            skill_files.entry(d.clone()).or_default().insert(rel, bytes);
+            continue;
+        }
+        let Some(rel) = f.strip_prefix(root.as_str()) else {
+            candidates.push(f.clone());
+            continue;
+        };
+        match role(platform, rel, has_workspace) {
+            Role::Instructions | Role::Memory(..) | Role::TypedMemory => {
+                let Some(text) = read_text(&full) else {
+                    candidates.push(f.clone());
+                    continue;
+                };
+                let r = role(platform, rel, has_workspace);
+                let (layer, status, instructions) = match r {
+                    Role::Instructions => ("procedural", "confirmed", true),
+                    Role::Memory(l, st) => (l, st, false),
+                    _ => {
+                        let (fm, _) = text::front_matter(&text);
+                        match fm.get("type").map(String::as_str) {
+                            Some("user") => ("profile", "confirmed", false),
+                            Some("feedback") => ("procedural", "confirmed", false),
+                            _ => ("semantic", "inferred", false),
+                        }
+                    }
+                };
+                let (items, withheld) = if r == Role::TypedMemory {
+                    let (fm, body) = text::front_matter(&text);
+                    let body = body.split_whitespace().collect::<Vec<_>>().join(" ");
+                    let one = if body.is_empty() {
+                        fm.get("description").cloned().unwrap_or_default()
+                    } else {
+                        body
+                    };
+                    let one: String = one.chars().take(text::MAX_ITEM_CHARS).collect();
+                    if one.is_empty() {
+                        (Vec::new(), 0)
+                    } else if looks_like_secret(&one) {
+                        (Vec::new(), 1)
+                    } else {
+                        (vec![one], 0)
+                    }
+                } else {
+                    text::markdown_items(&text)
+                };
+                let date = (layer == "episodic").then(|| date_of(rel)).flatten();
+                if instructions {
+                    candidates.push(f.clone());
+                }
+                s.docs.push(Doc {
+                    path: f.clone(),
+                    layer,
+                    status,
+                    instructions,
+                    date,
+                    items,
+                    withheld,
+                    text,
+                });
+            }
+            Role::Conversations(format) => match conv::read(format, &full) {
+                Ok(list) if !list.is_empty() => s.conversations.push(ConvFile {
+                    path: f.clone(),
+                    format,
+                    conversations: list.len(),
+                    messages: list.iter().map(|c| c.messages.len()).sum(),
+                }),
+                _ => candidates.push(f.clone()),
+            },
+            Role::Secrets(format) => {
+                let before = (found.len(), s.logins.len());
+                let read = read_text(&full).map(|t| secrets_of(&format, f, &t, &mut found, &mut s.logins));
+                let holds = (found.len(), s.logins.len()) != before;
+                match read {
+                    Some(true) if !holds => candidates.push(f.clone()),
+                    Some(true) => s.not_imported.push(noted(f, "holds_secret")),
+                    _ => s.not_imported.push(noted(f, "unreadable")),
+                }
+            }
+            Role::Logins(reason) => s.logins.push(noted(f, reason)),
+            Role::Skip(reason) => s.not_imported.push(noted(f, reason)),
+            Role::Consumed => {}
+            Role::Copy => candidates.push(f.clone()),
+        }
+    }
+
+    for (d, raw) in skill_files {
+        let names: Vec<String> = raw.keys().cloned().collect();
+        let folder = skill_files::from_entries(raw).map_err(|e| e.message);
+        let kept: Vec<String> = match &folder {
+            Ok(fo) => {
+                let mut k: Vec<String> = fo.files.iter().map(|x| x.path.clone()).collect();
+                k.push("SKILL.md".into());
+                k
+            }
+            Err(_) => Vec::new(),
+        };
+        candidates.extend(
+            names
+                .iter()
+                .filter(|n| !kept.contains(n))
+                .map(|n| format!("{d}{n}")),
+        );
+        s.skills.push(SkillDir {
+            path: d.trim_end_matches('/').to_owned(),
+            folder,
+        });
+    }
+
+    candidates.sort();
+    for f in candidates {
+        let full = dir.join(&f);
+        let size = std::fs::metadata(&full).map(|m| m.len()).unwrap_or(0);
+        if database(&f) {
+            s.not_imported.push(noted(&f, "database"));
+            continue;
+        }
+        if is_text(&full) {
+            match read_text(&full) {
+                None if size > MAX_CHECKED => {
+                    s.not_imported.push(noted(&f, "too_large"));
+                    continue;
+                }
+                None => {}
+                Some(t) if holds_secret(&t) => {
+                    s.not_imported.push(noted(&f, "holds_secret"));
+                    continue;
+                }
+                Some(_) => {}
+            }
+        }
+        if s.copy.len() >= MAX_COPIED {
+            s.not_imported.push(noted(&f, "too_many_files"));
+            continue;
+        }
+        s.copy.push((f, size));
+    }
+    s.secrets = finish_secrets(found);
+    Some(s)
+}
+
+// ── Preview ─────────────────────────────────────────────────────────────────
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportDoc)]
+pub struct DocPlan {
+    pub path: String,
+    /// The memory layer its items go to.
+    pub layer: String,
+    pub instructions: bool,
+    pub items: usize,
+    /// Items left out because they look like a secret.
+    pub withheld: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportSkill)]
+pub struct SkillPlan {
+    pub path: String,
+    pub name: Option<String>,
+    pub files: usize,
+    /// Why it cannot be imported as a skill (its files go to Files).
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportConversations)]
+pub struct ConvPlan {
+    pub path: String,
+    pub conversations: usize,
+    pub messages: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportSecret)]
+pub struct SecretOffer {
+    pub id: String,
+    /// The setting's name (`OPENROUTER_API_KEY`, `channels.telegram.botToken`).
+    pub name: String,
+    pub source: String,
+    pub kind: SecretKind,
+    /// `••••` and the last four characters.
+    pub masked: String,
+    /// A model provider this key can become.
+    pub provider: Option<String>,
+    /// A chat bot token (`telegram`, `discord`, `slack`).
+    pub channel: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportFile)]
+pub struct FilePlan {
+    pub path: String,
+    pub bytes: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportPreview)]
+pub struct Preview {
+    pub platform: Platform,
+    pub instructions: Vec<DocPlan>,
+    pub memory: Vec<DocPlan>,
+    pub skills: Vec<SkillPlan>,
+    pub conversations: Vec<ConvPlan>,
+    pub secrets: Vec<SecretOffer>,
+    /// Subscription logins and login state: never imported.
+    pub logins: Vec<Noted>,
+    /// Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed).
+    pub files: Vec<FilePlan>,
+    pub files_total: usize,
+    pub files_bytes: u64,
+    pub not_imported: Vec<Noted>,
+}
+
+impl Scan {
+    pub fn preview(&self) -> Preview {
+        let doc = |d: &Doc| DocPlan {
+            path: d.path.clone(),
+            layer: d.layer.to_owned(),
+            instructions: d.instructions,
+            items: d.items.len(),
+            withheld: d.withheld,
+        };
+        Preview {
+            platform: self.platform,
+            instructions: self.docs.iter().filter(|d| d.instructions).map(doc).collect(),
+            memory: self.docs.iter().filter(|d| !d.instructions).map(doc).collect(),
+            skills: self
+                .skills
+                .iter()
+                .map(|k| SkillPlan {
+                    path: k.path.clone(),
+                    name: k.folder.as_ref().ok().map(|f| f.parsed.draft.name.clone()),
+                    files: k.folder.as_ref().map(|f| f.files.len()).unwrap_or(0),
+                    error: k.folder.as_ref().err().cloned(),
+                })
+                .collect(),
+            conversations: self
+                .conversations
+                .iter()
+                .map(|c| ConvPlan {
+                    path: c.path.clone(),
+                    conversations: c.conversations,
+                    messages: c.messages,
+                })
+                .collect(),
+            secrets: self
+                .secrets
+                .iter()
+                .map(|x| SecretOffer {
+                    id: x.id.clone(),
+                    name: x.name.clone(),
+                    source: x.source.clone(),
+                    kind: x.kind,
+                    masked: text::masked(&x.value),
+                    provider: x.provider.map(|p| p.as_str().to_owned()),
+                    channel: x.channel.map(str::to_owned),
+                })
+                .collect(),
+            logins: self.logins.clone(),
+            files: self
+                .copy
+                .iter()
+                .take(MAX_LISTED)
+                .map(|(p, b)| FilePlan {
+                    path: p.clone(),
+                    bytes: *b,
+                })
+                .collect(),
+            files_total: self.copy.len(),
+            files_bytes: self.copy.iter().map(|(_, b)| b).sum(),
+            not_imported: self.not_imported.clone(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+    use super::*;
+
+    fn paths(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| (*s).to_owned()).collect()
+    }
+
+    #[test]
+    fn detects_each_platform_at_the_root_or_in_a_folder() {
+        let cases: Vec<(Vec<String>, Platform, &str)> = vec![
+            (paths(&["conversations.json", "user.json"]), Platform::Chatgpt, ""),
+            (
+                paths(&[".openclaw/openclaw.json", ".openclaw/workspace/SOUL.md"]),
+                Platform::Openclaw,
+                ".openclaw/",
+            ),
+            (
+                paths(&["workspace/SOUL.md", "workspace/IDENTITY.md"]),
+                Platform::Openclaw,
+                "",
+            ),
+            (
+                paths(&["SOUL.md", "IDENTITY.md", "USER.md"]),
+                Platform::Openclaw,
+                "",
+            ),
+            (
+                paths(&[".hermes/state.db", ".hermes/SOUL.md"]),
+                Platform::Hermes,
+                ".hermes/",
+            ),
+            (paths(&["memories/USER.md", ".env"]), Platform::Hermes, ""),
+            (
+                paths(&[".claude/projects/-home-x/abc.jsonl", ".claude/CLAUDE.md"]),
+                Platform::ClaudeCode,
+                ".claude/",
+            ),
+            (paths(&["CLAUDE.md", "settings.json"]), Platform::ClaudeCode, ""),
+        ];
+        for (files, platform, root) in cases {
+            assert_eq!(detect(&files), Some((platform, root.to_owned())), "{files:?}");
+        }
+        assert_eq!(detect(&paths(&["notes.txt", "a/b.md"])), None);
+    }
+
+    #[test]
+    fn times_in_milliseconds_are_not_card_numbers() {
+        assert!(looks_like_secret(r#"{"updatedAt": 1761987600000}"#));
+        assert!(!holds_secret(r#"{"updatedAt": 1761987600000}"#));
+        assert!(holds_secret("card 4111 1111 1111 1111"));
+        assert!(holds_secret("password: hunter2-not-real"));
+    }
+
+    #[test]
+    fn json_settings_give_secrets_and_report_logins() {
+        let mut found = Vec::new();
+        let mut logins = Vec::new();
+        let text = r#"{
+          env: { OPENROUTER_API_KEY: "or-fixture-value-0001", HOME_CHANNEL: "x" },
+          channels: { telegram: { botToken: "12345:fixture-bot" } },
+          models: { providers: { mistral: { apiKey: "mi-fixture-value-0002", baseUrl: "https://x" } } },
+          profiles: { "anthropic:default": { type: "api_key", provider: "anthropic", key: "an-fixture-value-0003" },
+                      "openai-codex:default": { type: "oauth", access: "a", refresh: "b" } },
+          gateway: { auth: { token: "${GATEWAY_TOKEN}" } },
+        }"#;
+        assert!(secrets_of(
+            &SecretsFormat::Json5,
+            "openclaw.json",
+            text,
+            &mut found,
+            &mut logins
+        ));
+        let secrets = finish_secrets(found);
+        let summary: Vec<(String, SecretKind, Option<ProviderKind>, Option<&str>)> = secrets
+            .iter()
+            .map(|s| (s.name.clone(), s.kind, s.provider, s.channel))
+            .collect();
+        assert_eq!(
+            summary,
+            vec![
+                (
+                    "channels.telegram.botToken".into(),
+                    SecretKind::ApiKey,
+                    None,
+                    Some("telegram")
+                ),
+                (
+                    "OPENROUTER_API_KEY".into(),
+                    SecretKind::ApiKey,
+                    Some(ProviderKind::Openrouter),
+                    None
+                ),
+                (
+                    "models.providers.mistral.apiKey".into(),
+                    SecretKind::ApiKey,
+                    Some(ProviderKind::Mistral),
+                    None
+                ),
+                (
+                    "profiles.anthropic:default.key".into(),
+                    SecretKind::ApiKey,
+                    Some(ProviderKind::Anthropic),
+                    None
+                ),
+            ]
+        );
+        assert_eq!(
+            logins,
+            vec![noted(
+                "openclaw.json#profiles.openai-codex:default",
+                "subscription_login"
+            )]
+        );
+        assert!(
+            !format!("{secrets:?}").contains("fixture-value"),
+            "values stay out of debug output"
+        );
+    }
+}

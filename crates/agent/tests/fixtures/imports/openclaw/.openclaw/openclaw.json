@@ -1,0 +1,16 @@
+// OpenClaw settings (JSON5). Every value in this fixture is made up.
+{
+  "agents": {
+    "defaults": {
+      "workspace": "~/.openclaw/workspace",
+      "model": { "primary": "openrouter/anthropic/claude-sonnet-4" }
+    }
+  },
+  "env": {
+    "OPENROUTER_API_KEY": "fixture-openrouter-value-0001"
+  },
+  "channels": {
+    "telegram": { "enabled": true, "botToken": "fixture-telegram-value-0002", "dmPolicy": "pairing" }
+  },
+  "gateway": { "mode": "local", "auth": { "token": "${OPENCLAW_GATEWAY_TOKEN}" } }
+}
