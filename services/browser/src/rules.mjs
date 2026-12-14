@@ -2,6 +2,7 @@
 // Sample two-step key in a comment. cspell:ignore jbsw ehpk
 // What the driver accepts and what it gives back, without a browser: addresses, element targets,
 // keys, redaction and size limits (ADR-0028).
+import { createHash } from "node:crypto";
 
 /** Longest page text or accessibility tree given back, in characters. */
 export const MAX_READ = 40_000;
@@ -343,4 +344,95 @@ window.addEventListener("message", (e) => {
   }
 });
 </script></body></html>`;
+}
+
+/** Largest file put into a page (ADR-0052). */
+export const MAX_UPLOAD = 10 * 1024 * 1024;
+
+/**
+ * The parts of a file to upload, sent one message each (a message carries at most 4 MB): part 0
+ * starts a new file, the others follow in order. Kept in memory until `take`.
+ */
+export class UploadParts {
+  /** @type {Buffer[]} */
+  #parts = [];
+  #size = 0;
+
+  /** @param {unknown} seq @param {unknown} data */
+  add(seq, data) {
+    if (typeof data !== "string" || !/^[A-Za-z0-9+/]*={0,2}$/.test(data)) {
+      throw refusal("A part is base64 data.", "invalid_upload");
+    }
+    if (seq === 0) {
+      this.#parts = [];
+      this.#size = 0;
+    } else if (seq !== this.#parts.length) {
+      throw refusal("The parts of the file came out of order.", "invalid_upload");
+    }
+    const buf = Buffer.from(data, "base64");
+    if (this.#size + buf.length > MAX_UPLOAD) {
+      this.#parts = [];
+      this.#size = 0;
+      throw refusal("The file is larger than 10 MB.", "too_large");
+    }
+    this.#parts.push(buf);
+    this.#size += buf.length;
+  }
+
+  /**
+   * The whole file, once its size and SHA-256 match what the server sent; the parts are dropped
+   * either way.
+   * @param {{ size: number, sha256: string }} expected
+   */
+  take(expected) {
+    const parts = this.#parts;
+    this.#parts = [];
+    this.#size = 0;
+    if (parts.length === 0) throw refusal("No file was sent for this upload.", "invalid_upload");
+    const file = Buffer.concat(parts);
+    if (file.length !== expected.size)
+      throw refusal("The file arrived with the wrong size.", "invalid_upload");
+    if (createHash("sha256").update(file).digest("hex") !== expected.sha256) {
+      throw refusal("The file arrived with the wrong digest.", "invalid_upload");
+    }
+    return file;
+  }
+}
+
+/** Media types as `type/subtype`, with common parameters left out. */
+const MIME = /^[a-z0-9][a-z0-9!#$&^_.+-]{0,63}\/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$/;
+
+/**
+ * An upload (ADR-0052): the file's name, media type, size and SHA-256, the site the page must be
+ * on, and the field (a target as for other actions) or none when the page has one file field.
+ * @param {Record<string, unknown>} p
+ */
+export function checkUpload(p) {
+  const size = p.size;
+  if (
+    !Number.isInteger(size) ||
+    /** @type {number} */ (size) < 1 ||
+    /** @type {number} */ (size) > MAX_UPLOAD
+  ) {
+    throw refusal("The file is empty or larger than 10 MB.", "invalid_upload");
+  }
+  if (typeof p.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(p.sha256)) {
+    throw refusal("The file's digest is missing.", "invalid_upload");
+  }
+  if (typeof p.host !== "string" || p.host.length === 0) {
+    throw refusal("The site the file is for is missing.", "invalid_upload");
+  }
+  const mime = typeof p.mime === "string" && MIME.test(p.mime) ? p.mime : "application/octet-stream";
+  const target =
+    p.target && typeof p.target === "object"
+      ? checkTarget(/** @type {Record<string, unknown>} */ (p.target))
+      : null;
+  return {
+    name: fileName(typeof p.name === "string" ? p.name : ""),
+    mime,
+    size: /** @type {number} */ (size),
+    sha256: p.sha256,
+    host: p.host,
+    target,
+  };
 }

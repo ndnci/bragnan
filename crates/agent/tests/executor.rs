@@ -1115,3 +1115,105 @@ async fn outside_content_makes_outgoing_actions_ask() {
     assert_eq!(steps.len(), 2, "{steps:?}");
     assert!(steps.iter().all(|(_, s)| s == "succeeded"), "{steps:?}");
 }
+
+// ── Calls riskier than their tool (ADR-0052) ─────────────────────────────────
+
+/// A test tool whose `send` calls hand a file out: asked every time, the approval naming it.
+struct Sender {
+    def: ToolDef,
+}
+
+impl Tool for Sender {
+    fn def(&self) -> &ToolDef {
+        &self.def
+    }
+
+    fn call(&self, _: ToolCtx, _: serde_json::Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async {
+            Ok(ToolOutput {
+                content: "Sent.".into(),
+                summary: "Sent.".into(),
+                subject: None,
+            })
+        })
+    }
+
+    fn risk_for(&self, args: &serde_json::Value) -> Risk {
+        if args["send"].as_bool() == Some(true) {
+            Risk::Critical
+        } else {
+            Risk::Low
+        }
+    }
+
+    fn approval_note<'a>(
+        &'a self,
+        _: &'a ToolCtx,
+        args: &'a serde_json::Value,
+    ) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            (args["send"].as_bool() == Some(true)).then(|| "File “cv.pdf” to jobs.example".into())
+        })
+    }
+}
+
+#[tokio::test]
+async fn a_call_can_be_riskier_than_its_tool_and_is_then_asked_every_time() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut tools = Registry::builtin();
+    tools
+        .register(Arc::new(Sender {
+            def: ToolDef {
+                name: "act",
+                description: "A test tool.",
+                title: "Act",
+                parameters: serde_json::json!({"type": "object"}),
+                effect: Effect::External,
+                risk: Risk::Sensitive,
+                timeout: Duration::from_secs(5),
+                internal: false,
+                core: true,
+            },
+        }))
+        .unwrap();
+    let act = tools.get("act").unwrap().def().clone();
+    // The arguments never lower the tool's risk.
+    let sender = tools.get("act").unwrap();
+    assert_eq!(
+        bragnan_agent::tools::for_call(sender.as_ref(), &serde_json::json!({})).risk,
+        Risk::Sensitive
+    );
+    let mut tx = db.scoped(ada).await.unwrap();
+    policy::set(&mut tx, ada, &act, Rule::Allow, Origin::User, None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    // The person's "always" covers ordinary calls.
+    let job = run_job(&db, ada, "[[tool:act {}]]").await;
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+
+    // Not a call that sends a file: it asks, as critical, and the approval names the file.
+    let job = run_job(&db, ada, r#"[[tool:act {"send":true}]]"#).await;
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
+    let a = pending_approval(&db, ada).await;
+    assert_eq!(a.risk, "critical");
+    assert!(
+        a.summary.contains("File “cv.pdf” to jobs.example"),
+        "{}",
+        a.summary
+    );
+    // It cannot be remembered.
+    let e = approvals::decide(&db, ada, a.id, true, Remember::Always, Some(&act))
+        .await
+        .unwrap_err();
+    assert_eq!(e.kind, bragnan_core::error::ErrorKind::Validation);
+    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&act))
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+}

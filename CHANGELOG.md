@@ -28,6 +28,10 @@ its Conventional Commits.
   (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
 
 ### Code sandbox
+- The browser can attach a file from your Files to a form, such as a CV to a job application:
+  the assistant finds it by name (`find_files`) or uses the one you attached, and asks you each
+  time, naming the file and the site, even when you allowed browser actions. Up to 10 MB
+  (ADR-0052).
 - gVisor is required: the sandbox controller does not start without it unless
   `BRAGNAN_SANDBOX_RUNTIME=runc` says to use standard containers (ADR-0044). **If you run the
   sandbox without gVisor by hand**, install gVisor or set that line before updating. The
