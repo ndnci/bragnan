@@ -625,8 +625,8 @@
       ],
       "post": {
         "operationId": "createImportLink",
-        "summary": "The instance's page for importing from another agent (ADR-0055)",
-        "description": "Returns a link the control plane may show the customer. The archive goes from the person's browser to the instance after they sign in there; it never passes through the control plane or the data plane agent.",
+        "summary": "The instance's page for importing from another agent (ADR-0055, ADR-0057)",
+        "description": "Returns a link the control plane may show the customer. The archive goes from the person's browser to the instance after they sign in there, or the instance fetches the folder over SSH itself (with `method: ssh`, `ssh_url` opens that tab); nothing passes through the control plane or the data plane agent.",
         "requestBody": {
           "required": false,
           "content": {

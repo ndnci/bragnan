@@ -52,6 +52,15 @@ pub fn link(public_url: &str) -> String {
     format!("{}/import", public_url.trim_end_matches('/'))
 }
 
+/// The import page opened on a way to import: `ssh` opens the SSH tab (ADR-0057), anything else
+/// the archive upload.
+pub fn link_for(public_url: &str, method: Option<&str>) -> String {
+    match method {
+        Some("ssh") => format!("{}?method=ssh", link(public_url)),
+        _ => link(public_url),
+    }
+}
+
 /// A secret the person ticked: into the vault, or into a model provider when it is a key of
 /// one Bragnan supports.
 #[derive(Debug, Clone, Deserialize, utoipa::ToSchema)]

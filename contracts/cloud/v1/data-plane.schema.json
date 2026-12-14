@@ -268,12 +268,17 @@
       "description": "Another agent a person moves from (ADR-0055).",
       "enum": ["openclaw", "hermes", "claude_code", "chatgpt"]
     },
+    "ImportMethod": {
+      "description": "How the person brings the other agent's data to the instance: an archive uploaded from their browser, or the instance fetching the folder over SSH with a key made for the import (ADR-0057). Either way the data goes to the instance only.",
+      "enum": ["archive", "ssh"]
+    },
     "ImportLinkRequest": {
-      "description": "Asks for the instance's import page. Never an archive or any of its content: the person uploads the archive to the instance from their browser.",
+      "description": "Asks for the instance's import page. Never an archive, a server address, a key or any content: the person uploads the archive, or starts the SSH fetch, on the instance itself.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "platform": { "$ref": "#/$defs/ImportPlatform" }
+        "platform": { "$ref": "#/$defs/ImportPlatform" },
+        "method": { "$ref": "#/$defs/ImportMethod" }
       }
     },
     "ImportLink": {
@@ -289,7 +294,14 @@
           "pattern": "^https?://[^/?#]+/import$",
           "maxLength": 2048
         },
-        "platform": { "$ref": "#/$defs/ImportPlatform" }
+        "platform": { "$ref": "#/$defs/ImportPlatform" },
+        "ssh_url": {
+          "description": "With `method: ssh`: the same page opened on its SSH tab (ADR-0057).",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^/?#]+/import\\?method=ssh$",
+          "maxLength": 2048
+        }
       }
     }
   }
