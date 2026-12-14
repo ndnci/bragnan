@@ -206,6 +206,46 @@ async fn versions_contradictions_and_forgetting() {
     tx.commit().await.unwrap();
 }
 
+/// What a run learned by reading an import (ADR-0056) is not the person's own act: private mode
+/// and forgotten items apply. The person's own export, imported as is, still always goes in.
+#[tokio::test]
+async fn what_a_run_reads_in_an_import_obeys_private_mode_and_forgotten_items() {
+    let db = fresh_db().await;
+    let (scope, _) = seed(&db, Uuid::now_v7(), "read@example.org").await;
+    let read = |content: &str| NewMemory {
+        run_id: Some(Uuid::now_v7()),
+        ..fact(content, "import", "inferred", None)
+    };
+    let mut tx = db.scoped(scope).await.unwrap();
+
+    let forgotten = store::remember(&mut tx, scope, fact("Plays the cello", "user", "confirmed", None))
+        .await
+        .unwrap();
+    forget::forget_item(&mut tx, forgotten.item().unwrap().id)
+        .await
+        .unwrap();
+    let again = store::remember(&mut tx, scope, read("Plays the cello"))
+        .await
+        .unwrap();
+    assert!(matches!(again, Remembered::Forgotten), "{again:?}");
+
+    store::set_private_mode(&mut tx, true).await.unwrap();
+    let private = store::remember(&mut tx, scope, read("Likes long walks"))
+        .await
+        .unwrap();
+    assert!(matches!(private, Remembered::Private), "{private:?}");
+    // The person's own export goes in whatever the mode.
+    let own = store::remember(
+        &mut tx,
+        scope,
+        fact("Likes long walks", "import", "confirmed", None),
+    )
+    .await
+    .unwrap();
+    assert!(matches!(own, Remembered::Created { .. }), "{own:?}");
+    tx.commit().await.unwrap();
+}
+
 #[tokio::test]
 async fn ingestion_hybrid_search_isolation_and_cascade() {
     let db = fresh_db().await;
