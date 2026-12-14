@@ -2582,13 +2582,20 @@ export type AgentImport = Schemas["AgentImport"];
 export type AgentImportPreview = Schemas["AgentImportPreview"];
 export type AgentImportReport = Schemas["AgentImportReport"];
 export type AgentImportChoice = Schemas["AgentImportChoice"];
+export type AgentImportDigestChoice = Schemas["AgentImportDigestChoice"];
+export type AgentImportCost = Schemas["AgentImportCost"];
 export type ImportedConversation = Schemas["ConversationDto"];
 export type ConversationMessage = Schemas["MessageDto"];
 
 const importsKey = ["agent-imports"] as const;
 
 export function useAgentImports() {
-  return useQuery({ queryKey: importsKey, queryFn: () => unwrap(api.GET("/api/v1/imports")) });
+  return useQuery({
+    queryKey: importsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/imports")),
+    // While Bragnan reads an import (ADR-0056), its progress moves.
+    refetchInterval: (q) => (q.state.data?.some((i) => i.digest.status === "running") ? 4000 : false),
+  });
 }
 
 /** Uploads an archive (raw body, with progress) and returns its preview. */
@@ -2630,11 +2637,11 @@ export function useUploadAgentImport() {
 export function useRunAgentImport() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (b: { id: string; secrets: AgentImportChoice[] }) =>
+    mutationFn: (b: { id: string; secrets: AgentImportChoice[]; digest: AgentImportDigestChoice }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/run", {
           params: { path: { id: b.id } },
-          body: { secrets: b.secrets },
+          body: { secrets: b.secrets, digest: b.digest },
         }),
       ),
     onSuccess: () => {
@@ -2649,6 +2656,20 @@ export function useCancelAgentImport() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/imports/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Pauses, resumes or cancels the reading of an import (ADR-0056). */
+export function useAgentImportDigest() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; action: "pause" | "resume" | "cancel" }) => {
+      const params = { params: { path: { id: b.id } } };
+      if (b.action === "pause") return unwrap(api.POST("/api/v1/imports/{id}/digest/pause", params));
+      if (b.action === "resume") return unwrap(api.POST("/api/v1/imports/{id}/digest/resume", params));
+      return unwrap(api.POST("/api/v1/imports/{id}/digest/cancel", params));
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
   });
 }

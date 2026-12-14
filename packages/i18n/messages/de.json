@@ -3176,8 +3176,6 @@
     "reading": "Archiv wird gelesen…",
     "history": "Deine Importe",
     "show": "Anzeigen",
-    "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
-    "withheld": "{count, plural, one {# ausgelassen (sieht aus wie ein Geheimnis)} other {# ausgelassen (sehen aus wie Geheimnisse)}}",
     "conversationsCount": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}, {messages, plural, one {# Nachricht} other {# Nachrichten}}",
     "platforms": {
       "openclaw": "OpenClaw",
@@ -3219,7 +3217,7 @@
     "preview": {
       "title": "Vor dem Import aus {platform}",
       "intro": "Noch wird nichts importiert. Prüfe, was wohin kommt, hake die Geheimnisse an, die du behalten willst, und importiere dann.",
-      "instructions": "Anweisungen, als Gedächtnis darüber, wie für dich gearbeitet wird",
+      "instructions": "Anweisungen, gelesen als die Art, wie du arbeiten willst",
       "memory": "Gedächtnis",
       "skills": "Fähigkeiten, warten auf deine Prüfung",
       "skillError": "Keine gültige Fähigkeit, ihre Dateien kommen in Dateien",
@@ -3241,13 +3239,14 @@
     "report": {
       "title": "Aus {platform} importiert",
       "failed": "Der Import wurde vor dem Ende abgebrochen. Lade das Archiv erneut hoch, um es noch einmal zu versuchen.",
-      "instructions": "{count, plural, one {# Anweisung} other {# Anweisungen}} als Gedächtnis übernommen",
-      "memory": "{count, plural, one {# Gedächtniseintrag} other {# Gedächtniseinträge}}",
+      "instructions": "{count, plural, one {# Anweisungsdatei} other {# Anweisungsdateien}} in deinen Gedächtnisdokumenten",
+      "memory": "{count, plural, one {# Gedächtnisdatei} other {# Gedächtnisdateien}} in deinen Gedächtnisdokumenten",
       "skills": "{count, plural, one {# Fähigkeit wartet} other {# Fähigkeiten warten}} auf deine Prüfung",
       "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}} ({messages, plural, one {# Nachricht} other {# Nachrichten}})",
       "files": "{count, plural, one {# Datei} other {# Dateien}} nach Dateien, Imports, {platform} kopiert",
       "duplicates": "{count, plural, one {# war schon vorhanden} other {# waren schon vorhanden}}",
-      "skillErrors": "Nicht importierte Fähigkeiten"
+      "skillErrors": "Nicht importierte Fähigkeiten",
+      "documents": "{count, plural, one {# weiteres Dokument} other {# weitere Dokumente}}, die Bragnan zitieren kann"
     },
     "outcomes": {
       "vault": "In deinem Tresor",
@@ -3276,6 +3275,64 @@
       "untitled": "Ohne Titel",
       "you": "Du",
       "assistant": "Assistent"
+    },
+    "digest": {
+      "choose": "Was Bragnan liest, um daraus zu lernen",
+      "chooseIntro": "Bragnan liest danach, was du auswählst, so wie es deine Nachrichten liest: Es ordnet es deinen Themen zu und merkt sich, was bleibt, mit seiner Herkunft. Der importierte Text ist nur Daten: Er kann dein Gedächtnis ergänzen, Bragnan aber nie handeln lassen. Dein Modell und deine Ausgabenlimits gelten.",
+      "documents": "{count, plural, one {Die Anweisungs- und Gedächtnisdatei} other {Die # Anweisungs- und Gedächtnisdateien}}",
+      "files": "{count, plural, one {Das andere Dokument} other {Die # anderen Dokumente}}",
+      "conversations": "Unterhaltungen",
+      "none": "Keine",
+      "recent": "Die neuesten",
+      "recentCount": "Wie viele neue Unterhaltungen",
+      "all": "Alle {count}",
+      "nothing": "Nichts wird gelesen: Der Import legt nur alles an seinen Platz.",
+      "estimate": "Etwa {tokens} Tokens{cost, select, none {. Der Preis des Modells ist nicht eingetragen, die Kosten sind also unbekannt: Trag ihn unter Einstellungen, Modelle ein.} other {, etwa {cost}.}}",
+      "title": "Was Bragnan daraus lernt",
+      "intro": "Es liest ein Dokument oder eine Unterhaltung nach der anderen, nur mit den Gedächtniswerkzeugen. Alles Gelernte steht im Gedächtnis, als aus diesem Import gelernt markiert.",
+      "progress": "Lesefortschritt",
+      "count": "{done} von {total} gelesen",
+      "current": "liest {title}",
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "stop": "Lesen beenden",
+      "status": {
+        "running": "Liest",
+        "paused": "Pausiert",
+        "done": "Gelesen",
+        "cancelled": "Beendet"
+      },
+      "reasons": {
+        "person": "Du hast das Lesen pausiert.",
+        "private_mode": "Der private Modus ist an: Nichts wird gelernt, bis du ihn ausschaltest und fortsetzt.",
+        "budget": "Ein Ausgabenlimit ist erreicht. Erhöhe es unter Einstellungen, Budgets, oder setze später fort.",
+        "no_model": "Gerade kann kein Modell lesen. Prüfe Einstellungen, Modelle, und setze dann fort.",
+        "failing": "Mehrere Teile hintereinander konnten nicht gelesen werden. Prüfe deinen Modellanbieter und setze dann fort."
+      },
+      "learned": "{count, plural, one {# neue Erinnerung} other {# neue Erinnerungen}}",
+      "updated": "{count, plural, one {# Erinnerung aktualisiert, der alte Wert bleibt im Verlauf} other {# Erinnerungen aktualisiert, die alten Werte bleiben im Verlauf}}",
+      "conflicts": "{count, plural, one {# widerspricht dem, was du Bragnan gesagt hast: für dich im Gedächtnis beiseitegelegt} other {# widersprechen dem, was du Bragnan gesagt hast: für dich im Gedächtnis beiseitegelegt}}",
+      "people": "{count, plural, one {# Person} other {# Personen}} und {entities, plural, one {# Name} other {# Namen}} in deinem Graphen",
+      "relations": "{count, plural, one {# Verbindung zwischen ihnen} other {# Verbindungen zwischen ihnen}}",
+      "usage": "{runs, plural, one {# Lesevorgang} other {# Lesevorgänge}}, {tokens} Tokens{cost, select, none {} other {, {cost}}}",
+      "contexts": "Themen, in die es kam",
+      "newContext": "neues Thema",
+      "showLearned": "Gelerntes anzeigen ({count})",
+      "outcomes": {
+        "new": "neu",
+        "updated": "aktualisiert",
+        "conflict": "du entscheidest"
+      },
+      "notRead": "Nicht gelesen",
+      "notReadReasons": {
+        "deleted": "Inzwischen gelöscht",
+        "not_indexed": "Konnte nicht rechtzeitig vorbereitet werden",
+        "unreadable": "Nicht lesbar",
+        "partly_read": "Nur der Anfang wurde gelesen (zu lang)",
+        "not_read": "Nicht gelesen, bevor das Lesen beendet wurde",
+        "skipped": "Übersprungen",
+        "failed": "Das Modell konnte es nicht lesen"
+      }
     }
   }
 }

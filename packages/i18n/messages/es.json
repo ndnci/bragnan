@@ -3176,8 +3176,6 @@
     "reading": "Leyendo el archivo…",
     "history": "Tus importaciones",
     "show": "Mostrar",
-    "items": "{count, plural, one {# elemento} other {# elementos}}",
-    "withheld": "{count, plural, one {# omitido (parece un secreto)} other {# omitidos (parecen secretos)}}",
     "conversationsCount": "{count, plural, one {# conversación} other {# conversaciones}}, {messages, plural, one {# mensaje} other {# mensajes}}",
     "platforms": {
       "openclaw": "OpenClaw",
@@ -3219,7 +3217,7 @@
     "preview": {
       "title": "Antes de importar desde {platform}",
       "intro": "Todavía no se importa nada. Revisa adónde va cada cosa, marca los secretos que quieres conservar y luego importa.",
-      "instructions": "Instrucciones, guardadas como memoria de cómo trabajar para ti",
+      "instructions": "Instrucciones, leídas como tu forma de trabajar",
       "memory": "Memoria",
       "skills": "Habilidades, a la espera de tu revisión",
       "skillError": "No es una habilidad válida, sus archivos van a Archivos",
@@ -3241,13 +3239,14 @@
     "report": {
       "title": "Importado desde {platform}",
       "failed": "La importación se detuvo antes de terminar. Vuelve a subir el archivo para intentarlo de nuevo.",
-      "instructions": "{count, plural, one {# instrucción guardada} other {# instrucciones guardadas}} como memoria",
-      "memory": "{count, plural, one {# elemento de memoria} other {# elementos de memoria}}",
+      "instructions": "{count, plural, one {# archivo de instrucciones} other {# archivos de instrucciones}} en tus documentos de memoria",
+      "memory": "{count, plural, one {# archivo de memoria} other {# archivos de memoria}} en tus documentos de memoria",
       "skills": "{count, plural, one {# habilidad} other {# habilidades}} a la espera de tu revisión",
       "conversations": "{count, plural, one {# conversación} other {# conversaciones}} ({messages, plural, one {# mensaje} other {# mensajes}})",
       "files": "{count, plural, one {# archivo copiado} other {# archivos copiados}} en Archivos, Imports, {platform}",
       "duplicates": "{count, plural, one {# ya estaba aquí} other {# ya estaban aquí}}",
-      "skillErrors": "Habilidades no importadas"
+      "skillErrors": "Habilidades no importadas",
+      "documents": "{count, plural, one {# otro documento} other {# otros documentos}} que Bragnan puede citar"
     },
     "outcomes": {
       "vault": "En tu bóveda",
@@ -3276,6 +3275,64 @@
       "untitled": "Sin título",
       "you": "Tú",
       "assistant": "Asistente"
+    },
+    "digest": {
+      "choose": "Lo que Bragnan lee para aprender de ello",
+      "chooseIntro": "Después Bragnan lee lo que elijas igual que lee tus mensajes: lo archiva en tus temas y recuerda lo que perdura, con su procedencia. El texto importado solo son datos: puede ampliar tu memoria, nunca hacer actuar a Bragnan. Se usan tu modelo y tus límites de gasto.",
+      "documents": "{count, plural, one {El archivo de instrucciones y memoria} other {Los # archivos de instrucciones y memoria}}",
+      "files": "{count, plural, one {El otro documento} other {Los # otros documentos}}",
+      "conversations": "Conversaciones",
+      "none": "Ninguna",
+      "recent": "Las más recientes",
+      "recentCount": "Cuántas conversaciones recientes",
+      "all": "Las {count}",
+      "nothing": "No se leerá nada: la importación solo pone cada cosa en su sitio.",
+      "estimate": "Unos {tokens} tokens{cost, select, none {. El precio del modelo no está indicado, así que el coste es desconocido: añádelo en Ajustes, Modelos.} other {, unos {cost}.}}",
+      "title": "Lo que Bragnan aprende de ello",
+      "intro": "Lee un documento o una conversación a la vez, solo con las herramientas de memoria. Todo lo que aprende está en Memoria, marcado como aprendido de esta importación.",
+      "progress": "Progreso de la lectura",
+      "count": "{done} de {total} leídos",
+      "current": "leyendo {title}",
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "stop": "Dejar de leer",
+      "status": {
+        "running": "Leyendo",
+        "paused": "En pausa",
+        "done": "Leído",
+        "cancelled": "Detenida"
+      },
+      "reasons": {
+        "person": "Pausaste la lectura.",
+        "private_mode": "El modo privado está activado: no se aprende nada hasta que lo desactives y reanudes.",
+        "budget": "Se alcanzó un límite de gasto. Súbelo en Ajustes, Presupuestos, o reanuda más tarde.",
+        "no_model": "Ahora mismo ningún modelo puede leer. Revisa Ajustes, Modelos y reanuda.",
+        "failing": "Varias partes seguidas no se pudieron leer. Revisa tu proveedor de modelos y reanuda."
+      },
+      "learned": "{count, plural, one {# recuerdo nuevo} other {# recuerdos nuevos}}",
+      "updated": "{count, plural, one {# recuerdo actualizado, el valor anterior queda en el historial} other {# recuerdos actualizados, los valores anteriores quedan en el historial}}",
+      "conflicts": "{count, plural, one {# contradice lo que le dijiste a Bragnan: apartado para ti en Memoria} other {# contradicen lo que le dijiste a Bragnan: apartados para ti en Memoria}}",
+      "people": "{count, plural, one {# persona} other {# personas}} y {entities, plural, one {# nombre} other {# nombres}} en tu grafo",
+      "relations": "{count, plural, one {# vínculo entre ellos} other {# vínculos entre ellos}}",
+      "usage": "{runs, plural, one {# lectura} other {# lecturas}}, {tokens} tokens{cost, select, none {} other {, {cost}}}",
+      "contexts": "Temas donde se archivó",
+      "newContext": "tema nuevo",
+      "showLearned": "Ver lo aprendido ({count})",
+      "outcomes": {
+        "new": "nuevo",
+        "updated": "actualizado",
+        "conflict": "decides tú"
+      },
+      "notRead": "Sin leer",
+      "notReadReasons": {
+        "deleted": "Eliminado mientras tanto",
+        "not_indexed": "No se pudo preparar a tiempo",
+        "unreadable": "No se pudo leer",
+        "partly_read": "Solo se leyó el principio (demasiado largo)",
+        "not_read": "No se leyó antes de detener la lectura",
+        "skipped": "Omitido",
+        "failed": "El modelo no pudo leerlo"
+      }
     }
   }
 }

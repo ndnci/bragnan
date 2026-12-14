@@ -1,10 +1,21 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, FileButton, Progress, Switch } from "@mantine/core";
-import { IconAlertTriangle, IconFileImport, IconMessages } from "@tabler/icons-react";
+import {
+  Alert,
+  Badge,
+  Button,
+  Checkbox,
+  FileButton,
+  NumberInput,
+  Progress,
+  SegmentedControl,
+  Switch,
+} from "@mantine/core";
+import { IconAlertTriangle, IconBrain, IconFileImport, IconMessages } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
+  useAgentImportDigest,
   useAgentImports,
   useCancelAgentImport,
   useConversationMessages,
@@ -13,6 +24,7 @@ import {
   useUploadAgentImport,
   type AgentImport,
   type AgentImportChoice,
+  type AgentImportCost,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -38,6 +50,7 @@ export function ImportSettings() {
       <Upload onUploaded={setShown} />
       {current?.status === "previewed" && <PreviewCard key={current.id} item={current} />}
       {current && (current.status === "done" || current.status === "failed") && <ReportCard item={current} />}
+      {current && current.digest.status !== "none" && <DigestCard item={current} />}
       {imports.data && imports.data.length > 0 && (
         <Card id="agent-import-history" title={t("history")}>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -150,6 +163,7 @@ function Paths({ rows }: { rows: { path: string; detail?: string }[] }) {
 
 function PreviewCard({ item }: { item: AgentImport }) {
   const t = useTranslations("agentImports");
+  const format = useFormatter();
   const notify = useNotify();
   const run = useRunAgentImport();
   const cancel = useCancelAgentImport();
@@ -163,16 +177,18 @@ function PreviewCard({ item }: { item: AgentImport }) {
       else delete next[id];
       return next;
     });
-  const doc = (d: (typeof p.memory)[number]) => ({
-    path: d.path,
-    detail: [
-      t(`layers.${d.layer}`),
-      t("items", { count: d.items }),
-      d.withheld > 0 ? t("withheld", { count: d.withheld }) : null,
-    ]
-      .filter(Boolean)
-      .join(" · "),
-  });
+  const doc = (d: (typeof p.memory)[number]) => ({ path: d.path, detail: t(`layers.${d.layer}`) });
+  const conversationsTotal = p.digest.conversations.length;
+  const [documents, setDocuments] = useState(true);
+  const [files, setFiles] = useState(false);
+  const [which, setWhich] = useState<"none" | "recent" | "all">(conversationsTotal > 0 ? "recent" : "none");
+  const [recent, setRecent] = useState(Math.min(20, conversationsTotal));
+  const conversations = which === "all" ? conversationsTotal : which === "recent" ? recent : 0;
+  const estimate = total([
+    documents ? p.digest.documents : null,
+    files ? p.digest.files : null,
+    ...p.digest.conversations.slice(0, conversations),
+  ]);
 
   return (
     <Card id="agent-import-preview" title={t("preview.title", { platform })} intro={t("preview.intro")}>
@@ -280,12 +296,70 @@ function PreviewCard({ item }: { item: AgentImport }) {
           <Paths rows={p.not_imported.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
         </Section>
       )}
+      <Section title={t("digest.choose")} count={estimate.pieces}>
+        <p className="m-0 text-xs text-muted">{t("digest.chooseIntro")}</p>
+        {p.digest.documents.pieces > 0 && (
+          <Checkbox
+            checked={documents}
+            onChange={(e) => setDocuments(e.currentTarget.checked)}
+            label={t("digest.documents", { count: p.digest.documents.pieces })}
+          />
+        )}
+        {p.digest.files.pieces > 0 && (
+          <Checkbox
+            checked={files}
+            onChange={(e) => setFiles(e.currentTarget.checked)}
+            label={t("digest.files", { count: p.digest.files.pieces })}
+          />
+        )}
+        {conversationsTotal > 0 && (
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-[13px]">{t("digest.conversations")}</span>
+            <SegmentedControl
+              size="xs"
+              value={which}
+              onChange={(v) => setWhich(v as typeof which)}
+              data={[
+                { value: "none", label: t("digest.none") },
+                { value: "recent", label: t("digest.recent") },
+                { value: "all", label: t("digest.all", { count: conversationsTotal }) },
+              ]}
+            />
+            {which === "recent" && (
+              <NumberInput
+                size="xs"
+                className="w-24"
+                min={1}
+                max={conversationsTotal}
+                value={recent}
+                onChange={(v) => setRecent(Math.max(1, Math.min(conversationsTotal, Number(v) || 1)))}
+                aria-label={t("digest.recentCount")}
+              />
+            )}
+          </div>
+        )}
+        <p className="m-0 text-xs" aria-live="polite">
+          {estimate.pieces === 0
+            ? t("digest.nothing")
+            : t("digest.estimate", {
+                tokens: format.number(estimate.tokens_in + estimate.tokens_out),
+                cost: item.price
+                  ? format.number(
+                      (estimate.tokens_in * item.price.input_per_mtok +
+                        estimate.tokens_out * item.price.output_per_mtok) /
+                        1e12,
+                      { style: "currency", currency: item.price.currency },
+                    )
+                  : "none",
+              })}
+        </p>
+      </Section>
       <div className="flex flex-wrap gap-2">
         <Button
           loading={run.isPending}
           onClick={() =>
             run.mutate(
-              { id: item.id, secrets: Object.values(chosen) },
+              { id: item.id, secrets: Object.values(chosen), digest: { documents, files, conversations } },
               {
                 onSuccess: () => notify.saved(t("report.title", { platform })),
                 onError: notify.error,
@@ -308,6 +382,21 @@ function PreviewCard({ item }: { item: AgentImport }) {
   );
 }
 
+/** The estimate of what was chosen (ADR-0056). */
+function total(costs: (AgentImportCost | null | undefined)[]): AgentImportCost {
+  return costs.reduce<AgentImportCost>(
+    (sum, c) =>
+      c
+        ? {
+            pieces: sum.pieces + c.pieces,
+            tokens_in: sum.tokens_in + c.tokens_in,
+            tokens_out: sum.tokens_out + c.tokens_out,
+          }
+        : sum,
+    { pieces: 0, tokens_in: 0, tokens_out: 0 },
+  );
+}
+
 function format_bytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
@@ -322,7 +411,8 @@ function ReportCard({ item }: { item: AgentImport }) {
   if (!r) return null;
   const lines = [
     t("report.instructions", { count: r.instructions }),
-    t("report.memory", { count: r.memory_items }),
+    t("report.memory", { count: r.memory_documents }),
+    t("report.documents", { count: r.documents }),
     t("report.skills", { count: r.skills.filter((s) => s.skill_id).length }),
     t("report.conversations", { count: r.conversations, messages: r.messages }),
     t("report.files", { count: r.files_copied, platform }),
@@ -338,8 +428,8 @@ function ReportCard({ item }: { item: AgentImport }) {
           {lines.map((l) => (
             <li key={l}>{l}</li>
           ))}
-          {r.memory_duplicates + r.conversation_duplicates > 0 && (
-            <li>{t("report.duplicates", { count: r.memory_duplicates + r.conversation_duplicates })}</li>
+          {r.documents_known + r.conversation_duplicates > 0 && (
+            <li>{t("report.duplicates", { count: r.documents_known + r.conversation_duplicates })}</li>
           )}
         </ul>
       )}
@@ -366,6 +456,134 @@ function ReportCard({ item }: { item: AgentImport }) {
         <Section title={t("preview.notImported")} count={r.not_imported.length}>
           <Paths rows={r.not_imported.map((n) => ({ path: n.path, detail: t(`reasons.${n.reason}`) }))} />
         </Section>
+      )}
+    </Card>
+  );
+}
+
+/** Why a piece was not read, as the server says it; anything else is a failure. */
+const NOT_READ = new Set(["deleted", "not_indexed", "unreadable", "partly_read", "not_read", "skipped"]);
+
+const DIGEST_COLOR: Record<string, string> = {
+  running: "yellow",
+  paused: "orange",
+  done: "green",
+  cancelled: "gray",
+};
+
+/** What Bragnan reads of the import and what it learned (ADR-0056). */
+function DigestCard({ item }: { item: AgentImport }) {
+  const t = useTranslations("agentImports.digest");
+  const format = useFormatter();
+  const notify = useNotify();
+  const control = useAgentImportDigest();
+  const d = item.digest;
+  const r = d.report;
+  const finished = d.done + d.failed + d.skipped;
+  const act = (action: "pause" | "resume" | "cancel") =>
+    control.mutate({ id: item.id, action }, { onError: notify.error });
+  return (
+    <Card id="agent-import-digest" title={t("title")} intro={t("intro")}>
+      <div className="flex flex-wrap items-center gap-3">
+        <IconBrain size={18} className="text-accent" aria-hidden="true" />
+        <Badge color={DIGEST_COLOR[d.status] ?? "gray"} variant="light">
+          {t(`status.${d.status}`)}
+        </Badge>
+        <div className="flex min-w-40 flex-1 flex-col gap-1">
+          <Progress
+            value={d.total > 0 ? (finished / d.total) * 100 : 0}
+            size="sm"
+            aria-label={t("progress")}
+          />
+          <small className="text-[11px] text-muted">
+            {t("count", { done: finished, total: d.total })}
+            {d.current && d.status === "running" ? ` · ${t("current", { title: d.current })}` : ""}
+          </small>
+        </div>
+        {d.status === "running" && (
+          <Button size="xs" variant="default" loading={control.isPending} onClick={() => act("pause")}>
+            {t("pause")}
+          </Button>
+        )}
+        {d.status === "paused" && (
+          <Button size="xs" loading={control.isPending} onClick={() => act("resume")}>
+            {t("resume")}
+          </Button>
+        )}
+        {(d.status === "running" || d.status === "paused") && (
+          <Button
+            size="xs"
+            variant="subtle"
+            color="red"
+            loading={control.isPending}
+            onClick={() => act("cancel")}
+          >
+            {t("stop")}
+          </Button>
+        )}
+      </div>
+      {d.status === "paused" && d.reason && (
+        <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>
+          {t(`reasons.${d.reason}`)}
+        </Alert>
+      )}
+      {r && (
+        <>
+          <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-[13px]">
+            <li>{t("learned", { count: r.memories })}</li>
+            {r.updated > 0 && <li>{t("updated", { count: r.updated })}</li>}
+            {r.conflicts > 0 && <li>{t("conflicts", { count: r.conflicts })}</li>}
+            <li>{t("people", { count: r.people, entities: r.entities })}</li>
+            {r.relations > 0 && <li>{t("relations", { count: r.relations })}</li>}
+            <li>
+              {t("usage", {
+                tokens: format.number(r.tokens_in + r.tokens_out),
+                runs: r.runs,
+                cost:
+                  r.cost_micros != null && r.currency
+                    ? format.number(r.cost_micros / 1e6, { style: "currency", currency: r.currency })
+                    : "none",
+              })}
+            </li>
+          </ul>
+          {r.contexts.length > 0 && (
+            <Section title={t("contexts")} count={r.contexts.length}>
+              <Paths
+                rows={r.contexts.map((c) => ({
+                  path: c.title,
+                  detail: c.created ? t("newContext") : undefined,
+                }))}
+              />
+            </Section>
+          )}
+          {r.learned.length > 0 && (
+            <details>
+              <summary className="cursor-pointer text-xs text-muted">
+                {t("showLearned", { count: r.learned.length })}
+              </summary>
+              <ul className="m-0 mt-2 flex list-none flex-col gap-1 p-0">
+                {r.learned.map((l) => (
+                  <li key={l.id} className="flex flex-wrap items-baseline gap-2 text-[13px]">
+                    <span>{l.content}</span>
+                    <Badge size="xs" variant="light" color={l.outcome === "conflict" ? "orange" : "gray"}>
+                      {t(`outcomes.${l.outcome}`)}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {r.not_read.length > 0 && (
+            <Section title={t("notRead")} count={r.not_read.length}>
+              <Paths
+                rows={r.not_read.map((n) => ({
+                  path: n.path,
+                  detail: t(`notReadReasons.${NOT_READ.has(n.reason) ? n.reason : "failed"}`),
+                }))}
+              />
+            </Section>
+          )}
+        </>
       )}
     </Card>
   );

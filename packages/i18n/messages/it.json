@@ -3176,8 +3176,6 @@
     "reading": "Lettura dell'archivio…",
     "history": "Le tue importazioni",
     "show": "Mostra",
-    "items": "{count, plural, one {# elemento} other {# elementi}}",
-    "withheld": "{count, plural, one {# escluso (sembra un segreto)} other {# esclusi (sembrano segreti)}}",
     "conversationsCount": "{count, plural, one {# conversazione} other {# conversazioni}}, {messages, plural, one {# messaggio} other {# messaggi}}",
     "platforms": {
       "openclaw": "OpenClaw",
@@ -3219,7 +3217,7 @@
     "preview": {
       "title": "Prima di importare da {platform}",
       "intro": "Non è ancora stato importato nulla. Controlla dove va ogni cosa, spunta i segreti da tenere, poi importa.",
-      "instructions": "Istruzioni, conservate come memoria di come lavorare per te",
+      "instructions": "Istruzioni, lette come il tuo modo di lavorare",
       "memory": "Memoria",
       "skills": "Competenze, in attesa della tua revisione",
       "skillError": "Non è una competenza valida, i suoi file vanno in File",
@@ -3241,13 +3239,14 @@
     "report": {
       "title": "Importato da {platform}",
       "failed": "L'importazione si è interrotta prima della fine. Carica di nuovo l'archivio per riprovare.",
-      "instructions": "{count, plural, one {# istruzione conservata} other {# istruzioni conservate}} come memoria",
-      "memory": "{count, plural, one {# elemento di memoria} other {# elementi di memoria}}",
+      "instructions": "{count, plural, one {# file di istruzioni} other {# file di istruzioni}} nei tuoi documenti di memoria",
+      "memory": "{count, plural, one {# file di memoria} other {# file di memoria}} nei tuoi documenti di memoria",
       "skills": "{count, plural, one {# competenza} other {# competenze}} in attesa della tua revisione",
       "conversations": "{count, plural, one {# conversazione} other {# conversazioni}} ({messages, plural, one {# messaggio} other {# messaggi}})",
       "files": "{count, plural, one {# file copiato} other {# file copiati}} in File, Imports, {platform}",
       "duplicates": "{count, plural, one {# era già presente} other {# erano già presenti}}",
-      "skillErrors": "Competenze non importate"
+      "skillErrors": "Competenze non importate",
+      "documents": "{count, plural, one {# altro documento} other {# altri documenti}} che Bragnan può citare"
     },
     "outcomes": {
       "vault": "Nella tua cassaforte",
@@ -3276,6 +3275,64 @@
       "untitled": "Senza titolo",
       "you": "Tu",
       "assistant": "Assistente"
+    },
+    "digest": {
+      "choose": "Cosa legge Bragnan per imparare",
+      "chooseIntro": "Poi Bragnan legge ciò che scegli come legge i tuoi messaggi: lo archivia nei tuoi argomenti e ricorda ciò che resta, con la sua provenienza. Il testo importato è solo un dato: può arricchire la tua memoria, mai far agire Bragnan. Si usano il tuo modello e i tuoi limiti di spesa.",
+      "documents": "{count, plural, one {Il file di istruzioni e memoria} other {I # file di istruzioni e memoria}}",
+      "files": "{count, plural, one {L'altro documento} other {Gli altri # documenti}}",
+      "conversations": "Conversazioni",
+      "none": "Nessuna",
+      "recent": "Le più recenti",
+      "recentCount": "Quante conversazioni recenti",
+      "all": "Tutte e {count}",
+      "nothing": "Non verrà letto nulla: l'importazione mette solo ogni cosa al suo posto.",
+      "estimate": "Circa {tokens} token{cost, select, none {. Il prezzo del modello non è inserito, quindi il costo è sconosciuto: aggiungilo in Impostazioni, Modelli.} other {, circa {cost}.}}",
+      "title": "Cosa ne impara Bragnan",
+      "intro": "Legge un documento o una conversazione alla volta, solo con gli strumenti di memoria. Tutto ciò che impara è in Memoria, segnato come appreso da questa importazione.",
+      "progress": "Avanzamento della lettura",
+      "count": "{done} di {total} letti",
+      "current": "sta leggendo {title}",
+      "pause": "Metti in pausa",
+      "resume": "Riprendi",
+      "stop": "Interrompi la lettura",
+      "status": {
+        "running": "In lettura",
+        "paused": "In pausa",
+        "done": "Letto",
+        "cancelled": "Interrotta"
+      },
+      "reasons": {
+        "person": "Hai messo in pausa la lettura.",
+        "private_mode": "La modalità privata è attiva: non si impara nulla finché non la disattivi e riprendi.",
+        "budget": "È stato raggiunto un limite di spesa. Alzalo in Impostazioni, Budget, oppure riprendi più tardi.",
+        "no_model": "In questo momento nessun modello può leggere. Controlla Impostazioni, Modelli, poi riprendi.",
+        "failing": "Diverse parti di fila non sono state lette. Controlla il tuo fornitore di modelli, poi riprendi."
+      },
+      "learned": "{count, plural, one {# nuovo ricordo} other {# nuovi ricordi}}",
+      "updated": "{count, plural, one {# ricordo aggiornato, il valore precedente resta nella cronologia} other {# ricordi aggiornati, i valori precedenti restano nella cronologia}}",
+      "conflicts": "{count, plural, one {# contraddice ciò che hai detto a Bragnan: messo da parte per te in Memoria} other {# contraddicono ciò che hai detto a Bragnan: messi da parte per te in Memoria}}",
+      "people": "{count, plural, one {# persona} other {# persone}} e {entities, plural, one {# nome} other {# nomi}} nel tuo grafo",
+      "relations": "{count, plural, one {# legame tra loro} other {# legami tra loro}}",
+      "usage": "{runs, plural, one {# lettura} other {# letture}}, {tokens} token{cost, select, none {} other {, {cost}}}",
+      "contexts": "Argomenti in cui è finito",
+      "newContext": "nuovo argomento",
+      "showLearned": "Mostra ciò che ha imparato ({count})",
+      "outcomes": {
+        "new": "nuovo",
+        "updated": "aggiornato",
+        "conflict": "decidi tu"
+      },
+      "notRead": "Non letto",
+      "notReadReasons": {
+        "deleted": "Eliminato nel frattempo",
+        "not_indexed": "Non è stato possibile prepararlo in tempo",
+        "unreadable": "Illeggibile",
+        "partly_read": "È stato letto solo l'inizio (troppo lungo)",
+        "not_read": "Non letto prima dell'interruzione",
+        "skipped": "Saltato",
+        "failed": "Il modello non è riuscito a leggerlo"
+      }
     }
   }
 }

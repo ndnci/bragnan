@@ -3176,8 +3176,6 @@
     "reading": "Reading the archive…",
     "history": "Your imports",
     "show": "Show",
-    "items": "{count, plural, one {# item} other {# items}}",
-    "withheld": "{count, plural, one {# left out (looks like a secret)} other {# left out (look like secrets)}}",
     "conversationsCount": "{count, plural, one {# conversation} other {# conversations}}, {messages, plural, one {# message} other {# messages}}",
     "platforms": {
       "openclaw": "OpenClaw",
@@ -3219,7 +3217,7 @@
     "preview": {
       "title": "Before importing from {platform}",
       "intro": "Nothing is imported yet. Check what goes where, tick the secrets to keep, then import.",
-      "instructions": "Instructions, kept as memory of how to work for you",
+      "instructions": "Instructions, read as how to work for you",
       "memory": "Memory",
       "skills": "Skills, waiting for your review",
       "skillError": "Not a valid skill, its files go to Files",
@@ -3241,13 +3239,14 @@
     "report": {
       "title": "Imported from {platform}",
       "failed": "The import stopped before the end. Upload the archive again to retry.",
-      "instructions": "{count, plural, one {# instruction} other {# instructions}} kept as memory",
-      "memory": "{count, plural, one {# memory item} other {# memory items}}",
+      "instructions": "{count, plural, one {# instructions file} other {# instructions files}} in your memory documents",
+      "memory": "{count, plural, one {# memory file} other {# memory files}} in your memory documents",
       "skills": "{count, plural, one {# skill} other {# skills}} waiting for your review",
       "conversations": "{count, plural, one {# conversation} other {# conversations}} ({messages, plural, one {# message} other {# messages}})",
       "files": "{count, plural, one {# file} other {# files}} copied into Files, Imports, {platform}",
       "duplicates": "{count, plural, one {# was already here} other {# were already here}}",
-      "skillErrors": "Skills not imported"
+      "skillErrors": "Skills not imported",
+      "documents": "{count, plural, one {# other document} other {# other documents}} that Bragnan can cite"
     },
     "outcomes": {
       "vault": "In your vault",
@@ -3276,6 +3275,64 @@
       "untitled": "Untitled",
       "you": "You",
       "assistant": "Assistant"
+    },
+    "digest": {
+      "choose": "What Bragnan reads to learn from it",
+      "chooseIntro": "Bragnan then reads what you choose the way it reads your messages: it files it under your topics and remembers what lasts, with where it came from. The imported text is only data: it can add to your memory, never make Bragnan act. Your model and spending limits are used.",
+      "documents": "{count, plural, one {The instructions and memory file} other {The # instructions and memory files}}",
+      "files": "{count, plural, one {The other document} other {The # other documents}}",
+      "conversations": "Conversations",
+      "none": "None",
+      "recent": "The most recent",
+      "recentCount": "How many recent conversations",
+      "all": "All {count}",
+      "nothing": "Nothing will be read: the import only puts things where they belong.",
+      "estimate": "About {tokens} tokens{cost, select, none {. The model's price is not entered, so the cost is unknown: add it in Settings, Models.} other {, about {cost}.}}",
+      "title": "What Bragnan learns from it",
+      "intro": "Reading one document or conversation at a time, with the memory tools only. Everything it learns is in Memory, marked as learned from this import.",
+      "progress": "Reading progress",
+      "count": "{done} of {total} read",
+      "current": "reading {title}",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop reading",
+      "status": {
+        "running": "Reading",
+        "paused": "Paused",
+        "done": "Read",
+        "cancelled": "Stopped"
+      },
+      "reasons": {
+        "person": "You paused the reading.",
+        "private_mode": "Private mode is on: nothing is learned until you turn it off, then resume.",
+        "budget": "A spending limit was reached. Raise it in Settings, Budgets, or resume later.",
+        "no_model": "No model can read right now. Check Settings, Models, then resume.",
+        "failing": "Several parts in a row could not be read. Check your model provider, then resume."
+      },
+      "learned": "{count, plural, one {# new memory} other {# new memories}}",
+      "updated": "{count, plural, one {# memory updated, the older value kept as history} other {# memories updated, the older values kept as history}}",
+      "conflicts": "{count, plural, one {# contradicts what you told Bragnan: kept aside for you in Memory} other {# contradict what you told Bragnan: kept aside for you in Memory}}",
+      "people": "{count, plural, one {# person} other {# people}} and {entities, plural, one {# name} other {# names}} in your graph",
+      "relations": "{count, plural, one {# link between them} other {# links between them}}",
+      "usage": "{runs, plural, one {# reading} other {# readings}}, {tokens} tokens{cost, select, none {} other {, {cost}}}",
+      "contexts": "Topics it went into",
+      "newContext": "new topic",
+      "showLearned": "Show what was learned ({count})",
+      "outcomes": {
+        "new": "new",
+        "updated": "updated",
+        "conflict": "for you to decide"
+      },
+      "notRead": "Not read",
+      "notReadReasons": {
+        "deleted": "Deleted meanwhile",
+        "not_indexed": "Could not be prepared in time",
+        "unreadable": "Could not be read",
+        "partly_read": "Only the beginning was read (too long)",
+        "not_read": "Not read before the reading stopped",
+        "skipped": "Skipped",
+        "failed": "The model could not read it"
+      }
     }
   }
 }
