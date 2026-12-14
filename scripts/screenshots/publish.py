@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Publish captured screenshots to a checkout of the `screenshots` branch.
+"""Publish captured screenshots.
 
-The branch holds `current/` (the screens of main) and `pr-<n>/` (pull request
-previews: `after/` every capture, `before/` and `diff/` for the changed ones).
-Screens are compared with a tolerance, so anti-aliasing noise is not a change.
+`current` updates a checkout of the `screenshots` branch, whose `current/` holds the
+screens of main for the README, the documentation and the static demo. `pr` compares
+the captures with `current/` and writes, in a folder of its own, the images of the
+screens that are new or changed (`after/`, and `before/` and `diff/` for the changed
+ones) and the pull request's screenshots section, which refers to them by relative
+paths: `pr-body.py` uploads them to the pull request (ADR-0058). Screens are compared
+with a tolerance, so anti-aliasing noise is not a change.
 
     publish.py current CAPTURES BRANCH_DIR --sha SHA --tree TREE [--presentation SCRIPT --screen NAME]
-    publish.py pr N CAPTURES BRANCH_DIR --repo OWNER/NAME --sha SHA --tree TREE --summary OUT.md [--trusted]
-               [--changed-files FILES.txt]
-    publish.py remove N BRANCH_DIR
+    publish.py pr CAPTURES CURRENT_DIR PREVIEW_DIR --sha SHA --summary OUT.md [--changed-files FILES.txt]
 
 Prints `changed=true|false` for GitHub Actions outputs. Captures are untrusted
 data (they may come from a fork): only `<name>-<light|dark>.png` files are read,
 and `demo-data.json` (the static demo's recording, ADR-0047) when it is a
-recording of the expected shape, of main or of a branch of this repository.
+recording of the expected shape, of main.
 """
 import argparse
 import importlib.util
@@ -130,42 +132,32 @@ def publish_current(args) -> bool:
 
 def publish_pr(args) -> bool:
     new = captures(Path(args.captures))
-    root = Path(args.branch_dir)
-    old = captures(root / "current")
-    target = root / f"pr-{int(args.number)}"
+    old = captures(Path(args.current_dir))
+    target = Path(args.preview_dir)
     shutil.rmtree(target, ignore_errors=True)
     for sub in ("after", "before", "diff"):
         (target / sub).mkdir(parents=True)
     rows, added = [], []
     for name, path in new.items():
-        shutil.copyfile(path, target / "after" / name)
         if name not in old:
             added.append(name)
+            shutil.copyfile(path, target / "after" / name)
             continue
         changed, diff = compare(old[name], path)
         if changed:
+            shutil.copyfile(path, target / "after" / name)
             shutil.copyfile(old[name], target / "before" / name)
             if diff is not None:
                 diff.save(target / "diff" / name, optimize=True)
             rows.append(name)
     removed = sorted(old.keys() - new.keys())
-    # Kept so that main reuses it with the captures; a fork's is never published.
-    recording = demo_data(Path(args.captures)) if args.trusted else None
-    if recording is not None:
-        shutil.copyfile(recording, target / "after" / DEMO_DATA)
-    (target / "meta.json").write_text(
-        json.dumps(
-            {"sha": args.sha, "tree": args.tree, "trusted": args.trusted, "changed": rows, "added": added, "removed": removed}
-        ) + "\n"
-    )
-    base = f"https://raw.githubusercontent.com/{args.repo}/screenshots/pr-{int(args.number)}"
     stamp = args.sha[:7]
 
     def img(kind, name):
+        # A relative path, rewritten to the uploaded image's address by `gh --attach`.
         if not (target / kind / name).exists():
             return "—"
-        url = f"{base}/{kind}/{name}?v={stamp}"
-        return f'<a href="{url}"><img src="{url}" width="260"></a>'
+        return f"![{kind}: {name[:-4]}](./{kind}/{name})"
 
     views = sorted({screen(name) for name in new})
     unchanged = sorted({screen(n) for n in new} - {screen(n) for n in rows + added})
@@ -226,14 +218,6 @@ def changed_files(path):
     return [line.strip() for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def remove_pr(args) -> bool:
-    target = Path(args.branch_dir) / f"pr-{int(args.number)}"
-    if target.exists():
-        shutil.rmtree(target)
-        return True
-    return False
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -245,23 +229,17 @@ def main():
     current.add_argument("--presentation", help="script whose compose(light, dark, out) draws presentation.png")
     current.add_argument("--screen", default="overview", help="the screen shown in the presentation image")
     pr = sub.add_parser("pr")
-    pr.add_argument("number")
     pr.add_argument("captures")
-    pr.add_argument("branch_dir")
-    pr.add_argument("--repo", required=True)
+    pr.add_argument("current_dir", help="the screens of main (`current/` of the screenshots branch)")
+    pr.add_argument("preview_dir", help="where the images and their section are written")
     pr.add_argument("--sha", required=True)
-    pr.add_argument("--tree", required=True)
     pr.add_argument("--summary", required=True)
-    pr.add_argument("--trusted", action="store_true", help="captured from a branch of this repository, not a fork")
     pr.add_argument("--changed-files", help="the files the pull request changes, one per line")
-    remove = sub.add_parser("remove")
-    remove.add_argument("number")
-    remove.add_argument("branch_dir")
     args = parser.parse_args()
     for key in ("sha", "tree"):
         if getattr(args, key, None) is not None and not re.fullmatch(r"[0-9a-f]{40}", getattr(args, key)):
             sys.exit(f"Invalid --{key}")
-    changed = {"current": publish_current, "pr": publish_pr, "remove": remove_pr}[args.command](args)
+    changed = {"current": publish_current, "pr": publish_pr}[args.command](args)
     print(f"changed={'true' if changed else 'false'}")
 
 

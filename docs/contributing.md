@@ -106,7 +106,9 @@ of a screen, as opposed to one that changes a setting, which the capture must no
   new or changed: before, after, and the pixels that differ in red. A change below the noise of
   anti-aliasing is not shown. When the pull request changes interface files but no captured screen
   differs, it names those files: what they change is not reached yet, so add the step that opens
-  it in `apps/web/screenshots/`;
+  it in `apps/web/screenshots/`. These images are uploaded to the pull request as attachments by
+  a machine account (the `SCREENSHOTS_UPLOAD_TOKEN` secret, ADR-0058), so they stay after the
+  merge; when that token is missing or expired, the description says so;
 - after a merge to `main`, `current/` gets the new images and the site is published again. When
   the pull request's branch was up to date, its captures are reused instead of being taken again.
 

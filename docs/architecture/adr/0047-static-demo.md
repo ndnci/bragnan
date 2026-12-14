@@ -1,6 +1,6 @@
 # ADR-0047: A static demo that answers from a recording of a real instance
 
-Status: Accepted · Date: 2026-12-12
+Status: Accepted, amended by [ADR-0058](0058-pull-request-screenshots-as-attachments.md) (a pull request's capture is reused from its run's artifact) · Date: 2026-12-12
 
 ## Context
 People want to see Bragnan before they install it. A public instance in demo mode would be the
