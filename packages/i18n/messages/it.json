@@ -3333,6 +3333,62 @@
         "skipped": "Saltato",
         "failed": "Il modello non è riuscito a leggerlo"
       }
+    },
+    "methods": {
+      "archive": "Carica un archivio",
+      "ssh": "Da un server (SSH)"
+    },
+    "ssh": {
+      "intro": "Questa istanza si collega al server dove gira l'altro assistente e ne prende da sola la cartella, con una chiave creata solo per questa importazione. Non serve nessuna password e niente passa da terzi.",
+      "server": "Server",
+      "port": "Porta",
+      "account": "Account sul server",
+      "accountHint": "L'utente con cui gira l'altro assistente.",
+      "folder": "Cartella da leggere",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Un'altra cartella"
+      },
+      "path": "Cartella",
+      "pathHint": "Assoluta, o dalla cartella home (~/…).",
+      "makeKey": "Crea una chiave per questa importazione",
+      "noPassword": "La chiave vale un giorno, può solo archiviare questa cartella e viene eliminata appena la cartella arriva.",
+      "reading": "Lettura di {path} su {where}",
+      "allow": {
+        "title": "Autorizza questa chiave sul server",
+        "intro": "Aggiungi questa riga, su una sola riga, a ~/.ssh/authorized_keys di {user} sul server.",
+        "until": "Valida fino al {time}",
+        "restricted": "La riga permette alla chiave una sola cosa: archiviare questa cartella. Niente terminale, niente inoltri, e il server la rifiuta dopo la data qui sopra. Togli la riga quando l'importazione è finita."
+      },
+      "copy": "Copia",
+      "copied": "Copiato",
+      "verify": {
+        "title": "Controlla il server",
+        "intro": "Assicurati che questa istanza parli con il tuo server e non con un altro.",
+        "check": "Mostra l'impronta del server",
+        "compare": "Sul server, esegui questo e confronta il valore SHA256:",
+        "same": "È la stessa impronta"
+      },
+      "fetch": {
+        "title": "Prendi la cartella",
+        "intro": "La cartella viene archiviata sul server, inviata qui via SSH e mostrata in anteprima prima di importare qualsiasi cosa.",
+        "go": "Prendi e mostra l'anteprima",
+        "running": "Recupero…"
+      },
+      "cancel": "Elimina questa chiave",
+      "errors": {
+        "not_allowed": "Questo server è su una rete privata. L'amministrazione deve autorizzarlo (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "Il server non è raggiungibile. Controlla nome, porta e che SSH sia aperto.",
+        "not_ssh": "Nessun server SSH ha risposto su questa porta.",
+        "host_key_changed": "Il server mostra un'altra impronta rispetto a quella confermata. Controlla di nuovo il server prima di andare avanti.",
+        "key_refused": "Il server non ha accettato la chiave. Controlla che la riga sia in ~/.ssh/authorized_keys di questo account, poi riprova.",
+        "remote_failed": "Non è stato possibile archiviare la cartella sul server. Controlla che esista e che questo account possa leggerla.",
+        "too_large": "La cartella è più grande di quanto questa istanza accetti.",
+        "timeout": "Il recupero della cartella ha richiesto troppo tempo.",
+        "not_waiting": "Questa importazione non aspetta più la sua cartella. Ricomincia."
+      }
     }
   }
 }

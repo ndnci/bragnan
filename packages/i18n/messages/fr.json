@@ -3333,6 +3333,62 @@
         "skipped": "Ignoré",
         "failed": "Le modèle n'a pas pu le lire"
       }
+    },
+    "methods": {
+      "archive": "Envoyer une archive",
+      "ssh": "Depuis un serveur (SSH)"
+    },
+    "ssh": {
+      "intro": "Cette instance se connecte au serveur où tourne l'autre assistant et récupère elle-même son dossier, avec une clé créée pour cet import seulement. Aucun mot de passe n'est demandé, et rien ne passe par un tiers.",
+      "server": "Serveur",
+      "port": "Port",
+      "account": "Compte sur le serveur",
+      "accountHint": "L'utilisateur sous lequel tourne l'autre assistant.",
+      "folder": "Dossier à lire",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Un autre dossier"
+      },
+      "path": "Dossier",
+      "pathHint": "Absolu, ou depuis le dossier personnel (~/…).",
+      "makeKey": "Créer une clé pour cet import",
+      "noPassword": "La clé est valable un jour, ne peut qu'archiver ce dossier, et elle est supprimée une fois le dossier récupéré.",
+      "reading": "Lecture de {path} sur {where}",
+      "allow": {
+        "title": "Autoriser cette clé sur le serveur",
+        "intro": "Ajoutez cette ligne, sur une seule ligne, au fichier ~/.ssh/authorized_keys de {user} sur le serveur.",
+        "until": "Valable jusqu'au {time}",
+        "restricted": "Cette ligne ne permet qu'une chose à la clé : archiver ce dossier. Pas de terminal, pas de redirection, et le serveur la refuse après la date ci-dessus. Retirez la ligne une fois l'import terminé."
+      },
+      "copy": "Copier",
+      "copied": "Copié",
+      "verify": {
+        "title": "Vérifier le serveur",
+        "intro": "Assurez-vous que cette instance parle à votre serveur et pas à un autre.",
+        "check": "Afficher l'empreinte du serveur",
+        "compare": "Sur le serveur, lancez ceci et comparez la valeur SHA256 :",
+        "same": "C'est la même empreinte"
+      },
+      "fetch": {
+        "title": "Récupérer le dossier",
+        "intro": "Le dossier est archivé sur le serveur, envoyé ici par SSH et prévisualisé avant tout import.",
+        "go": "Récupérer et prévisualiser",
+        "running": "Récupération…"
+      },
+      "cancel": "Supprimer cette clé",
+      "errors": {
+        "not_allowed": "Ce serveur est sur un réseau privé. L'administrateur doit l'autoriser (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "Le serveur est injoignable. Vérifiez son nom, son port et que SSH est ouvert.",
+        "not_ssh": "Aucun serveur SSH n'a répondu sur ce port.",
+        "host_key_changed": "Le serveur présente une autre empreinte que celle que vous avez confirmée. Vérifiez à nouveau le serveur avant de continuer.",
+        "key_refused": "Le serveur n'a pas accepté la clé. Vérifiez que la ligne est dans ~/.ssh/authorized_keys de ce compte, puis réessayez.",
+        "remote_failed": "Le dossier n'a pas pu être archivé sur le serveur. Vérifiez qu'il existe et que ce compte peut le lire.",
+        "too_large": "Le dossier dépasse ce que cette instance accepte.",
+        "timeout": "La récupération du dossier a pris trop de temps.",
+        "not_waiting": "Cet import n'attend plus son dossier. Recommencez."
+      }
     }
   }
 }

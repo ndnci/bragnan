@@ -3333,6 +3333,62 @@
         "skipped": "Omitido",
         "failed": "El modelo no pudo leerlo"
       }
+    },
+    "methods": {
+      "archive": "Subir un archivo",
+      "ssh": "Desde un servidor (SSH)"
+    },
+    "ssh": {
+      "intro": "Esta instancia se conecta al servidor donde funciona el otro asistente y trae ella misma su carpeta, con una clave creada solo para esta importación. No se pide ninguna contraseña y nada pasa por terceros.",
+      "server": "Servidor",
+      "port": "Puerto",
+      "account": "Cuenta en el servidor",
+      "accountHint": "El usuario con el que funciona el otro asistente.",
+      "folder": "Carpeta que leer",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Otra carpeta"
+      },
+      "path": "Carpeta",
+      "pathHint": "Absoluta, o desde la carpeta personal (~/…).",
+      "makeKey": "Crear una clave para esta importación",
+      "noPassword": "La clave vale un día, solo puede archivar esta carpeta y se borra en cuanto la carpeta llega.",
+      "reading": "Leyendo {path} en {where}",
+      "allow": {
+        "title": "Permitir esta clave en el servidor",
+        "intro": "Añade esta línea, en una sola línea, a ~/.ssh/authorized_keys de {user} en el servidor.",
+        "until": "Válida hasta {time}",
+        "restricted": "La línea solo permite una cosa a la clave: archivar esta carpeta. Sin terminal, sin reenvíos, y el servidor la rechaza después de la fecha de arriba. Quita la línea cuando termine la importación."
+      },
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "verify": {
+        "title": "Comprobar el servidor",
+        "intro": "Asegúrate de que esta instancia habla con tu servidor y no con otro.",
+        "check": "Mostrar la huella del servidor",
+        "compare": "En el servidor, ejecuta esto y compara el valor SHA256:",
+        "same": "Es la misma huella"
+      },
+      "fetch": {
+        "title": "Traer la carpeta",
+        "intro": "La carpeta se archiva en el servidor, se envía aquí por SSH y se muestra antes de importar nada.",
+        "go": "Traer y ver",
+        "running": "Trayendo…"
+      },
+      "cancel": "Borrar esta clave",
+      "errors": {
+        "not_allowed": "Este servidor está en una red privada. La administración debe permitirlo (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "No se pudo llegar al servidor. Revisa su nombre, su puerto y que SSH esté abierto.",
+        "not_ssh": "Ningún servidor SSH respondió en este puerto.",
+        "host_key_changed": "El servidor muestra otra huella que la que confirmaste. Vuelve a comprobar el servidor antes de seguir.",
+        "key_refused": "El servidor no aceptó la clave. Comprueba que la línea está en ~/.ssh/authorized_keys de esta cuenta y vuelve a intentarlo.",
+        "remote_failed": "No se pudo archivar la carpeta en el servidor. Comprueba que existe y que esta cuenta puede leerla.",
+        "too_large": "La carpeta es más grande de lo que acepta esta instancia.",
+        "timeout": "Traer la carpeta tardó demasiado.",
+        "not_waiting": "Esta importación ya no espera su carpeta. Empieza de nuevo."
+      }
     }
   }
 }

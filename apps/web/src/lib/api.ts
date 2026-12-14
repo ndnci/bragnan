@@ -2584,6 +2584,9 @@ export type AgentImportReport = Schemas["AgentImportReport"];
 export type AgentImportChoice = Schemas["AgentImportChoice"];
 export type AgentImportDigestChoice = Schemas["AgentImportDigestChoice"];
 export type AgentImportCost = Schemas["AgentImportCost"];
+export type AgentImportRemote = Schemas["AgentImportRemote"];
+export type NewAgentImportRemote = Schemas["NewAgentImportRemote"];
+export type AgentImportHostKey = Schemas["AgentImportHostKey"];
 export type ImportedConversation = Schemas["ConversationDto"];
 export type ConversationMessage = Schemas["MessageDto"];
 
@@ -2671,6 +2674,58 @@ export function useAgentImportDigest() {
       return unwrap(api.POST("/api/v1/imports/{id}/digest/cancel", params));
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+const remotesKey = ["agent-import-remotes"] as const;
+
+/** Imports over SSH waiting for their folder (ADR-0057). */
+export function useAgentImportRemotes() {
+  return useQuery({ queryKey: remotesKey, queryFn: () => unwrap(api.GET("/api/v1/imports/remote")) });
+}
+
+/** Makes the key pair of an import over SSH and returns the line to allow it. */
+export function useCreateAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewAgentImportRemote) => unwrap(api.POST("/api/v1/imports/remote", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: remotesKey }),
+  });
+}
+
+/** The old server's host key, for the person to compare. */
+export function useAgentImportHostKey() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/imports/remote/{id}/host-key", { params: { path: { id } } })),
+  });
+}
+
+/** Fetches the folder from the confirmed server and returns its preview. */
+export function useFetchAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; hostKey: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/remote/{id}/fetch", {
+          params: { path: { id: b.id } },
+          body: { host_key: b.hostKey },
+        }),
+      ),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: remotesKey });
+      void qc.invalidateQueries({ queryKey: importsKey });
+    },
+  });
+}
+
+/** Stops waiting for the folder and deletes the key. */
+export function useCancelAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/imports/remote/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: remotesKey }),
   });
 }
 

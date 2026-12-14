@@ -3333,6 +3333,62 @@
         "skipped": "Skipped",
         "failed": "The model could not read it"
       }
+    },
+    "methods": {
+      "archive": "Upload an archive",
+      "ssh": "From a server (SSH)"
+    },
+    "ssh": {
+      "intro": "This instance connects to the server where the other assistant runs and fetches its folder itself, with a key made for this import only. No password is asked for, and nothing goes through anyone else.",
+      "server": "Server",
+      "port": "Port",
+      "account": "Account on the server",
+      "accountHint": "The user the other assistant runs as.",
+      "folder": "Folder to read",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Another folder"
+      },
+      "path": "Folder",
+      "pathHint": "Absolute, or from the home directory (~/…).",
+      "makeKey": "Make a key for this import",
+      "noPassword": "The key works for one day, can only archive this folder, and is deleted once the folder is here.",
+      "reading": "Reading {path} on {where}",
+      "allow": {
+        "title": "Allow this key on the server",
+        "intro": "Add this line, as one line, to ~/.ssh/authorized_keys of {user} on the server.",
+        "until": "Valid until {time}",
+        "restricted": "The line lets this key do one thing: archive this folder. No terminal, no forwarding, and the server refuses it after the date above. Remove the line once the import is done."
+      },
+      "copy": "Copy",
+      "copied": "Copied",
+      "verify": {
+        "title": "Check the server",
+        "intro": "Make sure this instance talks to your server and not to another one.",
+        "check": "Show the server's fingerprint",
+        "compare": "On the server, run this and compare the SHA256 value:",
+        "same": "It is the same fingerprint"
+      },
+      "fetch": {
+        "title": "Fetch the folder",
+        "intro": "The folder is archived on the server, sent here over SSH and previewed before anything is imported.",
+        "go": "Fetch and preview",
+        "running": "Fetching…"
+      },
+      "cancel": "Delete this key",
+      "errors": {
+        "not_allowed": "This server is on a private network. The administrator must allow it (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "The server could not be reached. Check its name, its port and that SSH is open.",
+        "not_ssh": "Nothing answered as an SSH server on this port.",
+        "host_key_changed": "The server shows another fingerprint than the one you confirmed. Check the server again before going on.",
+        "key_refused": "The server did not accept the key. Check that the line is in ~/.ssh/authorized_keys of this account, then try again.",
+        "remote_failed": "The folder could not be archived on the server. Check that it exists and that this account can read it.",
+        "too_large": "The folder is larger than this instance accepts.",
+        "timeout": "Fetching the folder took too long.",
+        "not_waiting": "This import no longer waits for its folder. Start again."
+      }
     }
   }
 }

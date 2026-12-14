@@ -27,6 +27,8 @@ import {
   type AgentImportCost,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
+import { SshImport } from "./ImportSsh";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const STATUS_COLOR: Record<string, string> = {
@@ -87,6 +89,8 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
   const t = useTranslations("agentImports");
   const tc = useTranslations();
   const upload = useUploadAgentImport();
+  const method = useUi((s) => s.importMethod);
+  const setMethod = useUi((s) => s.setImportMethod);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -106,29 +110,46 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
 
   return (
     <Card id="agent-import" title={t("title")} intro={t("intro")}>
-      <p className="m-0 text-xs text-muted">{t("sources")}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <FileButton
-          onChange={choose}
-          accept=".zip,.tar.gz,.tgz,.tar,application/zip,application/gzip,application/x-tar"
-        >
-          {(props) => (
-            <Button {...props} leftSection={<IconFileImport size={16} />} loading={upload.isPending}>
-              {t("choose")}
-            </Button>
-          )}
-        </FileButton>
-        {progress !== null && (
-          <div className="flex min-w-40 flex-1 flex-col gap-1">
-            <Progress value={progress * 100} size="sm" aria-label={t("uploading")} />
-            <small className="text-[11px] text-muted">{progress < 1 ? t("uploading") : t("reading")}</small>
+      <SegmentedControl
+        className="self-start"
+        value={method}
+        onChange={(v) => setMethod(v === "ssh" ? "ssh" : "archive")}
+        data={[
+          { value: "archive", label: t("methods.archive") },
+          { value: "ssh", label: t("methods.ssh") },
+        ]}
+      />
+      {method === "ssh" ? (
+        <SshImport onFetched={onUploaded} />
+      ) : (
+        <>
+          <p className="m-0 text-xs text-muted">{t("sources")}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <FileButton
+              onChange={choose}
+              accept=".zip,.tar.gz,.tgz,.tar,application/zip,application/gzip,application/x-tar"
+            >
+              {(props) => (
+                <Button {...props} leftSection={<IconFileImport size={16} />} loading={upload.isPending}>
+                  {t("choose")}
+                </Button>
+              )}
+            </FileButton>
+            {progress !== null && (
+              <div className="flex min-w-40 flex-1 flex-col gap-1">
+                <Progress value={progress * 100} size="sm" aria-label={t("uploading")} />
+                <small className="text-[11px] text-muted">
+                  {progress < 1 ? t("uploading") : t("reading")}
+                </small>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {error && (
-        <Alert color="red" icon={<IconAlertTriangle size={16} />}>
-          {error}
-        </Alert>
+          {error && (
+            <Alert color="red" icon={<IconAlertTriangle size={16} />}>
+              {error}
+            </Alert>
+          )}
+        </>
       )}
     </Card>
   );
