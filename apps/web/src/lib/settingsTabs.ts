@@ -6,6 +6,7 @@ import {
   IconCpu,
   IconDatabase,
   IconDevices,
+  IconFileImport,
   IconLink,
   IconLock,
   IconMessageCircle,
@@ -74,6 +75,7 @@ export const settingsTabs: { id: string; panel: SectionsPanelId; icon: Icon; sea
   { id: "storage", panel: "settings", icon: IconDatabase, search: ["files.usage"] },
   { id: "email", panel: "settings", icon: IconMail, search: ["mail"] },
   { id: "mcp", panel: "settings", icon: IconPlugConnected, search: ["mcp"] },
+  { id: "import", panel: "settings", icon: IconFileImport, search: ["agentImports"] },
 
   {
     id: "instance",

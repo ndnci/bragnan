@@ -31,6 +31,7 @@ import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
+import { ImportSettings } from "./ImportSettings";
 import { McpSettings } from "./McpSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
@@ -45,6 +46,7 @@ export const sections: Record<string, React.ComponentType> = {
   chats: ChatsSettings,
   connections: ConnectionsSettings,
   mcp: McpSettings,
+  import: ImportSettings,
   people: PeopleSettings,
   agent: Agent,
   models: ModelsSettings,

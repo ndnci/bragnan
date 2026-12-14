@@ -192,7 +192,8 @@
       "chats": "Chats",
       "mcp": "Other apps (MCP)",
       "connections": "Connected accounts",
-      "voice": "Voice"
+      "voice": "Voice",
+      "import": "Import"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -565,7 +566,10 @@
       "dev_vm_only": "Real models run only in the dev VM (make dev-vm).",
       "needs_internet": "The browser needs internet access for programs.",
       "login_required": "Choose a saved login.",
-      "not_the_login_site": "Use the login's own site (or a subdomain of it)."
+      "not_the_login_site": "Use the login's own site (or a subdomain of it).",
+      "unsafe_archive": "This archive cannot be opened safely (links, paths outside it, or damaged).",
+      "not_an_archive": "Choose a zip or tar.gz archive.",
+      "not_from_an_agent": "This archive is not from OpenClaw, Hermes Agent, Claude Code or a ChatGPT export."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -3162,5 +3166,116 @@
     "loading": "Loading the demo",
     "failed": "The demo did not load. Reload the page to try again.",
     "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
+  },
+  "agentImports": {
+    "title": "Import from another assistant",
+    "intro": "Bring your instructions, memory, skills, conversations and keys from OpenClaw, Hermes Agent, Claude Code or ChatGPT. You see everything before anything is imported.",
+    "sources": "Upload a zip or tar.gz of the assistant's folder (~/.openclaw, ~/.hermes or ~/.claude), or the data export ChatGPT sends you. The archive is deleted once the import ends.",
+    "choose": "Choose an archive",
+    "uploading": "Uploading the archive",
+    "reading": "Reading the archive…",
+    "history": "Your imports",
+    "show": "Show",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "withheld": "{count, plural, one {# left out (looks like a secret)} other {# left out (look like secrets)}}",
+    "conversationsCount": "{count, plural, one {# conversation} other {# conversations}}, {messages, plural, one {# message} other {# messages}}",
+    "platforms": {
+      "openclaw": "OpenClaw",
+      "hermes": "Hermes Agent",
+      "claude_code": "Claude Code",
+      "chatgpt": "ChatGPT"
+    },
+    "status": {
+      "previewed": "Waiting for you",
+      "running": "Importing",
+      "done": "Imported",
+      "failed": "Stopped",
+      "cancelled": "Cancelled"
+    },
+    "layers": {
+      "profile": "About you",
+      "episodic": "Dated notes",
+      "semantic": "Facts",
+      "procedural": "How to work for you"
+    },
+    "kinds": {
+      "api_key": "API key or token",
+      "login": "Password",
+      "note": "Secure note"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Google Gemini",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral AI",
+      "openrouter": "OpenRouter"
+    },
+    "channels": {
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack"
+    },
+    "preview": {
+      "title": "Before importing from {platform}",
+      "intro": "Nothing is imported yet. Check what goes where, tick the secrets to keep, then import.",
+      "instructions": "Instructions, kept as memory of how to work for you",
+      "memory": "Memory",
+      "skills": "Skills, waiting for your review",
+      "skillError": "Not a valid skill, its files go to Files",
+      "conversations": "Conversations, read only",
+      "secrets": "Secrets",
+      "secretsIntro": "Only the secrets you tick are imported, into your vault. Their values stay hidden.",
+      "asProvider": "Use it as a model provider ({provider})",
+      "channel": "A {channel} bot token. Bragnan reaches you through this server's own bot: link your chat in Your account, Chats.",
+      "logins": "Sign-ins that stay behind",
+      "loginsIntro": "Sign-ins to another product's subscription are never imported. Sign in to that service again where you need it.",
+      "files": "Copied into Files, Imports, {platform}",
+      "filesSize": "{count, plural, one {# file} other {# files}}, {size}",
+      "filesMore": "and {count} more",
+      "notImported": "Not imported",
+      "empty": "No other file.",
+      "run": "Import",
+      "cancel": "Cancel"
+    },
+    "report": {
+      "title": "Imported from {platform}",
+      "failed": "The import stopped before the end. Upload the archive again to retry.",
+      "instructions": "{count, plural, one {# instruction} other {# instructions}} kept as memory",
+      "memory": "{count, plural, one {# memory item} other {# memory items}}",
+      "skills": "{count, plural, one {# skill} other {# skills}} waiting for your review",
+      "conversations": "{count, plural, one {# conversation} other {# conversations}} ({messages, plural, one {# message} other {# messages}})",
+      "files": "{count, plural, one {# file} other {# files}} copied into Files, Imports, {platform}",
+      "duplicates": "{count, plural, one {# was already here} other {# were already here}}",
+      "skillErrors": "Skills not imported"
+    },
+    "outcomes": {
+      "vault": "In your vault",
+      "provider": "Now a model provider",
+      "not_chosen": "Left out",
+      "failed": "Could not be saved"
+    },
+    "reasons": {
+      "holds_secret": "Holds a secret, so not copied",
+      "subscription_login": "Sign-in to a subscription",
+      "login_state": "Sign-in and chat app state",
+      "database": "Database",
+      "session_database": "Session database, not read yet",
+      "derived_index": "Search index, rebuilt by Bragnan",
+      "too_large": "Too large",
+      "too_many_files": "Too many files",
+      "unreadable": "Could not be read",
+      "quota": "Your storage is full",
+      "failed": "Could not be copied",
+      "agent_not_set_up": "Your assistant is not set up yet"
+    },
+    "conversations": {
+      "title": "Imported conversations",
+      "intro": "Read only. To pick up a topic, start a new conversation: the memory you imported comes with you.",
+      "none": "No imported conversation yet.",
+      "untitled": "Untitled",
+      "you": "You",
+      "assistant": "Assistant"
+    }
   }
 }

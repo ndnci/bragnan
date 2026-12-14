@@ -2576,6 +2576,107 @@ export function useSkillFiles(id: string | null) {
   });
 }
 
+// Imports from other agents (ADR-0055)
+
+export type AgentImport = Schemas["AgentImport"];
+export type AgentImportPreview = Schemas["AgentImportPreview"];
+export type AgentImportReport = Schemas["AgentImportReport"];
+export type AgentImportChoice = Schemas["AgentImportChoice"];
+export type ImportedConversation = Schemas["ConversationDto"];
+export type ConversationMessage = Schemas["MessageDto"];
+
+const importsKey = ["agent-imports"] as const;
+
+export function useAgentImports() {
+  return useQuery({ queryKey: importsKey, queryFn: () => unwrap(api.GET("/api/v1/imports")) });
+}
+
+/** Uploads an archive (raw body, with progress) and returns its preview. */
+export function uploadAgentImport(file: File, onProgress?: (fraction: number) => void): Promise<AgentImport> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api/v1/imports?${new URLSearchParams({ name: file.name }).toString()}`);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("content-type", "application/octet-stream");
+    const csrf = csrfToken();
+    if (csrf) xhr.setRequestHeader("x-csrf-token", csrf);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      let body: unknown;
+      try {
+        body = xhr.responseText ? JSON.parse(xhr.responseText) : undefined;
+      } catch {
+        body = undefined;
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as AgentImport);
+      else reject(new ApiError(xhr.status, body as ConstructorParameters<typeof ApiError>[1]));
+    };
+    xhr.onerror = () => reject(new ApiError(0, undefined));
+    xhr.send(file);
+  });
+}
+
+export function useUploadAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { file: File; onProgress?: (fraction: number) => void }) =>
+      uploadAgentImport(b.file, b.onProgress),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+export function useRunAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; secrets: AgentImportChoice[] }) =>
+      unwrap(
+        api.POST("/api/v1/imports/{id}/run", {
+          params: { path: { id: b.id } },
+          body: { secrets: b.secrets },
+        }),
+      ),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: importsKey });
+      void qc.invalidateQueries({ queryKey: ["imported-conversations"] });
+      void qc.invalidateQueries({ queryKey: skillsKey });
+    },
+  });
+}
+
+export function useCancelAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/imports/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Conversations imported from other agents (read only). */
+export function useImportedConversations() {
+  return useQuery({
+    queryKey: ["imported-conversations"],
+    queryFn: async () =>
+      (await unwrap(api.GET("/api/v1/conversations", { params: { query: { limit: 200 } } }))).filter(
+        (c) => c.imported_from != null,
+      ),
+  });
+}
+
+export function useConversationMessages(id: string | null) {
+  return useQuery({
+    queryKey: ["conversation-messages", id],
+    enabled: id !== null,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/conversations/{id}/messages", {
+          params: { path: { id: id ?? "" }, query: { limit: 500 } },
+        }),
+      ),
+  });
+}
+
 // Email accounts (C-001)
 
 export type MailAccount = Schemas["MailAccount"];

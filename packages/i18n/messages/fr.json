@@ -192,7 +192,8 @@
       "chats": "Messageries",
       "mcp": "Autres applications (MCP)",
       "connections": "Comptes connectés",
-      "voice": "Voix"
+      "voice": "Voix",
+      "import": "Importer"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -565,7 +566,10 @@
       "dev_vm_only": "Les vrais modèles ne tournent que dans la VM de développement (make dev-vm).",
       "needs_internet": "Le navigateur nécessite l'accès internet pour les programmes.",
       "login_required": "Choisissez un identifiant enregistré.",
-      "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines)."
+      "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines).",
+      "unsafe_archive": "Cette archive ne peut pas être ouverte sans risque (liens, chemins qui en sortent ou fichier abîmé).",
+      "not_an_archive": "Choisissez une archive zip ou tar.gz.",
+      "not_from_an_agent": "Cette archive ne vient ni d'OpenClaw, ni de Hermes Agent, ni de Claude Code, ni d'un export ChatGPT."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -3162,5 +3166,116 @@
     "loading": "Chargement de la démo",
     "failed": "La démo ne s’est pas chargée. Rechargez la page pour réessayer.",
     "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
+  },
+  "agentImports": {
+    "title": "Importer depuis un autre assistant",
+    "intro": "Récupérez vos instructions, votre mémoire, vos compétences, vos conversations et vos clés depuis OpenClaw, Hermes Agent, Claude Code ou ChatGPT. Vous voyez tout avant que rien ne soit importé.",
+    "sources": "Envoyez un zip ou un tar.gz du dossier de l'assistant (~/.openclaw, ~/.hermes ou ~/.claude), ou l'export de données que ChatGPT vous envoie. L'archive est supprimée à la fin de l'import.",
+    "choose": "Choisir une archive",
+    "uploading": "Envoi de l'archive",
+    "reading": "Lecture de l'archive…",
+    "history": "Vos imports",
+    "show": "Afficher",
+    "items": "{count, plural, one {# élément} other {# éléments}}",
+    "withheld": "{count, plural, one {# écarté (ressemble à un secret)} other {# écartés (ressemblent à des secrets)}}",
+    "conversationsCount": "{count, plural, one {# conversation} other {# conversations}}, {messages, plural, one {# message} other {# messages}}",
+    "platforms": {
+      "openclaw": "OpenClaw",
+      "hermes": "Hermes Agent",
+      "claude_code": "Claude Code",
+      "chatgpt": "ChatGPT"
+    },
+    "status": {
+      "previewed": "En attente de vous",
+      "running": "Import en cours",
+      "done": "Importé",
+      "failed": "Interrompu",
+      "cancelled": "Annulé"
+    },
+    "layers": {
+      "profile": "À propos de vous",
+      "episodic": "Notes datées",
+      "semantic": "Faits",
+      "procedural": "Comment travailler pour vous"
+    },
+    "kinds": {
+      "api_key": "Clé d'API ou jeton",
+      "login": "Mot de passe",
+      "note": "Note sécurisée"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Google Gemini",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral AI",
+      "openrouter": "OpenRouter"
+    },
+    "channels": {
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack"
+    },
+    "preview": {
+      "title": "Avant d'importer depuis {platform}",
+      "intro": "Rien n'est encore importé. Vérifiez où va chaque chose, cochez les secrets à garder, puis importez.",
+      "instructions": "Instructions, gardées en mémoire de votre façon de travailler",
+      "memory": "Mémoire",
+      "skills": "Compétences, en attente de votre relecture",
+      "skillError": "Compétence non valide, ses fichiers vont dans Fichiers",
+      "conversations": "Conversations, en lecture seule",
+      "secrets": "Secrets",
+      "secretsIntro": "Seuls les secrets cochés sont importés, dans votre coffre. Leurs valeurs restent masquées.",
+      "asProvider": "L'utiliser comme fournisseur de modèles ({provider})",
+      "channel": "Un jeton de bot {channel}. Bragnan vous joint par le bot de ce serveur : reliez votre conversation dans Votre compte, Messageries.",
+      "logins": "Connexions laissées de côté",
+      "loginsIntro": "Les connexions à l'abonnement d'un autre produit ne sont jamais importées. Reconnectez-vous à ce service là où vous en avez besoin.",
+      "files": "Copiés dans Fichiers, Imports, {platform}",
+      "filesSize": "{count, plural, one {# fichier} other {# fichiers}}, {size}",
+      "filesMore": "et {count} de plus",
+      "notImported": "Non importé",
+      "empty": "Aucun autre fichier.",
+      "run": "Importer",
+      "cancel": "Annuler"
+    },
+    "report": {
+      "title": "Importé depuis {platform}",
+      "failed": "L'import s'est arrêté avant la fin. Envoyez à nouveau l'archive pour réessayer.",
+      "instructions": "{count, plural, one {# instruction gardée} other {# instructions gardées}} en mémoire",
+      "memory": "{count, plural, one {# élément de mémoire} other {# éléments de mémoire}}",
+      "skills": "{count, plural, one {# compétence} other {# compétences}} en attente de votre relecture",
+      "conversations": "{count, plural, one {# conversation} other {# conversations}} ({messages, plural, one {# message} other {# messages}})",
+      "files": "{count, plural, one {# fichier copié} other {# fichiers copiés}} dans Fichiers, Imports, {platform}",
+      "duplicates": "{count, plural, one {# était déjà là} other {# étaient déjà là}}",
+      "skillErrors": "Compétences non importées"
+    },
+    "outcomes": {
+      "vault": "Dans votre coffre",
+      "provider": "Désormais fournisseur de modèles",
+      "not_chosen": "Laissé de côté",
+      "failed": "Enregistrement impossible"
+    },
+    "reasons": {
+      "holds_secret": "Contient un secret, donc non copié",
+      "subscription_login": "Connexion à un abonnement",
+      "login_state": "État des connexions et des messageries",
+      "database": "Base de données",
+      "session_database": "Base des sessions, pas encore lue",
+      "derived_index": "Index de recherche, reconstruit par Bragnan",
+      "too_large": "Trop volumineux",
+      "too_many_files": "Trop de fichiers",
+      "unreadable": "Illisible",
+      "quota": "Votre espace de stockage est plein",
+      "failed": "Copie impossible",
+      "agent_not_set_up": "Votre assistant n'est pas encore configuré"
+    },
+    "conversations": {
+      "title": "Conversations importées",
+      "intro": "En lecture seule. Pour reprendre un sujet, commencez une nouvelle conversation : la mémoire importée vous suit.",
+      "none": "Aucune conversation importée pour l'instant.",
+      "untitled": "Sans titre",
+      "you": "Vous",
+      "assistant": "Assistant"
+    }
   }
 }

@@ -192,7 +192,8 @@
       "chats": "Chats",
       "mcp": "Andere Apps (MCP)",
       "connections": "Verbundene Konten",
-      "voice": "Sprache"
+      "voice": "Sprache",
+      "import": "Importieren"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -565,7 +566,10 @@
       "dev_vm_only": "Echte Modelle laufen nur in der Entwicklungs-VM (make dev-vm).",
       "needs_internet": "Der Browser benötigt den Internetzugang für Programme.",
       "login_required": "Wähle gespeicherte Zugangsdaten.",
-      "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon)."
+      "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon).",
+      "unsafe_archive": "Dieses Archiv lässt sich nicht sicher öffnen (Verknüpfungen, Pfade außerhalb des Archivs oder beschädigt).",
+      "not_an_archive": "Wähle ein zip- oder tar.gz-Archiv.",
+      "not_from_an_agent": "Dieses Archiv stammt weder von OpenClaw, Hermes Agent oder Claude Code noch aus einem ChatGPT-Export."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -3162,5 +3166,116 @@
     "loading": "Demo wird geladen",
     "failed": "Die Demo wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen.",
     "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen."
+  },
+  "agentImports": {
+    "title": "Aus einem anderen Assistenten importieren",
+    "intro": "Übernimm deine Anweisungen, dein Gedächtnis, deine Fähigkeiten, Unterhaltungen und Schlüssel aus OpenClaw, Hermes Agent, Claude Code oder ChatGPT. Du siehst alles, bevor etwas importiert wird.",
+    "sources": "Lade ein zip oder tar.gz des Ordners des Assistenten hoch (~/.openclaw, ~/.hermes oder ~/.claude) oder den Datenexport, den ChatGPT dir schickt. Das Archiv wird nach dem Import gelöscht.",
+    "choose": "Archiv wählen",
+    "uploading": "Archiv wird hochgeladen",
+    "reading": "Archiv wird gelesen…",
+    "history": "Deine Importe",
+    "show": "Anzeigen",
+    "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
+    "withheld": "{count, plural, one {# ausgelassen (sieht aus wie ein Geheimnis)} other {# ausgelassen (sehen aus wie Geheimnisse)}}",
+    "conversationsCount": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}, {messages, plural, one {# Nachricht} other {# Nachrichten}}",
+    "platforms": {
+      "openclaw": "OpenClaw",
+      "hermes": "Hermes Agent",
+      "claude_code": "Claude Code",
+      "chatgpt": "ChatGPT"
+    },
+    "status": {
+      "previewed": "Wartet auf dich",
+      "running": "Wird importiert",
+      "done": "Importiert",
+      "failed": "Abgebrochen",
+      "cancelled": "Verworfen"
+    },
+    "layers": {
+      "profile": "Über dich",
+      "episodic": "Datierte Notizen",
+      "semantic": "Fakten",
+      "procedural": "Wie für dich arbeiten"
+    },
+    "kinds": {
+      "api_key": "API-Schlüssel oder Token",
+      "login": "Passwort",
+      "note": "Sichere Notiz"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Google Gemini",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral AI",
+      "openrouter": "OpenRouter"
+    },
+    "channels": {
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack"
+    },
+    "preview": {
+      "title": "Vor dem Import aus {platform}",
+      "intro": "Noch wird nichts importiert. Prüfe, was wohin kommt, hake die Geheimnisse an, die du behalten willst, und importiere dann.",
+      "instructions": "Anweisungen, als Gedächtnis darüber, wie für dich gearbeitet wird",
+      "memory": "Gedächtnis",
+      "skills": "Fähigkeiten, warten auf deine Prüfung",
+      "skillError": "Keine gültige Fähigkeit, ihre Dateien kommen in Dateien",
+      "conversations": "Unterhaltungen, nur lesbar",
+      "secrets": "Geheimnisse",
+      "secretsIntro": "Nur die angehakten Geheimnisse werden importiert, in deinen Tresor. Ihre Werte bleiben verborgen.",
+      "asProvider": "Als Modellanbieter verwenden ({provider})",
+      "channel": "Ein {channel}-Bot-Token. Bragnan erreicht dich über den eigenen Bot dieses Servers: Verknüpfe deinen Chat unter Dein Konto, Chats.",
+      "logins": "Anmeldungen, die zurückbleiben",
+      "loginsIntro": "Anmeldungen beim Abonnement eines anderen Produkts werden nie importiert. Melde dich dort erneut an, wo du sie brauchst.",
+      "files": "Kopiert nach Dateien, Imports, {platform}",
+      "filesSize": "{count, plural, one {# Datei} other {# Dateien}}, {size}",
+      "filesMore": "und {count} weitere",
+      "notImported": "Nicht importiert",
+      "empty": "Keine weiteren Dateien.",
+      "run": "Importieren",
+      "cancel": "Abbrechen"
+    },
+    "report": {
+      "title": "Aus {platform} importiert",
+      "failed": "Der Import wurde vor dem Ende abgebrochen. Lade das Archiv erneut hoch, um es noch einmal zu versuchen.",
+      "instructions": "{count, plural, one {# Anweisung} other {# Anweisungen}} als Gedächtnis übernommen",
+      "memory": "{count, plural, one {# Gedächtniseintrag} other {# Gedächtniseinträge}}",
+      "skills": "{count, plural, one {# Fähigkeit wartet} other {# Fähigkeiten warten}} auf deine Prüfung",
+      "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}} ({messages, plural, one {# Nachricht} other {# Nachrichten}})",
+      "files": "{count, plural, one {# Datei} other {# Dateien}} nach Dateien, Imports, {platform} kopiert",
+      "duplicates": "{count, plural, one {# war schon vorhanden} other {# waren schon vorhanden}}",
+      "skillErrors": "Nicht importierte Fähigkeiten"
+    },
+    "outcomes": {
+      "vault": "In deinem Tresor",
+      "provider": "Jetzt ein Modellanbieter",
+      "not_chosen": "Ausgelassen",
+      "failed": "Konnte nicht gespeichert werden"
+    },
+    "reasons": {
+      "holds_secret": "Enthält ein Geheimnis, daher nicht kopiert",
+      "subscription_login": "Anmeldung bei einem Abonnement",
+      "login_state": "Zustand von Anmeldungen und Chat-Apps",
+      "database": "Datenbank",
+      "session_database": "Sitzungsdatenbank, noch nicht gelesen",
+      "derived_index": "Suchindex, von Bragnan neu aufgebaut",
+      "too_large": "Zu groß",
+      "too_many_files": "Zu viele Dateien",
+      "unreadable": "Nicht lesbar",
+      "quota": "Dein Speicher ist voll",
+      "failed": "Konnte nicht kopiert werden",
+      "agent_not_set_up": "Dein Assistent ist noch nicht eingerichtet"
+    },
+    "conversations": {
+      "title": "Importierte Unterhaltungen",
+      "intro": "Nur lesbar. Um ein Thema fortzusetzen, beginne eine neue Unterhaltung: Das importierte Gedächtnis kommt mit.",
+      "none": "Noch keine importierte Unterhaltung.",
+      "untitled": "Ohne Titel",
+      "you": "Du",
+      "assistant": "Assistent"
+    }
   }
 }
