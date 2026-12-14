@@ -645,6 +645,44 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
     Ok(run)
 }
 
+/// Worker: a run that reads one piece of an import (ADR-0056), already running, in the import's
+/// archived conversation and the context the piece was routed to. Activity lists it like any run.
+pub async fn start_reading(
+    db: &Db,
+    scope: Scope,
+    conversation_id: Uuid,
+    context_id: Option<Uuid>,
+) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let id = new_id();
+    let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
+                           context_id, started_at)
+         SELECT $1, $2, c.workspace_id, $3, c.agent_id, c.id, 'import', 'running', $5, now()
+         FROM conversations c WHERE c.id = $4 RETURNING {RUN_COLUMNS}"
+    )))
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(scope.user_id)
+    .bind(conversation_id)
+    .bind(context_id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)?;
+    events::append(
+        &mut tx,
+        scope.tenant_id,
+        id,
+        None,
+        EventType::RunStatus,
+        json!({ "status": "running", "trigger": "import" }),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(run)
+}
+
 /// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper.
 pub async fn create_child(db: &Db, scope: Scope, parent: &Run) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;

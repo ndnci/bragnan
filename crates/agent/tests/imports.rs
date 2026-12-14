@@ -10,6 +10,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use bragnan_agent::imports::digest::Choice as Read;
 use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_core::config::Mode;
@@ -127,16 +128,21 @@ fn no_secret_in(what: &str, text: &str) {
     }
 }
 
-async fn memory_of(w: &World, origin_prefix: &str) -> Vec<(String, String, String)> {
+/// The memory documents an import added, by origin, with their text.
+async fn documents_of(w: &World, origin_prefix: &str) -> Vec<(String, String)> {
     let mut tx = w.db.scoped(w.me).await.unwrap();
     sqlx::query_as(
-        "SELECT m.layer::text, m.status::text, m.content FROM memory_items m JOIN sources s ON s.id = m.source_id
-         WHERE s.origin LIKE $1 AND m.author = 'import' ORDER BY m.content",
+        "SELECT origin, convert_from(raw, 'UTF8') FROM sources WHERE origin LIKE $1 AND kind = 'import'
+         ORDER BY origin",
     )
     .bind(format!("{origin_prefix}%"))
     .fetch_all(&mut *tx)
     .await
     .unwrap()
+}
+
+fn has_document(docs: &[(String, String)], origin: &str, text: &str) -> bool {
+    docs.iter().any(|(o, t)| o == origin && t.contains(text))
 }
 
 async fn file_paths(w: &World) -> Vec<String> {
@@ -260,7 +266,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     );
 
     // Nothing is imported by the preview.
-    assert!(memory_of(&w, "import:openclaw").await.is_empty());
+    assert!(documents_of(&w, "import:openclaw").await.is_empty());
 
     // The run: the OpenRouter key becomes a model provider, the bot token goes to the vault,
     // the Anthropic key is left out.
@@ -278,6 +284,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
                 as_provider: true,
             },
         ],
+        &Read::default(),
     )
     .await
     .unwrap();
@@ -289,8 +296,9 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     let r = done.report.clone().unwrap();
     no_secret_in("the report", &serde_json::to_string(&r).unwrap());
     assert_eq!(r.error, None);
-    assert_eq!(r.instructions, 7);
-    assert_eq!(r.memory_items, 7);
+    assert_eq!(r.instructions, 3);
+    assert_eq!(r.memory_documents, 3);
+    assert_eq!(r.documents, 2);
     assert_eq!(r.conversations, 1);
     assert_eq!(r.messages, 2);
     assert_eq!(r.files_copied, 6);
@@ -304,22 +312,39 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
         [("s1", "not_chosen"), ("s2", "vault"), ("s3", "provider")]
     );
 
-    let memory = memory_of(&w, "import:openclaw/").await;
-    assert!(memory.contains(&(
-        "procedural".into(),
-        "confirmed".into(),
-        "Never send an email without asking first.".into()
-    )));
-    assert!(memory.contains(&(
-        "profile".into(),
-        "confirmed".into(),
-        "Prefers tea over coffee.".into()
-    )));
-    assert!(memory.contains(&(
-        "episodic".into(),
-        "inferred".into(),
-        "Ada asked to be reminded to call the bank on Monday.".into()
-    )));
+    // Instructions and memory files are memory documents now, read later (ADR-0056); a copied
+    // document memory can read is one too. Nothing was chosen to be read here.
+    let docs = documents_of(&w, "import:openclaw/").await;
+    assert!(has_document(
+        &docs,
+        "import:openclaw/.openclaw/workspace/AGENTS.md",
+        "Never send an email without asking first."
+    ));
+    assert!(has_document(
+        &docs,
+        "import:openclaw/.openclaw/workspace/USER.md",
+        "Prefers tea over coffee."
+    ));
+    assert!(has_document(
+        &docs,
+        "import:openclaw/.openclaw/workspace/memory/2026-11-01.md",
+        "Ada asked to be reminded to call the bank on Monday."
+    ));
+    assert!(has_document(
+        &docs,
+        "import:openclaw/.openclaw/workspace/notes/ideas.md",
+        ""
+    ));
+    no_secret_in("the memory documents", &format!("{docs:?}"));
+    assert_eq!(done.digest.status, "none");
+    let memory_items: i64 = {
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        sqlx::query_scalar("SELECT count(*) FROM memory_items")
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap()
+    };
+    assert_eq!(memory_items, 0, "only reading teaches memory");
 
     let mut tx = w.db.scoped(w.me).await.unwrap();
     let skill: (String, String) = sqlx::query_as("SELECT name, status::text FROM skills")
@@ -382,7 +407,9 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     );
 
     // An import runs once.
-    let again = imports::run(&w.x, w.me, p.id, &[]).await.unwrap_err();
+    let again = imports::run(&w.x, w.me, p.id, &[], &Read::default())
+        .await
+        .unwrap_err();
     assert_eq!(again.kind, ErrorKind::Conflict);
 }
 
@@ -431,6 +458,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             id: "s3".into(),
             as_provider: false,
         }],
+        &Read::default(),
     )
     .await
     .unwrap()
@@ -440,17 +468,17 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     assert_eq!(r.skills[0].name.as_deref(), Some("inbox-zero"));
     assert!(r.skills[0].skill_id.is_some());
     assert_eq!(r.secrets[2].outcome, "vault");
-    let memory = memory_of(&w, "import:hermes/").await;
-    assert!(memory.contains(&(
-        "profile".into(),
-        "confirmed".into(),
-        "Ada's time zone is Europe/Paris.".into()
-    )));
-    assert!(memory.contains(&(
-        "semantic".into(),
-        "inferred".into(),
-        "The team stand-up is at 9:30 on weekdays.".into()
-    )));
+    let docs = documents_of(&w, "import:hermes/").await;
+    assert!(has_document(
+        &docs,
+        "import:hermes/.hermes/memories/USER.md",
+        "Ada's time zone is Europe/Paris."
+    ));
+    assert!(has_document(
+        &docs,
+        "import:hermes/.hermes/memories/MEMORY.md",
+        "The team stand-up is at 9:30 on weekdays."
+    ));
 
     let claude = upload(&w, "claude-code").await;
     assert_eq!(claude.platform, Platform::ClaudeCode);
@@ -462,25 +490,20 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             .any(|l| l.path == ".claude/.credentials.json" && l.reason == "subscription_login")
     );
     assert_eq!(claude.preview.secrets.len(), 1);
-    let r = imports::run(&w.x, w.me, claude.id, &[])
+    let r = imports::run(&w.x, w.me, claude.id, &[], &Read::default())
         .await
         .unwrap()
         .report
         .unwrap();
     assert_eq!(r.secrets[0].outcome, "not_chosen");
     assert_eq!((r.conversations, r.messages), (1, 3));
-    assert_eq!(r.instructions, 3);
-    let memory = memory_of(&w, "import:claude_code/").await;
-    assert!(memory.contains(&(
-        "procedural".into(),
-        "confirmed".into(),
-        "Write the failing test before fixing a bug. **Why:** a fix without a test came back twice.".into()
-    )));
+    assert_eq!(r.instructions, 1);
+    let docs = documents_of(&w, "import:claude_code/").await;
     assert!(
-        memory
-            .iter()
-            .any(|(layer, _, c)| layer == "profile" && c.starts_with("Ada is a backend developer"))
+        docs.iter()
+            .any(|(_, t)| t.contains("Write the failing test before fixing a bug."))
     );
+    assert!(docs.iter().any(|(_, t)| t.contains("Ada is a backend developer")));
     let files = file_paths(&w).await;
     for f in [
         "Imports/Claude Code/claude/agents/reviewer.md",
@@ -497,7 +520,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     // ChatGPT, twice: the second time adds nothing.
     let chatgpt = upload(&w, "chatgpt").await;
     assert_eq!(chatgpt.platform, Platform::Chatgpt);
-    let r = imports::run(&w.x, w.me, chatgpt.id, &[])
+    let r = imports::run(&w.x, w.me, chatgpt.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -505,7 +528,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     assert_eq!((r.conversations, r.messages), (2, 5));
     assert_eq!(r.files_copied, 4);
     let again = upload(&w, "chatgpt").await;
-    let r = imports::run(&w.x, w.me, again.id, &[])
+    let r = imports::run(&w.x, w.me, again.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -517,7 +540,9 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
 async fn imported_conversations_are_read_only_and_never_continued() {
     let w = world().await;
     let p = upload(&w, "chatgpt").await;
-    imports::run(&w.x, w.me, p.id, &[]).await.unwrap();
+    imports::run(&w.x, w.me, p.id, &[], &Read::default())
+        .await
+        .unwrap();
     let mut tx = w.db.scoped(w.me).await.unwrap();
     let imported: Uuid =
         sqlx::query_scalar("SELECT id FROM conversations WHERE imported_from = 'chatgpt' LIMIT 1")
@@ -590,7 +615,10 @@ async fn unknown_archives_are_refused_and_previews_can_be_cancelled() {
     assert_eq!(cancelled.status, "cancelled");
     assert!(!imports::dir_of(&w.x.stores, p.id).exists());
     assert_eq!(
-        imports::run(&w.x, w.me, p.id, &[]).await.unwrap_err().kind,
+        imports::run(&w.x, w.me, p.id, &[], &Read::default())
+            .await
+            .unwrap_err()
+            .kind,
         ErrorKind::Conflict
     );
 }

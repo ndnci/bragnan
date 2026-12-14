@@ -60,17 +60,15 @@ impl Platform {
     }
 }
 
-/// A Markdown document turned into memory items.
+/// An instructions or memory file: a memory document, then read (ADR-0056).
 #[derive(Debug, Clone)]
 pub struct Doc {
     pub path: String,
+    /// What kind of memory it holds, as the other agent filed it (a hint for the reading).
     pub layer: &'static str,
-    pub status: &'static str,
     /// An instruction file (also copied into Files as written).
     pub instructions: bool,
     pub date: Option<Date>,
-    pub items: Vec<String>,
-    pub withheld: usize,
     pub text: String,
 }
 
@@ -86,6 +84,8 @@ pub struct ConvFile {
     pub format: Format,
     pub conversations: usize,
     pub messages: usize,
+    /// Each conversation's last time and length in characters, to estimate reading it.
+    pub sizes: Vec<(Option<time::OffsetDateTime>, usize)>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -230,7 +230,7 @@ enum SecretsFormat {
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Role {
     Instructions,
-    Memory(&'static str, &'static str),
+    Memory(&'static str),
     /// Claude Code's memory files: one statement, with a `type` in its front matter.
     TypedMemory,
     Conversations(Format),
@@ -301,10 +301,10 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
                     | "BOOTSTRAP.md" => {
                         return Role::Instructions;
                     }
-                    "USER.md" => return Role::Memory("profile", "confirmed"),
-                    "MEMORY.md" => return Role::Memory("semantic", "inferred"),
+                    "USER.md" => return Role::Memory("profile"),
+                    "MEMORY.md" => return Role::Memory("semantic"),
                     w if w.starts_with("memory/") && w.ends_with(".md") && w.matches('/').count() == 1 => {
-                        return Role::Memory("episodic", "inferred");
+                        return Role::Memory("episodic");
                     }
                     _ => {}
                 }
@@ -312,8 +312,8 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
         }
         Platform::Hermes => match rel {
             "SOUL.md" => return Role::Instructions,
-            "memories/MEMORY.md" => return Role::Memory("semantic", "inferred"),
-            "memories/USER.md" => return Role::Memory("profile", "confirmed"),
+            "memories/MEMORY.md" => return Role::Memory("semantic"),
+            "memories/USER.md" => return Role::Memory("profile"),
             "state.db" => return Role::Conversations(Format::HermesDb),
             "state.db-wal" | "state.db-shm" => return Role::Consumed,
             "config.yaml" => return Role::Secrets(SecretsFormat::Yaml),
@@ -643,36 +643,17 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                     continue;
                 };
                 let r = role(platform, rel, has_workspace);
-                let (layer, status, instructions) = match r {
-                    Role::Instructions => ("procedural", "confirmed", true),
-                    Role::Memory(l, st) => (l, st, false),
+                let (layer, instructions) = match r {
+                    Role::Instructions => ("procedural", true),
+                    Role::Memory(l) => (l, false),
                     _ => {
                         let (fm, _) = text::front_matter(&text);
                         match fm.get("type").map(String::as_str) {
-                            Some("user") => ("profile", "confirmed", false),
-                            Some("feedback") => ("procedural", "confirmed", false),
-                            _ => ("semantic", "inferred", false),
+                            Some("user") => ("profile", false),
+                            Some("feedback") => ("procedural", false),
+                            _ => ("semantic", false),
                         }
                     }
-                };
-                let (items, withheld) = if r == Role::TypedMemory {
-                    let (fm, body) = text::front_matter(&text);
-                    let body = body.split_whitespace().collect::<Vec<_>>().join(" ");
-                    let one = if body.is_empty() {
-                        fm.get("description").cloned().unwrap_or_default()
-                    } else {
-                        body
-                    };
-                    let one: String = one.chars().take(text::MAX_ITEM_CHARS).collect();
-                    if one.is_empty() {
-                        (Vec::new(), 0)
-                    } else if looks_like_secret(&one) {
-                        (Vec::new(), 1)
-                    } else {
-                        (vec![one], 0)
-                    }
-                } else {
-                    text::markdown_items(&text)
                 };
                 let date = (layer == "episodic").then(|| date_of(rel)).flatten();
                 if instructions {
@@ -681,11 +662,8 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                 s.docs.push(Doc {
                     path: f.clone(),
                     layer,
-                    status,
                     instructions,
                     date,
-                    items,
-                    withheld,
                     text,
                 });
             }
@@ -695,6 +673,13 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                     format,
                     conversations: list.len(),
                     messages: list.iter().map(|c| c.messages.len()).sum(),
+                    sizes: list
+                        .iter()
+                        .map(|c| {
+                            let last = c.messages.iter().filter_map(|m| m.at).max().or(c.started);
+                            (last, c.messages.iter().map(|m| m.text.chars().count() + 40).sum())
+                        })
+                        .collect(),
                 }),
                 _ => candidates.push(f.clone()),
             },
@@ -776,12 +761,22 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
 #[schema(as = AgentImportDoc)]
 pub struct DocPlan {
     pub path: String,
-    /// The memory layer its items go to.
+    /// What kind of memory it holds, as the other agent filed it.
     pub layer: String,
     pub instructions: bool,
-    pub items: usize,
-    /// Items left out because they look like a secret.
-    pub withheld: usize,
+    /// Its length in characters.
+    pub chars: usize,
+}
+
+/// What reading the import would cost, about (ADR-0056): the instructions and memory files, the
+/// other documents, and each conversation, newest first.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportDigestPlan)]
+pub struct DigestPlan {
+    pub documents: super::digest::Cost,
+    pub files: super::digest::Cost,
+    /// One per conversation, newest first (at most 5,000).
+    pub conversations: Vec<super::digest::Cost>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
@@ -841,16 +836,53 @@ pub struct Preview {
     pub files_total: usize,
     pub files_bytes: u64,
     pub not_imported: Vec<Noted>,
+    pub digest: DigestPlan,
+}
+
+/// Whether a copied file also becomes a memory document (a kind memory reads, not too large).
+pub fn readable(path: &str, size: u64) -> bool {
+    size > 0
+        && size <= bragnan_memory::extract::MAX_INPUT_BYTES as u64
+        && bragnan_memory::extract::Kind::detect("", Some(name_of(path))).is_some()
 }
 
 impl Scan {
+    /// What reading it would cost, about.
+    pub fn digest_plan(&self) -> DigestPlan {
+        let mut plan = DigestPlan::default();
+        for d in &self.docs {
+            plan.documents.add(super::digest::cost(d.text.chars().count()));
+        }
+        for (path, size) in &self.copy {
+            if self.docs.iter().any(|d| &d.path == path) || !readable(path, *size) {
+                continue;
+            }
+            // A PDF holds far fewer characters than bytes.
+            let chars = if path.to_ascii_lowercase().ends_with(".pdf") {
+                size / 8
+            } else {
+                *size
+            };
+            plan.files
+                .add(super::digest::cost(usize::try_from(chars).unwrap_or(usize::MAX)));
+        }
+        let mut sizes: Vec<&(Option<time::OffsetDateTime>, usize)> =
+            self.conversations.iter().flat_map(|c| &c.sizes).collect();
+        sizes.sort_by_key(|a| std::cmp::Reverse(a.0));
+        plan.conversations = sizes
+            .into_iter()
+            .take(5_000)
+            .map(|(_, chars)| super::digest::cost(*chars))
+            .collect();
+        plan
+    }
+
     pub fn preview(&self) -> Preview {
         let doc = |d: &Doc| DocPlan {
             path: d.path.clone(),
             layer: d.layer.to_owned(),
             instructions: d.instructions,
-            items: d.items.len(),
-            withheld: d.withheld,
+            chars: d.text.chars().count(),
         };
         Preview {
             platform: self.platform,
@@ -901,6 +933,7 @@ impl Scan {
             files_total: self.copy.len(),
             files_bytes: self.copy.iter().map(|(_, b)| b).sum(),
             not_imported: self.not_imported.clone(),
+            digest: self.digest_plan(),
         }
     }
 }

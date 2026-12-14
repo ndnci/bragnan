@@ -21,10 +21,22 @@ use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
     vec![
-        Arc::new(Remember),
+        Arc::new(Remember { reading: false }),
         Arc::new(Recall),
         Arc::new(ForgetMemory),
-        Arc::new(SavePerson),
+        Arc::new(SavePerson { reading: false }),
+    ]
+}
+
+/// The only tools of a run that reads an import (ADR-0056): remember, recall and save_person,
+/// under the same names so the person's rules for them apply. What they store is marked as
+/// learned from the import (`author = import`, inferred), with the imported document or
+/// conversation as its provenance. Nothing here can send anything out of Bragnan.
+pub fn reading() -> Vec<Arc<dyn Tool>> {
+    vec![
+        Arc::new(Remember { reading: true }),
+        Arc::new(Recall),
+        Arc::new(SavePerson { reading: true }),
     ]
 }
 
@@ -69,9 +81,123 @@ async fn input_message(tx: &mut Tx, run_id: Uuid) -> Result<(Option<Uuid>, Strin
         .unwrap_or((None, String::new(), None)))
 }
 
+/// What a reading run learns from (ADR-0056): the imported document or the imported
+/// conversation's first message, and the context the piece was routed to.
+async fn reading_source(
+    tx: &mut Tx,
+    run_id: Uuid,
+) -> Result<(Option<Uuid>, Option<Uuid>, Option<Uuid>), ToolError> {
+    let row: Option<(Option<Uuid>, Option<Uuid>, Option<Uuid>)> = sqlx::query_as(
+        "SELECT p.source_id,
+                (SELECT m.id FROM messages m WHERE m.conversation_id = p.conversation_id
+                 ORDER BY m.created_at LIMIT 1),
+                r.context_id
+         FROM runs r LEFT JOIN agent_import_pieces p ON p.current_run_id = r.id
+         WHERE r.id = $1",
+    )
+    .bind(run_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row.unwrap_or((None, None, None)))
+}
+
 // ── remember ────────────────────────────────────────────────────────────────
 
-struct Remember;
+struct Remember {
+    /// Reading an import (ADR-0056) rather than talking with the person.
+    reading: bool,
+}
+
+static REMEMBER_READING: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: "remember",
+    title: "Remember something",
+    description: "Saves something lasting from the imported text you are reading, as one short \
+                  self-contained sentence: a fact, preference or decision about the user or people \
+                  they know, a project, an open follow-up, or how the user wants you to work. Use \
+                  fact_key for facts that have one current value. Name the people, projects, places \
+                  and organisations it is about in `about`, and how two of them relate in `relations` \
+                  (for example Marc brother_of Ada). Give valid_from when the text dates it. Never \
+                  save passwords, keys, card numbers or other secrets, nor what the other assistant \
+                  said about itself.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "content": { "type": "string", "minLength": 3, "maxLength": 2000 },
+            "layer": { "type": "string", "enum": ["profile", "episodic", "semantic", "procedural"] },
+            "fact_key": { "type": "string", "pattern": "^[a-z0-9_.-]{1,100}$" },
+            "about": {
+                "type": "array", "maxItems": 5,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "kind": { "type": "string", "enum": ["person", "organization", "place", "project", "thing", "event"] }
+                    },
+                    "required": ["name"],
+                    "additionalProperties": false
+                }
+            },
+            "relations": {
+                "type": "array", "maxItems": 5,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "from": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "to": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "kind": { "type": "string", "pattern": "^[a-z_]{1,40}$" }
+                    },
+                    "required": ["from", "to", "kind"],
+                    "additionalProperties": false
+                }
+            },
+            "valid_from": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            "sensitivity": { "type": "string", "enum": ["normal", "personal", "sensitive"] },
+            "importance": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "required": ["content", "layer"],
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(20),
+    internal: false,
+    core: true,
+});
+
+/// Links two entities named in `about` (ADR-0056); unknown names are skipped.
+async fn relate_named(
+    tx: &mut Tx,
+    scope: bragnan_db::Scope,
+    item: &bragnan_memory::store::MemoryItem,
+    about: &[EntityRef],
+    relations: &Value,
+    source_id: Option<Uuid>,
+) -> Result<usize, ToolError> {
+    let mut made = 0;
+    for r in relations.as_array().into_iter().flatten() {
+        let named = |key: &str| {
+            let name = r.get(key).and_then(Value::as_str).unwrap_or_default().trim();
+            about
+                .iter()
+                .find(|e| e.name.trim().eq_ignore_ascii_case(name))
+                .cloned()
+        };
+        let (Some(from), Some(to)) = (named("from"), named("to")) else {
+            continue;
+        };
+        let kind = r.get("kind").and_then(Value::as_str).unwrap_or_default();
+        let a = bragnan_memory::graph::ensure_entity(tx, scope, item.workspace_id, &from, "import").await?;
+        let b = bragnan_memory::graph::ensure_entity(tx, scope, item.workspace_id, &to, "import").await?;
+        if bragnan_memory::graph::relate(tx, scope, a, b, kind, "inferred", Some(item.id), source_id)
+            .await
+            .is_ok()
+        {
+            made += 1;
+        }
+    }
+    Ok(made)
+}
 
 static REMEMBER: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: "remember",
@@ -152,7 +278,11 @@ fn describe(r: &Remembered) -> (String, String) {
 
 impl Tool for Remember {
     fn def(&self) -> &ToolDef {
-        &REMEMBER
+        if self.reading {
+            &REMEMBER_READING
+        } else {
+            &REMEMBER
+        }
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
@@ -173,6 +303,9 @@ impl Tool for Remember {
                 .map_err(|e| ToolError::Invalid(format!("invalid about: {e}")))?
                 .unwrap_or_default();
             let mut tx = ctx.db.scoped(ctx.scope).await?;
+            if self.reading {
+                return remember_read(ctx, tx, args, about).await;
+            }
             let (message_id, message, context_id) = input_message(&mut tx, ctx.run_id).await?;
             let stated = args.get("user_stated").and_then(Value::as_bool).unwrap_or(false);
             // The model's claim is checked: the user's own words must carry the fact.
@@ -208,6 +341,57 @@ impl Tool for Remember {
             })
         })
     }
+}
+
+/// `remember` in a run that reads an import (ADR-0056).
+async fn remember_read(
+    ctx: ToolCtx,
+    mut tx: Tx,
+    args: Value,
+    about: Vec<EntityRef>,
+) -> Result<ToolOutput, ToolError> {
+    let (source_id, message_id, context_id) = reading_source(&mut tx, ctx.run_id).await?;
+    let valid_from = str_arg(&args, "valid_from")
+        .and_then(|d| time::Date::parse(d, time::macros::format_description!("[year]-[month]-[day]")).ok())
+        .map(|d| d.midnight().assume_utc());
+    let r = store::remember(
+        &mut tx,
+        ctx.scope,
+        NewMemory {
+            context_id,
+            layer: str_arg(&args, "layer").unwrap_or("semantic").into(),
+            content: str_arg(&args, "content").unwrap_or_default().to_string(),
+            fact_key: str_arg(&args, "fact_key").map(str::to_string),
+            about: about.clone(),
+            status: "inferred".into(),
+            importance: args.get("importance").and_then(Value::as_f64).map(|v| v as f32),
+            sensitivity: str_arg(&args, "sensitivity").map(str::to_string),
+            author: "import".into(),
+            source_id,
+            message_id,
+            run_id: Some(ctx.run_id),
+            valid_from,
+            ..Default::default()
+        },
+    )
+    .await?;
+    let mut related = 0;
+    if let Some(item) = r.item() {
+        if let Some(relations) = args.get("relations") {
+            related = relate_named(&mut tx, ctx.scope, item, &about, relations, source_id).await?;
+        }
+        crate::memory::request_embedding(&mut tx, ctx.scope).await?;
+    }
+    tx.commit().await.map_err(db_err)?;
+    let (mut content, summary) = describe(&r);
+    if related > 0 {
+        content.push_str(&format!(" Linked {related} relation(s) in the graph."));
+    }
+    Ok(ToolOutput {
+        content,
+        summary,
+        subject: None,
+    })
 }
 
 // ── recall ──────────────────────────────────────────────────────────────────
@@ -368,7 +552,10 @@ impl Tool for ForgetMemory {
 
 // ── save_person ─────────────────────────────────────────────────────────────
 
-struct SavePerson;
+struct SavePerson {
+    /// Reading an import (ADR-0056): what it sets is marked as learned from it.
+    reading: bool,
+}
 
 static SAVE_PERSON: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: "save_person",
@@ -448,13 +635,14 @@ impl Tool for SavePerson {
                 .await?
                 .into_iter()
                 .find(|p| p.row.owned && p.row.name.eq_ignore_ascii_case(&name));
+            let who = if self.reading { "import" } else { "agent" };
             let (person, verb) = match existing {
                 Some(p) => (
-                    people::apply(&mut tx, p.row.entity_id, fields, "agent").await?,
+                    people::apply(&mut tx, p.row.entity_id, fields, who).await?,
                     "Updated",
                 ),
                 None => (
-                    people::create(&mut tx, ctx.scope, &name, fields, "agent").await?,
+                    people::create(&mut tx, ctx.scope, &name, fields, who).await?,
                     "Created",
                 ),
             };

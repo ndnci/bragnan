@@ -1,10 +1,13 @@
 //! Imports from other agents (ADR-0055): an archive of OpenClaw, Hermes Agent, Claude Code or a
 //! ChatGPT export is unpacked into a private directory, previewed (what goes where, what does
-//! not and why, the secrets found, masked), then imported in one step with the secrets the person
-//! ticked. The unpacked copy is deleted when the import ends, whatever the outcome.
+//! not and why, the secrets found, masked, what reading it would cost), then imported in one step
+//! with the secrets the person ticked. The unpacked copy is deleted when the import ends, whatever
+//! the outcome. Documents become memory documents and conversations read-only conversations; then
+//! Bragnan reads what the person chose ([`digest`], ADR-0056) and learns from it the usual way.
 
 pub mod archive;
 pub mod conv;
+pub mod digest;
 pub mod scan;
 pub mod text;
 
@@ -16,7 +19,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::mask_secret_lines;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_files::{Limits, Stores, Upload};
-use bragnan_memory::export::{Export, ExportItem, ExportSource};
+use bragnan_memory::ingest::{self, Added, NewSource};
 use bragnan_storage::Staged;
 use bragnan_vault::Envelope;
 use bragnan_vault::store::{NewSecret, SecretKind as VaultKind};
@@ -80,15 +83,21 @@ pub struct SecretResult {
     pub error: Option<String>,
 }
 
+/// Documents of an import that also become memory documents, at most.
+pub const MAX_DOCUMENTS: usize = 500;
+
 /// What an import did. Names, paths and counts only.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportReport)]
 pub struct Report {
+    /// Instructions files that became memory documents.
     pub instructions: usize,
-    pub memory_items: usize,
-    pub memory_sources: usize,
-    pub memory_duplicates: usize,
-    pub memory_skipped: usize,
+    /// Memory files that became memory documents.
+    pub memory_documents: usize,
+    /// Other documents copied to Files that also became memory documents.
+    pub documents: usize,
+    /// Documents memory already had (the same content).
+    pub documents_known: usize,
     pub skills: Vec<SkillResult>,
     pub conversations: usize,
     pub conversation_duplicates: usize,
@@ -114,6 +123,10 @@ pub struct AgentImport {
     pub status: String,
     pub preview: Preview,
     pub report: Option<Report>,
+    /// The reading of what was imported (ADR-0056).
+    pub digest: digest::Progress,
+    /// The price of the model that would read it, when known (for the estimate).
+    pub price: Option<digest::Price>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -145,9 +158,17 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
             .map(serde_json::from_value)
             .transpose()
             .map_err(Error::internal)?,
+        digest: digest::Progress::default(),
+        price: None,
         created_at: r.6,
         finished_at: r.7,
     })
+}
+
+async fn with_progress(tx: &mut Tx, row: Row) -> Result<AgentImport, Error> {
+    let mut out = from_row(row)?;
+    out.digest = digest::progress(tx, out.id).await?;
+    Ok(out)
 }
 
 /// The private directory an import is unpacked into.
@@ -273,8 +294,9 @@ pub async fn create(
         .fetch_one(&mut *tx)
         .await
         .map_err(db_err)?;
+        let out = with_progress(&mut tx, row).await?;
         tx.commit().await.map_err(db_err)?;
-        from_row(row)
+        Ok::<_, Error>(out)
     }
     .await;
     if saved.is_err() {
@@ -293,7 +315,11 @@ pub async fn list(x: &Imports, tx: &mut Tx) -> Result<Vec<AgentImport>, Error> {
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
-    rows.into_iter().map(from_row).collect()
+    let mut out = Vec::with_capacity(rows.len());
+    for r in rows {
+        out.push(with_progress(tx, r).await?);
+    }
+    Ok(out)
 }
 
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<AgentImport, Error> {
@@ -305,7 +331,7 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<AgentImport, Error> {
     .await
     .map_err(db_err)?
     .ok_or_else(Error::not_found)?;
-    from_row(row)
+    with_progress(tx, row).await
 }
 
 /// Cancels a preview and deletes its files.
@@ -329,10 +355,23 @@ pub async fn cancel(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, 
     Ok(out)
 }
 
-/// Runs a previewed import with the secrets the person ticked, then deletes its files.
-pub async fn run(x: &Imports, scope: Scope, id: Uuid, choices: &[Choice]) -> Result<AgentImport, Error> {
+/// Runs a previewed import with the secrets the person ticked, then deletes its files and starts
+/// reading what the person chose to have read (ADR-0056).
+pub async fn run(
+    x: &Imports,
+    scope: Scope,
+    id: Uuid,
+    choices: &[Choice],
+    read: &digest::Choice,
+) -> Result<AgentImport, Error> {
     {
         let mut tx = x.db.scoped(scope).await?;
+        if bragnan_memory::store::private_mode(&mut tx).await? {
+            return Err(Error::new(
+                ErrorKind::Conflict,
+                "Private mode is on: nothing is remembered meanwhile. Turn it off to import.",
+            ));
+        }
         let (status, fresh): (String, bool) = sqlx::query_as(sqlx::AssertSqlSafe(format!(
             "SELECT status, created_at > now() - interval '{PREVIEW_HOURS} hours' FROM agent_imports
              WHERE id = $1 FOR UPDATE"
@@ -365,14 +404,15 @@ pub async fn run(x: &Imports, scope: Scope, id: Uuid, choices: &[Choice]) -> Res
         Err(e) => Err(e),
     };
     remove_dir(&dir).await;
-    let (status, report) = match outcome {
-        Ok(r) => ("done", r),
+    let (status, report, read_now) = match outcome {
+        Ok((r, read_now)) => ("done", r, Some(read_now)),
         Err(e) => (
             "failed",
             Report {
                 error: Some(e.message.chars().take(300).collect()),
                 ..Report::default()
             },
+            None,
         ),
     };
     let mut tx = x.db.scoped(scope).await?;
@@ -383,6 +423,9 @@ pub async fn run(x: &Imports, scope: Scope, id: Uuid, choices: &[Choice]) -> Res
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    if let Some((platform, pieces)) = read_now {
+        digest::start(&mut tx, scope, id, platform, read, pieces).await?;
+    }
     audit(
         &mut tx,
         AuditEntry {
@@ -392,7 +435,7 @@ pub async fn run(x: &Imports, scope: Scope, id: Uuid, choices: &[Choice]) -> Res
             target_type: Some("agent_import"),
             target_id: Some(id.to_string()),
             metadata: json!({
-                "memory_items": report.memory_items + report.instructions,
+                "memory_documents": report.memory_documents + report.instructions + report.documents,
                 "skills": report.skills.iter().filter(|s| s.skill_id.is_some()).count(),
                 "conversations": report.conversations,
                 "secrets": report.secrets.iter().filter(|s| s.outcome == "vault" || s.outcome == "provider").count(),
@@ -404,8 +447,8 @@ pub async fn run(x: &Imports, scope: Scope, id: Uuid, choices: &[Choice]) -> Res
     .await?;
     let out = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
-    tracing::info!(import = %id, status, memory = report.memory_items, conversations = report.conversations,
-        files = report.files_copied, "agent import finished");
+    tracing::info!(import = %id, status, documents = report.memory_documents + report.documents,
+        conversations = report.conversations, files = report.files_copied, "agent import finished");
     Ok(out)
 }
 
@@ -415,7 +458,7 @@ async fn perform(
     dir: &Path,
     found: Scan,
     choices: &[Choice],
-) -> Result<Report, Error> {
+) -> Result<(Report, (Platform, Vec<digest::Piece>)), Error> {
     let platform = found.platform;
     let mut report = Report {
         logins: found.logins.clone(),
@@ -423,100 +466,109 @@ async fn perform(
         ..Report::default()
     };
     let mut copy = found.copy.clone();
+    let mut pieces = Vec::new();
 
-    import_memory(x, scope, &found, &mut report).await?;
+    import_memory(x, scope, &found, &mut report, &mut pieces).await?;
     import_skills(x, scope, dir, &found, &mut report, &mut copy).await;
-    import_conversations(x, scope, dir, &found, &mut report).await?;
+    import_conversations(x, scope, dir, &found, &mut report, &mut pieces).await?;
     import_secrets(x, scope, &found, choices, &mut report).await?;
-    copy_files(x, scope, dir, platform, &copy, &mut report).await?;
-    Ok(report)
+    copy_files(x, scope, dir, &found, &copy, &mut report, &mut pieces).await?;
+    Ok((report, (platform, pieces)))
 }
 
-async fn import_memory(x: &Imports, scope: Scope, found: &Scan, report: &mut Report) -> Result<(), Error> {
-    // Instructions and memory are imported apart, so the report counts each.
-    for instructions in [true, false] {
-        let docs: Vec<&scan::Doc> = found
-            .docs
-            .iter()
-            .filter(|d| d.instructions == instructions)
-            .collect();
-        if docs.is_empty() {
-            continue;
-        }
-        let export = export_of(found.platform, &docs);
-        let mut tx = x.db.scoped(scope).await?;
-        let r = bragnan_memory::export::import(&mut tx, scope, export).await?;
-        tx.commit().await.map_err(db_err)?;
-        if instructions {
-            report.instructions = r.items;
-        } else {
-            report.memory_items = r.items;
-        }
-        report.memory_sources += r.sources;
-        report.memory_duplicates += r.duplicates;
-        report.memory_skipped += r.skipped + docs.iter().map(|d| d.withheld).sum::<usize>();
-    }
-    Ok(())
-}
-
-/// Documents as a memory export: each one a source of kind `import`, its statements items.
-fn export_of(platform: Platform, docs: &[&scan::Doc]) -> Export {
-    let now = OffsetDateTime::now_utc();
-    let mut export = Export {
-        format: bragnan_memory::export::FORMAT.into(),
-        version: bragnan_memory::export::VERSION,
-        exported_at: now,
-        contexts: Vec::new(),
-        items: Vec::new(),
-        entities: Vec::new(),
-        relations: Vec::new(),
-        people: Vec::new(),
-        sources: Vec::new(),
-    };
-    for d in docs {
-        let source_id = Uuid::now_v7();
-        let title = d.path.rsplit('/').next().unwrap_or(&d.path).to_owned();
-        export.sources.push(ExportSource {
-            id: source_id,
+/// Adds a memory document of the import and queues its indexing; `None` when memory already
+/// had the same content.
+async fn add_document(
+    x: &Imports,
+    scope: Scope,
+    platform: Platform,
+    path: &str,
+    mime: &str,
+    bytes: Vec<u8>,
+) -> Result<Option<Uuid>, Error> {
+    let title: String = path
+        .rsplit('/')
+        .next()
+        .unwrap_or(path)
+        .chars()
+        .take(300)
+        .collect();
+    let mut tx = x.db.scoped(scope).await?;
+    let added = ingest::add(
+        &mut tx,
+        scope,
+        NewSource {
+            workspace_id: None,
+            context_id: None,
             kind: "import".into(),
-            title,
+            title: Some(title),
             origin: Some(
-                format!("import:{}/{}", platform.as_str(), d.path)
+                format!("import:{}/{path}", platform.as_str())
                     .chars()
                     .take(500)
                     .collect(),
             ),
-            mime: "text/markdown".into(),
-            text: Some(mask_secret_lines(&d.text).into_owned()),
-            context_id: None,
-        });
-        for item in &d.items {
-            export.items.push(ExportItem {
-                id: Uuid::now_v7(),
-                context_id: None,
-                layer: d.layer.into(),
-                content: item.clone(),
-                fact_key: None,
-                status: d.status.into(),
-                confidence: if d.status == "confirmed" { 0.9 } else { 0.6 },
-                importance: if d.instructions { 0.7 } else { 0.5 },
-                sensitivity: if d.layer == "profile" {
-                    "personal".into()
+            mime: mime.into(),
+            bytes,
+            shared: false,
+        },
+    )
+    .await?;
+    let id = match added {
+        Added::Queued { source } => {
+            crate::memory::request_ingest(&mut tx, scope, source.id).await?;
+            Some(source.id)
+        }
+        Added::Unchanged { .. } => None,
+    };
+    tx.commit().await.map_err(db_err)?;
+    Ok(id)
+}
+
+/// Instructions and memory files become memory documents (secret lines masked), read later.
+async fn import_memory(
+    x: &Imports,
+    scope: Scope,
+    found: &Scan,
+    report: &mut Report,
+    pieces: &mut Vec<digest::Piece>,
+) -> Result<(), Error> {
+    for d in &found.docs {
+        let text = mask_secret_lines(&d.text).into_owned();
+        let chars = text.chars().count();
+        match add_document(
+            x,
+            scope,
+            found.platform,
+            &d.path,
+            "text/markdown",
+            text.into_bytes(),
+        )
+        .await
+        {
+            Ok(Some(source_id)) => {
+                if d.instructions {
+                    report.instructions += 1;
                 } else {
-                    "normal".into()
-                },
-                author: "import".into(),
-                source_id: Some(source_id),
-                valid_from: d.date.map(|day| day.midnight().assume_utc()),
-                valid_to: None,
-                observed_at: now,
-                version: 1,
-                superseded_at: None,
-                about: Vec::new(),
-            });
+                    report.memory_documents += 1;
+                }
+                pieces.push(digest::Piece {
+                    kind: if d.instructions { "instructions" } else { "memory" },
+                    title: d.path.clone(),
+                    source_id: Some(source_id),
+                    conversation_id: None,
+                    chars,
+                    at: d.date.map(|day| day.midnight().assume_utc()),
+                });
+            }
+            Ok(None) => report.documents_known += 1,
+            Err(_) => report.not_imported.push(Noted {
+                path: d.path.clone(),
+                reason: "failed".into(),
+            }),
         }
     }
-    export
+    Ok(())
 }
 
 async fn import_skills(
@@ -574,6 +626,7 @@ async fn import_conversations(
     dir: &Path,
     found: &Scan,
     report: &mut Report,
+    pieces: &mut Vec<digest::Piece>,
 ) -> Result<(), Error> {
     if found.conversations.is_empty() {
         return Ok(());
@@ -674,6 +727,14 @@ async fn import_conversations(
                 .map_err(db_err)?;
                 report.conversations += 1;
                 report.messages += c.messages.len();
+                pieces.push(digest::Piece {
+                    kind: "conversation",
+                    title: c.title.clone().unwrap_or_else(|| "Conversation".into()),
+                    source_id: None,
+                    conversation_id: Some(id),
+                    chars: c.messages.iter().map(|m| m.text.chars().count() + 40).sum(),
+                    at: Some(last),
+                });
             }
             tx.commit().await.map_err(db_err)?;
         }
@@ -873,14 +934,57 @@ async fn staged_of(path: PathBuf) -> Result<Staged, Error> {
     .map_err(Error::internal)?
 }
 
+/// A copied file memory can read becomes a memory document too.
+#[allow(clippy::too_many_arguments)]
+async fn add_file_document(
+    x: &Imports,
+    scope: Scope,
+    platform: Platform,
+    dir: &Path,
+    path: &str,
+    name: &str,
+    report: &mut Report,
+    pieces: &mut Vec<digest::Piece>,
+) {
+    let Some(kind) = bragnan_memory::extract::Kind::detect("", Some(name)) else {
+        return;
+    };
+    let bytes = tokio::fs::read(dir.join(path)).await.unwrap_or_default();
+    if bytes.is_empty() {
+        return;
+    }
+    let chars = if kind == bragnan_memory::extract::Kind::Pdf {
+        bytes.len() / 8
+    } else {
+        bytes.len()
+    };
+    match add_document(x, scope, platform, path, kind.mime(), bytes).await {
+        Ok(Some(source_id)) => {
+            report.documents += 1;
+            pieces.push(digest::Piece {
+                kind: "document",
+                title: path.to_owned(),
+                source_id: Some(source_id),
+                conversation_id: None,
+                chars,
+                at: None,
+            });
+        }
+        Ok(None) => report.documents_known += 1,
+        Err(_) => {}
+    }
+}
+
 async fn copy_files(
     x: &Imports,
     scope: Scope,
     dir: &Path,
-    platform: Platform,
+    found: &Scan,
     copy: &[(String, u64)],
     report: &mut Report,
+    pieces: &mut Vec<digest::Piece>,
 ) -> Result<(), Error> {
+    let platform = found.platform;
     if copy.is_empty() {
         return Ok(());
     }
@@ -922,6 +1026,12 @@ async fn copy_files(
             Ok(f) => {
                 report.files_copied += 1;
                 report.files_bytes += f.size.max(0) as u64;
+                // A document memory can read is also a memory document, cited by recall.
+                let size = f.size.max(0) as u64;
+                let is_doc = found.docs.iter().any(|d| &d.path == path);
+                if !is_doc && report.documents < MAX_DOCUMENTS && scan::readable(path, size) {
+                    add_file_document(x, scope, platform, dir, path, name, report, pieces).await;
+                }
             }
             Err(e) => {
                 let quota = e.fields.iter().any(|f| f.code == "quota");

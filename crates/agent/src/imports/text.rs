@@ -1,15 +1,9 @@
-//! Small readers for what other agents write: Markdown memory files, `.env` files, JSON5
+//! Small readers for what other agents write: Markdown front matter, `.env` files, JSON5
 //! settings and YAML-like `key: value` lines, and the names that mark a value as a secret.
 
 use std::collections::BTreeMap;
 
-use bragnan_core::redact::looks_like_secret;
 use serde_json::{Map, Value};
-
-/// Longest memory item kept (the memory store's own limit).
-pub const MAX_ITEM_CHARS: usize = 2000;
-/// Items read from one document, at most.
-pub const MAX_ITEMS: usize = 500;
 
 /// A YAML front matter (`---` … `---`) as `key: value` pairs, and the text after it.
 pub fn front_matter(text: &str) -> (BTreeMap<String, String>, &str) {
@@ -36,79 +30,6 @@ pub fn front_matter(text: &str) -> (BTreeMap<String, String>, &str) {
         out,
         after.trim_start_matches(['-']).trim_start_matches(['\r', '\n']),
     )
-}
-
-fn cut(s: &str) -> String {
-    s.chars().take(MAX_ITEM_CHARS).collect()
-}
-
-fn bullet(line: &str) -> Option<&str> {
-    let t = line.trim_start();
-    for p in ["- [ ] ", "- [x] ", "- ", "* ", "+ "] {
-        if let Some(r) = t.strip_prefix(p) {
-            return Some(r);
-        }
-    }
-    let digits = t.chars().take_while(char::is_ascii_digit).count();
-    if digits > 0 && digits < 4 {
-        let r = &t[digits..];
-        if let Some(r) = r.strip_prefix(". ").or_else(|| r.strip_prefix(") ")) {
-            return Some(r);
-        }
-    }
-    None
-}
-
-/// The statements of a Markdown document: each list item and each paragraph, without headings,
-/// code blocks or tables. Returns them and how many were left out because they look like a
-/// secret.
-pub fn markdown_items(text: &str) -> (Vec<String>, usize) {
-    let (_, body) = front_matter(text);
-    let mut items: Vec<String> = Vec::new();
-    let mut current = String::new();
-    let mut fenced = false;
-    let flush = |current: &mut String, items: &mut Vec<String>| {
-        let t = current.split_whitespace().collect::<Vec<_>>().join(" ");
-        if t.chars().count() >= 3 {
-            items.push(cut(&t));
-        }
-        current.clear();
-    };
-    for line in body.lines() {
-        let t = line.trim();
-        if t.starts_with("```") || t.starts_with("~~~") {
-            flush(&mut current, &mut items);
-            fenced = !fenced;
-            continue;
-        }
-        if fenced {
-            continue;
-        }
-        // `§` separates entries in Hermes Agent's memory files.
-        if t.is_empty()
-            || t.starts_with('#')
-            || t.starts_with('|')
-            || t.starts_with("<!--")
-            || t == "---"
-            || t == "§"
-        {
-            flush(&mut current, &mut items);
-            continue;
-        }
-        if let Some(rest) = bullet(line) {
-            flush(&mut current, &mut items);
-            current.push_str(rest);
-        } else {
-            current.push(' ');
-            current.push_str(t);
-        }
-    }
-    flush(&mut current, &mut items);
-    let before = items.len();
-    items.retain(|i| !looks_like_secret(i));
-    let withheld = before - items.len();
-    items.truncate(MAX_ITEMS);
-    (items, withheld)
 }
 
 /// `KEY=value` lines of a `.env` file (`export` and quotes allowed, comments skipped).
@@ -487,20 +408,7 @@ mod tests {
     }
 
     #[test]
-    fn markdown_gives_items_without_headings_code_or_secrets() {
-        let text = "---\nname: x\n---\n# About me\n\n- Prefers tea over coffee\n- Lives in Lyon\n  since 2019\n\
-                    \nWorks as a nurse,\nnights mostly.\n\n```\ncode\n```\n| a | b |\n\n\
-                    - api_key = sk-abcdefghijklmnop1234\n";
-        let (items, withheld) = markdown_items(text);
-        assert_eq!(
-            items,
-            vec![
-                "Prefers tea over coffee",
-                "Lives in Lyon since 2019",
-                "Works as a nurse, nights mostly."
-            ]
-        );
-        assert_eq!(withheld, 1);
+    fn front_matter_is_read_apart() {
         let (fm, body) = front_matter("---\nname: tea\ntype: user\n---\nLikes tea\n");
         assert_eq!(fm["type"], "user");
         assert_eq!(body, "Likes tea\n");

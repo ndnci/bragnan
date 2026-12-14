@@ -646,6 +646,7 @@ pub async fn execute_with_files(
         control_run: run.id,
         can_ask: true,
         publish_deltas: true,
+        max_turns: MAX_MODEL_TURNS,
     };
     match agent.run(&run).await? {
         LoopEnd::Answered(text) => {
@@ -668,6 +669,137 @@ pub async fn execute_with_files(
         }
         LoopEnd::Parked => Ok(()),
         LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
+    }
+}
+
+/// What a reading run (ADR-0056) is given: its instructions, the text it reads and its tools.
+pub struct Reading<'a> {
+    /// Stable instructions.
+    pub system: String,
+    /// Per-run details after them (date, where the text comes from).
+    pub context: String,
+    /// The text read, as the run's only input.
+    pub input: String,
+    /// The only tools it may call.
+    pub tools: &'a Registry,
+    pub max_turns: usize,
+}
+
+/// How a reading run ended. The run itself is already finished.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ReadEnd {
+    /// It read everything; its last words say what it learned.
+    Read(String),
+    Cancelled,
+    /// A spending limit stopped it before going over.
+    Budget,
+    Failed {
+        code: String,
+        message: String,
+    },
+}
+
+/// Runs `run` (created running by the caller) over `reading.input` with `reading.tools` only, on
+/// the profile's main models: usage, budgets, the person's tool rules, stop rules and
+/// cancellation apply as to any run. Nothing can be approved on the way: a call that would need
+/// an approval is refused. Used to read what was imported (ADR-0056).
+#[allow(clippy::too_many_arguments)]
+pub async fn read(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    embedders: &Embedders,
+    scope: Scope,
+    run: &Run,
+    reading: Reading<'_>,
+    cancel: &CancellationToken,
+) -> Result<ReadEnd, JobError> {
+    let failed = |code: &str, message: &str| ReadEnd::Failed {
+        code: code.into(),
+        message: message.into(),
+    };
+    let halted = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let h = policy::halted(&mut tx, scope).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        h
+    };
+    if let Some(reason) = halted {
+        fail(db, scope, run.id, "agent_halted", reason).await?;
+        return Ok(failed("agent_halted", reason));
+    }
+    let models = match resolve_provider(db, env, mode, scope, run.workspace_id).await? {
+        Ok(m) => m,
+        Err((code, message)) => {
+            fail(db, scope, run.id, &code, &message).await?;
+            return Ok(failed(&code, &message));
+        }
+    };
+    let main_from = models.main_from;
+    if !models.candidates[main_from].provider.capabilities().tools {
+        let message = "The model in use cannot call tools, so it cannot save what it reads.";
+        fail(db, scope, run.id, "model_without_tools", message).await?;
+        return Ok(failed("model_without_tools", message));
+    }
+    let active = AtomicUsize::new(main_from);
+    let mut agent = AgentLoop {
+        db,
+        envelope: env,
+        scope,
+        candidates: &models.candidates,
+        main_from,
+        active: &active,
+        registry: reading.tools,
+        offered: reading.tools.defs().map(|d| d.name.to_owned()).collect(),
+        system: reading.system,
+        context: reading.context,
+        history: vec![ChatMessage::text(Role::User, reading.input)],
+        embedder: embedders.for_search(db, scope).await,
+        cancel,
+        control_run: run.id,
+        can_ask: false,
+        publish_deltas: false,
+        max_turns: reading.max_turns,
+    };
+    match agent.run(run).await? {
+        LoopEnd::Answered(text) => {
+            runs::add_agent_message(db, scope, run, &text)
+                .await
+                .map_err(retry)?;
+            runs::finish(db, scope, run.id, Outcome::Succeeded)
+                .await
+                .map_err(retry)?;
+            let stopped: Option<String> = {
+                let mut tx = db.scoped(scope).await.map_err(retry)?;
+                let r = sqlx::query_scalar("SELECT stop_reason FROM runs WHERE id = $1")
+                    .bind(run.id)
+                    .fetch_one(&mut *tx)
+                    .await
+                    .map_err(retry_db)?;
+                tx.commit().await.map_err(retry_db)?;
+                r
+            };
+            Ok(if stopped.as_deref() == Some("spending_limit") {
+                ReadEnd::Budget
+            } else {
+                ReadEnd::Read(text)
+            })
+        }
+        LoopEnd::Cancelled(_) => {
+            runs::finish(db, scope, run.id, Outcome::Cancelled)
+                .await
+                .map_err(retry)?;
+            Ok(ReadEnd::Cancelled)
+        }
+        LoopEnd::Parked => {
+            let message = "The reading could not go on without the person.";
+            fail(db, scope, run.id, "parked", message).await?;
+            Ok(failed("parked", message))
+        }
+        LoopEnd::Failed { code, message } => {
+            fail(db, scope, run.id, &code, &message).await?;
+            Ok(ReadEnd::Failed { code, message })
+        }
     }
 }
 
@@ -759,6 +891,8 @@ struct AgentLoop<'a> {
     /// Helpers cannot park for approval: "ask" becomes a refusal they report.
     can_ask: bool,
     publish_deltas: bool,
+    /// Model turns before the step limit stops the loop.
+    max_turns: usize,
 }
 
 fn tool_calls(m: &ChatMessage) -> impl Iterator<Item = &Part> {
@@ -986,7 +1120,7 @@ impl AgentLoop<'_> {
             }
 
             let turns_done = transcript.iter().filter(|m| m.role == Role::Assistant).count();
-            if turns_done >= MAX_MODEL_TURNS {
+            if turns_done >= self.max_turns {
                 return self.stop(run, StopRule::MaxTurns).await;
             }
             if self.run_tokens().await? >= MAX_RUN_TOKENS {
@@ -1871,6 +2005,7 @@ impl AgentLoop<'_> {
             control_run: self.control_run,
             can_ask: false,
             publish_deltas: false,
+            max_turns: MAX_MODEL_TURNS,
         };
         let end = Box::pin(helper.run(&child)).await?;
         let (status, outcome, record) = match end {
