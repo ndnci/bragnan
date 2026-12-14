@@ -146,7 +146,7 @@ fn request(args: &Value, network: bool) -> Result<RunRequest, ToolError> {
 }
 
 /// The result as the model reads it: status, streams, then the output files.
-fn describe(r: &RunResult) -> String {
+pub(crate) fn describe(r: &RunResult) -> String {
     let status = match r.outcome {
         Outcome::Exited => format!("exited with code {}", r.exit_code.unwrap_or(-1)),
         Outcome::TimedOut => "stopped at the time limit".into(),
