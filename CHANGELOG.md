@@ -27,6 +27,12 @@ its Conventional Commits.
   (ADR-0050). The host can name a model for each profile and a light model
   (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
 
+### Skills
+- Skills can be folders, as they are commonly shared: `SKILL.md` with `references/` that Bragnan
+  reads when the steps need them and `scripts/` it runs in the code sandbox, asking you before
+  every run. Import and export them as a `.zip`; a single `SKILL.md` still works. Imported skills
+  wait for your review, which shows every file (ADR-0053).
+
 ### Code sandbox
 - gVisor is required: the sandbox controller does not start without it unless
   `BRAGNAN_SANDBOX_RUNTIME=runc` says to use standard containers (ADR-0044). **If you run the

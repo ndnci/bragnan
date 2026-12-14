@@ -90,6 +90,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Interfaces", link: "/apps/interfaces" },
         { text: "ABI", link: "/apps/abi" },
         { text: "Registries", link: "/apps/registry" },
+        { text: "Skills", link: "/apps/skills" },
       ],
     },
     {

@@ -1,6 +1,6 @@
 # ADR-0019: Skills — reviewed procedures, not code
 
-Status: Accepted · Date: 2026-12-09
+Status: Accepted, amended by [ADR-0053](0053-skill-folders.md) (skill folders) · Date: 2026-12-09
 
 ## Context
 People repeat procedures with their agent ("my Friday review", "how I file a receipt"). Writing

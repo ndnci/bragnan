@@ -102,8 +102,10 @@ it ran; **Make it an app** turns one you want to keep into an app.
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
   and you see them before you install it. The agent can also write apps for you in JavaScript,
   tested in seconds with no build. ([Writing apps](../apps/README.md))
-- **Skills** are reusable instructions.
-  ([ADR-0019](../architecture/adr/0019-skills.md))
+- **Skills** are reusable procedures, written by you, proposed by Bragnan or imported as a
+  `SKILL.md` or a skill folder with references and scripts. Imported skills wait for your review,
+  and a skill's script runs only in the sandbox, after you approve each run.
+  ([Skills](../apps/skills.md))
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
   ([MCP servers](../operations/mcp.md))
 
