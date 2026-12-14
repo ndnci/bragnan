@@ -240,6 +240,12 @@ async fn a_folder_is_fetched_over_ssh_with_a_key_made_for_it_from_the_confirmed_
         "looking at the host key sends nothing"
     );
 
+    // A fingerprint must look like one.
+    for bad in ["MD5:aa:bb", &format!("SHA256:{}", "A".repeat(120))] {
+        let e = remote::fetch(&w.x, &settings, w.me, r.id, bad).await.unwrap_err();
+        assert_eq!(e.fields[0].field, "host_key", "{bad}");
+    }
+
     // Another host key: nothing is sent, not even the key.
     let other = PrivateKey::from(Ed25519Keypair::from_seed(&[9u8; 32]))
         .public_key()

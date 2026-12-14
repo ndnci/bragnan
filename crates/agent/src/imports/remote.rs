@@ -573,7 +573,7 @@ pub async fn fetch(
 ) -> Result<AgentImport, Error> {
     let (remote, sealed) = waiting(&x.db, scope, id).await?;
     let confirmed = confirmed.trim();
-    if !confirmed.starts_with("SHA256:") {
+    if !confirmed.starts_with("SHA256:") || confirmed.len() > 100 {
         return Err(Error::field("host_key", "invalid"));
     }
     let staged =
