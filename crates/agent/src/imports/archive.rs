@@ -135,14 +135,28 @@ fn write_entry(dest: &Path, path: &str, mut from: impl Read, budget: &mut Budget
 /// Unpacks `archive` into `dest` (created, and removed again on error). Returns the files'
 /// paths, relative to `dest`, sorted.
 pub fn unpack(archive: &Path, dest: &Path) -> Result<Vec<String>, Error> {
-    let r = unpack_inner(archive, dest);
+    unpack_with(archive, dest, Links::Refuse)
+}
+
+/// What to do with a link in an archive. An uploaded archive with links is refused; a folder
+/// the instance fetched over SSH (ADR-0057) is a live home directory, where links are common:
+/// they are left out, never followed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Links {
+    Refuse,
+    Skip,
+}
+
+/// Unpacks like [`unpack`], with the given rule for links.
+pub fn unpack_with(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>, Error> {
+    let r = unpack_inner(archive, dest, links);
     if r.is_err() {
         let _ = fs::remove_dir_all(dest);
     }
     r
 }
 
-fn unpack_inner(archive: &Path, dest: &Path) -> Result<Vec<String>, Error> {
+fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>, Error> {
     let size = fs::metadata(archive).map_err(Error::internal)?.len();
     let mut head = [0u8; 512];
     let n = {
@@ -171,6 +185,9 @@ fn unpack_inner(archive: &Path, dest: &Path) -> Result<Vec<String>, Error> {
                 budget.entry()?;
                 let entry = zip.by_index(i).map_err(|_| bad("The archive is damaged."))?;
                 if entry.is_symlink() {
+                    if links == Links::Skip {
+                        continue;
+                    }
                     return Err(bad("The archive holds links, which are not imported."));
                 }
                 let name = entry
@@ -199,6 +216,9 @@ fn unpack_inner(archive: &Path, dest: &Path) -> Result<Vec<String>, Error> {
                 let entry = entry.map_err(|_| bad("The archive is damaged."))?;
                 let kind = entry.header().entry_type();
                 if kind.is_symlink() || kind.is_hard_link() {
+                    if links == Links::Skip {
+                        continue;
+                    }
                     return Err(bad("The archive holds links, which are not imported."));
                 }
                 if !kind.is_file() {
@@ -297,6 +317,24 @@ mod tests {
             assert_eq!(files, vec!["a/SOUL.md", "a/b/c.txt"]);
             assert_eq!(fs::read_to_string(dest.join("a/SOUL.md")).unwrap(), "be kind");
         }
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_folder_fetched_over_ssh_skips_its_links_instead_of_failing() {
+        let dir = tmp("links");
+        let archive = dir.join("x");
+        fs::write(
+            &archive,
+            targz_of(&[(".openclaw/openclaw.json", b"{}")], Some(".openclaw/link")),
+        )
+        .unwrap();
+        let dest = dir.join("out");
+        let files = unpack_with(&archive, &dest, Links::Skip).unwrap();
+        assert_eq!(files, vec![".openclaw/openclaw.json"]);
+        assert!(!dest.join(".openclaw/link").exists());
+        let refused = dir.join("refused");
+        assert!(unpack_with(&archive, &refused, Links::Refuse).is_err());
         fs::remove_dir_all(dir).unwrap();
     }
 
