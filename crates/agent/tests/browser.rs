@@ -60,6 +60,10 @@ async fn origin() -> u16 {
     port
 }
 
+/// The tests of this file run one at a time: the first checks that closing leaves no browser
+/// container behind, which another test's browser would contradict.
+static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 fn ctx(db: &Db, scope: Scope, run_id: Uuid) -> ToolCtx {
     ToolCtx {
         db: db.clone(),
@@ -75,6 +79,7 @@ fn ctx(db: &Db, scope: Scope, run_id: Uuid) -> ToolCtx {
 
 #[tokio::test]
 async fn a_run_browses_through_the_sandbox_and_keeps_files() {
+    let _one = ONE_AT_A_TIME.lock().await;
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
     let port = origin().await;
@@ -412,5 +417,146 @@ async fn a_run_browses_through_the_sandbox_and_keeps_files() {
         "waiting_user"
     );
     drop(tx);
+    let _ = std::fs::remove_dir_all(storage);
+}
+
+const FORM: &str = r#"<!doctype html><html><head><title>Apply</title></head><body>
+<h1>Apply</h1>
+<label>CV <input type="file" onchange="document.querySelector('h1').textContent = 'Got ' + this.files[0].name + ' ' + this.files[0].size + ' ' + this.files[0].type"></label>
+<button onclick="document.getElementById('photo').click()">Add a photo</button>
+<input type="file" id="photo" style="display:none" onchange="document.title = 'Photo ' + this.files[0].name + ' ' + this.files[0].size">
+</body></html>"#;
+
+/// A form page with two file fields, on its own origin.
+async fn form_origin() -> u16 {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        loop {
+            let (mut s, _) = listener.accept().await.unwrap();
+            tokio::spawn(async move {
+                let mut buf = vec![0u8; 8192];
+                let _ = s.read(&mut buf).await;
+                let response = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{FORM}",
+                    FORM.len()
+                );
+                let _ = s.write_all(response.as_bytes()).await;
+            });
+        }
+    });
+    port
+}
+
+#[tokio::test]
+async fn a_file_from_files_goes_into_a_file_field() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let port = form_origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let (client, _, _docker) = bragnan_sandbox::testing::controller_with(
+        128,
+        Some(Egress {
+            rules: Arc::new(rules),
+            container: None,
+            subnets: Default::default(),
+        }),
+        true,
+    )
+    .await;
+    let storage = std::env::temp_dir().join(format!("bragnan-upload-{}", Uuid::now_v7()));
+    let stores = Stores::new(env(), storage.clone());
+    let limits = Limits {
+        default_quota: None,
+        scanning: false,
+    };
+    let client = client.with_internet(true).with_browser(true);
+    let registry = Registry::builtin().with_browser(Some(BrowserAccess {
+        client,
+        stores: stores.clone(),
+        limits,
+    }));
+    // A CV, and a scan large enough to travel in three parts.
+    let store = |name: &'static str, bytes: Vec<u8>| {
+        let (db, stores) = (db.clone(), stores.clone());
+        async move {
+            let staged = bragnan_storage::stage::stage_bytes(&stores.staging_dir(), &bytes)
+                .await
+                .unwrap();
+            let up = bragnan_files::Upload {
+                name: name.into(),
+                ..Default::default()
+            };
+            let f = bragnan_files::store_upload(&db, &stores, ada, &up, &staged, limits)
+                .await
+                .unwrap();
+            staged.discard().await;
+            f
+        }
+    };
+    let cv = store("CV Ada.pdf", b"%PDF-1.4 Ada Lovelace".to_vec()).await;
+    let scan = store("Scan.png", vec![9u8; 5 * 1024 * 1024 + 3]).await;
+
+    let run = run_job(&db, ada, "Apply").await.run_id;
+    let call = |name: &'static str, args: Value| {
+        let tool = registry.get(name).unwrap().clone();
+        let c = ctx(&db, ada, run);
+        async move { tool.call(c, args).await }
+    };
+    call(
+        browser::OPEN,
+        json!({ "url": format!("http://localhost:{port}/") }),
+    )
+    .await
+    .unwrap();
+    let up = |id: Uuid, target: Value| {
+        let mut args = json!({ "action": "upload", "file_id": id.to_string() });
+        for (k, v) in target.as_object().unwrap() {
+            args[k] = v.clone();
+        }
+        call(browser::ACT, args)
+    };
+    // Two file fields: the target is needed.
+    match up(cv.id, json!({})).await {
+        Err(bragnan_agent::tools::ToolError::Invalid(m)) => assert!(m.contains("2 file fields"), "{m}"),
+        other => panic!("ambiguous: {other:?}"),
+    }
+    // Through its label, which opens the file chooser; the page gets the name, size and type.
+    let done = up(cv.id, json!({ "text": "CV", "exact": true })).await.unwrap();
+    assert!(
+        done.content.contains("Put “CV Ada.pdf” (21 B) into a file field"),
+        "{}",
+        done.content
+    );
+    assert_eq!(done.summary, "Uploaded a file from Files on localhost.");
+    assert_eq!(done.subject.as_ref().unwrap().id, cv.id.to_string());
+    let text = call(browser::READ, json!({ "mode": "text" })).await.unwrap();
+    assert!(
+        text.content.contains("Got CV Ada.pdf 21 application/pdf"),
+        "{}",
+        text.content
+    );
+    // Through a styled button that clicks a hidden field, in parts.
+    let done = up(scan.id, json!({ "role": "button", "name": "Add a photo" }))
+        .await
+        .unwrap();
+    assert!(
+        done.content.contains("“Photo Scan.png 5242883”"),
+        "{}",
+        done.content
+    );
+    // The approval names the file and the page's site.
+    let note = registry
+        .get(browser::ACT)
+        .unwrap()
+        .approval_note(
+            &ctx(&db, ada, run),
+            &json!({ "action": "upload", "file_id": cv.id.to_string() }),
+        )
+        .await
+        .unwrap();
+    assert_eq!(note, "File “CV Ada.pdf” (21 B) into the page open on localhost");
+    call(browser::CLOSE, json!({})).await.unwrap();
     let _ = std::fs::remove_dir_all(storage);
 }

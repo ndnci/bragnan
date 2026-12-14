@@ -99,7 +99,9 @@ only that vault.
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container
 with no network. It can also read web pages with a browser that only goes out through the egress
-proxy. You can watch the browser live and take it over. Activity shows the code of each program
+proxy. You can watch the browser live and take it over. It can fill in forms for you, and attach
+a file from your Files (a CV, a scan) after you approve that file for that site, each time
+([ADR-0052](../architecture/adr/0052-browser-file-upload.md)). Activity shows the code of each program
 it ran; **Make it an app** turns one you want to keep into an app.
 ([Code sandbox and browser](../operations/sandbox.md))
 

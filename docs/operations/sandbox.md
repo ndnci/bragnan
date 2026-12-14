@@ -185,6 +185,12 @@ Then turn **Browser** on in **Administration → Instance → Code sandbox**.
 - Opening a page and clicking or typing ask for your approval, like other tools that send data
   out, unless you allowed them in Settings → Permissions. Reading the page, screenshots and
   downloads do not.
+- **Files for forms** (ADR-0052): the assistant can put a file of your Files into a file field of
+  the page (a CV for a job application, a scan for a form). It finds the file by name or uses one
+  you attached, and asks you **every time**, naming the file and the site, even if you allowed
+  browser actions; the answer cannot be remembered. Files of at most 10 MB; trashed and
+  quarantined files are refused. The file goes to the page from memory and is not written in the
+  browser's container.
 - Nothing persists between requests: no cookies, no signed-in sessions. The assistant does not
   type passwords; sites that need a sign-in, a CAPTCHA or block automated browsers are left to
   you.
