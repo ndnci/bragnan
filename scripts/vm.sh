@@ -256,6 +256,11 @@ cmd_dev() {
     step "Preparing the checkout in the VM (its own .env and secrets)"
     guest "scripts/setup.sh"
     guest "sed -i -e 's|^BRAGNAN_PUBLIC_URL=.*|BRAGNAN_PUBLIC_URL=http://localhost:$DEV_PORT|' .env"
+  else
+    # node_modules/ is not copied: the VM keeps its own, and a workspace package or dependency
+    # added since it was prepared is missing from it until pnpm installs again.
+    step "Installing the JS dependencies in the VM"
+    guest "pnpm install --frozen-lockfile"
   fi
   step "Development in the VM: http://localhost:$DEV_PORT (real models allowed); Ctrl-C stops"
   c_info "your edits here are copied into the VM every 2 seconds"
@@ -316,6 +321,11 @@ cmd_status() {
   echo "Size:     $VM_CPU processors, $VM_MEM GiB of memory, $VM_DSK GiB disk (this computer: $HOST_CPUS, $((HOST_MEM_MIB / 1024)) GiB, $(free_disk_gib) GiB free)"
   echo "Ports:    make dev-vm on http://localhost:$DEV_PORT, make try on http://localhost:$TRY_PORT"
 }
+
+# Run from a shell in the VM (make vm-shell), this would try to start a VM inside the VM.
+if [ -f /etc/bragnan/dev-vm ]; then
+  die "this is already the dev VM (make vm-shell): type exit to return to your computer, and run this command there"
+fi
 
 case "${1:-}" in
   try) cmd_try ;;
