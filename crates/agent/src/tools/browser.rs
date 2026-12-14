@@ -30,7 +30,9 @@ use bragnan_sandbox::session::SessionRequest;
 use bragnan_vault::broker::{self, Resolved};
 use bragnan_vault::created;
 use bragnan_vault::totp::Totp;
+use futures_util::StreamExt;
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 use zeroize::Zeroizing;
 
 use crate::browser_recording as recording;
@@ -49,6 +51,11 @@ pub const HANDOVER: &str = "browser_handover";
 
 /// Longest wait for one answer from the driver.
 const WAIT: Duration = Duration::from_secs(60);
+/// Largest file put into a page (ADR-0052); the driver checks it too.
+pub const MAX_UPLOAD: i64 = 10 * 1024 * 1024;
+/// A file travels to the driver in parts of this size: base64 in a JSON line, under the 4 MB a
+/// message may carry.
+const UPLOAD_PART: usize = 2 * 1024 * 1024;
 
 /// What the browser tools need: the controller (with browser sessions) and Files.
 #[derive(Clone)]
@@ -152,8 +159,8 @@ impl Shared {
         Ok((value, host))
     }
 
-    /// The saved login behind a handle, when it is for the site of the page open now.
-    async fn login(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Resolved, String), ToolError> {
+    /// The site of the page open now, when it has one.
+    async fn current_site(&self, ctx: &ToolCtx) -> Result<Option<String>, ToolError> {
         let tabs = self.call(ctx, "tabs", json!({})).await?;
         let current = tabs["current"].as_u64();
         let url = tabs["tabs"]
@@ -163,7 +170,15 @@ impl Shared {
             .find(|t| t["index"].as_u64() == current)
             .and_then(|t| t["url"].as_str())
             .unwrap_or_default();
-        let host = site(url).ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
+        Ok(site(url))
+    }
+
+    /// The saved login behind a handle, when it is for the site of the page open now.
+    async fn login(&self, ctx: &ToolCtx, secret: &Value) -> Result<(Resolved, String), ToolError> {
+        let host = self
+            .current_site(ctx)
+            .await?
+            .ok_or_else(|| ToolError::Invalid("Open the sign-in page first.".into()))?;
         let handle = secret["handle"].as_str().unwrap_or_default();
         let env = &ctx.envelope;
         let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
@@ -195,6 +210,104 @@ impl Shared {
             summary: format!("Saved a two-step key for {host} in the vault."),
             subject: self.record(ctx).await,
         })
+    }
+
+    /// A file of the person's Files, read under their identity (row-level security): another
+    /// person's file does not exist here. Trashed, quarantined and too large files are refused.
+    async fn file(&self, ctx: &ToolCtx, id: uuid::Uuid) -> Result<bragnan_files::Download, ToolError> {
+        let missing = || ToolError::Invalid("No file with this id in Files: use find_files.".into());
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+        let file = bragnan_files::get(&mut tx, id).await.map_err(|e| match e.kind {
+            ErrorKind::NotFound => missing(),
+            _ => failed(e),
+        })?;
+        if file.deleted_at.is_some() {
+            return Err(missing());
+        }
+        let d = bragnan_files::download(&mut tx, id, None)
+            .await
+            .map_err(|e| match e.kind {
+                ErrorKind::NotFound => missing(),
+                ErrorKind::Forbidden => ToolError::Invalid(e.message),
+                _ => failed(e),
+            })?;
+        tx.commit().await.map_err(|e| failed(bragnan_db::db_err(e)))?;
+        if d.size > MAX_UPLOAD {
+            return Err(ToolError::Invalid(format!(
+                "“{}” is {}: the browser puts files of at most 10 MB into a page. Ask the person to do \
+                 this step (browser_handover).",
+                d.name,
+                size_text(d.size)
+            )));
+        }
+        Ok(d)
+    }
+
+    /// Puts a file of Files into a file field of the page open now (ADR-0052): sent to the
+    /// driver in parts, then set on the field, on the site the page is on now only.
+    async fn upload(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
+        let (id, target) = upload_request(args)?;
+        let d = self.file(ctx, id).await?;
+        let host = self
+            .current_site(ctx)
+            .await?
+            .ok_or_else(|| ToolError::Invalid("Open the page with the file field first.".into()))?;
+        let bytes = self.bytes(ctx, &d).await?;
+        let digest = hex(&Sha256::digest(&bytes));
+        for part in upload_parts(&bytes) {
+            self.call(ctx, "upload_part", part).await?;
+        }
+        drop(bytes);
+        let mut params = json!({
+            "name": d.name, "mime": d.mime, "size": d.size, "sha256": digest, "host": host,
+        });
+        if let Some(t) = target {
+            params["target"] = t;
+        }
+        let r = self.call(ctx, "upload", params).await?;
+        self.visited(ctx, r["url"].as_str(), false).await;
+        let said = format!("Put “{}” ({}) into a file field", d.name, size_text(d.size));
+        Ok(ToolOutput {
+            content: format!(
+                "{said}. Now on {}. Read the page to check the site took it.",
+                place(&r)
+            ),
+            summary: format!("Uploaded a file from Files on {host}."),
+            subject: Subject::new("file", id.to_string()),
+        })
+    }
+
+    /// The bytes of a file, checked against its recorded size.
+    async fn bytes(&self, ctx: &ToolCtx, d: &bragnan_files::Download) -> Result<Vec<u8>, ToolError> {
+        let unreadable = || ToolError::Failed("The file could not be read from Files.".into());
+        let mut stream = bragnan_files::open(&self.access.stores, ctx.db.system(), d)
+            .await
+            .map_err(|_| unreadable())?;
+        let mut out = Vec::with_capacity(usize::try_from(d.size).unwrap_or(0));
+        while let Some(chunk) = stream.next().await {
+            out.extend_from_slice(&chunk.map_err(|_| unreadable())?);
+            if out.len() as i64 > d.size {
+                return Err(unreadable());
+            }
+        }
+        if out.len() as i64 != d.size {
+            return Err(unreadable());
+        }
+        Ok(out)
+    }
+
+    /// What the person approves for an upload: the file, its size and the site of the page.
+    async fn upload_note(&self, ctx: &ToolCtx, args: &Value) -> Option<String> {
+        let (id, _) = upload_request(args).ok()?;
+        let file = match self.file(ctx, id).await {
+            Ok(d) => format!("File “{}” ({})", d.name, size_text(d.size)),
+            Err(_) => "A file that is not in Files".to_owned(),
+        };
+        let page = match self.current_site(ctx).await {
+            Ok(Some(h)) => format!("into the page open on {h}"),
+            _ => "into a page (none is open now)".to_owned(),
+        };
+        Some(format!("{file} {page}"))
     }
 
     /// Remembers the site the page is on, and with `opened` that the request opened it.
@@ -389,6 +502,18 @@ fn place(r: &Value) -> String {
     }
 }
 
+fn size_text(n: i64) -> String {
+    match n {
+        n if n < 1024 => format!("{n} B"),
+        n if n < 1024 * 1024 => format!("{} KB", n / 1024),
+        n => format!("{:.1} MB", n as f64 / (1024.0 * 1024.0)),
+    }
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
 pub fn all(access: BrowserAccess) -> Vec<Arc<dyn Tool>> {
     let shared = Arc::new(Shared { access });
     [
@@ -503,11 +628,14 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          that site only and you never see it. During a sign-up, when the site shows a two-step key \
          (\"[two-step key]\" in the page, or a QR code to scan), `save_two_factor` with the \
          `secret` handle of the new login saves it to the vault. Never type card numbers or other \
-         secrets: ask the person to do that part. Read the page again to see the result.",
+         secrets: ask the person to do that part. To attach a file of the person's Files to a form \
+         (a CV, a scan), `upload` with its `file_id` (from find_files or an attached file) and the \
+         upload button or file field as target (none when the page has one file field); the person \
+         approves each file sent, at most 10 MB. Read the page again to see the result.",
         json!({
             "type": "object",
             "properties": {
-                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back", "save_two_factor"] },
+                "action": { "type": "string", "enum": ["click", "type", "select", "press", "back", "save_two_factor", "upload"] },
                 "role": { "type": "string", "pattern": "^[a-z]{2,20}$" },
                 "name": { "type": "string", "minLength": 1, "maxLength": 500 },
                 "text": { "type": "string", "minLength": 1, "maxLength": 500 },
@@ -516,6 +644,7 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "value": { "type": "string", "maxLength": 10000 },
                 "submit": { "type": "boolean" },
                 "key": { "type": "string", "maxLength": 40 },
+                "file_id": { "type": "string", "maxLength": 40 },
                 "secret": {
                     "type": "object",
                     "properties": {
@@ -631,6 +760,9 @@ pub fn fill_value(item: &Resolved, field: &str) -> Result<Zeroizing<String>, Too
 
 fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
+    if args.get("file_id").is_some() {
+        return Err(ToolError::Invalid("file_id is only for upload.".into()));
+    }
     let mut target = serde_json::Map::new();
     for k in ["role", "name", "text", "exact", "nth"] {
         if let Some(v) = args.get(k) {
@@ -698,6 +830,59 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     }
 }
 
+/// The file and the field of an upload (ADR-0052): `file_id`, and a target as for other actions
+/// or none when the page has a single file field.
+fn upload_request(args: &Value) -> Result<(uuid::Uuid, Option<Value>), ToolError> {
+    if args.get("value").is_some() || args.get("secret").is_some() {
+        return Err(ToolError::Invalid(
+            "An upload takes a file_id from Files, not a value or a secret.".into(),
+        ));
+    }
+    let id = args["file_id"]
+        .as_str()
+        .and_then(|s| uuid::Uuid::parse_str(s).ok())
+        .ok_or_else(|| {
+            ToolError::Invalid(
+                "upload needs the file_id of a file in Files (from find_files, or an attached file).".into(),
+            )
+        })?;
+    let mut target = serde_json::Map::new();
+    for k in ["role", "name", "text", "exact", "nth"] {
+        if let Some(v) = args.get(k) {
+            target.insert(k.into(), v.clone());
+        }
+    }
+    if target.is_empty() {
+        return Ok((id, None));
+    }
+    if !target.contains_key("role") && !target.contains_key("text") {
+        return Err(ToolError::Invalid(
+            "Name the upload button or file field by role (with a name) or by text, or give no target \
+             when the page has one file field."
+                .into(),
+        ));
+    }
+    Ok((id, Some(Value::Object(target))))
+}
+
+/// The driver messages that carry a file, in order.
+fn upload_parts(bytes: &[u8]) -> impl Iterator<Item = Value> + '_ {
+    bytes
+        .chunks(UPLOAD_PART)
+        .enumerate()
+        .map(|(seq, part)| json!({ "seq": seq, "data": STANDARD.encode(part) }))
+}
+
+/// The risk of a `browser_act` call: an upload sends a file of the person's out, and is asked
+/// every time (ADR-0052).
+fn act_risk(args: &Value) -> Risk {
+    if args["action"].as_str() == Some("upload") {
+        Risk::Critical
+    } else {
+        ACT_DEF.risk
+    }
+}
+
 impl Tool for BrowserTool {
     fn def(&self) -> &ToolDef {
         match self.kind {
@@ -718,6 +903,24 @@ impl Tool for BrowserTool {
             self.kind,
             Kind::Open | Kind::Read | Kind::Act | Kind::Tabs | Kind::Downloads
         )
+    }
+
+    fn risk_for(&self, args: &Value) -> Risk {
+        match self.kind {
+            Kind::Act => act_risk(args),
+            _ => self.def().risk,
+        }
+    }
+
+    fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            match self.kind {
+                Kind::Act if args["action"].as_str() == Some("upload") => {
+                    self.shared.upload_note(ctx, args).await
+                }
+                _ => None,
+            }
+        })
     }
 
     /// Opening a site the request already opened, or acting on a page of one, stays there.
@@ -799,6 +1002,9 @@ impl Tool for BrowserTool {
                             ));
                         };
                         return s.save_two_factor(&ctx, secret).await;
+                    }
+                    if args["action"].as_str() == Some("upload") {
+                        return s.upload(&ctx, &args).await;
                     }
                     let (method, params, said) = match args.get("secret") {
                         None => act(&args)?,
@@ -991,6 +1197,57 @@ mod tests {
         assert!(act(&json!({ "action": "click" })).is_err());
         assert!(act(&json!({ "action": "type", "role": "textbox" })).is_err());
         assert!(act(&json!({ "action": "drag" })).is_err());
+    }
+
+    #[test]
+    fn an_upload_names_a_file_and_optionally_its_field() {
+        let id = uuid::Uuid::now_v7();
+        let (file, target) =
+            upload_request(&json!({ "action": "upload", "file_id": id.to_string() })).unwrap();
+        assert_eq!((file, target), (id, None));
+        let (_, target) = upload_request(&json!({
+            "action": "upload", "file_id": id.to_string(), "role": "button", "name": "Upload your CV", "nth": 0
+        }))
+        .unwrap();
+        assert_eq!(
+            target,
+            Some(json!({ "role": "button", "name": "Upload your CV", "nth": 0 }))
+        );
+        for bad in [
+            json!({ "action": "upload" }),
+            json!({ "action": "upload", "file_id": "my-cv" }),
+            json!({ "action": "upload", "file_id": id.to_string(), "value": "C:/cv.pdf" }),
+            json!({ "action": "upload", "file_id": id.to_string(), "secret": { "handle": "vh_x" } }),
+            json!({ "action": "upload", "file_id": id.to_string(), "name": "Upload" }),
+        ] {
+            assert!(upload_request(&bad).is_err(), "{bad}");
+        }
+        // Other actions take no file.
+        assert!(act(&json!({ "action": "click", "text": "Next", "file_id": id.to_string() })).is_err());
+    }
+
+    #[test]
+    fn a_file_travels_in_parts_that_fit_a_driver_message() {
+        let bytes = vec![7u8; UPLOAD_PART * 2 + 10];
+        let parts: Vec<Value> = upload_parts(&bytes).collect();
+        assert_eq!(parts.len(), 3);
+        assert_eq!(parts[0]["seq"], 0);
+        assert_eq!(parts[2]["seq"], 2);
+        let total: usize = parts
+            .iter()
+            .map(|p| STANDARD.decode(p["data"].as_str().unwrap()).unwrap().len())
+            .sum();
+        assert_eq!(total, bytes.len());
+        // A part, as JSON, stays under the 4 MB a message may carry.
+        assert!(parts[0].to_string().len() < bragnan_sandbox::session::MAX_LINE - 1024);
+        assert_eq!(upload_parts(b"x").count(), 1);
+    }
+
+    #[test]
+    fn uploads_are_critical_and_other_actions_keep_the_tool_risk() {
+        assert_eq!(act_risk(&json!({ "action": "upload" })), Risk::Critical);
+        assert_eq!(act_risk(&json!({ "action": "click" })), Risk::Sensitive);
+        assert_eq!(act_risk(&json!({ "action": "type" })), Risk::Sensitive);
     }
 
     #[test]

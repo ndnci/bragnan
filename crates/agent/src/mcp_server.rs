@@ -86,10 +86,11 @@ pub async fn call(
 ) -> Result<CallResult, Error> {
     let unknown = || Error::new(ErrorKind::NotFound, format!("Unknown tool: {name}"));
     let tool = registry.get(name).cloned().ok_or_else(unknown)?;
-    let def = tool.def().clone();
-    if !exposable(&def, access) {
+    if !exposable(tool.def(), access) {
         return Err(unknown());
     }
+    // The policy decides on this call's risk: an upload asks, which cannot be done from here.
+    let def = crate::tools::for_call(tool.as_ref(), &args);
     if let Err(m) = crate::tools::validate(&def, &args) {
         return Ok(CallResult::refused(m));
     }

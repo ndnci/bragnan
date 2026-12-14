@@ -49,7 +49,7 @@ your approval. You decide per tool what is allowed, what asks first and what is 
 
 - **Not tied to a hosted service.** You run it on your own server: there is no Bragnan account to
   create, and no data sent to anyone you did not configure. If you would rather not run a server,
-  [Bragnan Cloud](https://bragnan.com) is an optional managed hosting of this same open-source
+  [Bragnan Cloud](https://www.bragnan.com) is an optional managed hosting of this same open-source
   software; nothing here depends on it.
 - **Not tied to a model vendor.** Prices are what you enter, so costs are never invented.
 - **Not a promise of compliance.** It gives you the controls (retention, export, deletion, audit);
