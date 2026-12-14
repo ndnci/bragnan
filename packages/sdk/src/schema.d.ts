@@ -3776,7 +3776,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Imports a `SKILL.md` file. It waits for the person's review before the agent may use it. */
+        /**
+         * Imports a skill: a `SKILL.md` file, or a zip folder with `references/` and `scripts/`
+         *     (ADR-0053). It waits for the person's review before the agent may use it.
+         */
         post: operations["importSkill"];
         delete?: never;
         options?: never;
@@ -3808,6 +3811,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["exportSkill"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A skill's files with their content, for the person's review (ADR-0053). */
+        get: operations["listSkillFiles"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7750,6 +7770,8 @@ export interface components {
         };
         Skill: {
             description: string;
+            /** @description The skill's files (ADR-0053): `references/…` and `scripts/…`, without their content. */
+            files: components["schemas"]["SkillFileEntry"][];
             /** Format: uuid */
             id: string;
             instructions: string;
@@ -7767,6 +7789,19 @@ export interface components {
             updated_at: string;
             /** Format: int32 */
             version: number;
+        };
+        SkillFileDto: {
+            content: string;
+            /** @description `reference` or `script`. */
+            kind: string;
+            path: string;
+        };
+        SkillFileEntry: {
+            /** @description `reference` or `script`. */
+            kind: string;
+            path: string;
+            /** Format: int64 */
+            size: number;
         };
         SkillInput: {
             description: string;
@@ -17600,6 +17635,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
+        /** @description A SKILL.md file, or a zip archive of a skill folder (application/zip) */
         requestBody: {
             content: {
                 "text/markdown": string;
@@ -17719,13 +17755,42 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The skill as a SKILL.md file */
+            /** @description The skill as a SKILL.md file, or a zip folder when it has files */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "text/markdown": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSkillFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillFileDto"][];
                 };
             };
             404: {

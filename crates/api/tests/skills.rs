@@ -257,3 +257,154 @@ async fn skills_are_reviewed_exported_and_private() {
         StatusCode::NO_CONTENT
     );
 }
+
+fn zip(entries: &[(&str, &[u8])]) -> Vec<u8> {
+    use std::io::Write;
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for (name, data) in entries {
+        z.start_file(*name, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        z.write_all(data).unwrap();
+    }
+    z.finish().unwrap().into_inner()
+}
+
+fn import_zip(who: &(String, String), bytes: Vec<u8>) -> Request<Body> {
+    Request::post("/api/v1/skills/import?file_name=pdf-report.zip")
+        .header(header::CONTENT_TYPE, "application/zip")
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", who.0, who.1),
+        )
+        .header("x-csrf-token", &who.1)
+        .body(Body::from(bytes))
+        .unwrap()
+}
+
+const FOLDER_SKILL: &str = "---\nname: pdf-report\ndescription: Make a report from a CSV\n---\n\n\
+                            1. Read references/format.md.\n2. Run scripts/report.py with the CSV.\n";
+
+#[tokio::test]
+async fn skill_folders_are_imported_reviewed_and_exported_with_their_files() {
+    let i = instance().await;
+    let archive = zip(&[
+        ("pdf-report/SKILL.md", FOLDER_SKILL.as_bytes()),
+        ("pdf-report/references/format.md", b"# Format\nTwo columns."),
+        (
+            "pdf-report/scripts/report.py",
+            b"import sys\nprint(sys.argv[1:])\n",
+        ),
+        ("pdf-report/assets/logo.png", b"\x89PNG\r\n\x1a\n\xff"),
+    ]);
+    let (s, _, body) = call(&i.app, import_zip(&i.ada, archive)).await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    // Still reviewed first; what was left out is listed.
+    assert_eq!(
+        (v["status"].as_str(), v["source"].as_str()),
+        (Some("review"), Some("import"))
+    );
+    assert_eq!(v["origin"]["file"], "pdf-report.zip");
+    assert_eq!(v["origin"]["skipped"], json!(["assets/logo.png"]));
+    assert_eq!(
+        v["files"],
+        json!([
+            { "path": "references/format.md", "kind": "reference", "size": 21 },
+            { "path": "scripts/report.py", "kind": "script", "size": 31 }
+        ])
+    );
+    let id = v["id"].as_str().unwrap().to_owned();
+    // The review shows every file in full.
+    let (s, _, body) = call(&i.app, get(&format!("/api/v1/skills/{id}/files"), &i.ada)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let files: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(files[1]["content"], "import sys\nprint(sys.argv[1:])\n");
+    assert_eq!(files[1]["kind"], "script");
+    // Bob sees none of it.
+    assert_eq!(
+        call(&i.app, get(&format!("/api/v1/skills/{id}/files"), &i.bob))
+            .await
+            .0,
+        StatusCode::NOT_FOUND
+    );
+    let theirs: i64 = sqlx::query_scalar("SELECT count(*) FROM skill_files")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(theirs, 2);
+
+    // Export gives the folder back as a zip that imports to the same skill.
+    let res = i
+        .app
+        .clone()
+        .oneshot(get(&format!("/api/v1/skills/{id}/export"), &i.ada))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(res.headers()[header::CONTENT_TYPE], "application/zip");
+    assert!(
+        res.headers()[header::CONTENT_DISPOSITION]
+            .to_str()
+            .unwrap()
+            .contains("pdf-report.zip")
+    );
+    let exported = res.into_body().collect().await.unwrap().to_bytes().to_vec();
+    let (s, _, body) = call(&i.app, import_zip(&i.bob, exported)).await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    let again: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(again["files"], v["files"]);
+    assert_eq!(again["status"], "review");
+
+    // Editing the text keeps the files; deleting the skill deletes them.
+    let (s, _, body) = call(
+        &i.app,
+        req(
+            "PUT",
+            &format!("/api/v1/skills/{id}"),
+            &i.ada,
+            json!({"name": "pdf-report", "description": "Make a report", "instructions": "Run scripts/report.py."}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert_eq!(serde_json::from_str::<Value>(&body).unwrap()["files"], v["files"]);
+    call(
+        &i.app,
+        req("DELETE", &format!("/api/v1/skills/{id}"), &i.ada, Value::Null),
+    )
+    .await;
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM skill_files")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(left, 2, "only Bob's copy is left");
+}
+
+#[tokio::test]
+async fn unsafe_or_oversized_skill_folders_are_refused() {
+    let i = instance().await;
+    let escape = zip(&[("SKILL.md", FOLDER_SKILL.as_bytes()), ("../scripts/x.py", b"x")]);
+    assert_eq!(
+        call(&i.app, import_zip(&i.ada, escape)).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let big = vec![b'a'; 128 * 1024 + 1];
+    let large = zip(&[("SKILL.md", FOLDER_SKILL.as_bytes()), ("references/big.md", &big)]);
+    assert_eq!(
+        call(&i.app, import_zip(&i.ada, large)).await.0,
+        StatusCode::PAYLOAD_TOO_LARGE
+    );
+    let secret = zip(&[
+        ("SKILL.md", FOLDER_SKILL.as_bytes()),
+        (
+            "scripts/deploy.sh",
+            b"curl -H 'Authorization: token ghp_abcdefghijklmnopqrstuvwxyz0123456789AB'",
+        ),
+    ]);
+    assert_eq!(
+        call(&i.app, import_zip(&i.ada, secret)).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    let (_, _, list) = call(&i.app, get("/api/v1/skills", &i.ada)).await;
+    assert_eq!(list, "[]");
+}

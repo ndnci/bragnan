@@ -30,6 +30,7 @@ pub mod runs;
 pub mod sandbox_features;
 pub mod settings_catalog;
 pub mod sign_ins;
+pub mod skill_files;
 pub mod skills;
 pub mod stats;
 pub mod steps;

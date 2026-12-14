@@ -11861,7 +11861,7 @@
         "tags": [
           "skills"
         ],
-        "summary": "Imports a `SKILL.md` file. It waits for the person's review before the agent may use it.",
+        "summary": "Imports a skill: a `SKILL.md` file, or a zip folder with `references/` and `scripts/`\n(ADR-0053). It waits for the person's review before the agent may use it.",
         "operationId": "importSkill",
         "parameters": [
           {
@@ -11878,6 +11878,7 @@
           }
         ],
         "requestBody": {
+          "description": "A SKILL.md file, or a zip archive of a skill folder (application/zip)",
           "content": {
             "text/markdown": {
               "schema": {
@@ -12033,9 +12034,52 @@
         ],
         "responses": {
           "200": {
-            "description": "The skill as a SKILL.md file",
+            "description": "The skill as a SKILL.md file, or a zip folder when it has files",
             "content": {
               "text/markdown": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}/files": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "A skill's files with their content, for the person's review (ADR-0053).",
+        "operationId": "listSkillFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SkillFileDto"
+                  }
+                }
+              }
             }
           },
           "404": {
@@ -24944,11 +24988,19 @@
           "origin",
           "status",
           "version",
+          "files",
           "updated_at"
         ],
         "properties": {
           "description": {
             "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillFileEntry"
+            },
+            "description": "The skill's files (ADR-0053): `references/…` and `scripts/…`, without their content."
           },
           "id": {
             "type": "string",
@@ -24992,6 +25044,47 @@
           "version": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "SkillFileDto": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`reference` or `script`."
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "SkillFileEntry": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "size"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`reference` or `script`."
+          },
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

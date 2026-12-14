@@ -70,6 +70,7 @@ use crate::{error, routes};
         routes::skills::delete,
         routes::skills::import,
         routes::skills::export,
+        routes::skills::files,
         routes::mail::list,
         routes::mail::create,
         routes::mail::update,

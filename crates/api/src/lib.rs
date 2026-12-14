@@ -87,6 +87,7 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/call", post(routes::apps::call))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
+        .route("/skills/{id}/files", get(routes::skills::files))
         .route(
             "/skills/{id}",
             axum::routing::put(routes::skills::update).delete(routes::skills::delete),

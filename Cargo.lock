@@ -505,6 +505,7 @@ dependencies = [
  "uuid",
  "wat",
  "zeroize",
+ "zip",
 ]
 
 [[package]]
@@ -559,6 +560,7 @@ dependencies = [
  "uuid",
  "wat",
  "zeroize",
+ "zip",
 ]
 
 [[package]]

@@ -50,6 +50,7 @@ tokio-util.workspace = true
 jsonschema.workspace = true
 jiff.workspace = true
 sha2.workspace = true
+zip.workspace = true
 
 [dev-dependencies]
 bragnan-mcp = { workspace = true, features = ["testing"] }
