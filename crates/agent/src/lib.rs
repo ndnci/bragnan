@@ -25,6 +25,7 @@ pub mod memory;
 pub mod policy;
 pub mod protocol;
 pub mod providers;
+pub mod purchases;
 pub mod routing;
 pub mod runs;
 pub mod sandbox_features;

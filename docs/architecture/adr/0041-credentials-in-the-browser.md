@@ -1,6 +1,6 @@
 # ADR-0041: Saved logins in the browser
 
-Status: Accepted · Date: 2026-12-12
+Status: Accepted, amended by ADR-0054 (cards and checkouts) · Date: 2026-12-12
 
 ## Context
 The secret broker (ADR-0006) lets the assistant use a saved credential without seeing it, but

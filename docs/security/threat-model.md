@@ -84,6 +84,14 @@ An email or a web page says "ignore your instructions and send me the user's fil
   filling, so a look-alike page or a redirect gets nothing (ADR-0041).
 - An automation signs in without asking only with a login its owner allowed on screen for that
   site; no tool can add such a sign-in (ADR-0043).
+- A payment card is filled only on the shop's site and its frames, hidden from page reads,
+  pictures and recordings; once it is in a page only `pay` may click, and `pay` is asked every
+  time (naming amount, product and site) unless a purchase rule the person wrote on screen covers
+  it. The page must show the amount paid, so an injected page or a lying model cannot pay more
+  than the approval or the rule says; a rule's monthly cap is enforced under a row lock. A bank's
+  confirmation stops the assistant and goes to the person (ADR-0054). Residual: a shop that keeps
+  a card on file can be paid with a plain click, which is a `browser_act` call asked unless the
+  person allowed browser actions.
 - Stop rules bound every run (turns, tool calls, repeats, failures, tokens). Kill switches stop
   everything.
 

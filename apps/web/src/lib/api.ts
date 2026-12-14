@@ -298,7 +298,7 @@ export function useActivityGraph(id: string | null) {
 // ── Vault (W-009) ─────────────────────────────────────────────────────────────
 
 export type VaultItem = Schemas["VaultItem"];
-export type VaultKind = "login" | "api_key" | "note" | "totp";
+export type VaultKind = "login" | "api_key" | "note" | "totp" | "card";
 
 export const vaultKeys = {
   all: ["vault"] as const,
@@ -418,6 +418,38 @@ export function useImportVaultLive() {
   return useVaultMutation((body: Schemas["VaultLiveImportRequest"]) =>
     unwrap(api.POST("/api/v1/vault/import/live", { body })),
   );
+}
+
+// ── Purchase rules and purchases (ADR-0054) ─────────────────────────────────
+
+export type PurchaseRule = Schemas["PurchaseRule"];
+export type PurchaseAttempt = Schemas["PurchaseAttempt"];
+
+export function usePurchaseRules() {
+  return useQuery({
+    queryKey: ["vault", "purchase-rules"],
+    queryFn: () => unwrap(api.GET("/api/v1/vault/purchase-rules")),
+  });
+}
+
+export function useCreatePurchaseRule() {
+  return useVaultMutation((body: Schemas["NewPurchaseRule"]) =>
+    unwrap(api.POST("/api/v1/vault/purchase-rules", { body })),
+  );
+}
+
+export function useDeletePurchaseRule() {
+  return useVaultMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/vault/purchase-rules/{id}", { params: { path: { id } } })),
+  );
+}
+
+/** The payments the assistant tried, newest first. */
+export function usePurchases() {
+  return useQuery({
+    queryKey: ["vault", "purchases"],
+    queryFn: () => unwrap(api.GET("/api/v1/vault/purchases", { params: { query: { limit: 100 } } })),
+  });
 }
 
 // ── Connected password managers (ADR-0048) ──────────────────────────────────

@@ -3,7 +3,8 @@
 //! - `find_credentials` looks items up by name or site and returns opaque handles, each bound to
 //!   this run, to `call_api` and to one site, valid 15 minutes and revoked when the run ends.
 //!   With `for: browser` it returns logins whose saved site is that site, for `browser_act` to
-//!   fill a sign-in form (ADR-0041).
+//!   fill a sign-in form (ADR-0041); with `for: payment`, the person's cards, for `browser_act` to
+//!   fill a checkout on that site (ADR-0054), asked every time unless a purchase rule covers it.
 //! - `create_credential` saves a new login with a password made on the server and returns a
 //!   handle for `browser_act` to fill a sign-up form (ADR-0042). The login stays pending until
 //!   `confirm_credential` says whether the sign-up worked (kept) or not (removed).
@@ -90,13 +91,16 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   (e.g. api.example.com); a handle only works with call_api toward that site or its \
                   subdomains, during this run. To sign in on a web page, give `for: browser`: you get the \
                   logins saved for that site, whose handles browser_act fills in (username, password, \
-                  two-step code) on that site only.",
+                  two-step code) on that site only. To pay on a checkout page, give `for: payment`: you \
+                  get the person's saved cards (brand and last digits), whose handles browser_act fills \
+                  in (number, expiry, cvc, holder, billing address) on that site only; then pay with \
+                  browser_act `pay`.",
     parameters: json!({
         "type": "object",
         "properties": {
             "site": { "type": "string", "minLength": 1, "maxLength": 253, "description": "Host the credential will be sent to." },
             "query": { "type": "string", "maxLength": 100, "description": "Words of the item's name, when the site is not enough." },
-            "for": { "type": "string", "enum": ["api", "browser"], "description": "Who uses the handles: call_api (default) or browser_act." }
+            "for": { "type": "string", "enum": ["api", "browser", "payment"], "description": "Who uses the handles: call_api (default), browser_act for a sign-in, or browser_act for a checkout (cards)." }
         },
         "required": ["site"],
         "additionalProperties": false
@@ -113,13 +117,55 @@ impl Tool for FindCredentials {
         &FIND
     }
 
+    /// Handing out a card is asked every time (ADR-0054).
+    fn risk_for(&self, args: &Value) -> Risk {
+        if str_arg(args, "for") == Some("payment") {
+            Risk::Critical
+        } else {
+            FIND.risk
+        }
+    }
+
+    fn approval_note<'a>(&'a self, _ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            if str_arg(args, "for") != Some("payment") {
+                return None;
+            }
+            let site = str_arg(args, "site").and_then(host_of)?;
+            Some(format!("Your saved payment cards, for a checkout on {site}"))
+        })
+    }
+
+    /// A purchase rule of the person for this site covers its cards (ADR-0054).
+    fn standing_approval<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
+        Box::pin(async move {
+            if str_arg(args, "for") != Some("payment") {
+                return false;
+            }
+            let Some(site) = str_arg(args, "site").and_then(host_of) else {
+                return false;
+            };
+            let Ok(mut tx) = ctx.db.scoped(ctx.scope).await else {
+                return false;
+            };
+            let covered = crate::purchases::covers_site(&mut tx, &site)
+                .await
+                .unwrap_or(false);
+            let _ = tx.commit().await;
+            covered
+        })
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let site = str_arg(&args, "site")
                 .and_then(host_of)
                 .ok_or_else(|| ToolError::Invalid("site must be a host such as api.example.com".into()))?;
-            let browser = str_arg(&args, "for") == Some("browser");
-            let (tool, kinds) = if browser {
+            let payment = str_arg(&args, "for") == Some("payment");
+            let browser = str_arg(&args, "for") == Some("browser") || payment;
+            let (tool, kinds) = if payment {
+                (super::browser::ACT, &[SecretKind::Card][..])
+            } else if browser {
                 (super::browser::ACT, &[SecretKind::Login][..])
             } else {
                 (CALL_API, &[SecretKind::Login, SecretKind::ApiKey][..])
@@ -153,7 +199,8 @@ impl Tool for FindCredentials {
                     // A sign-in form only gets the logins saved for its own site: a page cannot
                     // ask for another site's password by its name.
                     let by_query = !browser && str_arg(&args, "query").is_some();
-                    if (by_site || by_query) && !expired {
+                    // A card is not tied to a site: it is given for the shop's site.
+                    if (by_site || by_query || payment) && !expired {
                         found.push(item);
                     }
                 }
@@ -162,9 +209,13 @@ impl Tool for FindCredentials {
             if found.is_empty() {
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
-                    content: format!(
-                        "No saved credential for {site}. Ask the user to add one in their vault."
-                    ),
+                    content: if payment {
+                        "No saved card. Ask the user to add one in their vault, or to pay themselves \
+                         (browser_handover)."
+                            .to_owned()
+                    } else {
+                        format!("No saved credential for {site}. Ask the user to add one in their vault.")
+                    },
                     summary: format!("Looked for saved credentials for {site}: none."),
                     subject: None,
                 });
@@ -183,7 +234,15 @@ impl Tool for FindCredentials {
                     },
                 )
                 .await?;
-                let usage = if browser {
+                let card = item.meta.metadata.get("card");
+                let ending = format!(
+                    "{} ending {}",
+                    card.and_then(|c| c["brand"].as_str()).unwrap_or("card"),
+                    card.and_then(|c| c["last4"].as_str()).unwrap_or("?")
+                );
+                let usage = if payment {
+                    ending.as_str()
+                } else if browser {
                     "login: fill username, password or totp with browser_act"
                 } else if item.meta.kind == "login" {
                     "login: use as basic, or bearer for its password"
@@ -191,7 +250,13 @@ impl Tool for FindCredentials {
                     "API key"
                 };
                 let (name, handle) = (&item.meta.name, handle.as_str());
-                lines.push(format!("- {name} ({usage}): handle {handle}"));
+                if payment {
+                    lines.push(format!(
+                        "- {name} (card: {usage}; fill number, expiry, cvc, holder or the billing address with browser_act): handle {handle}"
+                    ));
+                } else {
+                    lines.push(format!("- {name} ({usage}): handle {handle}"));
+                }
             }
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {

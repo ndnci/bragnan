@@ -5,6 +5,7 @@ import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowLeft,
   IconArrowsTransferDown,
+  IconReceipt,
   IconPlugConnected,
   IconPlus,
   IconSearch,
@@ -15,9 +16,10 @@ import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
 import { ItemEditor } from "./vault/ItemEditor";
+import { Purchases } from "./vault/Purchases";
 import { Sources } from "./vault/Sources";
 import { Transfer } from "./vault/Transfer";
-import { hostOf, KindIcon, vaultKinds } from "./vault/kinds";
+import { cardLabel, hostOf, KindIcon, vaultKinds } from "./vault/kinds";
 
 type Mode =
   | { view: "none" }
@@ -25,9 +27,11 @@ type Mode =
   | { view: "new" }
   | { view: "edit"; id: string }
   | { view: "transfer" }
-  | { view: "sources" };
+  | { view: "sources" }
+  | { view: "purchases" };
 
-/** Vault (W-009): logins, API keys, secure notes and one-time codes, encrypted at rest. */
+/** Vault (W-009): logins, API keys, secure notes, one-time codes and payment cards, encrypted at
+ * rest; purchase rules and the record of purchases (ADR-0054). */
 export default function VaultPanel() {
   const t = useTranslations("vault");
   const narrow = useMediaQuery("(max-width: 720px)");
@@ -72,6 +76,17 @@ export default function VaultPanel() {
                   onClick={() => setMode({ view: "transfer" })}
                 >
                   <IconArrowsTransferDown size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+              <Tooltip label={t("purchases.open")}>
+                <ActionIcon
+                  size="md"
+                  variant="default"
+                  aria-label={t("purchases.open")}
+                  aria-pressed={mode.view === "purchases"}
+                  onClick={() => setMode({ view: "purchases" })}
+                >
+                  <IconReceipt size={16} aria-hidden="true" />
                 </ActionIcon>
               </Tooltip>
               <Tooltip label={t("sources.open")}>
@@ -146,6 +161,7 @@ export default function VaultPanel() {
             )}
             {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
             {mode.view === "sources" && <Sources />}
+            {mode.view === "purchases" && <Purchases />}
             {mode.view === "edit" && (
               <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
             )}
@@ -178,7 +194,9 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-sm text-ink">{item.name}</span>
         <span className="truncate text-xs text-muted">
-          {hostOf(item.url) ?? t(`kinds.${item.managed ? "managed" : item.kind}`)}
+          {hostOf(item.url) ??
+            cardLabel(item.card, t(`brands.${item.card?.brand ?? "card"}`)) ??
+            t(`kinds.${item.managed ? "managed" : item.kind}`)}
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">

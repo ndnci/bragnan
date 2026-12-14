@@ -14196,6 +14196,141 @@
         }
       }
     },
+    "/api/v1/vault/purchase-rules": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listPurchaseRules",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseRule"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "createPurchaseRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPurchaseRule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseRule"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/purchase-rules/{id}": {
+      "delete": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "deletePurchaseRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vault/purchases": {
+      "get": {
+        "tags": [
+          "vault"
+        ],
+        "operationId": "listPurchases",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most 500 (default 100).",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseAttempt"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/sources": {
       "get": {
         "tags": [
@@ -22024,6 +22159,51 @@
           }
         }
       },
+      "NewPurchaseRule": {
+        "type": "object",
+        "description": "A purchase rule: payments the assistant may make without asking.",
+        "required": [
+          "merchant",
+          "max_amount",
+          "currency"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code, such as EUR."
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "After this time the rule covers nothing."
+          },
+          "max_amount": {
+            "type": "string",
+            "description": "The largest payment, a decimal number such as 30 or 24.90."
+          },
+          "merchant": {
+            "type": "string",
+            "description": "The shop's site (a host or an address); its subdomains are included."
+          },
+          "monthly_cap": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the rule may pay in a calendar month (UTC), at least the largest payment."
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Words the checkout page or its address must show; any product when absent."
+          }
+        }
+      },
       "NewS3Backend": {
         "type": "object",
         "required": [
@@ -23149,6 +23329,134 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "PurchaseAttempt": {
+        "type": "object",
+        "description": "One purchase attempt as the person sees it.",
+        "required": [
+          "id",
+          "merchant",
+          "product",
+          "amount",
+          "currency",
+          "by_rule",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "A decimal number."
+          },
+          "approval": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The person's answer when they were asked: `pending`, `approved`, `denied` or `expired`."
+          },
+          "by_rule": {
+            "type": "boolean",
+            "description": "A rule covered it (it may have been removed since)."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rule_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "`asked`, `approved`, `submitted`, `bank_confirmation` or `failed`."
+          }
+        }
+      },
+      "PurchaseRule": {
+        "type": "object",
+        "description": "A rule as listed, its amounts as decimal numbers.",
+        "required": [
+          "id",
+          "merchant",
+          "max_amount",
+          "currency",
+          "spent_this_month",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "max_amount": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string",
+            "description": "The site (and its subdomains)."
+          },
+          "monthly_cap": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Words the page or its address must show."
+          },
+          "spent_this_month": {
+            "type": "string",
+            "description": "Covered by this rule since the start of the month (UTC)."
           }
         }
       },
@@ -26788,6 +27096,23 @@
           }
         }
       },
+      "VaultCardSummary": {
+        "type": "object",
+        "description": "What a card shows in clear.",
+        "required": [
+          "brand",
+          "last4"
+        ],
+        "properties": {
+          "brand": {
+            "type": "string",
+            "description": "`visa`, `mastercard`, `amex`, `discover`, `jcb`, `diners`, `unionpay`, `maestro` or `card`."
+          },
+          "last4": {
+            "type": "string"
+          }
+        }
+      },
       "VaultCode": {
         "type": "object",
         "required": [
@@ -26878,6 +27203,17 @@
           "notes"
         ],
         "properties": {
+          "card": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VaultCardSummary",
+                "description": "A card's brand and last four digits (ADR-0054)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "duplicate_of": {
             "type": [
               "string",
@@ -26907,7 +27243,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Fixes made while reading: `totp_dropped`."
+            "description": "Fixes made while reading: `totp_dropped`, and for cards `expiry_dropped`, `cvc_dropped`,\n`country_dropped`."
           },
           "repeated": {
             "type": "boolean",
@@ -26952,7 +27288,7 @@
           },
           "skipped": {
             "type": "integer",
-            "description": "Entries left out (cards, identities, empty entries…).",
+            "description": "Entries left out (identities, empty entries, cards without a valid number…).",
             "minimum": 0
           },
           "snapshot": {
@@ -27026,6 +27362,17 @@
           "updated_at"
         ],
         "properties": {
+          "card": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VaultCardSummary",
+                "description": "A card's brand and last four digits (ADR-0054); nothing else of it is in clear."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -27050,7 +27397,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`login`, `api_key`, `note`, `totp`, or (managed elsewhere) `provider_key`, `connector_token`."
+            "description": "`login`, `api_key`, `note`, `totp`, `card`, or (managed elsewhere) `provider_key`,\n`connector_token`."
           },
           "last_used_at": {
             "type": [
@@ -27594,7 +27941,7 @@
     },
     {
       "name": "vault",
-      "description": "Encrypted logins, API keys, notes and one-time codes"
+      "description": "Encrypted logins, API keys, notes, one-time codes and payment cards; purchase rules and the record of purchases"
     },
     {
       "name": "auth",

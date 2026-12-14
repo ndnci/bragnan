@@ -255,6 +255,12 @@ pub fn router(state: AppState) -> Router {
         .route("/vault/import/live/preview", post(routes::vault::live_preview))
         .route("/vault/export", post(routes::vault::export))
         .route(
+            "/vault/purchase-rules",
+            get(routes::purchases::list).post(routes::purchases::create),
+        )
+        .route("/vault/purchase-rules/{id}", delete(routes::purchases::delete))
+        .route("/vault/purchases", get(routes::purchases::attempts))
+        .route(
             "/vault/sources",
             get(routes::vault_sources::list).post(routes::vault_sources::connect),
         )

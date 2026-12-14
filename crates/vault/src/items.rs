@@ -1,11 +1,12 @@
-//! Vault items as people manage them (V-002): logins, API keys, secure notes and TOTP keys.
+//! Vault items as people manage them (V-002): logins, API keys, secure notes, TOTP keys and
+//! payment cards (ADR-0054).
 //!
 //! Provider keys and connector tokens live in the same store but are managed by their own
 //! screens; here they are listed for transparency and never revealed or edited.
 //!
 //! Field names are fixed per kind so the interface, the import formats and the agent broker agree
-//! on them. All values are strings and live encrypted; only the site URL and a "has a one-time
-//! code" flag are kept in clear (metadata).
+//! on them. All values are strings and live encrypted; only the site URL, a "has a one-time
+//! code" flag and a card's brand and last four digits are kept in clear (metadata).
 
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -21,7 +22,7 @@ use crate::totp::Totp;
 pub fn user_managed(kind: SecretKind) -> bool {
     matches!(
         kind,
-        SecretKind::Login | SecretKind::ApiKey | SecretKind::Note | SecretKind::Totp
+        SecretKind::Login | SecretKind::ApiKey | SecretKind::Note | SecretKind::Totp | SecretKind::Card
     )
 }
 
@@ -38,6 +39,7 @@ fn allowed(kind: SecretKind) -> (&'static [&'static str], &'static [&'static str
         SecretKind::ApiKey => (&["key", "notes"], &["key"]),
         SecretKind::Note => (&["text"], &["text"]),
         SecretKind::Totp => (&["secret", "notes"], &["secret"]),
+        SecretKind::Card => (crate::cards::FIELDS, &["number"]),
         SecretKind::ProviderKey | SecretKind::ConnectorToken => (&[], &[]),
     }
 }
@@ -70,6 +72,9 @@ pub fn check_fields(kind: SecretKind, fields: &Value) -> Result<Map<String, Valu
     }
     if !required.iter().any(|k| out.contains_key(*k)) {
         return Err(Error::field(&format!("fields.{}", required[0]), "required"));
+    }
+    if kind == SecretKind::Card {
+        crate::cards::normalize(&mut out).map_err(|(field, code)| Error::field(field, code))?;
     }
     Ok(out)
 }
@@ -109,6 +114,27 @@ pub fn metadata(url: Option<&str>, has_totp: bool) -> Result<Value, Error> {
         m.insert("two_factor".into(), Value::Bool(true));
     }
     Ok(Value::Object(m))
+}
+
+/// Clear metadata of an item from its checked fields: [`metadata`], plus a card's brand and last
+/// four digits (ADR-0054).
+pub fn metadata_of(kind: SecretKind, url: Option<&str>, fields: &Map<String, Value>) -> Result<Value, Error> {
+    let key = match kind {
+        SecretKind::Login => "totp",
+        SecretKind::Totp => "secret",
+        _ => "",
+    };
+    let has_totp = fields
+        .get(key)
+        .and_then(Value::as_str)
+        .is_some_and(|s| !s.trim().is_empty());
+    let mut m = metadata(url, has_totp)?;
+    if kind == SecretKind::Card
+        && let (Some(card), Value::Object(map)) = (crate::cards::summary(fields), &mut m)
+    {
+        map.insert("card".into(), card);
+    }
+    Ok(m)
 }
 
 /// A vault item as listed: its metadata and how it is shared.
@@ -261,6 +287,28 @@ mod tests {
                 "{kind:?} {bad} → {e:?}"
             );
         }
+    }
+
+    #[test]
+    fn cards_are_checked_and_show_their_brand_and_last_digits_only() {
+        let f = check_fields(
+            SecretKind::Card,
+            &json!({"number": "4111 1111 1111 1111", "expiry": "12/29", "cvc": "123", "holder": "Ada"}),
+        )
+        .unwrap();
+        assert_eq!(f["number"], "4111111111111111");
+        assert_eq!(f["expiry"], "12/2029");
+        let m = metadata_of(SecretKind::Card, None, &f).unwrap();
+        assert_eq!(m, json!({"card": {"brand": "visa", "last4": "1111"}}));
+        for (bad, field) in [
+            (json!({"cvc": "123"}), "fields.number"),
+            (json!({"number": "4111111111111112"}), "fields.number"),
+            (json!({"number": "4111111111111111", "pin": "1"}), "fields.pin"),
+        ] {
+            let e = check_fields(SecretKind::Card, &bad).unwrap_err();
+            assert!(e.fields.iter().any(|f| f.field == field), "{bad} → {e:?}");
+        }
+        assert!(user_managed(SecretKind::Card));
     }
 
     #[test]
