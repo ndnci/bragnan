@@ -1,3 +1,6 @@
 #!/bin/sh
 # Enabled by `git config core.hooksPath .githooks` (run by the package manager's prepare script).
-exec sh "$(git rev-parse --show-toplevel)/.github/scripts/check-commit-message.sh" "$1"
+# An AI tool's Co-authored-by trailer becomes Assisted-by, then the message is checked.
+root=$(git rev-parse --show-toplevel)
+sh "$root/.github/scripts/ai-trailers.sh" "$1" || exit 1
+exec sh "$root/.github/scripts/check-commit-message.sh" "$1"

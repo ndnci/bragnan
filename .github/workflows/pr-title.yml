@@ -1,7 +1,9 @@
 # The pull request title becomes the commit message on main (squash merge), so it follows the
 # same rules as every commit: Conventional Commits, in English. The rules live in
-# .github/scripts/check-commit-message.sh, which the local commit-msg hook runs too. The
-# description carries no tool attribution either (AGENTS.md, working rule 3).
+# .github/scripts/check-commit-message.sh, which the local commit-msg hook runs too. AI assistance
+# is disclosed, not credited as a co-author (AGENTS.md, working rule 3): the description fills its
+# "AI assistance" section, and the commits use Assisted-by trailers, because a squash merge copies
+# their Co-authored-by trailers into the commit on main and GitHub lists those as contributors.
 name: PR title
 
 on:
@@ -10,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   title:
@@ -33,11 +36,34 @@ jobs:
           if [ "$AUTHOR" != "dependabot[bot]" ]; then
             printf '%s\n' "$TITLE" | sh .github/scripts/spellcheck.sh -
           fi
-      - name: No tool attribution in the description
+      - name: The scripts of these checks pass their tests
+        run: sh .github/scripts/test-commit-scripts.sh
+      - name: AI assistance disclosed in the description
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          if printf '%s\n' "$BODY" | grep -Eiq '^[[:space:]]*co-authored-by:|^[^[:alnum:]]*generated with \[?(claude|codex)'; then
-            echo "The description has a Co-authored-by or a \"Generated with\" line; remove it (AGENTS.md, working rule 3)." >&2
-            exit 1
+          printf '%s\n' "$BODY" > "$RUNNER_TEMP/body"
+          sh .github/scripts/check-ai-disclosure.sh "$RUNNER_TEMP/body"
+      # The commit-msg hook turns these trailers into Assisted-by, but not in commits made with
+      # --no-verify, on github.com or in a clone without the hook.
+      - name: No AI tool as a co-author of the commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMITS_URL: ${{ github.event.pull_request.commits_url }}
+        run: |
+          gh api --paginate "$COMMITS_URL" \
+            --jq '.[] | select(.author.login != "dependabot[bot]") | "\(.sha[0:7]) \(.commit.message | @base64)"' \
+            > "$RUNNER_TEMP/commits"
+          status=0
+          while read -r sha message; do
+            printf '%s' "$message" | base64 -d > "$RUNNER_TEMP/message"
+            if ! found=$(sh .github/scripts/ai-trailers.sh --check "$RUNNER_TEMP/message"); then
+              printf '%s: %s\n' "$sha" "$found" >&2
+              status=1
+            fi
+          done < "$RUNNER_TEMP/commits"
+          if [ "$status" != 0 ]; then
+            echo "Write these as Assisted-by trailers (AGENTS.md, working rule 3): run pnpm install once, which enables the commit-msg hook that rewrites them, then reword the commits (git rebase -i)." >&2
           fi
+          exit "$status"

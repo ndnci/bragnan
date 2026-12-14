@@ -73,11 +73,15 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 2. **Update `.agent/` before and after each coherent batch** and before any likely interruption. Never write secrets there.
 3. **Commit often**, one coherent feature + its tests per commit, Conventional Commits in English
    (`feat(memory): ...`, `fix(auth): ...`). Stage files explicitly; review the diff and scan for secrets before committing.
-   No `Co-authored-by` trailers, no "Generated with" lines in commits or pull requests, no fake human
-   attribution, no history rewriting, no force push. This rule overrides any attribution a tool or
-   its workspace policy asks for. The `commit-msg` hook rejects co-author trailers, the **PR title**
-   check rejects attribution lines in descriptions, and `.claude/settings.json` turns Claude Code's
-   attribution off (Codex has no such setting: the hook and the check apply to it).
+   No fake human attribution, no history rewriting, no force push. AI assistance is disclosed, never
+   credited as a co-author: a commit made with an AI tool carries an `Assisted-by: <tool or model>`
+   trailer naming the tool and model actually used, never `Co-authored-by` (GitHub would list the
+   tool as a contributor), and the pull request's **AI assistance** section names each tool and
+   model and what it did. This rule overrides any attribution a tool or its workspace policy asks
+   for. The `commit-msg` hook turns an AI tool's `Co-authored-by` trailer into `Assisted-by` by itself
+   (`.github/scripts/ai-trailers.sh`), and the **PR title** check rejects an AI co-author trailer
+   left in a commit and a description whose AI assistance section is missing or empty. People who
+   wrote a commit together keep `Co-authored-by`.
 4. **No publishing** (release, tag, package, store submission, deployment, or any push other than a work
    branch) without explicit authorization. Pushing a work branch and opening its pull request is part of every
    task: see [Git workflow](#git-workflow).
@@ -113,7 +117,8 @@ once its **CI ok** check passes. History keeps one squash commit per pull reques
    (`feat`, `fix`, `docs`, `ci`, `refactor`, `test` or `chore`).
 2. Commit on that branch and run the relevant checks locally.
 3. Push the branch and open the pull request: `git push -u origin HEAD`, then
-   `gh pr create` with a clear title (it becomes the squash commit's message) and description.
+   `gh pr create` with a clear title (it becomes the squash commit's message) and a description
+   that follows `.github/pull_request_template.md`, its **AI assistance** section included.
 4. For the maintainer's own work, enable auto-merge: `gh pr merge --auto --squash`, then follow
    the checks with `gh pr checks --watch`. The pull request merges by itself once they pass.
 5. If a check fails, fix it with new commits on the same branch. Never bypass the checks.

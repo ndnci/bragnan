@@ -325,6 +325,7 @@ thiserror
 timedatectl
 tini
 tmpfs
+tolower
 toolu
 totp
 TQOJQ
