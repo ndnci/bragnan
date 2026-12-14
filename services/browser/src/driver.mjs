@@ -17,6 +17,7 @@ import {
   bounded,
   checkInput,
   checkKey,
+  checkUpload,
   checkTarget,
   checkPreview,
   checkUrl,
@@ -29,6 +30,7 @@ import {
   redact,
   refusal,
   twoFactorKeys,
+  UploadParts,
 } from "./rules.mjs";
 import { decodeQr, isKeyCode } from "./qr.mjs";
 
@@ -63,6 +65,8 @@ const tabs = [];
 let current = null;
 /** @type {Download[]} */
 const downloads = [];
+/** The file being sent for an upload (ADR-0052), part by part, in memory only. */
+const uploadParts = new UploadParts();
 
 /** @param {Page} page */
 function track(page) {
@@ -331,6 +335,46 @@ const methods = {
     }
     if (normalized.size > 1) throw refusal("Several keys are on the page.", "ambiguous");
     return { ...(await where(p)), key: [...normalized.values()][0] };
+  },
+  // A file of the person's Files for a file field (ADR-0052): its parts first, then the upload,
+  // only on the site it was approved for. The bytes stay in memory; the page gets the file under
+  // its name in Files.
+  async upload_part(params) {
+    uploadParts.add(params.seq, params.data);
+    return {};
+  },
+  async upload(params) {
+    const u = checkUpload(params);
+    const file = uploadParts.take(u);
+    const p = await page();
+    if (hostOf(p.url()) !== u.host) {
+      throw refusal("The page is on another site now: no file was sent.", "wrong_site");
+    }
+    const payload = { name: u.name, mimeType: u.mime, buffer: file };
+    if (u.target === null) {
+      const inputs = p.locator("input[type=file]");
+      const count = await inputs.count();
+      if (count === 0) throw refusal("The page has no file field: name the upload button.", "not_found");
+      if (count > 1) throw refusal(`${count} file fields: name the one to use.`, "ambiguous");
+      await inputs.setInputFiles(payload);
+    } else {
+      const el = await one(p, /** @type {Record<string, unknown>} */ (u.target));
+      const isFileInput = await el.evaluate((e) => e instanceof HTMLInputElement && e.type === "file");
+      if (isFileInput) {
+        await el.setInputFiles(payload);
+      } else {
+        // A styled button, a label or a drop zone: it opens the file chooser, which gets the file.
+        const [chooser] = await Promise.all([
+          p.waitForEvent("filechooser", { timeout: 5_000 }),
+          el.click(),
+        ]).catch(() => {
+          throw refusal("This element does not open a file chooser: name the file field.", "not_found");
+        });
+        await chooser.setFiles(payload);
+      }
+    }
+    await settle(p);
+    return { ...(await where(p)), name: u.name, size: u.size };
   },
   async select(params) {
     const p = await page();

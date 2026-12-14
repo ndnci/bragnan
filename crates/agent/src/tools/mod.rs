@@ -17,6 +17,7 @@ pub mod browser;
 pub mod builtin;
 pub mod code;
 pub mod credentials;
+pub mod files;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
@@ -186,6 +187,27 @@ pub trait Tool: Send + Sync {
     fn stays_on_site<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, bool> {
         Box::pin(async { false })
     }
+
+    /// The risk of this call, when its arguments make it riskier than the tool's own (sending a
+    /// file out of Files, ADR-0052). Never lower than [`ToolDef::risk`]: see [`for_call`].
+    /// Default: the tool's risk.
+    fn risk_for(&self, _args: &Value) -> Risk {
+        self.def().risk
+    }
+
+    /// What the person should know to answer an approval for this call, read at the moment it is
+    /// asked (the file and the site of an upload). Default: nothing beyond the arguments.
+    fn approval_note<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+}
+
+/// The definition the policy decides on for one call: the tool's, with the risk the arguments
+/// raise it to (never lowered).
+pub fn for_call(tool: &dyn Tool, args: &Value) -> ToolDef {
+    let mut def = tool.def().clone();
+    def.risk = def.risk.max(tool.risk_for(args));
+    def
 }
 
 /// Validates `args` against the tool's schema; the error lists what is wrong, for the model.
@@ -351,6 +373,7 @@ impl Registry {
             .chain(tasks::all())
             .chain(automations::all())
             .chain(credentials::all())
+            .chain(files::all())
             .chain(skills::all())
             .chain(settings::all())
         {
@@ -424,6 +447,7 @@ mod tests {
                 + tasks::all().len()
                 + automations::all().len()
                 + credentials::all().len()
+                + files::all().len()
                 + skills::all().len()
                 + settings::all().len()
         );

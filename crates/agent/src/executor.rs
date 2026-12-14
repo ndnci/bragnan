@@ -1721,7 +1721,8 @@ impl AgentLoop<'_> {
                 )
                 .await;
         };
-        let def = tool.def().clone();
+        // The policy decides on this call's risk: an upload asks every time (ADR-0052).
+        let def = crate::tools::for_call(tool.as_ref(), &args);
         let ctx = ToolCtx {
             db: self.db.clone(),
             scope: self.scope,
@@ -1803,8 +1804,17 @@ impl AgentLoop<'_> {
                 match existing.as_ref().map(|a| a.status.as_str()) {
                     None => {
                         let reason = outside.then_some(approvals::OUTSIDE_CONTENT);
+                        let note = tool.approval_note(&ctx, &args).await;
                         approvals::request(
-                            &mut tx, self.scope, run.id, step.id, &def, call_id, &args, reason,
+                            &mut tx,
+                            self.scope,
+                            run.id,
+                            step.id,
+                            &def,
+                            call_id,
+                            &args,
+                            reason,
+                            note.as_deref(),
                         )
                         .await
                         .map_err(retry)?;
