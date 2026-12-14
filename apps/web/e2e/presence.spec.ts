@@ -2502,6 +2502,7 @@ test("settings: sections, theme and language", async () => {
     "Storage",
     "Email",
     "Other apps (MCP)",
+    "Import",
   ]);
   await page.keyboard.press("Escape");
   await openAccount("Your account");
