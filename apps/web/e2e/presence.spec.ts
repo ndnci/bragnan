@@ -1947,7 +1947,7 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
   await dialog.getByRole("button", { name: "Save" }).click();
   expect((await saved).ok()).toBe(true);
   const download = page.waitForEvent("download");
-  await dialog.getByRole("link", { name: "Export SKILL.md" }).click();
+  await dialog.getByRole("link", { name: "Export", exact: true }).click();
   const file = await readFile((await (await download).path())!, "utf8");
   expect(file).toContain("name: weekly-review");
   expect(file).toContain("2. Ask what to carry over.");
