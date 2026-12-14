@@ -112,8 +112,10 @@ export function Header() {
                 </Menu.Item>
               )}
               <Menu.Divider />
+              {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
               <Menu.Item
                 color="red"
+                data-tour="skip"
                 leftSection={<IconLogout size={16} aria-hidden="true" />}
                 onClick={() => logout.mutate()}
               >

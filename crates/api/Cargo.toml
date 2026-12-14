@@ -68,3 +68,4 @@ wat.workspace = true
 http-body-util = "0.1"
 aws-lc-rs.workspace = true
 ciborium.workspace = true
+zip.workspace = true

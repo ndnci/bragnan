@@ -251,6 +251,67 @@ async fn app(db: &bragnan_db::Db) -> Router {
     router(AppState::new(cfg, db.clone(), envelope))
 }
 
+/// ADR-0055: the control plane may hand the customer their instance's import page, never carry
+/// an archive. The link Bragnan makes from its public URL fits the contract, every platform the
+/// contract names is one Bragnan reads, and the web app has the page.
+#[test]
+fn an_import_link_is_the_instances_own_page_and_carries_no_content() {
+    let doc = read(&contracts().join("data-plane.openapi.json"));
+    let op = &doc["paths"]["/instances/{instance_id}/imports"]["post"];
+    assert_eq!(op["operationId"], "createImportLink");
+    let bodies: Vec<&String> = op["requestBody"]["content"].as_object().unwrap().keys().collect();
+    assert_eq!(
+        bodies,
+        ["application/json"],
+        "no archive is uploaded through the contract"
+    );
+    let schema = read(&contracts().join("data-plane.schema.json"));
+    let fields: Vec<&String> = schema["$defs"]["ImportLinkRequest"]["properties"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .collect();
+    assert_eq!(fields, ["method", "platform"]);
+    assert_eq!(
+        schema["$defs"]["ImportMethod"]["enum"],
+        json!(["archive", "ssh"]),
+        "the person uploads an archive or lets the instance fetch the folder over SSH (ADR-0057)"
+    );
+    for platform in schema["$defs"]["ImportPlatform"]["enum"].as_array().unwrap() {
+        let p = platform.as_str().unwrap();
+        assert!(bragnan_agent::imports::Platform::parse(p).is_some(), "{p}");
+    }
+    for public_url in ["https://ada.bragnan.example", "https://ada.bragnan.example/"] {
+        let link = json!({
+            "instance_id": Uuid::now_v7(),
+            "url": bragnan_agent::imports::link(public_url),
+            "platform": "claude_code",
+        });
+        assert_valid("data-plane", "ImportLink", &link);
+        let ssh = json!({
+            "instance_id": Uuid::now_v7(),
+            "url": bragnan_agent::imports::link(public_url),
+            "platform": "hermes",
+            "ssh_url": bragnan_agent::imports::link_for(public_url, Some("ssh")),
+        });
+        assert_valid("data-plane", "ImportLink", &ssh);
+        assert_eq!(
+            ssh["ssh_url"], "https://ada.bragnan.example/import?method=ssh",
+            "the page opens on the SSH tab"
+        );
+        assert_eq!(
+            bragnan_agent::imports::link_for(public_url, Some("archive")),
+            bragnan_agent::imports::link(public_url)
+        );
+    }
+    assert!(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../apps/web/src/app/import/page.tsx")
+            .exists(),
+        "the web app serves /import"
+    );
+}
+
 #[tokio::test]
 async fn a_directory_entry_is_made_from_the_real_discovery_document_and_checked_against_it() {
     let db = fresh_db().await;

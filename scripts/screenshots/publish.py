@@ -7,6 +7,7 @@ Screens are compared with a tolerance, so anti-aliasing noise is not a change.
 
     publish.py current CAPTURES BRANCH_DIR --sha SHA --tree TREE [--presentation SCRIPT --screen NAME]
     publish.py pr N CAPTURES BRANCH_DIR --repo OWNER/NAME --sha SHA --tree TREE --summary OUT.md [--trusted]
+               [--changed-files FILES.txt]
     publish.py remove N BRANCH_DIR
 
 Prints `changed=true|false` for GitHub Actions outputs. Captures are untrusted
@@ -32,6 +33,10 @@ MAX_PIXELS = 40_000_000
 DEMO_DATA = "demo-data.json"
 MAX_DEMO_BYTES = 8 * 1024 * 1024
 START, END = "<!-- screenshots:start -->", "<!-- screenshots:end -->"
+# Files whose change can show on a screen: the web app's code and styles, and the English texts.
+INTERFACE = re.compile(r"^(apps/web/src/.+(?<!\.test)\.(tsx|ts|css)|packages/i18n/messages/en\.json)$")
+# Above this many rows, new screens are folded so that the description stays readable.
+FOLD_NEW = 6
 
 
 def captures(folder: Path) -> dict:
@@ -162,24 +167,63 @@ def publish_pr(args) -> bool:
         url = f"{base}/{kind}/{name}?v={stamp}"
         return f'<a href="{url}"><img src="{url}" width="260"></a>'
 
+    views = sorted({screen(name) for name in new})
+    unchanged = sorted({screen(n) for n in new} - {screen(n) for n in rows + added})
     lines = [START, "### Screenshots", ""]
-    if not rows and not added and not removed:
-        lines.append(f"No visual change at `{stamp}`.")
-    else:
-        lines.append(
-            f"Captured at `{stamp}` by the Screenshots workflow, compared with `main`. "
-            "Red marks the pixels that changed."
-        )
-        lines += ["", "| Screen | Before | After | Difference |", "| --- | --- | --- | --- |"]
+    lines.append(
+        f"{len(views)} screens captured at `{stamp}` in light and dark by the Screenshots workflow, "
+        f"compared with `main`: {count(rows, 'changed')}, {count(added, 'new')}, {count(removed, 'removed')}."
+    )
+    if rows:
+        lines += ["", "Red marks the pixels that changed.", ""]
+        lines += ["| Screen | Before | After | Difference |", "| --- | --- | --- | --- |"]
         for name in rows:
             lines.append(f"| `{name[:-4]}` | {img('before', name)} | {img('after', name)} | {img('diff', name)} |")
-        for name in added:
-            lines.append(f"| `{name[:-4]}` (new) | — | {img('after', name)} | — |")
-        if removed:
-            lines += ["", "Removed: " + ", ".join(f"`{n[:-4]}`" for n in removed)]
+    if added:
+        table = ["| New screen | Light | Dark |", "| --- | --- | --- |"]
+        for view in sorted({screen(n) for n in added}):
+            table.append(f"| `{view}` | {img('after', view + '-light.png')} | {img('after', view + '-dark.png')} |")
+        if len({screen(n) for n in added}) > FOLD_NEW:
+            lines += ["", f"<details><summary>New screens ({len({screen(n) for n in added})})</summary>", ""]
+            lines += table + ["", "</details>"]
+        else:
+            lines += [""] + table
+    if removed:
+        lines += ["", "Removed: " + ", ".join(f"`{n[:-4]}`" for n in removed)]
+    interface = [f for f in changed_files(args.changed_files) if INTERFACE.match(f)]
+    if interface and not rows and not added:
+        shown = interface[:20] + ([f"… and {len(interface) - 20} more"] if len(interface) > 20 else [])
+        lines += [
+            "",
+            f"**Not shown:** this pull request changes {len(interface)} interface "
+            f"file{'s' if len(interface) != 1 else ''} but no captured screen differs. "
+            "The capture (`apps/web/screenshots/`) does not reach what changed: "
+            "add the step that opens it.",
+            "",
+        ]
+        lines += [f"- `{f}`" for f in shown]
+    if unchanged:
+        lines += ["", f"<details><summary>Unchanged screens ({len(unchanged)})</summary>", ""]
+        lines += [", ".join(f"`{v}`" for v in unchanged), "", "</details>"]
     lines.append(END)
     Path(args.summary).write_text("\n".join(lines) + "\n")
     return True
+
+
+def screen(name: str) -> str:
+    """`presence-dark.png` -> `presence`: one screen, captured in both themes."""
+    return re.sub(r"-(light|dark)\.png$", "", name)
+
+
+def count(names, label: str) -> str:
+    return f"{len({screen(n) for n in names})} {label}"
+
+
+def changed_files(path):
+    """The files the pull request changes, one per line, or none when the list was not given."""
+    if not path or not Path(path).is_file():
+        return []
+    return [line.strip() for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def remove_pr(args) -> bool:
@@ -209,6 +253,7 @@ def main():
     pr.add_argument("--tree", required=True)
     pr.add_argument("--summary", required=True)
     pr.add_argument("--trusted", action="store_true", help="captured from a branch of this repository, not a fork")
+    pr.add_argument("--changed-files", help="the files the pull request changes, one per line")
     remove = sub.add_parser("remove")
     remove.add_argument("number")
     remove.add_argument("branch_dir")

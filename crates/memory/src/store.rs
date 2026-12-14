@@ -272,8 +272,10 @@ async fn get_owned(tx: &mut Tx, id: Uuid) -> Result<MemoryItem, Error> {
 
 pub async fn remember(tx: &mut Tx, scope: Scope, m: NewMemory) -> Result<Remembered, Error> {
     let (content, key) = validate(&m)?;
-    // The user acting directly (typing it, importing their own export) is never blocked.
-    let explicit_user = matches!(m.author.as_str(), "user" | "import");
+    // The user acting directly (typing it, importing their own export) is never blocked. What a
+    // run learned from an import (ADR-0056) is the agent's reading, not the person's act: private
+    // mode and forgotten items apply to it like to anything else the agent learns.
+    let explicit_user = m.author == "user" || (m.author == "import" && m.run_id.is_none());
     if !explicit_user && private_mode(tx).await? {
         return Ok(Remembered::Private);
     }

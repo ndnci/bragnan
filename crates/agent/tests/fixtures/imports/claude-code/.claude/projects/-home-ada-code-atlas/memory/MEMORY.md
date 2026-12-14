@@ -1,0 +1,2 @@
+- [Ada's role](user_role.md) — backend developer on Atlas
+- [Tests first](feedback_tests.md) — write the failing test before the fix

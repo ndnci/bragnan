@@ -1,0 +1,6 @@
+{
+  "instance_id": "01937a3e-0000-7000-8000-000000000001",
+  "url": "https://ada.bragnan.example/import",
+  "platform": "hermes",
+  "ssh_url": "https://ada.bragnan.example/import?method=ssh"
+}

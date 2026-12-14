@@ -37,6 +37,30 @@ its Conventional Commits.
   back to you. Every payment it tried is listed with what allowed it. Use a virtual card with a
   spending limit (ADR-0054).
 
+### Imports
+- **Move from another assistant** in **Settings → Import**: upload an archive of OpenClaw,
+  Hermes Agent or Claude Code, or a ChatGPT export. A preview shows where each part goes; then
+  instructions and memory become memories, skills wait for your review, conversations are kept
+  read only, the secrets you tick go to your vault or become model providers, and every other
+  file is copied into Files, except files holding a secret. Subscription sign-ins are never
+  imported (ADR-0055).
+- **Bragnan reads what you imported** to learn from it: you choose the documents and how many
+  conversations, see the estimated tokens and cost, then it reads them in the background with its
+  memory tools only, filing them under your topics and remembering facts, people, links and
+  follow-ups with the import as their source. Pause, resume or stop it; the report lists what it
+  learned. Private mode and spending limits apply (ADR-0056).
+- **Import over SSH**: instead of uploading an archive, let your instance fetch the folder from
+  the server the other assistant runs on. It makes a key for that import only, shows one
+  `authorized_keys` line that can only archive the folder for a day, asks you to confirm the
+  server's fingerprint, then previews the folder as an archive. No password, nothing through the
+  hosting service; the cloud contract's import link can open this tab (ADR-0057).
+
+### Skills
+- Skills can be folders, as they are commonly shared: `SKILL.md` with `references/` that Bragnan
+  reads when the steps need them and `scripts/` it runs in the code sandbox, asking you before
+  every run. Import and export them as a `.zip`; a single `SKILL.md` still works. Imported skills
+  wait for your review, which shows every file (ADR-0053).
+
 ### Code sandbox
 - The browser can attach a file from your Files to a form, such as a CV to a job application:
   the assistant finds it by name (`find_files`) or uses the one you attached, and asks you each

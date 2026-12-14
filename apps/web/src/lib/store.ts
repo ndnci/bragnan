@@ -49,6 +49,9 @@ interface UiState {
   focusAutomation: string | null;
   /** A file to show in the Files panel (from a notification). */
   focusFile: string | null;
+  /** How Settings → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
+  importMethod: "archive" | "ssh";
+  setImportMethod: (method: "archive" | "ssh") => void;
   /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
   focusApp: string | null;
   /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
@@ -109,6 +112,8 @@ export const useUi = create<UiState>((set) => ({
   settingsTab: null,
   focusAutomation: null,
   focusFile: null,
+  importMethod: "archive",
+  setImportMethod: (importMethod) => set({ importMethod }),
   focusApp: null,
   focusSubmission: null,
   focusDraft: null,

@@ -10,6 +10,7 @@ use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::skill_files;
 use crate::skills::{self, Draft};
 
 pub const USE_SKILL: &str = "use_skill";
@@ -25,10 +26,14 @@ static USE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: USE_SKILL,
     title: "Use a skill",
     description: "Reads one of the user's skills (approved procedures, listed by name in your context) \
-                  before following it.",
+                  before following it. A skill may list files: read one of its references with `file` \
+                  (for example references/format.md); run one of its scripts with run_skill_script.",
     parameters: json!({
         "type": "object",
-        "properties": { "name": { "type": "string", "description": "The skill's name, e.g. weekly-review" } },
+        "properties": {
+            "name": { "type": "string", "description": "The skill's name, e.g. weekly-review" },
+            "file": { "type": "string", "maxLength": 100, "description": "A file of the skill to read, e.g. references/format.md" }
+        },
         "required": ["name"],
         "additionalProperties": false
     }),
@@ -49,11 +54,44 @@ impl Tool for UseSkill {
             let name = args["name"].as_str().unwrap_or_default().trim().to_string();
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let found = skills::active_by_name(&mut tx, &name).await?;
-            tx.commit().await.map_err(db_err)?;
             let Some(s) = found else {
                 return Err(ToolError::Invalid(format!(
                     "there is no active skill called {name}; use a name from your context"
                 )));
+            };
+            if let Some(path) = args["file"].as_str() {
+                let file = skill_files::get(&mut tx, s.id, path.trim()).await?;
+                tx.commit().await.map_err(db_err)?;
+                let Some(f) = file else {
+                    return Err(ToolError::Invalid(format!(
+                        "the skill {name} has no file {path}; read the skill to see its files"
+                    )));
+                };
+                let note = if skill_files::kind(&f.path) == "script" {
+                    " (a script: run it with run_skill_script, never by copying it into run_code)"
+                } else {
+                    ""
+                };
+                return Ok(ToolOutput {
+                    content: format!(
+                        "File {} of the skill {} (approved by the user){note}:\n\n{}",
+                        f.path, s.name, f.content
+                    ),
+                    summary: format!("Read {} of the skill {}.", f.path, s.name),
+                    subject: None,
+                });
+            }
+            let files = skill_files::index(&mut tx, s.id).await?;
+            tx.commit().await.map_err(db_err)?;
+            let files = if files.is_empty() {
+                String::new()
+            } else {
+                let list: Vec<String> = files.iter().map(|(p, n)| format!("- {p} ({n} bytes)")).collect();
+                format!(
+                    "\n\nFiles of this skill (read one with use_skill and `file`; run a script with \
+                     run_skill_script, the person approves each run):\n{}",
+                    list.join("\n")
+                )
             };
             let tools = if s.tools.is_empty() {
                 String::new()
@@ -65,7 +103,7 @@ impl Tool for UseSkill {
             };
             Ok(ToolOutput {
                 content: format!(
-                    "Skill {} (approved by the user), version {}: {}{tools}\n\n{}",
+                    "Skill {} (approved by the user), version {}: {}{tools}\n\n{}{files}",
                     s.name, s.version, s.description, s.instructions
                 ),
                 summary: format!("Used the skill {}.", s.name),

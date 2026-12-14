@@ -1,0 +1,1 @@
+{ "jobs": [{ "id": "daily-brief", "schedule": "0 8 * * *", "prompt": "Send my daily brief" }] }

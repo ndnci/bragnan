@@ -91,6 +91,7 @@ export default function FilesPanel() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <SegmentedControl
+            data-views
             size="xs"
             value={view}
             onChange={(v) => setView(v as View)}

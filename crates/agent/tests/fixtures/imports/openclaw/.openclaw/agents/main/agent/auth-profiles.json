@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "profiles": {
+    "anthropic:default": {
+      "type": "api_key",
+      "provider": "anthropic",
+      "key": "fixture-anthropic-value-0003"
+    },
+    "openai-codex:default": {
+      "type": "oauth",
+      "provider": "openai-codex",
+      "access": "fixture-access",
+      "refresh": "fixture-refresh",
+      "expires": 1767225600000
+    }
+  }
+}

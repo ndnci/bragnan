@@ -1,0 +1,5 @@
+{"type":"session","version":3,"id":"b4c1e0f2-7d1a-4c33-9a51-0c6f3f1f2a10","timestamp":"2026-11-01T09:00:00.000Z","cwd":"/home/ada/.openclaw/workspace"}
+{"type":"message","id":"m1","parentId":null,"timestamp":"2026-11-01T09:00:01.000Z","message":{"role":"user","content":[{"type":"text","text":"Can you plan my week? Gym on Tuesday and Thursday."}],"timestamp":1761987601000}}
+{"type":"message","id":"m2","parentId":"m1","timestamp":"2026-11-01T09:00:03.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Here is a plan: Tuesday gym at 7, Thursday gym at 7, reviews on Friday."},{"type":"toolCall","id":"t1","name":"read","arguments":{"path":"MEMORY.md"}}],"timestamp":1761987603000}}
+{"type":"message","id":"m3","parentId":"m2","timestamp":"2026-11-01T09:00:04.000Z","message":{"role":"toolResult","toolCallId":"t1","content":[{"type":"text","text":"(file contents)"}]}}
+{"type":"custom","customType":"model-snapshot","data":{"provider":"openrouter"}}

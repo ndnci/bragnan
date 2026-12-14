@@ -1,0 +1,1 @@
+{ "method": "ssh", "host": "old.example.com", "user": "ada" }

@@ -118,6 +118,11 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   connected password managers, which are also rate limited per person). Public targets require HTTPS.
 - Mail servers (IMAP, SMTP) go through the same checks. A private mail server must be listed by
   `host:port` in `BRAGNAN_MAIL_PRIVATE_HOSTS`; public ones must use TLS or STARTTLS (ADR-0021).
+- Imports over SSH go through the same checks: a private server must be listed by `host:port` in
+  `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS`. The host key fingerprint is confirmed by the person before
+  the import's key is offered; the key is made for one import, sealed, limited on the server to
+  one archiving command for a day, and deleted once the folder is fetched (ADR-0057). Attempts
+  are rate limited per person.
 
 - Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
   production (ADR-0022).

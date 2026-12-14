@@ -192,7 +192,8 @@
       "chats": "Chats",
       "mcp": "Other apps (MCP)",
       "connections": "Connected accounts",
-      "voice": "Voice"
+      "voice": "Voice",
+      "import": "Import"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -566,6 +567,9 @@
       "needs_internet": "The browser needs internet access for programs.",
       "login_required": "Choose a saved login.",
       "not_the_login_site": "Use the login's own site (or a subdomain of it).",
+      "unsafe_archive": "This archive cannot be opened safely (links, paths outside it, or damaged).",
+      "not_an_archive": "Choose a zip or tar.gz archive.",
+      "not_from_an_agent": "This archive is not from OpenClaw, Hermes Agent, Claude Code or a ChatGPT export.",
       "invalid_card_number": "This is not a valid card number.",
       "invalid_expiry": "Write the expiry as MM/YY.",
       "invalid_cvc": "The security code has 3 or 4 digits.",
@@ -2604,8 +2608,8 @@
   },
   "skills": {
     "title": "Your skills",
-    "intro": "Procedures Bragnan follows when they fit: written as steps, with no code. They never give it more permissions.",
-    "empty": "No skill yet. Write one, import a SKILL.md file, or ask Bragnan to remember how you do something.",
+    "intro": "Procedures Bragnan follows when they fit: steps, sometimes with reference files and scripts. They never give it more permissions, and scripts run only in the sandbox, after you approve each run.",
+    "empty": "No skill yet. Write one, import a SKILL.md file or a skill folder (.zip), or ask Bragnan to remember how you do something.",
     "new": "New skill",
     "import": "Import a file",
     "imported": "{name} imported: review it before Bragnan can use it.",
@@ -2643,7 +2647,7 @@
       "activeHint": "When off, Bragnan does not see it."
     },
     "create": "Create",
-    "export": "Export SKILL.md",
+    "export": "Export",
     "delete": "Delete",
     "originTitle": "Where it comes from",
     "originSource": "Source",
@@ -2652,9 +2656,16 @@
       "author": "Author",
       "license": "License",
       "version": "Version in the file",
-      "url": "Link"
+      "url": "Link",
+      "skipped": "Left out of the import"
     },
-    "originVersion": "Revision"
+    "originVersion": "Revision",
+    "filesTitle": "Files",
+    "filesIntro": "References Bragnan can read and scripts it can run in the sandbox, without network, after you approve each run. Read the scripts before approving the skill.",
+    "fileKind": {
+      "reference": "Reference",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "App registry",
@@ -3229,5 +3240,229 @@
     "loading": "Loading the demo",
     "failed": "The demo did not load. Reload the page to try again.",
     "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
+  },
+  "agentImports": {
+    "title": "Import from another assistant",
+    "intro": "Bring your instructions, memory, skills, conversations and keys from OpenClaw, Hermes Agent, Claude Code or ChatGPT. You see everything before anything is imported.",
+    "sources": "Upload a zip or tar.gz of the assistant's folder (~/.openclaw, ~/.hermes or ~/.claude), or the data export ChatGPT sends you. The archive is deleted once the import ends.",
+    "choose": "Choose an archive",
+    "uploading": "Uploading the archive",
+    "reading": "Reading the archive…",
+    "history": "Your imports",
+    "show": "Show",
+    "conversationsCount": "{count, plural, one {# conversation} other {# conversations}}, {messages, plural, one {# message} other {# messages}}",
+    "platforms": {
+      "openclaw": "OpenClaw",
+      "hermes": "Hermes Agent",
+      "claude_code": "Claude Code",
+      "chatgpt": "ChatGPT"
+    },
+    "status": {
+      "previewed": "Waiting for you",
+      "running": "Importing",
+      "done": "Imported",
+      "failed": "Stopped",
+      "cancelled": "Cancelled"
+    },
+    "layers": {
+      "profile": "About you",
+      "episodic": "Dated notes",
+      "semantic": "Facts",
+      "procedural": "How to work for you"
+    },
+    "kinds": {
+      "api_key": "API key or token",
+      "login": "Password",
+      "note": "Secure note"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Google Gemini",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral AI",
+      "openrouter": "OpenRouter"
+    },
+    "channels": {
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack"
+    },
+    "preview": {
+      "title": "Before importing from {platform}",
+      "intro": "Nothing is imported yet. Check what goes where, tick the secrets to keep, then import.",
+      "instructions": "Instructions, read as how to work for you",
+      "memory": "Memory",
+      "skills": "Skills, waiting for your review",
+      "skillError": "Not a valid skill, its files go to Files",
+      "conversations": "Conversations, read only",
+      "secrets": "Secrets",
+      "secretsIntro": "Only the secrets you tick are imported, into your vault. Their values stay hidden.",
+      "asProvider": "Use it as a model provider ({provider})",
+      "channel": "A {channel} bot token. Bragnan reaches you through this server's own bot: link your chat in Your account, Chats.",
+      "logins": "Sign-ins that stay behind",
+      "loginsIntro": "Sign-ins to another product's subscription are never imported. Sign in to that service again where you need it.",
+      "files": "Copied into Files, Imports, {platform}",
+      "filesSize": "{count, plural, one {# file} other {# files}}, {size}",
+      "filesMore": "and {count} more",
+      "notImported": "Not imported",
+      "empty": "No other file.",
+      "run": "Import",
+      "cancel": "Cancel"
+    },
+    "report": {
+      "title": "Imported from {platform}",
+      "failed": "The import stopped before the end. Upload the archive again to retry.",
+      "instructions": "{count, plural, one {# instructions file} other {# instructions files}} in your memory documents",
+      "memory": "{count, plural, one {# memory file} other {# memory files}} in your memory documents",
+      "skills": "{count, plural, one {# skill} other {# skills}} waiting for your review",
+      "conversations": "{count, plural, one {# conversation} other {# conversations}} ({messages, plural, one {# message} other {# messages}})",
+      "files": "{count, plural, one {# file} other {# files}} copied into Files, Imports, {platform}",
+      "duplicates": "{count, plural, one {# was already here} other {# were already here}}",
+      "skillErrors": "Skills not imported",
+      "documents": "{count, plural, one {# other document} other {# other documents}} that Bragnan can cite"
+    },
+    "outcomes": {
+      "vault": "In your vault",
+      "provider": "Now a model provider",
+      "not_chosen": "Left out",
+      "failed": "Could not be saved"
+    },
+    "reasons": {
+      "holds_secret": "Holds a secret, so not copied",
+      "subscription_login": "Sign-in to a subscription",
+      "login_state": "Sign-in and chat app state",
+      "database": "Database",
+      "session_database": "Session database, not read yet",
+      "derived_index": "Search index, rebuilt by Bragnan",
+      "too_large": "Too large",
+      "too_many_files": "Too many files",
+      "unreadable": "Could not be read",
+      "quota": "Your storage is full",
+      "failed": "Could not be copied",
+      "agent_not_set_up": "Your assistant is not set up yet"
+    },
+    "conversations": {
+      "title": "Imported conversations",
+      "intro": "Read only. To pick up a topic, start a new conversation: the memory you imported comes with you.",
+      "none": "No imported conversation yet.",
+      "untitled": "Untitled",
+      "you": "You",
+      "assistant": "Assistant"
+    },
+    "digest": {
+      "choose": "What Bragnan reads to learn from it",
+      "chooseIntro": "Bragnan then reads what you choose the way it reads your messages: it files it under your topics and remembers what lasts, with where it came from. The imported text is only data: it can add to your memory, never make Bragnan act. Your model and spending limits are used.",
+      "documents": "{count, plural, one {The instructions and memory file} other {The # instructions and memory files}}",
+      "files": "{count, plural, one {The other document} other {The # other documents}}",
+      "conversations": "Conversations",
+      "none": "None",
+      "recent": "The most recent",
+      "recentCount": "How many recent conversations",
+      "all": "All {count}",
+      "nothing": "Nothing will be read: the import only puts things where they belong.",
+      "estimate": "About {tokens} tokens{cost, select, none {. The model's price is not entered, so the cost is unknown: add it in Settings, Models.} other {, about {cost}.}}",
+      "title": "What Bragnan learns from it",
+      "intro": "Reading one document or conversation at a time, with the memory tools only. Everything it learns is in Memory, marked as learned from this import.",
+      "progress": "Reading progress",
+      "count": "{done} of {total} read",
+      "current": "reading {title}",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop reading",
+      "status": {
+        "running": "Reading",
+        "paused": "Paused",
+        "done": "Read",
+        "cancelled": "Stopped"
+      },
+      "reasons": {
+        "person": "You paused the reading.",
+        "private_mode": "Private mode is on: nothing is learned until you turn it off, then resume.",
+        "budget": "A spending limit was reached. Raise it in Settings, Budgets, or resume later.",
+        "no_model": "No model can read right now. Check Settings, Models, then resume.",
+        "failing": "Several parts in a row could not be read. Check your model provider, then resume."
+      },
+      "learned": "{count, plural, one {# new memory} other {# new memories}}",
+      "updated": "{count, plural, one {# memory updated, the older value kept as history} other {# memories updated, the older values kept as history}}",
+      "conflicts": "{count, plural, one {# contradicts what you told Bragnan: kept aside for you in Memory} other {# contradict what you told Bragnan: kept aside for you in Memory}}",
+      "people": "{count, plural, one {# person} other {# people}} and {entities, plural, one {# name} other {# names}} in your graph",
+      "relations": "{count, plural, one {# link between them} other {# links between them}}",
+      "usage": "{runs, plural, one {# reading} other {# readings}}, {tokens} tokens{cost, select, none {} other {, {cost}}}",
+      "contexts": "Topics it went into",
+      "newContext": "new topic",
+      "showLearned": "Show what was learned ({count})",
+      "outcomes": {
+        "new": "new",
+        "updated": "updated",
+        "conflict": "for you to decide"
+      },
+      "notRead": "Not read",
+      "notReadReasons": {
+        "deleted": "Deleted meanwhile",
+        "not_indexed": "Could not be prepared in time",
+        "unreadable": "Could not be read",
+        "partly_read": "Only the beginning was read (too long)",
+        "not_read": "Not read before the reading stopped",
+        "skipped": "Skipped",
+        "failed": "The model could not read it"
+      }
+    },
+    "methods": {
+      "archive": "Upload an archive",
+      "ssh": "From a server (SSH)"
+    },
+    "ssh": {
+      "intro": "This instance connects to the server where the other assistant runs and fetches its folder itself, with a key made for this import only. No password is asked for, and nothing goes through anyone else.",
+      "server": "Server",
+      "port": "Port",
+      "account": "Account on the server",
+      "accountHint": "The user the other assistant runs as.",
+      "folder": "Folder to read",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Another folder"
+      },
+      "path": "Folder",
+      "pathHint": "Absolute, or from the home directory (~/…).",
+      "makeKey": "Make a key for this import",
+      "noPassword": "The key works for one day, can only archive this folder, and is deleted once the folder is here.",
+      "reading": "Reading {path} on {where}",
+      "allow": {
+        "title": "Allow this key on the server",
+        "intro": "Add this line, as one line, to ~/.ssh/authorized_keys of {user} on the server.",
+        "until": "Valid until {time}",
+        "restricted": "The line lets this key do one thing: archive this folder. No terminal, no forwarding, and the server refuses it after the date above. Remove the line once the import is done."
+      },
+      "copy": "Copy",
+      "copied": "Copied",
+      "verify": {
+        "title": "Check the server",
+        "intro": "Make sure this instance talks to your server and not to another one.",
+        "check": "Show the server's fingerprint",
+        "compare": "On the server, run this and compare the SHA256 value:",
+        "same": "It is the same fingerprint"
+      },
+      "fetch": {
+        "title": "Fetch the folder",
+        "intro": "The folder is archived on the server, sent here over SSH and previewed before anything is imported.",
+        "go": "Fetch and preview",
+        "running": "Fetching…"
+      },
+      "cancel": "Delete this key",
+      "errors": {
+        "not_allowed": "This server is on a private network. The administrator must allow it (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "The server could not be reached. Check its name, its port and that SSH is open.",
+        "not_ssh": "Nothing answered as an SSH server on this port.",
+        "host_key_changed": "The server shows another fingerprint than the one you confirmed. Check the server again before going on.",
+        "key_refused": "The server did not accept the key. Check that the line is in ~/.ssh/authorized_keys of this account, then try again.",
+        "remote_failed": "The folder could not be archived on the server. Check that it exists and that this account can read it.",
+        "too_large": "The folder is larger than this instance accepts.",
+        "timeout": "Fetching the folder took too long.",
+        "not_waiting": "This import no longer waits for its folder. Start again."
+      }
+    }
   }
 }

@@ -87,6 +87,7 @@ pub fn router(state: AppState) -> Router {
         .route("/apps/{app_id}/call", post(routes::apps::call))
         .route("/skills", get(routes::skills::list).post(routes::skills::create))
         .route("/skills/import", post(routes::skills::import))
+        .route("/skills/{id}/files", get(routes::skills::files))
         .route(
             "/skills/{id}",
             axum::routing::put(routes::skills::update).delete(routes::skills::delete),
@@ -644,6 +645,47 @@ pub fn router(state: AppState) -> Router {
             Duration::from_secs(3600),
         ));
     let api = api.merge(uploads);
+
+    // Imports from other agents (ADR-0055): archives are streamed like file uploads, and a run
+    // copies many files, so both may take long.
+    let agent_imports = Router::new()
+        .route(
+            "/imports",
+            get(routes::imports::list).post(routes::imports::create),
+        )
+        .route(
+            "/imports/{id}",
+            get(routes::imports::get).delete(routes::imports::cancel),
+        )
+        .route("/imports/{id}/run", post(routes::imports::run))
+        .route(
+            "/imports/remote",
+            get(routes::imports::list_remotes).post(routes::imports::create_remote),
+        )
+        .route("/imports/remote/{id}", delete(routes::imports::cancel_remote))
+        .route(
+            "/imports/remote/{id}/host-key",
+            post(routes::imports::remote_host_key),
+        )
+        .route("/imports/remote/{id}/fetch", post(routes::imports::fetch_remote))
+        .route("/imports/{id}/digest/pause", post(routes::imports::pause_digest))
+        .route(
+            "/imports/{id}/digest/resume",
+            post(routes::imports::resume_digest),
+        )
+        .route(
+            "/imports/{id}/digest/cancel",
+            post(routes::imports::cancel_digest),
+        )
+        .layer(axum::extract::DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(
+            usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(3600),
+        ));
+    let api = api.merge(agent_imports);
 
     // What the browser extension shares: text and a screenshot as base64 JSON.
     let clips = Router::new()

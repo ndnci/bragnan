@@ -1762,6 +1762,190 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's imports, newest first (previews older than a day are cancelled). */
+        get: operations["listAgentImports"];
+        put?: never;
+        /**
+         * Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and
+         *     returns its preview. Nothing is imported yet; the archive is unpacked and deleted.
+         */
+        post: operations["createAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's imports over SSH still waiting for their folder (keys expire after a day). */
+        get: operations["listAgentImportRemotes"];
+        put?: never;
+        /**
+         * Starts an import over SSH (ADR-0057): makes a key pair for it alone and returns the line to
+         *     add to `authorized_keys` on the old server. Nothing is contacted yet; no password is asked.
+         */
+        post: operations["createAgentImportRemote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops waiting for the folder and deletes the import's key. */
+        delete: operations["cancelAgentImportRemote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}/fetch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fetches the folder over SSH from the server with the confirmed host key, deletes the import's
+         *     key and returns the preview, as for an uploaded archive.
+         */
+        post: operations["fetchAgentImportRemote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/remote/{id}/host-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connects to the old server and returns its host key fingerprint, for the person to compare
+         *     with the server's own (`ssh-keygen -lf`). Nothing else is sent.
+         */
+        post: operations["getAgentImportHostKey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAgentImport"];
+        put?: never;
+        post?: never;
+        /** Cancels a preview and deletes its files. */
+        delete: operations["cancelAgentImport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/digest/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stops the reading for good; what was learned stays in Memory. */
+        post: operations["cancelAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/digest/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pauses the reading of an import (the part being read is finished first). */
+        post: operations["pauseAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/digest/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resumes a paused reading. */
+        post: operations["resumeAgentImportDigest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Imports a previewed archive, then deletes its files and starts reading what was chosen. */
+        post: operations["runAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -3776,7 +3960,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Imports a `SKILL.md` file. It waits for the person's review before the agent may use it. */
+        /**
+         * Imports a skill: a `SKILL.md` file, or a zip folder with `references/` and `scripts/`
+         *     (ADR-0053). It waits for the person's review before the agent may use it.
+         */
         post: operations["importSkill"];
         delete?: never;
         options?: never;
@@ -3808,6 +3995,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["exportSkill"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A skill's files with their content, for the person's review (ADR-0053). */
+        get: operations["listSkillFiles"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4786,6 +4990,297 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        AgentImport: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description The reading of what was imported (ADR-0056). */
+            digest: components["schemas"]["AgentImportDigest"];
+            file_name?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            platform: components["schemas"]["Platform"];
+            preview: components["schemas"]["AgentImportPreview"];
+            price?: components["schemas"]["AgentImportPrice"] | null;
+            report?: components["schemas"]["AgentImportReport"] | null;
+            /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
+            status: string;
+        };
+        /**
+         * @description A secret the person ticked: into the vault, or into a model provider when it is a key of
+         *     one Bragnan supports.
+         */
+        AgentImportChoice: {
+            as_provider?: boolean;
+            id: string;
+        };
+        /** @description A context the reading filed things in. */
+        AgentImportContext: {
+            /** @description Made for this import. */
+            created: boolean;
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
+        AgentImportConversations: {
+            conversations: number;
+            messages: number;
+            path: string;
+        };
+        /** @description Estimated tokens to read some imported text, by pieces (ADR-0056). */
+        AgentImportCost: {
+            /** Format: int32 */
+            pieces: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+        };
+        /** @description Where the reading stands, shown with the import. */
+        AgentImportDigest: {
+            choice?: components["schemas"]["AgentImportDigestChoice"] | null;
+            /** @description The piece being read now. */
+            current?: string | null;
+            /** Format: int64 */
+            done: number;
+            /** Format: int64 */
+            failed: number;
+            /** @description Why it is paused: `person`, `private_mode`, `budget`, `no_model` or `failing`. */
+            reason?: string | null;
+            report?: components["schemas"]["AgentImportDigestReport"] | null;
+            /** Format: int64 */
+            skipped: number;
+            /** @description `none`, `running`, `paused`, `done` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            total: number;
+        };
+        /** @description What the person chose to have read. */
+        AgentImportDigestChoice: {
+            /**
+             * Format: int32
+             * @description The most recent conversations to read (0: none).
+             */
+            conversations?: number;
+            /** @description The instructions and memory files. */
+            documents?: boolean;
+            /** @description The other documents that became memory documents. */
+            files?: boolean;
+        };
+        /**
+         * @description What reading the import would cost, about (ADR-0056): the instructions and memory files, the
+         *     other documents, and each conversation, newest first.
+         */
+        AgentImportDigestPlan: {
+            /** @description One per conversation, newest first (at most 5,000). */
+            conversations: components["schemas"]["AgentImportCost"][];
+            documents: components["schemas"]["AgentImportCost"];
+            files: components["schemas"]["AgentImportCost"];
+        };
+        /** @description What the reading learned. Counts, and the learned items themselves (the person's own data). */
+        AgentImportDigestReport: {
+            /** Format: int64 */
+            conflicts: number;
+            contexts: components["schemas"]["AgentImportContext"][];
+            /**
+             * Format: int64
+             * @description Unknown when a model has no price.
+             */
+            cost_micros?: number | null;
+            currency?: string | null;
+            /** Format: int64 */
+            entities: number;
+            learned: components["schemas"]["AgentImportLearned"][];
+            /** Format: int64 */
+            memories: number;
+            /** @description Pieces only partly read (too long) or not read, with why. */
+            not_read: components["schemas"]["AgentImportNote"][];
+            /** Format: int64 */
+            people: number;
+            /** Format: int64 */
+            relations: number;
+            /** Format: int64 */
+            runs: number;
+            /** Format: int64 */
+            tokens_in: number;
+            /** Format: int64 */
+            tokens_out: number;
+            /** Format: int64 */
+            updated: number;
+        };
+        AgentImportDoc: {
+            /** @description Its length in characters. */
+            chars: number;
+            instructions: boolean;
+            /** @description What kind of memory it holds, as the other agent filed it. */
+            layer: string;
+            path: string;
+        };
+        AgentImportFile: {
+            /** Format: int64 */
+            bytes: number;
+            path: string;
+        };
+        /**
+         * @description The folder read on the old server.
+         * @enum {string}
+         */
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "path";
+        /** @description The key the server presents, for the person to compare with the old server's. */
+        AgentImportHostKey: {
+            /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
+            algorithm: string;
+            /** @description OpenSSH SHA-256 fingerprint (`SHA256:…`), as `ssh-keygen -lf` prints it. */
+            fingerprint: string;
+        };
+        /** @description One thing the reading learned. */
+        AgentImportLearned: {
+            content: string;
+            /** Format: uuid */
+            id: string;
+            layer: string;
+            /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
+            outcome: string;
+        };
+        /** @description A file (or part of one) that is not imported, and why. */
+        AgentImportNote: {
+            path: string;
+            /**
+             * @description `holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,
+             *     `derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, ….
+             */
+            reason: string;
+        };
+        AgentImportPreview: {
+            conversations: components["schemas"]["AgentImportConversations"][];
+            digest: components["schemas"]["AgentImportDigestPlan"];
+            /** @description Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed). */
+            files: components["schemas"]["AgentImportFile"][];
+            /** Format: int64 */
+            files_bytes: number;
+            files_total: number;
+            instructions: components["schemas"]["AgentImportDoc"][];
+            /** @description Subscription logins and login state: never imported. */
+            logins: components["schemas"]["AgentImportNote"][];
+            memory: components["schemas"]["AgentImportDoc"][];
+            not_imported: components["schemas"]["AgentImportNote"][];
+            platform: components["schemas"]["Platform"];
+            secrets: components["schemas"]["AgentImportSecret"][];
+            skills: components["schemas"]["AgentImportSkill"][];
+        };
+        /** @description The model's price, to turn an estimate into money (none: the price is not known). */
+        AgentImportPrice: {
+            currency: string;
+            /**
+             * Format: int64
+             * @description Millionths of the currency per million tokens.
+             */
+            input_per_mtok: number;
+            model: string;
+            /** Format: int64 */
+            output_per_mtok: number;
+        };
+        /** @description An import over SSH waiting for its folder, or what became of it. */
+        AgentImportRemote: {
+            /** @description The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command. */
+            authorized_key: string;
+            /** @description The only command the key can run. */
+            command: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why the last attempt failed (a code the web app translates). */
+            error?: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            folder: components["schemas"]["AgentImportFolder"];
+            host: string;
+            /** @description The host key fingerprint the person confirmed. */
+            host_key?: string | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The import made from the fetched folder.
+             */
+            import_id?: string | null;
+            /** @description The folder read, as shown to the person (`~/.openclaw`). */
+            path: string;
+            /** Format: int32 */
+            port: number;
+            /** @description The public key to allow on the old server (OpenSSH format). */
+            public_key: string;
+            /** @description `waiting`, `fetched`, `failed`, `cancelled` or `expired`. */
+            status: string;
+            user: string;
+        };
+        /** @description What an import did. Names, paths and counts only. */
+        AgentImportReport: {
+            conversation_duplicates: number;
+            conversations: number;
+            /** @description Other documents copied to Files that also became memory documents. */
+            documents: number;
+            /** @description Documents memory already had (the same content). */
+            documents_known: number;
+            /** @description Why the import stopped, when it failed. */
+            error?: string | null;
+            /** Format: int64 */
+            files_bytes: number;
+            files_copied: number;
+            /**
+             * Format: uuid
+             * @description `Imports/<platform>` in Files.
+             */
+            folder_id?: string | null;
+            /** @description Instructions files that became memory documents. */
+            instructions: number;
+            logins: components["schemas"]["AgentImportNote"][];
+            /** @description Memory files that became memory documents. */
+            memory_documents: number;
+            messages: number;
+            not_imported: components["schemas"]["AgentImportNote"][];
+            secrets: components["schemas"]["AgentImportSecretResult"][];
+            skills: components["schemas"]["AgentImportSkillResult"][];
+        };
+        AgentImportSecret: {
+            /** @description A chat bot token (`telegram`, `discord`, `slack`). */
+            channel?: string | null;
+            id: string;
+            kind: components["schemas"]["SecretKind"];
+            /** @description `••••` and the last four characters. */
+            masked: string;
+            /** @description The setting's name (`OPENROUTER_API_KEY`, `channels.telegram.botToken`). */
+            name: string;
+            /** @description A model provider this key can become. */
+            provider?: string | null;
+            source: string;
+        };
+        AgentImportSecretResult: {
+            /** @description A model provider could not be made from it (it went to the vault instead). */
+            error?: string | null;
+            id: string;
+            /** Format: uuid */
+            item_id?: string | null;
+            name: string;
+            /** @description `vault`, `provider`, `not_chosen` or `failed`. */
+            outcome: string;
+            /** Format: uuid */
+            provider_id?: string | null;
+        };
+        AgentImportSkill: {
+            /** @description Why it cannot be imported as a skill (its files go to Files). */
+            error?: string | null;
+            files: number;
+            name?: string | null;
+            path: string;
+        };
+        AgentImportSkillResult: {
+            error?: string | null;
+            name?: string | null;
+            path: string;
+            /** Format: uuid */
+            skill_id?: string | null;
+        };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
             /** Format: date-time */
@@ -5586,6 +6081,11 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
+            /**
+             * @description The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
+             *     imported conversation is read only.
+             */
+            imported_from?: string | null;
             title?: string | null;
             /** Format: date-time */
             updated_at: string;
@@ -5942,6 +6442,10 @@ export interface components {
         };
         FavoriteRequest: {
             favorite: boolean;
+        };
+        FetchAgentImportRemote: {
+            /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
+            host_key: string;
         };
         FileEntry: {
             can_edit: boolean;
@@ -6788,6 +7292,17 @@ export interface components {
             /** @description The user's and their workspaces' ordered models per profile. */
             routes: components["schemas"]["RouteDto"][];
         };
+        /** @description Where to read from. */
+        NewAgentImportRemote: {
+            folder: components["schemas"]["AgentImportFolder"];
+            host: string;
+            /** @description With `folder: path`: the folder, absolute or from the home directory (`~/…`). */
+            path?: string | null;
+            /** Format: int32 */
+            port?: number;
+            /** @description The account on the old server. */
+            user: string;
+        };
         /** @description A saved login the automation may use without asking, on one site (ADR-0043). */
         NewAutomationSignIn: {
             /**
@@ -7151,6 +7666,8 @@ export interface components {
             /** @description The Expo push token, `ExponentPushToken[…]`. */
             token: string;
         };
+        /** @enum {string} */
+        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt";
         PriceDto: {
             /**
              * Format: int64
@@ -7620,6 +8137,12 @@ export interface components {
             /** Format: uuid */
             provider_id: string;
         };
+        RunAgentImport: {
+            /** @description What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default. */
+            digest?: components["schemas"]["AgentImportDigestChoice"];
+            /** @description The secrets to import, by their id in the preview; the others are left out. */
+            secrets?: components["schemas"]["AgentImportChoice"][];
+        };
         RunDto: {
             cancel_requested: boolean;
             /**
@@ -7793,6 +8316,8 @@ export interface components {
             /** @description Or one of the recovery codes (each works once). */
             recovery_code?: string | null;
         };
+        /** @enum {string} */
+        SecretKind: "api_key" | "login" | "note";
         SessionDto: {
             /** Format: date-time */
             created_at: string;
@@ -7857,6 +8382,8 @@ export interface components {
         };
         Skill: {
             description: string;
+            /** @description The skill's files (ADR-0053): `references/…` and `scripts/…`, without their content. */
+            files: components["schemas"]["SkillFileEntry"][];
             /** Format: uuid */
             id: string;
             instructions: string;
@@ -7874,6 +8401,19 @@ export interface components {
             updated_at: string;
             /** Format: int32 */
             version: number;
+        };
+        SkillFileDto: {
+            content: string;
+            /** @description `reference` or `script`. */
+            kind: string;
+            path: string;
+        };
+        SkillFileEntry: {
+            /** @description `reference` or `script`. */
+            kind: string;
+            path: string;
+            /** Format: int64 */
+            size: number;
         };
         SkillInput: {
             description: string;
@@ -12909,6 +13449,474 @@ export interface operations {
             };
         };
     };
+    listAgentImports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"][];
+                };
+            };
+        };
+    };
+    createAgentImport: {
+        parameters: {
+            query?: {
+                /** @description The archive's file name, kept to name the import. */
+                name?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAgentImportRemotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"][];
+                };
+            };
+        };
+    };
+    createAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportRemote"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    fetchAgentImportRemote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FetchAgentImportRemote"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAgentImportHostKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImportHostKey"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pauseAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resumeAgentImportDigest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    runAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunAgentImport"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listSentInvitations: {
         parameters: {
             query?: never;
@@ -17721,6 +18729,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
+        /** @description A SKILL.md file, or a zip archive of a skill folder (application/zip) */
         requestBody: {
             content: {
                 "text/markdown": string;
@@ -17840,13 +18849,42 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The skill as a SKILL.md file */
+            /** @description The skill as a SKILL.md file, or a zip folder when it has files */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "text/markdown": unknown;
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSkillFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillFileDto"][];
                 };
             };
             404: {

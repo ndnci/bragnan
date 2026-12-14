@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Bragnan data plane agent",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Called by the private control plane on the agent of each data plane host (or region). Every call is idempotent per instance and returns an operation to follow. The agent applies an instance spec with the isolation it asks for and refuses one it cannot honour (for example firecracker without KVM): it never falls back to weaker isolation. No call carries content, secret values or instance keys.",
     "license": {
       "name": "Same as the Bragnan repository"
@@ -606,6 +606,52 @@
                     "detail": {
                       "type": "string"
                     }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instances/{instance_id}/imports": {
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "string", "format": "uuid" }
+        }
+      ],
+      "post": {
+        "operationId": "createImportLink",
+        "summary": "The instance's page for importing from another agent (ADR-0055, ADR-0057)",
+        "description": "Returns a link the control plane may show the customer. The archive goes from the person's browser to the instance after they sign in there, or the instance fetches the folder over SSH itself (with `method: ssh`, `ssh_url` opens that tab); nothing passes through the control plane or the data plane agent.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": { "schema": { "$ref": "./data-plane.schema.json#/$defs/ImportLinkRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": { "schema": { "$ref": "./data-plane.schema.json#/$defs/ImportLink" } }
+            }
+          },
+          "404": {
+            "description": "Error (RFC 9457 problem document).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["title", "status"],
+                  "properties": {
+                    "type": { "type": "string" },
+                    "title": { "type": "string" },
+                    "status": { "type": "integer" },
+                    "detail": { "type": "string" }
                   }
                 }
               }

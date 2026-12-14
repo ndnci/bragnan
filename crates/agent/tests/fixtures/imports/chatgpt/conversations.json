@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Lyon weekend",
+    "create_time": 1793000000.25,
+    "update_time": 1793000300.5,
+    "conversation_id": "6740a1b2-0000-8000-9000-000000000001",
+    "current_node": "n4",
+    "mapping": {
+      "root": { "id": "root", "message": null, "parent": null, "children": ["n1"] },
+      "n1": {
+        "id": "n1",
+        "parent": "root",
+        "children": ["n2"],
+        "message": {
+          "id": "n1",
+          "author": { "role": "system" },
+          "create_time": null,
+          "content": { "content_type": "text", "parts": [""] },
+          "metadata": { "is_visually_hidden_from_conversation": true }
+        }
+      },
+      "n2": {
+        "id": "n2",
+        "parent": "n1",
+        "children": ["n3"],
+        "message": {
+          "id": "n2",
+          "author": { "role": "user" },
+          "create_time": 1793000001.0,
+          "content": { "content_type": "text", "parts": ["What should I see in Lyon in one weekend?"] },
+          "metadata": {}
+        }
+      },
+      "n3": {
+        "id": "n3",
+        "parent": "n2",
+        "children": ["n4"],
+        "message": {
+          "id": "n3",
+          "author": { "role": "assistant" },
+          "create_time": 1793000010.0,
+          "content": {
+            "content_type": "text",
+            "parts": ["The old town, the basilica on the hill and the big park."]
+          },
+          "metadata": {}
+        }
+      },
+      "n4": {
+        "id": "n4",
+        "parent": "n3",
+        "children": [],
+        "message": {
+          "id": "n4",
+          "author": { "role": "user" },
+          "create_time": 1793000300.0,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              { "content_type": "image_asset_pointer", "asset_pointer": "file-service://file-abc123" },
+              "And this photo, where is it?"
+            ]
+          },
+          "metadata": {}
+        }
+      }
+    }
+  },
+  {
+    "title": "Bread recipe",
+    "create_time": 1793100000.0,
+    "conversation_id": "6740a1b2-0000-8000-9000-000000000002",
+    "current_node": "b2",
+    "mapping": {
+      "b1": {
+        "id": "b1",
+        "parent": null,
+        "children": ["b2"],
+        "message": {
+          "id": "b1",
+          "author": { "role": "user" },
+          "create_time": 1793100001.0,
+          "content": { "content_type": "text", "parts": ["A simple sourdough recipe, please."] }
+        }
+      },
+      "b2": {
+        "id": "b2",
+        "parent": "b1",
+        "children": [],
+        "message": {
+          "id": "b2",
+          "author": { "role": "assistant" },
+          "create_time": 1793100009.0,
+          "content": {
+            "content_type": "text",
+            "parts": ["Mix 500 g flour, 350 g water, 100 g starter and 10 g salt."]
+          }
+        }
+      }
+    }
+  }
+]

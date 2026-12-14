@@ -1,7 +1,8 @@
 //! Skills (§14, ADR-0019): procedures the agent follows when they fit the request. A skill is text
-//! (instructions, plus the tools it expects to use), never code, and it grants nothing: the
-//! person's tool policies still decide every call. Skills the agent proposes or that come from a
-//! file wait for the person's review before the agent may use them.
+//! (instructions, plus the tools it expects to use) and it grants nothing: the person's tool
+//! policies still decide every call. A skill folder's files (ADR-0053, `skill_files`) are read as
+//! references or run as scripts in the code sandbox only, each run asked. Skills the agent
+//! proposes or that come from a file wait for the person's review before the agent may use them.
 //!
 //! Files use the common `SKILL.md` shape: a front matter with `name` and `description` (plus
 //! optional `tools`, `author`, `url`, `license`, `version`), then the instructions in Markdown.

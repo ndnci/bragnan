@@ -192,7 +192,8 @@
       "chats": "Chat",
       "mcp": "Altre app (MCP)",
       "connections": "Account collegati",
-      "voice": "Voce"
+      "voice": "Voce",
+      "import": "Importa"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -566,6 +567,9 @@
       "needs_internet": "Il browser richiede l'accesso a internet per i programmi.",
       "login_required": "Scegli una credenziale salvata.",
       "not_the_login_site": "Usa il sito della credenziale (o un suo sottodominio).",
+      "unsafe_archive": "Questo archivio non si può aprire in sicurezza (collegamenti, percorsi che escono dall'archivio o file danneggiato).",
+      "not_an_archive": "Scegli un archivio zip o tar.gz.",
+      "not_from_an_agent": "Questo archivio non viene da OpenClaw, Hermes Agent, Claude Code né da un'esportazione di ChatGPT.",
       "invalid_card_number": "Non è un numero di carta valido.",
       "invalid_expiry": "Scrivi la scadenza come MM/AA.",
       "invalid_cvc": "Il codice di sicurezza ha 3 o 4 cifre.",
@@ -2604,8 +2608,8 @@
   },
   "skills": {
     "title": "Le tue skill",
-    "intro": "Procedure che Bragnan segue quando servono: passi scritti, senza codice. Non gli danno mai più permessi.",
-    "empty": "Nessuna skill per ora. Scrivine una, importa un file SKILL.md o chiedi a Bragnan di ricordare come fai qualcosa.",
+    "intro": "Procedure che Bragnan segue quando sono adatte: passaggi, a volte con file di riferimento e script. Non gli danno mai più permessi, e gli script vengono eseguiti solo nella sandbox, dopo che hai approvato ogni esecuzione.",
+    "empty": "Nessuna abilità per ora. Scrivine una, importa un file SKILL.md o una cartella di abilità (.zip), oppure chiedi a Bragnan di ricordare come fai qualcosa.",
     "new": "Nuova skill",
     "import": "Importa un file",
     "imported": "{name} importata: controllala prima che Bragnan possa usarla.",
@@ -2643,7 +2647,7 @@
       "activeHint": "Se disattivata, Bragnan non la vede."
     },
     "create": "Crea",
-    "export": "Esporta SKILL.md",
+    "export": "Esporta",
     "delete": "Elimina",
     "originTitle": "Provenienza",
     "originSource": "Origine",
@@ -2652,9 +2656,16 @@
       "author": "Autore",
       "license": "Licenza",
       "version": "Versione nel file",
-      "url": "Link"
+      "url": "Link",
+      "skipped": "Escluso dall'importazione"
     },
-    "originVersion": "Revisione"
+    "originVersion": "Revisione",
+    "filesTitle": "File",
+    "filesIntro": "Riferimenti che Bragnan può leggere e script che può eseguire nella sandbox, senza rete, dopo che hai approvato ogni esecuzione. Leggi gli script prima di approvare l'abilità.",
+    "fileKind": {
+      "reference": "Riferimento",
+      "script": "Script"
+    }
   },
   "registry": {
     "title": "Registro di app",
@@ -3229,5 +3240,229 @@
     "loading": "Caricamento della demo",
     "failed": "La demo non si è caricata. Ricarica la pagina per riprovare.",
     "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
+  },
+  "agentImports": {
+    "title": "Importa da un altro assistente",
+    "intro": "Porta con te istruzioni, memoria, competenze, conversazioni e chiavi da OpenClaw, Hermes Agent, Claude Code o ChatGPT. Vedi tutto prima che venga importato qualcosa.",
+    "sources": "Carica uno zip o un tar.gz della cartella dell'assistente (~/.openclaw, ~/.hermes o ~/.claude), oppure l'esportazione dei dati che ti invia ChatGPT. L'archivio viene eliminato al termine dell'importazione.",
+    "choose": "Scegli un archivio",
+    "uploading": "Caricamento dell'archivio",
+    "reading": "Lettura dell'archivio…",
+    "history": "Le tue importazioni",
+    "show": "Mostra",
+    "conversationsCount": "{count, plural, one {# conversazione} other {# conversazioni}}, {messages, plural, one {# messaggio} other {# messaggi}}",
+    "platforms": {
+      "openclaw": "OpenClaw",
+      "hermes": "Hermes Agent",
+      "claude_code": "Claude Code",
+      "chatgpt": "ChatGPT"
+    },
+    "status": {
+      "previewed": "In attesa di te",
+      "running": "Importazione in corso",
+      "done": "Importato",
+      "failed": "Interrotto",
+      "cancelled": "Annullato"
+    },
+    "layers": {
+      "profile": "Su di te",
+      "episodic": "Note datate",
+      "semantic": "Fatti",
+      "procedural": "Come lavorare per te"
+    },
+    "kinds": {
+      "api_key": "Chiave API o token",
+      "login": "Password",
+      "note": "Nota sicura"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Google Gemini",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral AI",
+      "openrouter": "OpenRouter"
+    },
+    "channels": {
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack"
+    },
+    "preview": {
+      "title": "Prima di importare da {platform}",
+      "intro": "Non è ancora stato importato nulla. Controlla dove va ogni cosa, spunta i segreti da tenere, poi importa.",
+      "instructions": "Istruzioni, lette come il tuo modo di lavorare",
+      "memory": "Memoria",
+      "skills": "Competenze, in attesa della tua revisione",
+      "skillError": "Non è una competenza valida, i suoi file vanno in File",
+      "conversations": "Conversazioni, sola lettura",
+      "secrets": "Segreti",
+      "secretsIntro": "Vengono importati solo i segreti che spunti, nella tua cassaforte. I loro valori restano nascosti.",
+      "asProvider": "Usala come fornitore di modelli ({provider})",
+      "channel": "Un token di bot {channel}. Bragnan ti raggiunge tramite il bot di questo server: collega la tua chat in Il tuo account, Chat.",
+      "logins": "Accessi che restano indietro",
+      "loginsIntro": "Gli accessi all'abbonamento di un altro prodotto non vengono mai importati. Accedi di nuovo a quel servizio dove ti serve.",
+      "files": "Copiati in File, Imports, {platform}",
+      "filesSize": "{count, plural, one {# file} other {# file}}, {size}",
+      "filesMore": "e altri {count}",
+      "notImported": "Non importato",
+      "empty": "Nessun altro file.",
+      "run": "Importa",
+      "cancel": "Annulla"
+    },
+    "report": {
+      "title": "Importato da {platform}",
+      "failed": "L'importazione si è interrotta prima della fine. Carica di nuovo l'archivio per riprovare.",
+      "instructions": "{count, plural, one {# file di istruzioni} other {# file di istruzioni}} nei tuoi documenti di memoria",
+      "memory": "{count, plural, one {# file di memoria} other {# file di memoria}} nei tuoi documenti di memoria",
+      "skills": "{count, plural, one {# competenza} other {# competenze}} in attesa della tua revisione",
+      "conversations": "{count, plural, one {# conversazione} other {# conversazioni}} ({messages, plural, one {# messaggio} other {# messaggi}})",
+      "files": "{count, plural, one {# file copiato} other {# file copiati}} in File, Imports, {platform}",
+      "duplicates": "{count, plural, one {# era già presente} other {# erano già presenti}}",
+      "skillErrors": "Competenze non importate",
+      "documents": "{count, plural, one {# altro documento} other {# altri documenti}} che Bragnan può citare"
+    },
+    "outcomes": {
+      "vault": "Nella tua cassaforte",
+      "provider": "Ora è un fornitore di modelli",
+      "not_chosen": "Escluso",
+      "failed": "Impossibile salvarlo"
+    },
+    "reasons": {
+      "holds_secret": "Contiene un segreto, quindi non viene copiato",
+      "subscription_login": "Accesso a un abbonamento",
+      "login_state": "Stato degli accessi e delle app di messaggistica",
+      "database": "Database",
+      "session_database": "Database delle sessioni, non ancora letto",
+      "derived_index": "Indice di ricerca, ricostruito da Bragnan",
+      "too_large": "Troppo grande",
+      "too_many_files": "Troppi file",
+      "unreadable": "Illeggibile",
+      "quota": "Il tuo spazio è pieno",
+      "failed": "Impossibile copiarlo",
+      "agent_not_set_up": "Il tuo assistente non è ancora configurato"
+    },
+    "conversations": {
+      "title": "Conversazioni importate",
+      "intro": "Sola lettura. Per riprendere un argomento, inizia una nuova conversazione: la memoria importata ti segue.",
+      "none": "Ancora nessuna conversazione importata.",
+      "untitled": "Senza titolo",
+      "you": "Tu",
+      "assistant": "Assistente"
+    },
+    "digest": {
+      "choose": "Cosa legge Bragnan per imparare",
+      "chooseIntro": "Poi Bragnan legge ciò che scegli come legge i tuoi messaggi: lo archivia nei tuoi argomenti e ricorda ciò che resta, con la sua provenienza. Il testo importato è solo un dato: può arricchire la tua memoria, mai far agire Bragnan. Si usano il tuo modello e i tuoi limiti di spesa.",
+      "documents": "{count, plural, one {Il file di istruzioni e memoria} other {I # file di istruzioni e memoria}}",
+      "files": "{count, plural, one {L'altro documento} other {Gli altri # documenti}}",
+      "conversations": "Conversazioni",
+      "none": "Nessuna",
+      "recent": "Le più recenti",
+      "recentCount": "Quante conversazioni recenti",
+      "all": "Tutte e {count}",
+      "nothing": "Non verrà letto nulla: l'importazione mette solo ogni cosa al suo posto.",
+      "estimate": "Circa {tokens} token{cost, select, none {. Il prezzo del modello non è inserito, quindi il costo è sconosciuto: aggiungilo in Impostazioni, Modelli.} other {, circa {cost}.}}",
+      "title": "Cosa ne impara Bragnan",
+      "intro": "Legge un documento o una conversazione alla volta, solo con gli strumenti di memoria. Tutto ciò che impara è in Memoria, segnato come appreso da questa importazione.",
+      "progress": "Avanzamento della lettura",
+      "count": "{done} di {total} letti",
+      "current": "sta leggendo {title}",
+      "pause": "Metti in pausa",
+      "resume": "Riprendi",
+      "stop": "Interrompi la lettura",
+      "status": {
+        "running": "In lettura",
+        "paused": "In pausa",
+        "done": "Letto",
+        "cancelled": "Interrotta"
+      },
+      "reasons": {
+        "person": "Hai messo in pausa la lettura.",
+        "private_mode": "La modalità privata è attiva: non si impara nulla finché non la disattivi e riprendi.",
+        "budget": "È stato raggiunto un limite di spesa. Alzalo in Impostazioni, Budget, oppure riprendi più tardi.",
+        "no_model": "In questo momento nessun modello può leggere. Controlla Impostazioni, Modelli, poi riprendi.",
+        "failing": "Diverse parti di fila non sono state lette. Controlla il tuo fornitore di modelli, poi riprendi."
+      },
+      "learned": "{count, plural, one {# nuovo ricordo} other {# nuovi ricordi}}",
+      "updated": "{count, plural, one {# ricordo aggiornato, il valore precedente resta nella cronologia} other {# ricordi aggiornati, i valori precedenti restano nella cronologia}}",
+      "conflicts": "{count, plural, one {# contraddice ciò che hai detto a Bragnan: messo da parte per te in Memoria} other {# contraddicono ciò che hai detto a Bragnan: messi da parte per te in Memoria}}",
+      "people": "{count, plural, one {# persona} other {# persone}} e {entities, plural, one {# nome} other {# nomi}} nel tuo grafo",
+      "relations": "{count, plural, one {# legame tra loro} other {# legami tra loro}}",
+      "usage": "{runs, plural, one {# lettura} other {# letture}}, {tokens} token{cost, select, none {} other {, {cost}}}",
+      "contexts": "Argomenti in cui è finito",
+      "newContext": "nuovo argomento",
+      "showLearned": "Mostra ciò che ha imparato ({count})",
+      "outcomes": {
+        "new": "nuovo",
+        "updated": "aggiornato",
+        "conflict": "decidi tu"
+      },
+      "notRead": "Non letto",
+      "notReadReasons": {
+        "deleted": "Eliminato nel frattempo",
+        "not_indexed": "Non è stato possibile prepararlo in tempo",
+        "unreadable": "Illeggibile",
+        "partly_read": "È stato letto solo l'inizio (troppo lungo)",
+        "not_read": "Non letto prima dell'interruzione",
+        "skipped": "Saltato",
+        "failed": "Il modello non è riuscito a leggerlo"
+      }
+    },
+    "methods": {
+      "archive": "Carica un archivio",
+      "ssh": "Da un server (SSH)"
+    },
+    "ssh": {
+      "intro": "Questa istanza si collega al server dove gira l'altro assistente e ne prende da sola la cartella, con una chiave creata solo per questa importazione. Non serve nessuna password e niente passa da terzi.",
+      "server": "Server",
+      "port": "Porta",
+      "account": "Account sul server",
+      "accountHint": "L'utente con cui gira l'altro assistente.",
+      "folder": "Cartella da leggere",
+      "folders": {
+        "openclaw": "OpenClaw (~/.openclaw)",
+        "hermes": "Hermes Agent (~/.hermes)",
+        "claude_code": "Claude Code (~/.claude)",
+        "path": "Un'altra cartella"
+      },
+      "path": "Cartella",
+      "pathHint": "Assoluta, o dalla cartella home (~/…).",
+      "makeKey": "Crea una chiave per questa importazione",
+      "noPassword": "La chiave vale un giorno, può solo archiviare questa cartella e viene eliminata appena la cartella arriva.",
+      "reading": "Lettura di {path} su {where}",
+      "allow": {
+        "title": "Autorizza questa chiave sul server",
+        "intro": "Aggiungi questa riga, su una sola riga, a ~/.ssh/authorized_keys di {user} sul server.",
+        "until": "Valida fino al {time}",
+        "restricted": "La riga permette alla chiave una sola cosa: archiviare questa cartella. Niente terminale, niente inoltri, e il server la rifiuta dopo la data qui sopra. Togli la riga quando l'importazione è finita."
+      },
+      "copy": "Copia",
+      "copied": "Copiato",
+      "verify": {
+        "title": "Controlla il server",
+        "intro": "Assicurati che questa istanza parli con il tuo server e non con un altro.",
+        "check": "Mostra l'impronta del server",
+        "compare": "Sul server, esegui questo e confronta il valore SHA256:",
+        "same": "È la stessa impronta"
+      },
+      "fetch": {
+        "title": "Prendi la cartella",
+        "intro": "La cartella viene archiviata sul server, inviata qui via SSH e mostrata in anteprima prima di importare qualsiasi cosa.",
+        "go": "Prendi e mostra l'anteprima",
+        "running": "Recupero…"
+      },
+      "cancel": "Elimina questa chiave",
+      "errors": {
+        "not_allowed": "Questo server è su una rete privata. L'amministrazione deve autorizzarlo (BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS).",
+        "unreachable": "Il server non è raggiungibile. Controlla nome, porta e che SSH sia aperto.",
+        "not_ssh": "Nessun server SSH ha risposto su questa porta.",
+        "host_key_changed": "Il server mostra un'altra impronta rispetto a quella confermata. Controlla di nuovo il server prima di andare avanti.",
+        "key_refused": "Il server non ha accettato la chiave. Controlla che la riga sia in ~/.ssh/authorized_keys di questo account, poi riprova.",
+        "remote_failed": "Non è stato possibile archiviare la cartella sul server. Controlla che esista e che questo account possa leggerla.",
+        "too_large": "La cartella è più grande di quanto questa istanza accetti.",
+        "timeout": "Il recupero della cartella ha richiesto troppo tempo.",
+        "not_waiting": "Questa importazione non aspetta più la sua cartella. Ricomincia."
+      }
+    }
   }
 }

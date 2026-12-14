@@ -91,10 +91,18 @@ The screenshots of the README and this site are real screens of a fresh demo ins
 fictional data, in English, light and dark, taken by GitHub Actions and stored on the
 [`screenshots` branch](https://github.com/ndnci/bragnan/tree/screenshots), kept as a single commit
 so that the history does not grow with images. The **Screenshots** workflow runs when the web
-application or the capture scripts change:
+application, its English texts or the capture scripts change. Besides the named screens of the
+README, it captures every screen of the menus, every tab in it and every view of a control marked
+`data-views` (`screen-*` files). They are read from the page, so a new screen, tab or view is
+captured without changing the capture. Mark with `data-views` a control that switches between views
+of a screen, as opposed to one that changes a setting, which the capture must not touch; mark with
+`data-tour="skip"` a menu item the capture must not open, such as signing out.
 
-- on a pull request, the description shows the screens that are new or changed: before, after,
-  and the pixels that differ in red. A change below the noise of anti-aliasing is not shown;
+- on a pull request, the description says how many screens were captured and shows those that are
+  new or changed: before, after, and the pixels that differ in red. A change below the noise of
+  anti-aliasing is not shown. When the pull request changes interface files but no captured screen
+  differs, it names those files: what they change is not reached yet, so add the step that opens
+  it in `apps/web/screenshots/`;
 - after a merge to `main`, `current/` gets the new images and the site is published again. When
   the pull request's branch was up to date, its captures are reused instead of being taken again.
 

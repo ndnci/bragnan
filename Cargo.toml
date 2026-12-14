@@ -65,6 +65,8 @@ hyper-util = { version = "0.1", features = ["tokio"] }
 http-body-util = "0.1"
 # Files go in and out of sandbox containers as tar archives.
 tar = { version = "0.4", default-features = false }
+# Imports from other agents (ADR-0055) also read .tar.gz archives.
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 
 # Data
 serde = { version = "1.0", features = ["derive"] }
@@ -93,6 +95,9 @@ subtle = "2.6"
 chacha20poly1305 = "0.11"
 hkdf = "0.13"
 zeroize = { version = "1.9", features = ["derive"] }
+# SSH client for imports over SSH (ADR-0057): curve25519 key exchange, Ed25519 and ECDSA host keys,
+# ChaCha20-Poly1305 and AES-GCM, with aws-lc-rs (no RSA, no OpenSSL).
+russh = { version = "0.66.1", default-features = false, features = ["aws-lc-rs", "cipher-aes-gcm", "key-ecdsa"] }
 
 # Vault import/export: CSV files and zip archives (1Password 1PUX, Proton Pass), read in memory only.
 csv = "1.4"

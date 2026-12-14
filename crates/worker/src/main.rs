@@ -163,6 +163,12 @@ async fn serve() -> anyhow::Result<()> {
     .register(memory_jobs::Sweep {
         embedders: embedders.clone(),
     })
+    // Reading what was imported (ADR-0056), one segment per job.
+    .register(bragnan_agent::imports::digest::Digester {
+        envelope: envelope.clone(),
+        mode: cfg.mode,
+        embedders: embedders.clone(),
+    })
     .register(bragnan_agent::executor::RunExecutor {
         envelope,
         mode: cfg.mode,

@@ -34,6 +34,12 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
+Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
+instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
+what you choose to learn from it like it learns from you. It can also fetch the folder itself from
+the server the other assistant runs on, over SSH, with a key made for that import only.
+([Moving from another assistant](import-from-another-assistant.md))
+
 ## Files
 
 Upload files and folders, share them in workspaces, attach them to a request. The trash keeps
@@ -116,8 +122,10 @@ it ran; **Make it an app** turns one you want to keep into an app.
 - **Apps** are WebAssembly modules from registries. Each has only the permissions it declares,
   and you see them before you install it. The agent can also write apps for you in JavaScript,
   tested in seconds with no build. ([Writing apps](../apps/README.md))
-- **Skills** are reusable instructions.
-  ([ADR-0019](../architecture/adr/0019-skills.md))
+- **Skills** are reusable procedures, written by you, proposed by Bragnan or imported as a
+  `SKILL.md` or a skill folder with references and scripts. Imported skills wait for your review,
+  and a skill's script runs only in the sandbox, after you approve each run.
+  ([Skills](../apps/skills.md))
 - **MCP servers** add tools from outside, over HTTP or as programs run in the sandbox.
   ([MCP servers](../operations/mcp.md))
 

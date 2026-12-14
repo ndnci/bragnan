@@ -2582,17 +2582,207 @@ export function useDeleteSkill() {
 }
 
 /** Imports a SKILL.md file; it waits for review. */
+/** Imports a SKILL.md, or a skill folder as a zip archive (ADR-0053). */
 export function useImportSkill() {
-  return useSkillsMutation(async (file: File) =>
-    unwrap(
+  return useSkillsMutation(async (file: File) => {
+    const zip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+    return unwrap(
       api.POST("/api/v1/skills/import", {
         params: { query: { file_name: file.name } },
-        body: (await file.text()) as never,
+        body: (zip ? await file.arrayBuffer() : await file.text()) as never,
         bodySerializer: (b: unknown) => b as BodyInit,
-        headers: { "content-type": "text/markdown" },
+        headers: { "content-type": zip ? "application/zip" : "text/markdown" },
       }),
-    ),
-  );
+    );
+  });
+}
+
+export type SkillFile = Schemas["SkillFileDto"];
+
+/** A skill's files with their content, for the review (ADR-0053). */
+export function useSkillFiles(id: string | null) {
+  return useQuery({
+    queryKey: [...skillsKey, id, "files"],
+    enabled: id !== null,
+    queryFn: () => unwrap(api.GET("/api/v1/skills/{id}/files", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+// Imports from other agents (ADR-0055)
+
+export type AgentImport = Schemas["AgentImport"];
+export type AgentImportPreview = Schemas["AgentImportPreview"];
+export type AgentImportReport = Schemas["AgentImportReport"];
+export type AgentImportChoice = Schemas["AgentImportChoice"];
+export type AgentImportDigestChoice = Schemas["AgentImportDigestChoice"];
+export type AgentImportCost = Schemas["AgentImportCost"];
+export type AgentImportRemote = Schemas["AgentImportRemote"];
+export type NewAgentImportRemote = Schemas["NewAgentImportRemote"];
+export type AgentImportHostKey = Schemas["AgentImportHostKey"];
+export type ImportedConversation = Schemas["ConversationDto"];
+export type ConversationMessage = Schemas["MessageDto"];
+
+const importsKey = ["agent-imports"] as const;
+
+export function useAgentImports() {
+  return useQuery({
+    queryKey: importsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/imports")),
+    // While Bragnan reads an import (ADR-0056), its progress moves.
+    refetchInterval: (q) => (q.state.data?.some((i) => i.digest.status === "running") ? 4000 : false),
+  });
+}
+
+/** Uploads an archive (raw body, with progress) and returns its preview. */
+export function uploadAgentImport(file: File, onProgress?: (fraction: number) => void): Promise<AgentImport> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `/api/v1/imports?${new URLSearchParams({ name: file.name }).toString()}`);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("content-type", "application/octet-stream");
+    const csrf = csrfToken();
+    if (csrf) xhr.setRequestHeader("x-csrf-token", csrf);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      let body: unknown;
+      try {
+        body = xhr.responseText ? JSON.parse(xhr.responseText) : undefined;
+      } catch {
+        body = undefined;
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body as AgentImport);
+      else reject(new ApiError(xhr.status, body as ConstructorParameters<typeof ApiError>[1]));
+    };
+    xhr.onerror = () => reject(new ApiError(0, undefined));
+    xhr.send(file);
+  });
+}
+
+export function useUploadAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { file: File; onProgress?: (fraction: number) => void }) =>
+      uploadAgentImport(b.file, b.onProgress),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+export function useRunAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; secrets: AgentImportChoice[]; digest: AgentImportDigestChoice }) =>
+      unwrap(
+        api.POST("/api/v1/imports/{id}/run", {
+          params: { path: { id: b.id } },
+          body: { secrets: b.secrets, digest: b.digest },
+        }),
+      ),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: importsKey });
+      void qc.invalidateQueries({ queryKey: ["imported-conversations"] });
+      void qc.invalidateQueries({ queryKey: skillsKey });
+    },
+  });
+}
+
+export function useCancelAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/imports/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Pauses, resumes or cancels the reading of an import (ADR-0056). */
+export function useAgentImportDigest() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; action: "pause" | "resume" | "cancel" }) => {
+      const params = { params: { path: { id: b.id } } };
+      if (b.action === "pause") return unwrap(api.POST("/api/v1/imports/{id}/digest/pause", params));
+      if (b.action === "resume") return unwrap(api.POST("/api/v1/imports/{id}/digest/resume", params));
+      return unwrap(api.POST("/api/v1/imports/{id}/digest/cancel", params));
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+const remotesKey = ["agent-import-remotes"] as const;
+
+/** Imports over SSH waiting for their folder (ADR-0057). */
+export function useAgentImportRemotes() {
+  return useQuery({ queryKey: remotesKey, queryFn: () => unwrap(api.GET("/api/v1/imports/remote")) });
+}
+
+/** Makes the key pair of an import over SSH and returns the line to allow it. */
+export function useCreateAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewAgentImportRemote) => unwrap(api.POST("/api/v1/imports/remote", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: remotesKey }),
+  });
+}
+
+/** The old server's host key, for the person to compare. */
+export function useAgentImportHostKey() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/imports/remote/{id}/host-key", { params: { path: { id } } })),
+  });
+}
+
+/** Fetches the folder from the confirmed server and returns its preview. */
+export function useFetchAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; hostKey: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/remote/{id}/fetch", {
+          params: { path: { id: b.id } },
+          body: { host_key: b.hostKey },
+        }),
+      ),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: remotesKey });
+      void qc.invalidateQueries({ queryKey: importsKey });
+    },
+  });
+}
+
+/** Stops waiting for the folder and deletes the key. */
+export function useCancelAgentImportRemote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/imports/remote/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: remotesKey }),
+  });
+}
+
+/** Conversations imported from other agents (read only). */
+export function useImportedConversations() {
+  return useQuery({
+    queryKey: ["imported-conversations"],
+    queryFn: async () =>
+      (await unwrap(api.GET("/api/v1/conversations", { params: { query: { limit: 200 } } }))).filter(
+        (c) => c.imported_from != null,
+      ),
+  });
+}
+
+export function useConversationMessages(id: string | null) {
+  return useQuery({
+    queryKey: ["conversation-messages", id],
+    enabled: id !== null,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/conversations/{id}/messages", {
+          params: { path: { id: id ?? "" }, query: { limit: 500 } },
+        }),
+      ),
+  });
 }
 
 // Email accounts (C-001)

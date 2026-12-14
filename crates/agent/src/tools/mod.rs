@@ -22,6 +22,7 @@ pub mod mail;
 pub mod mcp;
 pub mod memory;
 pub mod settings;
+pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
 
@@ -328,7 +329,11 @@ impl Registry {
         if let Some(c) = &client {
             self.sandbox_initial.internet = c.internet();
         }
-        let all = client.map(|c| code::all(c.with_internet(true)));
+        let all = client.map(|c| {
+            let mut tools = code::all(c.clone().with_internet(true));
+            tools.extend(skill_scripts::all(c));
+            tools
+        });
         for t in all.into_iter().flatten() {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "code tool rejected");

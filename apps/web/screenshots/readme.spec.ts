@@ -1,10 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { listen, recordRuns, visitEverything } from "./record";
+import { listen, recordRuns, tour, visitEverything, type ViewPath } from "./record";
 import { fixedDates, showFixedTime } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
 // data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
+// The named ones illustrate the README and the documentation; the `screen-*` ones are every
+// screen and tab of the menu, read from the page, for the previews of pull requests.
 test.describe.configure({ mode: "serial" });
 
 const OUT = process.env.SCREENSHOTS_DIR ?? "../../docs/public/screenshots";
@@ -184,6 +186,37 @@ test("statistics", async () => {
       .click();
     await expect(days.getByRole("img", { name: /per day/ })).toBeVisible();
   });
+});
+
+/** `screen-<screen>[-<tab>]`: the file name of a view, from what the page calls it. */
+function viewName(path: ViewPath, taken: Set<string>) {
+  const slug = (text: string) =>
+    text
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  const base = ["screen", ...path.map(slug)].join("-").slice(0, 54).replace(/-+$/, "");
+  let name = base;
+  for (let i = 2; taken.has(name); i++) name = `${base}-${i}`;
+  taken.add(name);
+  return name;
+}
+
+// Every screen of the menu and every tab in it, so that a pull request shows what it changes,
+// including a screen or a tab that did not exist before.
+test("every screen and tab", async () => {
+  test.setTimeout(15 * 60_000);
+  for (const theme of ["light", "dark"] as const) {
+    await api("PATCH", "/me", { theme });
+    const taken = new Set<string>();
+    await tour(page, async (path) => {
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(800);
+      const name = viewName(path, taken);
+      await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
+    });
+  }
 });
 
 /** A new browser signed in as the given account, with the real dates (no fixed time). */

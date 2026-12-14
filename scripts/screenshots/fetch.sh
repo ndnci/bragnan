@@ -12,5 +12,6 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git -C "$root" archive FETCH_HEAD current | tar -x -C "$tmp"
 mkdir -p "$target"
-cp "$tmp"/current/*.png "$target"/
+# The `screen-*` captures are for pull request previews only: the site does not use them.
+find "$tmp/current" -maxdepth 1 -name '*.png' ! -name 'screen-*' -exec cp {} "$target"/ \;
 echo "Screenshots copied to $target"

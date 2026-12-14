@@ -408,6 +408,77 @@ pub async fn route(
     })
 }
 
+/// Routes a text that is not a message, such as an imported document (ADR-0056), by the same
+/// rules after the conversation ones: a context it names, else hybrid similarity, else a new
+/// context (named after `title`). The decision is recorded on the context; the caller keeps
+/// where the text went.
+pub async fn route_text(
+    tx: &mut Tx,
+    scope: Scope,
+    embedder: Option<&dyn Embedder>,
+    workspace_id: Uuid,
+    title: &str,
+    text: &str,
+) -> Result<Routed, Error> {
+    let locale = crate::store::user_locale(tx).await?;
+    let config = crate::store::text_config(text, &locale);
+    let titles: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, title FROM contexts WHERE user_id = app_user() AND merged_into IS NULL
+         ORDER BY last_active_at DESC LIMIT 500",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let hits = mentioned(text, &titles);
+    let (chosen, decision, confidence, candidates) = if hits.len() == 1 {
+        (Some(hits[0].0), Decision::Mention, 1.0, Vec::new())
+    } else {
+        let (scored, _) = score(tx, embedder, text, config).await?;
+        let th = thresholds(tx, embedder.map(|e| e.model())).await?;
+        let (c, d, conf, _) = decide(&scored, th, None, false);
+        (c, d, conf, scored.into_iter().take(3).collect())
+    };
+    let (context_id, created) = match chosen {
+        Some(c) => (c, false),
+        None => {
+            let ctx = contexts::create(
+                tx,
+                scope,
+                workspace_id,
+                &contexts::title_from(title),
+                "topic",
+                config,
+                "system",
+            )
+            .await?;
+            (ctx.id, true)
+        }
+    };
+    contexts::record(
+        tx,
+        scope,
+        context_id,
+        "document_routed",
+        "system",
+        json!({ "title": title, "decision": decision, "confidence": confidence, "candidates": candidates }),
+    )
+    .await?;
+    let title: String = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
+        .bind(context_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(Routed {
+        context_id,
+        title,
+        decision,
+        confidence,
+        created,
+        candidates,
+        ask: false,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]

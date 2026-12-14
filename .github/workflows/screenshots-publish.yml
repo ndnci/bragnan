@@ -72,8 +72,12 @@ jobs:
             fi
             trusted=""
             [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] && trusted="--trusted"
+            # The files it changes: interface changes that no captured screen shows are named.
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename' \
+              > "$RUNNER_TEMP/files.txt" || : > "$RUNNER_TEMP/files.txt"
             python3 scripts/screenshots/publish.py pr "$pr" "$captures" "$branch" --repo "$GITHUB_REPOSITORY" \
-              --sha "$HEAD_SHA" --tree "$tree" --summary "$RUNNER_TEMP/section.md" $trusted
+              --sha "$HEAD_SHA" --tree "$tree" --summary "$RUNNER_TEMP/section.md" $trusted \
+              --changed-files "$RUNNER_TEMP/files.txt"
             prune
             scripts/screenshots/branch.sh store "$branch" "Previews of #$pr at ${HEAD_SHA%"${HEAD_SHA#???????}"}"
             echo "pr=$pr" >> "$GITHUB_OUTPUT"

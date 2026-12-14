@@ -1,6 +1,6 @@
 # ADR-0035: Cloud contracts and the hosted reference architecture
 
-Status: Accepted · Date: 2026-12-10
+Status: Accepted, amended by [ADR-0055](0055-imports-from-other-agents.md) (`createImportLink`, additive) and [ADR-0057](0057-imports-over-ssh.md) (its optional `method` and `ssh_url`, additive) · Date: 2026-12-10
 
 ## Context
 ADR-0008 keeps the commercial cloud out of this repository. Accounts, billing, provisioning and

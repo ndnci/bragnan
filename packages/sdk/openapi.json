@@ -5562,6 +5562,630 @@
         }
       }
     },
+    "/api/v1/imports": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The caller's imports, newest first (previews older than a day are cancelled).",
+        "operationId": "listAgentImports",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentImport"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and\nreturns its preview. Nothing is imported yet; the archive is unpacked and deleted.",
+        "operationId": "createAgentImport",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The archive's file name, kept to name the import.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "The caller's imports over SSH still waiting for their folder (keys expire after a day).",
+        "operationId": "listAgentImportRemotes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentImportRemote"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Starts an import over SSH (ADR-0057): makes a key pair for it alone and returns the line to\nadd to `authorized_keys` on the old server. Nothing is contacted yet; no password is asked.",
+        "operationId": "createAgentImportRemote",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAgentImportRemote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportRemote"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}": {
+      "delete": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Stops waiting for the folder and deletes the import's key.",
+        "operationId": "cancelAgentImportRemote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportRemote"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}/fetch": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Fetches the folder over SSH from the server with the confirmed host key, deletes the import's\nkey and returns the preview, as for an uploaded archive.",
+        "operationId": "fetchAgentImportRemote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchAgentImportRemote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/remote/{id}/host-key": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Connects to the old server and returns its host key fingerprint, for the person to compare\nwith the server's own (`ssh-keygen -lf`). Nothing else is sent.",
+        "operationId": "getAgentImportHostKey",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImportHostKey"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "operationId": "getAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Cancels a preview and deletes its files.",
+        "operationId": "cancelAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/digest/cancel": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Stops the reading for good; what was learned stays in Memory.",
+        "operationId": "cancelAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/digest/pause": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Pauses the reading of an import (the part being read is finished first).",
+        "operationId": "pauseAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/digest/resume": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Resumes a paused reading.",
+        "operationId": "resumeAgentImportDigest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/run": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Imports a previewed archive, then deletes its files and starts reading what was chosen.",
+        "operationId": "runAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAgentImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/invitations": {
       "get": {
         "tags": [
@@ -11861,7 +12485,7 @@
         "tags": [
           "skills"
         ],
-        "summary": "Imports a `SKILL.md` file. It waits for the person's review before the agent may use it.",
+        "summary": "Imports a skill: a `SKILL.md` file, or a zip folder with `references/` and `scripts/`\n(ADR-0053). It waits for the person's review before the agent may use it.",
         "operationId": "importSkill",
         "parameters": [
           {
@@ -11878,6 +12502,7 @@
           }
         ],
         "requestBody": {
+          "description": "A SKILL.md file, or a zip archive of a skill folder (application/zip)",
           "content": {
             "text/markdown": {
               "schema": {
@@ -12033,9 +12658,52 @@
         ],
         "responses": {
           "200": {
-            "description": "The skill as a SKILL.md file",
+            "description": "The skill as a SKILL.md file, or a zip folder when it has files",
             "content": {
               "text/markdown": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/{id}/files": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "A skill's files with their content, for the person's review (ADR-0053).",
+        "operationId": "listSkillFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SkillFileDto"
+                  }
+                }
+              }
             }
           },
           "404": {
@@ -15525,6 +16193,916 @@
           }
         }
       },
+      "AgentImport": {
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "status",
+          "preview",
+          "digest",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigest",
+            "description": "The reading of what was imported (ADR-0056)."
+          },
+          "file_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/AgentImportPreview"
+          },
+          "price": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportPrice",
+                "description": "The price of the model that would read it, when known (for the estimate)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+          }
+        }
+      },
+      "AgentImportChoice": {
+        "type": "object",
+        "description": "A secret the person ticked: into the vault, or into a model provider when it is a key of\none Bragnan supports.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "as_provider": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportContext": {
+        "type": "object",
+        "description": "A context the reading filed things in.",
+        "required": [
+          "id",
+          "title",
+          "created"
+        ],
+        "properties": {
+          "created": {
+            "type": "boolean",
+            "description": "Made for this import."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportConversations": {
+        "type": "object",
+        "required": [
+          "path",
+          "conversations",
+          "messages"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportCost": {
+        "type": "object",
+        "description": "Estimated tokens to read some imported text, by pieces (ADR-0056).",
+        "required": [
+          "pieces",
+          "tokens_in",
+          "tokens_out"
+        ],
+        "properties": {
+          "pieces": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "AgentImportDigest": {
+        "type": "object",
+        "description": "Where the reading stands, shown with the import.",
+        "required": [
+          "status",
+          "total",
+          "done",
+          "failed",
+          "skipped"
+        ],
+        "properties": {
+          "choice": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportDigestChoice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The piece being read now."
+          },
+          "done": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it is paused: `person`, `private_mode`, `budget`, `no_model` or `failing`."
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportDigestReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string",
+            "description": "`none`, `running`, `paused`, `done` or `cancelled`."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AgentImportDigestChoice": {
+        "type": "object",
+        "description": "What the person chose to have read.",
+        "properties": {
+          "conversations": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The most recent conversations to read (0: none).",
+            "minimum": 0
+          },
+          "documents": {
+            "type": "boolean",
+            "description": "The instructions and memory files."
+          },
+          "files": {
+            "type": "boolean",
+            "description": "The other documents that became memory documents."
+          }
+        }
+      },
+      "AgentImportDigestPlan": {
+        "type": "object",
+        "description": "What reading the import would cost, about (ADR-0056): the instructions and memory files, the\nother documents, and each conversation, newest first.",
+        "required": [
+          "documents",
+          "files",
+          "conversations"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportCost"
+            },
+            "description": "One per conversation, newest first (at most 5,000)."
+          },
+          "documents": {
+            "$ref": "#/components/schemas/AgentImportCost"
+          },
+          "files": {
+            "$ref": "#/components/schemas/AgentImportCost"
+          }
+        }
+      },
+      "AgentImportDigestReport": {
+        "type": "object",
+        "description": "What the reading learned. Counts, and the learned items themselves (the person's own data).",
+        "required": [
+          "memories",
+          "updated",
+          "conflicts",
+          "people",
+          "entities",
+          "relations",
+          "contexts",
+          "runs",
+          "tokens_in",
+          "tokens_out",
+          "not_read",
+          "learned"
+        ],
+        "properties": {
+          "conflicts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "contexts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportContext"
+            }
+          },
+          "cost_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unknown when a model has no price."
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entities": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "learned": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportLearned"
+            }
+          },
+          "memories": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "not_read": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            },
+            "description": "Pieces only partly read (too long) or not read, with why."
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "relations": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "runs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AgentImportDoc": {
+        "type": "object",
+        "required": [
+          "path",
+          "layer",
+          "instructions",
+          "chars"
+        ],
+        "properties": {
+          "chars": {
+            "type": "integer",
+            "description": "Its length in characters.",
+            "minimum": 0
+          },
+          "instructions": {
+            "type": "boolean"
+          },
+          "layer": {
+            "type": "string",
+            "description": "What kind of memory it holds, as the other agent filed it."
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportFolder": {
+        "type": "string",
+        "description": "The folder read on the old server.",
+        "enum": [
+          "openclaw",
+          "hermes",
+          "claude_code",
+          "path"
+        ]
+      },
+      "AgentImportHostKey": {
+        "type": "object",
+        "description": "The key the server presents, for the person to compare with the old server's.",
+        "required": [
+          "algorithm",
+          "fingerprint"
+        ],
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "description": "`ssh-ed25519`, `ecdsa-sha2-nistp256`, …"
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "OpenSSH SHA-256 fingerprint (`SHA256:…`), as `ssh-keygen -lf` prints it."
+          }
+        }
+      },
+      "AgentImportLearned": {
+        "type": "object",
+        "description": "One thing the reading learned.",
+        "required": [
+          "id",
+          "content",
+          "layer",
+          "outcome"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`new`, `updated` (a newer value of a known fact) or `conflict` (the person decides)."
+          }
+        }
+      },
+      "AgentImportNote": {
+        "type": "object",
+        "description": "A file (or part of one) that is not imported, and why.",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,\n`derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, …."
+          }
+        }
+      },
+      "AgentImportPreview": {
+        "type": "object",
+        "required": [
+          "platform",
+          "instructions",
+          "memory",
+          "skills",
+          "conversations",
+          "secrets",
+          "logins",
+          "files",
+          "files_total",
+          "files_bytes",
+          "not_imported",
+          "digest"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportConversations"
+            }
+          },
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigestPlan"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportFile"
+            },
+            "description": "Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed)."
+          },
+          "files_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "files_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportDoc"
+            }
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            },
+            "description": "Subscription logins and login state: never imported."
+          },
+          "memory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportDoc"
+            }
+          },
+          "not_imported": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSecret"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSkill"
+            }
+          }
+        }
+      },
+      "AgentImportPrice": {
+        "type": "object",
+        "description": "The model's price, to turn an estimate into money (none: the price is not known).",
+        "required": [
+          "model",
+          "currency",
+          "input_per_mtok",
+          "output_per_mtok"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "input_per_mtok": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Millionths of the currency per million tokens."
+          },
+          "model": {
+            "type": "string"
+          },
+          "output_per_mtok": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AgentImportRemote": {
+        "type": "object",
+        "description": "An import over SSH waiting for its folder, or what became of it.",
+        "required": [
+          "id",
+          "host",
+          "port",
+          "user",
+          "folder",
+          "path",
+          "public_key",
+          "authorized_key",
+          "command",
+          "status",
+          "created_at",
+          "expires_at"
+        ],
+        "properties": {
+          "authorized_key": {
+            "type": "string",
+            "description": "The ready line for `~/.ssh/authorized_keys`: restricted, expiring, one command."
+          },
+          "command": {
+            "type": "string",
+            "description": "The only command the key can run."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last attempt failed (a code the web app translates)."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "folder": {
+            "$ref": "#/components/schemas/AgentImportFolder"
+          },
+          "host": {
+            "type": "string"
+          },
+          "host_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The host key fingerprint the person confirmed."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "import_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The import made from the fetched folder."
+          },
+          "path": {
+            "type": "string",
+            "description": "The folder read, as shown to the person (`~/.openclaw`)."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "public_key": {
+            "type": "string",
+            "description": "The public key to allow on the old server (OpenSSH format)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `fetched`, `failed`, `cancelled` or `expired`."
+          },
+          "user": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportReport": {
+        "type": "object",
+        "description": "What an import did. Names, paths and counts only.",
+        "required": [
+          "instructions",
+          "memory_documents",
+          "documents",
+          "documents_known",
+          "skills",
+          "conversations",
+          "conversation_duplicates",
+          "messages",
+          "secrets",
+          "files_copied",
+          "files_bytes",
+          "logins",
+          "not_imported"
+        ],
+        "properties": {
+          "conversation_duplicates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "conversations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "documents": {
+            "type": "integer",
+            "description": "Other documents copied to Files that also became memory documents.",
+            "minimum": 0
+          },
+          "documents_known": {
+            "type": "integer",
+            "description": "Documents memory already had (the same content).",
+            "minimum": 0
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the import stopped, when it failed."
+          },
+          "files_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "files_copied": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "`Imports/<platform>` in Files."
+          },
+          "instructions": {
+            "type": "integer",
+            "description": "Instructions files that became memory documents.",
+            "minimum": 0
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "memory_documents": {
+            "type": "integer",
+            "description": "Memory files that became memory documents.",
+            "minimum": 0
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_imported": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportNote"
+            }
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSecretResult"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportSkillResult"
+            }
+          }
+        }
+      },
+      "AgentImportSecret": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "source",
+          "kind",
+          "masked"
+        ],
+        "properties": {
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A chat bot token (`telegram`, `discord`, `slack`)."
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SecretKind"
+          },
+          "masked": {
+            "type": "string",
+            "description": "`••••` and the last four characters."
+          },
+          "name": {
+            "type": "string",
+            "description": "The setting's name (`OPENROUTER_API_KEY`, `channels.telegram.botToken`)."
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A model provider this key can become."
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportSecretResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "outcome"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A model provider could not be made from it (it went to the vault instead)."
+          },
+          "id": {
+            "type": "string"
+          },
+          "item_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`vault`, `provider`, `not_chosen` or `failed`."
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AgentImportSkill": {
+        "type": "object",
+        "required": [
+          "path",
+          "files"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it cannot be imported as a skill (its files go to Files)."
+          },
+          "files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentImportSkillResult": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "skill_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
       "ApiToken": {
         "type": "object",
         "required": [
@@ -18046,6 +19624,13 @@
             "type": "string",
             "format": "uuid"
           },
+          "imported_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an\nimported conversation is read only."
+          },
           "title": {
             "type": [
               "string",
@@ -19191,6 +20776,18 @@
         "properties": {
           "favorite": {
             "type": "boolean"
+          }
+        }
+      },
+      "FetchAgentImportRemote": {
+        "type": "object",
+        "required": [
+          "host_key"
+        ],
+        "properties": {
+          "host_key": {
+            "type": "string",
+            "description": "The host key fingerprint the person confirmed (`SHA256:…`)."
           }
         }
       },
@@ -21923,6 +23520,39 @@
           }
         }
       },
+      "NewAgentImportRemote": {
+        "type": "object",
+        "description": "Where to read from.",
+        "required": [
+          "host",
+          "user",
+          "folder"
+        ],
+        "properties": {
+          "folder": {
+            "$ref": "#/components/schemas/AgentImportFolder"
+          },
+          "host": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "With `folder: path`: the folder, absolute or from the home directory (`~/…`)."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "user": {
+            "type": "string",
+            "description": "The account on the old server."
+          }
+        }
+      },
       "NewAutomationSignIn": {
         "type": "object",
         "description": "A saved login the automation may use without asking, on one site (ADR-0043).",
@@ -23009,6 +24639,15 @@
             "description": "The Expo push token, `ExponentPushToken[…]`."
           }
         }
+      },
+      "Platform": {
+        "type": "string",
+        "enum": [
+          "openclaw",
+          "hermes",
+          "claude_code",
+          "chatgpt"
+        ]
       },
       "PriceDto": {
         "type": "object",
@@ -24595,6 +26234,22 @@
           }
         }
       },
+      "RunAgentImport": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "$ref": "#/components/schemas/AgentImportDigestChoice",
+            "description": "What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default."
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportChoice"
+            },
+            "description": "The secrets to import, by their id in the preview; the others are left out."
+          }
+        }
+      },
       "RunDto": {
         "type": "object",
         "required": [
@@ -25049,6 +26704,14 @@
           }
         }
       },
+      "SecretKind": {
+        "type": "string",
+        "enum": [
+          "api_key",
+          "login",
+          "note"
+        ]
+      },
       "SessionDto": {
         "type": "object",
         "required": [
@@ -25252,11 +26915,19 @@
           "origin",
           "status",
           "version",
+          "files",
           "updated_at"
         ],
         "properties": {
           "description": {
             "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillFileEntry"
+            },
+            "description": "The skill's files (ADR-0053): `references/…` and `scripts/…`, without their content."
           },
           "id": {
             "type": "string",
@@ -25300,6 +26971,47 @@
           "version": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "SkillFileDto": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`reference` or `script`."
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "SkillFileEntry": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "size"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`reference` or `script`."
+          },
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -28006,6 +29718,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "imports",
+      "description": "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, uploaded or fetched by the instance over SSH, previewed, then imported with the secrets ticked one by one"
     },
     {
       "name": "chats",

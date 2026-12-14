@@ -1,6 +1,16 @@
 "use client";
 
-import { Alert, Badge, Button, FileButton, Switch, TagsInput, TextInput, Textarea } from "@mantine/core";
+import {
+  Accordion,
+  Alert,
+  Badge,
+  Button,
+  FileButton,
+  Switch,
+  TagsInput,
+  TextInput,
+  Textarea,
+} from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconPlus, IconUpload } from "@tabler/icons-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -9,6 +19,7 @@ import {
   useDeleteSkill,
   useImportSkill,
   useSetSkillStatus,
+  useSkillFiles,
   useSkills,
   useUpdateSkill,
   type Skill,
@@ -16,8 +27,9 @@ import {
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 
 /**
- * Skills (PL-006): procedures the agent follows. Unlike apps they run no code and grant nothing;
- * those the agent proposed or that came from a file wait here for the person's review.
+ * Skills (PL-006): procedures the agent follows. They grant nothing; a skill folder's scripts run
+ * only in the sandbox, each run approved (ADR-0053). Those the agent proposed or that came from a
+ * file wait here for the person's review, which shows every file.
  */
 export function SkillsView() {
   const t = useTranslations("skills");
@@ -47,7 +59,7 @@ export function SkillsView() {
         actions={
           <>
             <FileButton
-              accept=".md,text/markdown,text/plain"
+              accept=".md,.zip,text/markdown,text/plain,application/zip"
               onChange={(file) =>
                 file &&
                 importFile.mutate(file, {
@@ -152,6 +164,8 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
   const [tools, setTools] = useState<string[]>(skill?.tools ?? []);
   const body = { name, description, instructions, tools };
   const origin = (skill?.origin ?? {}) as Record<string, string | undefined>;
+  const skippedRaw = (skill?.origin as { skipped?: unknown } | undefined)?.skipped;
+  const skipped = Array.isArray(skippedRaw) ? skippedRaw.map(String) : [];
 
   const save = () => {
     const done = { onSuccess: () => notify.saved(), onError: notify.error };
@@ -280,6 +294,7 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
           )}
         </div>
       </Card>
+      {skill && skill.files.length > 0 && <SkillFiles id={skill.id} />}
       {skill && (
         <Card id="skill-origin" title={t("originTitle")}>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
@@ -294,6 +309,12 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
                   </div>
                 ),
             )}
+            {skipped.length > 0 && (
+              <>
+                <dt className="text-muted">{t("origin.skipped")}</dt>
+                <dd className="m-0 break-all">{skipped.join(", ")}</dd>
+              </>
+            )}
             {origin.sha256 && (
               <>
                 <dt className="text-muted">SHA-256</dt>
@@ -306,5 +327,38 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
         </Card>
       )}
     </div>
+  );
+}
+
+/** A skill's references and scripts, in full, for the review (ADR-0053). */
+function SkillFiles({ id }: { id: string }) {
+  const t = useTranslations("skills");
+  const files = useSkillFiles(id);
+  return (
+    <Card id="skill-files" title={t("filesTitle")} intro={t("filesIntro")}>
+      {!files.data ? (
+        <PanelSkeleton rows={2} />
+      ) : (
+        <Accordion variant="separated" multiple>
+          {files.data.map((f) => (
+            <Accordion.Item key={f.path} value={f.path}>
+              <Accordion.Control>
+                <span className="flex items-center gap-2">
+                  <span className="font-mono text-sm">{f.path}</span>
+                  <Badge size="xs" variant="light" color={f.kind === "script" ? "yellow" : "gray"}>
+                    {t(`fileKind.${f.kind === "script" ? "script" : "reference"}`)}
+                  </Badge>
+                </span>
+              </Accordion.Control>
+              <Accordion.Panel>
+                <pre className="m-0 max-h-96 overflow-auto rounded-lg bg-surface p-3 text-xs whitespace-pre-wrap">
+                  {f.content}
+                </pre>
+              </Accordion.Panel>
+            </Accordion.Item>
+          ))}
+        </Accordion>
+      )}
+    </Card>
   );
 }

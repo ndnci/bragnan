@@ -1,3 +1,4 @@
+AAAAC
 AAEC
 Aalert
 Aauth
@@ -7,6 +8,7 @@ accesstoken
 activitygrid
 addrs
 adrs
+agentskills
 ahosts
 AILABS
 AKIA
@@ -55,6 +57,7 @@ BYYEARDAY
 cand
 cardnumber
 ccnum
+cdef
 cdylib
 CGNAT
 chacha
@@ -103,6 +106,7 @@ DTSTART
 dups
 DWHISPER
 eddsa
+efgh
 Efmt
 EICAR
 ERRCODE
@@ -120,8 +124,10 @@ favs
 Fcallback
 feff
 FEMI
+fffd
 fflush
 filechooser
+flate
 Flocalhost
 Foauth
 fract
@@ -215,6 +221,7 @@ ndnci
 nent
 networkidle
 newbot
+nistp
 NOARCH
 NOBYPASSRLS
 NOCASE
@@ -235,6 +242,7 @@ oneline
 onepassword
 oneshot
 onmicrosoft
+openclaw
 opendocument
 openrouter
 openship
@@ -290,6 +298,7 @@ RRULE
 RRULEs
 runsc
 rusqlite
+russh
 RUSTDOCFLAGS
 RUSTFLAGS
 rustls
@@ -307,6 +316,7 @@ setsid
 setuidgid
 setweight
 SHASUMS
+sidechain
 Sigstore
 siwis
 SMTPS
@@ -326,6 +336,7 @@ swould
 Syft
 syncer
 tabler
+targz
 teamnotes
 thiserror
 threeds

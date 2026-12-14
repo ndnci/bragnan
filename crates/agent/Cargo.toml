@@ -39,6 +39,9 @@ base64.workspace = true
 utoipa.workspace = true
 futures-util.workspace = true
 zeroize.workspace = true
+russh.workspace = true
+getrandom.workspace = true
+bytes.workspace = true
 sqlx.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -50,6 +53,10 @@ tokio-util.workspace = true
 jsonschema.workspace = true
 jiff.workspace = true
 sha2.workspace = true
+zip.workspace = true
+tar.workspace = true
+flate2.workspace = true
+rusqlite.workspace = true
 
 [dev-dependencies]
 bragnan-mcp = { workspace = true, features = ["testing"] }
