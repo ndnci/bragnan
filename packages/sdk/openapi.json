@@ -730,6 +730,154 @@
         }
       }
     },
+    "/api/v1/admin/outgoing-email": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "operationId": "getOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Saves the account once its server answered and took the sign-in. A connection failure is\nanswered with field `server` and its code (`auth_failed`, `unreachable`, `tls`…).",
+        "operationId": "putOutgoingEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutgoingEmailInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Forgets the account: the instance sends no email any more.",
+        "operationId": "deleteOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmail"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/outgoing-email/test": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "Sends a message to the administrator's own address, and says whether the server took it.",
+        "operationId": "testOutgoingEmail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingEmailTest"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox": {
       "get": {
         "tags": [
@@ -10204,7 +10352,7 @@
         "tags": [
           "notifications"
         ],
-        "summary": "Sends a high-priority test notification to oneself, through every channel that is on.",
+        "summary": "Sends a test notification to oneself, through every channel that can reach the caller; refused\nwhen none can (field `channels`, code `no_channel`). The worker delivers it right away:\n`getNotificationDeliveries` tells what happened.",
         "operationId": "sendTestNotification",
         "responses": {
           "201": {
@@ -10212,6 +10360,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TestSent"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -10238,6 +10395,49 @@
         ],
         "responses": {
           "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/deliveries": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "What became of one of the caller's notifications on each channel and device.",
+        "operationId": "getNotificationDeliveries",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationDelivery"
+                  }
+                }
+              }
+            }
+          },
           "404": {
             "content": {
               "application/json": {
@@ -19169,7 +19369,7 @@
           },
           "email": {
             "type": "boolean",
-            "description": "The instance can send email (SMTP is configured)."
+            "description": "The instance can send email (an administrator set its outgoing email)."
           },
           "mobile_push": {
             "type": "boolean",
@@ -20122,6 +20322,54 @@
           "deleted": {
             "type": "integer",
             "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "DeliveryOutcome": {
+        "type": "object",
+        "description": "What happened on one device, chat or mailbox.",
+        "required": [
+          "delivered"
+        ],
+        "properties": {
+          "delivered": {
+            "type": "boolean",
+            "description": "The service took the message: the push service, the mail server or the chat app."
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The device or chat, for a channel that has several."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its name, e.g. \"Firefox · Linux\" or \"Telegram\"."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not, as a stable code (`expired`, `unauthorized`, `unreachable`, `auth_failed`…)."
+          },
+          "removed": {
+            "type": "boolean",
+            "description": "The device was forgotten: notifications have to be turned on there again."
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The HTTP status a push service refused with.",
             "minimum": 0
           }
         }
@@ -24047,6 +24295,38 @@
           }
         }
       },
+      "NotificationDelivery": {
+        "type": "object",
+        "description": "One channel of a notification.",
+        "required": [
+          "channel",
+          "status",
+          "outcomes"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "`push`, `email` or `chat`."
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryOutcome"
+            }
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed or was skipped, when that is about the whole channel."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending`, `digest`, `sent`, `failed` or `skipped`."
+          }
+        }
+      },
       "NotificationKindChannels": {
         "type": "object",
         "description": "Overrides for one kind; a missing value means \"on\".",
@@ -24070,6 +24350,36 @@
             ]
           }
         }
+      },
+      "NotificationReach": {
+        "type": "object",
+        "required": [
+          "push",
+          "email",
+          "chat"
+        ],
+        "properties": {
+          "chat": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          },
+          "email": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          },
+          "push": {
+            "$ref": "#/components/schemas/NotificationReadiness"
+          }
+        }
+      },
+      "NotificationReadiness": {
+        "type": "string",
+        "description": "Whether a channel can reach the person, or what is missing.",
+        "enum": [
+          "ready",
+          "off",
+          "no_device",
+          "no_chat",
+          "not_configured"
+        ]
       },
       "NotificationSettings": {
         "type": "object",
@@ -24135,15 +24445,25 @@
         "required": [
           "settings",
           "available",
+          "reach",
+          "email_address",
           "push_public_key"
         ],
         "properties": {
           "available": {
             "$ref": "#/components/schemas/ChannelAvailability"
           },
+          "email_address": {
+            "type": "string",
+            "description": "Where their email goes: the address they sign in with."
+          },
           "push_public_key": {
             "type": "string",
             "description": "The instance's VAPID public key (base64url), for `PushManager.subscribe`."
+          },
+          "reach": {
+            "$ref": "#/components/schemas/NotificationReach",
+            "description": "What can reach the person right now with the saved settings, and what is missing."
           },
           "settings": {
             "$ref": "#/components/schemas/NotificationSettings"
@@ -24326,6 +24646,158 @@
           "owner_sign_in": {
             "type": "boolean",
             "description": "Nobody has set this instance up, and it expects its owner to arrive through the provider:\nthe setup page offers the button instead of asking for a setup link."
+          }
+        }
+      },
+      "OutgoingEmail": {
+        "type": "object",
+        "required": [
+          "test_address"
+        ],
+        "properties": {
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutgoingEmailAccount",
+                "description": "`None`: the instance cannot send email."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "test_address": {
+            "type": "string",
+            "description": "Where the test goes: the administrator's own address."
+          }
+        }
+      },
+      "OutgoingEmailAccount": {
+        "type": "object",
+        "description": "The account in use, without its password.",
+        "required": [
+          "source",
+          "host",
+          "port",
+          "security",
+          "from_address"
+        ],
+        "properties": {
+          "from_address": {
+            "type": "string"
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "security": {
+            "type": "string",
+            "description": "`tls`, `starttls` or `none`."
+          },
+          "source": {
+            "$ref": "#/components/schemas/OutgoingEmailSource",
+            "description": "`environment`: set by whoever runs the server, read-only here."
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`None`: the server asks for no sign-in."
+          }
+        }
+      },
+      "OutgoingEmailInput": {
+        "type": "object",
+        "required": [
+          "host",
+          "port",
+          "security",
+          "from_address"
+        ],
+        "properties": {
+          "from_address": {
+            "type": "string"
+          },
+          "from_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`None` keeps the current one, for the same server and user name only."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "security": {
+            "type": "string",
+            "description": "`tls`, `starttls`, or `none` for a server of the local network the operator allowed."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty: the server asks for no sign-in."
+          }
+        }
+      },
+      "OutgoingEmailSource": {
+        "type": "string",
+        "description": "Where the account in use comes from.",
+        "enum": [
+          "environment",
+          "app"
+        ]
+      },
+      "OutgoingEmailTest": {
+        "type": "object",
+        "required": [
+          "sent",
+          "address"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not (`auth_failed`, `unreachable`, `tls`, `rejected`, `not_allowed`…)."
+          },
+          "sent": {
+            "type": "boolean",
+            "description": "The mail server took the message for this address."
           }
         }
       },
@@ -25214,6 +25686,13 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "fingerprint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first 32 hexadecimal digits of the SHA-256 of a browser's endpoint, so that a browser\nrecognizes itself; none for a phone."
           },
           "id": {
             "type": "string",
@@ -28204,14 +28683,21 @@
       },
       "TestSent": {
         "type": "object",
+        "required": [
+          "id",
+          "deliveries"
+        ],
         "properties": {
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotificationDelivery"
+            },
+            "description": "The channels it goes through, waiting for the worker."
+          },
           "id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "description": "`None` when a test was already sent this minute."
+            "type": "string",
+            "format": "uuid"
           }
         }
       },

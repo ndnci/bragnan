@@ -253,6 +253,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/outgoing-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOutgoingEmail"];
+        /**
+         * Saves the account once its server answered and took the sign-in. A connection failure is
+         *     answered with field `server` and its code (`auth_failed`, `unreachable`, `tls`…).
+         */
+        put: operations["putOutgoingEmail"];
+        post?: never;
+        /** Forgets the account: the instance sends no email any more. */
+        delete: operations["deleteOutgoingEmail"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/outgoing-email/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a message to the administrator's own address, and says whether the server took it. */
+        post: operations["testOutgoingEmail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox": {
         parameters: {
             query?: never;
@@ -3217,7 +3255,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sends a high-priority test notification to oneself, through every channel that is on. */
+        /**
+         * Sends a test notification to oneself, through every channel that can reach the caller; refused
+         *     when none can (field `channels`, code `no_channel`). The worker delivers it right away:
+         *     `getNotificationDeliveries` tells what happened.
+         */
         post: operations["sendTestNotification"];
         delete?: never;
         options?: never;
@@ -3236,6 +3278,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteNotification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What became of one of the caller's notifications on each channel and device. */
+        get: operations["getNotificationDeliveries"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5941,7 +6000,7 @@ export interface components {
         ChannelAvailability: {
             /** @description The instance has a Telegram bot or a WhatsApp number (the person may not have linked one). */
             chat: boolean;
-            /** @description The instance can send email (SMTP is configured). */
+            /** @description The instance can send email (an administrator set its outgoing email). */
             email: boolean;
             /** @description Paired phones can get content-free pushes through Expo (`BRAGNAN_MOBILE_PUSH=expo`). */
             mobile_push: boolean;
@@ -6253,6 +6312,27 @@ export interface components {
         DeletedRecordings: {
             /** Format: int64 */
             deleted: number;
+        };
+        /** @description What happened on one device, chat or mailbox. */
+        DeliveryOutcome: {
+            /** @description The service took the message: the push service, the mail server or the chat app. */
+            delivered: boolean;
+            /**
+             * Format: uuid
+             * @description The device or chat, for a channel that has several.
+             */
+            id?: string | null;
+            /** @description Its name, e.g. "Firefox · Linux" or "Telegram". */
+            name?: string | null;
+            /** @description Why not, as a stable code (`expired`, `unauthorized`, `unreachable`, `auth_failed`…). */
+            reason?: string | null;
+            /** @description The device was forgotten: notifications have to be turned on there again. */
+            removed?: boolean;
+            /**
+             * Format: int32
+             * @description The HTTP status a push service refused with.
+             */
+            status?: number | null;
         };
         DependencyRequest: {
             /**
@@ -7482,12 +7562,32 @@ export interface components {
             subject: Record<string, never>;
             title: string;
         };
+        /** @description One channel of a notification. */
+        NotificationDelivery: {
+            /** @description `push`, `email` or `chat`. */
+            channel: string;
+            outcomes: components["schemas"]["DeliveryOutcome"][];
+            /** @description Why it failed or was skipped, when that is about the whole channel. */
+            reason?: string | null;
+            /** @description `pending`, `digest`, `sent`, `failed` or `skipped`. */
+            status: string;
+        };
         /** @description Overrides for one kind; a missing value means "on". */
         NotificationKindChannels: {
             chat?: boolean | null;
             email?: boolean | null;
             push?: boolean | null;
         };
+        NotificationReach: {
+            chat: components["schemas"]["NotificationReadiness"];
+            email: components["schemas"]["NotificationReadiness"];
+            push: components["schemas"]["NotificationReadiness"];
+        };
+        /**
+         * @description Whether a channel can reach the person, or what is missing.
+         * @enum {string}
+         */
+        NotificationReadiness: "ready" | "off" | "no_device" | "no_chat" | "not_configured";
         NotificationSettings: {
             /** @description Linked chats (Telegram, WhatsApp), when the person has any. */
             chat_enabled?: boolean;
@@ -7515,8 +7615,12 @@ export interface components {
         };
         NotificationSettingsView: {
             available: components["schemas"]["ChannelAvailability"];
+            /** @description Where their email goes: the address they sign in with. */
+            email_address: string;
             /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
             push_public_key: string;
+            /** @description What can reach the person right now with the saved settings, and what is missing. */
+            reach: components["schemas"]["NotificationReach"];
             settings: components["schemas"]["NotificationSettings"];
         };
         /** @description A connection as shown to its owner: never its tokens. */
@@ -7581,6 +7685,52 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+        };
+        OutgoingEmail: {
+            account?: components["schemas"]["OutgoingEmailAccount"] | null;
+            /** @description Where the test goes: the administrator's own address. */
+            test_address: string;
+        };
+        /** @description The account in use, without its password. */
+        OutgoingEmailAccount: {
+            from_address: string;
+            from_name?: string | null;
+            host: string;
+            /** Format: int32 */
+            port: number;
+            /** @description `tls`, `starttls` or `none`. */
+            security: string;
+            /** @description `environment`: set by whoever runs the server, read-only here. */
+            source: components["schemas"]["OutgoingEmailSource"];
+            /** Format: date-time */
+            updated_at?: string | null;
+            /** @description `None`: the server asks for no sign-in. */
+            username?: string | null;
+        };
+        OutgoingEmailInput: {
+            from_address: string;
+            from_name?: string | null;
+            host: string;
+            /** @description `None` keeps the current one, for the same server and user name only. */
+            password?: string | null;
+            /** Format: int32 */
+            port: number;
+            /** @description `tls`, `starttls`, or `none` for a server of the local network the operator allowed. */
+            security: string;
+            /** @description Empty: the server asks for no sign-in. */
+            username?: string | null;
+        };
+        /**
+         * @description Where the account in use comes from.
+         * @enum {string}
+         */
+        OutgoingEmailSource: "environment" | "app";
+        OutgoingEmailTest: {
+            address: string;
+            /** @description Why not (`auth_failed`, `unreachable`, `tls`, `rejected`, `not_allowed`…). */
+            reason?: string | null;
+            /** @description The mail server took the message for this address. */
+            sent: boolean;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -7853,6 +8003,11 @@ export interface components {
         PushDevice: {
             /** Format: date-time */
             created_at: string;
+            /**
+             * @description The first 32 hexadecimal digits of the SHA-256 of a browser's endpoint, so that a browser
+             *     recognizes itself; none for a phone.
+             */
+            fingerprint?: string | null;
             /** Format: uuid */
             id: string;
             label?: string | null;
@@ -8810,11 +8965,10 @@ export interface components {
             bot?: string | null;
         };
         TestSent: {
-            /**
-             * Format: uuid
-             * @description `None` when a test was already sent this minute.
-             */
-            id?: string | null;
+            /** @description The channels it goes through, waiting for the worker. */
+            deliveries: components["schemas"]["NotificationDelivery"][];
+            /** Format: uuid */
+            id: string;
         };
         ToolDto: {
             /** @description False for critical tools: they ask every time. */
@@ -9889,6 +10043,142 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutgoingEmailInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmailTest"];
                 };
             };
             403: {
@@ -17093,6 +17383,14 @@ export interface operations {
                     "application/json": components["schemas"]["TestSent"];
                 };
             };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     deleteNotification: {
@@ -17111,6 +17409,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotificationDeliveries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationDelivery"][];
+                };
             };
             404: {
                 headers: {

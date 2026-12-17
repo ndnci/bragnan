@@ -46,21 +46,18 @@ async fn serve() -> anyhow::Result<()> {
         Ok(outcome) => tracing::info!(?outcome, "managed model provider"),
         Err(e) => tracing::error!(error = %e.message, "the managed model provider could not be set up"),
     }
-    let mailer: Option<std::sync::Arc<dyn bragnan_notify::email::Mailer>> = match &cfg.smtp {
-        Some(smtp) => Some(std::sync::Arc::new(
-            bragnan_notify::email::SmtpMailer::new(smtp).map_err(|e| anyhow::anyhow!(e.message))?,
-        )),
-        None => None,
-    };
+    let outgoing =
+        bragnan_notify::outgoing::Outgoing::from_config(&cfg).map_err(|e| anyhow::anyhow!(e.message))?;
     let chats = bragnan_channels::Clients::from_config(cfg.telegram.as_ref(), cfg.whatsapp.as_ref())
         .map_err(|e| anyhow::anyhow!(e.message))?;
     let channels = std::sync::Arc::new(
         bragnan_notify::deliver::Channels::new(
-            mailer,
+            None,
             envelope.clone(),
             cfg.public_url.clone(),
             cfg.push_contact.clone(),
         )
+        .with_outgoing(outgoing)
         .with_chats(chats.clone())
         .with_mobile(cfg.mobile_push.as_ref().map(|m| bragnan_notify::expo::ExpoPush {
             url: m.url.clone(),

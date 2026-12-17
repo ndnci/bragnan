@@ -1,18 +1,17 @@
-//! Email delivery over SMTP (instance configuration, see `BRAGNAN_SMTP_*`).
+//! Email delivery from the instance's outgoing email ([`crate::outgoing`]).
 //!
-//! STARTTLS is required when chosen (never opportunistic), certificates are verified, and the
-//! password never leaves the transport. Messages are plain text and marked as automatic.
+//! Connections, encryption and sign-in are those of `bragnan_mail::smtp`: the server's addresses
+//! are checked, STARTTLS is required when chosen (never opportunistic) and certificates are
+//! verified. Messages are plain text and marked as automatic.
 
 use std::future::Future;
 use std::pin::Pin;
-use std::time::Duration;
 
-use bragnan_core::config::{SmtpConfig, SmtpSecurity};
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use lettre::message::header::{ContentType, HeaderName, HeaderValue};
 use lettre::message::{Mailbox, Message};
-use lettre::transport::smtp::authentication::Credentials;
-use lettre::{AsyncSmtpTransport, AsyncTransport, Tokio1Executor};
+
+use crate::outgoing::Account;
 
 /// An email to send.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,11 +21,35 @@ pub struct Email {
     pub text: String,
 }
 
-/// Why a send failed: worth retrying, or not.
+/// Why a send failed: worth retrying, or not. The codes are those of `bragnan_mail::fail`
+/// (`auth_failed`, `unreachable`, `tls`…), `invalid_address` or `invalid_message`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SendError {
     Retry(&'static str),
     Failed(&'static str),
+}
+
+impl SendError {
+    pub fn code(&self) -> &'static str {
+        match self {
+            SendError::Retry(c) | SendError::Failed(c) => c,
+        }
+    }
+}
+
+/// The server may answer better later, unless it refused the sign-in or the message, or the
+/// account may not be used at all.
+fn failure(e: &Error) -> SendError {
+    match e.fields.first().map(|f| f.code.as_str()) {
+        Some("auth_failed") => SendError::Failed("auth_failed"),
+        Some("rejected") => SendError::Failed("rejected"),
+        Some("not_allowed") => SendError::Failed("not_allowed"),
+        Some("tls_required") => SendError::Failed("tls_required"),
+        Some("invalid") => SendError::Failed("invalid_host"),
+        Some("tls") => SendError::Retry("tls"),
+        Some("unreachable") => SendError::Retry("unreachable"),
+        _ => SendError::Retry("protocol"),
+    }
 }
 
 pub type SendFuture<'a> = Pin<Box<dyn Future<Output = Result<(), SendError>> + Send + 'a>>;
@@ -36,64 +59,45 @@ pub trait Mailer: Send + Sync {
     fn send<'a>(&'a self, email: &'a Email) -> SendFuture<'a>;
 }
 
+/// Sends from one account.
 pub struct SmtpMailer {
-    transport: AsyncSmtpTransport<Tokio1Executor>,
-    from: Mailbox,
+    account: Account,
 }
 
 impl SmtpMailer {
-    pub fn new(cfg: &SmtpConfig) -> Result<Self, Error> {
-        let invalid =
-            |what: &str| Error::new(ErrorKind::Internal, format!("invalid SMTP configuration: {what}"));
-        let from: Mailbox = cfg.from.parse().map_err(|_| invalid("BRAGNAN_SMTP_FROM"))?;
-        let mut builder = match cfg.security {
-            SmtpSecurity::StartTls => AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&cfg.host),
-            SmtpSecurity::Tls => AsyncSmtpTransport::<Tokio1Executor>::relay(&cfg.host),
-            SmtpSecurity::None => Ok(AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(&cfg.host)),
-        }
-        .map_err(|_| invalid("BRAGNAN_SMTP_HOST"))?
-        .port(cfg.port)
-        .timeout(Some(Duration::from_secs(20)));
-        if let (Some(user), Some(pass)) = (&cfg.username, &cfg.password) {
-            builder = builder.credentials(Credentials::new(user.clone(), pass.expose().clone()));
-        }
-        Ok(Self {
-            transport: builder.build(),
-            from,
-        })
+    pub fn new(account: Account) -> Self {
+        Self { account }
     }
+}
 
-    fn message(&self, email: &Email) -> Result<Message, SendError> {
-        let to: Mailbox = email
-            .to
-            .parse()
-            .map_err(|_| SendError::Failed("invalid_address"))?;
-        let mut msg = Message::builder()
-            .from(self.from.clone())
-            .to(to)
-            .subject(email.subject.clone())
-            .header(ContentType::TEXT_PLAIN)
-            .body(email.text.clone())
-            .map_err(|_| SendError::Failed("invalid_message"))?;
-        // RFC 3834: automatic message, so auto-responders stay quiet.
-        msg.headers_mut().insert_raw(HeaderValue::new(
-            HeaderName::new_from_ascii_str("Auto-Submitted"),
-            "auto-generated".into(),
-        ));
-        Ok(msg)
-    }
+fn message(from: &Mailbox, email: &Email) -> Result<Message, SendError> {
+    let to: Mailbox = email
+        .to
+        .parse()
+        .map_err(|_| SendError::Failed("invalid_address"))?;
+    let mut msg = Message::builder()
+        .from(from.clone())
+        .to(to)
+        .subject(email.subject.clone())
+        .header(ContentType::TEXT_PLAIN)
+        .body(email.text.clone())
+        .map_err(|_| SendError::Failed("invalid_message"))?;
+    // RFC 3834: automatic message, so auto-responders stay quiet.
+    msg.headers_mut().insert_raw(HeaderValue::new(
+        HeaderName::new_from_ascii_str("Auto-Submitted"),
+        "auto-generated".into(),
+    ));
+    Ok(msg)
 }
 
 impl Mailer for SmtpMailer {
     fn send<'a>(&'a self, email: &'a Email) -> SendFuture<'a> {
         Box::pin(async move {
-            let msg = self.message(email)?;
-            match self.transport.send(msg).await {
-                Ok(_) => Ok(()),
-                // Permanent SMTP replies (5xx) will not succeed by retrying.
-                Err(e) if e.is_permanent() => Err(SendError::Failed("rejected")),
-                Err(_) => Err(SendError::Retry("smtp")),
-            }
+            let a = &self.account;
+            let msg = message(&a.from, email)?;
+            bragnan_mail::smtp::send(&a.server, a.creds.as_ref(), &a.egress, msg)
+                .await
+                .map_err(|e| failure(&e))
         })
     }
 }
@@ -102,37 +106,33 @@ impl Mailer for SmtpMailer {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
-    use bragnan_core::redact::Secret;
 
     #[test]
-    fn builds_messages_without_leaking_credentials() {
-        let cfg = SmtpConfig {
-            host: "smtp.example.org".into(),
-            port: 587,
-            security: SmtpSecurity::StartTls,
-            username: Some("u".into()),
-            password: Some(Secret::new("hunter2".into())),
-            from: "Bragnan <noreply@example.org>".into(),
+    fn messages_are_automatic_plain_text() {
+        let from: Mailbox = "Bragnan <noreply@example.org>".parse().unwrap();
+        let email = |to: &str| Email {
+            to: to.into(),
+            subject: "Reminder: call Mum".into(),
+            text: "Due today.".into(),
         };
-        let m = SmtpMailer::new(&cfg).unwrap();
-        let msg = m
-            .message(&Email {
-                to: "ada@example.org".into(),
-                subject: "Reminder: call Mum".into(),
-                text: "Due today.".into(),
-            })
-            .unwrap();
-        let raw = String::from_utf8(msg.formatted()).unwrap();
+        let raw = String::from_utf8(message(&from, &email("ada@example.org")).unwrap().formatted()).unwrap();
         assert!(raw.contains("Auto-Submitted: auto-generated"));
         assert!(raw.contains("Subject: Reminder: call Mum"));
-        assert!(!raw.contains("hunter2"));
         assert!(matches!(
-            m.message(&Email {
-                to: "not an address".into(),
-                subject: "x".into(),
-                text: "y".into()
-            }),
+            message(&from, &email("not an address")),
             Err(SendError::Failed("invalid_address"))
         ));
+    }
+
+    #[test]
+    fn a_refused_sign_in_is_not_tried_again() {
+        assert_eq!(
+            failure(&bragnan_mail::fail("auth_failed")),
+            SendError::Failed("auth_failed")
+        );
+        assert_eq!(
+            failure(&bragnan_mail::fail("unreachable")),
+            SendError::Retry("unreachable")
+        );
     }
 }

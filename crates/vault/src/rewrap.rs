@@ -27,6 +27,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("oauth_connections", "oauth.tokens"),
     ("oauth_attempts", "oauth.attempt"),
     ("agent_import_remotes", "import.ssh_key"),
+    ("instance_mail", "instance.mail"),
 ];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.

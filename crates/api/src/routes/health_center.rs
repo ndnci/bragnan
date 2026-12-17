@@ -63,6 +63,7 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
     .await
     .unwrap_or_default();
     let checks = health_center::run(&state, ctx.scope(), true).await;
+    let smtp = state.outgoing.is_set(state.db.system()).await.unwrap_or_default();
     let doc: Value = json!({
         "generated_at": now(),
         "version": env!("CARGO_PKG_VERSION"),
@@ -74,7 +75,7 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
             "trust_proxy_headers": cfg.trust_proxy_headers,
             "api_rate_limit": cfg.api_rate_limit,
             "metrics": cfg.metrics_enabled,
-            "smtp": set(cfg.smtp.is_some()),
+            "smtp": set(smtp),
             "oidc": set(cfg.oidc.is_some()),
             "clamav": set(cfg.files.clamav_addr.is_some()),
             "max_upload_bytes": cfg.files.max_upload_bytes,

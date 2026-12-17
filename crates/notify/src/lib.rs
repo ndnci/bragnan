@@ -9,7 +9,9 @@ pub mod birthdays;
 pub mod deliver;
 pub mod email;
 pub mod expo;
+pub mod outgoing;
 pub mod settings;
+pub mod test_send;
 pub mod text;
 pub mod webpush;
 
