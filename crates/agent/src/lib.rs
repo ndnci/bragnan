@@ -30,6 +30,7 @@ pub mod purchases;
 pub mod routing;
 pub mod runs;
 pub mod sandbox_features;
+pub mod script_grants;
 pub mod settings_catalog;
 pub mod sign_ins;
 pub mod skill_files;

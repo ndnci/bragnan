@@ -12,6 +12,7 @@
 
 pub mod app_drafts;
 pub mod apps;
+pub mod automation_scripts;
 pub mod automations;
 pub mod browser;
 pub mod builtin;
@@ -331,6 +332,8 @@ impl Registry {
         }
         let all = client.map(|c| {
             let mut tools = code::all(c.clone().with_internet(true));
+            // Script automations run their programs in the same sandbox (ADR-0066).
+            tools.extend(automation_scripts::all(c.clone()));
             tools.extend(skill_scripts::all(c));
             tools
         });
@@ -515,8 +518,12 @@ mod tests {
             .with_mail(bragnan_mail::Settings::default())
             .with_sandbox(Some(client.with_internet(true)));
         let tools = r.outside_content_tools();
-        assert_eq!(tools.len(), 4, "{tools:?}");
+        assert_eq!(tools.len(), 5, "{tools:?}");
         let has = |name: &str| tools.iter().any(|t| t == name);
+        assert!(
+            has(automation_scripts::TEST),
+            "a program reads web pages: {tools:?}"
+        );
         assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
         assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
     }

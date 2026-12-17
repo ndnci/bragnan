@@ -43,6 +43,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::runs::{self, Outcome, Run, RunJob};
 use crate::sandbox_features as features;
+use crate::script_grants;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
@@ -311,7 +312,11 @@ fn system_prompt(c: &PromptContext, tools: bool) -> Prompt {
          unless a tool result confirms it. Some actions need the user's approval: if the user declines, \
          respect it and do not try another way around. If a tool result says an outcome is uncertain, \
          do not repeat the action; tell the user to check. For multi-step work, keep a short plan with \
-         update_plan; answer simple questions directly."
+         update_plan; answer simple questions directly. When the user asks for something that repeats or \
+         for watching something (a stock, a price, new job offers, a weekly email), offer an automation: \
+         when create_automation_script is available, write a small program that checks it by itself, \
+         test it with test_automation_script, and tell the user to approve it. The program runs without \
+         you and wakes you only for what needs judgement."
     } else {
         "You cannot take actions outside this conversation (no tools are available): never claim to \
          have sent, booked, changed or remembered anything."
@@ -1769,6 +1774,7 @@ impl AgentLoop<'_> {
             saved.map_err(retry)?;
         }
 
+        let mut granted = None;
         let decision = {
             let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
             let mut d = policy::decide(&mut tx, self.scope, &def).await.map_err(retry)?;
@@ -1776,6 +1782,15 @@ impl AgentLoop<'_> {
             if d == Decision::Ask {
                 let covered = sign_ins::covers(&mut tx, run.id, def.name, &args).await;
                 if covered.map_err(retry)? {
+                    d = Decision::Allow;
+                }
+            }
+            // A permission approved with the program that woke this run (ADR-0066).
+            if d == Decision::Ask {
+                granted = script_grants::covers(&mut tx, run.id, &def, &args)
+                    .await
+                    .map_err(retry)?;
+                if granted.is_some() {
                     d = Decision::Allow;
                 }
             }
@@ -1888,7 +1903,15 @@ impl AgentLoop<'_> {
                     }
                 }
             }
-            Decision::Allow => {}
+            Decision::Allow => {
+                // The call goes through without asking because of the program's permission:
+                // one use of the day's limit.
+                if let Some(g) = &granted {
+                    let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                    script_grants::record(&mut tx, g, run.id).await.map_err(retry)?;
+                    tx.commit().await.map_err(retry_db)?;
+                }
+            }
         }
         if step.status == StepStatus::WaitingUser {
             steps::set_status(self.db, self.scope, run.id, step.id, StepStatus::Running, None)
