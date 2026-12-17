@@ -208,13 +208,14 @@ async fn asked_on_screen(tx: &mut bragnan_db::Tx, run_id: Uuid) -> Result<bool, 
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     /// Every place exists in the web app, and every place of the web app is offered.
     #[test]
     fn places_match_the_web_app() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps/web/src/lib");
-        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).expect("read a file of the web app");
         let ids = |text: &str, prefix: &str| -> Vec<String> {
             text.split("id: \"")
                 .skip(1)
