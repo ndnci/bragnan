@@ -25,6 +25,19 @@ its Conventional Commits.
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
 
+### Memory search
+- **Install a model on your server with one button.** Administration → Memory search lists three
+  models (multilingual recommended, a light English one, a precise one), rated for your server.
+  The confirmation says the size, where the files come from and the licence; the worker downloads
+  them, checks each file and shows its progress. The first model is used at once; switching
+  re-indexes in the background while search keeps working. Failures are explained, a retry keeps
+  what already arrived, and a model in use cannot be removed (ADR-0062).
+- The published server image can run these models on amd64 and arm64: no feature to build, no
+  library to install, no command to type. The model runs once, in the worker; the API asks it for
+  the meaning of each search.
+- `bragnan embeddings install` downloads a model of the same list with the same checks, and
+  `bragnan embeddings remove` removes one.
+
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size

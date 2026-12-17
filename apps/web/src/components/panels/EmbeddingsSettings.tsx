@@ -1,177 +1,518 @@
 "use client";
 
-import { Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
-import { useTranslations } from "next-intl";
+import { Anchor, Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import type { Schemas } from "@bragnan/sdk";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
+  useCancelEmbeddingModel,
   useEmbeddingSettings,
+  useInstallEmbeddingModel,
   useMe,
   useProviderName,
   useProviders,
+  useRemoveEmbeddingModel,
   useSetEmbeddingSettings,
 } from "@/lib/api";
+import {
+  firstTab,
+  hostOf,
+  installBlocked,
+  isBusy,
+  modelName,
+  ordered,
+  percent,
+  reindexing,
+  removeBlocked,
+} from "@/lib/embeddingModels";
 import { fieldErrors } from "@/lib/errors";
-import { InfoBadge, SubmitButton } from "../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
-type Draft = { mode: string; provider_id: string | null; model: string; allow_remote: boolean };
+type Settings = Schemas["EmbeddingSettingsDto"];
+type Model = Schemas["LocalModelDto"];
+type Tab = "local" | "provider" | "off";
 
-/** How memory search understands meaning: local model, a provider, or words only (M-004). */
+const ratingColor = { suited: "teal", limited: "yellow", not_recommended: "red" } as const;
+
+/** A refusal names a field (a model in use): say that, or what went wrong in general. */
+function useFail() {
+  const tc = useTranslations();
+  const notify = useNotify();
+  return (e: unknown) => {
+    const [first] = Object.values(fieldErrors(e, tc));
+    if (first) notify.warn(first);
+    else notify.error(e);
+  };
+}
+
+/** Administration → Memory search: how search finds texts by meaning (M-004, ADR-0062). */
 export function EmbeddingsSettings() {
   const t = useTranslations("settings.embeddings");
-  const tc = useTranslations();
   const me = useMe();
   const admin = !!me.data?.user.is_instance_admin;
   const settings = useEmbeddingSettings(admin);
-  const providers = useProviders();
-  const providerName = useProviderName();
-  const save = useSetEmbeddingSettings();
-  const notify = useNotify();
-  const errs = fieldErrors(save.error, tc);
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [tab, setTab] = useState<Tab | null>(null);
 
   if (!me.data) return <PanelSkeleton />;
-  if (!admin)
-    return (
-      <Card id="embeddings-title" title={t("title")} intro={t("adminOnly")}>
-        <span />
-      </Card>
-    );
+  if (!admin) return <Card id="embeddings-title" title={t("title")} intro={t("adminOnly")} />;
   if (!settings.data) return <PanelSkeleton />;
   const s = settings.data;
-  const d: Draft = draft ?? {
-    mode: s.mode,
-    provider_id: s.provider_id ?? null,
-    model: s.model ?? "",
-    allow_remote: s.allow_remote,
-  };
-  const shared = (providers.data ?? []).filter((p) => p.shared);
-  const pct = s.total > 0 ? Math.round((s.covered / s.total) * 100) : 100;
+  const shown = tab ?? firstTab(s);
 
   return (
     <Card id="embeddings-title" title={t("title")} intro={t("intro")}>
+      <SearchState s={s} />
+      <SegmentedControl
+        data-views
+        size="xs"
+        value={shown}
+        onChange={(v) => setTab(v as Tab)}
+        data={[
+          { value: "local", label: t("modes.local") },
+          { value: "provider", label: t("modes.provider") },
+          { value: "off", label: t("modes.off") },
+        ]}
+      />
+      {shown === "local" && <LocalModels s={s} />}
+      {shown === "provider" && <ProviderForm s={s} />}
+      {shown === "off" && <WordsOnly s={s} />}
+    </Card>
+  );
+}
+
+/** What search uses now, and how far the texts are indexed for a new model. */
+function SearchState({ s }: { s: Settings }) {
+  const t = useTranslations("settings.embeddings");
+  const model = s.state.model;
+  const pct = s.total > 0 ? Math.floor((s.covered / s.total) * 100) : 100;
+  const problem = s.state.reason_code;
+  const name = (id: string) => modelName(id, s.local.models);
+  // While texts are indexed for a new model, search still uses the previous one.
+  const current = model && reindexing(s) && s.state.active ? s.state.active : model;
+  return (
+    <div className="flex flex-col gap-2 rounded-xl bg-surface px-3 py-2" data-testid="embeddings-state">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="text-muted">{t("state")}</span>
-        {s.state.model ? (
-          <InfoBadge info={t("modelInfo")} size="sm" variant="light" color="accent">
-            {s.state.model}
-          </InfoBadge>
+        {model ? (
+          <>
+            <InfoBadge info={t("modelInfo")} size="sm" variant="light" color="accent">
+              {name(current ?? model)}
+            </InfoBadge>
+            <InfoBadge
+              info={s.state.local ? t("localInfo") : t("remoteInfo")}
+              size="sm"
+              variant="outline"
+              color={s.state.local ? "accent" : "yellow"}
+            >
+              {s.state.local ? t("local") : t("remote")}
+            </InfoBadge>
+          </>
         ) : (
           <InfoBadge info={t("unavailableInfo")} size="sm" variant="light" color="gray">
             {t("unavailable")}
           </InfoBadge>
         )}
-        {s.state.model && (
-          <InfoBadge
-            info={s.state.local ? t("localInfo") : t("remoteInfo")}
-            size="sm"
-            variant="outline"
-            color={s.state.local ? "accent" : "yellow"}
-          >
-            {s.state.local ? t("local") : t("remote")}
-          </InfoBadge>
-        )}
-        {s.state.active === s.state.model && s.state.model ? (
-          <span className="text-muted">{t("active")}</span>
-        ) : (
-          s.state.model && <span className="text-muted">{t("switching")}</span>
-        )}
       </div>
-      {s.state.reason && <p className="m-0 text-xs text-muted">{s.state.reason}</p>}
-      {s.state.model && (
+      {!model && problem && problem !== "off" && (
+        <p className="m-0 text-xs text-warn" role="status">
+          {t.has(`problems.${problem}`) ? t(`problems.${problem}`) : s.state.reason}
+        </p>
+      )}
+      {model && reindexing(s) && (
         <div className="flex flex-col gap-1">
+          <p className="m-0 text-xs text-muted">
+            {s.state.active ? t("switching", { model: name(model) }) : t("indexing")}
+          </p>
           <Progress value={pct} color="accent" size="sm" aria-label={t("coverage")} />
           <span className="text-[11px] text-muted">{t("covered", { done: s.covered, total: s.total })}</span>
         </div>
       )}
-      <form
-        className="flex flex-col gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          save.mutate(
-            {
-              mode: d.mode,
-              provider_id: d.mode === "provider" ? d.provider_id : null,
-              model: d.model.trim() || null,
-              allow_remote: d.allow_remote,
-            },
-            {
-              onError: notify.error,
-              onSuccess: () => {
-                setDraft(null);
-                notify.saved();
-              },
-            },
-          );
-        }}
-      >
-        <SegmentedControl
-          size="xs"
-          value={d.mode}
-          onChange={(mode) => setDraft({ ...d, mode })}
-          data={[
-            { value: "local", label: t("modes.local") },
-            { value: "provider", label: t("modes.provider") },
-            { value: "off", label: t("modes.off") },
-          ]}
-        />
-        {d.mode === "local" && (
-          <div className="flex flex-col gap-2">
-            <Select
-              size="xs"
-              label={t("localModel")}
-              placeholder="multilingual-e5-small"
-              value={d.model || null}
-              onChange={(v) => setDraft({ ...d, model: v ?? "" })}
-              data={s.installed}
-              error={errs.model}
-              clearable
-            />
-            <p className="m-0 text-[11px] text-muted">
-              {s.installed.length === 0 ? t("noneInstalled") : t("installHelp")}
-            </p>
+    </div>
+  );
+}
+
+/** The models that run on this server: install, follow, use and remove them with buttons. */
+function LocalModels({ s }: { s: Settings }) {
+  const t = useTranslations("settings.embeddings");
+  const format = useFormatter();
+  const machine = s.local.machine;
+  const engine = s.local.engine;
+  const gb = (mb: number) =>
+    format.number(mb / 1024, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 });
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-xs text-muted">{t("localIntro")}</p>
+      {engine !== "ready" && (
+        <p className="m-0 text-xs text-warn" role="status" data-testid="embeddings-engine">
+          {t(`engine.${engine === "build" || engine === "library" ? engine : "worker"}`)}
+        </p>
+      )}
+      {machine && (
+        <p className="m-0 text-xs text-muted" data-testid="embeddings-machine">
+          {t("machine", {
+            cores: machine.cores,
+            memory: gb(machine.memory_mb),
+            disk: machine.disk_free_mb == null ? "?" : gb(machine.disk_free_mb),
+          })}
+        </p>
+      )}
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
+        {ordered(s.local.models).map((m) => (
+          <ModelRow key={m.id} s={s} model={m} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+type Ask = "install" | "use" | "remove" | null;
+
+function ModelRow({ s, model }: { s: Settings; model: Model }) {
+  const t = useTranslations("settings.embeddings");
+  const format = useFormatter();
+  const fail = useFail();
+  const notify = useNotify();
+  const install = useInstallEmbeddingModel();
+  const cancel = useCancelEmbeddingModel();
+  const remove = useRemoveEmbeddingModel();
+  const save = useSetEmbeddingSettings();
+  const [ask, setAsk] = useState<Ask>(null);
+  const mb = (bytes: number) =>
+    format.number(bytes / 2 ** 20, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 });
+  const size = mb(model.size);
+  const host = hostOf(model.source);
+  const progress = percent(model);
+  const busy = isBusy(model);
+  const installed = model.state === "installed";
+  const rating = model.assessment?.rating as keyof typeof ratingColor | undefined;
+  const engineOff = installBlocked(s);
+  const stays = removeBlocked(model);
+  const languages = model.languages.includes("multi")
+    ? t("multilingual")
+    : model.languages.map((l) => l.toUpperCase()).join(", ");
+  const details = [
+    model.languages.length > 0 ? languages : null,
+    model.size > 0 ? size : null,
+    model.memory_mb ? t("memoryNeed", { memory: mb(model.memory_mb * 2 ** 20) }) : null,
+    model.license,
+  ].filter(Boolean);
+  const close = () => setAsk(null);
+
+  return (
+    <li
+      className="flex flex-col gap-2 rounded-xl border border-line px-3 py-2"
+      data-testid={`embedding-model-${model.id}`}
+    >
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="min-w-0 flex-[1_1_220px]">
+          <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
+            {model.name}
+            {model.tier ? (
+              <InfoBadge
+                info={t(`tierInfo.${model.tier}`)}
+                size="xs"
+                variant={model.tier === "recommended" ? "filled" : "light"}
+                color={model.tier === "recommended" ? "accent" : "gray"}
+              >
+                {t(`tiers.${model.tier}`)}
+              </InfoBadge>
+            ) : (
+              <InfoBadge info={t("byHandInfo")} size="xs" variant="light" color="gray">
+                {t("byHand")}
+              </InfoBadge>
+            )}
           </div>
-        )}
-        {d.mode === "provider" && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Select
-              size="xs"
-              label={t("provider")}
-              value={d.provider_id}
-              onChange={(v) => setDraft({ ...d, provider_id: v })}
-              data={shared.map((p) => ({ value: p.id, label: providerName(p) }))}
-              error={errs.provider_id}
-            />
-            <TextInput
-              size="xs"
-              label={t("model")}
-              placeholder="nomic-embed-text"
-              value={d.model}
-              error={errs.model}
-              onChange={(e) => setDraft({ ...d, model: e.currentTarget.value })}
-            />
-            <Switch
-              className="sm:col-span-2"
-              size="xs"
-              color="accent"
-              label={t("allowRemote")}
-              description={t("allowRemoteHelp")}
-              checked={d.allow_remote}
-              onChange={(e) => setDraft({ ...d, allow_remote: e.currentTarget.checked })}
-            />
-          </div>
-        )}
-        <div>
-          <SubmitButton
-            size="compact-sm"
-            disabled={!draft}
-            reason={tc("common.nothingChanged")}
-            loading={save.isPending}
-          >
-            {t("save")}
-          </SubmitButton>
+          {details.length > 0 && <p className="m-0 text-xs text-muted">{details.join(" · ")}</p>}
         </div>
-      </form>
-    </Card>
+        <div className="flex flex-wrap items-center gap-2">
+          {rating && !installed && (
+            <InfoBadge info={t(`ratingInfo.${rating}`)} size="sm" color={ratingColor[rating]} variant="light">
+              {t(`rating.${rating}`)}
+            </InfoBadge>
+          )}
+          {model.in_use ? (
+            <InfoBadge info={t("inUseInfo")} size="sm" color="accent" variant="outline">
+              {t("inUse")}
+            </InfoBadge>
+          ) : (
+            installed && (
+              <InfoBadge info={t("installedInfo")} size="sm" color="teal" variant="outline">
+                {t("installed")}
+              </InfoBadge>
+            )
+          )}
+          {installed && !model.in_use && (
+            <Button size="compact-sm" variant="light" onClick={() => setAsk("use")}>
+              {t("use")}
+            </Button>
+          )}
+          {installed && (
+            <DisabledReason reason={stays ? t(`removeBlocked.${stays}`) : null}>
+              <Button
+                size="compact-sm"
+                variant="subtle"
+                color="red"
+                disabled={!!stays}
+                onClick={() => setAsk("remove")}
+              >
+                {t("remove")}
+              </Button>
+            </DisabledReason>
+          )}
+          {!installed && !busy && model.tier && (
+            <DisabledReason reason={engineOff ? t(`engine.${engineOff}`) : null}>
+              <Button
+                size="compact-sm"
+                variant={model.tier === "recommended" ? "filled" : "light"}
+                disabled={!!engineOff}
+                onClick={() => setAsk("install")}
+              >
+                {model.state === "failed" ? t("retry") : t("install")}
+              </Button>
+            </DisabledReason>
+          )}
+          {busy && (
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={cancel.isPending}
+              onClick={() => cancel.mutate(model.id, { onError: fail })}
+            >
+              {t("cancel")}
+            </Button>
+          )}
+        </div>
+      </div>
+      {busy && (
+        <div className="flex flex-col gap-1" role="status">
+          <Progress
+            value={progress ?? 0}
+            animated={model.state === "waiting"}
+            striped={model.state === "waiting"}
+            color="accent"
+            size="sm"
+            aria-label={t("downloadProgress", { name: model.name })}
+          />
+          <span className="text-[11px] text-muted">
+            {model.state === "waiting" && model.received === 0
+              ? t(s.local.engine === "worker" ? "waitingWorker" : "waiting")
+              : t("receiving", { percent: progress ?? 0, done: mb(model.received), total: size })}
+          </span>
+        </div>
+      )}
+      {model.state === "failed" && (
+        <p className="m-0 text-xs text-red-500" role="alert">
+          {t(`failed.${model.error && t.has(`failed.${model.error}`) ? model.error : "other"}`)}
+        </p>
+      )}
+      {!installed && model.assessment && model.assessment.reasons.length > 0 && (
+        <p className="m-0 text-xs text-muted">
+          {model.assessment.reasons.map((r) => t(`reasons.${r}`)).join(" ")}
+        </p>
+      )}
+
+      <FormModal opened={ask === "install"} onClose={close} title={t("installTitle", { name: model.name })}>
+        <div className="flex flex-col gap-3 text-sm">
+          <p className="m-0">{t("installWhat", { host })}</p>
+          <dl className="m-0 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-xs">
+            <dt className="text-muted">{t("facts.size")}</dt>
+            <dd className="m-0">{size}</dd>
+            {model.memory_mb ? (
+              <>
+                <dt className="text-muted">{t("facts.memory")}</dt>
+                <dd className="m-0">{mb(model.memory_mb * 2 ** 20)}</dd>
+              </>
+            ) : null}
+            <dt className="text-muted">{t("facts.languages")}</dt>
+            <dd className="m-0">{languages}</dd>
+            <dt className="text-muted">{t("facts.license")}</dt>
+            <dd className="m-0">{model.license}</dd>
+            <dt className="text-muted">{t("facts.source")}</dt>
+            <dd className="m-0 min-w-0 break-all">
+              {model.source ? (
+                <Anchor href={model.source} target="_blank" rel="noreferrer" size="xs">
+                  {host}
+                </Anchor>
+              ) : (
+                host
+              )}
+            </dd>
+          </dl>
+          <p className="m-0 text-xs text-muted">
+            {s.local.takes_next ? t("installThenUsed") : t("installThenChoose")}
+          </p>
+          {rating === "not_recommended" && (
+            <p className="m-0 text-xs text-warn" role="alert">
+              {t("notRecommendedWarning")}
+            </p>
+          )}
+          <FormActions onCancel={close}>
+            <Button
+              loading={install.isPending}
+              onClick={() => install.mutate(model.id, { onError: fail, onSuccess: close })}
+            >
+              {t("installConfirm", { size })}
+            </Button>
+          </FormActions>
+        </div>
+      </FormModal>
+
+      <FormModal opened={ask === "use"} onClose={close} title={t("useTitle", { name: model.name })}>
+        <div className="flex flex-col gap-3 text-sm">
+          <p className="m-0">{t("useWhat")}</p>
+          <FormActions onCancel={close}>
+            <Button
+              loading={save.isPending}
+              onClick={() =>
+                save.mutate(
+                  { mode: "local", provider_id: null, model: model.id, allow_remote: s.allow_remote },
+                  {
+                    onError: fail,
+                    onSuccess: () => {
+                      close();
+                      notify.saved();
+                    },
+                  },
+                )
+              }
+            >
+              {t("useConfirm")}
+            </Button>
+          </FormActions>
+        </div>
+      </FormModal>
+
+      <FormModal opened={ask === "remove"} onClose={close} title={t("removeTitle", { name: model.name })}>
+        <div className="flex flex-col gap-3 text-sm">
+          <p className="m-0">{model.tier ? t("removeWhat") : t("removeWhatByHand")}</p>
+          <FormActions onCancel={close}>
+            <Button
+              color="red"
+              loading={remove.isPending}
+              onClick={() => remove.mutate(model.id, { onError: fail, onSuccess: close })}
+            >
+              {t("remove")}
+            </Button>
+          </FormActions>
+        </div>
+      </FormModal>
+    </li>
+  );
+}
+
+type Draft = { provider_id: string | null; model: string; allow_remote: boolean };
+
+/** A provider shared on this server turns the texts into vectors. */
+function ProviderForm({ s }: { s: Settings }) {
+  const t = useTranslations("settings.embeddings");
+  const tc = useTranslations();
+  const providers = useProviders();
+  const providerName = useProviderName();
+  const save = useSetEmbeddingSettings();
+  const notify = useNotify();
+  const errs = fieldErrors(save.error, tc);
+  const mine = s.mode === "provider";
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const d: Draft = draft ?? {
+    provider_id: mine ? (s.provider_id ?? null) : null,
+    model: mine ? (s.model ?? "") : "",
+    allow_remote: s.allow_remote,
+  };
+  const shared = (providers.data ?? []).filter((p) => p.shared);
+  const missing = !d.provider_id || !d.model.trim();
+  return (
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save.mutate(
+          {
+            mode: "provider",
+            provider_id: d.provider_id,
+            model: d.model.trim() || null,
+            allow_remote: d.allow_remote,
+          },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              setDraft(null);
+              notify.saved();
+            },
+          },
+        );
+      }}
+    >
+      <p className="m-0 text-xs text-muted">{shared.length > 0 ? t("providerIntro") : t("noShared")}</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Select
+          size="xs"
+          label={t("provider")}
+          value={d.provider_id}
+          onChange={(v) => setDraft({ ...d, provider_id: v })}
+          data={shared.map((p) => ({ value: p.id, label: providerName(p) }))}
+          error={errs.provider_id}
+        />
+        <TextInput
+          size="xs"
+          label={t("model")}
+          placeholder="nomic-embed-text"
+          value={d.model}
+          error={errs.model}
+          onChange={(e) => setDraft({ ...d, model: e.currentTarget.value })}
+        />
+        <Switch
+          className="sm:col-span-2"
+          size="xs"
+          color="accent"
+          label={t("allowRemote")}
+          description={t("allowRemoteHelp")}
+          checked={d.allow_remote}
+          onChange={(e) => setDraft({ ...d, allow_remote: e.currentTarget.checked })}
+        />
+      </div>
+      <div>
+        <SubmitButton
+          size="compact-sm"
+          disabled={missing || (mine && !draft)}
+          reason={missing ? undefined : tc("common.nothingChanged")}
+          loading={save.isPending}
+        >
+          {t("useProvider")}
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** Search finds the words typed, and nothing more. */
+function WordsOnly({ s }: { s: Settings }) {
+  const t = useTranslations("settings.embeddings");
+  const save = useSetEmbeddingSettings();
+  const notify = useNotify();
+  const chosen = s.mode === "off";
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-xs text-muted">{t("wordsIntro")}</p>
+      <div>
+        <DisabledReason reason={chosen ? t("wordsChosen") : null}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            disabled={chosen}
+            loading={save.isPending}
+            onClick={() =>
+              save.mutate(
+                { mode: "off", provider_id: null, model: null, allow_remote: s.allow_remote },
+                { onError: notify.error, onSuccess: () => notify.saved() },
+              )
+            }
+          >
+            {t("useWords")}
+          </Button>
+        </DisabledReason>
+      </div>
+    </div>
   );
 }

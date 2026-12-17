@@ -8,6 +8,7 @@ import { useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
+import { pollEvery } from "./embeddingModels";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -1348,12 +1349,33 @@ export function useImportMemory() {
   );
 }
 
+/** How memory search finds meaning; asked again while a model downloads or texts are indexed. */
 export function useEmbeddingSettings(enabled: boolean) {
   return useQuery({
     queryKey: memoryKeys.embeddings,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/embeddings")),
+    refetchInterval: (q) => pollEvery(q.state.data),
   });
+}
+
+/** Asks the worker to download a model of the catalog (ADR-0062). */
+export function useInstallEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/admin/embeddings/models/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useCancelEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/admin/embeddings/models/{id}/cancel", { params: { path: { id } } })),
+  );
+}
+
+export function useRemoveEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/admin/embeddings/models/{id}", { params: { path: { id } } })),
+  );
 }
 
 export function useSetEmbeddingSettings() {
