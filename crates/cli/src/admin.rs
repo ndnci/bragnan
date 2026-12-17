@@ -320,14 +320,26 @@ pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Resu
         UpdateAction::Status => {
             println!("this version: {}", env!("CARGO_PKG_VERSION"));
             let Some(u) = &cfg.updates else {
-                println!("update checks are off (set BRAGNAN_UPDATE_MANIFEST_URL to turn them on)");
+                println!(
+                    "update checks are off: this build has no release list (set BRAGNAN_UPDATE_MANIFEST_URL)"
+                );
                 return Ok(());
             };
             println!("channel: {}", u.channel);
-            let (checked_at, error, releases): (Option<OffsetDateTime>, Option<String>, serde_json::Value) =
-                sqlx::query_as("SELECT checked_at, error, releases FROM update_status")
-                    .fetch_one(db.system())
-                    .await?;
+            let (checked_at, error, releases, checks_on): (
+                Option<OffsetDateTime>,
+                Option<String>,
+                serde_json::Value,
+                bool,
+            ) = sqlx::query_as("SELECT checked_at, error, releases, checks_on FROM update_status")
+                .fetch_one(db.system())
+                .await?;
+            if !checks_on {
+                println!(
+                    "update checks are off: an administrator switched them off in Administration → Updates"
+                );
+                return Ok(());
+            }
             match checked_at {
                 Some(t) => println!("last check: {}", t.format(&Rfc3339)?),
                 None => println!("last check: never"),
@@ -346,7 +358,9 @@ pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Resu
                     r.get("published_at").and_then(|v| v.as_str()).unwrap_or("?")
                 );
             }
-            println!("to update, follow docs/operations/updates.md (backup first, then pull the new images)");
+            println!(
+                "to update: Administration → Updates, or `./install.sh update` on installs made by install.sh (docs/operations/updates.md)"
+            );
         }
         UpdateAction::Check => {
             if cfg.updates.is_none() {

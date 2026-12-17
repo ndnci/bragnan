@@ -14,6 +14,7 @@ it is. A mitigation listed as **planned** does not exist yet; the plan item that
 | Secrets: vault items, model provider keys, connector tokens, TOTP seeds | PostgreSQL, sealed with envelope encryption (ADR-0006); the master key stays outside the database |
 | Accounts and sessions | Password hashes (Argon2id), hashed session and refresh tokens, passkey public keys (ADR-0017) |
 | The host and its network | The machine running Bragnan, its LAN and the cloud metadata service |
+| The container engine | Reached only by the manager (ADR-0063), on installs made by `install.sh` |
 | Money | Model provider spending, bounded by budgets (ADR-0010) |
 | Integrity of actions | What the agent does outside Bragnan: emails, API calls, purchases |
 
@@ -442,6 +443,32 @@ the platform without Bragnan.
 
 **Residual:** the platform downloads an image by its tag; what the registry serves for that tag is
 trusted. Delete the token on the platform when you disconnect it: Bragnan only forgets it.
+
+### Misused manager
+
+On installs made by `install.sh`, the manager updates Bragnan, backs it up and adds or removes the
+antivirus, the voice service and the code sandbox when an administrator asks (ADR-0063). It holds
+the container engine's socket, so whoever makes it run a command of their choice controls the
+machine.
+
+- **A closed list of actions.** Update to a version, back up, add or remove one of three named
+  parts. Each one is a fixed command of the install's own `install.sh`; no text from a request
+  reaches a command line, except a version that parses as a semantic version and is in the signed
+  release list.
+- **It trusts nobody's word for a version.** The manager downloads and verifies the signed release
+  list itself, then the deployment files against the SHA-256 that the list gives, before it changes
+  anything. A tampered list, a wrong signature or a different file stops the update.
+- **Only the API reaches it.** It listens on the internal network only, and every request but its
+  health check needs a token of its own, at least 32 characters, compared in constant time, that
+  the installer writes in a file readable by the manager and the API only. The token is never
+  logged, returned by an API or given to the model.
+- **What a stolen administrator session allows.** Asking for one of these actions after typing the
+  account's password again (or signing in again, for accounts without a password); a backup alone
+  needs no password because it changes nothing that runs. Every request is in the audit log.
+- The assistant has no tool that reaches the manager, so no content it reads can start an update.
+
+**Residual:** images are downloaded by the tag the release list names, and what the registry serves
+for that tag is trusted. A person with a shell on the server bypasses all of this, as before.
 
 ### Stolen or misused OAuth sign-ins
 
