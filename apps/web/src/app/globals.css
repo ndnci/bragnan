@@ -50,6 +50,15 @@
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
+  /* Outlined badges: Mantine's own shades are too pale for small words on white. */
+  --mantine-color-gray-outline: var(--muted);
+  --mantine-color-teal-outline: var(--ok);
+  --mantine-color-yellow-outline: var(--warn);
+  --mantine-color-blue-outline: var(--mantine-color-blue-9);
+}
+/* Our own palette gets its variables from Mantine's provider, whose selector is stronger. */
+:root:root[data-mantine-color-scheme="light"] {
+  --mantine-color-accent-outline: var(--mantine-color-accent-7);
 }
 
 /* Mantine's neutral surfaces follow our tokens (default buttons, inputs, popovers, notifications). */
