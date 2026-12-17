@@ -2,7 +2,7 @@
 
 import { Alert, Button, Select, Switch, Table, TextInput } from "@mantine/core";
 import { IconBell, IconBellOff, IconDeviceDesktop, IconSend, IconTrash } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
   useAddPushDevice,
@@ -15,6 +15,7 @@ import {
   type NotificationSettings,
 } from "@/lib/api";
 import { currentSubscription, pushSupport, subscribe, unsubscribe, type PushSupport } from "@/lib/push";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** The kinds people can tune per channel, in the order shown. */
@@ -46,7 +47,7 @@ export function NotificationsSettings() {
 
 function ThisBrowser({ publicKey }: { publicKey: string }) {
   const t = useTranslations("notificationSettings");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const devices = usePushDevices();
   const add = useAddPushDevice();
@@ -168,7 +169,7 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
                   <small className="block text-[11px] text-muted">
                     {d.service} ·{" "}
                     {d.last_success_at
-                      ? t("devices.lastDelivery", { date: format.relativeTime(new Date(d.last_success_at)) })
+                      ? t("devices.lastDelivery", { date: ago(d.last_success_at) })
                       : t("devices.never")}
                   </small>
                 </div>

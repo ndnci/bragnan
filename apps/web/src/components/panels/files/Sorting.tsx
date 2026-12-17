@@ -18,6 +18,7 @@ import {
   type FileSorting,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { rich } from "@/lib/rich";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
 
@@ -155,7 +156,7 @@ function RuleRow({
           </Badge>
         </span>
         <span className="block text-xs text-muted">
-          {summary(rule)} → {folder}
+          {summary(rule)} {rich.arrow()} {folder}
           {rule.add_tags.length > 0 && ` · ${rule.add_tags.map((x) => `#${x}`).join(" ")}`}
         </span>
       </div>
@@ -438,7 +439,9 @@ function Past({ action: a, folder }: { action: FileSorting; folder: string }) {
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <div className="min-w-0 flex-1">
-        <span className="block truncate text-sm">{t("movedTo", { file: a.file_name, folder })}</span>
+        <span className="block truncate text-sm">
+          {t.rich("movedTo", { ...rich, file: a.file_name, folder })}
+        </span>
         <span className="block text-xs text-muted">
           {t("byRule", { rule: a.rule_name })} ·{" "}
           {format.dateTime(new Date(when), { dateStyle: "medium", timeStyle: "short" })}

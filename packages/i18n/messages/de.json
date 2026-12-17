@@ -1262,7 +1262,7 @@
       "prompt": "Anfrage an Bragnan",
       "promptHelp": "Läuft wie eine Nachricht von Ihnen, mit Ihren Berechtigungen; heikle Aktionen fragen weiterhin vorher.",
       "title": "Titel",
-      "titleHelp": "{date} wird zum Datum der Ausführung.",
+      "titleHelp": "'{date}' wird zum Datum der Ausführung.",
       "notes": "Notizen",
       "body": "Nachricht",
       "priority": "Priorität",
@@ -1291,7 +1291,7 @@
       "shownOnce": "Jetzt kopieren: Es wird nicht erneut angezeigt",
       "url": "URL",
       "secret": "Geheimnis",
-      "howTo": "Senden Sie den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1=<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>.",
+      "howTo": "Senden Sie den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1='<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>'.",
       "copy": "{what} kopieren",
       "copyShort": "Kopieren",
       "copied": "Kopiert"
@@ -1535,7 +1535,7 @@
         "more": "und {count} weitere"
       },
       "moveTo": "„{file}“ nach {folder} verschieben",
-      "movedTo": "„{file}“ → {folder}",
+      "movedTo": "„{file}“ <arrow></arrow> {folder}",
       "byRule": "Regel „{rule}“",
       "duplicate": "Derselbe Inhalt liegt dort schon als „{name}“.",
       "accept": "Verschieben",
@@ -1601,7 +1601,7 @@
       "start": "Kopieren starten",
       "startConfirm": "Kopieren starten? Neue Uploads landen ab jetzt im neuen Speicher.",
       "current": "Laufende Verschiebung",
-      "route": "{from} → {to}",
+      "route": "{from} <arrow></arrow> {to}",
       "progress": "Kopierfortschritt",
       "copied": "{done} von {total} kopiert ({size} von {totalSize})",
       "failedCount": "{count, plural, one {# fehlgeschlagen} other {# fehlgeschlagen}}",
@@ -1642,7 +1642,7 @@
     "empty": "Nichts gefunden.",
     "searching": "Suche läuft…",
     "results": "{count, plural, =0 {Keine Treffer} one {# Treffer} other {# Treffer}}",
-    "keyboardHelp": "↑ ↓ zum Wählen · Enter zum Öffnen · Esc zum Schließen",
+    "keyboardHelp": "<kbd><up></up></kbd> <kbd><down></down></kbd> zum Wählen · <kbd>Enter</kbd> zum Öffnen · <kbd>Esc</kbd> zum Schließen",
     "groups": {
       "places": "Gehe zu",
       "settings": "Einstellungen",
@@ -2229,7 +2229,7 @@
     "days": "{count, plural, one {# Tag} other {# Tagen}}",
     "password": "Dein Bragnan-Passwort",
     "createdTitle": "Token „{name}“ erstellt",
-    "createdHelp": "Kopiere es jetzt: Es wird nur einmal angezeigt. Sende es als „Authorization: Bearer <Token>“.",
+    "createdHelp": "Kopiere es jetzt: Es wird nur einmal angezeigt. Sende es als „Authorization: Bearer '<Token>'“.",
     "copy": "Kopieren",
     "copied": "Kopiert",
     "done": "Fertig"
@@ -2374,7 +2374,7 @@
         "ok": "Spracherkennung und Stimmen laufen auf diesem Server ({stt} und {tts} installiert); Audio verlässt ihn nicht.",
         "off": "Kein Sprachdienst auf diesem Server; alle nutzen die Sprachfunktionen ihres Browsers oder einen Modellanbieter. Setze BRAGNAN_VOICE_URL, um einen hinzuzufügen.",
         "unreachable": "Der Sprachdienst antwortet nicht unter seiner Adresse. Bis dahin läuft Sprache über den Browser oder einen Anbieter.",
-        "missing": "Der Sprachdienst antwortet, aber es fehlt ein Spracherkennungsmodell oder eine Stimme. Installiere sie unter Einstellungen → Sprache.",
+        "missing": "Der Sprachdienst antwortet, aber es fehlt ein Spracherkennungsmodell oder eine Stimme. Installiere sie unter Einstellungen <arrow></arrow> Sprache.",
         "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}): Sprache kann sehr langsam sein. Wähle ein kleineres Modell."
       }
     }
@@ -2530,7 +2530,7 @@
       "intro": "Diese App darf dann:",
       "listLabel": "Berechtigungen",
       "nothing": "Nichts außer ihren eigenen Werkzeugen: kein Netzwerk, kein Speicher, keine Geheimnisse.",
-      "always": "Deine Werkzeugregeln unter Einstellungen → Berechtigungen gelten weiterhin, und du kannst sie jederzeit deinstallieren.",
+      "always": "Deine Werkzeugregeln unter Einstellungen <arrow></arrow> Berechtigungen gelten weiterhin, und du kannst sie jederzeit deinstallieren.",
       "install": "Installieren",
       "update": "Aktualisieren",
       "rollback": "Zurückgehen",
@@ -2757,7 +2757,7 @@
     "sources": {
       "title": "Registries",
       "intro": "App-Registries, die diese Instanz liest. Aktualisieren Sie eine, um ihre geprüften Apps zu sehen, und fügen Sie dann eine Version zum Katalog hinzu.",
-      "none": "Keine Registry konfiguriert. Administratoren tragen sie in BRAGNAN_APP_REGISTRIES als <URL>|<öffentlicher Schlüssel> ein.",
+      "none": "Keine Registry konfiguriert. Administratoren tragen sie in BRAGNAN_APP_REGISTRIES als '<URL>'|'<öffentlicher Schlüssel>' ein.",
       "readAt": "gelesen {date}",
       "notRead": "noch nicht gelesen",
       "refresh": "Aktualisieren",
@@ -2948,7 +2948,7 @@
       "title": "Bragnan aus anderen Apps nutzen",
       "intro": "Apps, die MCP sprechen, können die Werkzeuge deines Assistenten über diese Adresse nutzen.",
       "url": "MCP-Adresse",
-      "rules": "Melde dich mit einem API-Token aus Dein Konto → Geräte an; ein Nur-Lese-Token bietet nur lesende Werkzeuge an. Nur Werkzeuge, die ohne Nachfrage erlaubt sind, werden angeboten, und jeder Aufruf erscheint unter Aktivität."
+      "rules": "Melde dich mit einem API-Token aus Dein Konto <arrow></arrow> Geräte an; ein Nur-Lese-Token bietet nur lesende Werkzeuge an. Nur Werkzeuge, die ohne Nachfrage erlaubt sind, werden angeboten, und jeder Aufruf erscheint unter Aktivität."
     },
     "signIn": {
       "title": "Anmeldung",
@@ -3091,7 +3091,7 @@
     "off": "Nichts behalten",
     "captures": "Ein Bild pro Schritt",
     "offHint": "Du kannst den Browser live ansehen; nach der Anfrage wird nichts behalten.",
-    "capturesHint": "Nach jeder Seite, die dein Assistent öffnet oder bedient, kommt ein Bild der Seite in Dateien → Browser recordings (höchstens 100 pro Anfrage).",
+    "capturesHint": "Nach jeder Seite, die dein Assistent öffnet oder bedient, kommt ein Bild der Seite in Dateien <arrow></arrow> Browser recordings (höchstens 100 pro Anfrage).",
     "warning": "Bilder zeigen, was die Seite zeigte, persönliche Daten eingeschlossen. Nichts wird behalten, während du den Browser steuerst oder ein Passwortfeld ausgefüllt ist, aber eine Seite kann andere private Informationen zeigen.",
     "days": "Bilder behalten (Tage)",
     "daysHint": "Danach werden sie endgültig gelöscht.",

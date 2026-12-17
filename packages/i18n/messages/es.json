@@ -1262,7 +1262,7 @@
       "prompt": "Petición a Bragnan",
       "promptHelp": "Se ejecuta como un mensaje tuyo, con tus permisos; las acciones delicadas siguen pidiendo confirmación.",
       "title": "Título",
-      "titleHelp": "{date} se convierte en la fecha de la ejecución.",
+      "titleHelp": "'{date}' se convierte en la fecha de la ejecución.",
       "notes": "Notas",
       "body": "Mensaje",
       "priority": "Prioridad",
@@ -1291,7 +1291,7 @@
       "shownOnce": "Cópialo ahora: no se volverá a mostrar",
       "url": "URL",
       "secret": "Secreto",
-      "howTo": "Envía el cuerpo por POST con X-Bragnan-Timestamp (segundos Unix) y X-Bragnan-Signature: v1=<HMAC-SHA256 en hexadecimal de «timestamp.cuerpo» con el secreto>.",
+      "howTo": "Envía el cuerpo por POST con X-Bragnan-Timestamp (segundos Unix) y X-Bragnan-Signature: v1='<HMAC-SHA256 en hexadecimal de «timestamp.cuerpo» con el secreto>'.",
       "copy": "Copiar: {what}",
       "copyShort": "Copiar",
       "copied": "Copiado"
@@ -1535,7 +1535,7 @@
         "more": "y {count} más"
       },
       "moveTo": "Mover «{file}» a {folder}",
-      "movedTo": "«{file}» → {folder}",
+      "movedTo": "«{file}» <arrow></arrow> {folder}",
       "byRule": "Regla «{rule}»",
       "duplicate": "El mismo contenido ya está allí como «{name}».",
       "accept": "Mover",
@@ -1601,7 +1601,7 @@
       "start": "Empezar a copiar",
       "startConfirm": "¿Empezar a copiar? Las nuevas subidas irán al nuevo almacenamiento a partir de ahora.",
       "current": "Movimiento en curso",
-      "route": "{from} → {to}",
+      "route": "{from} <arrow></arrow> {to}",
       "progress": "Progreso de la copia",
       "copied": "{done} de {total} copiados ({size} de {totalSize})",
       "failedCount": "{count, plural, one {# fallido} other {# fallidos}}",
@@ -1642,7 +1642,7 @@
     "empty": "Sin resultados.",
     "searching": "Buscando…",
     "results": "{count, plural, =0 {Sin resultados} one {# resultado} other {# resultados}}",
-    "keyboardHelp": "↑ ↓ para moverte · Intro para abrir · Esc para cerrar",
+    "keyboardHelp": "<kbd><up></up></kbd> <kbd><down></down></kbd> para moverte · <kbd>Intro</kbd> para abrir · <kbd>Esc</kbd> para cerrar",
     "groups": {
       "places": "Ir a",
       "settings": "Ajustes",
@@ -2229,7 +2229,7 @@
     "days": "{count, plural, one {# día} other {# días}}",
     "password": "Tu contraseña de Bragnan",
     "createdTitle": "Token «{name}» creado",
-    "createdHelp": "Cópialo ahora: solo se muestra una vez. Envíalo como «Authorization: Bearer <token>».",
+    "createdHelp": "Cópialo ahora: solo se muestra una vez. Envíalo como «Authorization: Bearer '<token>'».",
     "copy": "Copiar",
     "copied": "Copiado",
     "done": "Hecho"
@@ -2374,7 +2374,7 @@
         "ok": "La transcripción y las voces funcionan en este servidor ({stt} y {tts} instalados); el audio no sale de él.",
         "off": "No hay servicio de voz en este servidor; cada persona usa la voz de su navegador o un proveedor de modelos. Define BRAGNAN_VOICE_URL para añadir uno.",
         "unreachable": "El servicio de voz no responde en su dirección. Mientras tanto, la voz pasa por el navegador o un proveedor.",
-        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Ajustes → Voz.",
+        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Ajustes <arrow></arrow> Voz.",
         "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño."
       }
     }
@@ -2530,7 +2530,7 @@
       "intro": "Esta app podrá:",
       "listLabel": "Permisos",
       "nothing": "Nada más que sus propias herramientas: sin red, sin almacenamiento, sin secretos.",
-      "always": "Tus reglas de herramientas en Ajustes → Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
+      "always": "Tus reglas de herramientas en Ajustes <arrow></arrow> Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
       "install": "Instalar",
       "update": "Actualizar",
       "rollback": "Volver atrás",
@@ -2757,7 +2757,7 @@
     "sources": {
       "title": "Registros",
       "intro": "Registros de apps que lee esta instancia. Actualiza uno para ver sus apps revisadas y añade una versión al catálogo.",
-      "none": "No hay ningún registro configurado. Los administradores los indican en BRAGNAN_APP_REGISTRIES como <URL>|<clave pública>.",
+      "none": "No hay ningún registro configurado. Los administradores los indican en BRAGNAN_APP_REGISTRIES como '<URL>'|'<clave pública>'.",
       "readAt": "leído el {date}",
       "notRead": "aún no leído",
       "refresh": "Actualizar",
@@ -2948,7 +2948,7 @@
       "title": "Usar Bragnan desde otras apps",
       "intro": "Las apps que hablan MCP pueden usar las herramientas de tu asistente a través de esta dirección.",
       "url": "Dirección MCP",
-      "rules": "Inicia sesión con un token de API de Tu cuenta → Dispositivos; un token de solo lectura solo ofrece herramientas que leen. Solo se ofrecen las herramientas permitidas sin preguntar, y cada llamada aparece en Actividad."
+      "rules": "Inicia sesión con un token de API de Tu cuenta <arrow></arrow> Dispositivos; un token de solo lectura solo ofrece herramientas que leen. Solo se ofrecen las herramientas permitidas sin preguntar, y cada llamada aparece en Actividad."
     },
     "signIn": {
       "title": "Inicio de sesión",
@@ -3091,7 +3091,7 @@
     "off": "No se guarda nada",
     "captures": "Una imagen por paso",
     "offHint": "Puedes ver el navegador en directo; no se guarda nada al terminar la petición.",
-    "capturesHint": "Tras cada página que tu asistente abre o en la que actúa, una imagen de la página va a Archivos → Browser recordings (100 como máximo por petición).",
+    "capturesHint": "Tras cada página que tu asistente abre o en la que actúa, una imagen de la página va a Archivos <arrow></arrow> Browser recordings (100 como máximo por petición).",
     "warning": "Las imágenes muestran lo que mostraba la página, datos personales incluidos. No se guarda nada mientras controlas el navegador ni mientras un campo de contraseña tenga contenido, pero una página puede mostrar otra información privada.",
     "days": "Guardar imágenes (días)",
     "daysHint": "Después se eliminan definitivamente.",

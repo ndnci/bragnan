@@ -10,7 +10,7 @@ import {
   IconPinnedOff,
   IconTrash,
 } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   useContextMessages,
@@ -21,6 +21,7 @@ import {
   useSplitContext,
   useUpdateContext,
 } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Context = Schemas["Context"];
@@ -106,7 +107,7 @@ function TopicRow({
   onToggle: () => void;
 }) {
   const t = useTranslations("memory");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const update = useUpdateContext();
   const forget = useForgetContext();
   const notify = useNotify();
@@ -153,7 +154,7 @@ function TopicRow({
             <span aria-hidden="true">·</span>
             <span>{t("topics.memories", { count: c.memory_count })}</span>
             <span aria-hidden="true">·</span>
-            <span>{format.relativeTime(new Date(c.last_active_at))}</span>
+            <span>{ago(c.last_active_at)}</span>
             {c.pinned && (
               <Badge size="xs" variant="light" color="accent">
                 {t("topics.pinned")}

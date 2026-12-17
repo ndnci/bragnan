@@ -14,6 +14,7 @@ import {
   useVaultItem,
   type VaultKind,
 } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
 
@@ -45,6 +46,7 @@ export function ItemDetail({
 }) {
   const t = useTranslations("vault");
   const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const toClipboard = useCopy();
   const detail = useVaultItem(id);
@@ -90,9 +92,7 @@ export function ItemDetail({
             <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>
             {item.shared_with_me && <span>· {t("sharedBy", { name: item.owner_name ?? "?" })}</span>}
             {linked && <span>· {t("sources.from", { name: item.source_name ?? "?" })}</span>}
-            {item.last_used_at && (
-              <span>· {t("lastUsed", { when: format.relativeTime(new Date(item.last_used_at)) })}</span>
-            )}
+            {item.last_used_at && <span>· {t("lastUsed", { when: ago(item.last_used_at) })}</span>}
           </p>
           {item.url && (
             <a

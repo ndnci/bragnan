@@ -5,7 +5,7 @@ import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconDevices, IconLogout } from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
@@ -13,6 +13,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings } from "./BudgetsSettings";
@@ -275,7 +276,7 @@ function Guide() {
 
 function Sessions() {
   const t = useTranslations();
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const { data, isLoading, error, refetch } = useSessions();
   const revoke = useRevokeSession();
   const logout = useLogout();
@@ -302,7 +303,7 @@ function Sessions() {
                 {s.device_name ?? s.user_agent ?? t("settings.unknownDevice")}
               </b>
               <small className="block text-[11px] text-muted">
-                {s.kind} · {t("settings.lastSeen", { date: format.relativeTime(new Date(s.last_seen_at)) })}
+                {s.kind} · {t("settings.lastSeen", { date: ago(s.last_seen_at) })}
               </small>
             </div>
             {s.current ? (

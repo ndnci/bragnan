@@ -2,7 +2,7 @@
 
 import { Alert, Badge, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   draftPackageUrl,
@@ -16,6 +16,7 @@ import {
   type AppDraftDetail,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { PermissionReview } from "./PermissionReview";
 
@@ -39,7 +40,7 @@ function status(d: AppDraft): { key: string; color: string } {
 function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useTranslations("drafts");
   const drafts = useAppDrafts();
-  const format = useFormatter();
+  const ago = useRelativeTime();
   if (!drafts.data) return <PanelSkeleton rows={2} />;
   return (
     <Card id="drafts" title={t("title")} intro={t("intro")}>
@@ -62,7 +63,7 @@ function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
                       {t("line", {
                         id: d.app_id ?? "—",
                         revision: d.revision,
-                        when: format.relativeTime(new Date(d.updated_at)),
+                        when: ago(d.updated_at),
                       })}
                     </span>
                   </span>
@@ -246,15 +247,11 @@ function BackButton({ onBack }: { onBack: () => void }) {
 function BuildCard({ draft }: { draft: AppDraftDetail }) {
   const t = useTranslations("drafts");
   const tr = useTranslations("registry");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const b = draft.build;
   if (!b) return null;
   return (
-    <Card
-      id="draft-build"
-      title={t("build.title")}
-      intro={t("build.intro", { when: format.relativeTime(new Date(b.at)) })}
-    >
+    <Card id="draft-build" title={t("build.title")} intro={t("build.intro", { when: ago(b.at) })}>
       {b.status !== "passed" && (
         <Alert color="red" title={t(`build.failedAt.${b.stage}`)}>
           {t("build.failedHint")}

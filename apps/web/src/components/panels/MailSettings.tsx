@@ -13,7 +13,7 @@ import {
 } from "@mantine/core";
 import { IconBrandGoogle, IconBrandWindows, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   goToSignIn,
@@ -29,6 +29,7 @@ import {
   type MailAccountInput,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Security = "tls" | "starttls" | "none";
@@ -120,7 +121,7 @@ export function MailSettings() {
 
 function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () => void }) {
   const t = useTranslations("mail");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const test = useTestMailAccount();
   const remove = useDeleteMailAccount();
@@ -138,7 +139,7 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
         <b className="block truncate text-[13px] font-medium">{a.label}</b>
         <small className="block truncate text-[11px] text-muted">
           {a.address}
-          {a.checked_at && ` · ${t("checked", { date: format.relativeTime(new Date(a.checked_at)) })}`}
+          {a.checked_at && ` · ${t("checked", { date: ago(a.checked_at) })}`}
         </small>
         {!ok && (
           <small className="block text-[11px] text-red-600">
@@ -437,7 +438,7 @@ function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void 
 function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: () => void }) {
   const t = useTranslations("mail");
   const tc = useTranslations("common");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const update = useUpdateMailAccount();
   const notify = useNotify();
   const commands = useMailCommands(a.id);
@@ -551,7 +552,7 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
                     {c.sender} · {c.subject || "—"}
                     {c.reason && ` · ${t(`commands.reasons.${c.reason}`)}`}
                   </span>
-                  <small className="text-muted">{format.relativeTime(new Date(c.received_at))}</small>
+                  <small className="text-muted">{ago(c.received_at)}</small>
                 </li>
               ))}
             </ul>

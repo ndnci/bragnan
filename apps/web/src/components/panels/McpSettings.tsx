@@ -20,7 +20,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   goToSignIn,
@@ -36,6 +36,8 @@ import {
   type McpToolEntry,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { rich } from "@/lib/rich";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 /** Failures a server check can report (field `url` or `token`). */
@@ -183,7 +185,7 @@ export function McpSettings() {
               )}
             </CopyButton>
           </div>
-          <p className="m-0 text-xs text-muted">{t("endpoint.rules")}</p>
+          <p className="m-0 text-xs text-muted">{t.rich("endpoint.rules", rich)}</p>
         </Card>
       )}
       <AddServer opened={adding} programs={data?.programs ?? false} onClose={() => setAdding(false)} />
@@ -221,7 +223,7 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
 
 function ServerRow({ server: s }: { server: McpServer }) {
   const t = useTranslations("mcp");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const failure = useFailure();
   const check = useCheckMcpServer();
@@ -284,7 +286,7 @@ function ServerRow({ server: s }: { server: McpServer }) {
           </div>
           <small className="block truncate text-[11px] text-muted">
             {program ? <code>{s.command?.join(" ")}</code> : s.url}
-            {s.checked_at && ` · ${t("checked", { date: format.relativeTime(new Date(s.checked_at)) })}`}
+            {s.checked_at && ` · ${t("checked", { date: ago(s.checked_at) })}`}
           </small>
           {program && s.env_names.length > 0 && (
             <small className="block truncate text-[11px] text-muted">

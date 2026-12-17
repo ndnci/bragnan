@@ -28,6 +28,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
 import { SshImport } from "./ImportSsh";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -42,7 +43,7 @@ const STATUS_COLOR: Record<string, string> = {
 /** Settings → Import (ADR-0055): bring what another assistant knows, after a preview. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const imports = useAgentImports();
   const [shown, setShown] = useState<string | null>(null);
   const current = imports.data?.find((i) => i.id === shown) ?? imports.data?.[0];
@@ -64,7 +65,7 @@ export function ImportSettings() {
                 <div className="min-w-0 flex-1">
                   <b className="block text-[13px] font-medium">{t(`platforms.${i.platform}`)}</b>
                   <small className="block truncate text-[11px] text-muted">
-                    {[i.file_name, format.relativeTime(new Date(i.created_at))].filter(Boolean).join(" · ")}
+                    {[i.file_name, ago(i.created_at)].filter(Boolean).join(" · ")}
                   </small>
                 </div>
                 <Badge color={STATUS_COLOR[i.status] ?? "gray"} variant="light">

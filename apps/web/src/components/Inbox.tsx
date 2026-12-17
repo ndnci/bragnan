@@ -2,7 +2,7 @@
 
 import { ActionIcon, Badge, Button, Indicator, Popover, Tooltip } from "@mantine/core";
 import { IconBell, IconChecks, IconShieldQuestion, IconX } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ListSkeleton } from "./panels/ui";
 import {
   useDecideApproval,
@@ -13,11 +13,12 @@ import {
   usePendingApprovals,
 } from "@/lib/api";
 import { openSubject, useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
 
 /** The notification inbox (T-003): a bell with the unread count, approvals included. */
 export function Inbox() {
   const t = useTranslations("inbox");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const open = useUi((s) => s.inboxOpen);
   const setOpen = useUi((s) => s.setInboxOpen);
   const count = useInboxCount();
@@ -106,7 +107,7 @@ export function Inbox() {
                       }}
                     >
                       <span className="block text-[11px] text-muted">
-                        {kind} · {format.relativeTime(new Date(n.created_at))}
+                        {kind} · {ago(n.created_at)}
                       </span>
                       <span className="block text-sm">{n.title}</span>
                       {n.body && <span className="block text-xs text-muted">{n.body}</span>}

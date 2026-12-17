@@ -3,7 +3,7 @@
 import { Alert, Badge, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconPlugConnected, IconRefresh, IconTrash } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   useConnectVaultSource,
@@ -15,6 +15,7 @@ import {
   type VaultSource,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { useRelativeTime } from "@/lib/time";
 import { useNotify } from "../ui";
 
 /** Codes a source's last sync, or a connection attempt, can fail with (shared with live import). */
@@ -56,7 +57,7 @@ export function Sources() {
 function SourceRow({ source }: { source: VaultSource }) {
   const t = useTranslations("vault.sources");
   const tl = useTranslations("vault.transfer.live");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const sync = useSyncVaultSource();
   const disconnect = useDisconnectVaultSource();
@@ -71,9 +72,7 @@ function SourceRow({ source }: { source: VaultSource }) {
       </div>
       <span className="truncate text-xs text-muted">{source.url}</span>
       <span className="text-xs text-muted">
-        {source.synced_at
-          ? t("synced", { when: format.relativeTime(new Date(source.synced_at)) })
-          : t("neverSynced")}
+        {source.synced_at ? t("synced", { when: ago(source.synced_at) }) : t("neverSynced")}
       </span>
       {source.error && (
         <Alert color="red" variant="light" icon={<IconAlertTriangle size={16} aria-hidden="true" />} p="xs">

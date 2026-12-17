@@ -1262,7 +1262,7 @@
       "prompt": "Request to Bragnan",
       "promptHelp": "Runs like a message from you, with your permissions; sensitive actions still ask first.",
       "title": "Title",
-      "titleHelp": "{date} becomes the date of the run.",
+      "titleHelp": "'{date}' becomes the date of the run.",
       "notes": "Notes",
       "body": "Message",
       "priority": "Priority",
@@ -1291,7 +1291,7 @@
       "shownOnce": "Copy it now: it will not be shown again",
       "url": "URL",
       "secret": "Secret",
-      "howTo": "POST the body with X-Bragnan-Timestamp (Unix seconds) and X-Bragnan-Signature: v1=<hex HMAC-SHA256 of “timestamp.body” with the secret>.",
+      "howTo": "POST the body with X-Bragnan-Timestamp (Unix seconds) and X-Bragnan-Signature: v1='<hex HMAC-SHA256 of “timestamp.body” with the secret>'.",
       "copy": "Copy the {what}",
       "copyShort": "Copy",
       "copied": "Copied"
@@ -1535,7 +1535,7 @@
         "more": "and {count} more"
       },
       "moveTo": "Move “{file}” to {folder}",
-      "movedTo": "“{file}” → {folder}",
+      "movedTo": "“{file}” <arrow></arrow> {folder}",
       "byRule": "Rule “{rule}”",
       "duplicate": "The same content is already there as “{name}”.",
       "accept": "Move",
@@ -1601,7 +1601,7 @@
       "start": "Start copying",
       "startConfirm": "Start copying? New uploads go to the new storage from now on.",
       "current": "Current move",
-      "route": "{from} → {to}",
+      "route": "{from} <arrow></arrow> {to}",
       "progress": "Copy progress",
       "copied": "{done} of {total} copied ({size} of {totalSize})",
       "failedCount": "{count, plural, one {# failed} other {# failed}}",
@@ -1642,7 +1642,7 @@
     "empty": "Nothing found.",
     "searching": "Searching…",
     "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
-    "keyboardHelp": "↑ ↓ to move · Enter to open · Esc to close",
+    "keyboardHelp": "<kbd><up></up></kbd> <kbd><down></down></kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close",
     "groups": {
       "places": "Go to",
       "settings": "Settings",
@@ -2229,7 +2229,7 @@
     "days": "{count, plural, one {# day} other {# days}}",
     "password": "Your Bragnan password",
     "createdTitle": "Token “{name}” created",
-    "createdHelp": "Copy it now: it is shown only once. Send it as “Authorization: Bearer <token>”.",
+    "createdHelp": "Copy it now: it is shown only once. Send it as “Authorization: Bearer '<token>'”.",
     "copy": "Copy",
     "copied": "Copied",
     "done": "Done"
@@ -2374,7 +2374,7 @@
         "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
         "off": "No voice service on this server; people use their browser’s speech or a model provider. Set BRAGNAN_VOICE_URL to add one.",
         "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
-        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Settings → Voice.",
+        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Settings <arrow></arrow> Voice.",
         "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model."
       }
     }
@@ -2530,7 +2530,7 @@
       "intro": "This app will be able to:",
       "listLabel": "Permissions",
       "nothing": "Nothing beyond its own tools: no network, no storage, no secrets.",
-      "always": "Your tool rules in Settings → Permissions still apply, and you can uninstall it at any time.",
+      "always": "Your tool rules in Settings <arrow></arrow> Permissions still apply, and you can uninstall it at any time.",
       "install": "Install",
       "update": "Update",
       "rollback": "Go back",
@@ -2757,7 +2757,7 @@
     "sources": {
       "title": "Registries",
       "intro": "App registries this instance reads. Refresh one to see its reviewed apps, then add a version to the catalogue.",
-      "none": "No registry is configured. Administrators list them in BRAGNAN_APP_REGISTRIES as <URL>|<public key>.",
+      "none": "No registry is configured. Administrators list them in BRAGNAN_APP_REGISTRIES as '<URL>'|'<public key>'.",
       "readAt": "read {date}",
       "notRead": "not read yet",
       "refresh": "Refresh",
@@ -2948,7 +2948,7 @@
       "title": "Use Bragnan from other apps",
       "intro": "Other apps that speak MCP can use your assistant's tools through this address.",
       "url": "MCP address",
-      "rules": "Sign in with an API token from Your account → Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
+      "rules": "Sign in with an API token from Your account <arrow></arrow> Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
     },
     "signIn": {
       "title": "Sign-in",
@@ -3091,7 +3091,7 @@
     "off": "Nothing kept",
     "captures": "A picture of each step",
     "offHint": "You can watch the browser live; nothing is kept once the request is done.",
-    "capturesHint": "After each page your assistant opens or acts on, a picture of the page goes to Files → Browser recordings (at most 100 per request).",
+    "capturesHint": "After each page your assistant opens or acts on, a picture of the page goes to Files <arrow></arrow> Browser recordings (at most 100 per request).",
     "warning": "Pictures show what the page showed, personal data included. Nothing is kept while you drive the browser or while a password field holds something, but a page may show other private information.",
     "days": "Keep pictures for (days)",
     "daysHint": "Then they are deleted for good.",

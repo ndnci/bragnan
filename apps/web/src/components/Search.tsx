@@ -19,6 +19,7 @@ import { useMessages, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { api, useMe } from "@/lib/api";
 import { menuItems } from "@/lib/menu";
+import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { settingsTabs } from "@/lib/settingsTabs";
 import { useUi, type PanelId } from "@/lib/store";
@@ -244,7 +245,7 @@ export function Search() {
           <span role="status" aria-live="polite">
             {loading ? t("searching") : t("results", { count })}
           </span>
-          <span>{t("keyboardHelp")}</span>
+          <span>{t.rich("keyboardHelp", rich)}</span>
         </div>
       </Spotlight.Root>
     </>

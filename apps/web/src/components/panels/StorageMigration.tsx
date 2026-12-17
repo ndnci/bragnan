@@ -12,6 +12,7 @@ import {
   type StorageBackend,
   type StorageMigration,
 } from "@/lib/api";
+import { rich } from "@/lib/rich";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
 
@@ -133,7 +134,9 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
       aria-label={t("current")}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm">{t("route", { from: name(m.source_id), to: name(m.target_id) })}</span>
+        <span className="text-sm">
+          {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })}
+        </span>
         <Badge size="sm" variant="light" color={m.status === "failed" ? "red" : "accent"}>
           {t(`status.${m.status}`)}
         </Badge>
@@ -203,7 +206,7 @@ function Past({ migration: m, name }: { migration: StorageMigration; name: (id: 
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">
       <span className="min-w-0 flex-1">
-        {t("route", { from: name(m.source_id), to: name(m.target_id) })} ·{" "}
+        {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })} ·{" "}
         {format.dateTime(new Date(m.finished_at ?? m.updated_at), {
           dateStyle: "medium",
           timeStyle: "short",
