@@ -637,6 +637,8 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(
     page.getByRole("dialog", { name: "Recent requests" }).getByRole("button", { name: /^Plan a picnic/ }),
   ).toContainText("topic Weekend plans");
+  // Checked once it has finished fading in: half-transparent text is not what the person reads.
+  await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCSS("opacity", "1");
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
