@@ -42,7 +42,9 @@ the server the other assistant runs on, over SSH, with a key made for that impor
 
 ## Files
 
-Upload files and folders, share them in workspaces, attach them to a request. The trash keeps
+Upload files and folders, share them in workspaces, attach them to a request: pick them, drop
+them or paste them. A text of more than 4,000 characters pasted in the composer becomes an
+attachment too; the agent reads long ones part by part. The trash keeps
 deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or any
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))

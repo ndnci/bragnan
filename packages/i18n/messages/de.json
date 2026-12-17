@@ -98,7 +98,6 @@
     "remove": "{name} entfernen",
     "drop": "Dateien hier ablegen, um sie anzuhängen",
     "mic": "Spracheingabe",
-    "micStop": "Zuhören beenden",
     "micUnsupported": "Dieser Browser unterstützt keine Spracheingabe.",
     "micPrivacy": "Die Spracherkennung des Browsers kann Audio an den Dienst des Browserherstellers senden. Nutze die lokale Stimme in den Einstellungen für volle Privatsphäre.",
     "send": "Senden",
@@ -125,7 +124,41 @@
       "denied": "Der Mikrofonzugriff ist gesperrt. Erlaube ihn in den Website-Einstellungen deines Browsers, um zu sprechen.",
       "unavailable": "Es konnte kein Mikrofon verwendet werden."
     },
-    "empty": "Schreibe zuerst etwas oder hänge eine Datei an."
+    "empty": "Schreibe zuerst etwas oder hänge eine Datei an.",
+    "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
+    "attachments": {
+      "list": "Anhänge",
+      "view": "Ansehen",
+      "viewTab": "In einem neuen Tab ansehen",
+      "viewNamed": "{name} ansehen",
+      "noView": "Diese Art von Datei kann hier nicht angezeigt werden. Sie wird unverändert gesendet.",
+      "noPdf": "Dieser Browser kann keine PDF-Dateien anzeigen. Die Datei wird unverändert gesendet.",
+      "broken": "Dieses Bild kann nicht angezeigt werden: Die Datei ist möglicherweise beschädigt.",
+      "remove": "Entfernen",
+      "removeTitle": "Diesen Anhang entfernen?",
+      "removeBody": "„{name}“ wird nicht mit deiner Nachricht gesendet.",
+      "insert": "Einfügen",
+      "insertHint": "Diesen Text an der Cursorposition in die Nachricht setzen",
+      "insertNamed": "{name} in die Nachricht einfügen",
+      "insertTooLong": "Die Nachricht hätte mehr als {max, number} Zeichen. Dieser Text bleibt ein Anhang.",
+      "pastedText": "Eingefügter Text {n}",
+      "pastedImage": "Eingefügtes Bild {n}",
+      "see": "Siehe Anhang „{name}“.",
+      "characters": "{count, plural, one {# Zeichen} other {# Zeichen}}",
+      "cut": "Hier wird nur der Anfang angezeigt. Die ganze Datei wird gesendet.",
+      "tooMany": "Eine Nachricht fasst höchstens {max, number} Dateien: Entferne {over, number}."
+    },
+    "voice": {
+      "label": "Spracheingabe",
+      "starting": "Warten auf das Mikrofon…",
+      "hint": "Ich höre zu. Drücke Esc, um abzubrechen.",
+      "transcribing": "Deine Worte werden aufgeschrieben…",
+      "finish": "Fertig",
+      "cancel": "Spracheingabe abbrechen",
+      "elapsed": "Dauer des Zuhörens",
+      "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
+      "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
+    }
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",

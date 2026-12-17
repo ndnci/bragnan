@@ -4,10 +4,11 @@
  * after, so the browser's indicator goes off. Nothing is kept here.
  */
 
-import { level, recorderMime } from "./voice";
+import { MicrophoneError, openMeter, openMicrophone, type Meter } from "./microphone";
+import { recorderMime } from "./voice";
+import { SILENCE_LEVEL } from "./waveform";
 
 const SPEECH_LEVEL = 0.04;
-const SILENCE_LEVEL = 0.02;
 const PAUSE_MS = 1500;
 const NOTHING_HEARD_MS = 8000;
 const MAX_MS = 120_000;
@@ -17,12 +18,8 @@ export interface Recording {
   stop(): void;
   /** Stops and drops it. */
   cancel(): void;
-}
-
-export class MicrophoneError extends Error {
-  constructor(readonly reason: "unsupported" | "denied" | "unavailable") {
-    super(reason);
-  }
+  /** The microphone's level while it records. */
+  meter: Meter;
 }
 
 /**
@@ -36,17 +33,21 @@ export async function record(onDone: (audio: Blob | null) => void): Promise<Reco
   }
   const mime = recorderMime((m) => MediaRecorder.isTypeSupported(m));
   if (!mime) throw new MicrophoneError("unsupported");
-  let stream: MediaStream;
+  const stream = await openMicrophone();
+  const releaseStream = () => {
+    for (const track of stream.getTracks()) track.stop();
+  };
+  let recorder: MediaRecorder;
+  let meter: Meter;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true },
-    });
-  } catch (e) {
-    throw new MicrophoneError(
-      e instanceof DOMException && e.name === "NotAllowedError" ? "denied" : "unavailable",
-    );
+    recorder = new MediaRecorder(stream, { mimeType: mime });
+    meter = openMeter(stream);
+    recorder.start(250);
+  } catch {
+    // Whatever fails, the microphone does not stay open.
+    releaseStream();
+    throw new MicrophoneError("unavailable");
   }
-  const recorder = new MediaRecorder(stream, { mimeType: mime });
   const parts: Blob[] = [];
   let heard = false;
   let cancelled = false;
@@ -56,14 +57,8 @@ export async function record(onDone: (audio: Blob | null) => void): Promise<Reco
   let lastSound = started;
 
   // Listening for speech and pauses.
-  const context = new AudioContext();
-  const analyser = context.createAnalyser();
-  analyser.fftSize = 1024;
-  context.createMediaStreamSource(stream).connect(analyser);
-  const frame = new Uint8Array(analyser.fftSize);
   const timer = window.setInterval(() => {
-    analyser.getByteTimeDomainData(frame);
-    const l = level(frame);
+    const l = meter.level();
     const now = performance.now();
     if (l > SPEECH_LEVEL) heard = true;
     if (l > SILENCE_LEVEL) lastSound = now;
@@ -78,8 +73,8 @@ export async function record(onDone: (audio: Blob | null) => void): Promise<Reco
 
   const release = () => {
     window.clearInterval(timer);
-    for (const track of stream.getTracks()) track.stop();
-    void context.close();
+    releaseStream();
+    meter.close();
   };
   recorder.ondataavailable = (e) => {
     if (e.data.size > 0) parts.push(e.data);
@@ -97,6 +92,5 @@ export async function record(onDone: (audio: Blob | null) => void): Promise<Reco
     if (recorder.state !== "inactive") recorder.stop();
     else release();
   };
-  recorder.start(250);
-  return { stop: () => end(false, true), cancel: () => end(true, true) };
+  return { stop: () => end(false, true), cancel: () => end(true, true), meter };
 }

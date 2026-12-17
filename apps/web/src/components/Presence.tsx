@@ -23,7 +23,7 @@ import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
 import { useUi } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
-import { Composer } from "./Composer";
+import { Composer, type OutgoingFile } from "./Composer";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
@@ -104,22 +104,25 @@ export function Presence() {
       closeButtonProps: { "aria-label": t("common.close") },
     });
 
-  const send = async (text: string, files: File[], newTopic: boolean) => {
+  /** Resolves to false when the message did not leave. */
+  const send = async (text: string, files: OutgoingFile[], newTopic: boolean): Promise<boolean> => {
     const attachments: string[] = [];
     if (files.length > 0) {
       setUploading(0);
       try {
-        for (const [i, file] of files.entries()) {
-          const f = await uploadFile(file, { name: file.name }, (p) => setUploading((i + p) / files.length));
+        for (const [i, { file, name }] of files.entries()) {
+          const f = await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length));
           attachments.push(f.id);
         }
       } catch (e) {
         fail(e);
-        return;
+        return false;
       } finally {
         setUploading(null);
       }
     }
+    let sent: (ok: boolean) => void = () => undefined;
+    const left = new Promise<boolean>((resolve) => (sent = resolve));
     startRun.mutate(
       {
         text,
@@ -132,15 +135,20 @@ export function Presence() {
           setRun({
             id: created.run.id,
             question: text,
-            files: files.map((f) => f.name),
+            files: files.map((f) => f.label),
             conversationId: created.run.conversation_id,
             fresh: true,
           });
           setRunning(true);
+          sent(true);
         },
-        onError: fail,
+        onError: (e) => {
+          fail(e);
+          sent(false);
+        },
       },
     );
+    return left;
   };
 
   // Route unauthenticated visitors to setup (fresh instance) or sign-in.
@@ -324,7 +332,7 @@ export function Presence() {
         locale={locale}
         attachments
         uploading={uploading}
-        onSend={(text, files, newTopic) => void send(text, files, newTopic)}
+        onSend={send}
         onOpenRecent={(r) =>
           setRun({ id: r.run_id, question: r.question, files: [], conversationId: r.conversation_id })
         }

@@ -10,11 +10,14 @@ const known = new Set([
   "conflict",
   "rate_limited",
   "validation_failed",
+  "payload_too_large",
 ]);
 
 /** Translates an API error into a user-facing message using stable error codes. */
 export function errorMessage(err: unknown, t: Translator): string {
   if (err instanceof ApiError) {
+    // A file refused because the storage is full, not because of its own size.
+    if (err.fields.some((f) => f.code === "quota")) return t("errors.fields.quota");
     return t(`errors.${known.has(err.code) ? err.code : "generic"}`);
   }
   return t("errors.generic");

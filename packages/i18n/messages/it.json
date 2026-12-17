@@ -98,7 +98,6 @@
     "remove": "Rimuovi {name}",
     "drop": "Rilascia i file per allegarli",
     "mic": "Input vocale",
-    "micStop": "Interrompi l’ascolto",
     "micUnsupported": "L’input vocale non è supportato da questo browser.",
     "micPrivacy": "Il riconoscimento vocale del browser può inviare l’audio al servizio del produttore del browser. Usa la voce locale nelle Impostazioni per la massima riservatezza.",
     "send": "Invia",
@@ -125,7 +124,41 @@
       "denied": "L’accesso al microfono è bloccato. Consentilo nelle impostazioni del sito del tuo browser per parlare.",
       "unavailable": "Non è stato possibile usare nessun microfono."
     },
-    "empty": "Scrivi qualcosa o allega un file prima."
+    "empty": "Scrivi qualcosa o allega un file prima.",
+    "tooLong": "Un messaggio può contenere al massimo {max, number} caratteri: accorcialo di {over, number}.",
+    "attachments": {
+      "list": "Allegati",
+      "view": "Visualizza",
+      "viewTab": "Visualizza in una nuova scheda",
+      "viewNamed": "Visualizza {name}",
+      "noView": "Questo tipo di file non può essere mostrato qui. Verrà inviato così com’è.",
+      "noPdf": "Questo browser non può mostrare i file PDF. Verrà inviato così com’è.",
+      "broken": "Questa immagine non può essere mostrata: il file potrebbe essere danneggiato.",
+      "remove": "Rimuovi",
+      "removeTitle": "Rimuovere questo allegato?",
+      "removeBody": "“{name}” non verrà inviato con il tuo messaggio.",
+      "insert": "Inserisci",
+      "insertHint": "Metti questo testo nel messaggio, dove si trova il cursore",
+      "insertNamed": "Inserisci {name} nel messaggio",
+      "insertTooLong": "Il messaggio supererebbe i {max, number} caratteri. Questo testo resta un allegato.",
+      "pastedText": "Testo incollato {n}",
+      "pastedImage": "Immagine incollata {n}",
+      "see": "Vedi l’allegato “{name}”.",
+      "characters": "{count, plural, one {# carattere} other {# caratteri}}",
+      "cut": "Qui è mostrato solo l’inizio. Verrà inviato il file intero.",
+      "tooMany": "Un messaggio può contenere al massimo {max, number} file: rimuovine {over, number}."
+    },
+    "voice": {
+      "label": "Input vocale",
+      "starting": "In attesa del microfono…",
+      "hint": "In ascolto. Premi Esc per annullare.",
+      "transcribing": "Trascrizione di quello che hai detto…",
+      "finish": "Fine",
+      "cancel": "Annulla l’input vocale",
+      "elapsed": "Tempo di ascolto",
+      "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
+      "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
+    }
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
