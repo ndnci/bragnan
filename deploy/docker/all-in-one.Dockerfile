@@ -28,6 +28,8 @@ ARG S6_SHA256_AARCH64=b17f17a82e7a515c682a91edaf2ffdabb73f891981b6c1fd712115693a
 
 # PostgreSQL 17 and pgvector from Debian (the same major version as the Compose install), age for
 # encrypted backups; the Debian security fixes published since the base image was built.
+# The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
 RUN set -eux; \
     apt-get update; \
     apt-get upgrade -y; \

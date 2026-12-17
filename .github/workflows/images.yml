@@ -44,7 +44,9 @@ jobs:
         env:
           OWNER: ${{ github.repository_owner }}
           NAME: bragnan-${{ matrix.image }}
-        run: echo "IMAGE=ghcr.io/${OWNER,,}/$NAME" >> "$GITHUB_ENV"
+        run: |
+          echo "IMAGE=ghcr.io/${OWNER,,}/$NAME" >> "$GITHUB_ENV"
+          echo "TODAY=$(date -u +%F)" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -66,6 +68,7 @@ jobs:
             BRAGNAN_REPOSITORY_URL=${{ github.server_url }}/${{ github.repository }}
             BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=${{ vars.BRAGNAN_UPDATE_MANIFEST_URL }}
             BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=${{ vars.BRAGNAN_UPDATE_PUBLIC_KEY }}
+            UPDATES_OF=${{ env.TODAY }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true
@@ -121,6 +124,7 @@ jobs:
           prefix="ghcr.io/${OWNER,,}"
           {
             echo "IMAGE=$prefix/bragnan"
+            echo "TODAY=$(date -u +%F)"
             echo "SERVER_IMAGE=$prefix/bragnan-server@sha256:$(ls "$RUNNER_TEMP/server")"
             echo "WEB_IMAGE=$prefix/bragnan-web@sha256:$(ls "$RUNNER_TEMP/web")"
           } >> "$GITHUB_ENV"
@@ -143,6 +147,7 @@ jobs:
           build-args: |
             SERVER_IMAGE=${{ env.SERVER_IMAGE }}
             WEB_IMAGE=${{ env.WEB_IMAGE }}
+            UPDATES_OF=${{ env.TODAY }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true

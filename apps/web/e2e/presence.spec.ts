@@ -637,6 +637,8 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(
     page.getByRole("dialog", { name: "Recent requests" }).getByRole("button", { name: /^Plan a picnic/ }),
   ).toContainText("topic Weekend plans");
+  // Checked once it has finished fading in: half-transparent text is not what the person reads.
+  await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCSS("opacity", "1");
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -1149,7 +1151,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await expect(form.getByRole("status")).toContainText("beach.png");
   await form.getByRole("button", { name: "Save rule" }).click();
   const rule = rules.getByRole("listitem").filter({ hasText: "Photos to Reports" });
-  await expect(rule).toContainText("Images → Reports");
+  await expect(rule).toContainText("Images Reports");
 
   // Suggest mode: running it proposes the move; nothing moves until accepted.
   await rule.getByRole("button", { name: "Sort existing files" }).click();
@@ -1160,7 +1162,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await page.screenshot({ path: "e2e/.results/files-sorting.png", fullPage: true });
   await suggestions.getByRole("button", { name: "Move", exact: true }).click();
   const history = dialog.getByRole("list", { name: "Recent moves" });
-  await expect(history).toContainText("“beach.png” → Reports");
+  await expect(history).toContainText("“beach.png” Reports");
   await expect(history).toContainText("Moved");
 
   // Undo puts it back.
