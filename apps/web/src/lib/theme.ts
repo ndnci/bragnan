@@ -15,9 +15,24 @@ const accent: MantineColorsTuple = [
   "#3c3082",
 ];
 
+// Mantine draws inputs, tracks and menus of the dark theme from this scale: its neutral greys are
+// replaced by steps between our own surfaces, so nothing looks borrowed from another interface.
+const dark: MantineColorsTuple = [
+  "#d3d3e0",
+  "#b6b8c9",
+  "#9194a7",
+  "#6c6f85",
+  "#2c3042",
+  "#242838",
+  "#1b1e2b",
+  "#141722",
+  "#0f1119",
+  "#0b0d13",
+];
+
 export const theme = createTheme({
   primaryColor: "accent",
-  colors: { accent },
+  colors: { accent, dark },
   fontFamily: "var(--font-sans)",
   defaultRadius: "md",
   cursorType: "pointer",

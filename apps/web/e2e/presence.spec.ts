@@ -406,7 +406,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await dialog.getByRole("tab", { name: "People" }).click();
   await dialog.getByRole("button", { name: "Add a person" }).click();
   await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Anna Example");
-  await dialog.getByRole("textbox", { name: "Relationship" }).fill("sister");
+  await dialog.getByRole("combobox", { name: "Relationship" }).fill("sister");
   await dialog.getByRole("textbox", { name: "Day", exact: true }).fill("3");
   await dialog.getByRole("textbox", { name: "Month", exact: true }).fill("4");
   await dialog.getByRole("button", { name: "Save" }).click();
@@ -2527,7 +2527,25 @@ test("settings: sections, theme and language", async () => {
     "Other apps (MCP)",
     "Import",
   ]);
+  // The panel keeps its size and its place whatever the tab shows: nothing jumps.
+  const frame = page.locator(".mantine-Modal-content").first();
+  const before = await frame.boundingBox();
+  for (const name of ["Models", "Voice", "Usage & budgets", "Email"]) {
+    await sections.getByRole("tab", { name, exact: true }).click();
+    await expect(page.getByRole("tabpanel", { name, exact: true })).toBeVisible();
+    expect(await frame.boundingBox(), name).toEqual(before);
+  }
   await page.keyboard.press("Escape");
+  // One search button, not one per screen size.
+  await expect(page.getByRole("button", { name: /search/i })).toHaveCount(1);
+  // Nothing to send: the button is off and says why.
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+  await page.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toHaveText("Write something or attach a file first.");
+  // Text fields draw no outline when focused.
+  const message = page.getByRole("textbox", { name: "Message Bragnan" });
+  await message.focus();
+  expect(await message.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
   await openAccount("Your account");
   await expect(page.getByRole("tablist", { name: "Account sections" }).getByRole("tab")).toHaveText([
     "Profile",

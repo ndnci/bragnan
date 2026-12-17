@@ -4,6 +4,7 @@ import { Alert, Badge, Button, CopyButton, FileButton, Modal, Textarea, TextInpu
 import { IconArrowLeft, IconCheck, IconCopy, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   submissionFileUrl,
   useRegistryInfo,
@@ -313,20 +314,22 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
         <div className="flex flex-wrap gap-2">
           {reviewer && s.status === "pending" && (
             <>
-              <Button
-                size="compact-sm"
-                color="green"
-                disabled={failed}
-                loading={review.isPending}
-                onClick={() =>
-                  review.mutate(
-                    { id, approve: true },
-                    { onSuccess: () => notify.saved(t("publishedToast", { name })), onError: notify.error },
-                  )
-                }
-              >
-                {t("approve")}
-              </Button>
+              <DisabledReason reason={failed ? t("checksFailed") : null}>
+                <Button
+                  size="compact-sm"
+                  color="green"
+                  disabled={failed}
+                  loading={review.isPending}
+                  onClick={() =>
+                    review.mutate(
+                      { id, approve: true },
+                      { onSuccess: () => notify.saved(t("publishedToast", { name })), onError: notify.error },
+                    )
+                  }
+                >
+                  {t("approve")}
+                </Button>
+              </DisabledReason>
               <Button size="compact-sm" variant="light" color="red" onClick={() => setAsk("reject")}>
                 {t("reject")}
               </Button>

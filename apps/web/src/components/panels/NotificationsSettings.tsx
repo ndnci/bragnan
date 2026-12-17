@@ -4,6 +4,7 @@ import { Alert, Button, Select, Switch, Table, TextInput } from "@mantine/core";
 import { IconBell, IconBellOff, IconDeviceDesktop, IconSend, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   useAddPushDevice,
   useDeletePushDevice,
@@ -237,14 +238,18 @@ function ChannelsForm({
             checked={s.push_enabled}
             onChange={(e) => set({ push_enabled: e.currentTarget.checked })}
           />
-          <Switch
-            color="accent"
-            label={t("channels.email")}
-            description={emailAvailable ? undefined : t("channels.emailUnavailable")}
-            disabled={!emailAvailable && !s.email_enabled}
-            checked={s.email_enabled}
-            onChange={(e) => set({ email_enabled: e.currentTarget.checked })}
-          />
+          <DisabledReason
+            reason={!emailAvailable && !s.email_enabled ? t("channels.emailUnavailable") : null}
+          >
+            <Switch
+              color="accent"
+              label={t("channels.email")}
+              description={emailAvailable ? undefined : t("channels.emailUnavailable")}
+              disabled={!emailAvailable && !s.email_enabled}
+              checked={s.email_enabled}
+              onChange={(e) => set({ email_enabled: e.currentTarget.checked })}
+            />
+          </DisabledReason>
           {chatAvailable && (
             <Switch
               color="accent"
@@ -273,14 +278,20 @@ function ChannelsForm({
                 {columns.map((c) => (
                   <Table.Td key={c}>
                     <div className="flex justify-center">
-                      <Switch
-                        size="xs"
-                        color="accent"
-                        aria-label={`${tk(k)} · ${t(`channels.${c}Short`)}`}
-                        disabled={!channelOn[c]}
-                        checked={kindOn(k, c)}
-                        onChange={(e) => setKind(k, c, e.currentTarget.checked)}
-                      />
+                      <DisabledReason
+                        reason={
+                          channelOn[c] ? null : t("channels.channelOff", { channel: t(`channels.${c}Short`) })
+                        }
+                      >
+                        <Switch
+                          size="xs"
+                          color="accent"
+                          aria-label={`${tk(k)} · ${t(`channels.${c}Short`)}`}
+                          disabled={!channelOn[c]}
+                          checked={kindOn(k, c)}
+                          onChange={(e) => setKind(k, c, e.currentTarget.checked)}
+                        />
+                      </DisabledReason>
                     </div>
                   </Table.Td>
                 ))}
@@ -330,13 +341,23 @@ function ChannelsForm({
           )}
         </Card>
         <Card id="notif-digest" title={t("digest.title")} intro={t("digest.intro")}>
-          <Switch
-            color="accent"
-            label={t("digest.enable")}
-            disabled={!s.email_enabled}
-            checked={s.digest_enabled}
-            onChange={(e) => set({ digest_enabled: e.currentTarget.checked })}
-          />
+          <DisabledReason
+            reason={
+              s.email_enabled
+                ? null
+                : emailAvailable
+                  ? t("digest.needsEmail")
+                  : t("channels.emailUnavailable")
+            }
+          >
+            <Switch
+              color="accent"
+              label={t("digest.enable")}
+              disabled={!s.email_enabled}
+              checked={s.digest_enabled}
+              onChange={(e) => set({ digest_enabled: e.currentTarget.checked })}
+            />
+          </DisabledReason>
           {s.digest_enabled && (
             <Select
               size="xs"

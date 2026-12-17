@@ -1,3 +1,9 @@
+/*
+ * Mantine's styles come before Tailwind's utilities: a class written on a Mantine component wins
+ * over the component's own style. Without this line the order is the order of the imports, and
+ * `sm:hidden` or `px-3` on a Mantine button does nothing.
+ */
+@layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
 @import "@mantine/core/styles.css" layer(mantine);
 @import "@mantine/notifications/styles.css" layer(mantine);
@@ -24,6 +30,9 @@
   --danger: #f2a0a7;
   --shadow: 0 24px 80px #0006;
   --orb-glow: #7560e020;
+  /* Mantine's dark yellow is a solid brown: a tint of our own warning ink reads better. */
+  --mantine-color-yellow-light: color-mix(in srgb, var(--warn) 13%, transparent);
+  --mantine-color-yellow-light-color: var(--warn);
 }
 [data-mantine-color-scheme="light"] {
   --bg: #f4f3f9;
@@ -181,4 +190,12 @@ body {
   .demo-note {
     bottom: calc(var(--composer-height, 0px) + 16px);
   }
+}
+
+/* A disabled control swallows the pointer: its wrapper (components/Explain.tsx) takes it instead. */
+[data-disabled-reason] {
+  cursor: not-allowed;
+}
+[data-disabled-reason] > * {
+  pointer-events: none;
 }

@@ -4,6 +4,7 @@ import { Alert, Badge, Button, Checkbox, Modal, SegmentedControl, Textarea } fro
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   draftPackageUrl,
   draftScreenshotUrl,
@@ -105,6 +106,8 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
   const s = status(d);
   const registry = list.data?.registry ?? false;
 
+  const shareBlocked = !d.built ? t("needsBuild") : d.secret_lines.length > 0 ? t("holdsSecrets") : null;
+
   return (
     <div className="flex flex-col gap-4">
       <BackButton onBack={onBack} />
@@ -128,30 +131,36 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
         )}
         {!d.built && <p className="m-0 text-xs text-muted">{t("askBuild")}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="compact-sm" disabled={!d.built} onClick={() => setReviewing(true)}>
-            {t("install")}
-          </Button>
+          <DisabledReason reason={d.built ? null : t("needsBuild")}>
+            <Button size="compact-sm" disabled={!d.built} onClick={() => setReviewing(true)}>
+              {t("install")}
+            </Button>
+          </DisabledReason>
           {registry && (
+            <DisabledReason reason={shareBlocked}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                disabled={shareBlocked !== null}
+                onClick={() => setPublishing(true)}
+              >
+                {t("publish")}
+              </Button>
+            </DisabledReason>
+          )}
+          <DisabledReason reason={shareBlocked}>
             <Button
               size="compact-sm"
               variant="default"
-              disabled={!d.built || d.secret_lines.length > 0}
-              onClick={() => setPublishing(true)}
+              component="a"
+              href={shareBlocked === null ? draftPackageUrl(d.id) : undefined}
+              download
+              disabled={shareBlocked !== null}
+              leftSection={<IconDownload size={14} aria-hidden="true" />}
             >
-              {t("publish")}
+              {t("download")}
             </Button>
-          )}
-          <Button
-            size="compact-sm"
-            variant="default"
-            component="a"
-            href={d.built && d.secret_lines.length === 0 ? draftPackageUrl(d.id) : undefined}
-            download
-            disabled={!d.built || d.secret_lines.length > 0}
-            leftSection={<IconDownload size={14} aria-hidden="true" />}
-          >
-            {t("download")}
-          </Button>
+          </DisabledReason>
           <Button
             size="compact-sm"
             variant="subtle"

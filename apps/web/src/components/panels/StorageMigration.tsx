@@ -4,6 +4,7 @@ import { Badge, Button, Progress, Select } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   useMigrationAction,
   usePreviewStorageMigration,
@@ -96,24 +97,38 @@ function Plan({ backends }: { backends: StorageBackend[] }) {
         </p>
       )}
       <div className="flex flex-wrap justify-end gap-2">
-        <Button
-          variant="default"
-          disabled={!req}
-          loading={preview.isPending}
-          onClick={() => req && preview.mutate(req, { onError: notify.error })}
+        <DisabledReason reason={req ? null : t("needsBoth")}>
+          <Button
+            variant="default"
+            disabled={!req}
+            loading={preview.isPending}
+            onClick={() => req && preview.mutate(req, { onError: notify.error })}
+          >
+            {t("preview")}
+          </Button>
+        </DisabledReason>
+        <DisabledReason
+          reason={
+            !req
+              ? t("needsBoth")
+              : !preview.data
+                ? t("needsPreview")
+                : preview.data.objects === 0
+                  ? t("nothingToMove")
+                  : null
+          }
         >
-          {t("preview")}
-        </Button>
-        <Button
-          leftSection={<IconArrowsExchange size={14} aria-hidden="true" />}
-          disabled={!req || !preview.data || preview.data.objects === 0}
-          loading={start.isPending}
-          onClick={() => {
-            if (req && window.confirm(t("startConfirm"))) start.mutate(req, { onError: notify.error });
-          }}
-        >
-          {t("start")}
-        </Button>
+          <Button
+            leftSection={<IconArrowsExchange size={14} aria-hidden="true" />}
+            disabled={!req || !preview.data || preview.data.objects === 0}
+            loading={start.isPending}
+            onClick={() => {
+              if (req && window.confirm(t("startConfirm"))) start.mutate(req, { onError: notify.error });
+            }}
+          >
+            {t("start")}
+          </Button>
+        </DisabledReason>
       </div>
     </div>
   );

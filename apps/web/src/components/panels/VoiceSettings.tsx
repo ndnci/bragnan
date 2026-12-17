@@ -3,6 +3,7 @@
 import { Badge, Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   useBenchmarkVoiceModel,
   useInstallVoiceModel,
@@ -136,7 +137,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
           <Radio
             value="provider"
             label={t("modes.provider")}
-            description={t("modes.providerHint")}
+            description={voiceProviders.length === 0 ? t("modes.providerMissing") : t("modes.providerHint")}
             disabled={voiceProviders.length === 0}
           />
         </div>
@@ -253,13 +254,15 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
           checked={speakReplies}
           onChange={(e) => setSpeakReplies(e.currentTarget.checked)}
         />
-        <Switch
-          label={t("conversation")}
-          description={t("conversationHint")}
-          checked={speakReplies && conversation}
-          disabled={!speakReplies}
-          onChange={(e) => setConversation(e.currentTarget.checked)}
-        />
+        <DisabledReason reason={speakReplies ? null : t("conversationNeeds")}>
+          <Switch
+            label={t("conversation")}
+            description={t("conversationHint")}
+            checked={speakReplies && conversation}
+            disabled={!speakReplies}
+            onChange={(e) => setConversation(e.currentTarget.checked)}
+          />
+        </DisabledReason>
       </div>
 
       <p className="m-0 text-xs text-muted">{t("privacy")}</p>
