@@ -18,6 +18,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { providerKind } from "@/lib/providers";
 import { ProfileSettings } from "./ProfileSettings";
+import { ProviderSharing } from "./ProviderSharing";
 import { PanelSkeleton } from "./ui";
 
 type Provider = Schemas["ProviderDto"];
@@ -235,6 +236,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
               checked={p.enabled}
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
+            {isAdmin && <ProviderSharing provider={p} />}
             {!p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
                 {t("makeDefault")}

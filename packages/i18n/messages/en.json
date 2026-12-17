@@ -259,7 +259,28 @@
       },
       "providerPlaceholder": "Choose a provider",
       "devVmOnly": "In development on your own computer, real models are off: with a real model, Bragnan could act on your files and accounts. The offline model works here; run make dev-vm to use real models in the disposable dev VM.",
-      "devVmOnlyShort": "dev VM only"
+      "devVmOnlyShort": "dev VM only",
+      "sharing": {
+        "label": "Share with everyone",
+        "unshareTitle": "Stop sharing {name}?",
+        "shareTitle": "Share {name} with everyone?",
+        "unshareIntro": "It becomes your own provider, with its key. Nobody else can use it or see its prices any more.",
+        "shareIntro": "Everyone on this instance can use it. What they use is billed to its key, which they never see.",
+        "affected": "Who uses it now",
+        "by_default": "{count, plural, one {# person uses it because they have no provider of their own} other {# people use it because they have no provider of their own}}",
+        "people": "{count, plural, one {# person chose it in their models} other {# people chose it in their models}}",
+        "workspaces": "{count, plural, one {# workspace uses it} other {# workspaces use it}}",
+        "voice": "{count, plural, one {# person uses it for voice} other {# people use it for voice}}",
+        "nobody": "Nobody else uses it.",
+        "fallback": "Bragnan uses the next model they chose, or another shared provider. If there is none, they need one of their own. Their choices work again if you share it again.",
+        "unshare": "Stop sharing",
+        "share": "Share",
+        "blocked": {
+          "memory_search": "Memory search uses this provider. Choose another one for it in Memory search first.",
+          "private_address": "It is on a private address, which only shared providers may reach.",
+          "managed": "It comes with your hosting and stays shared."
+        }
+      }
     },
     "permissions": {
       "killTitle": "Stop Bragnan",

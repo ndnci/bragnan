@@ -150,7 +150,19 @@ export type ProviderPatch = {
   default_model?: string | null;
   enabled?: boolean;
   is_default?: boolean;
+  shared?: boolean;
 };
+
+/** Who else uses a provider, as counts, and why it must stay shared if so (administrators only). */
+export function useProviderSharing(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: providerKeys.sharing(id),
+    queryFn: () => unwrap(api.GET("/api/v1/providers/{id}/sharing", { params: { path: { id } } })),
+    // Other people's choices change without this page knowing.
+    staleTime: 0,
+    enabled,
+  });
+}
 
 export function useUpdateProvider() {
   const qc = useQueryClient();
