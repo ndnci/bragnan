@@ -1974,7 +1974,9 @@
           "invalid": "This address is not valid.",
           "token": "A Connect token is required."
         }
-      }
+      },
+      "importFile": "Import a file",
+      "export": "Export"
     },
     "sources": {
       "open": "Password managers",
@@ -1999,7 +2001,30 @@
       "connect": "Connect",
       "connected": "Password manager connected.",
       "from": "from {name}",
-      "readOnly": "This item comes from a password manager: change it there."
+      "readOnly": "This item comes from a password manager: change it there.",
+      "managers": {
+        "title": "Connect or import",
+        "intro": "A connected password manager stays up to date. An import is a one-off copy into this vault.",
+        "other": "Another one (CSV)",
+        "importFile": "Import a file",
+        "importFrom": "Import a file from {name}",
+        "importCsv": "Import a file from another one (CSV)",
+        "readServe": "Read from bw serve",
+        "can": {
+          "onepassword": "Stays connected through a 1Password Connect server, or is imported from an export file.",
+          "bitwarden": "Imported once, from an export file or directly from a running bw serve.",
+          "protonpass": "Imported once, from an export file. It cannot stay connected.",
+          "csv": "Imported once, from a CSV file with a title column, such as an Apple Passwords export.",
+          "lastpass": "Imported once, from an export file. It cannot stay connected."
+        },
+        "steps": {
+          "csv": "Choose a CSV file whose first line names its columns: title, then any of url, username, password, otpauth and notes. Nothing is saved until you choose what to import.",
+          "onepassword": "In 1Password, export your vault without encryption (1PUX or CSV), then choose the file here. Nothing is saved until you choose what to import.",
+          "bitwarden": "In Bitwarden, export your vault without encryption (JSON or CSV), then choose the file here. Nothing is saved until you choose what to import.",
+          "protonpass": "In Proton Pass, export your vault without encryption (ZIP, JSON or CSV), then choose the file here. Nothing is saved until you choose what to import.",
+          "lastpass": "In LastPass, export your vault without encryption (CSV), then choose the file here. Nothing is saved until you choose what to import."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",

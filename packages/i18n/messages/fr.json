@@ -1974,7 +1974,9 @@
           "invalid": "Cette adresse n’est pas valide.",
           "token": "Un jeton Connect est requis."
         }
-      }
+      },
+      "importFile": "Importer un fichier",
+      "export": "Exporter"
     },
     "sources": {
       "open": "Gestionnaires de mots de passe",
@@ -1999,7 +2001,30 @@
       "connect": "Connecter",
       "connected": "Gestionnaire de mots de passe connecté.",
       "from": "depuis {name}",
-      "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas."
+      "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas.",
+      "managers": {
+        "title": "Connecter ou importer",
+        "intro": "Un gestionnaire connecté reste à jour. Un import est une copie ponctuelle dans ce coffre.",
+        "other": "Un autre (CSV)",
+        "importFile": "Importer un fichier",
+        "importFrom": "Importer un fichier de {name}",
+        "importCsv": "Importer un fichier d’un autre (CSV)",
+        "readServe": "Lire depuis bw serve",
+        "can": {
+          "onepassword": "Reste connecté grâce à un serveur 1Password Connect, ou s’importe depuis un fichier d’export.",
+          "bitwarden": "S’importe en une fois, depuis un fichier d’export ou directement depuis bw serve s’il est lancé.",
+          "protonpass": "S’importe en une fois, depuis un fichier d’export. Il ne peut pas rester connecté.",
+          "csv": "S’importe en une fois, depuis un fichier CSV avec une colonne title, comme un export d’Apple Mots de passe.",
+          "lastpass": "S’importe en une fois, depuis un fichier d’export. Il ne peut pas rester connecté."
+        },
+        "steps": {
+          "csv": "Choisissez un fichier CSV dont la première ligne nomme les colonnes : title, puis au choix url, username, password, otpauth et notes. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "onepassword": "Dans 1Password, exportez votre coffre sans chiffrement (1PUX ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "bitwarden": "Dans Bitwarden, exportez votre coffre sans chiffrement (JSON ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "protonpass": "Dans Proton Pass, exportez votre coffre sans chiffrement (ZIP, JSON ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "lastpass": "Dans LastPass, exportez votre coffre sans chiffrement (CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",

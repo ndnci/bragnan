@@ -1974,7 +1974,9 @@
           "invalid": "Diese Adresse ist ungültig.",
           "token": "Ein Connect-Token ist erforderlich."
         }
-      }
+      },
+      "importFile": "Datei importieren",
+      "export": "Exportieren"
     },
     "sources": {
       "open": "Passwortmanager",
@@ -1999,7 +2001,30 @@
       "connect": "Verbinden",
       "connected": "Passwortmanager verbunden.",
       "from": "aus {name}",
-      "readOnly": "Dieser Eintrag stammt aus einem Passwortmanager: Ändere ihn dort."
+      "readOnly": "Dieser Eintrag stammt aus einem Passwortmanager: Ändere ihn dort.",
+      "managers": {
+        "title": "Verbinden oder importieren",
+        "intro": "Ein verbundener Passwortmanager bleibt aktuell. Ein Import ist eine einmalige Kopie in diesen Tresor.",
+        "other": "Ein anderer (CSV)",
+        "importFile": "Datei importieren",
+        "importFrom": "Datei importieren aus {name}",
+        "importCsv": "Datei importieren aus einem anderen (CSV)",
+        "readServe": "Aus bw serve lesen",
+        "can": {
+          "onepassword": "Bleibt über einen 1Password-Connect-Server verbunden oder wird aus einer Exportdatei importiert.",
+          "bitwarden": "Wird einmalig importiert, aus einer Exportdatei oder direkt aus einem laufenden bw serve.",
+          "protonpass": "Wird einmalig aus einer Exportdatei importiert. Eine dauerhafte Verbindung ist nicht möglich.",
+          "csv": "Wird einmalig aus einer CSV-Datei mit einer Spalte title importiert, etwa einem Export von Apple Passwörter.",
+          "lastpass": "Wird einmalig aus einer Exportdatei importiert. Eine dauerhafte Verbindung ist nicht möglich."
+        },
+        "steps": {
+          "csv": "Wähle eine CSV-Datei, deren erste Zeile die Spalten benennt: title, dazu nach Bedarf url, username, password, otpauth und notes. Nichts wird gespeichert, bevor du auswählst, was importiert wird.",
+          "onepassword": "Exportiere deinen Tresor in 1Password unverschlüsselt (1PUX oder CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird.",
+          "bitwarden": "Exportiere deinen Tresor in Bitwarden unverschlüsselt (JSON oder CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird.",
+          "protonpass": "Exportiere deinen Tresor in Proton Pass unverschlüsselt (ZIP, JSON oder CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird.",
+          "lastpass": "Exportiere deinen Tresor in LastPass unverschlüsselt (CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",

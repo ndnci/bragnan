@@ -1974,7 +1974,9 @@
           "invalid": "Esta dirección no es válida.",
           "token": "Se necesita un token de Connect."
         }
-      }
+      },
+      "importFile": "Importar un archivo",
+      "export": "Exportar"
     },
     "sources": {
       "open": "Gestores de contraseñas",
@@ -1999,7 +2001,30 @@
       "connect": "Conectar",
       "connected": "Gestor de contraseñas conectado.",
       "from": "de {name}",
-      "readOnly": "Este elemento viene de un gestor de contraseñas: cámbialo allí."
+      "readOnly": "Este elemento viene de un gestor de contraseñas: cámbialo allí.",
+      "managers": {
+        "title": "Conectar o importar",
+        "intro": "Un gestor conectado se mantiene al día. Una importación es una copia puntual en esta bóveda.",
+        "other": "Otro (CSV)",
+        "importFile": "Importar un archivo",
+        "importFrom": "Importar un archivo de {name}",
+        "importCsv": "Importar un archivo de otro (CSV)",
+        "readServe": "Leer desde bw serve",
+        "can": {
+          "onepassword": "Permanece conectado mediante un servidor 1Password Connect, o se importa desde un archivo de exportación.",
+          "bitwarden": "Se importa una vez, desde un archivo de exportación o directamente desde bw serve en ejecución.",
+          "protonpass": "Se importa una vez, desde un archivo de exportación. No puede permanecer conectado.",
+          "csv": "Se importa una vez, desde un archivo CSV con una columna title, como una exportación de Contraseñas de Apple.",
+          "lastpass": "Se importa una vez, desde un archivo de exportación. No puede permanecer conectado."
+        },
+        "steps": {
+          "csv": "Elige un archivo CSV cuya primera línea nombre las columnas: title y, si las hay, url, username, password, otpauth y notes. No se guarda nada hasta que elijas qué importar.",
+          "onepassword": "En 1Password, exporta tu bóveda sin cifrar (1PUX o CSV) y elige aquí el archivo. No se guarda nada hasta que elijas qué importar.",
+          "bitwarden": "En Bitwarden, exporta tu bóveda sin cifrar (JSON o CSV) y elige aquí el archivo. No se guarda nada hasta que elijas qué importar.",
+          "protonpass": "En Proton Pass, exporta tu bóveda sin cifrar (ZIP, JSON o CSV) y elige aquí el archivo. No se guarda nada hasta que elijas qué importar.",
+          "lastpass": "En LastPass, exporta tu bóveda sin cifrar (CSV) y elige aquí el archivo. No se guarda nada hasta que elijas qué importar."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",

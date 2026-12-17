@@ -19,7 +19,8 @@ export function Card({
   intro?: string;
   /** Right-aligned controls next to the title. */
   actions?: ReactNode;
-  children: ReactNode;
+  /** Left out for a card that is only a title, a line and a button. */
+  children?: ReactNode;
 }) {
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>

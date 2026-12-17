@@ -27,7 +27,8 @@ import {
   type VaultImportPreview,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useNotify } from "../ui";
+import { FormActions, FormModal } from "../../FormModal";
+import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -42,22 +43,75 @@ async function toBase64(file: File): Promise<string> {
   return btoa(binary);
 }
 
-/** Import from another password manager's export, and export the person's own items (V-004). */
+/** Import from another password manager, and export the person's own items (V-004). */
 export function Transfer({ onDone }: { onDone: () => void }) {
   const t = useTranslations("vault.transfer");
+  const [open, setOpen] = useState<"file" | "live" | "export" | null>(null);
+  const close = () => setOpen(null);
   return (
-    <div className="flex flex-col gap-6">
-      <ImportSection onDone={onDone} />
-      <div className="border-t border-line" />
-      <LiveSection onDone={onDone} />
-      <div className="border-t border-line" />
-      <ExportSection />
-      <p className="m-0 text-xs text-muted">{t("syncLater")}</p>
+    <div className="flex flex-col gap-4">
+      <Card id="vault-import" title={t("importTitle")} intro={t("importHelp")}>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="xs"
+            leftSection={<IconFileImport size={14} aria-hidden="true" />}
+            onClick={() => setOpen("file")}
+          >
+            {t("importFile")}
+          </Button>
+          <Button
+            size="xs"
+            variant="default"
+            leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+            onClick={() => setOpen("live")}
+          >
+            {t("live.title")}
+          </Button>
+        </div>
+        <p className="m-0 text-xs text-muted">{t("syncLater")}</p>
+      </Card>
+      <Card
+        id="vault-export"
+        title={t("exportTitle")}
+        intro={t("exportHelp")}
+        actions={
+          <Button
+            size="xs"
+            leftSection={<IconDownload size={14} aria-hidden="true" />}
+            onClick={() => setOpen("export")}
+          >
+            {t("export")}
+          </Button>
+        }
+      />
+      <FormModal opened={open === "file"} onClose={close} title={t("importTitle")}>
+        <ImportFile onDone={onDone} onCancel={close} />
+      </FormModal>
+      <FormModal opened={open === "live"} onClose={close} title={t("live.title")}>
+        <ImportLive onDone={onDone} onCancel={close} />
+      </FormModal>
+      <FormModal opened={open === "export"} onClose={close} title={t("exportTitle")}>
+        <ExportForm onDone={close} />
+      </FormModal>
     </div>
   );
 }
 
-function ImportSection({ onDone }: { onDone: () => void }) {
+/** Import from an export file: every manager's, or one manager's with its own help and file types. */
+export function ImportFile({
+  help,
+  accept = ".json,.csv,.1pux,.zip",
+  anyCsv = false,
+  onDone,
+  onCancel,
+}: {
+  help?: string;
+  accept?: string;
+  /** The file comes from a manager Bragnan does not know: do not name the layout it was read as. */
+  anyCsv?: boolean;
+  onDone: () => void;
+  onCancel: () => void;
+}) {
   const t = useTranslations("vault.transfer");
   const tc = useTranslations();
   const notify = useNotify();
@@ -93,16 +147,14 @@ function ImportSection({ onDone }: { onDone: () => void }) {
     );
   }
 
-  function submit() {
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
     if (!data || !result) return;
     run.mutate(
       { data, format: result.format, indices: [...picked].sort((a, b) => a - b) },
       {
         onSuccess: (r) => {
           notify.saved(t("imported", { count: r.created }));
-          setFile(null);
-          setData(null);
-          setResult(null);
           onDone();
         },
         onError: (e) => notify.error(e),
@@ -113,16 +165,12 @@ function ImportSection({ onDone }: { onDone: () => void }) {
   const items = result?.items ?? [];
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="vault-import">
-      <h3 id="vault-import" className="m-0 text-base font-semibold text-ink">
-        {t("importTitle")}
-      </h3>
-      <p className="m-0 text-sm text-muted">{t("importHelp")}</p>
+    <form className="flex flex-col gap-3" onSubmit={submit}>
+      <p className="m-0 text-sm text-muted">{help ?? t("importHelp")}</p>
       <FileInput
-        size="xs"
         label={t("file")}
         placeholder={t("filePlaceholder")}
-        accept=".json,.csv,.1pux,.zip"
+        accept={accept}
         clearable
         clearButtonProps={{ "aria-label": t("clearFile") }}
         value={file}
@@ -135,29 +183,28 @@ function ImportSection({ onDone }: { onDone: () => void }) {
       </Alert>
       {preview.isPending && <p className="m-0 text-sm text-muted">{t("reading")}</p>}
       {result && (
-        <div className="flex flex-col gap-3">
-          <p className="m-0 text-sm text-ink">
-            {t("found", { count: items.length, format: t(`formats.${result.format}`) })}
-            {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
-          </p>
-          {items.length > 0 && (
-            <PreviewTable items={items} picked={picked} setPicked={setPicked} label={t("previewTable")} />
-          )}
-          <div className="flex gap-2">
-            <Button size="xs" onClick={submit} loading={run.isPending} disabled={picked.size === 0}>
-              {t("importButton", { count: picked.size })}
-            </Button>
-            <Button size="xs" variant="default" onClick={() => void choose(null)}>
-              {tc("common.cancel")}
-            </Button>
-          </div>
-        </div>
+        <p className="m-0 text-sm text-ink">
+          {anyCsv
+            ? t("live.found", { count: items.length })
+            : t("found", { count: items.length, format: t(`formats.${result.format}`) })}
+          {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
+        </p>
       )}
-    </section>
+      {items.length > 0 && (
+        <PreviewTable items={items} picked={picked} setPicked={setPicked} label={t("previewTable")} />
+      )}
+      <FormActions onCancel={onCancel}>
+        {items.length > 0 && (
+          <Button type="submit" loading={run.isPending} disabled={picked.size === 0}>
+            {t("importButton", { count: picked.size })}
+          </Button>
+        )}
+      </FormActions>
+    </form>
   );
 }
 
-type LiveKind = "1password_connect" | "bitwarden_serve";
+export type LiveKind = "1password_connect" | "bitwarden_serve";
 const LIVE_ERRORS = new Set([
   "not_allowed",
   "unreachable",
@@ -169,8 +216,19 @@ const LIVE_ERRORS = new Set([
   "invalid",
 ]);
 
-/** Reads a running password manager instead of a file (V-004b). Read-only; nothing is kept. */
-function LiveSection({ onDone }: { onDone: () => void }) {
+/**
+ * Reads a running password manager instead of a file (V-004b): the given one, or the one the person
+ * picks. Read-only; the address and the token are not kept.
+ */
+export function ImportLive({
+  only,
+  onDone,
+  onCancel,
+}: {
+  only?: LiveKind;
+  onDone: () => void;
+  onCancel: () => void;
+}) {
   const t = useTranslations("vault.transfer");
   const tl = useTranslations("vault.transfer.live");
   const tc = useTranslations();
@@ -178,7 +236,7 @@ function LiveSection({ onDone }: { onDone: () => void }) {
   const sources = useVaultLiveSources();
   const preview = usePreviewVaultLiveImport();
   const run = useImportVaultLive();
-  const [source, setSource] = useState<LiveKind>("bitwarden_serve");
+  const [source, setSource] = useState<LiveKind>(only ?? "bitwarden_serve");
   const [url, setUrl] = useState("");
   const [token, setToken] = useState("");
   const [result, setResult] = useState<VaultImportPreview | null>(null);
@@ -200,8 +258,7 @@ function LiveSection({ onDone }: { onDone: () => void }) {
     setError(null);
   }
 
-  function read(e: React.FormEvent) {
-    e.preventDefault();
+  function read() {
     reset();
     preview.mutate(
       { source, url: url.trim(), token: source === "1password_connect" ? token : null },
@@ -228,8 +285,6 @@ function LiveSection({ onDone }: { onDone: () => void }) {
       {
         onSuccess: (r) => {
           notify.saved(t("imported", { count: r.created }));
-          setToken("");
-          reset();
           onDone();
         },
         onError: (err) => {
@@ -247,12 +302,16 @@ function LiveSection({ onDone }: { onDone: () => void }) {
   const origins = sources.data?.private_origins ?? [];
   const items = result?.items ?? [];
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="vault-live">
-      <h3 id="vault-live" className="m-0 text-base font-semibold text-ink">
-        {tl("title")}
-      </h3>
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (items.length > 0) submit();
+        else read();
+      }}
+    >
       <p className="m-0 text-sm text-muted">{tl("help")}</p>
-      <form className="flex flex-col gap-3" onSubmit={read}>
+      {!only && (
         <SegmentedControl
           size="xs"
           className="self-start"
@@ -266,62 +325,62 @@ function LiveSection({ onDone }: { onDone: () => void }) {
             { value: "1password_connect", label: tl("onepassword") },
           ]}
         />
-        <p className="m-0 text-xs text-muted">
-          {source === "bitwarden_serve" ? tl("bitwardenHelp") : tl("onepasswordHelp")}
-        </p>
-        <TextInput
-          size="xs"
-          label={tl("url")}
-          placeholder={source === "bitwarden_serve" ? "http://127.0.0.1:8087" : "https://connect.example.org"}
-          required
-          value={url}
-          onChange={(e) => setUrl(e.currentTarget.value)}
-          error={error}
-        />
-        {source === "1password_connect" && (
-          <PasswordInput
-            size="xs"
-            label={tl("token")}
-            autoComplete="off"
-            required
-            value={token}
-            onChange={(e) => setToken(e.currentTarget.value)}
-          />
-        )}
-        <p className="m-0 text-xs text-muted">
-          {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
-        </p>
-        <Button
-          size="xs"
-          type="submit"
-          className="self-start"
-          loading={preview.isPending}
-          disabled={!url.trim() || (source === "1password_connect" && !token)}
-          leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
-        >
-          {tl("read")}
-        </Button>
-      </form>
-      {result && (
-        <div className="flex flex-col gap-3">
-          <p className="m-0 text-sm text-ink">
-            {tl("found", { count: items.length })}
-            {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
-          </p>
-          {items.length > 0 && (
-            <PreviewTable items={items} picked={picked} setPicked={setPicked} label={tl("previewTable")} />
-          )}
-          <div className="flex gap-2">
-            <Button size="xs" onClick={submit} loading={run.isPending} disabled={picked.size === 0}>
-              {t("importButton", { count: picked.size })}
-            </Button>
-            <Button size="xs" variant="default" onClick={reset}>
-              {tc("common.cancel")}
-            </Button>
-          </div>
-        </div>
       )}
-    </section>
+      <p className="m-0 text-xs text-muted">
+        {source === "bitwarden_serve" ? tl("bitwardenHelp") : tl("onepasswordHelp")}
+      </p>
+      <TextInput
+        label={tl("url")}
+        placeholder={source === "bitwarden_serve" ? "http://127.0.0.1:8087" : "https://connect.example.org"}
+        required
+        value={url}
+        onChange={(e) => {
+          setUrl(e.currentTarget.value);
+          reset();
+        }}
+        error={error}
+      />
+      {source === "1password_connect" && (
+        <PasswordInput
+          label={tl("token")}
+          autoComplete="off"
+          required
+          value={token}
+          onChange={(e) => {
+            setToken(e.currentTarget.value);
+            reset();
+          }}
+        />
+      )}
+      <p className="m-0 text-xs text-muted">
+        {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
+      </p>
+      {result && (
+        <p className="m-0 text-sm text-ink">
+          {tl("found", { count: items.length })}
+          {result.skipped > 0 && ` ${t("skipped", { count: result.skipped })}`}
+        </p>
+      )}
+      {items.length > 0 && (
+        <PreviewTable items={items} picked={picked} setPicked={setPicked} label={tl("previewTable")} />
+      )}
+      <FormActions onCancel={onCancel}>
+        {items.length > 0 ? (
+          <Button type="submit" loading={run.isPending} disabled={picked.size === 0}>
+            {t("importButton", { count: picked.size })}
+          </Button>
+        ) : (
+          <Button
+            type="submit"
+            loading={preview.isPending}
+            disabled={!url.trim() || (source === "1password_connect" && !token)}
+            leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+          >
+            {tl("read")}
+          </Button>
+        )}
+      </FormActions>
+    </form>
   );
 }
 
@@ -433,7 +492,7 @@ function PreviewTable({
   );
 }
 
-function ExportSection() {
+function ExportForm({ onDone }: { onDone: () => void }) {
   const t = useTranslations("vault.transfer");
   const tc = useTranslations();
   const notify = useNotify();
@@ -449,7 +508,6 @@ function ExportSection() {
       { format, password },
       {
         onSuccess: (text) => {
-          setPassword("");
           const csv = format === "csv";
           const blob = new Blob([text], { type: csv ? "text/csv" : "application/json" });
           const url = URL.createObjectURL(blob);
@@ -459,6 +517,7 @@ function ExportSection() {
           a.click();
           URL.revokeObjectURL(url);
           notify.saved(t("exported"));
+          onDone();
         },
         onError: (err) => setError(fieldErrors(err, tc).password ?? errorMessage(err, tc)),
       },
@@ -466,46 +525,39 @@ function ExportSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="vault-export">
-      <h3 id="vault-export" className="m-0 text-base font-semibold text-ink">
-        {t("exportTitle")}
-      </h3>
+    <form className="flex flex-col gap-3" onSubmit={submit}>
       <p className="m-0 text-sm text-muted">{t("exportHelp")}</p>
       <Alert variant="light" color="yellow" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
         {t("exportWarning")}
       </Alert>
-      <form className="flex flex-col gap-3" onSubmit={submit}>
-        <Select
-          size="xs"
-          label={t("format")}
-          allowDeselect={false}
-          value={format}
-          onChange={(v) => v && setFormat(v)}
-          data={[
-            { value: "bitwarden_json", label: t("formats.bitwarden_json") },
-            { value: "csv", label: t("formats.csv") },
-          ]}
-        />
-        <PasswordInput
-          size="xs"
-          label={t("password")}
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.currentTarget.value)}
-          error={error}
-        />
+      <Select
+        label={t("format")}
+        allowDeselect={false}
+        value={format}
+        onChange={(v) => v && setFormat(v)}
+        data={[
+          { value: "bitwarden_json", label: t("formats.bitwarden_json") },
+          { value: "csv", label: t("formats.csv") },
+        ]}
+      />
+      <PasswordInput
+        label={t("password")}
+        autoComplete="current-password"
+        required
+        value={password}
+        onChange={(e) => setPassword(e.currentTarget.value)}
+        error={error}
+      />
+      <FormActions onCancel={onDone}>
         <Button
-          size="xs"
           type="submit"
-          className="self-start"
           loading={run.isPending}
           disabled={!password}
           leftSection={<IconDownload size={14} aria-hidden="true" />}
         >
           {t("exportButton")}
         </Button>
-      </form>
-    </section>
+      </FormActions>
+    </form>
   );
 }
