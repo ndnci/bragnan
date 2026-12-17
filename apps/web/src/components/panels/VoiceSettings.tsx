@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
+import { Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { DisabledReason } from "@/components/Explain";
@@ -9,6 +9,7 @@ import {
   useInstallVoiceModel,
   useLocalVoice,
   useProviderCatalog,
+  useProviderName,
   useProviders,
   useRemoveVoiceModel,
   useSetVoiceSettings,
@@ -18,6 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { speaker } from "@/lib/speaker";
+import { InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 
 type Mode = VoiceSettingsDto["mode"];
@@ -67,6 +69,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const save = useSetVoiceSettings();
   const providers = useProviders();
   const catalog = useProviderCatalog();
+  const providerName = useProviderName();
   const local = useLocalVoice(initial.local_available);
   const browserVoices = useBrowserVoices();
   const [mode, setMode] = useState<Mode>(initial.mode);
@@ -132,12 +135,14 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
             value="local"
             label={t("modes.local")}
             description={initial.local_available ? t("modes.localHint") : t("modes.localMissing")}
+            data-reason-shown
             disabled={!initial.local_available}
           />
           <Radio
             value="provider"
             label={t("modes.provider")}
             description={voiceProviders.length === 0 ? t("modes.providerMissing") : t("modes.providerHint")}
+            data-reason-shown
             disabled={voiceProviders.length === 0}
           />
         </div>
@@ -153,7 +158,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         <div className="flex flex-col gap-3">
           <Select
             label={t("provider")}
-            data={voiceProviders.map((p) => ({ value: p.id, label: p.label }))}
+            data={voiceProviders.map((p) => ({ value: p.id, label: providerName(p) }))}
             value={providerId}
             onChange={setProviderId}
             error={errs.provider_id}
@@ -233,6 +238,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         </p>
         <Slider
           aria-labelledby="voice-rate"
+          thumbLabel={t("rate")}
           min={0.5}
           max={2}
           step={0.1}
@@ -408,17 +414,17 @@ function ModelRow({
           </p>
         )}
       </div>
-      <Badge color={ratingColor[rating] ?? "gray"} variant="light">
+      <InfoBadge info={t(`ratingInfo.${rating}`)} color={ratingColor[rating] ?? "gray"} variant="light">
         {t(`rating.${rating}`)}
-      </Badge>
+      </InfoBadge>
       {model.installed ? (
-        <Badge color="teal" variant="outline">
+        <InfoBadge info={t("installedInfo")} color="teal" variant="outline">
           {t("installed")}
-        </Badge>
+        </InfoBadge>
       ) : progress !== null || installing ? (
-        <Badge color="blue" variant="outline">
+        <InfoBadge info={t("receivingInfo")} color="blue" variant="outline">
           {progress !== null ? t("receiving", { percent: progress }) : t("waiting")}
-        </Badge>
+        </InfoBadge>
       ) : null}
       {canManage &&
         (model.installed ? (

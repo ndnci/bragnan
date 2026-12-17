@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, Popover, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Button, Loader, Popover, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconAlertTriangle,
@@ -39,7 +39,7 @@ import { speechText } from "@/lib/voice";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { useGuide } from "@/lib/guide";
 import { openSubject, useUi } from "@/lib/store";
-import { SubmitButton } from "./Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
@@ -177,17 +177,21 @@ export function RunResult({
                 {t("resume")}
               </Button>
             ) : (
-              <Button
-                size="compact-xs"
-                variant="subtle"
-                color="gray"
-                leftSection={<IconPlayerPause size={14} />}
-                disabled={!canPause}
-                loading={pause.isPending}
-                onClick={() => pause.mutate(runId, { onError })}
+              <DisabledReason
+                reason={canPause ? null : view.pauseRequested ? t("pauseRequested") : t("pauseNotNow")}
               >
-                {view.pauseRequested ? t("pausing") : t("pause")}
-              </Button>
+                <Button
+                  size="compact-xs"
+                  variant="subtle"
+                  color="gray"
+                  leftSection={<IconPlayerPause size={14} />}
+                  disabled={!canPause}
+                  loading={pause.isPending}
+                  onClick={() => pause.mutate(runId, { onError })}
+                >
+                  {view.pauseRequested ? t("pausing") : t("pause")}
+                </Button>
+              </DisabledReason>
             )}
           </>
         )}
@@ -406,9 +410,14 @@ function ApprovalCard({ approval, onLive }: { approval: PendingApproval; onLive?
         <p id={`approval-${approval.id}`} className="m-0 flex-1 text-sm font-medium">
           {handover ? t("handover.title") : t("title", { action: approval.title })}
         </p>
-        <Badge size="xs" variant="light" color={approval.risk === "critical" ? "red" : "yellow"}>
+        <InfoBadge
+          info={t(`riskInfo.${approval.risk}`)}
+          size="xs"
+          variant="light"
+          color={approval.risk === "critical" ? "red" : "yellow"}
+        >
           {t(`risk.${approval.risk}`)}
-        </Badge>
+        </InfoBadge>
       </div>
       <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">
         {handover ? handoverReason(approval.summary) : approval.summary}
@@ -573,14 +582,16 @@ function ChangeTopic({
               nothingFoundMessage={t("none")}
               comboboxProps={{ withinPortal: false }}
             />
-            <Button
-              size="xs"
-              disabled={!target}
-              loading={move.isPending && !!target}
-              onClick={() => target && submit({ context_id: target })}
-            >
-              {t("move")}
-            </Button>
+            <DisabledReason reason={target ? null : t("needs")}>
+              <Button
+                size="xs"
+                disabled={!target}
+                loading={move.isPending && !!target}
+                onClick={() => target && submit({ context_id: target })}
+              >
+                {t("move")}
+              </Button>
+            </DisabledReason>
           </div>
           <form
             className="flex items-end gap-2"

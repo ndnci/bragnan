@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Alert, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { IconCopy, IconLogout2, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -19,7 +19,7 @@ import {
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../Explain";
+import { InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -207,9 +207,14 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold">{workspace.name}</span>
-        <Badge variant="light" color="gray" size="sm">
+        <InfoBadge
+          info={t(`kindsInfo.${workspace.kind as "family" | "team"}`)}
+          variant="light"
+          color="gray"
+          size="sm"
+        >
           {t(`kinds.${workspace.kind as "family" | "team"}`)}
-        </Badge>
+        </InfoBadge>
         <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
       </div>
       {members.isLoading ? (
@@ -248,9 +253,9 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                       }
                     />
                   ) : (
-                    <Badge variant="light" color="gray">
+                    <InfoBadge info={t(`rolesInfo.${m.role}`)} variant="light" color="gray">
                       {t(`roles.${m.role}`)}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {self ? (
                     <Button

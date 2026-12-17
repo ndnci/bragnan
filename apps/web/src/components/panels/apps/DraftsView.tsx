@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
+import { Alert, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisabledReason } from "@/components/Explain";
+import { DisabledReason, InfoBadge } from "@/components/Explain";
 import {
   draftPackageUrl,
   draftScreenshotUrl,
@@ -68,9 +68,9 @@ function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
                       })}
                     </span>
                   </span>
-                  <Badge size="xs" variant="light" color={s.color}>
+                  <InfoBadge info={t(`statusInfo.${s.key}`)} size="xs" variant="light" color={s.color}>
                     {t(`status.${s.key}`)}
-                  </Badge>
+                  </InfoBadge>
                 </button>
               </li>
             );
@@ -116,9 +116,9 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
         title={name}
         intro={t("summaryIntro")}
         actions={
-          <Badge variant="light" color={s.color}>
+          <InfoBadge info={t(`statusInfo.${s.key}`)} variant="light" color={s.color}>
             {t(`status.${s.key}`)}
-          </Badge>
+          </InfoBadge>
         }
       >
         <p className="m-0 text-sm">
@@ -307,14 +307,15 @@ function BuildCard({ draft }: { draft: AppDraftDetail }) {
               key={c.code}
               className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <Badge
+              <InfoBadge
+                info={tr(`checksInfo.${c.status}`)}
                 size="xs"
                 variant="light"
                 className="mt-0.5 shrink-0"
                 color={c.status === "pass" ? "green" : c.status === "warn" ? "yellow" : "red"}
               >
                 {tr(`checks.${c.status}`)}
-              </Badge>
+              </InfoBadge>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm">{tr(`checks.codes.${c.code}`)}</span>
                 <span className="block text-xs text-muted">{c.detail}</span>
@@ -405,24 +406,26 @@ function PublishModal({
           <Button variant="default" onClick={onClose}>
             {tc("cancel")}
           </Button>
-          <Button
-            disabled={!reviewed}
-            loading={submit.isPending}
-            onClick={() =>
-              submit.mutate(
-                { id: draft.id, notes },
-                {
-                  onSuccess: (s) => {
-                    onClose();
-                    openSubmission(s.id);
+          <DisabledReason reason={reviewed ? null : t("needsReviewed")}>
+            <Button
+              disabled={!reviewed}
+              loading={submit.isPending}
+              onClick={() =>
+                submit.mutate(
+                  { id: draft.id, notes },
+                  {
+                    onSuccess: (s) => {
+                      onClose();
+                      openSubmission(s.id);
+                    },
+                    onError: notify.error,
                   },
-                  onError: notify.error,
-                },
-              )
-            }
-          >
-            {t("publish")}
-          </Button>
+                )
+              }
+            >
+              {t("publish")}
+            </Button>
+          </DisabledReason>
         </div>
       </div>
     </Modal>

@@ -3,12 +3,13 @@
 // What the static demo adds to the page (ADR-0047): it says the data is fictional, switches between
 // the two demo accounts and suggests the requests it can answer.
 
-import { Anchor, Badge, Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
+import { Anchor, Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
 import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useUi } from "@/lib/store";
+import { InfoBadge } from "../Explain";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // The documentation, where the demo is published next to it (its parent path) unless told otherwise.
@@ -35,9 +36,9 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
       className="demo-note"
     >
       <Group gap="xs" wrap="nowrap" align="flex-start">
-        <Badge variant="light" color="grape" style={{ flex: "none" }}>
+        <InfoBadge info={t("notice")} variant="light" color="grape" style={{ flex: "none" }}>
           {t("badge")}
-        </Badge>
+        </InfoBadge>
         <Text size="xs" c="dimmed" style={{ flex: 1, minWidth: 0 }}>
           {t("notice")}
         </Text>
@@ -58,7 +59,13 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
           <Menu.Dropdown>
             <Menu.Label>{t("account")}</Menu.Label>
             {accounts.map((a) => (
-              <Menu.Item key={a} disabled={a === account} onClick={() => switchAccount(a)}>
+              <Menu.Item
+                key={a}
+                disabled={a === account}
+                data-reason-shown
+                rightSection={a === account ? <span className="text-xs">{t("current")}</span> : undefined}
+                onClick={() => switchAccount(a)}
+              >
                 {name(a)}
               </Menu.Item>
             ))}

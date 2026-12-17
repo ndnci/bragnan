@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { IconBrandGoogle, IconBrandWindows, IconPlugConnected, IconRefresh } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const providerIcon = {
@@ -65,7 +66,10 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <b className="truncate text-[13px] font-medium">{c.account}</b>
-          <Badge
+          <InfoBadge
+            info={t(
+              `statusInfo.${["active", "needs_reconnect", "missing_scopes", "unreachable"].includes(c.status) ? c.status : "unreachable"}`,
+            )}
             size="sm"
             variant="dot"
             color={active ? "teal" : c.status === "unreachable" ? "yellow" : "red"}
@@ -73,7 +77,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
             {t(
               `status.${["active", "needs_reconnect", "missing_scopes", "unreachable"].includes(c.status) ? c.status : "unreachable"}`,
             )}
-          </Badge>
+          </InfoBadge>
         </div>
         <small className="block truncate text-[11px] text-muted">
           {provider}

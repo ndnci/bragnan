@@ -1,11 +1,12 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { Badge, Tooltip } from "@mantine/core";
+import { Tooltip } from "@mantine/core";
 import { IconBell, IconLock, IconRobot, IconSubtask } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useTaskLabels } from "@/lib/api";
 import { useTimeZone, zonedParts } from "@/lib/zoned";
+import { InfoBadge, WordBadge } from "../../Explain";
 
 export type Task = Schemas["TaskRow"];
 export const STATUSES = ["todo", "in_progress", "done", "cancelled"] as const;
@@ -50,19 +51,25 @@ export function TaskMeta({ task }: { task: Task }) {
     <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
       <DueLabel task={task} />
       {task.priority > 0 && (
-        <Badge size="xs" variant="light" color={PRIORITY_COLORS[task.priority]}>
+        <InfoBadge info={t("priorityInfo")} size="xs" variant="light" color={PRIORITY_COLORS[task.priority]}>
           {t(`priorities.${task.priority}`)}
-        </Badge>
+        </InfoBadge>
       )}
       {own.map((l) => (
-        <Badge key={l.id} size="xs" variant="dot" color={mantineColor(l.color)}>
+        <WordBadge key={l.id} size="xs" variant="dot" color={mantineColor(l.color)}>
           {l.name}
-        </Badge>
+        </WordBadge>
       ))}
       {task.blocked && (
-        <Badge size="xs" variant="light" color="yellow" leftSection={<IconLock size={10} />}>
+        <InfoBadge
+          info={t("blockedInfo")}
+          size="xs"
+          variant="light"
+          color="yellow"
+          leftSection={<IconLock size={10} />}
+        >
           {t("blocked")}
-        </Badge>
+        </InfoBadge>
       )}
       {task.subtasks_total > 0 && (
         <span className="inline-flex items-center gap-1">

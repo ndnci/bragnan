@@ -58,6 +58,12 @@ test("first run: setup link creates the administrator", async () => {
   await page.goto("/setup");
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
   await expect(page.getByText("Open your setup link")).toBeVisible();
+  const fillIn = async () => {
+    await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+    await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  };
+  await fillIn();
   await page.getByRole("button", { name: "Create my instance" }).click();
   await expect(page.getByText("The setup token is missing.")).toBeVisible();
   // A link that was replaced says so, instead of the same words as no link at all.
@@ -74,9 +80,7 @@ test("first run: setup link creates the administrator", async () => {
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
   await page.reload();
   await expect(page).not.toHaveURL(/token=/); // fragment removed from the address bar
-  await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
-  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await fillIn();
   await page.getByRole("button", { name: "Create my instance" }).click();
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 });
@@ -346,6 +350,37 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
   await kill.click({ force: true });
   await expect(kill).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("models: take back a provider shared with everyone, then share it again", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Models" }).click();
+  const card = page.getByRole("listitem", { name: "Offline test model" });
+  const share = card.getByRole("switch", { name: "Share with everyone" });
+  const badge = card.getByText("Shared", { exact: true });
+  // An administrator's local model is shared from the start. Taking it back says who uses it first.
+  await expect(badge).toBeVisible();
+  await expect(share).toBeChecked();
+  await share.click();
+  const taking = page.getByRole("dialog", { name: "Stop sharing Offline test model?" });
+  await expect(taking).toContainText("Nobody else uses it.");
+  const stop = taking.getByRole("button", { name: "Stop sharing" });
+  await stop.click({ trial: true }); // the modal has finished opening
+  await page.screenshot({ path: "e2e/.results/settings-models-sharing.png" });
+  await stop.click();
+  await expect(taking).toBeHidden();
+  await expect(share).not.toBeChecked();
+  await expect(badge).toBeHidden();
+  await expect(card.getByText("Default")).toBeVisible();
+  // Shared again, as the stories after this one expect.
+  await share.click();
+  const sharing = page.getByRole("dialog", { name: "Share Offline test model with everyone?" });
+  await expect(sharing).toContainText("billed to its key");
+  await sharing.getByRole("button", { name: "Share", exact: true }).click();
+  await expect(sharing).toBeHidden();
+  await expect(share).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

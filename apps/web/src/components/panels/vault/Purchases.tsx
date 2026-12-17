@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, TextInput, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import {
   type PurchaseRule,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 
@@ -108,9 +109,9 @@ function RuleRow({ rule }: { rule: PurchaseRule }) {
       </div>
       <span className="flex shrink-0 items-center gap-2">
         {expired && (
-          <Badge size="xs" color="red" variant="light">
+          <InfoBadge info={t("expiredInfo")} size="xs" color="red" variant="light">
             {t("expired")}
-          </Badge>
+          </InfoBadge>
         )}
         <Tooltip label={t("delete")}>
           <ActionIcon
@@ -258,9 +259,15 @@ function AttemptRow({ attempt: a }: { attempt: PurchaseAttempt }) {
           ].join(" · ")}
         </span>
       </div>
-      <Badge size="xs" variant="light" color={STATUS_COLORS[status] ?? "gray"} className="shrink-0">
+      <InfoBadge
+        info={t(`statusInfo.${status}`)}
+        size="xs"
+        variant="light"
+        color={STATUS_COLORS[status] ?? "gray"}
+        className="shrink-0"
+      >
         {t(`status.${status}`)}
-      </Badge>
+      </InfoBadge>
     </div>
   );
 }

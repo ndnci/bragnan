@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateTask, useTaskLists, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { SubmitButton } from "../Explain";
 import { Board } from "./tasks/Board";
 import { Calendar } from "./tasks/Calendar";
 import { ListsManager } from "./tasks/ListsManager";
@@ -166,16 +167,16 @@ function QuickAdd({ listId }: { listId: string | null }) {
         maxLength={300}
         onChange={(e) => setTitle(e.currentTarget.value)}
       />
-      <Button
-        type="submit"
+      <SubmitButton
         size="compact-sm"
         mb={2}
         leftSection={<IconPlus size={14} />}
         loading={create.isPending}
         disabled={!title.trim()}
+        reason={t("needsTitle")}
       >
         {t("add")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

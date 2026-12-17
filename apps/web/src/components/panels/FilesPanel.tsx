@@ -27,7 +27,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
-import { SubmitButton } from "../Explain";
+import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
@@ -132,7 +132,7 @@ export default function FilesPanel() {
               }
             />
           )}
-          {view === "trash" && <EmptyTrash disabled={!!empty} workspace={listing?.workspace_id} />}
+          {view === "trash" && <EmptyTrash empty={!!empty} workspace={listing?.workspace_id} />}
         </div>
 
         {view === "all" && !q && !folder && suggestions > 0 && (
@@ -411,29 +411,31 @@ function DropZone({
   );
 }
 
-function EmptyTrash({ disabled, workspace }: { disabled: boolean; workspace?: string }) {
+function EmptyTrash({ empty: nothing, workspace }: { empty: boolean; workspace?: string }) {
   const t = useTranslations("files");
   const notify = useNotify();
   const empty = useEmptyTrash();
   return (
-    <Button
-      size="compact-sm"
-      variant="default"
-      color="red"
-      leftSection={<IconTrash size={14} aria-hidden="true" />}
-      disabled={disabled}
-      loading={empty.isPending}
-      onClick={() => {
-        if (window.confirm(t("emptyTrashConfirm"))) {
-          empty.mutate(workspace, {
-            onError: notify.error,
-            onSuccess: () => notify.saved(t("trashEmptied")),
-          });
-        }
-      }}
-    >
-      {t("emptyTrashAction")}
-    </Button>
+    <DisabledReason reason={nothing ? t("trashIsEmpty") : null}>
+      <Button
+        size="compact-sm"
+        variant="default"
+        color="red"
+        leftSection={<IconTrash size={14} aria-hidden="true" />}
+        disabled={nothing}
+        loading={empty.isPending}
+        onClick={() => {
+          if (window.confirm(t("emptyTrashConfirm"))) {
+            empty.mutate(workspace, {
+              onError: notify.error,
+              onSuccess: () => notify.saved(t("trashEmptied")),
+            });
+          }
+        }}
+      >
+        {t("emptyTrashAction")}
+      </Button>
+    </DisabledReason>
   );
 }
 

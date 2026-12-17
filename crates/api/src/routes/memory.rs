@@ -1407,9 +1407,10 @@ pub async fn set_embeddings(
         return Err(Error::new(ErrorKind::Forbidden, "Only administrators can change embeddings.").into());
     }
     if let Some(p) = req.provider_id {
-        // Shared providers only: an instance setting must not depend on someone's personal key.
+        // Shared providers only: an instance setting must not depend on someone's personal key. The
+        // lock keeps it shared until this choice is saved (see `providers::update`).
         let shared: Option<bool> =
-            sqlx::query_scalar("SELECT owner_user_id IS NULL FROM model_providers WHERE id = $1")
+            sqlx::query_scalar("SELECT owner_user_id IS NULL FROM model_providers WHERE id = $1 FOR SHARE")
                 .bind(p)
                 .fetch_optional(&mut *tx)
                 .await
@@ -1418,17 +1419,14 @@ pub async fn set_embeddings(
             return Err(Error::field("provider_id", "shared_only").into());
         }
     }
-    sqlx::query(
-        "UPDATE instance_settings SET embedding_mode = $1, embedding_provider_id = $2, embedding_model = $3,
-                embedding_allow_remote = $4",
-    )
-    .bind(&req.mode)
-    .bind(req.provider_id.filter(|_| req.mode == "provider"))
-    .bind(&model)
-    .bind(req.allow_remote)
-    .execute(&mut *tx)
-    .await
-    .map_err(db_err)?;
+    sqlx::query("SELECT set_embedding_settings($1, $2, $3, $4)")
+        .bind(&req.mode)
+        .bind(req.provider_id.filter(|_| req.mode == "provider"))
+        .bind(&model)
+        .bind(req.allow_remote)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
     bragnan_db::audit(
         &mut tx,
         bragnan_db::AuditEntry {

@@ -1,8 +1,9 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Indicator, Popover, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Indicator, Popover, Tooltip } from "@mantine/core";
 import { IconBell, IconChecks, IconShieldQuestion, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { DisabledReason, InfoBadge } from "./Explain";
 import { ListSkeleton } from "./panels/ui";
 import {
   useDecideApproval,
@@ -66,16 +67,18 @@ export function Inbox() {
       <Popover.Dropdown p={0}>
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <h2 className="m-0 text-[15px] font-semibold">{t("title")}</h2>
-          <Button
-            size="compact-xs"
-            variant="subtle"
-            leftSection={<IconChecks size={14} />}
-            disabled={(count.data?.unread ?? 0) === 0}
-            loading={markRead.isPending}
-            onClick={() => markRead.mutate(undefined)}
-          >
-            {t("markAll")}
-          </Button>
+          <DisabledReason reason={(count.data?.unread ?? 0) === 0 ? t("allRead") : null}>
+            <Button
+              size="compact-xs"
+              variant="subtle"
+              leftSection={<IconChecks size={14} />}
+              disabled={(count.data?.unread ?? 0) === 0}
+              loading={markRead.isPending}
+              onClick={() => markRead.mutate(undefined)}
+            >
+              {t("markAll")}
+            </Button>
+          </DisabledReason>
         </div>
         <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto p-3">
           {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={open} />}
@@ -147,9 +150,14 @@ function Approvals({ enabled }: { enabled: boolean }) {
           <div className="flex items-center gap-2">
             <IconShieldQuestion size={16} className="shrink-0 text-accent" aria-hidden="true" />
             <span className="min-w-0 flex-1 text-sm font-medium">{tr("title", { action: a.title })}</span>
-            <Badge size="xs" variant="light" color={a.risk === "critical" ? "red" : "yellow"}>
+            <InfoBadge
+              info={tr(`riskInfo.${a.risk}`)}
+              size="xs"
+              variant="light"
+              color={a.risk === "critical" ? "red" : "yellow"}
+            >
               {tr(`risk.${a.risk}`)}
-            </Badge>
+            </InfoBadge>
           </div>
           <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{a.summary}</p>
           {a.reason === "outside_content" && (

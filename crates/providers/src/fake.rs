@@ -331,6 +331,7 @@ mod tests {
             model: MODEL.into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![ChatMessage::text(
                 Role::User,
                 r#"please [[tool:get_time {"tz":"Europe/Paris"}]]"#,
@@ -383,6 +384,7 @@ mod tests {
             model: MODEL.into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![ChatMessage::text(
                 Role::User,
                 r#"open [[tool:a {"x":1}]] then [[tool:b]] done"#,

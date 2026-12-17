@@ -172,6 +172,8 @@ struct PromptContext {
     locale: String,
     timezone: String,
     history: Vec<ChatMessage>,
+    /// The history starts where the conversation does (nothing was left out to save tokens).
+    whole: bool,
     recall: Recall,
     /// Names and descriptions of the user's active skills.
     skills: Vec<(String, String)>,
@@ -197,6 +199,7 @@ async fn load_context(
     let messages = runs::messages(&mut tx, run.conversation_id, HISTORY_MESSAGES).await?;
     let skills = crate::skills::index(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
+    let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
 
     // Messages written during this run (instructions sent while it works) reach the model through
     // the run transcript; only the run's own input comes from the conversation.
@@ -230,6 +233,7 @@ async fn load_context(
             _ => continue,
         };
         if used + m.content.len() > HISTORY_CHAR_BUDGET && !picked.is_empty() {
+            whole = false;
             break;
         }
         used += m.content.len();
@@ -258,6 +262,7 @@ async fn load_context(
         locale,
         timezone,
         history,
+        whole,
         recall,
         skills,
     })
@@ -271,8 +276,9 @@ fn push_merged(out: &mut Vec<ChatMessage>, m: ChatMessage) {
     }
 }
 
-/// The system prompt in two parts: `stable` stays the same across this user's calls (cacheable
-/// by the provider, with the tool definitions); `context` changes per call and comes after it.
+/// The instructions in two parts: `stable` stays the same across this user's calls (cacheable by
+/// the provider, with the tool definitions); `context` changes per call and goes after the
+/// conversation, at the end of the user's latest request.
 struct Prompt {
     stable: String,
     context: String,
@@ -359,6 +365,13 @@ fn system_prompt(c: &PromptContext, tools: bool) -> Prompt {
         context.push_str(&c.recall.block);
     }
     Prompt { stable, context }
+}
+
+/// Whether the conversation's next message will repeat this request's start, so that a cache write
+/// of the history pays off. Not for a first message, not when the tools are chosen per request
+/// (they come first: other tools, other prefix), and not once old messages leave the window.
+fn repeats(history: &[ChatMessage], whole: bool, offered: &BTreeSet<String>) -> bool {
+    whole && history.iter().any(|m| m.role == Role::Assistant) && !offered.contains(FIND_TOOLS)
 }
 
 /// Splits text into NOTIFY-sized pieces on character boundaries.
@@ -638,6 +651,7 @@ pub async fn execute_with_files(
         main_from,
         active: &active,
         registry: tools,
+        reuse_history: repeats(&ctx.history, ctx.whole, &offered),
         offered,
         system: prompt.stable,
         context: prompt.context,
@@ -752,6 +766,7 @@ pub async fn read(
         active: &active,
         registry: reading.tools,
         offered: reading.tools.defs().map(|d| d.name.to_owned()).collect(),
+        reuse_history: false,
         system: reading.system,
         context: reading.context,
         history: vec![ChatMessage::text(Role::User, reading.input)],
@@ -881,9 +896,11 @@ struct AgentLoop<'a> {
     offered: BTreeSet<String>,
     /// Stable system instructions (cacheable).
     system: String,
-    /// Per-call instructions after them (date, retrieved memory).
+    /// Per-call instructions, after the history (date, retrieved memory).
     context: String,
     history: Vec<ChatMessage>,
+    /// See [`repeats`].
+    reuse_history: bool,
     /// For memory tools (search vectors); `None`: words only.
     embedder: Option<SharedEmbedder>,
     cancel: &'a CancellationToken,
@@ -1320,6 +1337,7 @@ impl AgentLoop<'_> {
                 model: cand.model.clone(),
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
+                reuse_history: self.reuse_history,
                 messages: messages.clone(),
                 max_tokens: MAX_OUTPUT_TOKENS,
                 temperature: None,
@@ -2006,6 +2024,7 @@ impl AgentLoop<'_> {
             main_from: self.main_from,
             active: self.active,
             registry: self.registry,
+            reuse_history: false,
             context: self.context.clone(),
             system: format!(
                 "{}\nYou are working as a helper on one sub-task for the main agent. Do only this \
@@ -2119,6 +2138,25 @@ mod tests {
         let parts = chunks(&s, 3000);
         assert!(parts.iter().all(|p| p.len() <= 3000));
         assert_eq!(parts.concat(), s);
+    }
+
+    #[test]
+    fn the_history_is_worth_caching_only_when_the_next_message_repeats_it() {
+        let user = ChatMessage::text(Role::User, "hi");
+        let agent = ChatMessage::text(Role::Assistant, "hello");
+        let ongoing = [user.clone(), agent, user.clone()];
+        let few = BTreeSet::from(["recall".to_string()]);
+        let chosen = BTreeSet::from(["recall".to_string(), FIND_TOOLS.to_string()]);
+        assert!(repeats(&ongoing, true, &few));
+        assert!(
+            !repeats(&[user], true, &few),
+            "a first message may be the only one"
+        );
+        assert!(
+            !repeats(&ongoing, true, &chosen),
+            "other tools for the next message"
+        );
+        assert!(!repeats(&ongoing, false, &few), "the window slides");
     }
 
     #[test]

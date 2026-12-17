@@ -1,11 +1,17 @@
 "use client";
 
-import { Badge, Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
+import { Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { useEmbeddingSettings, useMe, useProviders, useSetEmbeddingSettings } from "@/lib/api";
+import {
+  useEmbeddingSettings,
+  useMe,
+  useProviderName,
+  useProviders,
+  useSetEmbeddingSettings,
+} from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../Explain";
+import { InfoBadge, SubmitButton } from "../Explain";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Draft = { mode: string; provider_id: string | null; model: string; allow_remote: boolean };
@@ -13,13 +19,15 @@ type Draft = { mode: string; provider_id: string | null; model: string; allow_re
 /** How memory search understands meaning: local model, a provider, or words only (M-004). */
 export function EmbeddingsSettings() {
   const t = useTranslations("settings.embeddings");
+  const tc = useTranslations();
   const me = useMe();
   const admin = !!me.data?.user.is_instance_admin;
   const settings = useEmbeddingSettings(admin);
   const providers = useProviders();
+  const providerName = useProviderName();
   const save = useSetEmbeddingSettings();
   const notify = useNotify();
-  const errs = fieldErrors(save.error, useTranslations());
+  const errs = fieldErrors(save.error, tc);
   const [draft, setDraft] = useState<Draft | null>(null);
 
   if (!me.data) return <PanelSkeleton />;
@@ -45,18 +53,23 @@ export function EmbeddingsSettings() {
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="text-muted">{t("state")}</span>
         {s.state.model ? (
-          <Badge size="sm" variant="light" color="accent">
+          <InfoBadge info={t("modelInfo")} size="sm" variant="light" color="accent">
             {s.state.model}
-          </Badge>
+          </InfoBadge>
         ) : (
-          <Badge size="sm" variant="light" color="gray">
+          <InfoBadge info={t("unavailableInfo")} size="sm" variant="light" color="gray">
             {t("unavailable")}
-          </Badge>
+          </InfoBadge>
         )}
         {s.state.model && (
-          <Badge size="sm" variant="outline" color={s.state.local ? "accent" : "yellow"}>
+          <InfoBadge
+            info={s.state.local ? t("localInfo") : t("remoteInfo")}
+            size="sm"
+            variant="outline"
+            color={s.state.local ? "accent" : "yellow"}
+          >
             {s.state.local ? t("local") : t("remote")}
-          </Badge>
+          </InfoBadge>
         )}
         {s.state.active === s.state.model && s.state.model ? (
           <span className="text-muted">{t("active")}</span>
@@ -126,7 +139,7 @@ export function EmbeddingsSettings() {
               label={t("provider")}
               value={d.provider_id}
               onChange={(v) => setDraft({ ...d, provider_id: v })}
-              data={shared.map((p) => ({ value: p.id, label: p.label }))}
+              data={shared.map((p) => ({ value: p.id, label: providerName(p) }))}
               error={errs.provider_id}
             />
             <TextInput
@@ -149,7 +162,12 @@ export function EmbeddingsSettings() {
           </div>
         )}
         <div>
-          <SubmitButton size="compact-sm" disabled={!draft} loading={save.isPending}>
+          <SubmitButton
+            size="compact-sm"
+            disabled={!draft}
+            reason={tc("common.nothingChanged")}
+            loading={save.isPending}
+          >
             {t("save")}
           </SubmitButton>
         </div>

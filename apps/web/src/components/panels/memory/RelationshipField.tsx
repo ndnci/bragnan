@@ -20,7 +20,6 @@ export function RelationshipField({
   const [text, setText] = useState(() => relationshipLabel(value, tr));
   return (
     <Autocomplete
-      size="xs"
       label={t("relationship")}
       placeholder={t("relationshipHint")}
       data={RELATIONSHIPS.map((r) => tr(r))}

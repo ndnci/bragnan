@@ -66,3 +66,21 @@ correct prices.
 - Fallbacks only cover failures before output. A model that fails mid-answer fails the step (the
   normal retry policy applies) rather than being silently replaced.
 - Tasks (T-001+) will reuse budgets and profiles per task.
+
+## Addendum (2026-12-17): taking a shared provider back
+
+An administrator can share a provider of theirs, or take a shared one back; before, sharing was
+decided once, when adding it.
+- Taking it back makes that administrator its owner. Routes and voice settings of other people are
+  kept, not rewritten: routing already skips a provider the person cannot see, and the choices
+  come back with the provider. Voice says to choose another provider instead of failing as
+  "not found".
+- `GET /providers/{id}/sharing` answers administrators with counts of who uses it. Other people's
+  routes and voice settings are not readable across accounts, so a `SECURITY DEFINER` function
+  counts them and returns nothing else.
+- It is refused, with a code on `shared`, for the provider of memory search (`memory_search`), the
+  host's provider (`managed`), and one that only works on a private address (`private_address`):
+  the database never allows private addresses to a personal provider. One that was merely allowed
+  to use them and has a public address loses that right and keeps working.
+- There is one default per owner: a provider that changes hands becomes the default only where
+  there is none.

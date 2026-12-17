@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, TextInput, Tooltip } from "@mantine/core";
 import {
   IconDownload,
   IconFile,
@@ -32,6 +32,7 @@ import {
   type FileEntry,
   type Folder,
 } from "@/lib/api";
+import { InfoBadge, WordBadge } from "../../Explain";
 import { useNotify } from "../ui";
 import { formatBytes } from "./format";
 
@@ -54,19 +55,19 @@ export function FileBadges({ file }: { file: FileEntry }) {
   return (
     <>
       {source === "agent" && (
-        <Badge size="xs" variant="light" color="accent">
+        <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
           {t("byAgent")}
-        </Badge>
+        </InfoBadge>
       )}
       {file.scan_status === "infected" && (
-        <Badge size="xs" variant="light" color="red">
+        <InfoBadge info={t("scanInfo.infected")} size="xs" variant="light" color="red">
           {t("scan.infected")}
-        </Badge>
+        </InfoBadge>
       )}
       {file.scan_status === "pending" && (
-        <Badge size="xs" variant="light" color="yellow">
+        <InfoBadge info={t("scanInfo.pending")} size="xs" variant="light" color="yellow">
           {t("scan.pending")}
-        </Badge>
+        </InfoBadge>
       )}
     </>
   );
@@ -101,9 +102,9 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
             </>
           )}
           {f.tags.map((tag) => (
-            <Badge key={tag} size="xs" variant="outline" color="gray">
+            <WordBadge key={tag} size="xs" variant="outline" color="gray">
               {tag}
-            </Badge>
+            </WordBadge>
           ))}
           <FileBadges file={f} />
         </span>

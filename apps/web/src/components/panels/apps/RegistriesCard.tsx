@@ -1,9 +1,10 @@
 "use client";
 
-import { Badge, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { IconDownload, IconRefresh } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useAppRegistries, useAddFromRegistry, useRefreshAppRegistry, type RegistrySource } from "@/lib/api";
+import { InfoBadge } from "../../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { describePermission, localized } from "./text";
 
@@ -88,9 +89,9 @@ function Source({ source }: { source: RegistrySource }) {
                   </span>
                 </span>
                 {v.in_catalogue ? (
-                  <Badge size="sm" variant="light" color="green">
+                  <InfoBadge info={t("inCatalogueInfo")} size="sm" variant="light" color="green">
                     {t("inCatalogue")}
-                  </Badge>
+                  </InfoBadge>
                 ) : (
                   <Button
                     size="compact-sm"

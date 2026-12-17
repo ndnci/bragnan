@@ -30,6 +30,16 @@ async fn model_server() -> String {
                 let v: serde_json::Value = serde_json::from_str(&body).unwrap();
                 let system = v["messages"][0]["content"].as_str().unwrap();
                 assert!(system.contains("You are Bragnan") && system.contains("Ada"));
+                // What changes per call comes after the conversation (ADR-0012).
+                assert!(!system.contains("Current date and time"));
+                let last = v["messages"].as_array().unwrap().last().unwrap();
+                assert_eq!(last["role"], "user");
+                assert!(
+                    last["content"]
+                        .as_str()
+                        .unwrap()
+                        .contains("Current date and time")
+                );
                 assert_eq!(v["model"], "local-model");
                 let chunks = [
                     "data: {\"choices\":[{\"delta\":{\"content\":\"Hello \"}}]}\n\n",

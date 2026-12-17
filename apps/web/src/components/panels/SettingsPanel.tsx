@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Select, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Select, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconDevices, IconLogout } from "@tabler/icons-react";
@@ -16,6 +16,7 @@ import { tour, useGuide } from "@/lib/guide";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings } from "./BudgetsSettings";
@@ -329,7 +330,9 @@ function Sessions() {
               </small>
             </div>
             {s.current ? (
-              <Badge variant="light">{t("settings.currentDevice")}</Badge>
+              <InfoBadge info={t("settings.currentDeviceInfo")} variant="light">
+                {t("settings.currentDevice")}
+              </InfoBadge>
             ) : (
               <Button
                 size="xs"

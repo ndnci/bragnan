@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/core";
+import { Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import {
   useSetSandboxFeatures,
   useSetSandboxSites,
 } from "@/lib/api";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Feature = keyof SandboxFeatures;
@@ -46,13 +47,17 @@ export function SandboxSettings() {
     save.mutate(next, { onError: notify.error, onSuccess: () => notify.saved() });
   };
   const isolation = controller ? (
-    <Badge variant="light" color={controller.isolation === "gvisor" ? "accent" : "yellow"}>
+    <InfoBadge
+      info={controller.isolation === "gvisor" ? t("gvisorInfo") : t("containerInfo")}
+      variant="light"
+      color={controller.isolation === "gvisor" ? "accent" : "yellow"}
+    >
       {controller.isolation === "gvisor" ? t("gvisor") : t("container")}
-    </Badge>
+    </InfoBadge>
   ) : (
-    <Badge variant="light" color="red">
+    <InfoBadge info={t("unreachableInfo")} variant="light" color="red">
       {t("unreachable")}
-    </Badge>
+    </InfoBadge>
   );
   return (
     <Card id="sandbox-title" title={t("title")} intro={t("intro")} actions={isolation}>
@@ -65,6 +70,7 @@ export function SandboxSettings() {
                 label={t(`${f.id}.label`)}
                 description={missing ? t(`${f.id}.missing`) : t(`${f.id}.hint`)}
                 checked={s.features[f.id]}
+                data-reason-shown
                 disabled={save.isPending || (missing && !s.features[f.id])}
                 onChange={(e) => change(f.id, e.currentTarget.checked)}
               />
@@ -168,15 +174,11 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
           onChange={(e) => setText(e.currentTarget.value)}
         />
       )}
-      <Button
-        size="xs"
-        className="self-start"
-        loading={save.isPending}
-        disabled={only && list.length === 0}
-        onClick={submit}
-      >
-        {t("save")}
-      </Button>
+      <DisabledReason className="self-start" reason={only && list.length === 0 ? t("needs") : null}>
+        <Button size="xs" loading={save.isPending} disabled={only && list.length === 0} onClick={submit}>
+          {t("save")}
+        </Button>
+      </DisabledReason>
     </section>
   );
 }

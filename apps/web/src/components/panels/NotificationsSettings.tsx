@@ -372,13 +372,15 @@ function ChannelsForm({
       </div>
 
       <div>
-        <Button
-          loading={save.isPending}
-          disabled={JSON.stringify(s) === JSON.stringify(initial)}
-          onClick={() => save.mutate(s, { onSuccess: () => notify.saved(), onError: notify.error })}
-        >
-          {tc("save")}
-        </Button>
+        <DisabledReason reason={JSON.stringify(s) === JSON.stringify(initial) ? tc("nothingChanged") : null}>
+          <Button
+            loading={save.isPending}
+            disabled={JSON.stringify(s) === JSON.stringify(initial)}
+            onClick={() => save.mutate(s, { onSuccess: () => notify.saved(), onError: notify.error })}
+          >
+            {tc("save")}
+          </Button>
+        </DisabledReason>
       </div>
     </>
   );

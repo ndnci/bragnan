@@ -103,9 +103,11 @@ export default function Onboarding() {
             {t("later")}
           </Button>
           <div className="flex gap-2">
-            <Button variant="default" disabled={at === 0} onClick={() => setCurrent(steps[at - 1]!.id)}>
-              {t("back")}
-            </Button>
+            {at > 0 && (
+              <Button variant="default" onClick={() => setCurrent(steps[at - 1]!.id)}>
+                {t("back")}
+              </Button>
+            )}
             <Button onClick={() => (last ? close() : setCurrent(steps[at + 1]!.id))}>
               {last ? t("finish") : t("next")}
             </Button>

@@ -3,6 +3,7 @@
 import { Checkbox } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useUpdateTask } from "@/lib/api";
+import { DisabledReason } from "../../Explain";
 import { Empty, useNotify } from "../ui";
 import { TaskMeta, type Task } from "./meta";
 
@@ -34,17 +35,21 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
   const done = task.status === "done";
   return (
     <li className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <Checkbox
-        mt={2}
-        size="sm"
-        color="accent"
-        checked={done}
-        disabled={!task.can_edit || (task.blocked && !done) || update.isPending}
-        aria-label={done ? t("reopen", { title: task.title }) : t("complete", { title: task.title })}
-        onChange={() =>
-          update.mutate({ id: task.id, status: done ? "todo" : "done" }, { onError: notify.error })
-        }
-      />
+      <DisabledReason
+        reason={!task.can_edit ? t("editor.readOnly") : task.blocked && !done ? t("blockedInfo") : null}
+      >
+        <Checkbox
+          mt={2}
+          size="sm"
+          color="accent"
+          checked={done}
+          disabled={!task.can_edit || (task.blocked && !done) || update.isPending}
+          aria-label={done ? t("reopen", { title: task.title }) : t("complete", { title: task.title })}
+          onChange={() =>
+            update.mutate({ id: task.id, status: done ? "todo" : "done" }, { onError: notify.error })
+          }
+        />
+      </DisabledReason>
       <button
         type="button"
         className="min-w-0 flex-1 cursor-pointer text-left"

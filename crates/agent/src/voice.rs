@@ -238,7 +238,18 @@ pub async fn engine(
                     "Choose a model provider for voice in My Bragnan → Voice.",
                 )
             })?;
-            let (row, cfg) = crate::providers::config(tx, env, scope, id).await?;
+            let (row, cfg) =
+                crate::providers::config(tx, env, scope, id)
+                    .await
+                    .map_err(|e| match e.kind {
+                        // Its owner stopped sharing it.
+                        ErrorKind::NotFound => Error::new(
+                            ErrorKind::Validation,
+                            "The provider chosen for voice is no longer available. Choose another in \
+                         Settings → Voice.",
+                        ),
+                        _ => e,
+                    })?;
             if !row.enabled {
                 return Err(Error::new(
                     ErrorKind::Validation,
