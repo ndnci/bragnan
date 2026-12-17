@@ -15,6 +15,7 @@ import {
   type StorageBackend,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../FormModal";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
 import { Card, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
@@ -71,25 +72,30 @@ function Migration() {
 function Backends() {
   const t = useTranslations("storage");
   const list = useStorageBackends(true);
+  const notify = useNotify();
+  const test = useTestStorageBackend();
   const [adding, setAdding] = useState(false);
+  // Test right away: activation needs a successful test.
+  const added = (b: StorageBackend) => {
+    setAdding(false);
+    notify.saved();
+    test.mutate(b.id, { onError: notify.error });
+  };
   return (
     <Card
       id="storage-backends"
       title={t("title")}
       intro={t("intro")}
       actions={
-        !adding && (
-          <Button
-            size="compact-sm"
-            leftSection={<IconPlus size={14} aria-hidden="true" />}
-            onClick={() => setAdding(true)}
-          >
-            {t("add")}
-          </Button>
-        )
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("add")}
+        </Button>
       }
     >
-      {adding && <NewBackend onDone={() => setAdding(false)} />}
       {!list.data ? (
         <ListSkeleton />
       ) : (
@@ -99,6 +105,9 @@ function Backends() {
           ))}
         </ul>
       )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <NewBackend onAdded={added} onCancel={() => setAdding(false)} />
+      </FormModal>
     </Card>
   );
 }
@@ -217,12 +226,11 @@ const EMPTY: NewS3Backend = {
   allow_private: false,
 };
 
-function NewBackend({ onDone }: { onDone: () => void }) {
+function NewBackend({ onAdded, onCancel }: { onAdded: (b: StorageBackend) => void; onCancel: () => void }) {
   const t = useTranslations("storage");
   const tc = useTranslations();
   const notify = useNotify();
   const create = useCreateStorageBackend();
-  const test = useTestStorageBackend();
   const [form, setForm] = useState<NewS3Backend>(EMPTY);
   const errors = fieldErrors(create.error, tc);
   const set = (k: keyof NewS3Backend) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -230,17 +238,11 @@ function NewBackend({ onDone }: { onDone: () => void }) {
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex flex-col gap-3"
+      aria-label={t("add")}
       onSubmit={(e) => {
         e.preventDefault();
-        create.mutate(form, {
-          onSuccess: (b) => {
-            // Test right away: activation needs a successful test.
-            test.mutate(b.id, { onError: notify.error });
-            onDone();
-          },
-          onError: notify.error,
-        });
+        create.mutate(form, { onSuccess: onAdded, onError: notify.error });
       }}
     >
       <p className="m-0 text-xs text-muted">{t("s3Help")}</p>
@@ -311,14 +313,11 @@ function NewBackend({ onDone }: { onDone: () => void }) {
         checked={form.allow_private}
         onChange={(e) => setForm({ ...form, allow_private: e.currentTarget.checked })}
       />
-      <div className="flex justify-end gap-2">
-        <Button variant="subtle" color="gray" onClick={onDone}>
-          {t("cancel")}
-        </Button>
+      <FormActions onCancel={onCancel}>
         <Button type="submit" loading={create.isPending}>
           {t("save")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

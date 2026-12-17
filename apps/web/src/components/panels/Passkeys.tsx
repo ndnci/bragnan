@@ -7,8 +7,10 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useAddPasskey, usePasskeys, useRemovePasskey } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { DisabledReason } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
-import { useNotify, ListSkeleton } from "./ui";
+import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const noopSubscribe = () => () => {};
 
@@ -25,14 +27,23 @@ export function Passkeys() {
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   return (
-    <section
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4"
-      aria-labelledby="passkeys"
+    <Card
+      id="passkeys"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        <DisabledReason reason={supported ? null : t("unsupported")}>
+          <Button
+            size="xs"
+            disabled={!supported}
+            leftSection={<IconKey size={14} aria-hidden="true" />}
+            onClick={() => setAdding(true)}
+          >
+            {t("add")}
+          </Button>
+        </DisabledReason>
+      }
     >
-      <h3 id="passkeys" className="m-0 text-[15px] font-semibold">
-        {t("title")}
-      </h3>
-      <p className="m-0 text-sm text-muted">{t("intro")}</p>
       {list.isLoading ? (
         <ListSkeleton />
       ) : list.data?.length ? (
@@ -65,24 +76,12 @@ export function Passkeys() {
           ))}
         </ul>
       ) : (
-        <p className="m-0 text-sm text-muted">{t("none")}</p>
+        <Empty>{t("none")}</Empty>
       )}
-      {!supported ? (
-        <p className="m-0 text-sm text-muted">{t("unsupported")}</p>
-      ) : adding ? (
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
         <AddForm onDone={() => setAdding(false)} />
-      ) : (
-        <Button
-          size="xs"
-          variant="light"
-          className="self-start"
-          leftSection={<IconKey size={14} aria-hidden="true" />}
-          onClick={() => setAdding(true)}
-        >
-          {t("add")}
-        </Button>
-      )}
-    </section>
+      </FormModal>
+    </Card>
   );
 }
 
@@ -114,7 +113,7 @@ function AddForm({ onDone }: { onDone: () => void }) {
   return (
     <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("add")}>
       <TextInput
-        size="xs"
+        data-autofocus
         label={t("name")}
         description={t("nameHelp")}
         maxLength={120}
@@ -122,7 +121,6 @@ function AddForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setName(e.currentTarget.value)}
       />
       <PasswordInput
-        size="xs"
         label={t("password")}
         description={noPassword ?? t("passwordHelp")}
         autoComplete="current-password"
@@ -131,14 +129,11 @@ function AddForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setPassword(e.currentTarget.value)}
         error={error}
       />
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={add.isPending} disabled={!password}>
+      <FormActions onCancel={onDone}>
+        <Button type="submit" loading={add.isPending} disabled={!password}>
           {t("create")}
         </Button>
-        <Button size="xs" variant="default" onClick={onDone}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

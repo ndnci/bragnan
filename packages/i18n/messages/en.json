@@ -15,7 +15,8 @@
     "back": "Back",
     "continue": "Continue",
     "finish": "Finish",
-    "skip": "Skip"
+    "skip": "Skip",
+    "done": "Done"
   },
   "presence": {
     "greeting": "What’s on your mind?",
@@ -222,7 +223,6 @@
       "provider": "Provider",
       "label": "Name",
       "apiKey": "API key",
-      "apiKeyKeep": "Leave empty to keep the current key",
       "baseUrl": "Server URL",
       "shared": "Share with everyone on this instance",
       "sharedHelp": "Only administrators can share providers.",
@@ -1596,7 +1596,6 @@
     "delete": "Remove",
     "deleteConfirm": "Remove the storage “{name}”?",
     "s3Help": "Any S3-compatible service: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… The keys are encrypted on this server and never shown again. A test writes, reads and deletes a small file.",
-    "cancel": "Cancel",
     "save": "Add and test",
     "fields": {
       "label": "Name",
@@ -2170,7 +2169,6 @@
     "role": "Role",
     "accountOnly": "An account only, no shared space",
     "createLink": "Create invitation link",
-    "close": "Close",
     "linkReady": "Invitation for {email}",
     "linkHelp": "Send this link to them. It will not be shown again.",
     "copyLink": "Copy link",
@@ -2179,7 +2177,8 @@
     "sent": "Waiting invitations",
     "sentTo": "{place}, {role}",
     "expires": "expires {date}",
-    "revoke": "Revoke"
+    "revoke": "Revoke",
+    "invitations": "Invitations"
   },
   "invite": {
     "title": "You are invited",

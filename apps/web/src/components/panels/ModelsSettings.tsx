@@ -2,7 +2,7 @@
 
 import { Badge, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconPlugConnected, IconTrash } from "@tabler/icons-react";
+import { IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -16,8 +16,9 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../FormModal";
 import { ProfileSettings } from "./ProfileSettings";
-import { PanelSkeleton } from "./ui";
+import { PanelSkeleton, useNotify } from "./ui";
 
 type Provider = Schemas["ProviderDto"];
 type CatalogEntry = Schemas["CatalogEntryDto"];
@@ -34,13 +35,38 @@ export function ModelsSettings() {
   const t = useTranslations("settings.models");
   const providers = useProviders();
   const catalog = useProviderCatalog();
+  const refresh = useRefreshModels();
+  const update = useUpdateProvider();
+  const notify = useNotify();
+  const [adding, setAdding] = useState(false);
+
+  // Test right away so the user can pick a model; failures are reported, not hidden.
+  const added = (p: Provider) => {
+    setAdding(false);
+    notify.saved();
+    refresh.mutate(p.id, {
+      onSuccess: (models) => {
+        if (models[0]) update.mutate({ id: p.id, body: { default_model: models[0].id } });
+      },
+      onError: notify.error,
+    });
+  };
 
   if (providers.isLoading || catalog.isLoading) return <PanelSkeleton />;
   const kinds = catalog.data ?? [];
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="m-0 text-sm text-muted">{t("intro")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="m-0 min-w-0 flex-1 basis-64 text-sm text-muted">{t("intro")}</p>
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("add")}
+        </Button>
+      </div>
       {(providers.data ?? []).length === 0 ? (
         <p className="m-0 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
           {t("empty")}
@@ -52,7 +78,9 @@ export function ModelsSettings() {
           ))}
         </ul>
       )}
-      <AddProvider catalog={kinds} />
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <AddProvider catalog={kinds} onAdded={added} onCancel={() => setAdding(false)} />
+      </FormModal>
       {(providers.data ?? []).length > 0 && <ProfileSettings />}
     </div>
   );
@@ -86,7 +114,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
   const me = useMe();
   const isAdmin = me.data?.user.is_instance_admin ?? false;
   const [confirm, setConfirm] = useState(false);
-  const [newKey, setNewKey] = useState("");
+  const [replacing, setReplacing] = useState(false);
   const modelOptions = p.models.map((m) => ({
     value: m.id,
     label: m.display_name ? `${m.display_name} (${m.id})` : m.id,
@@ -204,31 +232,6 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
               {t("test")}
             </Button>
           </div>
-          {entry?.requires_key && (
-            <form
-              className="flex flex-wrap items-end gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!newKey.trim()) return;
-                update.mutate(
-                  { id: p.id, body: { api_key: newKey.trim() } },
-                  { onSuccess: () => setNewKey(""), onError: (err) => notifyError(err, tAll) },
-                );
-              }}
-            >
-              <PasswordInput
-                className="min-w-[240px] flex-1"
-                label={t("replaceKey")}
-                placeholder={t("apiKeyKeep")}
-                autoComplete="off"
-                value={newKey}
-                onChange={(e) => setNewKey(e.currentTarget.value)}
-              />
-              <Button type="submit" variant="default" disabled={!newKey.trim()}>
-                {t("saveKey")}
-              </Button>
-            </form>
-          )}
           <div className="flex flex-wrap items-center gap-3">
             <Switch
               label={t("enabled")}
@@ -238,6 +241,16 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
             {!p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
                 {t("makeDefault")}
+              </Button>
+            )}
+            {entry?.requires_key && (
+              <Button
+                size="compact-sm"
+                variant="subtle"
+                leftSection={<IconKey size={14} aria-hidden="true" />}
+                onClick={() => setReplacing(true)}
+              >
+                {t("replaceKey")}
               </Button>
             )}
             <Button
@@ -256,19 +269,76 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
               {confirm ? t("confirmDelete") : t("delete")}
             </Button>
           </div>
+          <FormModal
+            opened={replacing}
+            onClose={() => setReplacing(false)}
+            title={`${t("replaceKey")} · ${p.label}`}
+            size="md"
+          >
+            <ReplaceKey id={p.id} onDone={() => setReplacing(false)} />
+          </FormModal>
         </div>
       )}
     </li>
   );
 }
 
-function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
+function ReplaceKey({ id, onDone }: { id: string; onDone: () => void }) {
+  const t = useTranslations("settings.models");
+  const tAll = useTranslations();
+  const update = useUpdateProvider();
+  const notify = useNotify();
+  const [key, setKey] = useState("");
+  const errors = fieldErrors(update.error, tAll);
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("replaceKey")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        update.mutate(
+          { id, body: { api_key: key.trim() } },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <PasswordInput
+        data-autofocus
+        label={t("apiKey")}
+        required
+        autoComplete="off"
+        value={key}
+        onChange={(e) => setKey(e.currentTarget.value)}
+        error={errors.api_key}
+      />
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!key.trim()} loading={update.isPending}>
+          {t("saveKey")}
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+function AddProvider({
+  catalog,
+  onAdded,
+  onCancel,
+}: {
+  catalog: CatalogEntry[];
+  onAdded: (p: Provider) => void;
+  onCancel: () => void;
+}) {
   const t = useTranslations("settings.models");
   const tAll = useTranslations();
   const me = useMe();
   const create = useCreateProvider();
-  const refresh = useRefreshModels();
-  const update = useUpdateProvider();
   const [kind, setKind] = useState<string | null>(null);
   const [label, setLabel] = useState("");
   const [apiKey, setApiKey] = useState("");
@@ -278,15 +348,6 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
   const entry = catalog.find((c) => c.kind === kind);
   const isAdmin = me.data?.user.is_instance_admin ?? false;
   const errors = fieldErrors(create.error, tAll);
-
-  const reset = () => {
-    setKind(null);
-    setLabel("");
-    setApiKey("");
-    setBaseUrl("");
-    setShared(false);
-    setAllowPrivate(false);
-  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -300,28 +361,12 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
         shared,
         allow_private: shared && allowPrivate,
       },
-      {
-        onSuccess: (p) => {
-          reset();
-          // Test right away so the user can pick a model; failures are reported, not hidden.
-          refresh.mutate(p.id, {
-            onSuccess: (models) => {
-              if (models[0]) update.mutate({ id: p.id, body: { default_model: models[0].id } });
-            },
-            onError: (err) => notifyError(err, tAll),
-          });
-        },
-      },
+      { onSuccess: onAdded },
     );
   };
 
   return (
-    <form
-      onSubmit={submit}
-      className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
-      aria-label={t("add")}
-    >
-      <h4 className="m-0 text-[15px] font-semibold">{t("add")}</h4>
+    <form onSubmit={submit} className="flex flex-col gap-3" aria-label={t("add")}>
       {catalog.some((c) => c.unavailable === "dev_vm_only") && (
         <p className="m-0 text-sm text-muted">{t("devVmOnly")}</p>
       )}
@@ -396,13 +441,13 @@ function AddProvider({ catalog }: { catalog: CatalogEntry[] }) {
               {errorMessage(create.error, tAll)}
             </p>
           )}
-          <div>
-            <Button type="submit" loading={create.isPending || refresh.isPending}>
-              {t("save")}
-            </Button>
-          </div>
         </>
       )}
+      <FormActions onCancel={onCancel}>
+        <Button type="submit" disabled={!entry} loading={create.isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
     </form>
   );
 }

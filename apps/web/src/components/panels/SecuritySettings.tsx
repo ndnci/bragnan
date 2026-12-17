@@ -14,8 +14,11 @@ import {
   type TwoFactorProof,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { PanelSkeleton, useNotify } from "./ui";
+
+const TITLES = { setup: "turnOn", regenerate: "newCodes", disable: "turnOff" } as const;
 
 /** Security (B-008): two-step sign-in with an authenticator app and recovery codes. */
 export function SecuritySettings() {
@@ -23,13 +26,19 @@ export function SecuritySettings() {
   const format = useFormatter();
   const status = useTwoFactor();
   const [codes, setCodes] = useState<string[] | null>(null);
-  const [action, setAction] = useState<"none" | "setup" | "regenerate" | "disable">("none");
+  const [open, setOpen] = useState(false);
+  const [action, setAction] = useState<"setup" | "regenerate" | "disable">("setup");
 
   if (status.isLoading) return <PanelSkeleton />;
   const s = status.data;
   const done = (next: string[] | null) => {
-    setAction("none");
-    setCodes(next);
+    if (next) setCodes(next);
+    else setOpen(false);
+  };
+  const start = (a: typeof action) => {
+    setCodes(null);
+    setAction(a);
+    setOpen(true);
   };
 
   return (
@@ -47,13 +56,7 @@ export function SecuritySettings() {
       </div>
       <p className="m-0 text-sm text-muted">{t("intro")}</p>
 
-      {codes ? (
-        <RecoveryCodes codes={codes} onDone={() => setCodes(null)} />
-      ) : action === "setup" ? (
-        <Setup onDone={done} onCancel={() => setAction("none")} />
-      ) : action === "regenerate" || action === "disable" ? (
-        <Proof action={action} onDone={done} onCancel={() => setAction("none")} />
-      ) : s?.enabled ? (
+      {s?.enabled ? (
         <div className="flex flex-col gap-3">
           {s.enabled_at && (
             <p className="m-0 text-sm text-ink">
@@ -64,10 +67,10 @@ export function SecuritySettings() {
             {t("codesLeft", { count: s.recovery_codes_left })}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button size="xs" variant="default" onClick={() => setAction("regenerate")}>
+            <Button size="xs" variant="default" onClick={() => start("regenerate")}>
               {t("newCodes")}
             </Button>
-            <Button size="xs" variant="light" color="red" onClick={() => setAction("disable")}>
+            <Button size="xs" variant="light" color="red" onClick={() => start("disable")}>
               {t("turnOff")}
             </Button>
           </div>
@@ -77,11 +80,25 @@ export function SecuritySettings() {
           size="xs"
           className="self-start"
           leftSection={<IconShieldCheck size={14} aria-hidden="true" />}
-          onClick={() => setAction("setup")}
+          onClick={() => start("setup")}
         >
           {t("turnOn")}
         </Button>
       )}
+      <FormModal
+        opened={open}
+        onClose={() => setOpen(false)}
+        title={codes ? t("codesTitle") : t(TITLES[action])}
+        guarded={codes !== null}
+      >
+        {codes ? (
+          <RecoveryCodes codes={codes} onDone={() => setOpen(false)} />
+        ) : action === "setup" ? (
+          <Setup onDone={done} onCancel={() => setOpen(false)} />
+        ) : (
+          <Proof action={action} onDone={done} onCancel={() => setOpen(false)} />
+        )}
+      </FormModal>
     </section>
   );
 }
@@ -131,7 +148,6 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
     return (
       <form className="flex flex-col gap-3" onSubmit={start} aria-label={t("turnOn")}>
         <PasswordInput
-          size="xs"
           label={t("password")}
           description={noPassword ?? t("passwordHelp")}
           autoComplete="current-password"
@@ -140,14 +156,11 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
           onChange={(e) => setPassword(e.currentTarget.value)}
           error={error}
         />
-        <div className="flex gap-2">
-          <Button size="xs" type="submit" loading={setup.isPending} disabled={!password}>
+        <FormActions onCancel={onCancel}>
+          <Button type="submit" loading={setup.isPending} disabled={!password}>
             {t("next")}
           </Button>
-          <Button size="xs" variant="default" onClick={onCancel}>
-            {tc("common.cancel")}
-          </Button>
-        </div>
+        </FormActions>
       </form>
     );
   }
@@ -177,7 +190,6 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         </div>
       </div>
       <TextInput
-        size="xs"
         label={t("code")}
         inputMode="numeric"
         autoComplete="one-time-code"
@@ -186,14 +198,11 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         onChange={(e) => setCode(e.currentTarget.value.replace(/\D/g, "").slice(0, 6))}
         error={error}
       />
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={confirm.isPending} disabled={code.length !== 6}>
+      <FormActions onCancel={onCancel}>
+        <Button type="submit" loading={confirm.isPending} disabled={code.length !== 6}>
           {t("confirm")}
         </Button>
-        <Button size="xs" variant="default" onClick={onCancel}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }
@@ -248,7 +257,6 @@ function Proof({
         </Alert>
       )}
       <PasswordInput
-        size="xs"
         label={t("password")}
         autoComplete="current-password"
         required
@@ -258,7 +266,6 @@ function Proof({
       />
       <TextInput
         key={recovery ? "recovery" : "code"}
-        size="xs"
         label={recovery ? t("recoveryCode") : t("code")}
         inputMode={recovery ? "text" : "numeric"}
         autoComplete={recovery ? "off" : "one-time-code"}
@@ -269,24 +276,22 @@ function Proof({
         }
         error={errors.code}
       />
-      <div className="flex flex-wrap gap-2">
-        <Button size="xs" type="submit" loading={pending} color={action === "disable" ? "red" : undefined}>
+      <Button
+        size="compact-sm"
+        variant="subtle"
+        className="self-start"
+        onClick={() => {
+          setRecovery((v) => !v);
+          setCode("");
+        }}
+      >
+        {recovery ? t("useCode") : t("useRecovery")}
+      </Button>
+      <FormActions onCancel={onCancel}>
+        <Button type="submit" loading={pending} color={action === "disable" ? "red" : undefined}>
           {title}
         </Button>
-        <Button size="xs" variant="default" onClick={onCancel}>
-          {tc("common.cancel")}
-        </Button>
-        <Button
-          size="xs"
-          variant="subtle"
-          onClick={() => {
-            setRecovery((v) => !v);
-            setCode("");
-          }}
-        >
-          {recovery ? t("useCode") : t("useRecovery")}
-        </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }
@@ -320,7 +325,6 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
       </ul>
       <div className="flex flex-wrap gap-2">
         <Button
-          size="xs"
           variant="default"
           leftSection={<IconCopy size={14} aria-hidden="true" />}
           onClick={() =>
@@ -333,16 +337,13 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
           {t("copy")}
         </Button>
         <Button
-          size="xs"
           variant="default"
           leftSection={<IconDownload size={14} aria-hidden="true" />}
           onClick={download}
         >
           {t("download")}
         </Button>
-        <Button size="xs" onClick={onDone}>
-          {t("saved")}
-        </Button>
+        <Button onClick={onDone}>{t("saved")}</Button>
       </div>
     </div>
   );

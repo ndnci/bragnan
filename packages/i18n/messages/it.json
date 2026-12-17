@@ -15,7 +15,8 @@
     "back": "Indietro",
     "continue": "Continua",
     "finish": "Fine",
-    "skip": "Salta"
+    "skip": "Salta",
+    "done": "Fatto"
   },
   "presence": {
     "greeting": "A cosa stai pensando?",
@@ -222,7 +223,6 @@
       "provider": "Fornitore",
       "label": "Nome",
       "apiKey": "Chiave API",
-      "apiKeyKeep": "Lascia vuoto per mantenere la chiave attuale",
       "baseUrl": "URL del server",
       "shared": "Condividi con tutti su questa istanza",
       "sharedHelp": "Solo gli amministratori possono condividere i fornitori.",
@@ -1596,7 +1596,6 @@
     "delete": "Rimuovi",
     "deleteConfirm": "Rimuovere l’archivio «{name}»?",
     "s3Help": "Qualsiasi servizio compatibile S3: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Le chiavi sono cifrate su questo server e non vengono più mostrate. Un test scrive, legge ed elimina un piccolo file.",
-    "cancel": "Annulla",
     "save": "Aggiungi e prova",
     "fields": {
       "label": "Nome",
@@ -2170,7 +2169,6 @@
     "role": "Ruolo",
     "accountOnly": "Solo un account, senza spazio condiviso",
     "createLink": "Crea link di invito",
-    "close": "Chiudi",
     "linkReady": "Invito per {email}",
     "linkHelp": "Invia questo link alla persona. Non verrà mostrato di nuovo.",
     "copyLink": "Copia link",
@@ -2179,7 +2177,8 @@
     "sent": "Inviti in attesa",
     "sentTo": "{place}, {role}",
     "expires": "scade il {date}",
-    "revoke": "Revoca"
+    "revoke": "Revoca",
+    "invitations": "Inviti"
   },
   "invite": {
     "title": "Sei invitato",

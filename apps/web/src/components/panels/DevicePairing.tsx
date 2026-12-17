@@ -4,9 +4,10 @@ import { Alert, Button, SegmentedControl, TextInput } from "@mantine/core";
 import { IconCircleCheck, IconCopy, IconDeviceMobilePlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import QRCode from "qrcode";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useCancelPairing, useCreatePairing, usePairing, type NewDevicePairing } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { FormActions, FormModal } from "../FormModal";
 import { useNotify } from "./ui";
 
 type Kind = "mobile" | "extension" | "cli";
@@ -16,28 +17,42 @@ export function DevicePairing() {
   const t = useTranslations("pairing");
   const [open, setOpen] = useState(false);
   const [created, setCreated] = useState<NewDevicePairing | null>(null);
+  const [live, setLive] = useState(false);
+  const cancel = useCancelPairing();
+  const ended = useCallback(() => setLive(false), []);
+  const close = () => {
+    setOpen(false);
+    // The code leaves the screen: nobody can use it any more.
+    if (created && live) cancel.mutate(created.pairing.id);
+    setLive(false);
+  };
 
-  if (created) return <Waiting created={created} onClose={() => setCreated(null)} />;
-  if (!open)
-    return (
+  return (
+    <>
       <Button
         size="xs"
-        variant="light"
-        className="self-start"
         leftSection={<IconDeviceMobilePlus size={14} aria-hidden="true" />}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setCreated(null);
+          setOpen(true);
+        }}
       >
         {t("open")}
       </Button>
-    );
-  return (
-    <Start
-      onCreated={(c) => {
-        setOpen(false);
-        setCreated(c);
-      }}
-      onCancel={() => setOpen(false)}
-    />
+      <FormModal opened={open} onClose={close} title={t("title")} guarded={live}>
+        {created ? (
+          <Waiting created={created} onEnded={ended} onClose={close} />
+        ) : (
+          <Start
+            onCreated={(c) => {
+              setCreated(c);
+              setLive(true);
+            }}
+            onCancel={close}
+          />
+        )}
+      </FormModal>
+    </>
   );
 }
 
@@ -54,12 +69,7 @@ function Start({ onCreated, onCancel }: { onCreated: (c: NewDevicePairing) => vo
   };
 
   return (
-    <form
-      className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
-      onSubmit={submit}
-      aria-label={t("title")}
-    >
-      <h3 className="m-0 text-[15px] font-semibold">{t("title")}</h3>
+    <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("title")}>
       <SegmentedControl
         size="xs"
         value={kind}
@@ -68,7 +78,6 @@ function Start({ onCreated, onCancel }: { onCreated: (c: NewDevicePairing) => vo
         data={(["mobile", "extension", "cli"] as const).map((k) => ({ value: k, label: t(`kinds.${k}`) }))}
       />
       <TextInput
-        size="xs"
         label={t("label")}
         description={t("labelHelp")}
         maxLength={120}
@@ -80,14 +89,11 @@ function Start({ onCreated, onCancel }: { onCreated: (c: NewDevicePairing) => vo
           {errorMessage(create.error, tc)}
         </Alert>
       )}
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={create.isPending}>
+      <FormActions onCancel={onCancel}>
+        <Button type="submit" loading={create.isPending}>
           {t("create")}
         </Button>
-        <Button size="xs" variant="default" onClick={onCancel}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }
@@ -101,14 +107,28 @@ function useSecondsLeft(until: string) {
   return Math.max(0, Math.round((new Date(until).getTime() - now) / 1000));
 }
 
-function Waiting({ created, onClose }: { created: NewDevicePairing; onClose: () => void }) {
+function Waiting({
+  created,
+  onEnded,
+  onClose,
+}: {
+  created: NewDevicePairing;
+  /** The code was used or ran out: there is nothing left to cancel. */
+  onEnded: () => void;
+  onClose: () => void;
+}) {
   const t = useTranslations("pairing");
+  const tc = useTranslations();
   const notify = useNotify();
   const status = usePairing(created.pairing.id);
-  const cancel = useCancelPairing();
   const [qr, setQr] = useState<string | null>(null);
   const left = useSecondsLeft(created.pairing.expires_at);
   const done = Boolean(status.data?.consumed_at);
+  const expired = left === 0;
+
+  useEffect(() => {
+    if (done || expired) onEnded();
+  }, [done, expired, onEnded]);
 
   useEffect(() => {
     let live = true;
@@ -122,24 +142,18 @@ function Waiting({ created, onClose }: { created: NewDevicePairing; onClose: () 
 
   if (done)
     return (
-      <Alert
-        variant="light"
-        color="teal"
-        icon={<IconCircleCheck size={16} aria-hidden="true" />}
-        withCloseButton
-        closeButtonLabel={t("close")}
-        onClose={onClose}
-      >
-        {t("paired")}
-      </Alert>
+      <div className="flex flex-col gap-3">
+        <Alert variant="light" color="teal" icon={<IconCircleCheck size={16} aria-hidden="true" />}>
+          {t("paired")}
+        </Alert>
+        <Button className="self-end" onClick={onClose}>
+          {tc("common.done")}
+        </Button>
+      </div>
     );
 
-  const expired = left === 0;
   return (
-    <section
-      className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
-      aria-labelledby="pairing-waiting"
-    >
+    <section className="flex flex-col gap-3" aria-labelledby="pairing-waiting">
       <h3 id="pairing-waiting" className="m-0 text-[15px] font-semibold">
         {t(`kinds.${created.pairing.kind as Kind}`)}
       </h3>
@@ -188,16 +202,7 @@ function Waiting({ created, onClose }: { created: NewDevicePairing; onClose: () 
           </p>
         </>
       )}
-      <Button
-        size="xs"
-        variant="default"
-        className="self-start"
-        loading={cancel.isPending}
-        onClick={() => {
-          if (expired) onClose();
-          else cancel.mutate(created.pairing.id, { onSettled: onClose });
-        }}
-      >
+      <Button variant="default" className="self-end" onClick={onClose}>
         {expired ? t("close") : t("cancel")}
       </Button>
     </section>

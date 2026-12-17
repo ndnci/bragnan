@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Badge, Button, NumberInput, Progress, Select, Switch, TextInput } from "@mantine/core";
-import { IconTrash } from "@tabler/icons-react";
+import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import {
@@ -19,6 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
+import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
@@ -85,13 +86,27 @@ function Budgets() {
   const del = useDeleteBudget();
   const update = useUpdateBudget();
   const notify = useNotify();
+  const [adding, setAdding] = useState(false);
 
   if (!budgets.data || !me.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
   const admin = me.data.user.is_instance_admin;
 
   return (
-    <Card id="budgets-title" title={t("title")} intro={t("intro")}>
+    <Card
+      id="budgets-title"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("add")}
+        </Button>
+      }
+    >
       {budgets.data.budgets.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (
@@ -168,7 +183,14 @@ function Budgets() {
           })}
         </ul>
       )}
-      <NewBudget currency={cur} admin={admin} workspaces={me.data.workspaces} />
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <NewBudget
+          currency={cur}
+          admin={admin}
+          workspaces={me.data.workspaces}
+          onDone={() => setAdding(false)}
+        />
+      </FormModal>
     </Card>
   );
 }
@@ -177,10 +199,12 @@ function NewBudget({
   currency,
   admin,
   workspaces,
+  onDone,
 }: {
   currency: string;
   admin: boolean;
   workspaces: { id: string; name: string; role: string }[];
+  onDone: () => void;
 }) {
   const t = useTranslations("settings.budgets");
   const tc = useTranslations();
@@ -202,7 +226,7 @@ function NewBudget({
 
   return (
     <form
-      className="flex flex-col gap-3 border-t border-line pt-4"
+      className="flex flex-col gap-3"
       aria-label={t("add")}
       onSubmit={(e) => {
         e.preventDefault();
@@ -219,18 +243,15 @@ function NewBudget({
           {
             onError: notify.error,
             onSuccess: () => {
-              setMoney("");
-              setTokens("");
               notify.saved();
+              onDone();
             },
           },
         );
       }}
     >
-      <p className="m-0 text-sm font-medium">{t("add")}</p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select
-          size="xs"
           label={t("scopeLabel")}
           value={scope}
           allowDeselect={false}
@@ -239,7 +260,6 @@ function NewBudget({
         />
         {scope === "workspace" ? (
           <Select
-            size="xs"
             label={t("workspace")}
             value={workspace}
             onChange={setWorkspace}
@@ -247,7 +267,6 @@ function NewBudget({
           />
         ) : (
           <Select
-            size="xs"
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}
@@ -257,7 +276,6 @@ function NewBudget({
         )}
         {scope === "workspace" && (
           <Select
-            size="xs"
             label={t("periodLabel")}
             value={period}
             allowDeselect={false}
@@ -266,7 +284,6 @@ function NewBudget({
           />
         )}
         <NumberInput
-          size="xs"
           label={t("moneyLimit", { currency })}
           min={0}
           decimalScale={2}
@@ -275,7 +292,6 @@ function NewBudget({
           error={errs.limit_micros}
         />
         <NumberInput
-          size="xs"
           label={t("tokenLimit")}
           min={0}
           allowDecimal={false}
@@ -285,7 +301,6 @@ function NewBudget({
           error={errs.limit_tokens}
         />
         <NumberInput
-          size="xs"
           label={t("alertPercent")}
           min={1}
           max={100}
@@ -295,19 +310,18 @@ function NewBudget({
           error={errs.alert_percent}
         />
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Switch
-          size="sm"
-          label={t("hardStop")}
-          description={hard ? t("hardHelp") : t("softHelp")}
-          checked={hard}
-          onChange={(e) => setHard(e.currentTarget.checked)}
-        />
-        <Button type="submit" size="compact-sm" ml="auto" disabled={!valid} loading={create.isPending}>
+      <Switch
+        label={t("hardStop")}
+        description={hard ? t("hardHelp") : t("softHelp")}
+        checked={hard}
+        onChange={(e) => setHard(e.currentTarget.checked)}
+      />
+      <p className="m-0 text-xs text-muted">{t("limitHelp")}</p>
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!valid} loading={create.isPending}>
           {t("create")}
         </Button>
-      </div>
-      <p className="m-0 text-[11px] text-muted">{t("limitHelp")}</p>
+      </FormActions>
     </form>
   );
 }
@@ -403,33 +417,33 @@ function UsageTable() {
 
 function Prices() {
   const t = useTranslations("settings.prices");
-  const tc = useTranslations();
   const format = useFormatter();
   const prices = usePrices();
   const providers = useProviders();
   const budgets = useBudgets();
-  const add = useAddPrice();
   const del = useDeletePrice();
   const notify = useNotify();
-  const [provider, setProvider] = useState<string | null>(null);
-  const [model, setModel] = useState("");
-  const [input, setInput] = useState<string | number>("");
-  const [output, setOutput] = useState<string | number>("");
-  const [cached, setCached] = useState<string | number>("");
-  const [cacheWrite, setCacheWrite] = useState<string | number>("");
-  const [from, setFrom] = useState("");
-  const [note, setNote] = useState("");
-  const errs = fieldErrors(add.error, tc);
+  const [adding, setAdding] = useState(false);
 
   if (!prices.data || !providers.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
   const label = (id: string) => providers.data.find((p) => p.id === id)?.label ?? "—";
-  const inMicros = input === "" ? null : toMicros(input);
-  const outMicros = output === "" ? null : toMicros(output);
-  const valid = provider && model.trim() && inMicros != null && outMicros != null;
 
   return (
-    <Card id="prices-title" title={t("title")} intro={t("intro", { currency: cur })}>
+    <Card
+      id="prices-title"
+      title={t("title")}
+      intro={t("intro", { currency: cur })}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("add")}
+        </Button>
+      }
+    >
       {prices.data.length === 0 ? (
         <Empty>{t("none")}</Empty>
       ) : (
@@ -471,114 +485,133 @@ function Prices() {
           ))}
         </ul>
       )}
-      <form
-        className="flex flex-col gap-3 border-t border-line pt-4"
-        aria-label={t("add")}
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!valid) return;
-          add.mutate(
-            {
-              provider_id: provider,
-              model: model.trim(),
-              input_per_mtok: inMicros,
-              output_per_mtok: outMicros,
-              cached_input_per_mtok: cached === "" ? null : toMicros(cached),
-              cache_write_per_mtok: cacheWrite === "" ? null : toMicros(cacheWrite),
-              effective_from: from ? new Date(`${from}T00:00:00Z`).toISOString() : null,
-              note: note.trim() || null,
-            },
-            {
-              onError: notify.error,
-              onSuccess: () => {
-                setModel("");
-                setInput("");
-                setOutput("");
-                setCached("");
-                setCacheWrite("");
-                setNote("");
-                notify.saved();
-              },
-            },
-          );
-        }}
-      >
-        <p className="m-0 text-sm font-medium">{t("add")}</p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Select
-            size="xs"
-            label={t("provider")}
-            value={provider}
-            onChange={setProvider}
-            data={providers.data.map((p) => ({ value: p.id, label: p.label }))}
-          />
-          <TextInput
-            size="xs"
-            label={t("model")}
-            value={model}
-            onChange={(e) => setModel(e.currentTarget.value)}
-            error={errs.model}
-          />
-          <NumberInput
-            size="xs"
-            label={t("input", { currency: cur })}
-            min={0}
-            decimalScale={6}
-            value={input}
-            onChange={setInput}
-            error={errs.input_per_mtok}
-          />
-          <NumberInput
-            size="xs"
-            label={t("output", { currency: cur })}
-            min={0}
-            decimalScale={6}
-            value={output}
-            onChange={setOutput}
-            error={errs.output_per_mtok}
-          />
-          <NumberInput
-            size="xs"
-            label={t("cached", { currency: cur })}
-            min={0}
-            decimalScale={6}
-            value={cached}
-            onChange={setCached}
-            error={errs.cached_input_per_mtok}
-          />
-          <NumberInput
-            size="xs"
-            label={t("cacheWrite", { currency: cur })}
-            min={0}
-            decimalScale={6}
-            value={cacheWrite}
-            onChange={setCacheWrite}
-            error={errs.cache_write_per_mtok}
-          />
-          <TextInput
-            size="xs"
-            type="date"
-            label={t("from")}
-            value={from}
-            onChange={(e) => setFrom(e.currentTarget.value)}
-            error={errs.effective_from}
-          />
-          <TextInput
-            size="xs"
-            label={t("note")}
-            placeholder={t("notePlaceholder")}
-            maxLength={200}
-            value={note}
-            onChange={(e) => setNote(e.currentTarget.value)}
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="m-0 flex-1 text-[11px] text-muted">{t("help")}</p>
-          <Button type="submit" size="compact-sm" disabled={!valid} loading={add.isPending}>
-            {t("save")}
-          </Button>
-        </div>
-      </form>
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <NewPrice currency={cur} providers={providers.data} onDone={() => setAdding(false)} />
+      </FormModal>
     </Card>
+  );
+}
+
+function NewPrice({
+  currency: cur,
+  providers,
+  onDone,
+}: {
+  currency: string;
+  providers: { id: string; label: string }[];
+  onDone: () => void;
+}) {
+  const t = useTranslations("settings.prices");
+  const tc = useTranslations();
+  const add = useAddPrice();
+  const notify = useNotify();
+  const [provider, setProvider] = useState<string | null>(null);
+  const [model, setModel] = useState("");
+  const [input, setInput] = useState<string | number>("");
+  const [output, setOutput] = useState<string | number>("");
+  const [cached, setCached] = useState<string | number>("");
+  const [cacheWrite, setCacheWrite] = useState<string | number>("");
+  const [from, setFrom] = useState("");
+  const [note, setNote] = useState("");
+  const errs = fieldErrors(add.error, tc);
+  const inMicros = input === "" ? null : toMicros(input);
+  const outMicros = output === "" ? null : toMicros(output);
+  const valid = provider && model.trim() && inMicros != null && outMicros != null;
+
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("add")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!valid) return;
+        add.mutate(
+          {
+            provider_id: provider,
+            model: model.trim(),
+            input_per_mtok: inMicros,
+            output_per_mtok: outMicros,
+            cached_input_per_mtok: cached === "" ? null : toMicros(cached),
+            cache_write_per_mtok: cacheWrite === "" ? null : toMicros(cacheWrite),
+            effective_from: from ? new Date(`${from}T00:00:00Z`).toISOString() : null,
+            note: note.trim() || null,
+          },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Select
+          label={t("provider")}
+          value={provider}
+          onChange={setProvider}
+          data={providers.map((p) => ({ value: p.id, label: p.label }))}
+        />
+        <TextInput
+          label={t("model")}
+          value={model}
+          onChange={(e) => setModel(e.currentTarget.value)}
+          error={errs.model}
+        />
+        <NumberInput
+          label={t("input", { currency: cur })}
+          min={0}
+          decimalScale={6}
+          value={input}
+          onChange={setInput}
+          error={errs.input_per_mtok}
+        />
+        <NumberInput
+          label={t("output", { currency: cur })}
+          min={0}
+          decimalScale={6}
+          value={output}
+          onChange={setOutput}
+          error={errs.output_per_mtok}
+        />
+        <NumberInput
+          label={t("cached", { currency: cur })}
+          min={0}
+          decimalScale={6}
+          value={cached}
+          onChange={setCached}
+          error={errs.cached_input_per_mtok}
+        />
+        <NumberInput
+          label={t("cacheWrite", { currency: cur })}
+          min={0}
+          decimalScale={6}
+          value={cacheWrite}
+          onChange={setCacheWrite}
+          error={errs.cache_write_per_mtok}
+        />
+        <TextInput
+          type="date"
+          label={t("from")}
+          value={from}
+          onChange={(e) => setFrom(e.currentTarget.value)}
+          error={errs.effective_from}
+        />
+        <TextInput
+          label={t("note")}
+          placeholder={t("notePlaceholder")}
+          maxLength={200}
+          value={note}
+          onChange={(e) => setNote(e.currentTarget.value)}
+        />
+      </div>
+      <p className="m-0 text-xs text-muted">{t("help")}</p>
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!valid} loading={add.isPending}>
+          {t("save")}
+        </Button>
+      </FormActions>
+    </form>
   );
 }

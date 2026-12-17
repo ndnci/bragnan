@@ -294,8 +294,10 @@ function Sessions() {
     );
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-sm text-muted">{t("settings.sessionsIntro")}</p>
-      <DevicePairing />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-sm text-muted">{t("settings.sessionsIntro")}</p>
+        <DevicePairing />
+      </div>
       <ul className="m-0 list-none divide-y divide-line p-0" aria-label={t("pairing.devices")}>
         {data?.map((s) => (
           <li key={s.id} className="flex items-center gap-3 py-3">
