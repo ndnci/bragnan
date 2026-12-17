@@ -1,0 +1,39 @@
+[package]
+name = "bragnan-platforms"
+description = "Updates and optional services through the API of the self-hosting platform Bragnan runs on."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-vault.workspace = true
+futures-util.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+axum = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[dev-dependencies]
+bragnan-platforms = { workspace = true, features = ["testing"] }
+axum.workspace = true
+tokio.workspace = true
+
+[features]
+# Fake platforms for this crate's tests and the API's.
+testing = ["dep:axum", "dep:tokio"]

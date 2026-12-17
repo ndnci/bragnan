@@ -44,6 +44,7 @@ bragnan-channels = { path = "crates/channels" }
 bragnan-mcp = { path = "crates/mcp" }
 bragnan-oauth = { path = "crates/oauth" }
 bragnan-sandbox = { path = "crates/sandbox" }
+bragnan-platforms = { path = "crates/platforms" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }
