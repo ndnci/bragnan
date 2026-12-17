@@ -124,7 +124,8 @@
       "unsupported": "Este navegador no puede grabar el micrófono.",
       "denied": "El acceso al micrófono está bloqueado. Permítelo en la configuración del sitio de tu navegador para hablar.",
       "unavailable": "No se pudo usar ningún micrófono."
-    }
+    },
+    "empty": "Escribe algo o adjunta un archivo primero."
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
@@ -145,7 +146,10 @@
     "goToLogin": "Ir a iniciar sesión",
     "ownerIntro": "Esta instancia se creó para ti. Inicia sesión para abrirla.",
     "useLink": "Usar un enlace de configuración en su lugar",
-    "notTheOwner": "Esta cuenta no es aquella para la que se creó esta instancia. Inicia sesión con la cuenta para la que se creó."
+    "notTheOwner": "Esta cuenta no es aquella para la que se creó esta instancia. Inicia sesión con la cuenta para la que se creó.",
+    "noLinkTitle": "Abre tu enlace de instalación",
+    "noLink": "Al arrancar, el servidor mostró un enlace de un solo uso que termina en /setup#token=… Ábrelo en esta pestaña o pega su token abajo.",
+    "tokenMissing": "Falta el token de instalación."
   },
   "login": {
     "title": "Iniciar sesión",
@@ -514,7 +518,7 @@
     "rate_limited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
     "validation_failed": "Revisa los campos marcados.",
     "invalidCredentials": "Correo o contraseña no válidos.",
-    "invalidSetupToken": "El enlace de configuración no es válido o ha caducado.",
+    "invalidSetupToken": "Este enlace de instalación ya no funciona: ha caducado o uno más reciente lo ha sustituido. Usa el último enlace que mostró el servidor u obtén uno nuevo con «bragnan admin bootstrap-token».",
     "webgl": "El renderizado 3D no está disponible; se muestra una esfera simplificada.",
     "fields": {
       "required": "Este campo es obligatorio.",
@@ -3239,7 +3243,8 @@
     "install": "Instalar Bragnan",
     "loading": "Cargando la demo",
     "failed": "La demo no se ha cargado. Recarga la página para volver a intentarlo.",
-    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras."
+    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras.",
+    "hide": "Ocultar este aviso"
   },
   "agentImports": {
     "title": "Importar desde otro asistente",

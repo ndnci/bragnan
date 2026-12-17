@@ -124,7 +124,8 @@
       "unsupported": "Ce navigateur ne peut pas enregistrer le micro.",
       "denied": "L’accès au micro est bloqué. Autorisez-le dans les réglages du site de votre navigateur pour parler.",
       "unavailable": "Aucun micro n’a pu être utilisé."
-    }
+    },
+    "empty": "Écrivez quelque chose ou joignez un fichier d’abord."
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
@@ -145,7 +146,10 @@
     "goToLogin": "Aller à la connexion",
     "ownerIntro": "Cette instance a été créée pour vous. Connectez-vous pour l’ouvrir.",
     "useLink": "Utiliser plutôt un lien de configuration",
-    "notTheOwner": "Ce compte n’est pas celui pour lequel cette instance a été créée. Connectez-vous avec le compte pour lequel elle a été créée."
+    "notTheOwner": "Ce compte n’est pas celui pour lequel cette instance a été créée. Connectez-vous avec le compte pour lequel elle a été créée.",
+    "noLinkTitle": "Ouvrez votre lien d’installation",
+    "noLink": "Au démarrage, le serveur a affiché un lien à usage unique qui se termine par /setup#token=… Ouvrez-le dans cet onglet, ou collez son jeton ci-dessous.",
+    "tokenMissing": "Il manque le jeton d’installation."
   },
   "login": {
     "title": "Connexion",
@@ -514,7 +518,7 @@
     "rate_limited": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
     "validation_failed": "Veuillez vérifier les champs signalés.",
     "invalidCredentials": "E-mail ou mot de passe incorrect.",
-    "invalidSetupToken": "Le lien d’installation est invalide ou a expiré.",
+    "invalidSetupToken": "Ce lien d’installation ne fonctionne plus : il a expiré, ou un lien plus récent l’a remplacé. Utilisez le dernier lien affiché par le serveur, ou obtenez-en un nouveau avec « bragnan admin bootstrap-token ».",
     "webgl": "Le rendu 3D est indisponible ; affichage d’une sphère simplifiée.",
     "fields": {
       "required": "Ce champ est obligatoire.",
@@ -3239,7 +3243,8 @@
     "install": "Installer Bragnan",
     "loading": "Chargement de la démo",
     "failed": "La démo ne s’est pas chargée. Rechargez la page pour réessayer.",
-    "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
+    "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez.",
+    "hide": "Masquer ce message"
   },
   "agentImports": {
     "title": "Importer depuis un autre assistant",

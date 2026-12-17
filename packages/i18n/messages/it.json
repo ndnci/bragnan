@@ -124,7 +124,8 @@
       "unsupported": "Questo browser non può registrare il microfono.",
       "denied": "L’accesso al microfono è bloccato. Consentilo nelle impostazioni del sito del tuo browser per parlare.",
       "unavailable": "Non è stato possibile usare nessun microfono."
-    }
+    },
+    "empty": "Scrivi qualcosa o allega un file prima."
   },
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
@@ -145,7 +146,10 @@
     "goToLogin": "Vai all’accesso",
     "ownerIntro": "Questa istanza è stata creata per te. Accedi per aprirla.",
     "useLink": "Usa invece un link di configurazione",
-    "notTheOwner": "Questo account non è quello per cui è stata creata questa istanza. Accedi con l’account per cui è stata creata."
+    "notTheOwner": "Questo account non è quello per cui è stata creata questa istanza. Accedi con l’account per cui è stata creata.",
+    "noLinkTitle": "Apri il tuo link di configurazione",
+    "noLink": "All’avvio il server ha mostrato un link monouso che termina con /setup#token=… Aprilo in questa scheda, o incolla il suo token qui sotto.",
+    "tokenMissing": "Manca il token di configurazione."
   },
   "login": {
     "title": "Accedi",
@@ -514,7 +518,7 @@
     "rate_limited": "Troppi tentativi. Attendi qualche minuto e riprova.",
     "validation_failed": "Controlla i campi evidenziati.",
     "invalidCredentials": "Email o password non validi.",
-    "invalidSetupToken": "Il link di configurazione non è valido o è scaduto.",
+    "invalidSetupToken": "Questo link di configurazione non funziona più: è scaduto o è stato sostituito da uno più recente. Usa l’ultimo link mostrato dal server, o ottienine uno nuovo con “bragnan admin bootstrap-token”.",
     "webgl": "Il rendering 3D non è disponibile; viene mostrata una sfera semplificata.",
     "fields": {
       "required": "Questo campo è obbligatorio.",
@@ -3239,7 +3243,8 @@
     "install": "Installa Bragnan",
     "loading": "Caricamento della demo",
     "failed": "La demo non si è caricata. Ricarica la pagina per riprovare.",
-    "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
+    "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa.",
+    "hide": "Nascondi questa nota"
   },
   "agentImports": {
     "title": "Importa da un altro assistente",

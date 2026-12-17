@@ -19,6 +19,12 @@ test.beforeAll(async ({ browser }) => {
   // Anything the Content-Security-Policy blocks is a bug: either an injection or a missing source.
   page.on("console", (m) => {
     if (m.type() === "error" && /Content Security Policy/i.test(m.text())) pageErrors.push(m.text());
+    // A broken message shows its key on screen; next-intl only says so here.
+    if (
+      m.type() === "error" &&
+      /(INVALID|MISSING|INSUFFICIENT)_\w+|FORMATTING_ERROR|ENVIRONMENT_FALLBACK/.test(m.text())
+    )
+      pageErrors.push(m.text());
   });
 });
 
@@ -48,8 +54,25 @@ test.afterEach(() => {
 test("first run: setup link creates the administrator", async () => {
   const token = process.env.SETUP_TOKEN;
   test.skip(!token, "SETUP_TOKEN not provided");
-  await page.goto(`/setup#token=${token}`);
+  // Opened without its link, as someone who types the address: the page says what is missing.
+  await page.goto("/setup");
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
+  await expect(page.getByText("Open your setup link")).toBeVisible();
+  await page.getByRole("button", { name: "Create my instance" }).click();
+  await expect(page.getByText("The setup token is missing.")).toBeVisible();
+  // A link that was replaced says so, instead of the same words as no link at all.
+  await page.evaluate(() => void (location.hash = "#token=bgb_replaced-by-a-newer-one"));
+  await expect(page.getByText("Open your setup link")).toBeHidden();
+  await page.getByRole("button", { name: "Create my instance" }).click();
+  await expect(page.getByText("This setup link no longer works")).toBeVisible();
+  // The right link, opened in the same tab, then another language: the token stays.
+  await page.evaluate((t) => void (location.hash = `#token=${t}`), token);
+  for (const language of ["Français", "English"]) {
+    await page.getByRole("combobox").click();
+    await page.getByRole("option", { name: language }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
+  await page.reload();
   await expect(page).not.toHaveURL(/token=/); // fragment removed from the address bar
   await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);

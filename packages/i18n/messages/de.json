@@ -124,7 +124,8 @@
       "unsupported": "Dieser Browser kann das Mikrofon nicht aufnehmen.",
       "denied": "Der Mikrofonzugriff ist gesperrt. Erlaube ihn in den Website-Einstellungen deines Browsers, um zu sprechen.",
       "unavailable": "Es konnte kein Mikrofon verwendet werden."
-    }
+    },
+    "empty": "Schreibe zuerst etwas oder hänge eine Datei an."
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -145,7 +146,10 @@
     "goToLogin": "Zur Anmeldung",
     "ownerIntro": "Diese Instanz wurde für dich erstellt. Melde dich an, um sie zu öffnen.",
     "useLink": "Stattdessen einen Einrichtungslink verwenden",
-    "notTheOwner": "Dieses Konto ist nicht das, für das diese Instanz erstellt wurde. Melde dich mit dem Konto an, für das sie erstellt wurde."
+    "notTheOwner": "Dieses Konto ist nicht das, für das diese Instanz erstellt wurde. Melde dich mit dem Konto an, für das sie erstellt wurde.",
+    "noLinkTitle": "Öffne deinen Einrichtungslink",
+    "noLink": "Beim Start hat der Server einen einmaligen Link ausgegeben, der mit /setup#token=… endet. Öffne ihn in diesem Tab oder füge sein Token unten ein.",
+    "tokenMissing": "Das Einrichtungstoken fehlt."
   },
   "login": {
     "title": "Anmelden",
@@ -514,7 +518,7 @@
     "rate_limited": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
     "validation_failed": "Bitte prüfe die markierten Felder.",
     "invalidCredentials": "E-Mail oder Passwort ungültig.",
-    "invalidSetupToken": "Der Einrichtungslink ist ungültig oder abgelaufen.",
+    "invalidSetupToken": "Dieser Einrichtungslink funktioniert nicht mehr: Er ist abgelaufen oder wurde durch einen neueren ersetzt. Nutze den zuletzt vom Server ausgegebenen Link oder erzeuge einen neuen mit „bragnan admin bootstrap-token“.",
     "webgl": "3D-Darstellung nicht verfügbar; es wird eine vereinfachte Kugel angezeigt.",
     "fields": {
       "required": "Dieses Feld ist erforderlich.",
@@ -3239,7 +3243,8 @@
     "install": "Bragnan installieren",
     "loading": "Demo wird geladen",
     "failed": "Die Demo wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen.",
-    "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen."
+    "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen.",
+    "hide": "Hinweis ausblenden"
   },
   "agentImports": {
     "title": "Aus einem anderen Assistenten importieren",

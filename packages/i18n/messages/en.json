@@ -124,7 +124,8 @@
       "unsupported": "This browser cannot record the microphone.",
       "denied": "Microphone access is blocked. Allow it in your browser’s site settings to speak.",
       "unavailable": "No microphone could be used."
-    }
+    },
+    "empty": "Write something or attach a file first."
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
@@ -145,7 +146,10 @@
     "goToLogin": "Go to sign in",
     "ownerIntro": "This instance was created for you. Sign in to open it.",
     "useLink": "Use a setup link instead",
-    "notTheOwner": "This account is not the one this instance was created for. Sign in with the account it was created for."
+    "notTheOwner": "This account is not the one this instance was created for. Sign in with the account it was created for.",
+    "noLinkTitle": "Open your setup link",
+    "noLink": "The server printed a one-time link ending with /setup#token=… when it started. Open it in this tab, or paste its token below.",
+    "tokenMissing": "The setup token is missing."
   },
   "login": {
     "title": "Sign in",
@@ -514,7 +518,7 @@
     "rate_limited": "Too many attempts. Wait a few minutes and try again.",
     "validation_failed": "Please check the highlighted fields.",
     "invalidCredentials": "Invalid email or password.",
-    "invalidSetupToken": "The setup link is invalid or has expired.",
+    "invalidSetupToken": "This setup link no longer works: it expired, or a newer one replaced it. Use the latest link the server printed, or get a new one with “bragnan admin bootstrap-token”.",
     "webgl": "3D rendering is unavailable; showing a simplified sphere.",
     "fields": {
       "required": "This field is required.",
@@ -3239,7 +3243,8 @@
     "install": "Install Bragnan",
     "loading": "Loading the demo",
     "failed": "The demo did not load. Reload the page to try again.",
-    "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
+    "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything.",
+    "hide": "Hide this note"
   },
   "agentImports": {
     "title": "Import from another assistant",
