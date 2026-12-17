@@ -29,6 +29,7 @@ pub mod python_apps;
 pub mod registry;
 pub mod runs;
 pub mod sandbox;
+pub mod server;
 pub mod setup;
 pub mod skills;
 pub mod stats;

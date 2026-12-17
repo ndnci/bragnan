@@ -1,0 +1,158 @@
+//! The install this manager looks after: its folder, its settings and its containers.
+
+use std::path::{Path, PathBuf};
+use std::process::Stdio;
+
+use tokio::process::Command;
+
+use crate::{Component, ComponentStatus};
+
+/// The install's folder, at the same path inside this container as on the host: the bind mounts
+/// of its `compose.yml` are relative to it and resolved by the engine, on the host.
+#[derive(Debug, Clone)]
+pub struct Install {
+    pub dir: PathBuf,
+}
+
+impl Install {
+    pub fn open(dir: impl Into<PathBuf>) -> Result<Self, String> {
+        let dir = dir.into();
+        if !dir.is_absolute() {
+            return Err("BRAGNAN_MANAGER_DIR must be an absolute path".into());
+        }
+        for f in ["install.sh", "compose.yml", ".env"] {
+            if !dir.join(f).is_file() {
+                return Err(format!(
+                    "{} has no {f}: is it the folder of a Bragnan install?",
+                    dir.display()
+                ));
+            }
+        }
+        Ok(Self { dir })
+    }
+
+    pub fn script(&self) -> PathBuf {
+        self.dir.join("install.sh")
+    }
+
+    /// Where the manager keeps its token and its last job.
+    pub fn state_dir(&self) -> PathBuf {
+        self.dir.join("manager")
+    }
+
+    /// A value of `.env`, read as the installer reads it: the last line that sets it.
+    pub fn setting(&self, key: &str) -> Option<String> {
+        let text = std::fs::read_to_string(self.dir.join(".env")).ok()?;
+        setting_in(&text, key)
+    }
+
+    pub fn project(&self) -> String {
+        self.setting("COMPOSE_PROJECT_NAME")
+            .unwrap_or_else(|| "bragnan".into())
+    }
+
+    fn installed(&self, c: Component) -> bool {
+        self.setting("COMPOSE_PROFILES")
+            .is_some_and(|p| p.split(',').any(|p| p.trim() == c.name()))
+    }
+
+    pub async fn components(&self) -> Vec<ComponentStatus> {
+        let project = self.project();
+        let mut out = Vec::new();
+        for component in Component::ALL {
+            let installed = self.installed(component);
+            let running = installed && service_running(&project, component.name()).await;
+            out.push(ComponentStatus {
+                component,
+                installed,
+                running,
+            });
+        }
+        out
+    }
+}
+
+fn setting_in(text: &str, key: &str) -> Option<String> {
+    text.lines()
+        .filter_map(|l| l.strip_prefix(key)?.strip_prefix('='))
+        .next_back()
+        .map(str::to_owned)
+        .filter(|v| !v.is_empty())
+}
+
+/// Runs the Docker command line and returns what it printed.
+pub async fn docker<S: AsRef<std::ffi::OsStr>>(args: &[S]) -> Result<String, String> {
+    let out = Command::new("docker")
+        .args(args)
+        .stdin(Stdio::null())
+        .kill_on_drop(true)
+        .output()
+        .await
+        .map_err(|e| format!("docker: {e}"))?;
+    if !out.status.success() {
+        let said = String::from_utf8_lossy(&out.stderr);
+        return Err(said
+            .lines()
+            .next_back()
+            .unwrap_or("docker failed")
+            .trim()
+            .to_owned());
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).trim().to_owned())
+}
+
+async fn service_running(project: &str, service: &str) -> bool {
+    let found = docker(&[
+        "ps",
+        "--filter",
+        &format!("label=com.docker.compose.project={project}"),
+        "--filter",
+        &format!("label=com.docker.compose.service={service}"),
+        "--format",
+        "{{.Status}}",
+    ])
+    .await;
+    found
+        .is_ok_and(|s| s.starts_with("Up") && !s.contains("(unhealthy)") && !s.contains("(health: starting)"))
+}
+
+pub async fn has_gvisor() -> bool {
+    docker(&["info", "--format", "{{json .Runtimes}}"])
+        .await
+        .is_ok_and(|r| r.contains("\"runsc\""))
+}
+
+/// Memory of the machine (total, available) and what is free where `dir` is; 0 when unknown.
+pub fn machine(dir: &Path) -> (u64, u64, u64) {
+    let (total, available) = sysinfo::System::new().map_or((0, 0), |mut sys| {
+        sys.refresh_memory();
+        (sys.total_memory(), sys.available_memory())
+    });
+    let free = sysinfo::Disks::new_with_refreshed_list().map_or(0, |disks| {
+        disks
+            .iter()
+            .filter(|d| dir.starts_with(d.mount_point()))
+            .max_by_key(|d| d.mount_point().as_os_str().len())
+            .map_or(0, sysinfo::Disk::available_space)
+    });
+    (total, available, free)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_are_read_like_the_installer_does() {
+        let env = "# A=1\nA=old\nAB=no\nA=new=er\nEMPTY=\n";
+        assert_eq!(setting_in(env, "A").as_deref(), Some("new=er"));
+        assert_eq!(setting_in(env, "EMPTY"), None);
+        assert_eq!(setting_in(env, "B"), None);
+    }
+
+    #[test]
+    fn only_the_folder_of_an_install_is_opened() {
+        assert!(Install::open("relative").is_err());
+        assert!(Install::open(std::env::temp_dir().join("no-such-bragnan")).is_err());
+    }
+}

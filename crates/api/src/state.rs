@@ -46,6 +46,9 @@ pub struct AppState {
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// The instance's voice service, when configured (ADR-0031).
     pub voice: Option<bragnan_agent::voice_local::LocalVoice>,
+    /// The manager the installer set up (ADR-0063): it updates, backs up and adds the optional
+    /// parts. `None` on other installs.
+    pub manager: Option<bragnan_manager::ManagerClient>,
 }
 
 impl AppState {
@@ -91,6 +94,7 @@ impl AppState {
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
+            manager: bragnan_manager::ManagerClient::from_config(&cfg),
             embedders: bragnan_agent::memory::Embedders::new(
                 envelope.clone(),
                 cfg.mode,

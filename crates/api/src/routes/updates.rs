@@ -33,16 +33,29 @@ pub struct ReleaseDto {
     /// Image digests (`sha256:…`) by image (`server`, `web`).
     pub images: BTreeMap<String, String>,
     pub url: Option<String>,
+    /// The installer bundle of this version: what the manager downloads to update.
+    pub bundle: Option<BundleDto>,
     /// `safe`: the previous version can run on the updated database. `restore`: going back means
     /// restoring the backup made before updating.
     pub rollback: String,
     pub breaking: bool,
 }
 
+#[derive(Serialize, Deserialize, ToSchema)]
+#[schema(as = ReleaseBundle)]
+pub struct BundleDto {
+    pub url: String,
+    pub sha256: String,
+}
+
 #[derive(Serialize, ToSchema)]
 pub struct UpdatesDto {
-    /// Whether update checks are set up (`BRAGNAN_UPDATE_MANIFEST_URL`).
+    /// Whether this build knows where to check (a release list and its key, built in or set).
     pub enabled: bool,
+    /// The administrators' switch: checks run every six hours while it is on.
+    pub checks_on: bool,
+    /// The manager can install an update here (an install made by install.sh).
+    pub manager: bool,
     pub current_version: &'static str,
     pub channel: Option<String>,
     #[schema(value_type = Option<String>, format = DateTime)]
@@ -65,25 +78,76 @@ fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error>
     responses((status = 200, body = UpdatesDto), (status = 403, body = Problem)))]
 pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<UpdatesDto>> {
     admin_only(&ctx)?;
-    let (checked_at, error, releases): (Option<OffsetDateTime>, Option<String>, Value) =
-        sqlx::query_as("SELECT checked_at, error, releases FROM update_status")
+    Ok(Json(view(&state).await?))
+}
+
+async fn view(state: &AppState) -> Result<UpdatesDto, Error> {
+    let (checked_at, error, releases, checks_on): (Option<OffsetDateTime>, Option<String>, Value, bool) =
+        sqlx::query_as("SELECT checked_at, error, releases, checks_on FROM update_status")
             .fetch_one(state.db.system())
             .await
             .map_err(db_err)?;
     let enabled = state.cfg.updates.is_some();
-    Ok(Json(UpdatesDto {
+    Ok(UpdatesDto {
         enabled,
+        checks_on,
+        manager: state.manager.is_some(),
         current_version: env!("CARGO_PKG_VERSION"),
         channel: state.cfg.updates.as_ref().map(|u| u.channel.clone()),
         checked_at: checked_at.and_then(|t| t.format(&time::format_description::well_known::Rfc3339).ok()),
         error,
         // Releases found before checks were turned off are not offered any more.
-        releases: if enabled {
+        releases: if enabled && checks_on {
             serde_json::from_value(releases).unwrap_or_default()
         } else {
             Vec::new()
         },
-    }))
+    })
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = UpdateChecks)]
+pub struct ChecksRequest {
+    pub on: bool,
+}
+
+#[utoipa::path(put, operation_id = "setUpdateChecks", path = "/api/v1/admin/updates/checks", tag = "health",
+    request_body = ChecksRequest,
+    responses((status = 200, body = UpdatesDto), (status = 403, body = Problem)))]
+pub async fn set_checks(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ChecksRequest>,
+) -> ApiResult<Json<UpdatesDto>> {
+    admin_only(&ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    sqlx::query("SELECT set_update_checks($1)")
+        .bind(req.on)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let entry = bragnan_db::AuditEntry {
+        tenant_id: Some(ctx.tenant_id),
+        actor_type: "user",
+        actor_id: Some(ctx.user_id),
+        target_type: Some("instance"),
+        metadata: serde_json::json!({ "on": req.on }),
+        ..bragnan_db::AuditEntry::new("admin.updates.checks", "success")
+    };
+    bragnan_db::audit(&mut tx, entry).await?;
+    tx.commit().await.map_err(db_err)?;
+    if req.on && state.cfg.updates.is_some() {
+        // Look at once instead of in up to six hours.
+        let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))
+            .idempotency_key(format!(
+                "updates.check:switch:{}",
+                OffsetDateTime::now_utc().unix_timestamp() / 60
+            ))
+            .priority(5)
+            .max_attempts(1);
+        state.queue.enqueue(job).await?;
+    }
+    Ok(Json(view(&state).await?))
 }
 
 #[utoipa::path(post, operation_id = "checkUpdates", path = "/api/v1/admin/updates/check", tag = "health",
@@ -93,6 +157,13 @@ pub async fn check_now(State(state): State<AppState>, Authed(ctx): Authed) -> Ap
     admin_only(&ctx)?;
     if state.cfg.updates.is_none() {
         return Err(Error::new(bragnan_core::ErrorKind::Conflict, "Update checks are not set up.").into());
+    }
+    let on: bool = sqlx::query_scalar("SELECT checks_on FROM update_status")
+        .fetch_one(state.db.system())
+        .await
+        .map_err(db_err)?;
+    if !on {
+        return Err(Error::new(bragnan_core::ErrorKind::Conflict, "Update checks are turned off.").into());
     }
     let minute = OffsetDateTime::now_utc().unix_timestamp() / 60;
     let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))

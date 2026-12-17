@@ -1,0 +1,515 @@
+//! Jobs: started by the service, each one runs in a container of its own (the same image, the same
+//! rights), because an update also replaces the service that started it. Its progress is a file in
+//! the install's `manager` folder, which survives both.
+
+use std::path::{Path, PathBuf};
+use std::process::Stdio;
+use std::time::Duration;
+
+use bragnan_core::config::UpdateConfig;
+use bragnan_releases::Release;
+use sha2::{Digest, Sha256};
+use time::OffsetDateTime;
+use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncWriteExt, BufReader};
+use tokio::process::Command;
+use uuid::Uuid;
+
+use crate::install::{Install, docker};
+use crate::{Action, Job, State, Step};
+
+/// The deployment files of a release are a few hundred kilobytes.
+const MAX_BUNDLE: usize = 32 * 1024 * 1024;
+/// Nothing the manager does takes longer, large images on a slow line included.
+const MAX_DURATION: Duration = Duration::from_secs(2 * 3600);
+
+#[derive(Debug, thiserror::Error)]
+pub enum StartError {
+    #[error("another job is running")]
+    Busy,
+    #[error("{0}")]
+    Failed(String),
+}
+
+fn state_file(install: &Install) -> PathBuf {
+    install.state_dir().join("job.json")
+}
+
+/// What the installer printed during the last job, for the person who looks into a failure.
+pub fn log_file(install: &Install) -> PathBuf {
+    install.state_dir().join("job.log")
+}
+
+fn container_name(install: &Install) -> String {
+    format!("{}-manager-job", install.project())
+}
+
+/// The running job or the last one. A job whose container is gone did not finish: the machine
+/// restarted, or someone stopped it.
+pub async fn current(install: &Install) -> Option<Job> {
+    let mut job: Job = serde_json::from_slice(&tokio::fs::read(state_file(install)).await.ok()?).ok()?;
+    if job.state == State::Running {
+        let running = docker(&[
+            "ps",
+            "-q",
+            "--filter",
+            &format!("name=^{}$", container_name(install)),
+        ])
+        .await;
+        // It may have ended between the two reads: only its own last word counts then.
+        if running.is_ok_and(|ids| ids.is_empty()) {
+            let last = tokio::fs::read(state_file(install)).await.ok()?;
+            job = serde_json::from_slice(&last).ok()?;
+            if job.state == State::Running {
+                job.state = State::Failed;
+                job.finished_at = Some(OffsetDateTime::now_utc());
+                job.error = Some("interrupted".into());
+                let _ = save(install, &job).await;
+            }
+        }
+    }
+    Some(job)
+}
+
+async fn save(install: &Install, job: &Job) -> Result<(), String> {
+    let target = state_file(install);
+    let partial = target.with_extension("partial");
+    let bytes = serde_json::to_vec(job).map_err(|e| e.to_string())?;
+    tokio::fs::write(&partial, bytes)
+        .await
+        .map_err(|e| format!("{}: {e}", partial.display()))?;
+    tokio::fs::rename(&partial, &target)
+        .await
+        .map_err(|e| format!("{}: {e}", target.display()))
+}
+
+/// This service's own container, as the engine describes it.
+async fn own_container() -> Result<serde_json::Value, String> {
+    let mounts = std::fs::read_to_string("/proc/self/mountinfo").map_err(|e| e.to_string())?;
+    let id = mounts
+        .split("/containers/")
+        .skip(1)
+        .find_map(|rest| {
+            let id: String = rest.chars().take_while(char::is_ascii_hexdigit).collect();
+            (id.len() == 64).then_some(id)
+        })
+        .ok_or("the manager does not run in a container")?;
+    let found: Vec<serde_json::Value> = serde_json::from_str(&docker(&["inspect", &id]).await?)
+        .map_err(|_| "unexpected answer from the container engine")?;
+    found
+        .into_iter()
+        .next()
+        .ok_or_else(|| "the manager cannot find its own container".into())
+}
+
+/// The command line of the job's container: this service's image by its identifier, its user, its
+/// groups, its folders, and nothing else of it.
+fn run_args(me: &serde_json::Value, name: &str, id: Uuid, env: &[&str]) -> Result<Vec<String>, String> {
+    let image = me["Image"].as_str().ok_or("the manager's image is unknown")?;
+    let mut args: Vec<String> = [
+        "run",
+        "-d",
+        "--rm",
+        "--name",
+        name,
+        "--label",
+        "bragnan.manager=job",
+    ]
+    .map(str::to_owned)
+    .into();
+    args.extend(["--read-only", "--tmpfs", "/tmp:exec", "--cap-drop", "ALL"].map(str::to_owned));
+    args.extend(["--security-opt", "no-new-privileges:true", "--pids-limit", "256"].map(str::to_owned));
+    if let Some(user) = me["Config"]["User"].as_str().filter(|u| !u.is_empty()) {
+        args.extend(["--user".to_owned(), user.to_owned()]);
+    }
+    for group in me["HostConfig"]["GroupAdd"].as_array().into_iter().flatten() {
+        if let Some(g) = group.as_str() {
+            args.extend(["--group-add".to_owned(), g.to_owned()]);
+        }
+    }
+    for bind in me["HostConfig"]["Binds"].as_array().into_iter().flatten() {
+        if let Some(b) = bind.as_str() {
+            args.extend(["--volume".to_owned(), b.to_owned()]);
+        }
+    }
+    // Names only: the values come from this process's environment.
+    for key in env {
+        args.extend(["--env".to_owned(), (*key).to_owned()]);
+    }
+    args.extend([
+        image.to_owned(),
+        "bragnan-manager".into(),
+        "job".into(),
+        id.to_string(),
+    ]);
+    Ok(args)
+}
+
+/// What a job's container gets from this service's environment.
+const JOB_ENV: [&str; 5] = [
+    "BRAGNAN_MANAGER_DIR",
+    "BRAGNAN_UPDATE_MANIFEST_URL",
+    "BRAGNAN_UPDATE_PUBLIC_KEY",
+    "BRAGNAN_UPDATE_CHANNEL",
+    "RUST_LOG",
+];
+
+/// Starts a job, unless one runs. The container's name is the lock: the engine refuses a second
+/// container with the same name.
+pub async fn start(install: &Install, action: Action) -> Result<Job, StartError> {
+    if current(install).await.is_some_and(|j| j.state == State::Running) {
+        return Err(StartError::Busy);
+    }
+    let me = own_container().await.map_err(StartError::Failed)?;
+    let previous = tokio::fs::read(state_file(install)).await.ok();
+    let job = Job {
+        id: Uuid::now_v7(),
+        action,
+        state: State::Running,
+        step: Step::Preparing,
+        started_at: OffsetDateTime::now_utc(),
+        finished_at: None,
+        error: None,
+    };
+    let env: Vec<&str> = JOB_ENV
+        .into_iter()
+        .filter(|k| std::env::var_os(k).is_some())
+        .collect();
+    let args = run_args(&me, &container_name(install), job.id, &env).map_err(StartError::Failed)?;
+    // Saved before the container starts, which reads it.
+    save(install, &job).await.map_err(StartError::Failed)?;
+    if let Err(e) = docker(&args).await {
+        if let Some(p) = previous {
+            let _ = tokio::fs::write(state_file(install), p).await;
+        } else {
+            let _ = tokio::fs::remove_file(state_file(install)).await;
+        }
+        return Err(if e.contains("already in use") {
+            StartError::Busy
+        } else {
+            StartError::Failed(e)
+        });
+    }
+    Ok(job)
+}
+
+/// The job's container: does what the saved job says, and writes how it went.
+pub async fn run(install: &Install, id: Uuid, updates: Option<&UpdateConfig>) -> Result<(), String> {
+    let bytes = tokio::fs::read(state_file(install))
+        .await
+        .map_err(|e| e.to_string())?;
+    let mut job: Job = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+    if job.id != id || job.state != State::Running {
+        return Err("this job is not the one to run".into());
+    }
+    let mut log = tokio::fs::File::create(log_file(install))
+        .await
+        .map_err(|e| e.to_string())?;
+    let done = tokio::time::timeout(MAX_DURATION, perform(install, &mut job, &mut log, updates))
+        .await
+        .unwrap_or_else(|_| Err("it took more than two hours".into()));
+    job.finished_at = Some(OffsetDateTime::now_utc());
+    match done {
+        Ok(()) => job.state = State::Done,
+        Err(e) => {
+            job.state = State::Failed;
+            job.error = Some(e.chars().take(500).collect());
+        }
+    }
+    let _ = log.flush().await;
+    save(install, &job).await
+}
+
+async fn perform(
+    install: &Install,
+    job: &mut Job,
+    log: &mut tokio::fs::File,
+    updates: Option<&UpdateConfig>,
+) -> Result<(), String> {
+    let dir = install.dir.to_string_lossy().into_owned();
+    let mut args: Vec<String> = match &job.action {
+        Action::Backup => vec!["backup".into(), "--prune".into()],
+        Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
+        Action::Uninstall { component } => {
+            vec!["component".into(), "remove".into(), component.name().into()]
+        }
+        Action::Update { version } => {
+            let version = version.clone();
+            return update(install, job, log, updates, &version).await;
+        }
+    };
+    args.extend(["--dir".into(), dir, "--yes".into()]);
+    installer(install, job, log, &install.script(), &args).await
+}
+
+/// The release list is read and verified again here: a version the API names is only a name.
+async fn update(
+    install: &Install,
+    job: &mut Job,
+    log: &mut tokio::fs::File,
+    updates: Option<&UpdateConfig>,
+    version: &str,
+) -> Result<(), String> {
+    job.step = Step::Verifying;
+    save(install, job).await?;
+    let updates = updates.ok_or("update checks are not set up")?;
+    let running = install.setting("BRAGNAN_VERSION").unwrap_or_default();
+    // An install on `latest` or `edge` runs the version of this very image.
+    let running = semver::Version::parse(&running)
+        .map(|v| v.to_string())
+        .unwrap_or_else(|_| env!("CARGO_PKG_VERSION").into());
+    let newer = bragnan_releases::newer(updates, true, &running)
+        .await
+        .map_err(|e| format!("the release list could not be trusted: {}", e.code()))?;
+    let release = newer
+        .into_iter()
+        .find(|r| r.version == version)
+        .ok_or_else(|| format!("{version} is not a newer version of the signed release list"))?;
+    let bundle = release
+        .bundle
+        .as_ref()
+        .ok_or("this version can only be installed by hand")?;
+    let work = std::env::temp_dir().join(format!("bragnan-{}", job.id));
+    tokio::fs::create_dir_all(&work)
+        .await
+        .map_err(|e| e.to_string())?;
+    let file = work.join(format!("bragnan-deploy-{version}.tar.gz"));
+    let bytes = bragnan_net::download(
+        &bundle.url,
+        bragnan_net::Policy::PublicOnly,
+        Duration::from_secs(300),
+        MAX_BUNDLE,
+    )
+    .await
+    .map_err(|e| format!("the new version's files could not be downloaded: {e}"))?;
+    if sha256(&bytes) != bundle.sha256 {
+        return Err("the new version's files do not match the signed release list".into());
+    }
+    tokio::fs::write(&file, &bytes).await.map_err(|e| e.to_string())?;
+    let script = unpack(&file, &work, version).await?;
+
+    job.step = Step::Downloading;
+    save(install, job).await?;
+    let images = pull_images(install, &release, version).await?;
+    log.write_all(format!("{images} images match the signed release list\n").as_bytes())
+        .await
+        .map_err(|e| e.to_string())?;
+
+    let args = [
+        "update",
+        "--dir",
+        &install.dir.to_string_lossy(),
+        "--version",
+        version,
+        "--bundle",
+        &file.to_string_lossy(),
+        "--sha256",
+        &bundle.sha256,
+        // The images above are already here under this version's tag: pulling again could fetch
+        // others.
+        "--pull",
+        "missing",
+        "--yes",
+    ]
+    .map(str::to_owned);
+    installer(install, job, log, &script, &args).await
+}
+
+fn sha256(bytes: &[u8]) -> String {
+    Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Unpacks the verified deployment files and returns the new version's installer.
+async fn unpack(file: &Path, work: &Path, version: &str) -> Result<PathBuf, String> {
+    let out = Command::new("tar")
+        .arg("-xzf")
+        .arg(file)
+        .arg("-C")
+        .arg(work)
+        .args(["--no-same-owner", "--no-same-permissions"])
+        .output()
+        .await
+        .map_err(|e| format!("tar: {e}"))?;
+    let script = work.join(format!("bragnan-deploy-{version}/install.sh"));
+    if !out.status.success() || !script.is_file() {
+        return Err("the new version's files are incomplete".into());
+    }
+    Ok(script)
+}
+
+/// Pulls each image of the release that this install uses by the digest the signed list gives,
+/// then names it like Compose will ask for it. Nothing that runs is touched.
+async fn pull_images(install: &Install, release: &Release, version: &str) -> Result<usize, String> {
+    let server = install
+        .setting("BRAGNAN_SERVER_IMAGE")
+        .ok_or("the settings name no server image")?;
+    let prefix = server.rsplit_once('/').map_or("", |(p, _)| p);
+    let mut n = 0;
+    for name in used_images(&install.setting("COMPOSE_PROFILES").unwrap_or_default()) {
+        let digest = release
+            .images
+            .get(name)
+            .ok_or_else(|| format!("the release list has no digest for the image {name}"))?;
+        let key = match name {
+            "server" => "BRAGNAN_SERVER_IMAGE",
+            "web" => "BRAGNAN_WEB_IMAGE",
+            "voice" => "BRAGNAN_VOICE_IMAGE",
+            "manager" => "BRAGNAN_MANAGER_IMAGE",
+            _ => "",
+        };
+        // The sandbox's runtime image follows the release, under the server image's owner.
+        let repository = install
+            .setting(key)
+            .unwrap_or_else(|| format!("{prefix}/bragnan-{name}"));
+        let pinned = format!("{repository}@{digest}");
+        docker(&["pull", "--quiet", &pinned])
+            .await
+            .map_err(|e| format!("{repository}: {e}"))?;
+        docker(&["tag", &pinned, &format!("{repository}:{version}")]).await?;
+        n += 1;
+    }
+    Ok(n)
+}
+
+fn used_images(profiles: &str) -> Vec<&'static str> {
+    let on = |p: &str| profiles.split(',').any(|x| x.trim() == p);
+    let mut images = vec!["server", "web"];
+    for (profile, image) in [
+        ("manager", "manager"),
+        ("voice", "voice"),
+        ("sandbox", "sandbox-runtime"),
+    ] {
+        if on(profile) {
+            images.push(image);
+        }
+    }
+    images
+}
+
+/// Which step a line of the installer announces (`==> Backing up`).
+fn step_of(line: &str) -> Option<Step> {
+    let said = line.strip_prefix("==> ")?;
+    [
+        ("Backing up", Step::BackingUp),
+        ("Downloading", Step::Downloading),
+        ("Going back", Step::GoingBack),
+        ("Starting Bragnan", Step::Starting),
+    ]
+    .into_iter()
+    .find_map(|(start, step)| said.starts_with(start).then_some(step))
+}
+
+/// Runs the installer, keeps what it says, and follows its steps.
+async fn installer(
+    install: &Install,
+    job: &mut Job,
+    log: &mut tokio::fs::File,
+    script: &Path,
+    args: &[String],
+) -> Result<(), String> {
+    let mut child = Command::new("bash")
+        .arg(script)
+        .args(args)
+        .env("NO_COLOR", "1")
+        .env("HOME", "/tmp")
+        .current_dir(&install.dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .kill_on_drop(true)
+        .spawn()
+        .map_err(|e| format!("bash: {e}"))?;
+    let (tx, mut rx) = tokio::sync::mpsc::channel::<String>(64);
+    for stream in [
+        child
+            .stdout
+            .take()
+            .map(|s| Box::new(s) as Box<dyn AsyncRead + Send + Unpin>),
+        child.stderr.take().map(|s| Box::new(s) as _),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        let tx = tx.clone();
+        tokio::spawn(async move {
+            let mut lines = BufReader::new(stream).lines();
+            while let Ok(Some(line)) = lines.next_line().await {
+                if tx.send(line).await.is_err() {
+                    break;
+                }
+            }
+        });
+    }
+    drop(tx);
+    let mut error = None;
+    while let Some(line) = rx.recv().await {
+        let _ = log.write_all(format!("{line}\n").as_bytes()).await;
+        if let Some(e) = line.strip_prefix("error: ") {
+            error = Some(e.to_owned());
+        }
+        // Once the previous version comes back, its own restart is part of going back.
+        if let Some(step) = step_of(&line).filter(|s| *s != job.step && job.step != Step::GoingBack) {
+            job.step = step;
+            let _ = save(install, job).await;
+        }
+    }
+    let status = child.wait().await.map_err(|e| e.to_string())?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(error.unwrap_or_else(|| "the installer stopped without saying why".into()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    use serde_json::json;
+
+    use super::*;
+
+    #[test]
+    fn a_job_gets_the_rights_of_the_manager_and_no_more() {
+        let me = json!({
+            "Image": "sha256:abc",
+            "Config": { "User": "1000:1000", "Env": ["SECRET=x"] },
+            "HostConfig": { "GroupAdd": ["984"], "Binds": ["/var/run/docker.sock:/var/run/docker.sock", "/opt/b:/opt/b"] }
+        });
+        let args = run_args(&me, "b-manager-job", Uuid::nil(), &["BRAGNAN_MANAGER_DIR"])
+            .unwrap()
+            .join(" ");
+        for part in [
+            "--user 1000:1000",
+            "--group-add 984",
+            "--volume /opt/b:/opt/b",
+            "--cap-drop ALL",
+            "--read-only",
+            "--env BRAGNAN_MANAGER_DIR",
+            "sha256:abc bragnan-manager job 00000000-0000-0000-0000-000000000000",
+        ] {
+            assert!(args.contains(part), "{part} in {args}");
+        }
+        assert!(!args.contains("SECRET") && !args.contains("--privileged"));
+        assert!(run_args(&json!({}), "x", Uuid::nil(), &[]).is_err());
+    }
+
+    #[test]
+    fn only_the_images_in_use_are_pulled() {
+        assert_eq!(used_images(""), ["server", "web"]);
+        assert_eq!(
+            used_images("tls,manager,sandbox"),
+            ["server", "web", "manager", "sandbox-runtime"]
+        );
+    }
+
+    #[test]
+    fn the_installer_says_which_step_it_is_at() {
+        assert_eq!(
+            step_of("==> Backing up (before the update)"),
+            Some(Step::BackingUp)
+        );
+        assert_eq!(step_of("==> Going back to 0.2.0"), Some(Step::GoingBack));
+        assert_eq!(step_of("==> Writing the settings"), None);
+        assert_eq!(step_of("  Backing up"), None);
+    }
+}

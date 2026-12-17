@@ -12,6 +12,10 @@ ARG RUNTIME_IMAGE=debian:trixie-slim
 FROM ${RUST_IMAGE} AS build
 ARG FEATURES=""
 ARG BRAGNAN_REPOSITORY_URL=""
+# The signed release list this build follows, and its key (H-003, docs/operations/updates.md):
+# compiled in, so update checks need no setting. Empty: no update checks unless configured.
+ARG BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=""
+ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
 WORKDIR /src
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \

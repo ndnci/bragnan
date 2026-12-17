@@ -82,7 +82,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         admins_sign_in(state).await,
         models(state).await,
         budgets(state).await,
-        backups(),
+        backups(state).await,
         email(state),
         malware_scan(state).await,
         code_sandbox(state).await,
@@ -358,10 +358,60 @@ async fn budgets(state: &AppState) -> Check {
     }
 }
 
-/// Backups are made outside the server (`make backup`, the installer's timer, the host's own
-/// tools); Bragnan cannot see them, so it says so instead of guessing.
-fn backups() -> Check {
-    check("backups", Category::Recommended, Status::Unknown, json!({}))
+/// A good backup older than this is worth a warning.
+const BACKUP_AGE_DAYS: i64 = 7;
+
+/// Backups as the backup scripts record them (`backup_runs`: install.sh, the all-in-one image,
+/// `make backup`), or made by the host when the administrator says so.
+async fn backups(state: &AppState) -> Check {
+    const ID: &str = "backups";
+    let by_host: bool = sqlx::query_scalar("SELECT backups_by_host FROM instance_settings")
+        .fetch_optional(state.db.system())
+        .await
+        .ok()
+        .flatten()
+        .unwrap_or(false);
+    if by_host || state.cfg.backups_by_host {
+        return check(ID, Category::Recommended, Status::Ok, json!({ "by_host": true }));
+    }
+    let row: Option<(Option<i64>, Option<bool>, Option<bool>)> = sqlx::query_as(
+        "SELECT (extract(epoch FROM now() - max(at) FILTER (WHERE ok)) / 86400)::bigint,
+                bool_or(NOT ok AND at > coalesce((SELECT max(at) FROM backup_runs WHERE ok), '-infinity')),
+                (array_agg(encrypted ORDER BY at DESC) FILTER (WHERE ok))[1]
+           FROM backup_runs",
+    )
+    .fetch_optional(state.db.system())
+    .await
+    .ok()
+    .flatten();
+    let (days, failed, encrypted) = row.unwrap_or((None, None, None));
+    let manager = state.manager.is_some();
+    match (days, failed.unwrap_or(false)) {
+        (_, true) => check(
+            ID,
+            Category::Recommended,
+            Status::Warning,
+            json!({ "failed": true, "days": days, "manager": manager }),
+        ),
+        (None, _) => check(
+            ID,
+            Category::Recommended,
+            Status::Warning,
+            json!({ "never": true, "manager": manager }),
+        ),
+        (Some(d), _) if d > BACKUP_AGE_DAYS => check(
+            ID,
+            Category::Recommended,
+            Status::Warning,
+            json!({ "days": d, "encrypted": encrypted, "manager": manager }),
+        ),
+        (Some(d), _) => check(
+            ID,
+            Category::Recommended,
+            Status::Ok,
+            json!({ "days": d, "encrypted": encrypted, "manager": manager }),
+        ),
+    }
 }
 
 fn email(state: &AppState) -> Check {
@@ -371,8 +421,13 @@ fn email(state: &AppState) -> Check {
     }
 }
 
+/// The antivirus chosen in Administration, else the environment's.
 async fn malware_scan(state: &AppState) -> Check {
-    let Some(addr) = state.cfg.files.clamav_addr.clone() else {
+    let chosen = bragnan_files::scan::address(state.db.system(), state.cfg.files.clamav_addr.as_deref())
+        .await
+        .ok()
+        .flatten();
+    let Some(addr) = chosen else {
         return check("malware_scan", Category::Optional, Status::Off, json!({}));
     };
     let reachable = tokio::time::timeout(Duration::from_secs(2), tokio::net::TcpStream::connect(addr))
@@ -478,6 +533,20 @@ fn single_sign_on(state: &AppState) -> Check {
 async fn updates(state: &AppState) -> Check {
     if state.cfg.updates.is_none() {
         return check("updates", Category::Optional, Status::Off, json!({}));
+    }
+    let on: bool = sqlx::query_scalar("SELECT checks_on FROM update_status")
+        .fetch_optional(state.db.system())
+        .await
+        .ok()
+        .flatten()
+        .unwrap_or(true);
+    if !on {
+        return check(
+            "updates",
+            Category::Optional,
+            Status::Off,
+            json!({ "switched_off": true }),
+        );
     }
     let row: Option<(Option<String>, Option<String>, bool)> =
         sqlx::query_as("SELECT error, releases->0->>'version', checked_at IS NOT NULL FROM update_status")

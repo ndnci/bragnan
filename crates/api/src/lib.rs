@@ -194,6 +194,21 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route(
+            "/admin/updates/checks",
+            axum::routing::put(routes::updates::set_checks),
+        )
+        .route("/admin/server", get(routes::server::get_server))
+        .route("/admin/server/jobs", post(routes::server::start_job))
+        .route("/admin/server/jobs/log", get(routes::server::job_log))
+        .route(
+            "/admin/server/backups",
+            axum::routing::put(routes::server::set_backups),
+        )
+        .route(
+            "/admin/server/antivirus",
+            axum::routing::put(routes::server::set_antivirus),
+        )
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))

@@ -10,6 +10,8 @@
 #   ./install.sh update [--version V]  back up, then move to another release
 #   ./install.sh backup                back up the database, the files and (encrypted) the key
 #   ./install.sh restore FILE          restore a backup; what it replaces is kept aside
+#   ./install.sh component add NAME    turn an optional part on: antivirus, voice or sandbox
+#   ./install.sh component remove NAME turn it off again; its data stays
 #   ./install.sh status                containers, health checks and the instance doctor
 #   ./install.sh setup-link            a new one-time link to create the first administrator
 #   ./install.sh uninstall             stop and remove the containers; the data stays
@@ -93,8 +95,8 @@ usage() {
   cat <<'EOF'
 Usage: install.sh [command] [options]
 
-Commands: check, install (the default), update, backup, restore FILE, status, setup-link,
-uninstall, help.
+Commands: check, install (the default), update, backup, restore FILE, component add|remove NAME,
+status, setup-link, uninstall, help.
 
 Where and how it runs
   --dir DIR             install directory (default /opt/bragnan as root, ~/bragnan otherwise;
@@ -125,10 +127,16 @@ What is missing on this machine
 
 The code sandbox (where Bragnan runs the programs it writes)
   --sandbox             turn it on: installs gVisor, which gives each program its own kernel
-                        (with a terminal, a first install asks)
+                        (a first install does it by default; with a terminal it asks)
   --no-gvisor           with --sandbox: standard containers instead of gVisor, which share this
                         server's kernel (weaker; only where gVisor cannot run)
-  --no-sandbox          do not ask; a sandbox already on stays on
+  --no-sandbox          leave it out; a sandbox already on stays on
+
+Buttons in Bragnan (updates, backups, antivirus…)
+  --no-manager          leave out the manager, the small service that runs this script when an
+                        administrator clicks; everything is then done with this script by hand.
+                        It controls Docker on this machine, which only administrators can ask it
+                        to do (docs/operations/manager.md). --manager turns it on again
 
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
@@ -159,7 +167,7 @@ INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 NO_GVISOR=0
+SANDBOX=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT=""
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -174,6 +182,14 @@ while [ $# -gt 0 ]; do
       need_value restore "${2:-}"
       RESTORE_FILE="$2"
       shift
+      ;;
+    component)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=component
+      COMPONENT_ACTION="${2:-}" COMPONENT="${3:-}"
+      case "$COMPONENT_ACTION" in add | remove) ;; *) die "component add NAME, or component remove NAME" ;; esac
+      case "$COMPONENT" in antivirus | voice | sandbox) ;; *) die "the components are: antivirus, voice, sandbox" ;; esac
+      shift 2
       ;;
     --dir) need_value "$@"; DIR="$2"; shift ;;
     --url) need_value "$@"; URL="$2"; shift ;;
@@ -198,6 +214,8 @@ while [ $# -gt 0 ]; do
     --sandbox) SANDBOX=1 ;;
     --no-sandbox) SANDBOX=-1 ;;
     --no-gvisor) NO_GVISOR=1 ;;
+    --manager) MANAGER=1 ;;
+    --no-manager) MANAGER=-1 ;;
     --admin-email) need_value "$@"; ADMIN_EMAIL="$2"; shift ;;
     --admin-name) need_value "$@"; ADMIN_NAME="$2"; shift ;;
     --admin-password-file) need_value "$@"; ADMIN_PASSWORD_FILE="$2"; shift ;;
@@ -213,7 +231,7 @@ CMD="${CMD:-install}"
 [ "$CMD" = help ] && { usage; exit 0; }
 
 case "$TLS" in "" | caddy | none) ;; *) die "--tls is caddy or none" ;; esac
-[ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || die "--no-gvisor goes with --sandbox"
+[ "$NO_GVISOR" = 0 ] || [ "$SANDBOX" = 1 ] || [ "$COMPONENT" = sandbox ] || die "--no-gvisor goes with --sandbox"
 case "$PULL" in "" | always | missing) ;; *) die "--pull is always or missing" ;; esac
 [ -z "$HTTP_PORT" ] || [[ "$HTTP_PORT" =~ ^[0-9]+$ && "$HTTP_PORT" -ge 1 && "$HTTP_PORT" -le 65535 ]] ||
   die "--http-port is a port number"
@@ -283,7 +301,13 @@ case "$DIR" in /*) ;; *) DIR="$PWD/$DIR" ;; esac
 DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
 TMP=""
+BACKING_UP=0
 cleanup() {
+  # A backup that stopped halfway is recorded too: Health tells the administrators.
+  if [ "$BACKING_UP" = 1 ]; then
+    BACKING_UP=0
+    record_backup false 0 false
+  fi
   [ -z "$TMP" ] || rm -rf "$TMP"
   # The copy that a piped run downloaded (see the top): it has been placed in the install by now.
   if [ -n "${BRAGNAN_INSTALLER_REEXEC:-}" ] && [ "$(dirname "$SCRIPT_DIR")" = "$(dirname "$(mktemp -u)")" ]; then
@@ -870,6 +894,13 @@ add_profile() {
   p="$(env_get COMPOSE_PROFILES)"
   has_profile "$1" || env_put COMPOSE_PROFILES "${p:+$p,}$1"
 }
+drop_profile() {
+  local out="" p
+  local -a list=()
+  IFS=, read -r -a list <<<"$(env_get COMPOSE_PROFILES)"
+  for p in "${list[@]}"; do [ -n "$p" ] && [ "$p" != "$1" ] && out="${out:+$out,}$p"; done
+  env_put COMPOSE_PROFILES "$out"
+}
 gvisor_ready() { grep -q '"runsc"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"; }
 
 # gVisor from gvisor.dev: its Debian package where apt is (it registers itself with Docker), its
@@ -911,22 +942,31 @@ install_gvisor() {
   gvisor_ready
 }
 
-sandbox_token() {
-  if [ -s "$DIR/secrets/sandbox.token" ]; then return 0; fi
+service_token() { # name: secrets/NAME.token, random, readable by the server only
+  if [ -s "$DIR/secrets/$1.token" ]; then return 0; fi
   ensure_db_image
-  random_hex >"$DIR/secrets/sandbox.token"
-  chmod 600 "$DIR/secrets/sandbox.token"
-  helper -v "$DIR/secrets:/s" --entrypoint chown "$PG_IMAGE" "$MASTER_KEY_UID:$MASTER_KEY_UID" /s/sandbox.token
+  random_hex >"$DIR/secrets/$1.token"
+  chmod 600 "$DIR/secrets/$1.token"
+  helper -v "$DIR/secrets:/s" --entrypoint chown "$PG_IMAGE" "$MASTER_KEY_UID:$MASTER_KEY_UID" "/s/$1.token"
+}
+docker_gid() { stat -c %g /var/run/docker.sock 2>/dev/null || echo 999; }
+image_prefix() { # what comes before bragnan-… in the images' names
+  local server="${SERVER_CHOSEN:-$(env_get BRAGNAN_SERVER_IMAGE)}"
+  case "$server" in */*) printf '%s/' "${server%/*}" ;; esac
 }
 
 sandbox() { # fresh: 1 on a first install, which may ask
-  local fresh="$1" on=0 runtime prefix="" image current
+  local fresh="$1" on=0 runtime prefix image current
   if [ "$SANDBOX" = 1 ] || has_profile sandbox; then on=1; fi
-  if [ "$on" = 0 ] && [ "$fresh" = 1 ] && [ "$SANDBOX" = 0 ] && can_ask; then
-    step "The code sandbox"
-    say "  Bragnan can run the programs it writes (calculations, file conversions, its own apps) in"
-    say "  throwaway containers without network, under gVisor. It needs about 1 GB of disk."
-    confirm_yes "  Turn it on?" && on=1
+  # Part of a first install, like everything the assistant needs: it only asks on a terminal.
+  if [ "$on" = 0 ] && [ "$fresh" = 1 ] && [ "$SANDBOX" = 0 ]; then
+    on=1
+    if can_ask; then
+      step "The code sandbox"
+      say "  Bragnan can run the programs it writes (calculations, file conversions, its own apps) in"
+      say "  throwaway containers without network, under gVisor. It needs about 1 GB of disk."
+      confirm_yes "  Turn it on?" || on=0
+    fi
   fi
   [ "$on" = 1 ] || return 0
   step "The code sandbox"
@@ -948,7 +988,7 @@ sandbox() { # fresh: 1 on a first install, which may ask
     warn "the code sandbox stays off: gVisor could not be installed (run this again with --install-deps, see https://gvisor.dev/docs/user_guide/install/, or add --no-gvisor)"
     return 0
   fi
-  case "$SERVER_CHOSEN" in */*) prefix="${SERVER_CHOSEN%/*}/" ;; esac
+  prefix="$(image_prefix)"
   image="${prefix}bragnan-sandbox-runtime"
   current="$(env_get BRAGNAN_SANDBOX_IMAGE)"
   # The runtime image follows the release, unless .env names another one.
@@ -961,14 +1001,122 @@ sandbox() { # fresh: 1 on a first install, which may ask
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
-  env_default BRAGNAN_DOCKER_GID "$(stat -c %g /var/run/docker.sock 2>/dev/null || echo 999)"
+  env_default BRAGNAN_DOCKER_GID "$(docker_gid)"
   add_profile sandbox
   if [ "$DRY" = 1 ]; then
     info "would create secrets/sandbox.token: random, readable by the server only"
     return 0
   fi
-  sandbox_token
+  service_token sandbox
   if [ "$runtime" = runsc ]; then ok "code sandbox on, with gVisor"; else ok "code sandbox on, without gVisor"; fi
+}
+
+# ---------------------------------------------------------------------------------------------
+# The manager (docs/operations/manager.md, ADR-0063): runs this script for an administrator
+
+manager() {
+  local choice user
+  choice="$(env_get BRAGNAN_MANAGER)"
+  case "$MANAGER" in 1) choice=on ;; -1) choice=off ;; esac
+  choice="${choice:-on}"
+  if [ "$choice" = off ]; then
+    env_put BRAGNAN_MANAGER off
+    env_put BRAGNAN_MANAGER_URL ""
+    has_profile manager || return 0
+    drop_profile manager
+    [ "$DRY" = 1 ] || dc --profile manager rm -sf manager >/dev/null 2>&1 || true
+    ok "the manager is off: update, back up and add parts with $DIR/install.sh"
+    return 0
+  fi
+  step "The manager (buttons for updates, backups and optional parts)"
+  # It works as the person who owns this folder, so the files it writes stay theirs. Rootless
+  # Docker maps that person to root inside the container.
+  if grep -q rootless <<<"$(docker info --format '{{json .SecurityOptions}}' 2>/dev/null || true)"; then
+    user=0:0
+  elif [ -d "$DIR" ]; then
+    user="$(stat -c %u:%g "$DIR")"
+  else
+    user="$(id -u):$(id -g)"
+  fi
+  env_put BRAGNAN_MANAGER on
+  env_put BRAGNAN_INSTALL_DIR "$DIR"
+  env_put BRAGNAN_MANAGER_USER "$user"
+  env_default BRAGNAN_MANAGER_IMAGE "$(image_prefix)bragnan-manager"
+  env_default BRAGNAN_DOCKER_GID "$(docker_gid)"
+  env_put BRAGNAN_MANAGER_URL http://manager:8097
+  env_put BRAGNAN_MANAGER_TOKEN_FILE /run/secrets/bragnan/manager.token
+  add_profile manager
+  [ "$DRY" = 1 ] && return 0
+  # The server reads its copy as its own user, the manager reads the other as this folder's owner.
+  if [ ! -s "$DIR/secrets/manager.token" ] || [ ! -s "$DIR/manager/token" ]; then
+    ensure_db_image
+    mkdir -p "$DIR/manager"
+    chmod 700 "$DIR/manager"
+    random_hex >"$DIR/manager/token"
+    chmod 600 "$DIR/manager/token"
+    helper -v "$DIR/secrets:/s" -v "$DIR/manager:/m:ro" --entrypoint sh "$PG_IMAGE" -c \
+      "cp /m/token /s/manager.token && chown $MASTER_KEY_UID:$MASTER_KEY_UID /s/manager.token && chmod 600 /s/manager.token"
+  fi
+  ok "administrators can update and back up from Bragnan (--no-manager leaves this out)"
+}
+
+# ---------------------------------------------------------------------------------------------
+# Optional parts
+
+antivirus_on() {
+  add_profile antivirus
+  env_put BRAGNAN_CLAMAV_ADDR antivirus:3310
+}
+voice_on() {
+  add_profile voice
+  env_default BRAGNAN_VOICE_IMAGE "$(image_prefix)bragnan-voice"
+  env_put BRAGNAN_VOICE_URL http://voice:8096
+  env_put BRAGNAN_VOICE_TOKEN_FILE /run/secrets/bragnan/voice.token
+  [ "$DRY" = 1 ] || service_token voice
+}
+
+cmd_component() {
+  need_installed
+  STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+  VERSION_CHOSEN="$(env_get BRAGNAN_VERSION)"
+  SERVER_CHOSEN="$(env_get BRAGNAN_SERVER_IMAGE)"
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  if [ "$COMPONENT_ACTION" = remove ]; then
+    step "Removing $COMPONENT"
+    case "$COMPONENT" in
+      antivirus) env_put BRAGNAN_CLAMAV_ADDR "" ;;
+      voice) env_put BRAGNAN_VOICE_URL "" ;;
+      sandbox) env_put BRAGNAN_SANDBOX_URL "" ;;
+    esac
+    drop_profile "$COMPONENT"
+    [ "$DRY" = 1 ] && return
+    dc --profile "$COMPONENT" rm -sf "$COMPONENT" >/dev/null
+    start "$(pull_policy missing)"
+    ok "$COMPONENT is off; its data is kept"
+  else
+    step "Adding $COMPONENT"
+    case "$COMPONENT" in
+      antivirus) antivirus_on ;;
+      voice) voice_on ;;
+      sandbox)
+        SANDBOX=1
+        sandbox 0
+        has_profile sandbox || [ "$DRY" = 1 ] || { rm -f "$ENV_FILE.before-$STAMP"; die "the code sandbox needs gVisor on this machine: $DIR/install.sh component add sandbox --install-deps"; }
+        ;;
+    esac
+    [ "$DRY" = 1 ] && return
+    if ! bring_up "$(pull_policy missing)" 600; then
+      warn "$COMPONENT does not start; turning it off again"
+      dc logs --no-color --tail 40 "$COMPONENT" >&2 2>/dev/null || true
+      dc --profile "$COMPONENT" rm -sf "$COMPONENT" >/dev/null 2>&1 || true
+      cp -p "$ENV_FILE.before-$STAMP" "$ENV_FILE"
+      bring_up missing 300 || true
+      rm -f "$ENV_FILE.before-$STAMP"
+      die "$COMPONENT could not be added; Bragnan runs as before"
+    fi
+    ok "$COMPONENT is on"
+  fi
+  rm -f "$ENV_FILE.before-$STAMP"
 }
 
 # Every container running, and healthy when it has a health check (the worker has none, which
@@ -993,18 +1141,23 @@ wait_healthy() { # seconds [service...]
   done
 }
 
-start() { # pull policy
+bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
   step "Starting Bragnan"
+  dc up -d --quiet-pull --pull "$1" --remove-orphans || return 1
+  wait_healthy "$2" || { dc ps -a >&2 || true; return 1; }
+  # A service without a health check (the worker) counts as running the instant it starts.
+  sleep 5
+  wait_healthy 30 || { dc ps -a >&2 || true; return 1; }
+  ok "all services are running and healthy"
+}
+
+start() { # pull policy
   if [ "$DRY" = 1 ]; then
+    step "Starting Bragnan"
     run docker compose up -d --pull "$1"
     return
   fi
-  dc up -d --quiet-pull --pull "$1" --remove-orphans
-  if ! wait_healthy 300; then
-    dc ps -a >&2 || true
-    die "a service did not become healthy; see: cd $DIR && docker compose logs"
-  fi
-  ok "all services are running and healthy"
+  bring_up "$1" 300 || die "a service did not become healthy; see: cd $DIR && docker compose logs"
 }
 
 setup_link() { # prints the link, or says the instance is set up
@@ -1030,6 +1183,12 @@ setup_link() { # prints the link, or says the instance is set up
 
 backup_dir() { echo "$DIR/backups"; }
 
+# Health shows the last backup. An older database has no such table: nothing is recorded then.
+record_backup() { # ok bytes encrypted
+  dc exec -T postgres psql -U postgres -d bragnan -q -c \
+    "INSERT INTO backup_runs (ok, bytes, encrypted) VALUES ($1, $2, $3)" >/dev/null 2>&1 || true
+}
+
 do_backup() { # label
   need_installed
   local label="${1:-}" ts work out recipient keep
@@ -1047,6 +1206,7 @@ do_backup() { # label
     return
   fi
   [ -n "$(dc ps -q postgres 2>/dev/null)" ] || die "the database is not running: start Bragnan first (./install.sh install)"
+  BACKING_UP=1
   ensure_db_image
   mkdir -p "$(backup_dir)"
   chmod 700 "$(backup_dir)"
@@ -1080,9 +1240,14 @@ EOF
     out="$(backup_dir)/bragnan-$ts.tar"
     tar -C "$work" -cf "$out" .
   fi
+  # An update keeps the plain dump until the new version runs: going back must not need the
+  # private key that decrypts the backup, which is not on this machine.
+  [ -z "${KEEP_DUMP:-}" ] || mv "$work/database.dump" "$KEEP_DUMP"
   rm -rf "$work"
   chmod 600 "$out"
   (cd "$(backup_dir)" && sha256sum "$(basename "$out")" >"$(basename "$out").sha256")
+  BACKING_UP=0
+  record_backup true "$(stat -c %s "$out")" "$([ -n "$recipient" ] && echo true || echo false)"
   ok "backup written: $out ($(du -h "$out" | cut -f1))"
   if [ -z "$recipient" ]; then
     warn "this backup is not encrypted and leaves the vault master key out: keep a copy of secrets/master.key, or set --age-recipient"
@@ -1111,9 +1276,44 @@ abort_restore() { # new-database reason: undo, restart, stop
   die "$2; the current data was not touched and Bragnan is restarted"
 }
 
+# Puts a dump in place of the database, which is kept under another name. Sets ts and aside.
+restore_database() { # dump file
+  local dump="$1" dbname
+  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+  dbname="bragnan_restore_${ts,,}"
+  aside="bragnan_before_restore_${ts,,}"
+
+  step "Restoring the database"
+  local -a services=()
+  mapfile -t services < <(dc ps --services --status running | grep -vx postgres || true)
+  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  dc up -d postgres >/dev/null
+  wait_healthy 300 postgres || die "the database does not start"
+  local psql=(dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q)
+  "${psql[@]}" -c "CREATE DATABASE $dbname OWNER bragnan_owner"
+  # Extensions need a superuser: create the dump's here, then restore everything else as the owner.
+  dc exec -T postgres sh -c 'cat > /tmp/restore.dump' <"$dump"
+  dc exec -T postgres sh -c "pg_restore -l /tmp/restore.dump | grep -v -E ' EXTENSION | COMMENT - EXTENSION ' > /tmp/restore.list"
+  local ext
+  for ext in $(dc exec -T postgres sh -c 'pg_restore -l /tmp/restore.dump' | awk '$4 == "EXTENSION" { print $6 }'); do
+    [[ "$ext" =~ ^[a-z0-9_]+$ ]] || abort_restore "$dbname" "unexpected extension name in the backup: $ext"
+    dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d "$dbname" -q \
+      -c "CREATE EXTENSION IF NOT EXISTS \"$ext\"" || abort_restore "$dbname" "the extension $ext is not available"
+  done
+  dc exec -T postgres pg_restore -U postgres -d "$dbname" --no-owner --role=bragnan_owner \
+    --exit-on-error -L /tmp/restore.list /tmp/restore.dump || abort_restore "$dbname" "the backup could not be restored"
+  dc exec -T postgres rm -f /tmp/restore.dump /tmp/restore.list
+  "${psql[@]}" <<SQL
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$dbname') AND pid <> pg_backend_pid();
+ALTER DATABASE bragnan RENAME TO $aside;
+ALTER DATABASE $dbname RENAME TO bragnan;
+SQL
+  ok "database restored; the previous one is kept as $aside"
+}
+
 do_restore() {
   need_installed
-  local file="$RESTORE_FILE" work created ts dbname aside
+  local file="$RESTORE_FILE" work created ts aside
   [ -f "$file" ] || die "no such file: $file"
   file="$(cd "$(dirname "$file")" && pwd)/$(basename "$file")"
   step "Restoring $(basename "$file")"
@@ -1158,36 +1358,7 @@ do_restore() {
   # shellcheck disable=SC2064
   trap "rm -rf '$work'; cleanup" EXIT
 
-  ts="$(date -u +%Y%m%dT%H%M%SZ)"
-  dbname="bragnan_restore_${ts,,}"
-  aside="bragnan_before_restore_${ts,,}"
-
-  step "Restoring the database"
-  local -a services=()
-  mapfile -t services < <(dc ps --services --status running | grep -vx postgres || true)
-  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
-  dc up -d postgres >/dev/null
-  wait_healthy 300 postgres || die "the database does not start"
-  local psql=(dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q)
-  "${psql[@]}" -c "CREATE DATABASE $dbname OWNER bragnan_owner"
-  # Extensions need a superuser: create the dump's here, then restore everything else as the owner.
-  dc exec -T postgres sh -c 'cat > /tmp/restore.dump' <"$work/database.dump"
-  dc exec -T postgres sh -c "pg_restore -l /tmp/restore.dump | grep -v -E ' EXTENSION | COMMENT - EXTENSION ' > /tmp/restore.list"
-  local ext
-  for ext in $(dc exec -T postgres sh -c 'pg_restore -l /tmp/restore.dump' | awk '$4 == "EXTENSION" { print $6 }'); do
-    [[ "$ext" =~ ^[a-z0-9_]+$ ]] || abort_restore "$dbname" "unexpected extension name in the backup: $ext"
-    dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d "$dbname" -q \
-      -c "CREATE EXTENSION IF NOT EXISTS \"$ext\"" || abort_restore "$dbname" "the extension $ext is not available"
-  done
-  dc exec -T postgres pg_restore -U postgres -d "$dbname" --no-owner --role=bragnan_owner \
-    --exit-on-error -L /tmp/restore.list /tmp/restore.dump || abort_restore "$dbname" "the backup could not be restored"
-  dc exec -T postgres rm -f /tmp/restore.dump /tmp/restore.list
-  "${psql[@]}" <<SQL
-SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$dbname') AND pid <> pg_backend_pid();
-ALTER DATABASE bragnan RENAME TO $aside;
-ALTER DATABASE $dbname RENAME TO bragnan;
-SQL
-  ok "database restored; the previous one is kept as $aside"
+  restore_database "$work/database.dump"
 
   if [ -f "$work/objects.tar" ]; then
     step "Restoring the files"
@@ -1416,6 +1587,7 @@ cmd_install() {
   place_files
   write_env
   master_key
+  manager
   sandbox "$fresh"
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy missing)"
@@ -1428,11 +1600,42 @@ cmd_install() {
   summary
 }
 
+schema_version() {
+  dc exec -T postgres psql -U postgres -d bragnan -tAqc "SELECT count(*) FROM _sqlx_migrations" 2>/dev/null || echo "?"
+}
+
+KEPT_FILES=(compose.yml Caddyfile initdb/01-roles.sh install.sh .env)
+put_files_back() {
+  local f
+  for f in "${KEPT_FILES[@]}"; do
+    [ ! -f "$DIR/$f.before-$STAMP" ] || cp -p "$DIR/$f.before-$STAMP" "$DIR/$f"
+  done
+}
+
+# The new version does not run: the previous files, settings and (when the new version changed it)
+# database come back, then the previous version starts.
+go_back() { # from-version schema-before
+  local from="$1" before="$2" after ts aside=""
+  step "Going back to $from"
+  dc logs --no-color --tail 300 >"$DIR/update-failed-$STAMP.log" 2>&1 || true
+  chmod 600 "$DIR/update-failed-$STAMP.log"
+  info "what the new version said is kept in update-failed-$STAMP.log"
+  after="$(schema_version)"
+  put_files_back
+  if [ "$before" != "$after" ]; then
+    [ -s "$KEEP_DUMP" ] ||
+      die "the database was changed by the new version and there is no backup to go back with; see $DIR/update-failed-$STAMP.log"
+    restore_database "$KEEP_DUMP"
+  fi
+  bring_up missing 300 || die "$from does not start either; see: cd $DIR && docker compose logs"
+  [ -z "$aside" ] || info "the database as the new version left it is kept as $aside"
+}
+
 cmd_update() {
   need_installed
   STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
   choose_version
-  local from
+  local from before
   from="$(env_get BRAGNAN_VERSION)"
   step "Updating $(project) from $from to $VERSION_CHOSEN"
   preflight
@@ -1440,7 +1643,18 @@ cmd_update() {
   choose_images
   choose_url
   resolve_source update
+  # The release brings its own installer, which knows what the new version needs: it takes over.
+  if [ -f "$SRC/install.sh" ] && [ "$SCRIPT_PATH" = "$DIR/install.sh" ] && ! cmp -s "$SRC/install.sh" "$SCRIPT_PATH"; then
+    info "continuing with the installer of $VERSION_CHOSEN"
+    cp "$SRC/install.sh" "$TMP/install.sh"
+    tar -C "$(dirname "$SRC")" -czf "$TMP/handover.tar.gz" "$(basename "$SRC")"
+    bash "$TMP/install.sh" "${ORIG_ARGS[@]}" --dir "$DIR" --version "$VERSION_CHOSEN" \
+      --bundle "$TMP/handover.tar.gz" --sha256 "$(sha_of "$TMP/handover.tar.gz")"
+    return
+  fi
   confirm "Update now? A backup is taken first." || [ "$DRY" = 1 ] || die "nothing was changed"
+  before="$(schema_version)"
+  KEEP_DUMP="$(backup_dir)/.before-update-$STAMP.dump"
   if [ "$NO_BACKUP" = 0 ]; then
     if [ -n "$(dc ps -q postgres 2>/dev/null)" ]; then
       do_backup "before the update"
@@ -1448,11 +1662,31 @@ cmd_update() {
       warn "the database is not running, so no backup was taken"
     fi
   fi
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
   place_files
   write_env
   master_key
+  manager
   sandbox 0
-  start "$(pull_policy always)"
+  if [ "$DRY" = 1 ]; then
+    start "$(pull_policy always)"
+    return
+  fi
+  # Downloaded while the current version still runs: without the images nothing stops.
+  if [ "$(pull_policy always)" = always ]; then
+    step "Downloading $VERSION_CHOSEN"
+    if ! dc pull --quiet; then
+      put_files_back
+      rm -f "$KEEP_DUMP"
+      die "could not download $VERSION_CHOSEN; nothing was changed and $from still runs"
+    fi
+  fi
+  if ! bring_up missing 300; then
+    go_back "$from" "$before"
+    rm -f "$KEEP_DUMP"
+    die "$VERSION_CHOSEN did not start here, so $from runs again with your data as it was before the update"
+  fi
+  rm -f "$KEEP_DUMP" "$ENV_FILE.before-$STAMP"
   ok "$(project) now runs $VERSION_CHOSEN"
 }
 
@@ -1492,6 +1726,7 @@ case "$CMD" in
   update) cmd_update ;;
   backup) do_backup "" ;;
   restore) do_restore ;;
+  component) cmd_component ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;
   uninstall) cmd_uninstall ;;
