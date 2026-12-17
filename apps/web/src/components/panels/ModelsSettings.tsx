@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
+import { Button, Checkbox, PasswordInput, Select, Switch, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
@@ -16,7 +16,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProfileSettings } from "./ProfileSettings";
 import { PanelSkeleton, useNotify } from "./ui";
@@ -135,25 +135,25 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
           <span className="text-xs text-muted">{entry?.label ?? p.kind}</span>
         )}
         {p.is_default && (
-          <Badge variant="light" color="accent">
+          <InfoBadge info={t("defaultInfo")} variant="light" color="accent">
             {t("default")}
-          </Badge>
+          </InfoBadge>
         )}
         {p.managed ? (
-          <Badge variant="outline" color="accent">
+          <InfoBadge info={t("managed")} variant="outline" color="accent">
             {t("managedBadge")}
-          </Badge>
+          </InfoBadge>
         ) : (
           p.shared && (
-            <Badge variant="outline" color="gray">
+            <InfoBadge info={t("sharedInfo")} variant="outline" color="gray">
               {t("sharedBadge")}
-            </Badge>
+            </InfoBadge>
           )
         )}
         {entry?.local && (
-          <Badge variant="outline" color="teal">
+          <InfoBadge info={t("localInfo")} variant="outline" color="teal">
             {t("local")}
-          </Badge>
+          </InfoBadge>
         )}
         {!p.managed && (
           <span className="ml-auto text-xs text-muted">
@@ -202,16 +202,20 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-end gap-2">
-            <Select
+            <DisabledReason
               className="min-w-[240px] flex-1"
-              label={t("model")}
-              placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
-              data={modelOptions}
-              value={p.default_model ?? null}
-              searchable
-              disabled={modelOptions.length === 0}
-              onChange={(v) => v && patch({ default_model: v })}
-            />
+              reason={modelOptions.length === 0 ? t("noModels") : null}
+            >
+              <Select
+                label={t("model")}
+                placeholder={modelOptions.length ? t("modelPlaceholder") : t("noModels")}
+                data={modelOptions}
+                value={p.default_model ?? null}
+                searchable
+                disabled={modelOptions.length === 0}
+                onChange={(v) => v && patch({ default_model: v })}
+              />
+            </DisabledReason>
             <Button
               variant="default"
               leftSection={<IconPlugConnected size={16} />}
