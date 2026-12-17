@@ -56,7 +56,7 @@ likely to set:
 
 - `BRAGNAN_PUBLIC_URL`: the address people type. It must be `https://` unless it is `localhost`
   or `127.0.0.1`. Put your reverse proxy (or your platform's) in front of port 3000.
-- Mail: `BRAGNAN_SMTP_HOST`, `BRAGNAN_SMTP_PORT`, `BRAGNAN_SMTP_USERNAME`, `BRAGNAN_SMTP_FROM`
+- Mail, when you do not set it in the app (Administration → Outgoing email): `BRAGNAN_SMTP_HOST`, `BRAGNAN_SMTP_PORT`, `BRAGNAN_SMTP_USERNAME`, `BRAGNAN_SMTP_FROM`
   and `BRAGNAN_SMTP_PASSWORD_FILE`.
 - Single sign-on: `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`.
 

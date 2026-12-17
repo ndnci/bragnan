@@ -159,10 +159,9 @@ guard. Read the [architecture overview](docs/architecture/overview.md) and the
 ## Configuration
 
 The installer writes `.env` next to `compose.yml` with random secrets and the address you gave.
-Everything else is optional and can be added there later: SMTP for emails, OpenID Connect for
-single sign-on, the code sandbox, voice, ClamAV, Telegram. Each setting is
+Everything else is optional and can be added there later: OpenID Connect for single sign-on, the code sandbox, voice, ClamAV, Telegram. Each setting is
 described in [`.env.example`](.env.example); secrets can also be given as files (`*_FILE`). Model
-providers, budgets, storage, people and permissions are set in the app, by an administrator.
+providers, outgoing email, budgets, storage, people and permissions are set in the app, by an administrator.
 
 ## API and command line
 

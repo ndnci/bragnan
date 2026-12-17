@@ -56,8 +56,9 @@ The platforms do not run an install script and cannot place files on the server,
   database is reachable from the platform's proxy network, though never published.
 - **No sandbox, no voice service.** These need the container engine or extra images; use the
   [installer](install.md) for them.
-- **Settings.** Mail (`BRAGNAN_SMTP_*`) and single sign-on (`BRAGNAN_OIDC_*`) can be set in the
-  platform's environment editor. Other settings of [`.env.example`](../../.env.example) need a
+- **Settings.** Outgoing email is set in the app (Administration → Outgoing email). Single sign-on
+  (`BRAGNAN_OIDC_*`), and mail too (`BRAGNAN_SMTP_*`), can be set in the platform's environment
+  editor. Other settings of [`.env.example`](../../.env.example) need a
   line in the template's service environment.
 - **On OpenShip**, the read-only file systems, dropped capabilities and memory limits of the other
   templates cannot be expressed in the catalogue format, so the containers run without them.
