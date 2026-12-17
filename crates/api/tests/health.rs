@@ -119,7 +119,15 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         Some("critical"),
         "no worker has reported"
     );
-    assert_eq!(status_of(&report, "backups").as_deref(), Some("unknown"));
+    // Nothing has recorded a backup yet: that is a warning, never "unknown".
+    assert_eq!(status_of(&report, "backups").as_deref(), Some("warning"));
+    let backups = report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "backups")
+        .unwrap();
+    assert_eq!(backups["facts"]["never"], true, "{backups}");
     assert_eq!(status_of(&report, "email").as_deref(), Some("off"));
     assert_eq!(status_of(&report, "own_sign_in").as_deref(), Some("warning"));
     assert_eq!(status_of(&report, "admins_sign_in").as_deref(), Some("warning"));

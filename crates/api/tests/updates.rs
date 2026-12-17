@@ -190,3 +190,82 @@ async fn check_now_queues_a_check_and_releases_are_shown() {
     assert_eq!(v["releases"][0]["breaking"], true);
     assert!(v["checked_at"].is_string());
 }
+
+#[tokio::test]
+async fn an_administrator_switches_the_checks_off_and_on() {
+    let (db, app, ada, bob) = instance(true).await;
+    sqlx::query(
+        r#"UPDATE update_status SET checked_at = now(), releases = '[{"version":"9.0.0","channel":"stable",
+           "date":"2030-01-01","notes":{"en":"New."},"images":{},"url":null,"rollback":"restore","breaking":false}]'"#,
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+    let (s, _, _) = call(
+        &app,
+        req(
+            "PUT",
+            "/api/v1/admin/updates/checks",
+            &bob,
+            json!({ "on": false }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    let (s, _, body) = call(
+        &app,
+        req(
+            "PUT",
+            "/api/v1/admin/updates/checks",
+            &ada,
+            json!({ "on": false }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["checks_on"], false);
+    assert_eq!(
+        v["releases"],
+        json!([]),
+        "nothing is offered while checks are off"
+    );
+    let (s, _, _) = call(
+        &app,
+        req("POST", "/api/v1/admin/updates/check", &ada, Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    let (_, _, health) = call(&app, get("/api/v1/health", &ada)).await;
+    let health: Value = serde_json::from_str(&health).unwrap();
+    let check = health["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "updates")
+        .unwrap()
+        .clone();
+    assert_eq!(check["status"], "off", "{check}");
+
+    // On again: the releases come back and a check is queued at once.
+    let (_, _, body) = call(
+        &app,
+        req("PUT", "/api/v1/admin/updates/checks", &ada, json!({ "on": true })),
+    )
+    .await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["checks_on"], true);
+    assert_eq!(v["releases"][0]["version"], "9.0.0");
+    let queued: i64 = sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'updates.check'")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(queued, 1);
+    let audited: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM audit_log WHERE action = 'admin.updates.checks'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(audited, 2);
+}
