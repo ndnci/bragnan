@@ -260,7 +260,28 @@
       },
       "providerPlaceholder": "Choisissez un fournisseur",
       "devVmOnly": "En développement sur votre propre ordinateur, les vrais modèles sont désactivés : avec un vrai modèle, Bragnan pourrait agir sur vos fichiers et vos comptes. Le modèle hors ligne fonctionne ici ; lancez make dev-vm pour utiliser de vrais modèles dans la VM de développement jetable.",
-      "devVmOnlyShort": "VM de dev uniquement"
+      "devVmOnlyShort": "VM de dev uniquement",
+      "sharing": {
+        "label": "Partager avec tout le monde",
+        "unshareTitle": "Ne plus partager {name} ?",
+        "shareTitle": "Partager {name} avec tout le monde ?",
+        "unshareIntro": "Il devient votre fournisseur personnel, avec sa clé. Plus personne d’autre ne peut l’utiliser ni voir ses prix.",
+        "shareIntro": "Tout le monde sur cette instance pourra l’utiliser. Leur consommation est facturée sur sa clé, qu’ils ne voient jamais.",
+        "affected": "Qui l’utilise aujourd’hui",
+        "by_default": "{count, plural, one {# personne l’utilise car elle n’a pas de fournisseur à elle} other {# personnes l’utilisent car elles n’ont pas de fournisseur à elles}}",
+        "people": "{count, plural, one {# personne l’a choisi dans ses modèles} other {# personnes l’ont choisi dans leurs modèles}}",
+        "workspaces": "{count, plural, one {# espace l’utilise} other {# espaces l’utilisent}}",
+        "voice": "{count, plural, one {# personne l’utilise pour la voix} other {# personnes l’utilisent pour la voix}}",
+        "nobody": "Personne d’autre ne l’utilise.",
+        "fallback": "Bragnan utilisera le modèle suivant de leur liste, ou un autre fournisseur partagé. S’il n’y en a pas, il leur en faudra un à eux. Leurs choix refonctionnent si vous le partagez à nouveau.",
+        "unshare": "Ne plus partager",
+        "share": "Partager",
+        "blocked": {
+          "memory_search": "La recherche dans la mémoire utilise ce fournisseur. Choisissez-en d’abord un autre dans l’onglet Recherche dans la mémoire.",
+          "private_address": "Il est sur une adresse privée, que seuls les fournisseurs partagés peuvent joindre.",
+          "managed": "Il est fourni avec votre hébergement et reste partagé."
+        }
+      }
     },
     "permissions": {
       "killTitle": "Arrêter Bragnan",

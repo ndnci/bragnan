@@ -260,7 +260,28 @@
       },
       "providerPlaceholder": "Elige un proveedor",
       "devVmOnly": "En desarrollo en tu propio ordenador, los modelos reales están desactivados: con un modelo real, Bragnan podría actuar sobre tus archivos y cuentas. El modelo sin conexión funciona aquí; ejecuta make dev-vm para usar modelos reales en la VM de desarrollo desechable.",
-      "devVmOnlyShort": "solo VM de desarrollo"
+      "devVmOnlyShort": "solo VM de desarrollo",
+      "sharing": {
+        "label": "Compartir con todos",
+        "unshareTitle": "¿Dejar de compartir {name}?",
+        "shareTitle": "¿Compartir {name} con todos?",
+        "unshareIntro": "Pasa a ser tu proveedor personal, con su clave. Nadie más podrá usarlo ni ver sus precios.",
+        "shareIntro": "Todos en esta instancia podrán usarlo. Lo que usen se factura a su clave, que nunca ven.",
+        "affected": "Quién lo usa ahora",
+        "by_default": "{count, plural, one {# persona lo usa porque no tiene un proveedor propio} other {# personas lo usan porque no tienen un proveedor propio}}",
+        "people": "{count, plural, one {# persona lo eligió en sus modelos} other {# personas lo eligieron en sus modelos}}",
+        "workspaces": "{count, plural, one {# espacio lo usa} other {# espacios lo usan}}",
+        "voice": "{count, plural, one {# persona lo usa para la voz} other {# personas lo usan para la voz}}",
+        "nobody": "Nadie más lo usa.",
+        "fallback": "Bragnan usará el siguiente modelo que eligieron, u otro proveedor compartido. Si no hay ninguno, necesitarán uno propio. Sus elecciones vuelven a funcionar si lo compartes de nuevo.",
+        "unshare": "Dejar de compartir",
+        "share": "Compartir",
+        "blocked": {
+          "memory_search": "La búsqueda en la memoria usa este proveedor. Elige primero otro en la pestaña Búsqueda en la memoria.",
+          "private_address": "Está en una dirección privada, a la que solo llegan los proveedores compartidos.",
+          "managed": "Viene con tu alojamiento y sigue compartido."
+        }
+      }
     },
     "permissions": {
       "killTitle": "Detener Bragnan",

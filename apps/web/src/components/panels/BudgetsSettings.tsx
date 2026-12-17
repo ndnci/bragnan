@@ -12,6 +12,7 @@ import {
   useDeletePrice,
   useMe,
   usePrices,
+  useProviderName,
   useProviders,
   useSetCurrency,
   useUpdateBudget,
@@ -421,6 +422,7 @@ function Prices() {
   const format = useFormatter();
   const prices = usePrices();
   const providers = useProviders();
+  const providerName = useProviderName();
   const budgets = useBudgets();
   const del = useDeletePrice();
   const notify = useNotify();
@@ -428,7 +430,10 @@ function Prices() {
 
   if (!prices.data || !providers.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
-  const label = (id: string) => providers.data.find((p) => p.id === id)?.label ?? "—";
+  const label = (id: string) => {
+    const p = providers.data.find((x) => x.id === id);
+    return p ? providerName(p) : "—";
+  };
 
   return (
     <Card
@@ -499,12 +504,13 @@ function NewPrice({
   onDone,
 }: {
   currency: string;
-  providers: { id: string; label: string }[];
+  providers: { id: string; label: string; kind: string }[];
   onDone: () => void;
 }) {
   const t = useTranslations("settings.prices");
   const tc = useTranslations();
   const add = useAddPrice();
+  const providerName = useProviderName();
   const notify = useNotify();
   const [provider, setProvider] = useState<string | null>(null);
   const [model, setModel] = useState("");
@@ -552,7 +558,7 @@ function NewPrice({
           label={t("provider")}
           value={provider}
           onChange={setProvider}
-          data={providers.map((p) => ({ value: p.id, label: p.label }))}
+          data={providers.map((p) => ({ value: p.id, label: providerName(p) }))}
         />
         <TextInput
           label={t("model")}

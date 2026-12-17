@@ -376,6 +376,7 @@ use crate::{error, routes};
         routes::providers::list,
         routes::providers::create,
         routes::providers::update,
+        routes::providers::sharing,
         routes::providers::delete,
         routes::providers::refresh_models,
     ),

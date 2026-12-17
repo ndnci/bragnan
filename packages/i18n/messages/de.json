@@ -260,7 +260,28 @@
       },
       "providerPlaceholder": "Anbieter wählen",
       "devVmOnly": "In der Entwicklung auf deinem eigenen Computer sind echte Modelle ausgeschaltet: Mit einem echten Modell könnte Bragnan auf deine Dateien und Konten zugreifen. Das Offline-Modell funktioniert hier; starte make dev-vm, um echte Modelle in der Wegwerf-Entwicklungs-VM zu nutzen.",
-      "devVmOnlyShort": "nur Entwicklungs-VM"
+      "devVmOnlyShort": "nur Entwicklungs-VM",
+      "sharing": {
+        "label": "Mit allen teilen",
+        "unshareTitle": "{name} nicht mehr teilen?",
+        "shareTitle": "{name} mit allen teilen?",
+        "unshareIntro": "Er wird dein eigener Anbieter, samt Schlüssel. Niemand sonst kann ihn nutzen oder seine Preise sehen.",
+        "shareIntro": "Alle auf dieser Instanz können ihn nutzen. Ihr Verbrauch wird über seinen Schlüssel abgerechnet, den sie nie sehen.",
+        "affected": "Wer ihn jetzt nutzt",
+        "by_default": "{count, plural, one {# Person nutzt ihn, weil sie keinen eigenen Anbieter hat} other {# Personen nutzen ihn, weil sie keinen eigenen Anbieter haben}}",
+        "people": "{count, plural, one {# Person hat ihn in ihren Modellen gewählt} other {# Personen haben ihn in ihren Modellen gewählt}}",
+        "workspaces": "{count, plural, one {# Bereich nutzt ihn} other {# Bereiche nutzen ihn}}",
+        "voice": "{count, plural, one {# Person nutzt ihn für die Sprache} other {# Personen nutzen ihn für die Sprache}}",
+        "nobody": "Niemand sonst nutzt ihn.",
+        "fallback": "Bragnan nimmt das nächste Modell, das sie gewählt haben, oder einen anderen geteilten Anbieter. Gibt es keinen, brauchen sie einen eigenen. Ihre Auswahl gilt wieder, wenn du ihn erneut teilst.",
+        "unshare": "Nicht mehr teilen",
+        "share": "Teilen",
+        "blocked": {
+          "memory_search": "Die Suche im Gedächtnis nutzt diesen Anbieter. Wähle dafür zuerst einen anderen im Tab Gedächtnissuche.",
+          "private_address": "Er liegt an einer privaten Adresse, die nur geteilte Anbieter erreichen dürfen.",
+          "managed": "Er gehört zu deinem Hosting und bleibt geteilt."
+        }
+      }
     },
     "permissions": {
       "killTitle": "Bragnan stoppen",

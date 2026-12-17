@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
+use crate::prompt::lay_out;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
     ErrorKind, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, TranscribeRequest,
@@ -108,16 +109,20 @@ fn part(p: &Part) -> Value {
 }
 
 pub(crate) fn body(req: &ChatRequest) -> Value {
-    let contents: Vec<Value> = req
+    let layout = lay_out(req);
+    let contents: Vec<Value> = layout
         .messages
         .iter()
-        .filter(|m| !m.parts.is_empty())
-        .map(|m| {
+        .enumerate()
+        .filter(|(_, m)| !m.parts.is_empty())
+        .map(|(i, m)| {
             let role = match m.role {
                 Role::User => "user",
                 Role::Assistant => "model",
             };
-            json!({ "role": role, "parts": m.parts.iter().map(part).collect::<Vec<_>>() })
+            let mut parts: Vec<Value> = m.parts.iter().map(part).collect();
+            parts.extend(layout.note_for(i).map(|note| json!({ "text": note })));
+            json!({ "role": role, "parts": parts })
         })
         .collect();
     let mut gen_cfg = json!({ "maxOutputTokens": req.max_tokens });
@@ -125,14 +130,9 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
         gen_cfg["temperature"] = json!(t);
     }
     let mut b = json!({ "contents": contents, "generationConfig": gen_cfg });
-    // Stable instructions first, then the per-call context (implicit prefix caching).
-    let parts: Vec<Value> = [&req.system, &req.context]
-        .into_iter()
-        .flatten()
-        .map(|t| json!({ "text": t }))
-        .collect();
-    if !parts.is_empty() {
-        b["systemInstruction"] = json!({ "parts": parts });
+    // Only stable text here: Gemini caches the prefixes that repeat by itself.
+    if let Some(s) = &layout.system {
+        b["systemInstruction"] = json!({ "parts": [{ "text": s }] });
     }
     if !req.tools.is_empty() {
         let decls: Vec<Value> = req
@@ -413,6 +413,7 @@ mod tests {
             model: "gemini-test".into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,

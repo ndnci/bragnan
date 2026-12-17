@@ -260,7 +260,28 @@
       },
       "providerPlaceholder": "Scegli un fornitore",
       "devVmOnly": "In sviluppo sul tuo computer i modelli reali sono disattivati: con un modello reale, Bragnan potrebbe agire sui tuoi file e account. Il modello offline funziona qui; esegui make dev-vm per usare modelli reali nella VM di sviluppo usa e getta.",
-      "devVmOnlyShort": "solo VM di sviluppo"
+      "devVmOnlyShort": "solo VM di sviluppo",
+      "sharing": {
+        "label": "Condividi con tutti",
+        "unshareTitle": "Non condividere più {name}?",
+        "shareTitle": "Condividere {name} con tutti?",
+        "unshareIntro": "Diventa il tuo fornitore personale, con la sua chiave. Nessun altro potrà usarlo né vederne i prezzi.",
+        "shareIntro": "Tutti su questa istanza potranno usarlo. I consumi sono addebitati alla sua chiave, che non vedono mai.",
+        "affected": "Chi lo usa ora",
+        "by_default": "{count, plural, one {# persona lo usa perché non ha un proprio fornitore} other {# persone lo usano perché non hanno un proprio fornitore}}",
+        "people": "{count, plural, one {# persona lo ha scelto nei propri modelli} other {# persone lo hanno scelto nei propri modelli}}",
+        "workspaces": "{count, plural, one {# spazio lo usa} other {# spazi lo usano}}",
+        "voice": "{count, plural, one {# persona lo usa per la voce} other {# persone lo usano per la voce}}",
+        "nobody": "Nessun altro lo usa.",
+        "fallback": "Bragnan userà il modello successivo che hanno scelto, o un altro fornitore condiviso. Se non ce n’è, dovranno averne uno proprio. Le loro scelte tornano valide se lo condividi di nuovo.",
+        "unshare": "Non condividere più",
+        "share": "Condividi",
+        "blocked": {
+          "memory_search": "La ricerca nella memoria usa questo fornitore. Scegline prima un altro nella scheda Ricerca nella memoria.",
+          "private_address": "È su un indirizzo privato, che solo i fornitori condivisi possono raggiungere.",
+          "managed": "È incluso nel tuo hosting e resta condiviso."
+        }
+      }
     },
     "permissions": {
       "killTitle": "Ferma Bragnan",
