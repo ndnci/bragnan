@@ -40,6 +40,16 @@ its Conventional Commits.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 
+### Coolify, Dokploy and OpenShip
+- The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
+  update is a changed variable and a deployment. **If you deployed with an older template, replace
+  it once** (see `docs/operations/platforms.md`).
+- Bragnan knows when it runs on one of these platforms. An administrator can connect it with the
+  platform's address and a token, and Bragnan then updates itself to the releases of the signed
+  list through the platform (ADR-0064).
+- The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
+  templates, chosen with `COMPOSE_PROFILES`.
+
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the

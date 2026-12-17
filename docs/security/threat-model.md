@@ -131,6 +131,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 
 - Telegram and WhatsApp API base URLs are set by the administrator only; they must be HTTPS in
   production (ADR-0022).
+- The address of the self-hosting platform (ADR-0064) is typed by an administrator and may be
+  private, because the platform is usually on the same machine. Only the scheme, host and port are
+  kept and the paths are fixed in the code; redirects are refused and the interface gets a code,
+  never the text of the answer. A public address must use HTTPS.
 - MCP server addresses people add go through the same guard: public HTTPS only, unless an
   administrator lists a private origin in `BRAGNAN_MCP_PRIVATE` (ADR-0023).
 - Addresses an MCP server announces for its sign-in (metadata, authorization, token,
@@ -412,6 +416,29 @@ error result, another person's server, a read-only token, a foreign origin, a ba
 unsupported version, the kill switch; for programs: no sandbox, a reserved variable, a program
 that stops, network without the instance's switch, sealed values never returned, requests from
 the program refused, and containers removed.
+
+### Stolen platform token
+
+On Coolify, Dokploy or OpenShip, an administrator can give Bragnan a token of the platform, so that
+Bragnan updates itself and turns optional services on (ADR-0064). Whoever gets that token acts on
+the platform without Bragnan.
+
+- **What a leaked token allows.** Coolify (`read`, `write`, `deploy`, limited to the service): change
+  the service's variables and Compose file and deploy it, so run any container on the server. Dokploy:
+  everything the key's user may do, and reading the service's passwords. OpenShip (`read`, `write`
+  on the project): change the project's images and deploy them. In every case, treat it as control
+  of the server that runs Bragnan: the documentation asks for the smallest token and an expiry.
+- The token is sealed by the vault, readable by instance administrators only (RLS), never returned
+  by the API, logged, audited or given to the model, and never sent to another address than the
+  one it was typed for: a new address needs the token again.
+- Saving a connection needs the account password, and a test that succeeds.
+- **What a stolen administrator session allows.** Updating to a newer release of the signed list and
+  turning the two known services on or off, nothing else: the variables and their values are fixed
+  in the code. Every change is in the audit log.
+- The assistant has no tool that reaches the platform, so no content it reads can start an update.
+
+**Residual:** the platform downloads an image by its tag; what the registry serves for that tag is
+trusted. Delete the token on the platform when you disconnect it: Bragnan only forgets it.
 
 ### Stolen or misused OAuth sign-ins
 

@@ -3,6 +3,9 @@
 Bragnan never updates itself. It can tell administrators when a new version exists, show what
 is new, and explain how to update and how to go back. You update with your own tools.
 
+On Coolify, Dokploy and OpenShip, an administrator can connect Bragnan to the platform and start
+the update from Bragnan: see [Updating](platforms.md#updating).
+
 ## Turning update checks on
 
 Update checks are off by default. To turn them on, set both values given by whoever publishes
