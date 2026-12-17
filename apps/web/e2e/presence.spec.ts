@@ -1149,7 +1149,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await expect(form.getByRole("status")).toContainText("beach.png");
   await form.getByRole("button", { name: "Save rule" }).click();
   const rule = rules.getByRole("listitem").filter({ hasText: "Photos to Reports" });
-  await expect(rule).toContainText("Images → Reports");
+  await expect(rule).toContainText("Images Reports");
 
   // Suggest mode: running it proposes the move; nothing moves until accepted.
   await rule.getByRole("button", { name: "Sort existing files" }).click();
@@ -1160,7 +1160,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await page.screenshot({ path: "e2e/.results/files-sorting.png", fullPage: true });
   await suggestions.getByRole("button", { name: "Move", exact: true }).click();
   const history = dialog.getByRole("list", { name: "Recent moves" });
-  await expect(history).toContainText("“beach.png” → Reports");
+  await expect(history).toContainText("“beach.png” Reports");
   await expect(history).toContainText("Moved");
 
   // Undo puts it back.
