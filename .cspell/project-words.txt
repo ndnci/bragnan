@@ -358,6 +358,7 @@ Unconfigured
 unionpay
 Unlicense
 unrun
+unstub
 urandom
 ustar
 utoipa
