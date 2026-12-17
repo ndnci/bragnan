@@ -1,0 +1,179 @@
+"use client";
+
+import { Alert, Button, Loader, PasswordInput } from "@mantine/core";
+import { IconAlertTriangle, IconCircleCheck, IconCircleDashed } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
+import { FormActions, FormModal } from "@/components/FormModal";
+import { useServer, useServerJobLog, useStartServerJob, type ServerAction, type ServerJob } from "@/lib/api";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+
+const updateSteps = ["verifying", "backing_up", "downloading", "starting"] as const;
+
+/** A job's own title: "Update to 0.3.0", "Back up", "Install the antivirus"… */
+export function useJobTitle() {
+  const t = useTranslations("server.job");
+  const tp = useTranslations("server.parts");
+  return (a: ServerAction) => {
+    switch (a.kind) {
+      case "update":
+        return t("update", { version: a.version });
+      case "backup":
+        return t("backup");
+      case "install":
+        return t("install", { part: tp(`${a.component}.name`) });
+      case "uninstall":
+        return t("uninstall", { part: tp(`${a.component}.name`) });
+    }
+  };
+}
+
+/**
+ * Asks the manager for one action: a window that says what will happen, asks for the password when
+ * the sign-in is not recent, then follows the job until it is done.
+ */
+export function ServerJobModal({
+  action,
+  onClose,
+  children,
+}: {
+  /** The action to confirm; null: closed. */
+  action: ServerAction | null;
+  onClose: () => void;
+  /** What will happen, shown before it starts. */
+  children?: ReactNode;
+}) {
+  const title = useJobTitle();
+  return (
+    <FormModal opened={action !== null} onClose={onClose} title={action ? title(action) : ""} guarded>
+      {action && (
+        <JobFlow action={action} onClose={onClose}>
+          {children}
+        </JobFlow>
+      )}
+    </FormModal>
+  );
+}
+
+function JobFlow({
+  action,
+  onClose,
+  children,
+}: {
+  action: ServerAction;
+  onClose: () => void;
+  children?: ReactNode;
+}) {
+  const t = useTranslations("server.job");
+  const tc = useTranslations();
+  const server = useServer();
+  const start = useStartServerJob();
+  const [password, setPassword] = useState("");
+  const [started, setStarted] = useState<ServerJob | null>(null);
+  const info = server.data;
+  const asks = Boolean(info?.needs_password && info.has_password);
+  const errs = fieldErrors(start.error, tc);
+
+  if (started) {
+    const job = info?.status?.job?.id === started.id ? info.status.job : started;
+    return <JobProgress job={job} onClose={onClose} />;
+  }
+  if (info && info.needs_password && !info.has_password)
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="m-0 text-sm">{t("signInAgain")}</p>
+        <FormActions onCancel={onClose}>{null}</FormActions>
+      </div>
+    );
+  return (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        start.mutate({ action, password: asks ? password : null }, { onSuccess: (job) => setStarted(job) });
+      }}
+    >
+      {children}
+      {asks && (
+        <PasswordInput
+          label={t("password")}
+          description={t("passwordWhy")}
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.currentTarget.value)}
+          error={errs.password}
+          data-autofocus
+          required
+        />
+      )}
+      {start.isError && !errs.password && <Alert color="red">{errorMessage(start.error, tc)}</Alert>}
+      <FormActions onCancel={onClose}>
+        <Button type="submit" loading={start.isPending} disabled={asks && !password}>
+          {t("start")}
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => void }) {
+  const t = useTranslations("server.job");
+  const running = job.state === "running";
+  const log = useServerJobLog(true);
+  const steps: string[] = job.action.kind === "update" ? [...updateSteps] : [];
+  if (job.step === "going_back") steps.push("going_back");
+  const at = steps.indexOf(job.step);
+  const tail = (log.data ?? "").trimEnd().split("\n").slice(-8).join("\n");
+
+  return (
+    <div className="flex flex-col gap-4" aria-live="polite">
+      <p className="m-0 flex items-center gap-2 text-sm font-medium" role="status">
+        {running ? (
+          <Loader size={16} />
+        ) : job.state === "done" ? (
+          <IconCircleCheck size={18} className="text-ok" aria-hidden="true" />
+        ) : (
+          <IconAlertTriangle size={18} className="text-danger" aria-hidden="true" />
+        )}
+        {running ? t(`steps.${job.step}`) : job.state === "done" ? t("done") : t("failed")}
+      </p>
+      {steps.length > 0 && (
+        <ol className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+          {steps.map((s, i) => (
+            <li key={s} className={`flex items-center gap-2 ${i > at && running ? "text-muted" : ""}`}>
+              {i < at || (!running && job.state === "done") ? (
+                <IconCircleCheck size={14} className="text-ok" aria-hidden="true" />
+              ) : i === at && running ? (
+                <Loader size={12} />
+              ) : (
+                <IconCircleDashed size={14} aria-hidden="true" />
+              )}
+              {t(`steps.${s}`)}
+            </li>
+          ))}
+        </ol>
+      )}
+      {job.error && <Alert color="red">{job.error}</Alert>}
+      {tail && (
+        <pre
+          aria-label={t("log")}
+          className="m-0 max-h-48 overflow-auto rounded-lg bg-surface p-2 font-mono text-xs whitespace-pre-wrap"
+        >
+          {tail}
+        </pre>
+      )}
+      {running && job.action.kind === "update" && (
+        <p className="m-0 text-xs text-muted">{t("restartNote")}</p>
+      )}
+      <div className="flex justify-end gap-2">
+        {!running && job.action.kind === "update" && job.state === "done" ? (
+          <Button onClick={() => window.location.reload()}>{t("reload")}</Button>
+        ) : (
+          <Button variant={running ? "default" : "filled"} onClick={onClose}>
+            {running ? t("hide") : t("close")}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}

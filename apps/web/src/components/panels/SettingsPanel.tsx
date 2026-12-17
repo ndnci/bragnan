@@ -39,6 +39,7 @@ import { ImportSettings } from "./ImportSettings";
 import { McpSettings } from "./McpSettings";
 import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
+import { ServerSettings } from "./ServerSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { PanelSkeleton } from "./ui";
 
@@ -67,6 +68,7 @@ export const sections: Record<string, React.ComponentType> = {
   memory: EmbeddingsSettings,
   locations: StorageLocations,
   outgoing: OutgoingSettings,
+  server: ServerSettings,
   updates: UpdatesSettings,
 };
 

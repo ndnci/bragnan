@@ -233,7 +233,8 @@
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
       "voices": "Modèles vocaux",
-      "outgoing": "Courrier sortant"
+      "outgoing": "Courrier sortant",
+      "server": "Serveur"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -2743,7 +2744,13 @@
       },
       "backups": {
         "title": "Sauvegardes",
-        "unknown": "Les sauvegardes se font hors de Bragnan, qui ne peut donc pas les voir. Assurez-vous que « make backup » ou les sauvegardes de votre hébergeur tournent régulièrement, et testez une restauration."
+        "unknown": "Les sauvegardes se font hors de Bragnan, qui ne peut donc pas les voir. Assurez-vous que « make backup » ou les sauvegardes de votre hébergeur tournent régulièrement, et testez une restauration.",
+        "ok": "{days, plural, =0 {La dernière sauvegarde date d’aujourd’hui.} one {La dernière sauvegarde date d’hier.} other {La dernière sauvegarde date d’il y a # jours.}}",
+        "old": "La dernière sauvegarde date de {days} jours. Faites-en une maintenant, et programmez-les chaque nuit.",
+        "never": "Aucune sauvegarde n’a encore été faite. Un disque perdu ferait tout perdre.",
+        "failed": "La dernière sauvegarde a échoué. Consultez ses messages dans Administration, Serveur.",
+        "byHost": "Votre hébergeur sauvegarde ce serveur. Testez une restauration de temps en temps.",
+        "action": "Ouvrir les sauvegardes"
       },
       "email": {
         "title": "E-mail",
@@ -2755,7 +2762,8 @@
         "title": "Analyse antivirus",
         "ok": "L'antivirus répond.",
         "warning": "L'antivirus ne répond pas à son adresse. Les nouveaux fichiers sont marqués comme non analysés en attendant.",
-        "off": "Aucun antivirus n'est configuré ; les nouveaux fichiers sont marqués comme non analysés. Renseignez BRAGNAN_CLAMAV_ADDR pour utiliser ClamAV."
+        "off": "Aucun antivirus n’est configuré ; les nouveaux fichiers sont marqués comme non analysés.",
+        "action": "Configurer l’antivirus"
       },
       "code_sandbox": {
         "title": "Bac à sable de code",
@@ -2763,8 +2771,9 @@
         "container": "Le code s'exécute dans des conteneurs standard sans gVisor, car BRAGNAN_SANDBOX_RUNTIME=runc le demande. Ils partagent le noyau de l'hôte : installez gVisor (install.sh install --sandbox) et retirez cette ligne.",
         "engine": "Le contrôleur du bac à sable répond, mais pas son moteur de conteneurs. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
         "unreachable": "Le contrôleur du bac à sable ne répond pas à son adresse. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
-        "off": "Aucun bac à sable de code n'est configuré ; l'assistant ne peut pas exécuter de code. Définissez BRAGNAN_SANDBOX_URL pour l'activer.",
-        "browser": "Les outils de navigation sont activés, mais le contrôleur du bac à sable n'a pas de navigateur : définissez BRAGNAN_SANDBOX_BROWSER_IMAGE sur le service sandbox."
+        "off": "Aucun bac à sable de code n’est configuré ; l’assistant ne peut pas exécuter de code.",
+        "browser": "Les outils de navigation sont activés, mais le contrôleur du bac à sable n'a pas de navigateur : définissez BRAGNAN_SANDBOX_BROWSER_IMAGE sur le service sandbox.",
+        "action": "Installer le bac à sable"
       },
       "single_sign_on": {
         "title": "Authentification unique",
@@ -2782,10 +2791,11 @@
       "voice": {
         "title": "Service vocal",
         "ok": "La transcription et les voix fonctionnent sur ce serveur ({stt} et {tts} installés) ; l’audio n’en sort pas.",
-        "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles. Définissez BRAGNAN_VOICE_URL pour en ajouter un.",
+        "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles.",
         "unreachable": "Le service vocal ne répond pas à son adresse. La voix passe par le navigateur ou un fournisseur en attendant.",
         "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Administration <arrow></arrow> Modèles vocaux.",
-        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit."
+        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit.",
+        "actionOff": "Installer le service vocal"
       }
     }
   },
@@ -2852,8 +2862,8 @@
     "title": "Mises à jour",
     "current": "Cette instance utilise Bragnan {version}.",
     "checkNow": "Vérifier maintenant",
-    "off": "La vérification des mises à jour est désactivée.",
-    "offHow": "Pour être prévenu des nouvelles versions, renseignez BRAGNAN_UPDATE_MANIFEST_URL et BRAGNAN_UPDATE_PUBLIC_KEY (la clé de signature des versions). Bragnan lit alors la liste signée des versions toutes les six heures. Il n'installe jamais rien de lui-même.",
+    "off": "La vérification des mises à jour n’est pas configurée sur ce serveur.",
+    "offHow": "Les images publiées consultent d’elles-mêmes la liste signée des versions du projet. Celle-ci a été construite sans, ou BRAGNAN_UPDATE_MANIFEST_URL vaut off. Pour suivre une liste, renseignez BRAGNAN_UPDATE_MANIFEST_URL et BRAGNAN_UPDATE_PUBLIC_KEY.",
     "available": "Bragnan {version} est disponible.",
     "upToDate": "Vous êtes à jour.",
     "never": "Pas encore vérifié.",
@@ -2869,13 +2879,66 @@
     "noNotes": "Pas de notes pour cette version.",
     "breaking": "Cette version contient des changements à examiner avant de mettre à jour. Lisez d'abord les notes complètes.",
     "howTitle": "Comment mettre à jour",
-    "howIntro": "Bragnan ne se met jamais à jour tout seul. Avec le déploiement Docker Compose :",
-    "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n'a pas fait ses preuves :",
+    "howIntro": "Cette installation n’a ni manager ni connexion à une plateforme : la mise à jour se fait sur le serveur.",
+    "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n’a pas fait ses preuves.",
     "stepVersion": "Dans votre .env, indiquez la nouvelle version ({version}) :",
     "stepPull": "Téléchargez les images et redémarrez :",
     "stepCheck": "Ouvrez Santé et vérifiez que tout est OK.",
     "rollbackSafe": "Revenir en arrière est sans risque : remettez BRAGNAN_VERSION={version} et redémarrez.",
-    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}."
+    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}.",
+    "checkNowOff": "Activez d’abord la vérification.",
+    "checksLabel": "Rechercher les nouvelles versions",
+    "checksHelp": "Toutes les six heures, Bragnan lit la liste signée des versions. Rien n’est installé sans vous.",
+    "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Ce que chacune change est ci-dessous.",
+    "noBundle": "Cette version ne liste pas ses fichiers de déploiement : mettez-la à jour à la main.",
+    "managerSilent": "Le manager ne répond pas. Vérifiez que son conteneur tourne.",
+    "managerBusy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
+    "updateTitle": "Mettre à jour vers {version}",
+    "managerIntro": "Le manager sauvegarde, met à jour, vérifie que la nouvelle version répond, et revient en arrière sinon.",
+    "updateNow": "Mettre à jour",
+    "managerSteps": "Bragnan {version} est vérifié avec la liste signée des versions, puis une sauvegarde est faite, la nouvelle version est téléchargée et démarrée.",
+    "stepInstaller": "Installé avec install.sh : lancez, dans son dossier,",
+    "otherwise": "Sinon, avec Docker Compose :",
+    "platform": {
+      "names": {
+        "coolify": "Coolify",
+        "dokploy": "Dokploy",
+        "openship": "OpenShip"
+      },
+      "title": "Bragnan sur {platform}",
+      "connected": "Connecté à {name} sur {address}.",
+      "notConnected": "Bragnan tourne sur {platform}. Connectez-le pour mettre à jour d’ici.",
+      "test": "Tester",
+      "testOk": "La plateforme répond et accepte le jeton.",
+      "testFailed": "Le test n’a pas marché : la raison est sur la page.",
+      "disconnect": "Déconnecter",
+      "change": "Modifier",
+      "connect": "Connecter",
+      "connectTitle": "Connecter à {platform}",
+      "how": {
+        "coolify": "Dans Coolify, activez l’accès API (Settings, Advanced), puis créez un jeton avec read, write et deploy, limité au service Bragnan si votre version le permet (Keys & Tokens). Évitez root et read:sensitive.",
+        "dokploy": "Dans Dokploy (0.29 ou plus récent), invitez un membre qui n’a accès qu’au projet et au service de Bragnan et à API/CLI, puis créez une clé d’API dans le profil de ce membre.",
+        "openship": "Dans OpenShip, créez un jeton d’accès limité au projet Bragnan, avec read et write (Settings, Access tokens)."
+      },
+      "address": "Adresse du tableau de bord",
+      "addressHelp": "N’importe quelle page : seule l’adresse du site est gardée.",
+      "token": "Jeton",
+      "tokenHelp": "Gardé chiffré. Il peut déployer sur la plateforme : seuls les administrateurs peuvent le définir.",
+      "tokenKept": "Laissez vide pour garder le jeton enregistré (…{hint}).",
+      "resource": "Identifiant de ce déploiement sur la plateforme",
+      "resourceHelp": "Seulement si Bragnan ne le trouve pas seul : il est dans l’adresse de la page du déploiement.",
+      "password": "Votre mot de passe",
+      "passwordHelp": "Le jeton agit sur la plateforme : votre mot de passe est donc redemandé.",
+      "testAndSave": "Tester et connecter",
+      "saved": "Bragnan est connecté à la plateforme.",
+      "intro": "{platform} déploie la nouvelle version : il récupère les images et redémarre Bragnan.",
+      "connectFirst": "Connectez d’abord Bragnan à la plateforme, ci-dessus.",
+      "running": "La plateforme déploie {version}…",
+      "succeeded": "Bragnan {version} tourne.",
+      "failed": "Le dernier changement n’a pas marché.",
+      "confirm": "{platform} va déployer Bragnan {version}. Bragnan s’arrête une ou deux minutes pendant ce temps.",
+      "backupFirst": "Sauvegardez d’abord avec les sauvegardes de la plateforme : la base de données change avec la nouvelle version."
+    }
   },
   "apps": {
     "installed": {
@@ -4011,5 +4074,104 @@
     "usernameHint": "En général l'adresse e-mail. Vide si le serveur ne demande pas de connexion.",
     "keepPassword": "Laissez vide pour garder l'actuel.",
     "save": "Vérifier et enregistrer"
+  },
+  "server": {
+    "manager": {
+      "none": "Cette installation n’a pas de manager : ces éléments s’ajoutent par une commande sur le serveur.",
+      "silent": "Le manager ne répond pas. Vérifiez que son conteneur tourne : ./install.sh status",
+      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée."
+    },
+    "parts": {
+      "title": "Éléments optionnels",
+      "onPlatform": "{platform} fait tourner ces services. En activer ou en désactiver un redéploie Bragnan là-bas.",
+      "machine": "Ce serveur a {memory} de mémoire, dont {free} libres en ce moment, et {disk} libres sur son disque.",
+      "needs": "Utilise jusqu’à {need} de mémoire.",
+      "memory": "Il utilise jusqu’à {need} de mémoire ; {free} sont libres en ce moment.",
+      "short": "C’est plus que ce qui est libre : le serveur peut ralentir, ou arrêter d’autres services.",
+      "running": "En marche",
+      "stopped": "Arrêté",
+      "install": "Installer",
+      "remove": "Retirer",
+      "antivirus": {
+        "name": "Antivirus (ClamAV)",
+        "what": "Analyse chaque fichier ajouté à la recherche de logiciels malveillants connus.",
+        "removing": "Les nouveaux fichiers seront marqués comme non analysés. Ceux déjà analysés gardent leur résultat."
+      },
+      "voice": {
+        "name": "Service vocal",
+        "what": "Reconnaissance vocale et voix sur ce serveur : l’audio ne le quitte jamais.",
+        "removing": "Chacun utilisera à la place la voix de son navigateur ou un fournisseur de modèles. Les modèles vocaux installés sont supprimés."
+      },
+      "sandbox": {
+        "name": "Bac à sable de code",
+        "what": "Permet à l’assistant d’exécuter du code et un navigateur, isolés du reste du serveur par gVisor.",
+        "removing": "L’assistant n’exécutera plus de code et n’utilisera plus de navigateur.",
+        "noGvisor": "gVisor n’est pas sur ce serveur. Installez-le une fois avec : ./install.sh install --sandbox"
+      },
+      "blocked": {
+        "old_template": "Bragnan a été déployé avec un ancien modèle : remplacez-le une fois pour changer les services ici.",
+        "custom_profiles": "Ce déploiement a des services que vous avez ajoutés. Changez COMPOSE_PROFILES sur la plateforme.",
+        "not_supported": "Cette plateforme ne peut pas activer ces services.",
+        "not_connected": "Connectez d’abord Bragnan à la plateforme, dans Administration, Mises à jour."
+      }
+    },
+    "backups": {
+      "title": "Sauvegardes",
+      "intro": "La base de données, les fichiers et, quand les sauvegardes sont chiffrées, la clé du coffre.",
+      "now": "Sauvegarder maintenant",
+      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
+      "last": "Dernière sauvegarde : {time}, {size}.",
+      "encrypted": "Chiffrée, avec la clé du coffre.",
+      "plain": "Non chiffrée : gardez vous-même une copie de la clé du coffre (secrets/master.key).",
+      "never": "Aucune sauvegarde n’a encore été faite.",
+      "byHostNone": "Votre hébergeur fait les sauvegardes : Bragnan ne les voit pas.",
+      "failed": "La dernière tentative a échoué, {time}.",
+      "byHand": "Sur le serveur :",
+      "nightly": "Sauvegarder chaque nuit",
+      "nightlyHelp": "À 3 h, heure du serveur. Chaque sauvegarde, nocturne ou non, garde les sept dernières (BACKUP_KEEP) et supprime les plus anciennes.",
+      "nightlyNeedsManager": "Nécessite le manager, absent de cette installation.",
+      "byHost": "Mon hébergeur sauvegarde ce serveur",
+      "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
+      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps."
+    },
+    "antivirus": {
+      "title": "Adresse de l’antivirus",
+      "intro": "Utilisez l’antivirus installé ci-dessus, ou un serveur ClamAV que vous avez déjà.",
+      "choose": "Utiliser un serveur ClamAV",
+      "turnOff": "Désactiver l’analyse",
+      "turnedOff": "Les nouveaux fichiers ne sont plus analysés.",
+      "usingChosen": "Les fichiers sont analysés par {address}, choisi ici.",
+      "usingEnv": "Les fichiers sont analysés par {address}, défini sur le serveur.",
+      "none": "Aucun antivirus : les nouveaux fichiers sont marqués comme non analysés.",
+      "address": "Adresse du serveur ClamAV",
+      "addressHelp": "hôte:port de son clamd, joignable depuis Bragnan. En général le port 3310.",
+      "testAndSave": "Tester et enregistrer",
+      "saved": "L’antivirus répond : les nouveaux fichiers sont analysés par lui."
+    },
+    "job": {
+      "update": "Mettre à jour vers {version}",
+      "backup": "Sauvegarder maintenant",
+      "install": "Installer : {part}",
+      "uninstall": "Retirer : {part}",
+      "signInAgain": "Déconnectez-vous puis reconnectez-vous d’abord : cela agit sur tout le serveur.",
+      "password": "Votre mot de passe",
+      "passwordWhy": "Cela agit sur tout le serveur.",
+      "start": "Lancer",
+      "done": "Terminé.",
+      "failed": "Cela n’a pas marché.",
+      "log": "Les derniers messages de l’installateur",
+      "restartNote": "Bragnan redémarre vers la fin : cette page peut ne plus répondre pendant une minute.",
+      "reload": "Recharger Bragnan",
+      "hide": "Masquer (cela continue)",
+      "close": "Fermer",
+      "steps": {
+        "preparing": "Préparation…",
+        "verifying": "Vérification de la version signée et de ses fichiers",
+        "backing_up": "Sauvegarde",
+        "downloading": "Téléchargement de la nouvelle version",
+        "starting": "Démarrage et vérification qu’elle répond",
+        "going_back": "Elle n’a pas démarré : retour à la version précédente"
+      }
+    }
   }
 }

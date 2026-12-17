@@ -68,6 +68,7 @@ citext
 cksum
 clamav
 clamd
+clamdcheck
 clientsecret
 codegen
 composertools
@@ -189,6 +190,7 @@ lastpass
 lavfi
 lettre
 libapp
+libexec
 libgomp
 libonnxruntime
 Libri
@@ -203,6 +205,7 @@ MAXTIME
 memsize
 messageformat
 Meteo
+MILTERD
 mmin
 MMYY
 modalhead

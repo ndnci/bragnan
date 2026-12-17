@@ -29,19 +29,37 @@ const statusIcon: Record<Status, { icon: Icon; color: string }> = {
 };
 
 /** Settings section that fixes a check, when the fix is in the app. */
-const actions: Partial<Record<string, { section: string; when: Status[] }>> = {
+const actions: Partial<Record<string, { section: string; when: Status[]; label?: string }>> = {
   own_sign_in: { section: "security", when: ["warning"] },
   models: { section: "models", when: ["warning"] },
   budgets: { section: "limits", when: ["warning"] },
   email: { section: "outgoing", when: ["off"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
   voice: { section: "voices", when: ["warning"] },
+  backups: { section: "server", when: ["warning"] },
+  malware_scan: { section: "server", when: ["warning", "off"] },
+  code_sandbox: { section: "server", when: ["off"] },
+};
+
+/** A second fix for another status of the same check. */
+const otherActions: Partial<Record<string, { section: string; when: Status[]; label?: string }>> = {
+  voice: { section: "server", when: ["off"], label: "actionOff" },
 };
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
 function variant(c: HealthCheck): string {
   const f = c.facts as Record<string, unknown>;
-  if (c.status === "unknown" && c.id !== "backups") return "unknown";
+  if (c.status === "unknown") return "unknown";
+  if (c.id === "backups")
+    return f.by_host
+      ? "byHost"
+      : f.never
+        ? "never"
+        : f.failed
+          ? "failed"
+          : c.status === "warning"
+            ? "old"
+            : "ok";
   if (c.id === "database" && c.status === "critical") return "pending" in f ? "pending" : "down";
   if (c.id === "worker" && c.status === "critical") return f.never ? "never" : "silent";
   if (c.id === "https" && c.status === "ok" && f.local && !f.https) return "local";
@@ -140,7 +158,7 @@ export default function HealthPanel() {
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("listLabel")}>
         {report.checks.map((c) => {
           const { icon: StatusIcon, color } = statusIcon[c.status];
-          const action = actions[c.id];
+          const action = [actions[c.id], otherActions[c.id]].find((a) => a?.when.includes(c.status));
           return (
             <li
               key={c.id}
@@ -159,10 +177,10 @@ export default function HealthPanel() {
                 <p className="m-0 text-sm text-muted">
                   {t.rich(`checks.${c.id}.${variant(c)}`, { ...rich, ...values(c) })}
                 </p>
-                {action?.when.includes(c.status) && (
+                {action && (
                   <div>
                     <Button size="compact-xs" variant="default" onClick={() => openSettings(action.section)}>
-                      {t(`checks.${c.id}.action`)}
+                      {t(`checks.${c.id}.${action.label ?? "action"}`)}
                     </Button>
                   </div>
                 )}

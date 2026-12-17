@@ -74,6 +74,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
     ("section.outgoing", "the email account this server sends from"),
+    ("section.server", "the server's optional parts, backups and antivirus"),
     ("section.updates", "new versions"),
 ];
 

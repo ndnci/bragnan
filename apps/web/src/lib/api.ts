@@ -2323,6 +2323,138 @@ export function useCheckUpdates() {
   });
 }
 
+export function useSetUpdateChecks() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (on: boolean) => unwrap(api.PUT("/api/v1/admin/updates/checks", { body: { on } })),
+    onSuccess: (now) => {
+      qc.setQueryData(["updates"], now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+      if (now.checks_on)
+        for (const ms of [3000, 8000, 20000])
+          setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
+    },
+  });
+}
+
+// ---- The server and its manager (ADR-0063)
+
+export type ServerInfo = Schemas["ServerInfo"];
+export type ServerJob = Schemas["ServerJob"];
+export type ServerAction = Schemas["ServerAction"];
+export type ServerComponent = Schemas["ServerComponent"];
+
+const serverKey = ["server"] as const;
+
+/** What the manager sees. While a job runs, read again every two seconds. */
+export function useServer() {
+  return useQuery({
+    queryKey: serverKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server")),
+    refetchInterval: (q) => (q.state.data?.status?.job?.state === "running" ? 2000 : false),
+  });
+}
+
+/** The last lines the installer printed for the current or last job. */
+export function useServerJobLog(enabled: boolean) {
+  return useQuery({
+    queryKey: [...serverKey, "log"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/jobs/log", { parseAs: "text" })),
+    enabled,
+    refetchInterval: enabled ? 2000 : false,
+  });
+}
+
+export function useStartServerJob() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { action: ServerAction; password?: string | null }) =>
+      unwrap(api.POST("/api/v1/admin/server/jobs", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: serverKey }),
+  });
+}
+
+export function useSetBackups() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { nightly: boolean; by_host: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/server/backups", { body })),
+    onSuccess: (now) => {
+      qc.setQueryData(serverKey, now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+    },
+  });
+}
+
+export function useSetAntivirus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (address: string | null) =>
+      unwrap(api.PUT("/api/v1/admin/server/antivirus", { body: { address } })),
+    onSuccess: (now) => {
+      qc.setQueryData(serverKey, now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+    },
+  });
+}
+
+// ---- The self-hosting platform (ADR-0064)
+
+export type PlatformSettings = Schemas["PlatformSettings"];
+
+const platformKey = ["platform"] as const;
+
+/** The platform Bragnan runs on, if any. While a change runs, read again every five seconds. */
+export function usePlatform() {
+  return useQuery({
+    queryKey: platformKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/platform")),
+    refetchInterval: (q) => (q.state.data?.change?.state === "running" ? 5000 : false),
+  });
+}
+
+export function useConnectPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["ConnectPlatformRequest"]) =>
+      unwrap(api.PUT("/api/v1/admin/platform", { body })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useDisconnectPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/platform")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: platformKey }),
+  });
+}
+
+export function useTestPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/platform/test")),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useUpdateThroughPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (version: string) => unwrap(api.POST("/api/v1/admin/platform/update", { body: { version } })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useSetPlatformServices() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["PlatformServices"]) =>
+      unwrap(api.PUT("/api/v1/admin/platform/services", { body })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
 // ---- Apps (PL-001..PL-005, W-013)
 
 export type AppsList = Schemas["AppsDto"];

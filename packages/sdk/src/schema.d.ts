@@ -253,6 +253,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/outgoing-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOutgoingEmail"];
+        /**
+         * Saves the account once its server answered and took the sign-in. A connection failure is
+         *     answered with field `server` and its code (`auth_failed`, `unreachable`, `tls`…).
+         */
+        put: operations["putOutgoingEmail"];
+        post?: never;
+        /** Forgets the account: the instance sends no email any more. */
+        delete: operations["deleteOutgoingEmail"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/outgoing-email/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a message to the administrator's own address, and says whether the server took it. */
+        post: operations["testOutgoingEmail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/platform": {
         parameters: {
             query?: never;
@@ -364,6 +402,86 @@ export interface paths {
         };
         get?: never;
         put: operations["setSandboxSites"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/server": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/server/antivirus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAntivirus"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/server/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setBackupSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/server/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startServerJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/server/jobs/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerJobLog"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -513,6 +631,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["checkUpdates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/updates/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setUpdateChecks"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3303,7 +3437,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sends a high-priority test notification to oneself, through every channel that is on. */
+        /**
+         * Sends a test notification to oneself, through every channel that can reach the caller; refused
+         *     when none can (field `channels`, code `no_channel`). The worker delivers it right away:
+         *     `getNotificationDeliveries` tells what happened.
+         */
         post: operations["sendTestNotification"];
         delete?: never;
         options?: never;
@@ -3322,6 +3460,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteNotification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What became of one of the caller's notifications on each channel and device. */
+        get: operations["getNotificationDeliveries"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5383,6 +5538,17 @@ export interface components {
             /** Format: uuid */
             skill_id?: string | null;
         };
+        AntivirusChoice: {
+            /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
+            address?: string | null;
+        };
+        /** @description The antivirus that checks uploaded files. */
+        AntivirusInfo: {
+            /** @description `host:port` of the ClamAV daemon in use, if any. */
+            address?: string | null;
+            /** @description The address was chosen here (else it is the environment's, or none). */
+            chosen: boolean;
+        };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
             /** Format: date-time */
@@ -5820,6 +5986,30 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        BackupSettings: {
+            by_host: boolean;
+            nightly: boolean;
+        };
+        /** @description The last backups, as the backup scripts recorded them. */
+        BackupsInfo: {
+            /** @description The host makes the backups with its own tools. */
+            by_host: boolean;
+            /**
+             * Format: date-time
+             * @description The last attempt failed, after the last good one.
+             */
+            failed_at?: string | null;
+            /** Format: date-time */
+            last_at?: string | null;
+            /**
+             * Format: int64
+             * @description Size of the last good backup, in bytes.
+             */
+            last_bytes?: number | null;
+            last_encrypted?: boolean | null;
+            /** @description Back up every night (needs the manager). */
+            nightly: boolean;
+        };
         Benchmark: {
             /**
              * Format: double
@@ -6027,7 +6217,7 @@ export interface components {
         ChannelAvailability: {
             /** @description The instance has a Telegram bot or a WhatsApp number (the person may not have linked one). */
             chat: boolean;
-            /** @description The instance can send email (SMTP is configured). */
+            /** @description The instance can send email (an administrator set its outgoing email). */
             email: boolean;
             /** @description Paired phones can get content-free pushes through Expo (`BRAGNAN_MOBILE_PUSH=expo`). */
             mobile_push: boolean;
@@ -6352,6 +6542,27 @@ export interface components {
         DeletedRecordings: {
             /** Format: int64 */
             deleted: number;
+        };
+        /** @description What happened on one device, chat or mailbox. */
+        DeliveryOutcome: {
+            /** @description The service took the message: the push service, the mail server or the chat app. */
+            delivered: boolean;
+            /**
+             * Format: uuid
+             * @description The device or chat, for a channel that has several.
+             */
+            id?: string | null;
+            /** @description Its name, e.g. "Firefox · Linux" or "Telegram". */
+            name?: string | null;
+            /** @description Why not, as a stable code (`expired`, `unauthorized`, `unreachable`, `auth_failed`…). */
+            reason?: string | null;
+            /** @description The device was forgotten: notifications have to be turned on there again. */
+            removed?: boolean;
+            /**
+             * Format: int32
+             * @description The HTTP status a push service refused with.
+             */
+            status?: number | null;
         };
         DependencyRequest: {
             /**
@@ -7581,12 +7792,32 @@ export interface components {
             subject: Record<string, never>;
             title: string;
         };
+        /** @description One channel of a notification. */
+        NotificationDelivery: {
+            /** @description `push`, `email` or `chat`. */
+            channel: string;
+            outcomes: components["schemas"]["DeliveryOutcome"][];
+            /** @description Why it failed or was skipped, when that is about the whole channel. */
+            reason?: string | null;
+            /** @description `pending`, `digest`, `sent`, `failed` or `skipped`. */
+            status: string;
+        };
         /** @description Overrides for one kind; a missing value means "on". */
         NotificationKindChannels: {
             chat?: boolean | null;
             email?: boolean | null;
             push?: boolean | null;
         };
+        NotificationReach: {
+            chat: components["schemas"]["NotificationReadiness"];
+            email: components["schemas"]["NotificationReadiness"];
+            push: components["schemas"]["NotificationReadiness"];
+        };
+        /**
+         * @description Whether a channel can reach the person, or what is missing.
+         * @enum {string}
+         */
+        NotificationReadiness: "ready" | "off" | "no_device" | "no_chat" | "not_configured";
         NotificationSettings: {
             /** @description Linked chats (Telegram, WhatsApp), when the person has any. */
             chat_enabled?: boolean;
@@ -7614,8 +7845,12 @@ export interface components {
         };
         NotificationSettingsView: {
             available: components["schemas"]["ChannelAvailability"];
+            /** @description Where their email goes: the address they sign in with. */
+            email_address: string;
             /** @description The instance's VAPID public key (base64url), for `PushManager.subscribe`. */
             push_public_key: string;
+            /** @description What can reach the person right now with the saved settings, and what is missing. */
+            reach: components["schemas"]["NotificationReach"];
             settings: components["schemas"]["NotificationSettings"];
         };
         /** @description A connection as shown to its owner: never its tokens. */
@@ -7680,6 +7915,52 @@ export interface components {
              *     the setup page offers the button instead of asking for a setup link.
              */
             owner_sign_in: boolean;
+        };
+        OutgoingEmail: {
+            account?: components["schemas"]["OutgoingEmailAccount"] | null;
+            /** @description Where the test goes: the administrator's own address. */
+            test_address: string;
+        };
+        /** @description The account in use, without its password. */
+        OutgoingEmailAccount: {
+            from_address: string;
+            from_name?: string | null;
+            host: string;
+            /** Format: int32 */
+            port: number;
+            /** @description `tls`, `starttls` or `none`. */
+            security: string;
+            /** @description `environment`: set by whoever runs the server, read-only here. */
+            source: components["schemas"]["OutgoingEmailSource"];
+            /** Format: date-time */
+            updated_at?: string | null;
+            /** @description `None`: the server asks for no sign-in. */
+            username?: string | null;
+        };
+        OutgoingEmailInput: {
+            from_address: string;
+            from_name?: string | null;
+            host: string;
+            /** @description `None` keeps the current one, for the same server and user name only. */
+            password?: string | null;
+            /** Format: int32 */
+            port: number;
+            /** @description `tls`, `starttls`, or `none` for a server of the local network the operator allowed. */
+            security: string;
+            /** @description Empty: the server asks for no sign-in. */
+            username?: string | null;
+        };
+        /**
+         * @description Where the account in use comes from.
+         * @enum {string}
+         */
+        OutgoingEmailSource: "environment" | "app";
+        OutgoingEmailTest: {
+            address: string;
+            /** @description Why not (`auth_failed`, `unreachable`, `tls`, `rejected`, `not_allowed`…). */
+            reason?: string | null;
+            /** @description The mail server took the message for this address. */
+            sent: boolean;
         };
         PairedDevice: {
             /** Format: date-time */
@@ -8027,6 +8308,11 @@ export interface components {
         PushDevice: {
             /** Format: date-time */
             created_at: string;
+            /**
+             * @description The first 32 hexadecimal digits of the SHA-256 of a browser's endpoint, so that a browser
+             *     recognizes itself; none for a phone.
+             */
+            fingerprint?: string | null;
             /** Format: uuid */
             id: string;
             label?: string | null;
@@ -8279,6 +8565,7 @@ export interface components {
         };
         Release: {
             breaking: boolean;
+            bundle?: components["schemas"]["ReleaseBundle"] | null;
             channel: string;
             /** Format: date */
             date: string;
@@ -8297,6 +8584,10 @@ export interface components {
             rollback: string;
             url?: string | null;
             version: string;
+        };
+        ReleaseBundle: {
+            sha256: string;
+            url: string;
         };
         Remembered: {
             item: components["schemas"]["MemoryItem"];
@@ -8545,6 +8836,92 @@ export interface components {
         };
         /** @enum {string} */
         SecretKind: "api_key" | "login" | "note";
+        /** @description Everything the manager can do. */
+        ServerAction: {
+            /** @enum {string} */
+            kind: "update";
+            version: string;
+        } | {
+            /** @enum {string} */
+            kind: "backup";
+        } | {
+            component: components["schemas"]["ServerComponent"];
+            /** @enum {string} */
+            kind: "install";
+        } | {
+            component: components["schemas"]["ServerComponent"];
+            /** @enum {string} */
+            kind: "uninstall";
+        };
+        /**
+         * @description Optional parts of an install, turned on and off with a click.
+         * @enum {string}
+         */
+        ServerComponent: "antivirus" | "voice" | "sandbox";
+        /** @description Where an optional part stands. */
+        ServerComponentStatus: {
+            component: components["schemas"]["ServerComponent"];
+            installed: boolean;
+            /** @description Its container runs (and is healthy, when it says so). */
+            running: boolean;
+        };
+        ServerInfo: {
+            antivirus: components["schemas"]["AntivirusInfo"];
+            backups: components["schemas"]["BackupsInfo"];
+            has_password: boolean;
+            /** @description The installer set up the manager, so the buttons below can work. */
+            manager: boolean;
+            /**
+             * @description Actions need the password typed again (the sign-in is not recent). Accounts without a
+             *     password sign in again instead.
+             */
+            needs_password: boolean;
+            status?: components["schemas"]["ServerStatus"] | null;
+        };
+        /** @description One job, as kept in the install's `manager` folder. */
+        ServerJob: {
+            action: components["schemas"]["ServerAction"];
+            /** @description Why it failed, in one line (what the installer said last). */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            started_at: string;
+            state: components["schemas"]["ServerJobState"];
+            step: components["schemas"]["ServerJobStep"];
+        };
+        ServerJobRequest: {
+            action: components["schemas"]["ServerAction"];
+            /** @description The administrator's password, when their sign-in is not recent (`needs_password`). */
+            password?: string | null;
+        };
+        /** @enum {string} */
+        ServerJobState: "running" | "done" | "failed";
+        /**
+         * @description What a job is doing, or was doing when it stopped.
+         * @enum {string}
+         */
+        ServerJobStep: "preparing" | "verifying" | "backing_up" | "downloading" | "starting" | "going_back";
+        /** @description What the manager sees of the machine and the install. */
+        ServerStatus: {
+            /** @description Backups are encrypted, with the vault key inside. */
+            backups_encrypted: boolean;
+            components: components["schemas"]["ServerComponentStatus"][];
+            /** Format: int64 */
+            disk_free_bytes: number;
+            /** @description gVisor is on the machine, so the code sandbox can be installed. */
+            gvisor: boolean;
+            job?: components["schemas"]["ServerJob"] | null;
+            /** Format: int64 */
+            memory_available_bytes: number;
+            /**
+             * Format: int64
+             * @description Memory of the machine, and what is free on the disk of the install, in bytes.
+             */
+            memory_bytes: number;
+        };
         SessionDto: {
             /** Format: date-time */
             created_at: string;
@@ -8984,11 +9361,10 @@ export interface components {
             bot?: string | null;
         };
         TestSent: {
-            /**
-             * Format: uuid
-             * @description `None` when a test was already sent this minute.
-             */
-            id?: string | null;
+            /** @description The channels it goes through, waiting for the worker. */
+            deliveries: components["schemas"]["NotificationDelivery"][];
+            /** Format: uuid */
+            id: string;
         };
         ToolDto: {
             /** @description False for critical tools: they ask every time. */
@@ -9042,6 +9418,9 @@ export interface components {
             enabled_at?: string | null;
             /** Format: int64 */
             recovery_codes_left: number;
+        };
+        UpdateChecks: {
+            on: boolean;
         };
         UpdateContextRequest: {
             archived?: boolean | null;
@@ -9118,11 +9497,15 @@ export interface components {
             channel?: string | null;
             /** Format: date-time */
             checked_at?: string | null;
+            /** @description The administrators' switch: checks run every six hours while it is on. */
+            checks_on: boolean;
             current_version: string;
-            /** @description Whether update checks are set up (`BRAGNAN_UPDATE_MANIFEST_URL`). */
+            /** @description Whether this build knows where to check (a release list and its key, built in or set). */
             enabled: boolean;
             /** @description Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`. */
             error?: string | null;
+            /** @description The manager can install an update here (an install made by install.sh). */
+            manager: boolean;
             /** @description Releases newer than this one, newest first, from the last verified manifest. */
             releases: components["schemas"]["Release"][];
         };
@@ -10083,6 +10466,142 @@ export interface operations {
             };
         };
     };
+    getOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutgoingEmailInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmail"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testOutgoingEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutgoingEmailTest"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getPlatform: {
         parameters: {
             query?: never;
@@ -10459,6 +10978,209 @@ export interface operations {
             };
         };
     };
+    getServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerInfo"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAntivirus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AntivirusChoice"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerInfo"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setBackupSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BackupSettings"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerInfo"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startServerJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServerJobRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerJob"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getServerJobLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listStorageBackends: {
         parameters: {
             query?: never;
@@ -10784,6 +11506,37 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setUpdateChecks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateChecks"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpdatesDto"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17538,6 +18291,14 @@ export interface operations {
                     "application/json": components["schemas"]["TestSent"];
                 };
             };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     deleteNotification: {
@@ -17556,6 +18317,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNotificationDeliveries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationDelivery"][];
+                };
             };
             404: {
                 headers: {

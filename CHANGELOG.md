@@ -40,6 +40,22 @@ its Conventional Commits.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 
+### Server and updates
+- **Update from the app.** Installs made with `install.sh` get a manager, a small service that
+  updates, backs up and adds or removes the antivirus, the voice service and the code sandbox when
+  an administrator clicks. It checks every version against the signed release list itself, backs up
+  first, and goes back to the previous version when the new one does not start (ADR-0063).
+  `--no-manager` leaves it out.
+- **Update checks are on by default** in published images, which know the project's signed release
+  list. Administrators can switch them off in **Administration → Updates**, which shows what each
+  newer version changes.
+- **Administration → Server**: the optional parts, the last backup with **Back up now** and a nightly
+  backup, and the address of a ClamAV server you already run, tested before it is kept.
+- Health says how old the last backup is, and each item that needs a fix has a button to the page
+  that fixes it. `make backup` and the all-in-one image record their backups too.
+- Releases publish `releases.json`, signed, with the notes of every version and the digests of its
+  images.
+
 ### Coolify, Dokploy and OpenShip
 - The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an
   update is a changed variable and a deployment. **If you deployed with an older template, replace
