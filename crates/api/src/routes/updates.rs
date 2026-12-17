@@ -1,5 +1,5 @@
 //! Updates (H-003): what the last check of the signed release manifest found, and "check now".
-//! Administrators only. Nothing is installed from here.
+//! Administrators only. Nothing is installed from here; on a self-hosting platform, see `platform`.
 
 use std::collections::BTreeMap;
 
@@ -61,28 +61,35 @@ fn admin_only(ctx: &bragnan_identity::session::AuthContext) -> Result<(), Error>
     }
 }
 
+/// The releases offered now, from the last verified manifest.
+pub(crate) async fn offered(state: &AppState) -> Result<Vec<ReleaseDto>, Error> {
+    // Releases found before checks were turned off are not offered any more.
+    if state.cfg.updates.is_none() {
+        return Ok(Vec::new());
+    }
+    let releases: Value = sqlx::query_scalar("SELECT releases FROM update_status")
+        .fetch_one(state.db.system())
+        .await
+        .map_err(db_err)?;
+    Ok(serde_json::from_value(releases).unwrap_or_default())
+}
+
 #[utoipa::path(get, operation_id = "getUpdates", path = "/api/v1/admin/updates", tag = "health",
     responses((status = 200, body = UpdatesDto), (status = 403, body = Problem)))]
 pub async fn status(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<UpdatesDto>> {
     admin_only(&ctx)?;
-    let (checked_at, error, releases): (Option<OffsetDateTime>, Option<String>, Value) =
-        sqlx::query_as("SELECT checked_at, error, releases FROM update_status")
+    let (checked_at, error): (Option<OffsetDateTime>, Option<String>) =
+        sqlx::query_as("SELECT checked_at, error FROM update_status")
             .fetch_one(state.db.system())
             .await
             .map_err(db_err)?;
-    let enabled = state.cfg.updates.is_some();
     Ok(Json(UpdatesDto {
-        enabled,
+        enabled: state.cfg.updates.is_some(),
         current_version: env!("CARGO_PKG_VERSION"),
         channel: state.cfg.updates.as_ref().map(|u| u.channel.clone()),
         checked_at: checked_at.and_then(|t| t.format(&time::format_description::well_known::Rfc3339).ok()),
         error,
-        // Releases found before checks were turned off are not offered any more.
-        releases: if enabled {
-            serde_json::from_value(releases).unwrap_or_default()
-        } else {
-            Vec::new()
-        },
+        releases: offered(&state).await?,
     }))
 }
 

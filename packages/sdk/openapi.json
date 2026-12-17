@@ -730,6 +730,314 @@
         }
       }
     },
+    "/api/v1/admin/platform": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getPlatform",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "description": "Tests the address and the token, then saves them. Nothing is saved when the test fails.",
+        "operationId": "connectPlatform",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectPlatformRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "health"
+        ],
+        "description": "Forgets the address and the token. Delete the token on the platform too.",
+        "operationId": "disconnectPlatform",
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/change": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "description": "Asks the platform where the last change stands. It has succeeded once this server is the new one.",
+        "operationId": "getPlatformChange",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlatformChange"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/services": {
+      "put": {
+        "tags": [
+          "health"
+        ],
+        "description": "Chooses the optional services on the platform and deploys. Follow it with getPlatformChange. Nothing happens when they are the ones that run.",
+        "operationId": "setPlatformServices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformServices"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/test": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "description": "Tests the saved connection; the outcome is in `connection.last_test_error`.",
+        "operationId": "testPlatform",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/platform/update": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "description": "Sets the version on the platform and deploys it. Follow it with getPlatformChange: Bragnan restarts on the way, so requests fail for a moment.",
+        "operationId": "updateWithPlatform",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/sandbox": {
       "get": {
         "tags": [
@@ -19490,6 +19798,37 @@
           }
         }
       },
+      "ConnectPlatformRequest": {
+        "type": "object",
+        "required": [
+          "address",
+          "password"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The address of the platform's dashboard. Any page of it works: only the scheme, the host\nand the port are kept."
+          },
+          "password": {
+            "type": "string",
+            "description": "The account password: the token acts on the platform."
+          },
+          "resource_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "This deployment's id on the platform, when Bragnan cannot find it by itself."
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "May be left out to keep the saved token, when the address stays the same."
+          }
+        }
+      },
       "ConnectVaultSource": {
         "allOf": [
           {
@@ -24712,6 +25051,205 @@
           "claude_code",
           "chatgpt"
         ]
+      },
+      "PlatformChange": {
+        "type": "object",
+        "description": "The last change Bragnan asked the platform for.",
+        "required": [
+          "kind",
+          "target",
+          "state",
+          "requested_at"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, or why its state cannot be read now: a code of the platform connection, or\n`deployment_failed` (the platform's own log says why), `not_applied` (the platform\nfinished, but this server did not change), `timed_out`."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PlatformChangeKind"
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/PlatformChangeState"
+          },
+          "target": {
+            "type": "string",
+            "description": "The version, or the optional services with commas between them (empty: none)."
+          }
+        }
+      },
+      "PlatformChangeKind": {
+        "type": "string",
+        "enum": [
+          "update",
+          "services"
+        ]
+      },
+      "PlatformChangeState": {
+        "type": "string",
+        "enum": [
+          "running",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "PlatformConnection": {
+        "type": "object",
+        "description": "The connection as administrators see it: never its token.",
+        "required": [
+          "address",
+          "resource_id",
+          "resource_name"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "last_test_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_test_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last test failed; absent when it went well."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "This deployment on the platform, and the name it has there."
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "token_hint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The token's last characters."
+          }
+        }
+      },
+      "PlatformServices": {
+        "type": "object",
+        "description": "Which optional services run, or should run.",
+        "required": [
+          "antivirus",
+          "voice"
+        ],
+        "properties": {
+          "antivirus": {
+            "type": "boolean",
+            "description": "ClamAV, which checks every file added."
+          },
+          "voice": {
+            "type": "boolean",
+            "description": "Speech on this server."
+          }
+        }
+      },
+      "PlatformSettings": {
+        "type": "object",
+        "description": "The platform this instance runs on, what Bragnan can do through it, and the connection.",
+        "required": [
+          "current_version",
+          "services",
+          "stops_services"
+        ],
+        "properties": {
+          "change": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformChange",
+                "description": "The last change asked for through the platform."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "connection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformConnection",
+                "description": "Absent until an administrator connects the platform."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_version": {
+            "type": "string"
+          },
+          "known_resource_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "This deployment's id when the platform gave it: no need to ask for it."
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing\nelse here applies."
+          },
+          "services": {
+            "$ref": "#/components/schemas/PlatformServices",
+            "description": "The optional services that are on now."
+          },
+          "services_blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why optional services cannot be changed here: `old_template`, `custom_profiles` (somebody\nadded profiles to `COMPOSE_PROFILES`) or `not_supported` (OpenShip). Absent when they can."
+          },
+          "stops_services": {
+            "type": "boolean",
+            "description": "Whether turning a service off also stops its container. Dokploy leaves it running, unused,\nuntil somebody stops the deployment there."
+          },
+          "update_blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the platform cannot update Bragnan for you: `old_template` (deployed with a template\nwithout `BRAGNAN_VERSION`, or with the all-in-one image). Absent when it can."
+          }
+        }
+      },
+      "PlatformUpdateRequest": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "One of the releases of `getUpdates`."
+          }
+        }
       },
       "PriceDto": {
         "type": "object",

@@ -35,6 +35,7 @@ bragnan-channels.workspace = true
 bragnan-mcp.workspace = true
 bragnan-oauth.workspace = true
 bragnan-sandbox.workspace = true
+bragnan-platforms.workspace = true
 bragnan-providers.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true
@@ -62,6 +63,7 @@ jsonschema.workspace = true
 bragnan-mcp = { workspace = true, features = ["testing"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
+bragnan-platforms = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
 reqwest.workspace = true
 wat.workspace = true

@@ -194,6 +194,16 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route(
+            "/admin/platform",
+            get(routes::platform::get_platform)
+                .put(routes::platform::connect)
+                .delete(routes::platform::disconnect),
+        )
+        .route("/admin/platform/test", post(routes::platform::test))
+        .route("/admin/platform/update", post(routes::platform::update))
+        .route("/admin/platform/services", put(routes::platform::set_services))
+        .route("/admin/platform/change", get(routes::platform::change))
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))
