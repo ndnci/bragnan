@@ -12,6 +12,7 @@ import {
   useDeletePrice,
   useMe,
   usePrices,
+  useProviderName,
   useProviders,
   useSetCurrency,
   useUpdateBudget,
@@ -407,6 +408,7 @@ function Prices() {
   const format = useFormatter();
   const prices = usePrices();
   const providers = useProviders();
+  const providerName = useProviderName();
   const budgets = useBudgets();
   const add = useAddPrice();
   const del = useDeletePrice();
@@ -423,7 +425,10 @@ function Prices() {
 
   if (!prices.data || !providers.data || !budgets.data) return <PanelSkeleton />;
   const cur = budgets.data.currency;
-  const label = (id: string) => providers.data.find((p) => p.id === id)?.label ?? "—";
+  const label = (id: string) => {
+    const p = providers.data.find((x) => x.id === id);
+    return p ? providerName(p) : "—";
+  };
   const inMicros = input === "" ? null : toMicros(input);
   const outMicros = output === "" ? null : toMicros(output);
   const valid = provider && model.trim() && inMicros != null && outMicros != null;
@@ -510,7 +515,7 @@ function Prices() {
             label={t("provider")}
             value={provider}
             onChange={setProvider}
-            data={providers.data.map((p) => ({ value: p.id, label: p.label }))}
+            data={providers.data.map((p) => ({ value: p.id, label: providerName(p) }))}
           />
           <TextInput
             size="xs"

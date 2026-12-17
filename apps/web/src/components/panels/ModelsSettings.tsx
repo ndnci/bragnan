@@ -16,6 +16,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { providerKind } from "@/lib/providers";
 import { ProfileSettings } from "./ProfileSettings";
 import { PanelSkeleton } from "./ui";
 
@@ -87,6 +88,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
   const isAdmin = me.data?.user.is_instance_admin ?? false;
   const [confirm, setConfirm] = useState(false);
   const [newKey, setNewKey] = useState("");
+  const kind = providerKind(p, entry && [entry]);
   const modelOptions = p.models.map((m) => ({
     value: m.id,
     label: m.display_name ? `${m.display_name} (${m.id})` : m.id,
@@ -102,9 +104,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
     <li className="rounded-2xl border border-line bg-surface-2/50 p-4" aria-label={p.label}>
       <div className="flex flex-wrap items-center gap-2">
         <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
-        {(entry?.label ?? p.kind) !== p.label && (
-          <span className="text-xs text-muted">{entry?.label ?? p.kind}</span>
-        )}
+        {kind && <span className="text-xs text-muted">{kind}</span>}
         {p.is_default && (
           <Badge variant="light" color="accent">
             {t("default")}

@@ -8,6 +8,7 @@ import {
   useInstallVoiceModel,
   useLocalVoice,
   useProviderCatalog,
+  useProviderName,
   useProviders,
   useRemoveVoiceModel,
   useSetVoiceSettings,
@@ -66,6 +67,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const save = useSetVoiceSettings();
   const providers = useProviders();
   const catalog = useProviderCatalog();
+  const providerName = useProviderName();
   const local = useLocalVoice(initial.local_available);
   const browserVoices = useBrowserVoices();
   const [mode, setMode] = useState<Mode>(initial.mode);
@@ -152,7 +154,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         <div className="flex flex-col gap-3">
           <Select
             label={t("provider")}
-            data={voiceProviders.map((p) => ({ value: p.id, label: p.label }))}
+            data={voiceProviders.map((p) => ({ value: p.id, label: providerName(p) }))}
             value={providerId}
             onChange={setProviderId}
             error={errs.provider_id}

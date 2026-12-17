@@ -3,7 +3,13 @@
 import { Badge, Button, Progress, SegmentedControl, Select, Switch, TextInput } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { useEmbeddingSettings, useMe, useProviders, useSetEmbeddingSettings } from "@/lib/api";
+import {
+  useEmbeddingSettings,
+  useMe,
+  useProviderName,
+  useProviders,
+  useSetEmbeddingSettings,
+} from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -16,6 +22,7 @@ export function EmbeddingsSettings() {
   const admin = !!me.data?.user.is_instance_admin;
   const settings = useEmbeddingSettings(admin);
   const providers = useProviders();
+  const providerName = useProviderName();
   const save = useSetEmbeddingSettings();
   const notify = useNotify();
   const errs = fieldErrors(save.error, useTranslations());
@@ -125,7 +132,7 @@ export function EmbeddingsSettings() {
               label={t("provider")}
               value={d.provider_id}
               onChange={(v) => setDraft({ ...d, provider_id: v })}
-              data={shared.map((p) => ({ value: p.id, label: p.label }))}
+              data={shared.map((p) => ({ value: p.id, label: providerName(p) }))}
               error={errs.provider_id}
             />
             <TextInput

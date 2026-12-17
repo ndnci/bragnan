@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import {
   useModelProfiles,
   useProviderCatalog,
+  useProviderName,
   useProviders,
   useSetModelProfile,
   useSetModelRoutes,
@@ -46,6 +47,7 @@ export function ProfileSettings() {
   const profiles = useModelProfiles();
   const providers = useProviders();
   const catalog = useProviderCatalog();
+  const providerName = useProviderName();
   const setProfile = useSetModelProfile();
   const setRoutes = useSetModelRoutes();
   const [editing, setEditing] = useState<string | null>(null);
@@ -152,7 +154,7 @@ export function ProfileSettings() {
                     aria-label={t("provider", { n: i + 1 })}
                     placeholder={t("chooseProvider")}
                     value={r.provider_id}
-                    data={usable.map((p) => ({ value: p.id, label: p.label }))}
+                    data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
                     onChange={(v) =>
                       setRows((all) => all.map((x, j) => (j === i ? { provider_id: v, model: "" } : x)))
                     }
@@ -222,7 +224,7 @@ export function ProfileSettings() {
                 aria-label={t("light.provider")}
                 placeholder={t("chooseProvider")}
                 value={light.provider_id}
-                data={usable.map((p) => ({ value: p.id, label: p.label }))}
+                data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
                 onChange={(v) => setLight({ provider_id: v, model: "" })}
               />
               <Autocomplete
