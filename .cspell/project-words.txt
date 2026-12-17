@@ -275,6 +275,7 @@ PYTHONSTARTUP
 quicktime
 QUJD
 Qulcy
+qwen
 readyz
 REALBASE
 REEXEC

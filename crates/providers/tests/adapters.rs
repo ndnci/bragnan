@@ -167,6 +167,7 @@ fn req(model: &str) -> ChatRequest {
         model: model.into(),
         system: Some("You are Nova.".into()),
         context: None,
+        reuse_history: false,
         messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
         temperature: None,

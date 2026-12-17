@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder};
+use crate::prompt::{in_tool_loop, lay_out};
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind,
     MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, Usage,
@@ -73,11 +74,14 @@ fn block(p: &Part) -> Value {
 }
 
 pub(crate) fn body(req: &ChatRequest) -> Value {
-    let messages: Vec<Value> = req
+    let layout = lay_out(req);
+    let cached = json!({ "type": "ephemeral" });
+    let mut messages: Vec<Value> = layout
         .messages
         .iter()
-        .filter(|m| !m.parts.is_empty())
-        .map(|m| {
+        .enumerate()
+        .filter(|(_, m)| !m.parts.is_empty())
+        .map(|(i, m)| {
             let role = match m.role {
                 Role::User => "user",
                 Role::Assistant => "assistant",
@@ -85,39 +89,35 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
             // Tool results must come first in a user turn.
             let mut parts: Vec<&Part> = m.parts.iter().collect();
             parts.sort_by_key(|p| !matches!(p, Part::ToolResult { .. }));
-            json!({ "role": role, "content": parts.into_iter().map(block).collect::<Vec<_>>() })
+            let mut content: Vec<Value> = parts.into_iter().map(block).collect();
+            if let Some(note) = layout.note_for(i) {
+                // The conversation's next message repeats everything up to here, not the note.
+                if req.reuse_history
+                    && let Some(last) = content.last_mut()
+                {
+                    last["cache_control"] = cached.clone();
+                }
+                content.push(json!({ "type": "text", "text": note }));
+            }
+            json!({ "role": role, "content": content })
         })
         .collect();
-    let mut messages = messages;
-    // Inside a tool loop (results already in the messages) the next call repeats this one's
-    // messages: cache up to the last of them. A first call does not pay for a cache write.
-    let in_loop = req
-        .messages
-        .iter()
-        .any(|m| m.parts.iter().any(|p| matches!(p, Part::ToolResult { .. })));
-    if in_loop
+    // Inside a tool loop the next call repeats this one's messages: cache up to the last of them.
+    if in_tool_loop(&layout.messages)
         && let Some(last) = messages
             .last_mut()
             .and_then(|m| m.get_mut("content"))
             .and_then(Value::as_array_mut)
             .and_then(|c| c.last_mut())
     {
-        last["cache_control"] = json!({ "type": "ephemeral" });
+        last["cache_control"] = cached.clone();
     }
     let mut b =
         json!({ "model": req.model, "messages": messages, "max_tokens": req.max_tokens, "stream": true });
-    // Prompt caching: tools and the stable system text form the cached prefix (one breakpoint at
-    // its end); the per-call context follows it uncached. Prefixes below the provider's minimum
-    // size are simply not cached.
-    let mut system = Vec::new();
-    if let Some(s) = &req.system {
-        system.push(json!({ "type": "text", "text": s, "cache_control": { "type": "ephemeral" } }));
-    }
-    if let Some(c) = &req.context {
-        system.push(json!({ "type": "text", "text": c }));
-    }
-    if !system.is_empty() {
-        b["system"] = Value::Array(system);
+    // Tools and the stable system text form the first cached prefix (one breakpoint at its end).
+    // Prefixes below the provider's minimum size are simply not cached.
+    if let Some(s) = &layout.system {
+        b["system"] = json!([{ "type": "text", "text": s, "cache_control": cached }]);
     }
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
@@ -388,6 +388,7 @@ mod tests {
             model: "claude-test".into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![
                 ChatMessage {
                     role: Role::Assistant,
@@ -440,23 +441,27 @@ mod tests {
     }
 
     #[test]
-    fn stable_system_text_is_cached_and_context_follows() {
+    fn stable_system_text_is_cached_and_the_note_is_not() {
         let req = ChatRequest {
             model: "claude-test".into(),
             system: Some("You are Vega.".into()),
             context: Some("Today is Monday.".into()),
+            reuse_history: false,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 50,
             temperature: None,
             tools: vec![],
         };
         let b = body(&req);
-        assert_eq!(b["system"][0]["text"], "You are Vega.");
+        let system = b["system"][0]["text"].as_str().unwrap();
+        assert!(system.starts_with("You are Vega.") && !system.contains("Monday"));
         assert_eq!(b["system"][0]["cache_control"]["type"], "ephemeral");
-        assert_eq!(b["system"][1]["text"], "Today is Monday.");
-        assert!(b["system"][1].get("cache_control").is_none());
-        // A first call writes no breakpoint on the messages.
-        assert!(b["messages"][0]["content"][0].get("cache_control").is_none());
+        assert_eq!(b["system"].as_array().unwrap().len(), 1);
+        // The first message of a conversation writes no breakpoint on the messages.
+        let content = b["messages"][0]["content"].as_array().unwrap();
+        assert_eq!(content[0]["text"], "hi");
+        assert!(content[1]["text"].as_str().unwrap().contains("Today is Monday."));
+        assert!(content.iter().all(|c| c.get("cache_control").is_none()));
     }
 
     #[test]

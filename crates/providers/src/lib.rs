@@ -17,6 +17,7 @@ pub mod fake;
 pub mod gemini;
 mod http;
 pub mod openai;
+mod prompt;
 mod sse;
 
 use std::pin::Pin;
@@ -108,9 +109,13 @@ pub struct ChatRequest {
     pub model: String,
     /// Instructions that stay the same across calls (a cacheable prefix, with the tools).
     pub system: Option<String>,
-    /// Instructions that change per call (date, retrieved memory...), placed after `system` so
-    /// they never break the provider's prompt cache.
+    /// What changes per call (date, retrieved memory...). Adapters put it after the conversation,
+    /// at the end of the latest request, so that it never breaks the provider's prompt cache
+    /// (see [`prompt`]).
     pub context: Option<String>,
+    /// The next message of this conversation will most likely repeat this prefix (same tools,
+    /// earlier turns): worth a cache write where writes are billed and must be asked for.
+    pub reuse_history: bool,
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
@@ -119,16 +124,6 @@ pub struct ChatRequest {
 }
 
 impl ChatRequest {
-    /// `system` then `context`, for providers that take a single system text.
-    pub fn system_text(&self) -> Option<String> {
-        match (&self.system, &self.context) {
-            (Some(s), Some(c)) => Some(format!("{s}\n\n{c}")),
-            (Some(s), None) => Some(s.clone()),
-            (None, Some(c)) => Some(c.clone()),
-            (None, None) => None,
-        }
-    }
-
     fn has_images(&self) -> bool {
         self.messages
             .iter()
@@ -659,6 +654,7 @@ mod tests {
             model: "deepseek-chat".into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![ChatMessage {
                 role: Role::User,
                 parts: vec![Part::Image {
@@ -698,6 +694,7 @@ mod tests {
             model: "deepseek-chat".into(),
             system: None,
             context: None,
+            reuse_history: false,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,
             temperature: None,

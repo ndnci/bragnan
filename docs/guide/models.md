@@ -54,6 +54,15 @@ priced with the price in force when it happened.
 A model without a price has an **unknown** cost, shown as such, never as zero. When a provider
 does not report token counts, Bragnan estimates them and marks the call as estimated.
 
+## Prompt caching
+
+Most of a request repeats from one call to the next: the instructions, the tools, the conversation
+so far. Bragnan sends what repeats first and what changes (the date, what it remembers for this
+request) last, so that providers can reuse it at a lower price. Most providers do this by
+themselves. Claude models, directly or through OpenRouter, need to be asked, and Bragnan does it
+for you. They bill the first write a little more than plain input: enter that price too if you
+want exact costs. Short conversations are under the size providers cache.
+
 ## Budgets
 
 A budget limits money, tokens or both, for the instance, a workspace, a person or Bragnan. It

@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
+use crate::prompt::{in_tool_loop, lay_out};
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, EmbedRequest, Embeddings, Endpoint,
     ErrorKind, MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role,
@@ -73,13 +74,72 @@ fn user_content(parts: &[&Part]) -> Value {
     )
 }
 
-pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
-    let mut messages = Vec::with_capacity(req.messages.len() + 1);
-    // The stable part comes first so the provider's automatic prefix cache can reuse it.
-    if let Some(s) = req.system_text() {
-        messages.push(json!({ "role": "system", "content": s }));
+/// Qwen models whose cache OpenRouter only uses when asked (its other models cache by themselves).
+const OPENROUTER_QWEN: [&str; 5] = [
+    "qwen3-max",
+    "qwen-plus",
+    "qwen3.6-plus",
+    "qwen3-coder-plus",
+    "qwen3-coder-flash",
+];
+
+/// Whether the model caches nothing without `cache_control` breakpoints. Only OpenRouter takes
+/// them on this API: openrouter.ai/docs/guides/best-practices/prompt-caching.
+fn needs_breakpoints(kind: ProviderKind, model: &str) -> bool {
+    if kind != ProviderKind::Openrouter {
+        return false;
     }
-    for m in &req.messages {
+    // `~` marks an alias ("~anthropic/claude-sonnet-latest"), `:` a variant (":nitro").
+    let model = model.trim_start_matches('~');
+    match model.split(':').next().unwrap_or(model).split_once('/') {
+        Some(("anthropic", _)) => true,
+        Some(("qwen", name)) => OPENROUTER_QWEN.contains(&name),
+        _ => false,
+    }
+}
+
+/// Puts a cache breakpoint at the end of a message's text.
+fn mark(message: &mut Value) {
+    let content = &mut message["content"];
+    if let Value::String(text) = content {
+        if text.is_empty() {
+            return; // an empty block cannot be cached
+        }
+        *content = json!([{ "type": "text", "text": text }]);
+    }
+    if let Some(last) = content
+        .as_array_mut()
+        .and_then(|parts| parts.iter_mut().rfind(|p| p["type"] == "text"))
+    {
+        last["cache_control"] = json!({ "type": "ephemeral" });
+    }
+}
+
+/// Adds the note at the end of a user message.
+fn append(message: &mut Value, note: &str) {
+    match &mut message["content"] {
+        Value::String(text) => {
+            text.push_str("\n\n");
+            text.push_str(note);
+        }
+        Value::Array(parts) => parts.push(json!({ "type": "text", "text": note })),
+        _ => {}
+    }
+}
+
+pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
+    let layout = lay_out(req);
+    // Most providers cache the prefixes that repeat by themselves.
+    let explicit = needs_breakpoints(kind, &req.model);
+    let mut messages = Vec::with_capacity(layout.messages.len() + 1);
+    if let Some(s) = &layout.system {
+        let mut msg = json!({ "role": "system", "content": s });
+        if explicit {
+            mark(&mut msg);
+        }
+        messages.push(msg);
+    }
+    for (i, m) in layout.messages.iter().enumerate() {
         match m.role {
             Role::User => {
                 // Tool results become `role: "tool"` messages, which must directly follow the
@@ -95,7 +155,15 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
                     .filter(|p| matches!(p, Part::Text { .. } | Part::Image { .. }))
                     .collect();
                 if !rest.is_empty() {
-                    messages.push(json!({ "role": "user", "content": user_content(&rest) }));
+                    let mut msg = json!({ "role": "user", "content": user_content(&rest) });
+                    if let Some(note) = layout.note_for(i) {
+                        // The conversation's next message repeats everything up to here.
+                        if explicit && req.reuse_history {
+                            mark(&mut msg);
+                        }
+                        append(&mut msg, note);
+                    }
+                    messages.push(msg);
                 }
             }
             Role::Assistant => {
@@ -127,6 +195,13 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
                 messages.push(msg);
             }
         }
+    }
+    // Inside a tool loop the next call repeats this one's messages: cache up to the last of them.
+    if explicit
+        && in_tool_loop(&layout.messages)
+        && let Some(last) = messages.last_mut()
+    {
+        mark(last);
     }
     let mut b = json!({
         "model": req.model,
@@ -252,8 +327,11 @@ impl Decoder for ChunkDecoder {
                     .pointer("/prompt_tokens_details/cached_tokens")
                     .and_then(Value::as_u64)
                     .unwrap_or(0),
-                // OpenAI-style APIs cache prefixes automatically and do not bill the writes apart.
-                cache_write_input_tokens: 0,
+                // Reported (and included in `prompt_tokens`) only where writes have a price.
+                cache_write_input_tokens: u
+                    .pointer("/prompt_tokens_details/cache_write_tokens")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0),
                 reasoning_tokens: u
                     .pointer("/completion_tokens_details/reasoning_tokens")
                     .and_then(Value::as_u64)
@@ -456,6 +534,24 @@ mod tests {
     }
 
     #[test]
+    fn reads_cache_writes_when_the_provider_reports_them() {
+        let e = feed(
+            &mut ChunkDecoder::default(),
+            r#"{"choices":[],"usage":{"prompt_tokens":10339,"completion_tokens":60,"prompt_tokens_details":{"cached_tokens":8000,"cache_write_tokens":2300}}}"#,
+        );
+        assert_eq!(
+            e,
+            vec![ChatEvent::Usage(Usage {
+                input_tokens: 10339,
+                output_tokens: 60,
+                cached_input_tokens: 8000,
+                cache_write_input_tokens: 2300,
+                reasoning_tokens: 0
+            })]
+        );
+    }
+
+    #[test]
     fn assembles_streamed_tool_calls() {
         let mut d = ChunkDecoder::default();
         feed(
@@ -506,6 +602,7 @@ mod tests {
             model: "gpt-test".into(),
             system: Some("sys".into()),
             context: None,
+            reuse_history: false,
             messages: vec![
                 ChatMessage {
                     role: Role::User,

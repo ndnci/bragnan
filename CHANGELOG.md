@@ -26,6 +26,9 @@ its Conventional Commits.
   once and that nobody edits or removes from the interface. People can still add their own
   (ADR-0050). The host can name a model for each profile and a light model
   (`BRAGNAN_MANAGED_PROVIDER_MODEL_*`), so that people choose nothing.
+- Cheaper calls: the date and retrieved memory now come after the conversation, so providers can
+  reuse it from their cache, and Claude models used through OpenRouter are cached at last, with
+  their cache writes counted (ADR-0012).
 
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you
