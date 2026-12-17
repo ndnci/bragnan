@@ -4,6 +4,7 @@ use anyhow::{Context, bail};
 use bragnan_core::config::{Config, Mode};
 use bragnan_db::Db;
 use bragnan_identity::bootstrap::{self, BootstrapInput, BootstrapState};
+use bragnan_memory::local_models::{self, Catalog, Store, valid_model_name};
 use clap::{Parser, Subcommand};
 use utoipa::OpenApi;
 
@@ -171,22 +172,25 @@ enum VaultAction {
 enum EmbeddingsAction {
     /// Show the embedding settings, the installed models and how much is indexed
     Status,
-    /// Install a local model from a directory holding its ONNX export (nothing is downloaded)
+    /// Install a model of the catalog (downloaded and checked, as the button of the app does), or
+    /// one from a directory holding its ONNX export (nothing is downloaded)
     Install {
         /// Directory with model.onnx, tokenizer.json, config.json, special_tokens_map.json and
-        /// tokenizer_config.json
+        /// tokenizer_config.json, instead of a download
         #[arg(long)]
-        from: std::path::PathBuf,
-        /// Name of the model on this instance
-        #[arg(long, default_value = "multilingual-e5-small")]
+        from: Option<std::path::PathBuf>,
+        /// The model of the catalog, or the name a model from a directory gets
+        #[arg(long, default_value = local_models::DEFAULT_MODEL)]
         name: String,
-        /// Version recorded with every vector (change it when the files change)
-        #[arg(long, default_value = "1")]
+        /// With --from: version recorded with every vector (change it when the files change)
+        #[arg(long, default_value = "1", requires = "from")]
         version: String,
         /// Also make it the instance's embedding model
         #[arg(long)]
         activate: bool,
     },
+    /// Remove an installed model (not the one in use)
+    Remove { name: String },
     /// Use an installed local model (vectors are rebuilt in the background; search switches when done)
     Use { name: String },
     /// Turn embeddings off (search uses words only)
@@ -238,40 +242,6 @@ enum EvalAction {
     },
 }
 
-/// Files of a local model, as produced by an ONNX export of a sentence-embedding model.
-const MODEL_FILES: [&str; 5] = [
-    "model.onnx",
-    "tokenizer.json",
-    "config.json",
-    "special_tokens_map.json",
-    "tokenizer_config.json",
-];
-
-fn valid_model_name(name: &str) -> bool {
-    !name.is_empty()
-        && name.len() <= 100
-        && !name.starts_with('.')
-        && name
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
-}
-
-fn sha256_file(path: &std::path::Path) -> anyhow::Result<String> {
-    use sha2::{Digest, Sha256};
-    use std::io::Read;
-    let mut f = std::fs::File::open(path)?;
-    let mut h = Sha256::new();
-    let mut buf = vec![0u8; 1 << 16];
-    loop {
-        let n = f.read(&mut buf)?;
-        if n == 0 {
-            break;
-        }
-        h.update(&buf[..n]);
-    }
-    Ok(h.finalize().iter().map(|b| format!("{b:02x}")).collect())
-}
-
 async fn queue_sweep(db: Db) -> anyhow::Result<()> {
     let job = bragnan_queue::NewJob::new("memory", "memory.sweep", serde_json::json!({}))
         .idempotency_key(format!("memory.sweep:cli:{}", bragnan_core::ids::new_id()))
@@ -295,9 +265,48 @@ async fn set_local_model(db: &Db, name: Option<&str>) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// The instance's local models (the same files and catalog as the app).
+fn model_store(cfg: &Config) -> Store {
+    Store::new(
+        cfg.storage_dir.join("models").join("embeddings"),
+        Catalog::builtin(),
+    )
+}
+
+/// Downloads a model of the catalog with a line of progress.
+async fn download_model(store: &Store, name: &str) -> anyhow::Result<()> {
+    let Some(m) = store.catalog().get(name) else {
+        let known: Vec<&str> = store.catalog().models.iter().map(|m| m.id.as_str()).collect();
+        bail!(
+            "{name} is not in the catalog ({}); use --from to install another model",
+            known.join(", ")
+        );
+    };
+    let mb = |b: u64| b / (1024 * 1024);
+    eprintln!(
+        "{} ({}, {} MB) from {}",
+        m.name,
+        m.license,
+        mb(m.size()),
+        m.source
+    );
+    let install = store.install(name, bragnan_net::Policy::PublicOnly);
+    tokio::pin!(install);
+    loop {
+        tokio::select! {
+            r = &mut install => {
+                r?;
+                return Ok(());
+            }
+            () = tokio::time::sleep(std::time::Duration::from_secs(5)) =>
+                eprintln!("{} of {} MB", mb(store.received(name)), mb(m.size())),
+        }
+    }
+}
+
 async fn embeddings(action: EmbeddingsAction) -> anyhow::Result<()> {
     let (cfg, db) = connect().await?;
-    let dir = cfg.storage_dir.join("models").join("embeddings");
+    let store = model_store(&cfg);
     match action {
         EmbeddingsAction::Status => {
             let (mode, model, active): (String, Option<String>, Option<String>) = bragnan_db::sqlx::query_as(
@@ -315,29 +324,30 @@ async fn embeddings(action: EmbeddingsAction) -> anyhow::Result<()> {
                 let (done, total) = bragnan_memory::embed::coverage(db.system(), a).await?;
                 println!("indexed: {done} of {total} texts");
             }
-            println!("installed in {}:", dir.display());
-            let mut found = false;
-            if let Ok(entries) = std::fs::read_dir(&dir) {
-                for e in entries.flatten() {
-                    let p = e.path();
-                    if p.join("model.onnx").is_file() {
-                        found = true;
-                        let version = std::fs::read_to_string(p.join("VERSION")).unwrap_or_default();
-                        println!(
-                            "  {} (version {})",
-                            e.file_name().to_string_lossy(),
-                            version.trim()
-                        );
-                    }
-                }
+            let installed = store.installed();
+            println!("installed in {}:", store.dir().display());
+            for i in &installed {
+                println!("  {} (version {})", i.name, i.version);
             }
-            if !found {
+            if installed.is_empty() {
                 println!("  none");
             }
-            if !cfg!(feature = "local-embeddings") {
+            println!("catalog:");
+            for m in &store.catalog().models {
                 println!(
-                    "note: this build was made without the local-embeddings feature; the worker must have it"
+                    "  {} ({}, {} MB, {})",
+                    m.id,
+                    m.tier,
+                    m.size() / (1024 * 1024),
+                    m.license
                 );
+            }
+            match local_models::engine() {
+                Ok(()) => {}
+                Err("build") => println!(
+                    "note: this build was made without the local-embeddings feature; the worker must have it"
+                ),
+                Err(_) => println!("note: ONNX Runtime does not load here (see ORT_DYLIB_PATH)"),
             }
         }
         EmbeddingsAction::Install {
@@ -352,38 +362,41 @@ async fn embeddings(action: EmbeddingsAction) -> anyhow::Result<()> {
             if version.trim().is_empty() || version.len() > 50 {
                 bail!("invalid version");
             }
-            for f in MODEL_FILES {
-                if !from.join(f).is_file() {
-                    bail!("{} is missing {f}", from.display());
+            match &from {
+                Some(from) => {
+                    for f in local_models::FILES {
+                        if !from.join(f).is_file() {
+                            bail!("{} is missing {f}", from.display());
+                        }
+                    }
+                    store.install_from(from, &name, version.trim()).await?;
                 }
+                None => download_model(&store, &name).await?,
             }
-            let target = dir.join(&name);
-            let staging = dir.join(format!(".{name}.installing"));
-            let _ = std::fs::remove_dir_all(&staging);
-            std::fs::create_dir_all(&staging).context("cannot create the model directory")?;
-            let mut manifest = String::new();
-            for f in MODEL_FILES {
-                std::fs::copy(from.join(f), staging.join(f)).with_context(|| format!("cannot copy {f}"))?;
-                manifest.push_str(&format!("{}  {f}\n", sha256_file(&staging.join(f))?));
-            }
-            std::fs::write(staging.join("VERSION"), format!("{}\n", version.trim()))?;
-            std::fs::write(staging.join("SHA256SUMS"), manifest)?;
-            // Replace atomically: the worker never sees a half-copied model.
-            let _ = std::fs::remove_dir_all(&target);
-            std::fs::rename(&staging, &target).context("cannot move the model into place")?;
             println!(
                 "installed {name} (version {}) in {}",
-                version.trim(),
-                target.display()
+                store.version(&name).unwrap_or_default(),
+                store.path(&name).display()
             );
+            bragnan_agent::embedding_models::installed(&db, &store, &name).await?;
             if activate {
                 set_local_model(&db, Some(&name)).await?;
                 queue_sweep(db).await?;
                 println!("now the instance's embedding model; vectors are being rebuilt in the background");
             }
         }
+        EmbeddingsAction::Remove { name } => {
+            bragnan_agent::embedding_models::remove(&db, &store, &name)
+                .await
+                .map_err(|e| match e.fields.first().map(|f| f.code.as_str()) {
+                    Some("model_in_use") => anyhow::anyhow!("{name} is in use: choose another model first"),
+                    Some("model_installing") => anyhow::anyhow!("{name} is being installed"),
+                    _ => anyhow::anyhow!("{name}: {}", e.message),
+                })?;
+            println!("removed {name}");
+        }
         EmbeddingsAction::Use { name } => {
-            if !valid_model_name(&name) || !dir.join(&name).join("model.onnx").is_file() {
+            if store.version(&name).is_none() {
                 bail!("{name} is not installed (see `bragnan embeddings status`)");
             }
             set_local_model(&db, Some(&name)).await?;
@@ -417,30 +430,28 @@ fn eval_embedder(cfg: &Config, spec: &str) -> anyhow::Result<(Option<BoxedEmbedd
             let Some(name) = other.strip_prefix("local:") else {
                 bail!("unknown embedder {other}: use none, local:NAME or test-hash");
             };
-            let dir = cfg.storage_dir.join("models").join("embeddings").join(name);
-            if !valid_model_name(name) || !dir.join("model.onnx").is_file() {
+            let store = model_store(cfg);
+            let Some(version) = store.version(name) else {
                 bail!("{name} is not installed (see `bragnan embeddings status`)");
-            }
-            local_embedder(&dir, name)
+            };
+            local_embedder(&store.path(name), name, &version)
         }
     }
 }
 
 #[cfg(feature = "local-embeddings")]
-fn local_embedder(dir: &std::path::Path, name: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
-    let version = std::fs::read_to_string(dir.join("VERSION"))
-        .map(|v| v.trim().to_string())
-        .ok()
-        .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| "1".into());
-    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
-    let e = bragnan_memory::embed::LocalEmbedder::load(dir, name, &version, threads)
+fn local_embedder(
+    dir: &std::path::Path,
+    name: &str,
+    version: &str,
+) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
+    let e = bragnan_memory::embed::LocalEmbedder::load(dir, name, version)
         .map_err(|e| anyhow::anyhow!(e.message))?;
     Ok((Some(Box::new(e)), false))
 }
 
 #[cfg(not(feature = "local-embeddings"))]
-fn local_embedder(_: &std::path::Path, _: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
+fn local_embedder(_: &std::path::Path, _: &str, _: &str) -> anyhow::Result<(Option<BoxedEmbedder>, bool)> {
     bail!("this build cannot run local models: rebuild with --features local-embeddings")
 }
 

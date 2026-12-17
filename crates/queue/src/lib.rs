@@ -285,24 +285,30 @@ impl Queue {
         }
     }
 
-    /// Re-queues (or dead-letters) jobs whose lease expired, e.g. after a worker crash.
-    /// Returns the number of jobs recovered.
-    /// Records that a worker is alive (shown in the Health center).
-    pub async fn worker_alive(&self, worker_id: &str, queues: &[String]) -> Result<(), Error> {
+    /// Records that a worker is alive (shown in the Health center), and what it runs on.
+    pub async fn worker_alive(
+        &self,
+        worker_id: &str,
+        queues: &[String],
+        machine: &Value,
+    ) -> Result<(), Error> {
         sqlx::query(
-            "INSERT INTO worker_heartbeats (worker_id, queues, version) VALUES ($1, $2, $3)
+            "INSERT INTO worker_heartbeats (worker_id, queues, version, machine) VALUES ($1, $2, $3, $4)
              ON CONFLICT (worker_id) DO UPDATE SET queues = EXCLUDED.queues, version = EXCLUDED.version,
-                                                  last_seen_at = now()",
+                                                  machine = EXCLUDED.machine, last_seen_at = now()",
         )
         .bind(worker_id)
         .bind(queues)
         .bind(env!("CARGO_PKG_VERSION"))
+        .bind(machine)
         .execute(self.db.system())
         .await
         .map_err(db_err)?;
         Ok(())
     }
 
+    /// Re-queues (or dead-letters) jobs whose lease expired, e.g. after a worker crash.
+    /// Returns the number of jobs recovered.
     pub async fn reap_expired(&self) -> Result<u64, Error> {
         let res = sqlx::query(
             "UPDATE jobs SET

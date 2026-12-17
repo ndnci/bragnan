@@ -253,6 +253,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/embeddings/models/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Installs a model of the catalog on this server, in the background (administrators). The files
+         *     come from the catalog's fixed addresses and are kept only when their checksums match. Asking
+         *     again while it downloads changes nothing.
+         */
+        post: operations["installEmbeddingModel"];
+        /** Removes a model from this server (administrators), unless memory search is set to it. */
+        delete: operations["removeEmbeddingModel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/embeddings/models/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stops the installation of a model (administrators). */
+        post: operations["cancelEmbeddingModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox": {
         parameters: {
             query?: never;
@@ -6306,8 +6345,13 @@ export interface components {
             local: boolean;
             /** @description The model's id when it is available. */
             model?: string | null;
-            /** @description Why embeddings are unavailable. */
+            /** @description The same, in English. */
             reason?: string | null;
+            /**
+             * @description Why there is no model: `off`, `not_installed`, `engine`, `worker`, `incomplete`,
+             *     `provider`, `remote_refused` or `failed`.
+             */
+            reason_code?: string | null;
         };
         EmbeddingSettingsDto: {
             /** @description Allow private text to be sent to a remote embedding provider. */
@@ -6317,8 +6361,8 @@ export interface components {
              * @description Texts with a vector for the configured model, out of all texts.
              */
             covered: number;
-            /** @description Local models installed on the server. */
-            installed: string[];
+            /** @description The models that run on this server. */
+            local: components["schemas"]["LocalModelsDto"];
             /** @description `local`, `provider` or `off`. */
             mode: string;
             /** @description Local model directory name, or the provider's embedding model. */
@@ -6923,6 +6967,54 @@ export interface components {
             size: number;
             source: string;
         };
+        LocalModelDto: {
+            assessment?: components["schemas"]["Assessment"] | null;
+            /**
+             * @description Why the last installation failed: `no_answer`, `source`, `interrupted`, `checksum`,
+             *     `disk_full`, `disk`, `busy`, `stopped`, `unknown` or `other`.
+             */
+            error?: string | null;
+            id: string;
+            /** @description Memory search is set to this model: it cannot be removed. */
+            in_use: boolean;
+            /** @description Language codes, or `multi`. */
+            languages: string[];
+            license?: string | null;
+            /**
+             * Format: int64
+             * @description Memory it takes while memory search uses it.
+             */
+            memory_mb?: number | null;
+            name: string;
+            /**
+             * Format: int64
+             * @description Bytes received so far.
+             */
+            received: number;
+            /**
+             * Format: int64
+             * @description Download size in bytes.
+             */
+            size: number;
+            /** @description The model's page. */
+            source?: string | null;
+            /** @description `available`, `waiting`, `downloading`, `failed` or `installed`. */
+            state: string;
+            /** @description `recommended`, `small` or `precise`; nothing for a model installed by hand. */
+            tier?: string | null;
+        };
+        LocalModelsDto: {
+            /**
+             * @description `ready`, or why this server cannot run models: `worker` (the worker is not running),
+             *     `build` or `library` (this build lacks what they need).
+             */
+            engine: string;
+            machine?: components["schemas"]["ModelMachineDto"] | null;
+            /** @description The catalog, and what an operator installed by hand. */
+            models: components["schemas"]["LocalModelDto"][];
+            /** @description Memory search has no model: the next one installed is used at once. */
+            takes_next: boolean;
+        };
         LocalStatus: {
             /**
              * Format: int32
@@ -7308,6 +7400,17 @@ export interface components {
             context_window?: number | null;
             display_name?: string | null;
             id: string;
+        };
+        ModelMachineDto: {
+            /** Format: int32 */
+            cores: number;
+            /**
+             * Format: int64
+             * @description Free space for models, when it can be read.
+             */
+            disk_free_mb?: number | null;
+            /** Format: int64 */
+            memory_mb: number;
         };
         ModelProfilesDto: {
             /** @description The profile used now. */
@@ -9900,6 +10003,125 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    installEmbeddingModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeEmbeddingModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelEmbeddingModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmbeddingSettingsDto"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

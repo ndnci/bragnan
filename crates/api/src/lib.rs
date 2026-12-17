@@ -618,6 +618,14 @@ pub fn router(state: AppState) -> Router {
             "/admin/embeddings",
             get(routes::memory::get_embeddings).put(routes::memory::set_embeddings),
         )
+        .route(
+            "/admin/embeddings/models/{id}",
+            post(routes::memory::install_model).delete(routes::memory::remove_model),
+        )
+        .route(
+            "/admin/embeddings/models/{id}/cancel",
+            post(routes::memory::cancel_model),
+        )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 
     // Documents, memory imports and recordings are larger than ordinary requests.

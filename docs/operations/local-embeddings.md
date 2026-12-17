@@ -1,62 +1,80 @@
 # Local embeddings
 
 Bragnan uses embeddings to find memories, topics and document passages by meaning as well as by
-words. You can choose where they are computed:
+words. You choose where they are computed in **Administration → Memory search**:
 
-| Mode | Where the text goes | Setup |
+| Choice | Where the text goes | Setup |
 |---|---|---|
-| `local` (recommended) | Nowhere: an ONNX model runs inside the worker | Install the model once (below) |
-| `remote` | To the embedding endpoint of a provider you connected | **Administration → Memory search**, and turn on *allow remote* when the provider is not on your network |
-| `off` | Nowhere | Search uses words only (PostgreSQL full-text search) |
+| **On this server** (recommended) | Nowhere: a model runs inside the worker | One button (below) |
+| **A provider** | To the embedding endpoint of a shared provider | Choose it, and allow private text when the provider is not on your network |
+| **Words only** | Nowhere | Nothing: search uses PostgreSQL full-text search |
 
-Bragnan never downloads a model by itself. You choose the files, check them and install them.
+## Install a model with the button
 
-## Requirements
+1. Open **Administration → Memory search**, tab **On this server**.
+2. The page lists the models Bragnan knows, rated for this server (suited, limited, not
+   recommended) from the worker's cores and memory and the free disk space:
 
-- A worker built with the `local-embeddings` feature:
-  `cargo build --release -p bragnan-worker --features local-embeddings`.
-- The ONNX Runtime shared library (`libonnxruntime.so`, `.dylib` or `.dll`), version 1.24 or newer,
-  from your distribution or from the official ONNX Runtime releases. Point the worker to it:
-  `ORT_DYLIB_PATH=/usr/lib/libonnxruntime.so`.
-- Optional: `ORT_INTRA_OP_NUM_THREADS=2` caps the CPU threads the model uses.
+   | Model | Languages | Download | Memory while in use | Licence |
+   |---|---|---|---|---|
+   | Multilingual E5 small (recommended) | about 100 | 118 MB | about 820 MB | MIT |
+   | MiniLM L6 (light) | English | 23 MB | about 270 MB | Apache-2.0 |
+   | Multilingual E5 base (precise) | about 100 | 280 MB | about 1.1 GB | MIT |
 
-## Install a model
+3. Choose **Install**. The confirmation names the size, the host the files come from
+   (huggingface.co) and the licence. Nothing is downloaded before you confirm.
+4. The worker downloads the files, shows its progress on the page, checks every file against the
+   size and sha256 pinned in Bragnan's catalog, and moves the model into place in one step. You can
+   leave the page, or cancel.
+5. If memory search had no model, it uses this one at once. Otherwise choose **Use**. Either way,
+   the worker indexes every text again in the background; search keeps the previous model (or
+   words) until every text has a vector, and the page shows how far it is.
 
-1. Get an ONNX export of the model. The default is `multilingual-e5-small`, which covers about 100
-   languages with 384 dimensions and needs roughly 500 MB of RAM. The directory must contain
-   `model.onnx`, `tokenizer.json`, `config.json`, `special_tokens_map.json` and
-   `tokenizer_config.json`.
-2. Install it on the instance. The command checks the files, writes `VERSION` and `SHA256SUMS`, and
-   swaps the directory into `<storage>/models/embeddings/<name>` in one atomic step:
+A model in use cannot be removed: choose another model or **Words only** first.
 
-   ```sh
-   bragnan embeddings install --from /path/to/multilingual-e5-small --activate
-   ```
+When a download fails, the page says why (the host did not answer, a file was not the expected
+one, the disk is full…) and **Try again** fetches only the files still missing. A worker that
+restarts discards a download nobody will finish.
 
-3. Check progress:
+## What the server needs
 
-   ```sh
-   bragnan embeddings status
-   ```
+- The published `bragnan-server` image (amd64 and arm64) has everything: a worker built with the
+  `local-embeddings` feature and the official ONNX Runtime library (`ORT_DYLIB_PATH` points to it).
+- The worker must reach `huggingface.co` and its download host over HTTPS while it installs a
+  model. Nothing else is downloaded, and the model then works without the internet.
+- Memory: see the table above. The default worker limit of the Compose install (2 GB) fits the
+  recommended model; give the worker 3 GB (`BRAGNAN_WORKER_MEMORY`) for the precise one. The model
+  runs only in the worker: the API asks it for the vector of each search question, so the API
+  needs no more memory.
+- Models are stored in `<storage>/models/embeddings/<name>`, on the volume the API and the worker
+  share.
 
-The worker computes the missing vectors in the background (the `memory.sweep` job runs every two
-minutes; `bragnan embeddings reindex` starts it now). Search keeps using the previous model, or
-words only, until **every** text has a vector for the new model. Then the new model becomes active,
-the old vectors are deleted, and the topic router's calibration is reset.
+If you build the image yourself, the default build includes the feature and ONNX Runtime;
+`--build-arg FEATURES=` leaves them out, and the page then says that this server cannot run
+models.
 
-## Other commands
+## From the command line
+
+The CLI uses the same catalog and the same checks:
 
 | Command | Effect |
 |---|---|
-| `bragnan embeddings use <name>` | Switch to another installed model. The switch happens once coverage is complete. |
-| `bragnan embeddings off` | Search with words only. Existing vectors stay until another model takes over. |
-| `bragnan embeddings install --from <dir> --name <name> --version <v>` | Install another model, or a new version of one. Change `--version` whenever the files change, so old vectors are rebuilt. |
+| `bragnan embeddings status` | The settings, the installed models, the catalog and how much is indexed |
+| `bragnan embeddings install [--name <model>] [--activate]` | Download and install a model of the catalog (default: `multilingual-e5-small`) |
+| `bragnan embeddings install --from <dir> --name <name> --version <v>` | Install a model you prepared (no download). Change `--version` whenever the files change, so old vectors are rebuilt |
+| `bragnan embeddings use <name>` | Switch to another installed model |
+| `bragnan embeddings remove <name>` | Remove an installed model (not the one in use) |
+| `bragnan embeddings off` | Search with words only. Existing vectors stay until another model takes over |
+| `bragnan embeddings reindex` | Compute the missing vectors now instead of at the next sweep (every two minutes) |
 
-Administrators can make the same choices in **Administration → Memory search**.
+A directory given with `--from` must contain `model.onnx`, `tokenizer.json`, `config.json`,
+`special_tokens_map.json` and `tokenizer_config.json`; the page lists it as added by hand.
 
 ## Privacy
 
 - Lines in document passages that look like credentials are masked before they are embedded.
   Memories that look like credentials are refused.
-- In `remote` mode, the text of memories, topic summaries and document passages is sent to the
-  provider. Use it only with a provider you trust, or one on your own network.
+- With a provider, the text of memories, topic summaries, document passages and search questions
+  is sent to it. Use it only with a provider you trust, or one on your own network.
+
+See ADR-0011 (memory and retrieval) and ADR-0062 (models installed from the app).
