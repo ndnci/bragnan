@@ -103,10 +103,10 @@ disk. These rules are not optional.
   toolchain is broken, fix it or report it; do not work around it. For AI agents, the hook
   `.claude/hooks/builds-stay-visible.sh` refuses cargo in a container, a Docker volume for build
   output, and a script that would do either.
-- **One `target/` for all worktrees.** A worktree builds with
-  `CARGO_TARGET_DIR=<main checkout>/target`, so dependencies are built once. Another worktree
-  may replace a binary there at any time: build it right before running it (`cargo run`, or
-  `cargo build` then start it).
+- **Each worktree builds in its own `target/`, and loses it with the worktree.** Never point
+  two checkouts at one target folder: Cargo gives a workspace crate the same id in every
+  checkout of the repository, so a shared target silently mixes their code. Keep few worktrees
+  that build at once, and delete a worktree's `target/` (or the worktree) when its work is done.
 - **Test databases clean up after themselves.** `bragnan_db::testing::fresh_db` names each
   database `bragnan_test_<unix seconds>_<random>` and drops those older than an hour at the
   first test of a run. Never create test databases another way. A database made by hand for a

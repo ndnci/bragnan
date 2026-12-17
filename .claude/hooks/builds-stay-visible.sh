@@ -37,7 +37,7 @@ if [ "$tool" = Bash ] && grep -Eq '^[[:space:]]*(git|gh)[[:space:]]' <<<"$code" 
   exit 0
 fi
 container='docker([[:space:]]+[-a-z]+)*[[:space:]]+(run|create|exec)\b|docker[[:space:]]+compose\b.*[[:space:]](run|exec)\b|podman[[:space:]]+(run|create|exec)\b'
-why="Rust builds run on this computer, never in a container: use make, or ~/.cargo/bin/cargo with CARGO_TARGET_DIR=<main checkout>/target for a worktree (AGENTS.md, Disk space). If the host toolchain is broken, fix it or tell the user; scripts/cargo-docker.sh is the only fallback."
+why="Rust builds run on this computer, never in a container: use make or ~/.cargo/bin/cargo, each worktree in its own target/ (AGENTS.md, Disk space). If the host toolchain is broken, fix it or tell the user; scripts/cargo-docker.sh is the only fallback."
 
 if grep -Eq "$container" <<<"$code" && grep -Eq '(^|[^[:alnum:]_-])cargo([[:space:]]|$|")' <<<"$code"; then
   deny "Refused: cargo inside a container. $why"
