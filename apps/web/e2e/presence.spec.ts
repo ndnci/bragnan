@@ -186,9 +186,12 @@ test("models: add a provider, test it and pick its model", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Models" }).click();
   await expect(page.getByText(/No model provider yet/)).toBeVisible();
-  await page.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("button", { name: "Add a provider" }).click();
+  const adding = page.getByRole("dialog", { name: "Add a provider" });
+  await adding.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await page.getByRole("button", { name: "Add provider" }).click();
+  await adding.getByRole("button", { name: "Add provider" }).click();
+  await expect(adding).toHaveCount(0);
   const card = page.getByRole("listitem", { name: "Offline test model" });
   await expect(card).toBeVisible();
   await expect(card.getByText("Default")).toBeVisible();
@@ -279,6 +282,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   // Runs so far had no price: their cost is unknown, never zero.
   await expect(page.getByTestId("usage-table")).toBeVisible();
   await expect(page.getByText(/no known price/)).toBeVisible();
+  await page.getByRole("button", { name: "New price" }).click();
   const prices = page.getByRole("form", { name: "New price" });
   await prices.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -288,6 +292,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await prices.getByRole("button", { name: "Add price" }).click();
   await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
 
+  await page.getByRole("button", { name: "New limit" }).click();
   const limit = page.getByRole("form", { name: "New limit" });
   await limit.getByRole("textbox", { name: "Amount (USD)" }).fill("5");
   await limit.getByRole("button", { name: "Add limit" }).click();
@@ -526,8 +531,10 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await editor.getByRole("textbox", { name: "Add a subtask" }).fill("Compare prices");
   await editor.getByRole("button", { name: "Add", exact: true }).first().click();
   await expect(editor).toContainText("Compare prices");
-  await editor.getByLabel("Remind me at").fill("2031-03-10T09:00");
-  await editor.getByRole("button", { name: "Add", exact: true }).last().click();
+  await editor.getByRole("button", { name: "Add a reminder" }).click();
+  const reminder = page.getByRole("form", { name: "Add a reminder" });
+  await reminder.getByLabel("Remind me at").fill("2031-03-10T09:00");
+  await reminder.getByRole("button", { name: "Add", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/tasks-editor.png", fullPage: true });
@@ -576,11 +583,15 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // Lists and labels.
   await dialog.getByRole("button", { name: "Lists and labels" }).click();
   const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
-  await manager.getByRole("textbox", { name: "Name" }).fill("Trip");
-  await manager.getByRole("button", { name: "Add", exact: true }).first().click();
+  await manager.getByRole("button", { name: "New list" }).click();
+  const newList = page.getByRole("form", { name: "New list" });
+  await newList.getByRole("textbox", { name: "Name" }).fill("Trip");
+  await newList.getByRole("button", { name: "Add", exact: true }).click();
   await expect(manager).toContainText("Trip");
-  await manager.getByRole("textbox", { name: "Label" }).fill("Errands");
-  await manager.getByRole("button", { name: "Add", exact: true }).last().click();
+  await manager.getByRole("button", { name: "New label" }).click();
+  const newLabel = page.getByRole("form", { name: "New label" });
+  await newLabel.getByRole("textbox", { name: "Label" }).fill("Errands");
+  await newLabel.getByRole("button", { name: "Add", exact: true }).click();
   await expect(manager).toContainText("Errands");
   await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
   await page.keyboard.press("Escape");
@@ -775,6 +786,10 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
 
   // A share link: shown once, it downloads (a public route), then it is revoked.
   await dialog.getByRole("button", { name: "Create a link" }).click();
+  await page
+    .getByRole("form", { name: "Create a link" })
+    .getByRole("button", { name: "Create a link" })
+    .click();
   const shareUrl = dialog.getByLabel("Share link", { exact: true });
   await expect(shareUrl).toBeVisible();
   const url = await shareUrl.textContent();
@@ -785,6 +800,7 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   expect(shared.headers()["content-disposition"]).toContain("attachment");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/files-details.png", fullPage: true });
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke this link" }).click();
   await expect(dialog.getByRole("list", { name: "Share links" })).toContainText("Revoked");
   expect((await page.request.fetch(url ?? "")).status()).toBe(404);
@@ -895,7 +911,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   const rules = dialog.getByRole("region", { name: "Sorting rules" });
   await expect(rules).toContainText("No rules yet.");
   await rules.getByRole("button", { name: "New rule" }).click();
-  const form = rules.getByRole("form", { name: "New rule" });
+  const form = page.getByRole("form", { name: "New rule" });
   await form.getByRole("textbox", { name: "Rule name" }).fill("Photos to Reports");
   await form.getByRole("combobox", { name: "Type" }).click();
   await page.getByRole("option", { name: "Images" }).click();
@@ -1106,6 +1122,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
     "https://bank.example.test,ada,pw-bank-123,,,Bank,Money,0\n" +
     "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n" +
     "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n";
+  await dialog.getByRole("button", { name: "Import a file" }).click();
   await dialog.locator('input[type="file"]').setInputFiles({
     name: "lastpass_export.csv",
     mimeType: "text/csv",
@@ -1131,6 +1148,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
 
   // A second look at the same file sees every entry as already there.
   await dialog.getByRole("button", { name: "Import or export" }).click();
+  await dialog.getByRole("button", { name: "Import a file" }).click();
   await dialog.locator('input[type="file"]').setInputFiles({
     name: "lastpass_export.csv",
     mimeType: "text/csv",
@@ -1139,8 +1157,11 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   await expect(dialog.getByText("Already in your vault")).toHaveCount(3);
   await expect(dialog.getByRole("button", { name: "Import 0 items" })).toBeDisabled();
 
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+
   // Live import: a private address the administrator did not allow is refused before any request.
-  const live = dialog.getByRole("region", { name: "Import from a running password manager" });
+  await dialog.getByRole("button", { name: "Import from a running password manager" }).click();
+  const live = page.getByRole("dialog", { name: "Import from a running password manager" });
   await expect(live.getByText("Only public HTTPS addresses can be read.", { exact: false })).toBeVisible();
   await live.getByText("1Password Connect", { exact: true }).click();
   await live.getByRole("textbox", { name: "Address" }).fill("http://10.255.255.1:8080");
@@ -1151,6 +1172,12 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
     live.getByText("This address is on a private network that is not allowed, or is not HTTPS."),
   ).toBeVisible();
 
+  // Escape closes the form, not the vault behind it.
+  await page.keyboard.press("Escape");
+  await expect(live).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+
+  await dialog.getByRole("button", { name: "Export", exact: true }).click();
   const pw = dialog.getByLabel("Your account password");
   await pw.fill("not the password");
   await dialog.getByRole("button", { name: "Download export" }).click();
@@ -1164,7 +1191,23 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   const doc = JSON.parse(text) as { encrypted: boolean; items: { name: string }[] };
   expect(doc.encrypted).toBe(false);
   expect(doc.items.map((i) => i.name).sort()).toEqual(["Bank", "Mail"]);
-  await expect(pw).toHaveValue("");
+  await expect(pw).toHaveCount(0);
+
+  // Every password manager is listed, with what is possible and the form for it.
+  await dialog.getByRole("button", { name: "Password managers" }).click();
+  const managers = dialog.getByRole("list", { name: "Connect or import" }).getByRole("listitem");
+  await expect(managers).toHaveCount(5);
+  await expect(managers.filter({ hasText: "Proton Pass" })).toContainText("from an export file");
+  await managers.getByRole("button", { name: "Import a file from Proton Pass" }).click();
+  const proton = page.getByRole("dialog", { name: "Import a file from Proton Pass" });
+  await expect(proton.locator('input[type="file"]')).toHaveAttribute("accept", ".zip,.json,.csv");
+  await proton.getByRole("button", { name: "Cancel" }).click();
+  await managers.getByRole("button", { name: "Connect 1Password" }).click();
+  const connect = page.getByRole("dialog", { name: "Connect 1Password" });
+  await expect(connect.getByLabel("Connect token")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/vault-managers.png" });
+  await connect.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1261,6 +1304,7 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Backup script");
   // A code works once.
   expect((await page.request.post("/api/v1/auth/pair", { data: { code } })).status()).toBe(401);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1344,6 +1388,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
   expect(await files.text()).toContain("Sourdough notes (");
   await expect(dialog.getByText("The device is paired.", { exact: false })).toBeVisible({ timeout: 10_000 });
   await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Chrome");
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1377,6 +1422,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
   ).toBe(403);
   expect((await outside.request.get("/api/v1/vault/items", { headers: auth })).status()).toBe(403);
 
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke API token Dashboard script" }).click();
   await expect(dialog.getByText("No API tokens.")).toBeVisible();
   expect((await outside.request.get("/api/v1/me", { headers: auth })).status()).toBe(401);
@@ -1498,6 +1544,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const space = dialog.getByRole("group", { name: "Lovelace family" });
   await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Ada Lovelace");
 
+  await dialog.getByRole("button", { name: "Invite someone" }).click();
   const invite = dialog.getByRole("form", { name: "Invite someone" });
   await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
   await invite.getByRole("button", { name: "Create invitation link" }).click();
@@ -1509,6 +1556,8 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
   // The invited person opens the link in their own browser and creates an account.
   const other = await (await browser.newContext()).newPage();
@@ -1742,6 +1791,7 @@ test("registry: submit an app, review and publish it, then add it to the catalog
 
   // Submit a signed package with notes for the reviewers.
   const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Submit an app" }).click();
   await dialog.getByRole("button", { name: "Choose a package" }).click();
   await (await chooser).setFiles(pkg!);
   await dialog.getByLabel("Notes for the reviewers").fill("Adds a link to the project page.");
@@ -2159,6 +2209,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await form.getByRole("button", { name: "Create token" }).click();
   const token = (await dialog.getByTestId("api-token").textContent()) ?? "";
   expect(token).toMatch(/^bgk_/);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

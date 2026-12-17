@@ -96,9 +96,12 @@ test("a fresh instance with fictional data", async () => {
   // The offline model of the demo mode answers without any provider or key.
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Models" }).click();
-  await page.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("button", { name: "Add a provider" }).click();
+  const adding = page.getByRole("dialog", { name: "Add a provider" });
+  await adding.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await page.getByRole("button", { name: "Add provider" }).click();
+  await adding.getByRole("button", { name: "Add provider" }).click();
+  await expect(adding).toHaveCount(0);
   await expect(page.getByRole("listitem", { name: "Offline test model" })).toBeVisible();
   await closeDialogs();
 
