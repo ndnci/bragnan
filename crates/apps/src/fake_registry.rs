@@ -169,9 +169,7 @@ fn summary(id: &str, versions: &Versions) -> Value {
     })
 }
 
-fn newest(
-    versions: &Versions,
-) -> (&String, &(Vec<u8>, package::Package, String)) {
+fn newest(versions: &Versions) -> (&String, &(Vec<u8>, package::Package, String)) {
     versions
         .iter()
         .max_by_key(|(v, _)| semver::Version::parse(v).unwrap())
@@ -200,6 +198,8 @@ async fn search(State(s): State<Arc<Shared>>, Query(q): Query<BTreeMap<String, S
             .to_lowercase();
             (text.is_empty() || words.contains(&text))
                 && q.get("category").is_none_or(|c| m.categories.contains(c))
+                && q.get("ids")
+                    .is_none_or(|ids| ids.split(',').any(|i| i == id.as_str()))
         })
         .map(|(id, versions)| summary(id, versions))
         .collect();

@@ -7,6 +7,7 @@ pub mod drafts;
 #[cfg(feature = "fake-registry")]
 pub mod fake_registry;
 pub mod manifest;
+pub mod market;
 pub mod package;
 pub mod publish;
 pub mod python;

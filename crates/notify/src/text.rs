@@ -29,6 +29,14 @@ pub struct Texts {
     pub rejected_title: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
+    /// `{name}`, `{app}`: to administrators, a member asks for an app; the body is their note.
+    pub app_request_title: &'static str,
+    pub app_request_body: &'static str,
+    /// `{app}`: to the members who asked, an administrator installed it.
+    pub app_ready_title: &'static str,
+    pub app_ready_body: &'static str,
+    /// `{app}`: to the member who asked, an administrator declined.
+    pub app_declined_title: &'static str,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
@@ -52,6 +60,11 @@ static EN: Texts = Texts {
     published_body: "Your app is in the registry index. Instances reading this registry can now add it.",
     rejected_title: "{app} {version} was not published",
     unpublished_title: "{app} {version} was removed from the registry",
+    app_request_title: "{name} asks for {app}",
+    app_request_body: "Install it from Apps: its card shows the request.",
+    app_ready_title: "{app} is ready on Bragnan",
+    app_ready_body: "Open Apps and turn it on for yourself.",
+    app_declined_title: "{app} will not be installed for now",
     mobile_title: "Bragnan",
     mobile_body: "You have a new notification.",
 };
@@ -74,6 +87,11 @@ static FR: Texts = Texts {
     published_body: "Votre app figure dans l'index du registre. Les instances qui lisent ce registre peuvent maintenant l'ajouter.",
     rejected_title: "{app} {version} n'a pas été publiée",
     unpublished_title: "{app} {version} a été retirée du registre",
+    app_request_title: "{name} demande {app}",
+    app_request_body: "Installez-la depuis Apps : sa carte affiche la demande.",
+    app_ready_title: "{app} est prête sur Bragnan",
+    app_ready_body: "Ouvrez Apps et activez-la pour vous.",
+    app_declined_title: "{app} ne sera pas installée pour le moment",
     mobile_title: "Bragnan",
     mobile_body: "Vous avez une nouvelle notification.",
 };
@@ -96,6 +114,11 @@ static DE: Texts = Texts {
     published_body: "Ihre App steht im Index der Registry. Instanzen, die diese Registry lesen, können sie jetzt hinzufügen.",
     rejected_title: "{app} {version} wurde nicht veröffentlicht",
     unpublished_title: "{app} {version} wurde aus der Registry entfernt",
+    app_request_title: "{name} wünscht sich {app}",
+    app_request_body: "Installieren Sie sie unter Apps: Ihre Karte zeigt die Anfrage.",
+    app_ready_title: "{app} ist auf Bragnan bereit",
+    app_ready_body: "Öffnen Sie Apps und schalten Sie sie für sich ein.",
+    app_declined_title: "{app} wird vorerst nicht installiert",
     mobile_title: "Bragnan",
     mobile_body: "Du hast eine neue Benachrichtigung.",
 };
@@ -118,6 +141,11 @@ static ES: Texts = Texts {
     published_body: "Tu app está en el índice del registro. Las instancias que leen este registro ya pueden añadirla.",
     rejected_title: "{app} {version} no se ha publicado",
     unpublished_title: "{app} {version} se ha retirado del registro",
+    app_request_title: "{name} pide {app}",
+    app_request_body: "Instálala desde Apps: su tarjeta muestra la solicitud.",
+    app_ready_title: "{app} está lista en Bragnan",
+    app_ready_body: "Abre Apps y actívala para ti.",
+    app_declined_title: "{app} no se instalará por ahora",
     mobile_title: "Bragnan",
     mobile_body: "Tienes una notificación nueva.",
 };
@@ -140,6 +168,11 @@ static IT: Texts = Texts {
     published_body: "La tua app è nell'indice del registro. Le istanze che leggono questo registro ora possono aggiungerla.",
     rejected_title: "{app} {version} non è stata pubblicata",
     unpublished_title: "{app} {version} è stata rimossa dal registro",
+    app_request_title: "{name} chiede {app}",
+    app_request_body: "Installala da App: la sua scheda mostra la richiesta.",
+    app_ready_title: "{app} è pronta su Bragnan",
+    app_ready_body: "Apri App e attivala per te.",
+    app_declined_title: "{app} non verrà installata per ora",
     mobile_title: "Bragnan",
     mobile_body: "Hai una nuova notifica.",
 };
@@ -191,6 +224,9 @@ mod tests {
                 (t.published_title, EN.published_title),
                 (t.rejected_title, EN.rejected_title),
                 (t.unpublished_title, EN.unpublished_title),
+                (t.app_request_title, EN.app_request_title),
+                (t.app_ready_title, EN.app_ready_title),
+                (t.app_declined_title, EN.app_declined_title),
             ] {
                 assert_eq!(holes(a), holes(b));
             }

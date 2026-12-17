@@ -238,6 +238,8 @@ pub struct Catalog<'a> {
 pub struct Search {
     pub query: String,
     pub category: Option<String>,
+    /// Only these apps (to learn the newest version of apps the instance has).
+    pub ids: Vec<String>,
     pub page: u32,
 }
 
@@ -341,21 +343,28 @@ impl Catalog<'_> {
 
     /// One page of the catalog (apps this Bragnan can use; newest first, or by relevance).
     pub async fn search(&self, s: &Search) -> Result<Listing, RemoteError> {
-        let mut query = url::form_urlencoded::Serializer::new(String::new());
-        query.append_pair("kind", "app");
-        query.append_pair("bragnan", manifest::BRAGNAN_VERSION);
-        query.append_pair("page", &s.page.max(1).to_string());
-        query.append_pair("per_page", &PER_PAGE.to_string());
-        if !s.query.trim().is_empty() {
-            query.append_pair("q", s.query.trim());
-        }
-        if let Some(c) = &s.category {
-            query.append_pair("category", c);
-        }
+        // Built apart: the serializer cannot be held across an await (it is not Send).
+        let query = {
+            let mut query = url::form_urlencoded::Serializer::new(String::new());
+            query.append_pair("kind", "app");
+            query.append_pair("bragnan", manifest::BRAGNAN_VERSION);
+            query.append_pair("page", &s.page.max(1).to_string());
+            query.append_pair("per_page", &PER_PAGE.to_string());
+            if !s.query.trim().is_empty() {
+                query.append_pair("q", s.query.trim());
+            }
+            if let Some(c) = &s.category {
+                query.append_pair("category", c);
+            }
+            if !s.ids.is_empty() {
+                query.append_pair("ids", &s.ids.join(","));
+            }
+            query.finish()
+        };
         let listing: Listing = self
             .json(
                 reqwest::Method::GET,
-                &format!("{CONTRACT}/apps?{}", query.finish()),
+                &format!("{CONTRACT}/apps?{query}"),
                 None,
                 None,
             )

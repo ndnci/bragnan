@@ -84,6 +84,16 @@ async fn search_pages_downloads_and_pictures() {
         .unwrap();
     assert_eq!(found.items[0].latest.version, "1.1.0");
 
+    let known = catalog
+        .search(&Search {
+            ids: vec!["org.example.budget".into(), "org.example.gone".into()],
+            ..Search::default()
+        })
+        .await
+        .unwrap();
+    assert_eq!(known.items.len(), 1);
+    assert_eq!(known.items[0].latest.version, "2.0.0");
+
     let page = catalog.app("org.example.lists").await.unwrap();
     assert!(page.readme.starts_with("# Lists"));
     assert_eq!(page.versions.len(), 2);
