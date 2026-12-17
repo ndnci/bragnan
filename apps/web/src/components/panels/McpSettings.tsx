@@ -133,7 +133,7 @@ function Variables({ vars, onChange }: { vars: Variable[]; onChange: (v: Variabl
   );
 }
 
-/** Settings → MCP (C-003): servers the assistant uses, and Bragnan's own MCP endpoint. */
+/** My Bragnan → Other apps (MCP) (C-003): servers the assistant uses, and Bragnan's own MCP endpoint. */
 export function McpSettings() {
   const t = useTranslations("mcp");
   const tc = useTranslations();

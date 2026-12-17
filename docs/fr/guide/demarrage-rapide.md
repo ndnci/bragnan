@@ -58,7 +58,7 @@ avant de le lancer, et pour toutes les options, voir [Installing](../../operatio
 
 ## Premiers pas
 
-1. **Un modèle.** Dans **Paramètres → Modèles**, ajoutez un fournisseur (OpenAI, Anthropic, Gemini,
+1. **Un modèle.** Dans **Mon Bragnan → Modèles**, ajoutez un fournisseur (OpenAI, Anthropic, Gemini,
    Mistral, DeepSeek, OpenRouter, un serveur compatible OpenAI ou Ollama) avec sa clé. La clé est
    chiffrée et n’apparaît plus jamais en clair.
 2. **Un budget.** Fixez un plafond en argent ou en jetons, pour l’instance, une personne ou
@@ -68,7 +68,7 @@ avant de le lancer, et pour toutes les options, voir [Installing](../../operatio
    qui a un effet à l’extérieur (envoyer un courriel, dépenser, supprimer un fichier) attend votre
    accord dans la **Boîte de réception**.
 4. **Vos appareils.** Appairez l’application mobile ou l’extension de navigateur depuis
-   **Paramètres → Appareils → Appairer un appareil** : un code QR ou un lien, et l’empreinte de
+   **Mon Bragnan → Appareils → Appairer un appareil** : un code QR ou un lien, et l’empreinte de
    l’instance à comparer.
 
 ## Sauvegardes et mises à jour

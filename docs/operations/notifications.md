@@ -2,7 +2,7 @@
 
 The inbox always works. Email, Web Push, phones (see [mobile.md](mobile.md)) and linked chats
 (Telegram, WhatsApp: see [chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
-Your account → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
+My Bragnan → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
 ## Email (SMTP)
 
@@ -49,7 +49,7 @@ They belong to the Push channel. Setup and privacy: [mobile.md](mobile.md#notifi
 
 ## Checking delivery
 
-- **From the app.** Your account → Notifications → *Send a test* creates an urgent notification for
+- **From the app.** My Bragnan → Notifications → *Send a test* creates an urgent notification for
   yourself. It is delivered through every channel that is on, within a minute.
 - **From the database.** Delivery outcomes are in `notification_deliveries` (`status`, `reason`):
 

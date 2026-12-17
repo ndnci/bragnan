@@ -18,6 +18,17 @@ because that content could try to steer it; the approval says so. An administrat
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+## Your home screen
+
+The sphere shows what Bragnan is doing: each state has its own color and movement. Turn it with the
+mouse, a finger or the arrow keys, click it to open the menu. The planets around it are what
+Bragnan knows: topics, people and documents, always at the same place. What it remembers for a
+request lights up, and a new topic appears when it learns one.
+([ADR-0060](../architecture/adr/0060-living-home-and-two-spaces.md))
+
+Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
+**Administration**, for administrators only.
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
@@ -42,7 +53,7 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
-Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
+Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
 the server the other assistant runs on, over SSH, with a key made for that import only.

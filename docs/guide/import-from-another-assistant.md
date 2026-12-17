@@ -23,7 +23,7 @@ be as large as the instance allows uploads (`BRAGNAN_MAX_UPLOAD_MB`).
 
 ## 2. Preview
 
-Open **Settings → Import** and choose the archive. Bragnan unpacks it on the server, deletes the
+Open **My Bragnan → Import** and choose the archive. Bragnan unpacks it on the server, deletes the
 archive file and shows what it found:
 
 - **Instructions** (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and **memory**
@@ -34,13 +34,13 @@ archive file and shows what it found:
   The files are also copied as written.
 - **Skills** are imported with their references and scripts and **wait for your review** before
   the agent can use them ([Skills](../apps/skills.md)).
-- **Conversations** are imported **read only**. They are listed under **Settings → Import**; to go
+- **Conversations** are imported **read only**. They are listed under **My Bragnan → Import**; to go
   on with a topic, start a new conversation, the memory you imported comes with you.
 - **Secrets** found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed by
   name with their value hidden. Nothing is imported unless you tick it. A key of OpenAI,
   Anthropic, Gemini, DeepSeek, Mistral or OpenRouter can become one of your **model providers**.
   A Telegram, Discord or Slack bot token is not used as a bot: Bragnan reaches you through this
-  server's own bot once you link your chat in **Your account → Chats**.
+  server's own bot once you link your chat in **My Bragnan → Chats**.
 - **Sign-ins to a subscription** (Claude Code's login, Hermes Agent's `auth.json`, OpenClaw's
   OAuth profiles) are never imported. Sign in again to those services where you need them.
 - **Every other file** is copied into **Files → Imports**, in a folder named after the
@@ -53,7 +53,7 @@ Importing puts things in their place; reading is how Bragnan learns from them, a
 your messages. Under **What Bragnan reads to learn from it**, choose the instruction and memory
 files, the other documents, and the conversations: none, the most recent ones (say how many) or
 all. The preview shows an estimate of the tokens it will use, and their cost when the price of
-your model is entered in **Settings → Models**.
+your model is entered in **My Bragnan → Models**.
 
 Bragnan then reads each document or conversation in the background, one at a time, with its
 memory tools only: it files what it reads under your topics, remembers what lasts (facts,
@@ -77,7 +77,7 @@ same place.
 
 ## From a server over SSH
 
-In **Settings → Import**, choose **From a server (SSH)**, then give the server, its SSH port, the
+In **My Bragnan → Import**, choose **From a server (SSH)**, then give the server, its SSH port, the
 account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`, or
 another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
 

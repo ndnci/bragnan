@@ -271,7 +271,9 @@ function ProviderCard({
           </span>
         )}
       </div>
-      {p.base_url && !p.managed && manage && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
+      {p.base_url && !p.managed && manage && (
+        <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>
+      )}
       <CapabilityList entry={entry} />
 
       {p.managed ? (

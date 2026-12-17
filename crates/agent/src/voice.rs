@@ -246,7 +246,7 @@ pub async fn engine(
                         ErrorKind::NotFound => Error::new(
                             ErrorKind::Validation,
                             "The provider chosen for voice is no longer available. Choose another in \
-                         Settings → Voice.",
+                         My Bragnan → Voice.",
                         ),
                         _ => e,
                     })?;

@@ -96,7 +96,7 @@ interface UiState {
   composerDraft: string | null;
   draftRequest: (text: string) => void;
   setComposerDraft: (text: null) => void;
-  /** The setup assistant (first visit, or reopened from Settings → Agent). */
+  /** The setup assistant (first visit, or reopened from My Bragnan → Assistant). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
 }

@@ -20,7 +20,7 @@ const providerIcon = {
   mcp: IconPlugConnected,
 } as const;
 
-/** Your account → Connected accounts (C-005): sign-ins at other services that Bragnan keeps. */
+/** My Bragnan → Connected accounts (C-005): sign-ins at other services that Bragnan keeps. */
 export function ConnectionsSettings() {
   const t = useTranslations("oauth");
   const tc = useTranslations();

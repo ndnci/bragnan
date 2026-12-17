@@ -41,7 +41,7 @@ const STATUS_COLOR: Record<string, string> = {
   cancelled: "gray",
 };
 
-/** Settings → Import (ADR-0055): bring what another assistant knows, after a preview. */
+/** My Bragnan → Import (ADR-0055): bring what another assistant knows, after a preview. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
   const ago = useRelativeTime();

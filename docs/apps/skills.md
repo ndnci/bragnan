@@ -5,7 +5,7 @@ receipt", "make the monthly report from this CSV". You write it once, or Bragnan
 you import one somebody shared. Skills live in **Apps → Skills**.
 
 A skill never gives Bragnan more permissions. Every action it leads to still goes through your
-rules and approvals (Settings → Permissions).
+rules and approvals (My Bragnan → Permissions).
 
 ## What a skill is made of
 

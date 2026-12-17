@@ -2270,7 +2270,7 @@ function useAppsMutation<T, R>(fn: (v: T) => Promise<R>) {
     mutationFn: fn,
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: appsKey });
-      // App tools appear in Settings → Permissions.
+      // App tools appear in My Bragnan → Permissions.
       void qc.invalidateQueries({ queryKey: ["tools"] });
     },
   });
