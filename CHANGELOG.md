@@ -72,6 +72,8 @@ its Conventional Commits.
   that fixes it. `make backup` and the all-in-one image record their backups too.
 - Releases publish `releases.json`, signed, with the notes of every version and the digests of its
   images.
+- **The code sandbox is part of a first install** with `install.sh` (`--no-sandbox` leaves it out),
+  and runs in `make dev-vm` and `make try`, with gVisor.
 
 ### Coolify, Dokploy and OpenShip
 - The templates take the version of every Bragnan image from one variable, `BRAGNAN_VERSION`: an

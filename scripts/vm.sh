@@ -15,7 +15,7 @@
 #
 # VM_CPUS, VM_MEMORY (GiB) and VM_DISK (GiB) override the sizes chosen at creation;
 # BRAGNAN_VM_DEV_PORT (3100) and BRAGNAN_VM_TRY_PORT (3180) the ports on this computer;
-# VM_SANDBOX=1 turns the code sandbox on in `try`, with gVisor.
+# VM_SANDBOX=0 leaves the code sandbox (gVisor) out of `try` and `dev`, where it is on by default.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
@@ -232,10 +232,10 @@ cmd_try() {
   c_ok "copied (one way; nothing comes back)"
   step "Building the images in the VM"
   c_info "the first build takes 10 to 20 minutes; later ones reuse what did not change"
-  guest "docker build -f deploy/docker/server.Dockerfile -t bragnan-server:dev . && docker build -f deploy/docker/web.Dockerfile -t bragnan-web:dev ."
-  c_ok "bragnan-server:dev and bragnan-web:dev"
+  guest "docker build -f deploy/docker/server.Dockerfile -t bragnan-server:dev . && docker build -f deploy/docker/web.Dockerfile -t bragnan-web:dev . && docker build -f deploy/docker/manager.Dockerfile -t bragnan-manager:dev ."
+  c_ok "bragnan-server:dev, bragnan-web:dev and bragnan-manager:dev"
   local sandbox=--no-sandbox
-  if [ "${VM_SANDBOX:-0}" = 1 ]; then
+  if [ "${VM_SANDBOX:-1}" = 1 ]; then
     # The installer turns the sandbox on with gVisor, and takes this image for version dev.
     guest "docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t bragnan-sandbox-runtime:dev . >/dev/null"
     sandbox=--sandbox
@@ -272,7 +272,7 @@ cmd_dev() {
   trap 'kill "$SYNCER" 2>/dev/null || true' EXIT
   trap 'exit 130' INT TERM
   case "${LOGS:-0}" in 0 | 1) ;; *) die "LOGS is 0 or 1" ;; esac
-  guest "LOGS=${LOGS:-0} make dev"
+  guest "LOGS=${LOGS:-0} DEV_SANDBOX=${VM_SANDBOX:-1} make dev"
 }
 
 cmd_logs() {
