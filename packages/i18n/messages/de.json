@@ -993,13 +993,15 @@
       "unarchive": "Wiederherstellen",
       "archived": "archiviert",
       "delete": "{name} löschen",
-      "confirmDelete": "Liste löschen"
+      "confirmDelete": "Liste löschen",
+      "new": "Neue Liste"
     },
     "labels": {
       "title": "Labels",
       "name": "Label",
       "none": "Noch keine Labels.",
-      "delete": "Label {name} löschen"
+      "delete": "Label {name} löschen",
+      "new": "Neues Label"
     },
     "colors": {
       "violet": "Violett",
@@ -1045,7 +1047,8 @@
       "reminders": "Meine Erinnerungen",
       "noReminders": "Keine Erinnerung. Nur du siehst deine Erinnerungen.",
       "removeReminder": "Erinnerung entfernen",
-      "addReminder": "Erinnere mich am"
+      "addReminder": "Erinnere mich am",
+      "newReminder": "Erinnerung hinzufügen"
     },
     "linkKinds": {
       "run": "Unterhaltung",
@@ -1334,7 +1337,8 @@
       "login": "Gespeicherte Zugangsdaten",
       "loginPlaceholder": "Zugangsdaten wählen",
       "site": "Website",
-      "add": "Erlauben"
+      "add": "Erlauben",
+      "new": "Anmeldung erlauben"
     },
     "history": {
       "title": "Ausführungsverlauf",
@@ -1512,7 +1516,6 @@
       "edit": "Bearbeiten",
       "delete": "Löschen",
       "deleteConfirm": "Regel „{name}“ löschen? Bereits verschobene Dateien bleiben, wo sie sind.",
-      "cancel": "Abbrechen",
       "check": "Vorschau",
       "save": "Regel speichern",
       "fields": {
@@ -2575,10 +2578,12 @@
       "toolExternal": "Mit „{tool}“ außerhalb von Bragnan handeln (fragt dich vorher)"
     },
     "secrets": {
-      "isSet": "Gespeichert. Gib einen neuen Wert ein, um ihn zu ersetzen.",
+      "isSet": "Gespeichert.",
       "notSet": "Noch nicht gesetzt.",
       "clear": "Entfernen",
-      "saved": "{label} gespeichert."
+      "saved": "{label} gespeichert.",
+      "enter": "Wert eingeben",
+      "replace": "Ersetzen"
     },
     "frame": {
       "confirmTitle": "Diese Aktion erlauben?",

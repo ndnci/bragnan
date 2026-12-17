@@ -27,6 +27,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { FormActions, FormModal } from "../FormModal";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
@@ -199,48 +200,9 @@ export default function FilesPanel() {
 
 function Actions({ folder, workspace }: { folder?: string; workspace?: string }) {
   const t = useTranslations("files");
-  const notify = useNotify();
-  const create = useCreateFolder();
   const [naming, setNaming] = useState(false);
-  const [name, setName] = useState("");
   const uploads = useUploads();
 
-  if (naming) {
-    return (
-      <form
-        className="flex items-center gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!name.trim()) return;
-          create.mutate(
-            { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
-            {
-              onSuccess: () => {
-                setNaming(false);
-                setName("");
-              },
-              onError: notify.error,
-            },
-          );
-        }}
-      >
-        <TextInput
-          size="xs"
-          autoFocus
-          value={name}
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder={t("folderName")}
-          aria-label={t("folderName")}
-        />
-        <Button size="compact-sm" type="submit" loading={create.isPending}>
-          {t("create")}
-        </Button>
-        <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setNaming(false)}>
-          {t("cancel")}
-        </Button>
-      </form>
-    );
-  }
   return (
     <>
       <Button
@@ -258,7 +220,57 @@ function Actions({ folder, workspace }: { folder?: string; workspace?: string })
           </Button>
         )}
       </FileButton>
+      <FormModal opened={naming} onClose={() => setNaming(false)} title={t("newFolder")} size="md">
+        <NewFolder folder={folder} workspace={workspace} onDone={() => setNaming(false)} />
+      </FormModal>
     </>
+  );
+}
+
+function NewFolder({
+  folder,
+  workspace,
+  onDone,
+}: {
+  folder?: string;
+  workspace?: string;
+  onDone: () => void;
+}) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const create = useCreateFolder();
+  const [name, setName] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("newFolder")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        create.mutate(
+          { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("folderName")}
+        value={name}
+        onChange={(e) => setName(e.currentTarget.value)}
+      />
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+          {t("create")}
+        </Button>
+      </FormActions>
+    </form>
   );
 }
 

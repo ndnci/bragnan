@@ -993,13 +993,15 @@
       "unarchive": "Ripristina",
       "archived": "archiviato",
       "delete": "Elimina {name}",
-      "confirmDelete": "Elimina l’elenco"
+      "confirmDelete": "Elimina l’elenco",
+      "new": "Nuovo elenco"
     },
     "labels": {
       "title": "Etichette",
       "name": "Etichetta",
       "none": "Ancora nessuna etichetta.",
-      "delete": "Elimina l’etichetta {name}"
+      "delete": "Elimina l’etichetta {name}",
+      "new": "Nuova etichetta"
     },
     "colors": {
       "violet": "Viola",
@@ -1045,7 +1047,8 @@
       "reminders": "I miei promemoria",
       "noReminders": "Nessun promemoria. Solo tu vedi i tuoi promemoria.",
       "removeReminder": "Rimuovi il promemoria",
-      "addReminder": "Ricordamelo il"
+      "addReminder": "Ricordamelo il",
+      "newReminder": "Aggiungi un promemoria"
     },
     "linkKinds": {
       "run": "conversazione",
@@ -1334,7 +1337,8 @@
       "login": "Credenziale salvata",
       "loginPlaceholder": "Scegli una credenziale",
       "site": "Sito",
-      "add": "Consenti"
+      "add": "Consenti",
+      "new": "Consenti un accesso"
     },
     "history": {
       "title": "Cronologia delle esecuzioni",
@@ -1512,7 +1516,6 @@
       "edit": "Modifica",
       "delete": "Elimina",
       "deleteConfirm": "Eliminare la regola “{name}”? I file già spostati restano dove sono.",
-      "cancel": "Annulla",
       "check": "Anteprima",
       "save": "Salva regola",
       "fields": {
@@ -2575,10 +2578,12 @@
       "toolExternal": "Agire fuori da Bragnan con «{tool}» (ti chiede prima)"
     },
     "secrets": {
-      "isSet": "Salvato. Inserisci un nuovo valore per sostituirlo.",
+      "isSet": "Salvato.",
       "notSet": "Non ancora impostato.",
       "clear": "Rimuovi",
-      "saved": "{label} salvato."
+      "saved": "{label} salvato.",
+      "enter": "Inserisci un valore",
+      "replace": "Sostituisci"
     },
     "frame": {
       "confirmTitle": "Consentire questa azione?",

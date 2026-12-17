@@ -993,13 +993,15 @@
       "unarchive": "Restaurer",
       "archived": "archivée",
       "delete": "Supprimer {name}",
-      "confirmDelete": "Supprimer la liste"
+      "confirmDelete": "Supprimer la liste",
+      "new": "Nouvelle liste"
     },
     "labels": {
       "title": "Étiquettes",
       "name": "Étiquette",
       "none": "Aucune étiquette pour l’instant.",
-      "delete": "Supprimer l’étiquette {name}"
+      "delete": "Supprimer l’étiquette {name}",
+      "new": "Nouvelle étiquette"
     },
     "colors": {
       "violet": "Violet",
@@ -1045,7 +1047,8 @@
       "reminders": "Mes rappels",
       "noReminders": "Aucun rappel. Vous seul voyez vos rappels.",
       "removeReminder": "Retirer le rappel",
-      "addReminder": "Me le rappeler le"
+      "addReminder": "Me le rappeler le",
+      "newReminder": "Ajouter un rappel"
     },
     "linkKinds": {
       "run": "conversation",
@@ -1334,7 +1337,8 @@
       "login": "Identifiant enregistré",
       "loginPlaceholder": "Choisir un identifiant",
       "site": "Site",
-      "add": "Autoriser"
+      "add": "Autoriser",
+      "new": "Autoriser une connexion"
     },
     "history": {
       "title": "Historique des exécutions",
@@ -1512,7 +1516,6 @@
       "edit": "Modifier",
       "delete": "Supprimer",
       "deleteConfirm": "Supprimer la règle « {name} » ? Les fichiers déjà déplacés restent où ils sont.",
-      "cancel": "Annuler",
       "check": "Aperçu",
       "save": "Enregistrer la règle",
       "fields": {
@@ -2575,10 +2578,12 @@
       "toolExternal": "Agir hors de Bragnan avec « {tool} » (vous demande d’abord)"
     },
     "secrets": {
-      "isSet": "Enregistré. Saisissez une nouvelle valeur pour le remplacer.",
+      "isSet": "Enregistré.",
       "notSet": "Pas encore renseigné.",
       "clear": "Retirer",
-      "saved": "{label} enregistré."
+      "saved": "{label} enregistré.",
+      "enter": "Saisir une valeur",
+      "replace": "Remplacer"
     },
     "frame": {
       "confirmTitle": "Autoriser cette action ?",

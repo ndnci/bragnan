@@ -2,7 +2,7 @@
 
 import type { Schemas } from "@bragnan/sdk";
 import { ActionIcon, Badge, Button, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
-import { IconCake, IconPencil } from "@tabler/icons-react";
+import { IconCake, IconPencil, IconPlus } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -17,6 +17,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { relationshipLabel } from "@/lib/relationship";
 import { useUi } from "@/lib/store";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { RelationshipField } from "./RelationshipField";
 
@@ -46,18 +47,15 @@ export function People() {
         title={t("people.title")}
         intro={t("people.intro")}
         actions={
-          <Button size="compact-sm" onClick={() => setEditing("new")}>
+          <Button
+            size="xs"
+            leftSection={<IconPlus size={14} aria-hidden="true" />}
+            onClick={() => setEditing("new")}
+          >
             {t("people.add")}
           </Button>
         }
       >
-        {current && (
-          <PersonForm
-            key={current === "new" ? "new" : current.entity_id}
-            person={current === "new" ? null : current}
-            onDone={done}
-          />
-        )}
         <TextInput
           size="xs"
           label={t("people.search")}
@@ -76,6 +74,16 @@ export function People() {
           </ul>
         )}
       </Card>
+      {current && (
+        <FormModal
+          key={current === "new" ? "new" : current.entity_id}
+          opened
+          onClose={done}
+          title={current === "new" ? t("people.add") : current.name}
+        >
+          <PersonForm person={current === "new" ? null : current} onDone={done} />
+        </FormModal>
+      )}
     </div>
   );
 }
@@ -153,14 +161,21 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
       birthday: hasBirthday ? { day, month, year: typeof year === "number" ? year : null } : null,
       remind_birthday: remind,
     };
-    const done = { onError: notify.error, onSuccess: onDone };
+    const done = {
+      onError: notify.error,
+      onSuccess: () => {
+        notify.saved();
+        onDone();
+      },
+    };
     if (person) update.mutate({ id: person.entity_id, ...body }, done);
     else create.mutate({ name: name.trim(), ...body }, done);
   };
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex flex-col gap-3"
+      aria-label={person ? person.name : t("people.add")}
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -168,7 +183,7 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <TextInput
-          size="xs"
+          data-autofocus
           label={t("people.name")}
           value={name}
           disabled={!!person}
@@ -177,7 +192,6 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
         />
         <RelationshipField value={relationship} error={errs.relationship} onChange={setRelationship} />
         <TextInput
-          size="xs"
           label={t("people.nickname")}
           value={nickname}
           error={errs.nickname}
@@ -185,7 +199,6 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
         />
         <div className="grid grid-cols-3 gap-2">
           <NumberInput
-            size="xs"
             label={t("people.day")}
             min={1}
             max={31}
@@ -193,26 +206,11 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
             onChange={setDay}
             error={errs.birthday}
           />
-          <NumberInput
-            size="xs"
-            label={t("people.month")}
-            min={1}
-            max={12}
-            value={month}
-            onChange={setMonth}
-          />
-          <NumberInput
-            size="xs"
-            label={t("people.year")}
-            min={1900}
-            max={2100}
-            value={year}
-            onChange={setYear}
-          />
+          <NumberInput label={t("people.month")} min={1} max={12} value={month} onChange={setMonth} />
+          <NumberInput label={t("people.year")} min={1900} max={2100} value={year} onChange={setYear} />
         </div>
       </div>
       <Textarea
-        size="xs"
         autosize
         minRows={2}
         label={t("people.notes")}
@@ -221,25 +219,16 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
         onChange={(e) => setNotes(e.currentTarget.value)}
       />
       <Switch
-        size="xs"
         color="accent"
         label={t("people.remind")}
         checked={remind}
         onChange={(e) => setRemind(e.currentTarget.checked)}
       />
-      <div className="flex gap-2">
-        <Button
-          type="submit"
-          size="compact-sm"
-          disabled={!person && !name.trim()}
-          loading={mutation.isPending}
-        >
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!person && !name.trim()} loading={mutation.isPending}>
           {t("actions.save")}
         </Button>
-        <Button size="compact-sm" variant="default" onClick={onDone}>
-          {t("actions.cancel")}
-        </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

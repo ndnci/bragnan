@@ -17,6 +17,7 @@ import {
   type RegistrySubmission,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { describePermission, localized } from "./text";
 
@@ -104,13 +105,56 @@ function RegistryCard() {
 
 function SubmitCard() {
   const t = useTranslations("registry.submit");
+  const [open, setOpen] = useState(false);
+  return (
+    <Card
+      id="registry-submit"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconUpload size={14} aria-hidden="true" />}
+          onClick={() => setOpen(true)}
+        >
+          {t("title")}
+        </Button>
+      }
+    >
+      <FormModal opened={open} onClose={() => setOpen(false)} title={t("title")}>
+        <SubmitForm onDone={() => setOpen(false)} />
+      </FormModal>
+    </Card>
+  );
+}
+
+function SubmitForm({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("registry.submit");
   const notify = useNotify();
   const submit = useSubmitApp();
   const setFocus = useUi((s) => s.setFocusSubmission);
   const [file, setFile] = useState<File | null>(null);
   const [notes, setNotes] = useState("");
   return (
-    <Card id="registry-submit" title={t("title")} intro={t("intro")}>
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("title")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!file) return;
+        submit.mutate(
+          { file, notes },
+          {
+            onSuccess: (s) => {
+              notify.saved(s.status === "pending" ? t("sent") : t("checksFailed"));
+              onDone();
+              setFocus(s.id);
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <FileButton accept=".bragnan,application/zip,application/octet-stream" onChange={setFile}>
           {(props) => (
@@ -135,31 +179,12 @@ function SubmitCard() {
         minRows={2}
         onChange={(e) => setNotes(e.currentTarget.value)}
       />
-      <div>
-        <Button
-          size="compact-sm"
-          disabled={!file}
-          loading={submit.isPending}
-          onClick={() =>
-            file &&
-            submit.mutate(
-              { file, notes },
-              {
-                onSuccess: (s) => {
-                  notify.saved(s.status === "pending" ? t("sent") : t("checksFailed"));
-                  setFile(null);
-                  setNotes("");
-                  setFocus(s.id);
-                },
-                onError: notify.error,
-              },
-            )
-          }
-        >
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!file} loading={submit.isPending}>
           {t("send")}
         </Button>
-      </div>
-    </Card>
+      </FormActions>
+    </form>
   );
 }
 

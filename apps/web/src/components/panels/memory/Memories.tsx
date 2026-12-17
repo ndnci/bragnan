@@ -17,6 +17,7 @@ import {
   IconDownload,
   IconInfoCircle,
   IconPencil,
+  IconPlus,
   IconSearch,
   IconTrash,
   IconUpload,
@@ -38,6 +39,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Item = Schemas["MemoryItem"];
@@ -65,6 +67,7 @@ export function Memories() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [why, setWhy] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   return (
     <div className="flex flex-col gap-4">
@@ -72,7 +75,18 @@ export function Memories() {
         id="memories-title"
         title={t("memories.title")}
         intro={t("memories.intro")}
-        actions={<ExportImport />}
+        actions={
+          <>
+            <ExportImport />
+            <Button
+              size="compact-sm"
+              leftSection={<IconPlus size={14} aria-hidden="true" />}
+              onClick={() => setAdding(true)}
+            >
+              {t("add.title")}
+            </Button>
+          </>
+        }
       >
         <form
           className="flex flex-wrap items-end gap-2"
@@ -138,8 +152,10 @@ export function Memories() {
           </ul>
         )}
       </Card>
-      <AddMemory />
       <DangerZone />
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add.title")}>
+        <AddMemory onDone={() => setAdding(false)} />
+      </FormModal>
       <WhyModal id={why} onClose={() => setWhy(null)} />
     </div>
   );
@@ -385,7 +401,7 @@ function WhyModal({ id, onClose }: { id: string | null; onClose: () => void }) {
   );
 }
 
-function AddMemory() {
+function AddMemory({ onDone }: { onDone: () => void }) {
   const t = useTranslations("memory");
   const create = useCreateMemory();
   const notify = useNotify();
@@ -393,9 +409,11 @@ function AddMemory() {
   const [content, setContent] = useState("");
   const [layer, setLayer] = useState<string>("semantic");
   return (
-    <Card id="add-memory-title" title={t("add.title")} intro={t("add.intro")}>
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-sm text-muted">{t("add.intro")}</p>
       <form
         className="flex flex-col gap-3"
+        aria-label={t("add.title")}
         onSubmit={(e) => {
           e.preventDefault();
           create.mutate(
@@ -403,15 +421,15 @@ function AddMemory() {
             {
               onError: notify.error,
               onSuccess: (r) => {
-                setContent("");
                 notify.saved(t(`outcomes.${r.outcome}`));
+                onDone();
               },
             },
           );
         }}
       >
         <Textarea
-          size="xs"
+          data-autofocus
           autosize
           minRows={2}
           label={t("add.content")}
@@ -420,27 +438,20 @@ function AddMemory() {
           error={errs.content}
           onChange={(e) => setContent(e.currentTarget.value)}
         />
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            size="xs"
-            className="w-44"
-            label={t("memories.layer")}
-            value={layer}
-            onChange={(v) => setLayer(v ?? "semantic")}
-            data={LAYERS.map((l) => ({ value: l, label: t(`layers.${l}`) }))}
-          />
-          <Button
-            type="submit"
-            size="compact-sm"
-            mb={2}
-            disabled={content.trim().length < 3}
-            loading={create.isPending}
-          >
+        <Select
+          label={t("memories.layer")}
+          value={layer}
+          allowDeselect={false}
+          onChange={(v) => setLayer(v ?? "semantic")}
+          data={LAYERS.map((l) => ({ value: l, label: t(`layers.${l}`) }))}
+        />
+        <FormActions onCancel={onDone}>
+          <Button type="submit" disabled={content.trim().length < 3} loading={create.isPending}>
             {t("add.submit")}
           </Button>
-        </div>
+        </FormActions>
       </form>
-    </Card>
+    </div>
   );
 }
 
@@ -492,39 +503,61 @@ function ExportImport() {
 
 function DangerZone() {
   const t = useTranslations("memory");
+  const [open, setOpen] = useState(false);
+  return (
+    <Card
+      id="forget-all-title"
+      title={t("forgetAll.title")}
+      intro={t("forgetAll.intro")}
+      actions={
+        <Button size="compact-sm" variant="light" color="red" onClick={() => setOpen(true)}>
+          {t("forgetAll.button")}
+        </Button>
+      }
+    >
+      <FormModal opened={open} onClose={() => setOpen(false)} title={t("forgetAll.title")}>
+        <ForgetAll onDone={() => setOpen(false)} />
+      </FormModal>
+    </Card>
+  );
+}
+
+function ForgetAll({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("memory");
   const forgetAll = useForgetEverything();
   const notify = useNotify();
   const [typed, setTyped] = useState("");
   const phrase = t("forgetAll.phrase");
+  const ready = typed.trim().toLowerCase() === phrase.toLowerCase();
   return (
-    <Card id="forget-all-title" title={t("forgetAll.title")} intro={t("forgetAll.intro")}>
-      <div className="flex flex-wrap items-end gap-2">
-        <TextInput
-          className="min-w-0 flex-1"
-          size="xs"
-          label={t("forgetAll.type", { phrase })}
-          value={typed}
-          onChange={(e) => setTyped(e.currentTarget.value)}
-        />
-        <Button
-          size="compact-sm"
-          color="red"
-          mb={2}
-          disabled={typed.trim().toLowerCase() !== phrase.toLowerCase()}
-          loading={forgetAll.isPending}
-          onClick={() =>
-            forgetAll.mutate(undefined, {
-              onError: notify.error,
-              onSuccess: () => {
-                setTyped("");
-                notify.saved(t("forgetAll.done"));
-              },
-            })
-          }
-        >
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("forgetAll.title")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!ready) return;
+        forgetAll.mutate(undefined, {
+          onError: notify.error,
+          onSuccess: () => {
+            notify.saved(t("forgetAll.done"));
+            onDone();
+          },
+        });
+      }}
+    >
+      <p className="m-0 text-sm text-muted">{t("forgetAll.intro")}</p>
+      <TextInput
+        data-autofocus
+        label={t("forgetAll.type", { phrase })}
+        value={typed}
+        autoComplete="off"
+        onChange={(e) => setTyped(e.currentTarget.value)}
+      />
+      <FormActions onCancel={onDone}>
+        <Button type="submit" color="red" disabled={!ready} loading={forgetAll.isPending}>
           {t("forgetAll.button")}
         </Button>
-      </div>
-    </Card>
+      </FormActions>
+    </form>
   );
 }

@@ -993,13 +993,15 @@
       "unarchive": "Restore",
       "archived": "archived",
       "delete": "Delete {name}",
-      "confirmDelete": "Delete the list"
+      "confirmDelete": "Delete the list",
+      "new": "New list"
     },
     "labels": {
       "title": "Labels",
       "name": "Label",
       "none": "No labels yet.",
-      "delete": "Delete the label {name}"
+      "delete": "Delete the label {name}",
+      "new": "New label"
     },
     "colors": {
       "violet": "Violet",
@@ -1045,7 +1047,8 @@
       "reminders": "My reminders",
       "noReminders": "No reminder. Only you see your reminders.",
       "removeReminder": "Remove the reminder",
-      "addReminder": "Remind me at"
+      "addReminder": "Remind me at",
+      "newReminder": "Add a reminder"
     },
     "linkKinds": {
       "run": "conversation",
@@ -1334,7 +1337,8 @@
       "login": "Saved login",
       "loginPlaceholder": "Choose a login",
       "site": "Site",
-      "add": "Allow"
+      "add": "Allow",
+      "new": "Allow a sign-in"
     },
     "history": {
       "title": "Run history",
@@ -1512,7 +1516,6 @@
       "edit": "Edit",
       "delete": "Delete",
       "deleteConfirm": "Delete the rule “{name}”? Files it already moved stay where they are.",
-      "cancel": "Cancel",
       "check": "Preview",
       "save": "Save rule",
       "fields": {
@@ -2575,10 +2578,12 @@
       "toolExternal": "Act outside Bragnan with “{tool}” (asks you first)"
     },
     "secrets": {
-      "isSet": "Saved. Type a new value to replace it.",
+      "isSet": "Saved.",
       "notSet": "Not set yet.",
       "clear": "Remove",
-      "saved": "{label} saved."
+      "saved": "{label} saved.",
+      "enter": "Enter a value",
+      "replace": "Replace"
     },
     "frame": {
       "confirmTitle": "Allow this action?",

@@ -43,6 +43,7 @@ import {
   type FileEntry,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { folderPaths, formatBytes, previewKind } from "./format";
 import { FileBadges, FileIcon } from "./Rows";
@@ -413,85 +414,29 @@ function Links({ file: f }: { file: FileEntry }) {
   const format = useFormatter();
   const notify = useNotify();
   const links = useFileLinks(f.id);
-  const create = useCreateFileLink();
   const revoke = useRevokeFileLink();
-  const [hours, setHours] = useState("168");
-  const [max, setMax] = useState<number | string>("");
+  const [adding, setAdding] = useState(false);
   const [created, setCreated] = useState<string | null>(null);
   const now = useNow({ updateInterval: 60_000 }).getTime();
 
   return (
-    <Card id="file-links" title={t("links.title")} intro={t("links.intro")}>
-      <form
-        className="flex flex-wrap items-end gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          create.mutate(
-            {
-              id: f.id,
-              expires_in_hours: Number(hours),
-              max_downloads: typeof max === "number" ? max : null,
-            },
-            {
-              onSuccess: (c) => setCreated(`${window.location.origin}/api/v1/share/${c.token}`),
-              onError: notify.error,
-            },
-          );
-        }}
-      >
-        <Select
-          label={t("links.expires")}
-          data={EXPIRY.map((h) => ({ value: String(h), label: t("links.expiry", { hours: h }) }))}
-          value={hours}
-          onChange={(v) => setHours(v ?? "168")}
-          allowDeselect={false}
-          className="w-44"
-        />
-        <NumberInput
-          label={t("links.maxDownloads")}
-          placeholder={t("links.unlimited")}
-          value={max}
-          onChange={setMax}
-          min={1}
-          max={10000}
-          className="w-44"
-        />
+    <Card
+      id="file-links"
+      title={t("links.title")}
+      intro={t("links.intro")}
+      actions={
         <Button
-          type="submit"
+          size="xs"
           leftSection={<IconLink size={14} aria-hidden="true" />}
-          loading={create.isPending}
+          onClick={() => {
+            setCreated(null);
+            setAdding(true);
+          }}
         >
           {t("links.create")}
         </Button>
-      </form>
-      {created && (
-        <div className="flex flex-col gap-2 rounded-xl border border-accent/40 bg-surface px-3 py-2">
-          <span className="text-xs text-muted">{t("links.once")}</span>
-          <div className="flex items-center gap-2">
-            <code className="min-w-0 flex-1 truncate text-xs" aria-label={t("links.url")}>
-              {created}
-            </code>
-            <CopyButton value={created}>
-              {({ copied, copy }) => (
-                <Button
-                  size="compact-sm"
-                  variant="default"
-                  onClick={copy}
-                  leftSection={
-                    copied ? (
-                      <IconCheck size={14} aria-hidden="true" />
-                    ) : (
-                      <IconCopy size={14} aria-hidden="true" />
-                    )
-                  }
-                >
-                  {copied ? t("links.copied") : t("links.copy")}
-                </Button>
-              )}
-            </CopyButton>
-          </div>
-        </div>
-      )}
+      }
+    >
       {links.data && links.data.length === 0 ? (
         <Empty>{t("links.empty")}</Empty>
       ) : (
@@ -537,6 +482,117 @@ function Links({ file: f }: { file: FileEntry }) {
           })}
         </ul>
       )}
+      <FormModal
+        opened={adding}
+        onClose={() => setAdding(false)}
+        title={t("links.create")}
+        guarded={created !== null}
+      >
+        {created ? (
+          <CreatedLink url={created} onDone={() => setAdding(false)} />
+        ) : (
+          <NewLink file={f.id} onCreated={setCreated} onCancel={() => setAdding(false)} />
+        )}
+      </FormModal>
     </Card>
+  );
+}
+
+function NewLink({
+  file,
+  onCreated,
+  onCancel,
+}: {
+  file: string;
+  onCreated: (url: string) => void;
+  onCancel: () => void;
+}) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const create = useCreateFileLink();
+  const [hours, setHours] = useState("168");
+  const [max, setMax] = useState<number | string>("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("links.create")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          {
+            id: file,
+            expires_in_hours: Number(hours),
+            max_downloads: typeof max === "number" ? max : null,
+          },
+          {
+            onSuccess: (c) => onCreated(`${window.location.origin}/api/v1/share/${c.token}`),
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Select
+          label={t("links.expires")}
+          data={EXPIRY.map((h) => ({ value: String(h), label: t("links.expiry", { hours: h }) }))}
+          value={hours}
+          onChange={(v) => setHours(v ?? "168")}
+          allowDeselect={false}
+        />
+        <NumberInput
+          label={t("links.maxDownloads")}
+          placeholder={t("links.unlimited")}
+          value={max}
+          onChange={setMax}
+          min={1}
+          max={10000}
+        />
+      </div>
+      <FormActions onCancel={onCancel}>
+        <Button type="submit" loading={create.isPending}>
+          {t("links.create")}
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+/** The new link, shown this one time. */
+function CreatedLink({ url, onDone }: { url: string; onDone: () => void }) {
+  const t = useTranslations("files");
+  const tc = useTranslations("common");
+  return (
+    <div className="flex flex-col gap-3" role="status">
+      <span className="text-sm text-muted">{t("links.once")}</span>
+      <div className="flex items-center gap-2">
+        <code
+          className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1 text-xs"
+          aria-label={t("links.url")}
+        >
+          {url}
+        </code>
+        <CopyButton value={url}>
+          {({ copied, copy }) => (
+            <Button
+              size="compact-sm"
+              variant="default"
+              onClick={copy}
+              leftSection={
+                copied ? (
+                  <IconCheck size={14} aria-hidden="true" />
+                ) : (
+                  <IconCopy size={14} aria-hidden="true" />
+                )
+              }
+            >
+              {copied ? t("links.copied") : t("links.copy")}
+            </Button>
+          )}
+        </CopyButton>
+      </div>
+      <Button className="self-end" onClick={onDone}>
+        {tc("done")}
+      </Button>
+    </div>
   );
 }

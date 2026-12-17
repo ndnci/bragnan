@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Badge, Button, Select, TextInput } from "@mantine/core";
-import { IconArchive, IconArchiveOff, IconTrash, IconX } from "@tabler/icons-react";
+import { IconArchive, IconArchiveOff, IconPlus, IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -14,6 +14,7 @@ import {
   useUpdateTaskList,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { COLORS, mantineColor } from "./meta";
 
@@ -44,8 +45,6 @@ function ColorSelect({ value, onChange }: { value: string; onChange: (v: string)
   const t = useTranslations("tasks");
   return (
     <Select
-      className="w-[110px]"
-      size="xs"
       label={t("lists.color")}
       data={COLORS.map((c) => ({ value: c, label: t(`colors.${c}`) }))}
       value={value}
@@ -58,54 +57,23 @@ function ColorSelect({ value, onChange }: { value: string; onChange: (v: string)
 function Lists() {
   const t = useTranslations("tasks");
   const lists = useTaskLists(true);
-  const create = useCreateTaskList();
   const update = useUpdateTaskList();
   const remove = useDeleteTaskList();
   const notify = useNotify();
-  const errs = fieldErrors(create.error, useTranslations());
-  const [name, setName] = useState("");
-  const [kind, setKind] = useState<"list" | "project">("list");
-  const [color, setColor] = useState("violet");
+  const [adding, setAdding] = useState(false);
   const [confirm, setConfirm] = useState<string | null>(null);
   return (
     <div className="flex flex-col gap-3">
-      <h4 className="m-0 text-[13px] font-semibold">{t("lists.lists")}</h4>
-      <form
-        className="flex flex-wrap items-end gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          create.mutate(
-            { name: name.trim(), kind, color },
-            { onError: notify.error, onSuccess: () => setName("") },
-          );
-        }}
-      >
-        <TextInput
-          className="min-w-0 flex-1"
-          size="xs"
-          label={t("lists.name")}
-          value={name}
-          maxLength={120}
-          error={errs.name}
-          onChange={(e) => setName(e.currentTarget.value)}
-        />
-        <Select
-          className="w-[110px]"
-          size="xs"
-          label={t("lists.kind")}
-          data={[
-            { value: "list", label: t("lists.kinds.list") },
-            { value: "project", label: t("lists.kinds.project") },
-          ]}
-          value={kind}
-          allowDeselect={false}
-          onChange={(v) => setKind((v as "list" | "project") ?? "list")}
-        />
-        <ColorSelect value={color} onChange={setColor} />
-        <Button type="submit" size="compact-sm" mb={2} disabled={!name.trim()} loading={create.isPending}>
-          {t("add")}
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="m-0 text-[13px] font-semibold">{t("lists.lists")}</h4>
+        <Button
+          size="compact-sm"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("lists.new")}
         </Button>
-      </form>
+      </div>
       {!lists.data || lists.data.length === 0 ? (
         <Empty>{t("lists.none")}</Empty>
       ) : (
@@ -162,6 +130,9 @@ function Lists() {
           ))}
         </ul>
       )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("lists.new")} size="md">
+        <NewList onDone={() => setAdding(false)} />
+      </FormModal>
     </div>
   );
 }
@@ -169,39 +140,21 @@ function Lists() {
 function Labels() {
   const t = useTranslations("tasks");
   const labels = useTaskLabels();
-  const create = useCreateTaskLabel();
   const remove = useDeleteTaskLabel();
   const notify = useNotify();
-  const errs = fieldErrors(create.error, useTranslations());
-  const [name, setName] = useState("");
-  const [color, setColor] = useState("grey");
+  const [adding, setAdding] = useState(false);
   return (
     <div className="flex flex-col gap-3">
-      <h4 className="m-0 text-[13px] font-semibold">{t("labels.title")}</h4>
-      <form
-        className="flex flex-wrap items-end gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          create.mutate(
-            { name: name.trim(), color },
-            { onError: notify.error, onSuccess: () => setName("") },
-          );
-        }}
-      >
-        <TextInput
-          className="min-w-0 flex-1"
-          size="xs"
-          label={t("labels.name")}
-          value={name}
-          maxLength={60}
-          error={errs.name}
-          onChange={(e) => setName(e.currentTarget.value)}
-        />
-        <ColorSelect value={color} onChange={setColor} />
-        <Button type="submit" size="compact-sm" mb={2} disabled={!name.trim()} loading={create.isPending}>
-          {t("add")}
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="m-0 text-[13px] font-semibold">{t("labels.title")}</h4>
+        <Button
+          size="compact-sm"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("labels.new")}
         </Button>
-      </form>
+      </div>
       {!labels.data || labels.data.length === 0 ? (
         <Empty>{t("labels.none")}</Empty>
       ) : (
@@ -229,6 +182,108 @@ function Labels() {
           ))}
         </ul>
       )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("labels.new")} size="md">
+        <NewLabel onDone={() => setAdding(false)} />
+      </FormModal>
     </div>
+  );
+}
+
+function NewList({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("tasks");
+  const create = useCreateTaskList();
+  const notify = useNotify();
+  const errs = fieldErrors(create.error, useTranslations());
+  const [name, setName] = useState("");
+  const [kind, setKind] = useState<"list" | "project">("list");
+  const [color, setColor] = useState("violet");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("lists.new")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          { name: name.trim(), kind, color },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("lists.name")}
+        value={name}
+        maxLength={120}
+        error={errs.name}
+        onChange={(e) => setName(e.currentTarget.value)}
+      />
+      <div className="grid grid-cols-2 gap-3">
+        <Select
+          label={t("lists.kind")}
+          data={[
+            { value: "list", label: t("lists.kinds.list") },
+            { value: "project", label: t("lists.kinds.project") },
+          ]}
+          value={kind}
+          allowDeselect={false}
+          onChange={(v) => setKind((v as "list" | "project") ?? "list")}
+        />
+        <ColorSelect value={color} onChange={setColor} />
+      </div>
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+          {t("add")}
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+function NewLabel({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("tasks");
+  const create = useCreateTaskLabel();
+  const notify = useNotify();
+  const errs = fieldErrors(create.error, useTranslations());
+  const [name, setName] = useState("");
+  const [color, setColor] = useState("grey");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("labels.new")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        create.mutate(
+          { name: name.trim(), color },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("labels.name")}
+        value={name}
+        maxLength={60}
+        error={errs.name}
+        onChange={(e) => setName(e.currentTarget.value)}
+      />
+      <ColorSelect value={color} onChange={setColor} />
+      <FormActions onCancel={onDone}>
+        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+          {t("add")}
+        </Button>
+      </FormActions>
+    </form>
   );
 }

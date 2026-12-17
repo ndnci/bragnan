@@ -993,13 +993,15 @@
       "unarchive": "Restaurar",
       "archived": "archivada",
       "delete": "Borrar {name}",
-      "confirmDelete": "Borrar la lista"
+      "confirmDelete": "Borrar la lista",
+      "new": "Nueva lista"
     },
     "labels": {
       "title": "Etiquetas",
       "name": "Etiqueta",
       "none": "Aún no hay etiquetas.",
-      "delete": "Borrar la etiqueta {name}"
+      "delete": "Borrar la etiqueta {name}",
+      "new": "Nueva etiqueta"
     },
     "colors": {
       "violet": "Violeta",
@@ -1045,7 +1047,8 @@
       "reminders": "Mis recordatorios",
       "noReminders": "Sin recordatorios. Solo tú ves tus recordatorios.",
       "removeReminder": "Quitar el recordatorio",
-      "addReminder": "Recuérdamelo el"
+      "addReminder": "Recuérdamelo el",
+      "newReminder": "Añadir un recordatorio"
     },
     "linkKinds": {
       "run": "conversación",
@@ -1334,7 +1337,8 @@
       "login": "Credencial guardada",
       "loginPlaceholder": "Elegir una credencial",
       "site": "Sitio",
-      "add": "Permitir"
+      "add": "Permitir",
+      "new": "Permitir un inicio de sesión"
     },
     "history": {
       "title": "Historial de ejecuciones",
@@ -1512,7 +1516,6 @@
       "edit": "Editar",
       "delete": "Eliminar",
       "deleteConfirm": "¿Eliminar la regla «{name}»? Los archivos ya movidos se quedan donde están.",
-      "cancel": "Cancelar",
       "check": "Vista previa",
       "save": "Guardar regla",
       "fields": {
@@ -2575,10 +2578,12 @@
       "toolExternal": "Actuar fuera de Bragnan con «{tool}» (te pregunta antes)"
     },
     "secrets": {
-      "isSet": "Guardado. Escribe un valor nuevo para reemplazarlo.",
+      "isSet": "Guardado.",
       "notSet": "Todavía no definido.",
       "clear": "Quitar",
-      "saved": "{label} guardado."
+      "saved": "{label} guardado.",
+      "enter": "Introducir un valor",
+      "replace": "Reemplazar"
     },
     "frame": {
       "confirmTitle": "¿Permitir esta acción?",
