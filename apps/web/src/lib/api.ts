@@ -1055,6 +1055,7 @@ export const memoryKeys = {
   chunks: (id: string) => ["memory", "chunks", id] as const,
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
+  universe: ["memory", "universe"] as const,
   people: (q: string) => ["memory", "people", q] as const,
   duplicates: ["memory", "people-duplicates"] as const,
   birthdays: ["memory", "birthdays"] as const,
@@ -1262,6 +1263,16 @@ export function useGraph(center: string | null, kinds: string[], depth = 2) {
           params: { query: { center: center ?? undefined, kinds: k || undefined, depth, limit: 150 } },
         }),
       ),
+  });
+}
+
+/** Everything the home screen shows around the sphere: the heaviest nodes of the memory graph. */
+export function useUniverse() {
+  return useQuery({
+    queryKey: memoryKeys.universe,
+    staleTime: 60_000,
+    placeholderData: (prev) => prev,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/graph", { params: { query: { depth: 2, limit: 400 } } })),
   });
 }
 

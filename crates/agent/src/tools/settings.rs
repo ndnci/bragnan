@@ -1,5 +1,5 @@
 //! Settings from the chat (ADR-0040): `find_settings` says which settings exist, their current
-//! values and where they are in Settings; `change_setting` changes a comfort setting through the
+//! values and where they are in the app; `change_setting` changes a comfort setting through the
 //! same functions as the Settings screens. Settings that guard the account or the permissions are
 //! found but never changed here (see [`crate::settings_catalog`]).
 
@@ -27,7 +27,7 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Find settings",
     description: "Lists the person's settings and preferences (appearance, language, time zone, voice, \
                   notifications, quiet hours, browser recording, permissions, sign-in...): what each \
-                  does, its current value and where it is in Settings. Use it when they ask whether an \
+                  does, its current value and where it is in the app. Use it when they ask whether an \
                   option exists or want something changed. Search with English words.",
     parameters: json!({
         "type": "object",
@@ -45,6 +45,7 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 
 fn describe(s: &Setting, now: Option<&Value>) -> String {
     let (id, about, section) = (s.id, s.about, s.section);
+    let space = catalog::space(section);
     let accepts = match s.kind {
         Kind::Text { max } => format!("text up to {max} characters"),
         Kind::Choice { values } => values.join(", "),
@@ -53,11 +54,11 @@ fn describe(s: &Setting, now: Option<&Value>) -> String {
         Kind::TimeZone => "an IANA time zone such as Europe/Paris".into(),
         Kind::Hours => "HH:MM-HH:MM, or off".into(),
         Kind::ScreenOnly => {
-            return format!("- {id}: {about} Changed only by the person, in Settings ({section}).");
+            return format!("- {id}: {about} Changed only by the person, in {space} ({section}).");
         }
     };
     let now = now.map_or_else(|| "unknown".to_owned(), Value::to_string);
-    format!("- {id}: {about} Now: {now}. Accepts: {accepts}. In Settings ({section}).")
+    format!("- {id}: {about} Now: {now}. Accepts: {accepts}. In {space} ({section}).")
 }
 
 impl Tool for FindSettings {

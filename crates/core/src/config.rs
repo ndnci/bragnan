@@ -289,7 +289,7 @@ pub struct OidcConfig {
     /// Scopes requested (`BRAGNAN_OIDC_SCOPES`, default `openid email profile`).
     pub scopes: String,
     /// Link a first sign-in to the account with the same email when the provider says the address
-    /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from Your account → Security).
+    /// is verified (`BRAGNAN_OIDC_LINK_BY_EMAIL`, default off: people link from My Bragnan → Security).
     pub link_by_email: bool,
     /// The provider's subject of the person this instance is for (`BRAGNAN_OIDC_OWNER_SUBJECT`):
     /// while nobody is set up, their first sign-in creates the first administrator, so no setup
@@ -309,7 +309,7 @@ pub struct ManagedProviderConfig {
     pub base_url: String,
     /// The key the instance presents (`BRAGNAN_MANAGED_PROVIDER_KEY` or `_KEY_FILE`).
     pub api_key: Secret<String>,
-    /// Shown in Settings → Models (`BRAGNAN_MANAGED_PROVIDER_NAME`, default "Included models").
+    /// Shown in My Bragnan → Models (`BRAGNAN_MANAGED_PROVIDER_NAME`, default "Included models").
     pub name: String,
     /// The model used until someone picks another (`BRAGNAN_MANAGED_PROVIDER_MODEL`).
     pub model: Option<String>,

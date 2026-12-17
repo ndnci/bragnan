@@ -169,7 +169,7 @@ fn reply_text(last: &str) -> String {
     let excerpt: String = last.chars().take(200).collect();
     format!(
         "Offline test model (no AI provider is connected): I received your message “{excerpt}”. \
-         Connect a model provider in Settings → Models for real answers."
+         Connect a model provider in My Bragnan → Models for real answers."
     )
 }
 

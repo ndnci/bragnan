@@ -27,8 +27,7 @@ export type PanelId =
   | "stats"
   | "apps"
   | "health"
-  | "settings"
-  // Opened from the account menu, not the orbital menu.
+  // Two spaces: what is yours, and what applies to everyone on the instance.
   | "account"
   | "admin";
 
@@ -43,13 +42,13 @@ interface UiState {
   focusTask: string | null;
   /** The person to show in the Memory panel (from a birthday notification). */
   focusPerson: string | null;
-  /** The section to show when Your account, Settings or Administration opens. */
+  /** The section to show when My Bragnan or Administration opens. */
   settingsTab: string | null;
   /** The automation open in the Automations panel (set from a notification too). */
   focusAutomation: string | null;
   /** A file to show in the Files panel (from a notification). */
   focusFile: string | null;
-  /** How Settings → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
+  /** How My Bragnan → Import opens: an archive upload, or a fetch over SSH (ADR-0057). */
   importMethod: "archive" | "ssh";
   setImportMethod: (method: "archive" | "ssh") => void;
   /** The app open in the Apps panel (`org.example.weather`), from a notification too. */
@@ -148,7 +147,7 @@ export const useUi = create<UiState>((set) => ({
   setFocusTask: (focusTask) => set({ focusTask }),
   openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
   setFocusPerson: (focusPerson) => set({ focusPerson }),
-  // Opens a section wherever it lives (Your account, Settings or Administration).
+  // Opens a section wherever it lives (My Bragnan or Administration).
   openSettings: (settingsTab) => {
     const panel = panelOfSection(settingsTab);
     set({ panel, lastPanel: panel, menuOpen: false, settingsTab });

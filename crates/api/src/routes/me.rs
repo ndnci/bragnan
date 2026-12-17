@@ -42,7 +42,7 @@ pub struct UserDto {
 #[derive(Serialize, ToSchema)]
 pub struct AgentDto {
     pub id: Uuid,
-    /// The user's kill switch is on (Settings → Permissions).
+    /// The user's kill switch is on (My Bragnan → Permissions).
     pub halted: bool,
 }
 

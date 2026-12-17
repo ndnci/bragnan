@@ -68,7 +68,7 @@ export function RunResult({
   const routed =
     view.routing !== null && (view.routing.tier === "light" || view.routing.reason === "escalated");
   const qc = useQueryClient();
-  const openPanel = useUi((s) => s.openPanel);
+  const openSettings = useUi((s) => s.openSettings);
   const pause = usePauseRun();
   const resume = useResumeRun();
   const done = isTerminal(view.phase);
@@ -291,7 +291,7 @@ export function RunResult({
               <p className="m-0 font-medium">{t("failed")}</p>
               {view.error && <p className="m-0 mt-0.5 text-muted">{view.error.message}</p>}
               {needsModels && (
-                <Button size="compact-sm" variant="light" mt="xs" onClick={() => openPanel("settings")}>
+                <Button size="compact-sm" variant="light" mt="xs" onClick={() => openSettings("models")}>
                   {t("openModels")}
                 </Button>
               )}

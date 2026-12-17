@@ -20,9 +20,8 @@
   "presence": {
     "greeting": "What’s on your mind?",
     "greetingNamed": "What’s on your mind, {name}?",
-    "hint": "Your intelligence, your infrastructure.",
     "state": {
-      "idle": "Here when you need me",
+      "idle": "Ready",
       "listening": "Listening",
       "transcribing": "Transcribing",
       "thinking": "Thinking",
@@ -77,19 +76,16 @@
         "label": "Health",
         "description": "Keep your instance healthy"
       },
-      "settings": {
-        "label": "Settings",
-        "description": "How your assistant works for you"
-      },
       "account": {
-        "label": "Your account",
-        "description": "Profile, sign-in, devices and the people you share with"
+        "label": "My Bragnan",
+        "description": "You, your assistant and what it is connected to"
       },
       "admin": {
         "label": "Administration",
-        "description": "Settings for everyone on this instance"
+        "description": "What applies to everyone on this instance"
       }
-    }
+    },
+    "turn": "Drag it or press the arrow keys to turn it"
   },
   "composer": {
     "label": "Message Bragnan",
@@ -100,13 +96,13 @@
     "mic": "Voice input",
     "micStop": "Stop listening",
     "micUnsupported": "Voice input is not supported by this browser.",
-    "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in Settings for full privacy.",
+    "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in My Bragnan for full privacy.",
     "send": "Send",
     "stop": "Stop",
     "sendHint": "Ctrl+Enter to send",
     "newTopic": "New topic",
     "newTopicActive": "Next message starts a new topic",
-    "unavailable": "Bragnan can’t act yet: connect a model provider in Settings.",
+    "unavailable": "Bragnan can’t act yet: connect a model provider in My Bragnan.",
     "steer": "Add to the current request",
     "steerPlaceholder": "Add an instruction while Bragnan works…",
     "uploading": "Uploading attachments…",
@@ -170,7 +166,7 @@
     "wrongRecovery": "This recovery code is not right or was already used.",
     "expired": "This sign-in has expired. Enter your email and password again.",
     "continueWith": "Continue with {name}",
-    "oidcNoAccount": "No account here is linked to that sign-in. If you already have an account, sign in with your password, then link it in Your account, Security. Otherwise ask for an invitation or for access.",
+    "oidcNoAccount": "No account here is linked to that sign-in. If you already have an account, sign in with your password, then link it in My Bragnan, Security. Otherwise ask for an invitation or for access.",
     "oidcFailed": "Signing in with the provider did not work. Try again.",
     "or": "or",
     "withPasskey": "Sign in with a passkey",
@@ -179,7 +175,7 @@
   "settings": {
     "tabs": {
       "general": "Profile",
-      "agent": "Bragnan",
+      "agent": "Assistant",
       "sessions": "Devices",
       "models": "Models",
       "permissions": "Permissions",
@@ -445,8 +441,7 @@
       "save": "Save"
     },
     "sectionsOf": {
-      "account": "Account sections",
-      "settings": "Settings sections",
+      "account": "My Bragnan sections",
       "admin": "Administration sections"
     },
     "sandbox": {
@@ -488,6 +483,25 @@
         "invalid": "One of these is not a host, *.domain or host:port.",
         "tooMany": "At most 100 sites."
       }
+    },
+    "groups": {
+      "you": "You",
+      "assistant": "Your assistant",
+      "links": "Connections"
+    },
+    "scope": {
+      "account": {
+        "label": "Only you",
+        "info": "What you change here is yours: nobody else on this instance sees it or is affected."
+      },
+      "admin": {
+        "label": "Everyone",
+        "info": "What you change here applies to every person who uses this instance. Only administrators see this screen."
+      }
+    },
+    "pointer": {
+      "label": "Pointer with light",
+      "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
     }
   },
   "guide": {
@@ -1682,8 +1696,7 @@
       "people": "People"
     },
     "in": {
-      "account": "Your account",
-      "settings": "Settings",
+      "account": "My Bragnan",
       "admin": "Administration"
     },
     "topic": "Topic: {title}"
@@ -2164,7 +2177,7 @@
       "viewer": "Viewer"
     },
     "invite": "Invite someone",
-    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from Your account, People.",
+    "inviteIntro": "Create a link and send it to the person yourself. It works once, for 7 days. Someone who already has an account here accepts it from My Bragnan, People.",
     "email": "Their email",
     "place": "Into",
     "role": "Role",
@@ -2186,7 +2199,7 @@
     "invalid": "This invitation link no longer works. Ask for a new one.",
     "toSpace": "{name} invites you to join {place} as {role}.",
     "toInstance": "{name} invites you to this Bragnan instance.",
-    "signIn": "{email} already has an account here. Sign in, then accept the invitation in Your account, People.",
+    "signIn": "{email} already has an account here. Sign in, then accept the invitation in My Bragnan, People.",
     "otherAccount": "This invitation is for {email}. Sign out and sign in with that account to accept it.",
     "create": "Create my account"
   },
@@ -2403,7 +2416,7 @@
         "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
         "off": "No voice service on this server; people use their browser’s speech or a model provider. Set BRAGNAN_VOICE_URL to add one.",
         "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
-        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Settings <arrow></arrow> Voice.",
+        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in My Bragnan <arrow></arrow> Voice.",
         "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model."
       }
     }
@@ -2559,7 +2572,7 @@
       "intro": "This app will be able to:",
       "listLabel": "Permissions",
       "nothing": "Nothing beyond its own tools: no network, no storage, no secrets.",
-      "always": "Your tool rules in Settings <arrow></arrow> Permissions still apply, and you can uninstall it at any time.",
+      "always": "Your tool rules in My Bragnan <arrow></arrow> Permissions still apply, and you can uninstall it at any time.",
       "install": "Install",
       "update": "Update",
       "rollback": "Go back",
@@ -2978,7 +2991,7 @@
       "title": "Use Bragnan from other apps",
       "intro": "Other apps that speak MCP can use your assistant's tools through this address.",
       "url": "MCP address",
-      "rules": "Sign in with an API token from Your account <arrow></arrow> Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
+      "rules": "Sign in with an API token from My Bragnan <arrow></arrow> Devices; a read-only token only offers tools that read. Only tools allowed without asking are offered, and every call appears in Activity."
     },
     "signIn": {
       "title": "Sign-in",
@@ -3063,7 +3076,7 @@
   },
   "onboarding": {
     "title": "Set up your assistant",
-    "intro": "A few choices to get started. Everything here stays editable in Settings, and nothing subscribes you to a paid service.",
+    "intro": "A few choices to get started. Everything here stays editable in My Bragnan, and nothing subscribes you to a paid service.",
     "mode": {
       "label": "Setup mode",
       "simple": "Simple",
@@ -3078,7 +3091,7 @@
     "next": "Next",
     "finish": "Finish",
     "later": "Later",
-    "reopen": "You can open this assistant again from Settings, Bragnan.",
+    "reopen": "You can open this assistant again from My Bragnan, Assistant.",
     "open": "Run the setup assistant",
     "recommend": {
       "comfortable": {
@@ -3334,7 +3347,7 @@
       "secrets": "Secrets",
       "secretsIntro": "Only the secrets you tick are imported, into your vault. Their values stay hidden.",
       "asProvider": "Use it as a model provider ({provider})",
-      "channel": "A {channel} bot token. Bragnan reaches you through this server's own bot: link your chat in Your account, Chats.",
+      "channel": "A {channel} bot token. Bragnan reaches you through this server's own bot: link your chat in My Bragnan, Chats.",
       "logins": "Sign-ins that stay behind",
       "loginsIntro": "Sign-ins to another product's subscription are never imported. Sign in to that service again where you need it.",
       "files": "Copied into Files, Imports, {platform}",
@@ -3396,7 +3409,7 @@
       "recentCount": "How many recent conversations",
       "all": "All {count}",
       "nothing": "Nothing will be read: the import only puts things where they belong.",
-      "estimate": "About {tokens} tokens{cost, select, none {. The model's price is not entered, so the cost is unknown: add it in Settings, Models.} other {, about {cost}.}}",
+      "estimate": "About {tokens} tokens{cost, select, none {. The model's price is not entered, so the cost is unknown: add it in My Bragnan, Models.} other {, about {cost}.}}",
       "title": "What Bragnan learns from it",
       "intro": "Reading one document or conversation at a time, with the memory tools only. Everything it learns is in Memory, marked as learned from this import.",
       "progress": "Reading progress",
@@ -3414,8 +3427,8 @@
       "reasons": {
         "person": "You paused the reading.",
         "private_mode": "Private mode is on: nothing is learned until you turn it off, then resume.",
-        "budget": "A spending limit was reached. Raise it in Settings, Budgets, or resume later.",
-        "no_model": "No model can read right now. Check Settings, Models, then resume.",
+        "budget": "A spending limit was reached. Raise it in My Bragnan, Budgets, or resume later.",
+        "no_model": "No model can read right now. Check My Bragnan, Models, then resume.",
         "failing": "Several parts in a row could not be read. Check your model provider, then resume."
       },
       "learned": "{count, plural, one {# new memory} other {# new memories}}",

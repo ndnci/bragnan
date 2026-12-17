@@ -436,7 +436,7 @@ async fn resolve_provider(
         if !mode.allows_fake_providers() {
             return Ok(Err((
                 "no_model_provider".into(),
-                "No AI model is connected yet. Add a provider in Settings → Models.".into(),
+                "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
             )));
         }
         let cfg = ProviderConfig {
@@ -499,7 +499,7 @@ async fn resolve_provider(
         return Ok(Err(first_err.unwrap_or_else(|| {
             (
                 "no_model_provider".into(),
-                "No AI model is connected yet. Add a provider in Settings → Models.".into(),
+                "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
             )
         })));
     }
@@ -1235,7 +1235,7 @@ impl AgentLoop<'_> {
             .await
             .map_err(retry)?;
         Ok(LoopEnd::Answered(format!(
-            "I stopped before going over a spending limit: {}. It can be raised in Settings → Budgets.",
+            "I stopped before going over a spending limit: {}. It can be raised in My Bragnan → Budgets.",
             hit.describe()
         )))
     }

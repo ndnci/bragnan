@@ -24,7 +24,7 @@ pub struct AppState {
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
     pub envelope: Envelope,
-    /// Tools the agents can use (same registry as the worker), for Settings → Permissions.
+    /// Tools the agents can use (same registry as the worker), for My Bragnan → Permissions.
     pub tools: Registry,
     /// The instance's embedder (memory search), rebuilt when the settings change.
     pub embedders: bragnan_agent::memory::Embedders,

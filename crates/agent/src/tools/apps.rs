@@ -355,7 +355,7 @@ pub async fn call_direct(
 }
 
 /// Definitions of the tools of the user's enabled, unblocked apps (from their manifests, without
-/// loading the modules), so people can set rules for them in Settings → Permissions.
+/// loading the modules), so people can set rules for them in My Bragnan → Permissions.
 pub async fn tool_defs(db: &Db, scope: Scope) -> Result<Vec<ToolDef>, bragnan_core::Error> {
     Ok(catalog::runnable(db, scope)
         .await?

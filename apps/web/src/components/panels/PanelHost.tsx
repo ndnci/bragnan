@@ -1,14 +1,14 @@
 "use client";
 
 import { Modal } from "@mantine/core";
-import { IconServerCog, IconTools, IconUserCircle } from "@tabler/icons-react";
+import { IconTools } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { menuItems } from "@/lib/menu";
 import { useUi, type PanelId } from "@/lib/store";
+import { InfoBadge } from "../Explain";
 
 // Heavy modules are loaded only when their panel opens.
-const SettingsPanel = dynamic(() => import("./SettingsPanel"));
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
 const TasksPanel = dynamic(() => import("./TasksPanel"));
 const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
@@ -22,7 +22,6 @@ const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
-  settings: SettingsPanel,
   memory: MemoryPanel,
   tasks: TasksPanel,
   automations: AutomationsPanel,
@@ -36,20 +35,13 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   apps: AppsPanel,
 };
 
-// Panels opened from the account menu rather than the orbital menu.
-const extraIcons: Partial<Record<PanelId, typeof IconUserCircle>> = {
-  account: IconUserCircle,
-  admin: IconServerCog,
-};
-
 export function PanelHost() {
   const t = useTranslations();
   const open = useUi((s) => s.panel !== null);
   const panel = useUi((s) => s.panel ?? s.lastPanel);
   const close = useUi((s) => s.closePanel);
-  const item = menuItems.find((m) => m.id === panel);
   const Body = panel ? implemented[panel] : undefined;
-  const Icon = item?.icon ?? (panel ? extraIcons[panel] : undefined);
+  const Icon = menuItems.find((m) => m.id === panel)?.icon;
 
   return (
     <Modal
@@ -68,8 +60,13 @@ export function PanelHost() {
               </span>
             )}
             <span className="flex flex-col gap-1.5">
-              <span className="block text-[19px] font-semibold leading-tight tracking-[-0.4px]">
+              <span className="flex items-center gap-2.5 text-[19px] font-semibold leading-tight tracking-[-0.4px]">
                 {t(`menu.items.${panel}.label`)}
+                {(panel === "account" || panel === "admin") && (
+                  <InfoBadge variant="light" size="sm" info={t(`settings.scope.${panel}.info`)}>
+                    {t(`settings.scope.${panel}.label`)}
+                  </InfoBadge>
+                )}
               </span>
               <span className="block text-xs leading-snug text-muted">
                 {t(`menu.items.${panel}.description`)}

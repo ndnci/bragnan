@@ -139,7 +139,7 @@ async fn run(
                 }
                 Some(ImageState::Failed) => {
                     "The sandbox could not download its Rust build image; an administrator sees \
-                     why in Settings → Code sandbox. Write the app in JavaScript instead."
+                     why in Administration → Instance. Write the app in JavaScript instead."
                 }
                 _ => {
                     "The sandbox cannot build Rust apps (it has no build image). Write the app in \

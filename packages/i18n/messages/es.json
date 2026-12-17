@@ -20,9 +20,8 @@
   "presence": {
     "greeting": "¿Qué tienes en mente?",
     "greetingNamed": "¿Qué tienes en mente, {name}?",
-    "hint": "Tu inteligencia, tu infraestructura.",
     "state": {
-      "idle": "Aquí cuando me necesites",
+      "idle": "Listo",
       "listening": "Escuchando",
       "transcribing": "Transcribiendo",
       "thinking": "Pensando",
@@ -77,19 +76,16 @@
         "label": "Salud",
         "description": "Mantén tu instancia saludable"
       },
-      "settings": {
-        "label": "Ajustes",
-        "description": "Cómo funciona tu asistente para ti"
-      },
       "account": {
-        "label": "Tu cuenta",
-        "description": "Perfil, inicio de sesión, dispositivos y las personas con quienes compartes"
+        "label": "Mi Bragnan",
+        "description": "Tú, tu asistente y lo que tiene conectado"
       },
       "admin": {
         "label": "Administración",
-        "description": "Ajustes para todos en esta instancia"
+        "description": "Lo que se aplica a todos en esta instancia"
       }
-    }
+    },
+    "turn": "Arrástrala o usa las flechas para girarla"
   },
   "composer": {
     "label": "Escribe a Bragnan",
@@ -100,13 +96,13 @@
     "mic": "Entrada de voz",
     "micStop": "Dejar de escuchar",
     "micUnsupported": "Este navegador no admite la entrada de voz.",
-    "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Ajustes para una privacidad total.",
+    "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Mi Bragnan para una privacidad total.",
     "send": "Enviar",
     "stop": "Detener",
     "sendHint": "Ctrl+Intro para enviar",
     "newTopic": "Nuevo tema",
     "newTopicActive": "El próximo mensaje inicia un tema nuevo",
-    "unavailable": "Bragnan aún no puede actuar: conecta un proveedor de modelos en Ajustes.",
+    "unavailable": "Bragnan aún no puede actuar: conecta un proveedor de modelos en Mi Bragnan.",
     "steer": "Añadir a la solicitud en curso",
     "steerPlaceholder": "Añade una instrucción mientras Bragnan trabaja…",
     "uploading": "Subiendo adjuntos…",
@@ -170,7 +166,7 @@
     "wrongRecovery": "Este código de recuperación no es correcto o ya se usó.",
     "expired": "Este inicio de sesión ha caducado. Introduce de nuevo tu correo y tu contraseña.",
     "continueWith": "Continuar con {name}",
-    "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Si ya tienes una cuenta, inicia sesión con tu contraseña y vincúlalo en Tu cuenta, Seguridad. Si no, pide una invitación o acceso.",
+    "oidcNoAccount": "Ninguna cuenta de aquí está vinculada a ese inicio de sesión. Si ya tienes una cuenta, inicia sesión con tu contraseña y vincúlalo en Mi Bragnan, Seguridad. Si no, pide una invitación o acceso.",
     "oidcFailed": "El inicio de sesión con el proveedor no funcionó. Inténtalo de nuevo.",
     "or": "o",
     "withPasskey": "Iniciar sesión con una llave de acceso",
@@ -179,7 +175,7 @@
   "settings": {
     "tabs": {
       "general": "Perfil",
-      "agent": "Bragnan",
+      "agent": "Asistente",
       "sessions": "Dispositivos",
       "models": "Modelos",
       "permissions": "Permisos",
@@ -445,8 +441,7 @@
       "save": "Guardar"
     },
     "sectionsOf": {
-      "account": "Secciones de la cuenta",
-      "settings": "Secciones de ajustes",
+      "account": "Secciones de Mi Bragnan",
       "admin": "Secciones de administración"
     },
     "sandbox": {
@@ -488,6 +483,25 @@
         "invalid": "Uno de ellos no es un host, *.dominio ni host:puerto.",
         "tooMany": "100 sitios como máximo."
       }
+    },
+    "groups": {
+      "you": "Tú",
+      "assistant": "Tu asistente",
+      "links": "Conexiones"
+    },
+    "scope": {
+      "account": {
+        "label": "Solo tú",
+        "info": "Lo que cambias aquí es solo tuyo: nadie más en esta instancia lo ve ni se ve afectado."
+      },
+      "admin": {
+        "label": "Todos",
+        "info": "Lo que cambias aquí se aplica a todas las personas que usan esta instancia. Solo los administradores ven esta pantalla."
+      }
+    },
+    "pointer": {
+      "label": "Cursor luminoso",
+      "help": "El cursor de Bragnan, con una luz suave alrededor. Solo en este dispositivo."
     }
   },
   "guide": {
@@ -1682,8 +1696,7 @@
       "people": "Personas"
     },
     "in": {
-      "account": "Tu cuenta",
-      "settings": "Ajustes",
+      "account": "Mi Bragnan",
       "admin": "Administración"
     },
     "topic": "Tema: {title}"
@@ -2164,7 +2177,7 @@
       "viewer": "Lector"
     },
     "invite": "Invitar a alguien",
-    "inviteIntro": "Crea un enlace y envíaselo tú mismo a la persona. Funciona una vez, durante 7 días. Quien ya tiene una cuenta aquí lo acepta desde Tu cuenta, Personas.",
+    "inviteIntro": "Crea un enlace y envíaselo tú mismo a la persona. Funciona una vez, durante 7 días. Quien ya tiene una cuenta aquí lo acepta desde Mi Bragnan, Personas.",
     "email": "Su correo",
     "place": "En",
     "role": "Rol",
@@ -2186,7 +2199,7 @@
     "invalid": "Este enlace de invitación ya no funciona. Pide uno nuevo.",
     "toSpace": "{name} te invita a unirte a {place} como {role}.",
     "toInstance": "{name} te invita a esta instancia de Bragnan.",
-    "signIn": "{email} ya tiene una cuenta aquí. Inicia sesión y acepta la invitación en Tu cuenta, Personas.",
+    "signIn": "{email} ya tiene una cuenta aquí. Inicia sesión y acepta la invitación en Mi Bragnan, Personas.",
     "otherAccount": "Esta invitación es para {email}. Cierra sesión e inicia sesión con esa cuenta para aceptarla.",
     "create": "Crear mi cuenta"
   },
@@ -2403,7 +2416,7 @@
         "ok": "La transcripción y las voces funcionan en este servidor ({stt} y {tts} instalados); el audio no sale de él.",
         "off": "No hay servicio de voz en este servidor; cada persona usa la voz de su navegador o un proveedor de modelos. Define BRAGNAN_VOICE_URL para añadir uno.",
         "unreachable": "El servicio de voz no responde en su dirección. Mientras tanto, la voz pasa por el navegador o un proveedor.",
-        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Ajustes <arrow></arrow> Voz.",
+        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Mi Bragnan <arrow></arrow> Voz.",
         "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño."
       }
     }
@@ -2559,7 +2572,7 @@
       "intro": "Esta app podrá:",
       "listLabel": "Permisos",
       "nothing": "Nada más que sus propias herramientas: sin red, sin almacenamiento, sin secretos.",
-      "always": "Tus reglas de herramientas en Ajustes <arrow></arrow> Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
+      "always": "Tus reglas de herramientas en Mi Bragnan <arrow></arrow> Permisos siguen aplicándose, y puedes desinstalarla en cualquier momento.",
       "install": "Instalar",
       "update": "Actualizar",
       "rollback": "Volver atrás",
@@ -2978,7 +2991,7 @@
       "title": "Usar Bragnan desde otras apps",
       "intro": "Las apps que hablan MCP pueden usar las herramientas de tu asistente a través de esta dirección.",
       "url": "Dirección MCP",
-      "rules": "Inicia sesión con un token de API de Tu cuenta <arrow></arrow> Dispositivos; un token de solo lectura solo ofrece herramientas que leen. Solo se ofrecen las herramientas permitidas sin preguntar, y cada llamada aparece en Actividad."
+      "rules": "Inicia sesión con un token de API de Mi Bragnan <arrow></arrow> Dispositivos; un token de solo lectura solo ofrece herramientas que leen. Solo se ofrecen las herramientas permitidas sin preguntar, y cada llamada aparece en Actividad."
     },
     "signIn": {
       "title": "Inicio de sesión",
@@ -3063,7 +3076,7 @@
   },
   "onboarding": {
     "title": "Configura tu asistente",
-    "intro": "Unas pocas elecciones para empezar. Todo sigue editable en Ajustes y nada te suscribe a un servicio de pago.",
+    "intro": "Unas pocas elecciones para empezar. Todo sigue editable en Mi Bragnan y nada te suscribe a un servicio de pago.",
     "mode": {
       "label": "Modo de configuración",
       "simple": "Sencillo",
@@ -3078,7 +3091,7 @@
     "next": "Siguiente",
     "finish": "Terminar",
     "later": "Más tarde",
-    "reopen": "Puedes volver a abrir este asistente desde Ajustes, Bragnan.",
+    "reopen": "Puedes volver a abrir este asistente desde Mi Bragnan, Asistente.",
     "open": "Abrir el asistente de configuración",
     "recommend": {
       "comfortable": {
@@ -3334,7 +3347,7 @@
       "secrets": "Secretos",
       "secretsIntro": "Solo se importan los secretos que marques, en tu bóveda. Sus valores siguen ocultos.",
       "asProvider": "Usarla como proveedor de modelos ({provider})",
-      "channel": "Un token de bot de {channel}. Bragnan te contacta mediante el bot propio de este servidor: vincula tu chat en Tu cuenta, Chats.",
+      "channel": "Un token de bot de {channel}. Bragnan te contacta mediante el bot propio de este servidor: vincula tu chat en Mi Bragnan, Chats.",
       "logins": "Inicios de sesión que se quedan atrás",
       "loginsIntro": "Los inicios de sesión en la suscripción de otro producto nunca se importan. Vuelve a iniciar sesión en ese servicio donde lo necesites.",
       "files": "Copiados en Archivos, Imports, {platform}",
@@ -3396,7 +3409,7 @@
       "recentCount": "Cuántas conversaciones recientes",
       "all": "Las {count}",
       "nothing": "No se leerá nada: la importación solo pone cada cosa en su sitio.",
-      "estimate": "Unos {tokens} tokens{cost, select, none {. El precio del modelo no está indicado, así que el coste es desconocido: añádelo en Ajustes, Modelos.} other {, unos {cost}.}}",
+      "estimate": "Unos {tokens} tokens{cost, select, none {. El precio del modelo no está indicado, así que el coste es desconocido: añádelo en Mi Bragnan, Modelos.} other {, unos {cost}.}}",
       "title": "Lo que Bragnan aprende de ello",
       "intro": "Lee un documento o una conversación a la vez, solo con las herramientas de memoria. Todo lo que aprende está en Memoria, marcado como aprendido de esta importación.",
       "progress": "Progreso de la lectura",
@@ -3414,8 +3427,8 @@
       "reasons": {
         "person": "Pausaste la lectura.",
         "private_mode": "El modo privado está activado: no se aprende nada hasta que lo desactives y reanudes.",
-        "budget": "Se alcanzó un límite de gasto. Súbelo en Ajustes, Presupuestos, o reanuda más tarde.",
-        "no_model": "Ahora mismo ningún modelo puede leer. Revisa Ajustes, Modelos y reanuda.",
+        "budget": "Se alcanzó un límite de gasto. Súbelo en Mi Bragnan, Presupuestos, o reanuda más tarde.",
+        "no_model": "Ahora mismo ningún modelo puede leer. Revisa Mi Bragnan, Modelos y reanuda.",
         "failing": "Varias partes seguidas no se pudieron leer. Revisa tu proveedor de modelos y reanuda."
       },
       "learned": "{count, plural, one {# recuerdo nuevo} other {# recuerdos nuevos}}",

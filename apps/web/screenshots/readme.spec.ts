@@ -94,7 +94,7 @@ test("a fresh instance with fictional data", async () => {
   await closeDialogs();
 
   // The offline model of the demo mode answers without any provider or key.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openMenuItem("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   await page.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();

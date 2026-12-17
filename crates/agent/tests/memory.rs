@@ -83,7 +83,11 @@ async fn remember_then_recall_in_a_later_run() {
     assert!(used.1["items"][0]["snippet"].as_str().unwrap().contains("Lyon"));
     let topic = r.context_id.unwrap().to_string();
     assert!(
-        used.1["nodes"].as_array().unwrap().iter().any(|n| n == topic.as_str()),
+        used.1["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|n| n == topic.as_str()),
         "the event names the topic the memory belongs to: {}",
         used.1
     );

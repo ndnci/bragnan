@@ -73,7 +73,7 @@ pub struct McpServerDto {
     /// `ok`, `review`, `sign_in` (waiting for the first sign-in) or the code of the last failure
     /// (`unauthorized`: a new sign-in or token is needed).
     pub status: String,
-    /// Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token.
+    /// Signs in with OAuth (see My Bragnan → Connected accounts) instead of a fixed token.
     pub oauth: bool,
     #[serde(with = "time::serde::rfc3339::option")]
     #[schema(value_type = Option<String>, format = DateTime)]

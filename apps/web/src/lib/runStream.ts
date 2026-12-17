@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
+import { signalUniverse } from "./universe";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -330,6 +331,9 @@ export function useRunStream(runId: string): RunView {
         created?: boolean;
         decision?: string;
       };
+      // Known topic: its planet lights up. New one: it leaves the sphere once the graph has it.
+      if (p.created) signalUniverse({ type: "learnt" });
+      else if (p.context_id) signalUniverse({ type: "recalled", ids: [p.context_id] });
       setView((v) => ({
         ...v,
         context: {
@@ -349,7 +353,9 @@ export function useRunStream(runId: string): RunView {
           status?: string;
           source_title?: string | null;
         }[];
+        nodes?: string[];
       };
+      if (p.nodes?.length) signalUniverse({ type: "recalled", ids: p.nodes });
       setView((v) => ({
         ...v,
         memory: (p.items ?? []).map((i) => ({
@@ -381,6 +387,8 @@ export function useRunStream(runId: string): RunView {
       if (phase === "waiting_user") setPresence("waitingConfirmation");
       if (terminal.has(phase)) {
         source.close();
+        // What was remembered, filed or indexed meanwhile joins the universe.
+        signalUniverse({ type: "learnt" });
         if (phase === "succeeded") {
           setPresence("success");
           settle = setTimeout(() => setPresence("idle"), 1600);

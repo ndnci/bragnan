@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
+// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -127,7 +127,10 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
 });
 
 test("presence screen: sphere, status, composer, guide", async () => {
-  await expect(page.getByRole("status").filter({ hasText: "Here when you need me" })).toBeVisible();
+  // Only what is useful: no logo, slogan, idle status, theme, guide or settings buttons.
+  await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
+  await expect(page.getByText(/Here when you need me|Your intelligence|Not another chatbot/)).toHaveCount(0);
+  await expect(page.locator("header").getByRole("button")).toHaveCount(3);
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
   // The guide starts once the setup assistant closes and opens the orbital menu.
   await expect(page.getByRole("dialog", { name: "Meet Bragnan" })).toBeVisible();
@@ -137,14 +140,15 @@ test("presence screen: sphere, status, composer, guide", async () => {
   await page.screenshot({ path: "e2e/.results/presence-first-visit.png" });
 });
 
-test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async () => {
+test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
   const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
   // The guide may have left the menu open: start from a closed menu so focus handling is exercised.
   if ((await orb.getAttribute("aria-expanded")) === "true") await orb.click();
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await orb.click();
   const items = page.getByRole("menuitem");
-  await expect(items).toHaveCount(10);
+  await expect(items).toHaveCount(11);
+  const places = await items.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
   const orbBox = (await orb.boundingBox())!;
   const first = (await items.first().boundingBox())!;
   expect(Math.abs(first.x + first.width / 2 - (orbBox.x + orbBox.width / 2))).toBeLessThan(4);
@@ -153,10 +157,78 @@ test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async ()
   await page.keyboard.press("ArrowRight");
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(items.nth(9)).toBeFocused();
+  await expect(items.nth(10)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
+
+  // A click just beside a button is a miss; one far from all closes the menu.
+  await orb.click();
+  await page.mouse.click(first.x + first.width / 2, first.y + first.height + 20);
+  await expect(orb).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(30, 300);
+  await expect(orb).toHaveAttribute("aria-expanded", "false");
+
+  // The menu of the avatar has the same places, in the same order, then signing out.
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await expect(page.getByRole("menuitem")).toHaveText([...(places as string[]), "Sign out of this device"]);
+  await page.keyboard.press("Escape");
+});
+
+test("the menu opens like the hand of a clock, and closes backwards", async ({ browser }) => {
+  const moving = await (
+    await browser.newContext({
+      storageState: await page.context().storageState(),
+      reducedMotion: "no-preference",
+    })
+  ).newPage();
+  await moving.goto("/");
+  const orb = moving.locator('[data-guide="sphere"]');
+  await expect(orb).toBeVisible();
+  /** The angle of each item, clockwise from 6 o'clock, while the menu opens or closes. */
+  const film = () =>
+    orb.evaluate(async (el: HTMLElement) => {
+      const items = [...document.querySelectorAll(".orbit-item")];
+      const frames: number[][] = [];
+      const started = performance.now();
+      el.click();
+      while (performance.now() - started < 1500) {
+        frames.push(items.map((i) => Number.parseFloat(getComputedStyle(i).getPropertyValue("--angle"))));
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      return frames;
+    });
+  const opening = await film();
+  expect(opening.at(-1)!.map(Math.round)).toEqual(opening[0]!.map((_, i) => Math.round((i * 360) / 11)));
+  // Half way, the items not yet at their place travel together with the hand.
+  const middle = opening.find((f) => f[10]! > 60 && f[10]! < 280);
+  expect(middle, "the items are seen on their way").toBeDefined();
+  expect(middle!.filter((a) => Math.abs(a - middle![10]!) < 0.01).length).toBeGreaterThan(1);
+  expect(opening.every((f, i) => i === 0 || f[10]! >= opening[i - 1]![10]!)).toBe(true);
+  const closing = await film();
+  expect(closing.at(-1)).toEqual(opening[0]!.map(() => 0));
+  expect(closing.every((f, i) => i === 0 || f[10]! <= closing[i - 1]![10]!)).toBe(true);
+  await moving.context().close();
+});
+
+test("the sphere turns under the hand, and a drag is not a click", async () => {
+  const orb = page.locator('[data-guide="sphere"]');
+  const box = (await orb.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const sphere = () => page.screenshot({ clip: { x: x - 90, y: y - 90, width: 180, height: 180 } });
+  const before = await sphere();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 8; i++) await page.mouse.move(x + i * 12, y + i * 4);
+  await page.mouse.up();
+  await expect(orb).toHaveAttribute("aria-expanded", "false");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(500);
+  expect((await sphere()).equals(before)).toBe(false);
+  // A plain click still opens the menu.
+  await orb.click();
+  await expect(orb).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
 });
 
 test("agent run: a message streams a reply from the offline test model", async () => {
@@ -183,7 +255,7 @@ test("agent run: a message streams a reply from the offline test model", async (
 });
 
 test("models: add a provider, test it and pick its model", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   await expect(page.getByText(/No model provider yet/)).toBeVisible();
   await page.getByRole("combobox", { name: "Provider" }).click();
@@ -232,7 +304,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/approval-done.png" });
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Permissions" }).click();
   const toolRow = page.getByTestId("tool-delete_task");
   await expect(toolRow).toContainText("Now: runs on its own");
@@ -254,7 +326,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
 });
 
 test("budgets: model order, a price, a spending limit and the cost of a run", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   const profile = page.getByRole("region", { name: "Model profile" });
   await profile.getByRole("button", { name: "Add a model" }).click();
@@ -311,8 +383,8 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
-/** Opens Your account or Administration from the account menu (the avatar). */
-async function openAccount(item: "Your account" | "Administration") {
+/** Opens My Bragnan or Administration from the menu of the avatar. */
+async function openAccount(item: "My Bragnan" | "Administration") {
   await page.getByRole("button", { name: /^Account menu for / }).click();
   await page.getByRole("menuitem", { name: item }).click();
 }
@@ -596,7 +668,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 });
 
 test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
   // Headless browsers may not offer Web Push at all: any explained state is fine here.
@@ -810,8 +882,8 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  // Settings → Storage: usage and the local disk in use.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  // My Bragnan → Storage: usage and the local disk in use.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Storage" }).click();
   const settings = page.getByRole("dialog");
   await expect(settings.getByRole("region", { name: "Your storage" })).toContainText("used");
@@ -1170,7 +1242,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
 });
 
 test("security: two-step sign-in with an authenticator code, then off with a recovery code", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Turn on two-step sign-in" }).click();
@@ -1213,7 +1285,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible();
 
   // Turning it off asks for the password and a recovery code.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   await dialog.getByRole("button", { name: "Turn off" }).click();
   await dialog.getByLabel("Your account password").fill(password);
@@ -1226,7 +1298,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
 });
 
 test("devices: pair a command-line client with a one-time code", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pair a device" }).click();
@@ -1269,7 +1341,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
   const dir = process.env.EXTENSION_DIR;
   test.skip(!dir, "EXTENSION_DIR not provided");
   test.setTimeout(120_000);
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pair a device" }).click();
@@ -1349,7 +1421,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
 });
 
 test("API tokens: a read-only token for a script, used from outside, then revoked", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Create an API token" }).click();
@@ -1386,7 +1458,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
 });
 
 test("single sign-on: link an account at the provider, then sign in with it", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Link your Test ID account" }).click();
@@ -1400,7 +1472,7 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 
-  // Back in Bragnan, on Your account → Security, with the account listed.
+  // Back in Bragnan, on My Bragnan → Security, with the account listed.
   await expect(page.getByText("Account linked. You can now sign in with it.")).toBeVisible();
   await expect(page).not.toHaveURL(/#/);
   await expect(page.getByRole("tab", { name: "Security" })).toHaveAttribute("aria-selected", "true");
@@ -1450,7 +1522,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
     },
   });
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("No passkeys yet.")).toBeVisible();
@@ -1477,7 +1549,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 
   // Removed, it no longer opens the door.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remove passkey Laptop" }).click();
   await expect(page.getByRole("dialog").getByText("No passkeys yet.")).toBeVisible();
@@ -1488,7 +1560,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "People" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "New shared space" }).click();
@@ -1557,7 +1629,7 @@ test("search: Ctrl K finds settings sections, files, requests and memories; sett
   await page.screenshot({ path: "e2e/.results/search.png", fullPage: true });
   await page.keyboard.press("Enter");
   await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true");
-  // Notifications are about you: they live in Your account.
+  // Notifications are about you: they live in My Bragnan.
   const sections = page.getByRole("tablist", { name: "Account sections" });
   await expect(sections).toHaveAttribute("aria-orientation", "vertical");
   await page.mouse.move(0, 0);
@@ -1992,7 +2064,7 @@ test("email: add an account checked against its servers, a draft, a send after a
   });
   expect(created.ok).toBe(true);
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Email" }).click();
   const panel = page.getByRole("tabpanel", { name: "Email" });
   await expect(panel.getByText("No email account yet.")).toBeVisible();
@@ -2074,7 +2146,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
     (await fetch(`${telegram}/control/sent?chat_id=${chatId}`)).json();
   const lastText = async () => (await sent()).at(-1)?.body.text ?? "";
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Chats" }).click();
   const card = dialog.getByRole("region", { name: "Chat apps" });
@@ -2131,7 +2203,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
     .toBeGreaterThan(3);
 
   // Notifications can go to the chat; approvals from it can be turned off; then unlink.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
   await expect(dialog.getByRole("switch", { name: /^Chat apps/ })).toBeChecked();
   await dialog.getByRole("tab", { name: "Chats" }).click();
@@ -2148,7 +2220,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
 
 test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses one", async () => {
   // A token that may change things, for the connection.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Devices" }).click();
   await dialog.getByRole("button", { name: "Create an API token" }).click();
@@ -2162,7 +2234,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const servers = dialog.getByRole("region", { name: "MCP servers" });
   await expect(servers).toContainText("No MCP server yet.");
@@ -2215,7 +2287,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // Removed: the assistant no longer has its tools.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Remove Myself" }).click();
@@ -2226,7 +2298,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
 
 test("oauth: an MCP server that asks for a sign-in is connected in the browser, then disconnected", async () => {
   const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/mcp`;
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
   await dialog
@@ -2259,8 +2331,8 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  // Your account lists the connection; disconnecting revokes it at the service.
-  await openAccount("Your account");
+  // My Bragnan lists the connection; disconnecting revokes it at the service.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Connected accounts" }).click();
   const connections = page.getByRole("list", { name: "Connected accounts" });
   const connection = connections.getByRole("listitem").filter({ hasText: "Team notes" });
@@ -2281,7 +2353,7 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // The server now needs a new sign-in.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const signedOut = page.getByRole("dialog").getByRole("listitem").filter({ hasText: "Team notes" }).first();
   await expect(signedOut).toContainText("This server needs you to sign in.");
@@ -2309,7 +2381,7 @@ const GREETER = String.raw`const rl=require('readline').createInterface({input:p
 
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
   const servers = dialog.getByRole("region", { name: "MCP servers" });
@@ -2349,7 +2421,7 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
 
   // New values replace the old ones once the program started with them; then it is removed.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   await dialog
     .getByRole("listitem")
@@ -2379,8 +2451,8 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
   const site = `http://localhost:${process.env.SITE_PORT}/`;
   // Recordings are off until chosen: a picture of each step, kept a week.
-  await page.getByRole("button", { name: "Settings" }).first().click();
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Assistant" }).click();
   const browserCard = page.getByRole("region", { name: "Browser", exact: true });
   await expect(browserCard.getByRole("radio", { name: "Nothing kept" })).toBeChecked();
   await browserCard.getByText("A picture of each step", { exact: true }).click();
@@ -2440,8 +2512,8 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(live).toHaveCount(0);
   // The opening step kept a picture of the page; it can be deleted for good from the settings.
   await expect(page.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
-  await page.getByRole("button", { name: "Settings" }).first().click();
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Assistant" }).click();
   await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("1 picture kept");
   page.once("dialog", (d) => void d.accept());
   await browserCard.getByRole("button", { name: "Delete all pictures" }).click();
@@ -2454,7 +2526,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 });
 
 test("voice: the browser by default, a provider on purpose, a recording becomes text and the answer is read", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Voice" }).click();
   const voice = page.getByRole("region", { name: "Voice", exact: true });
   await expect(voice.getByRole("radio", { name: "Your browser" })).toBeChecked();
@@ -2495,7 +2567,7 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await spoken;
 
   // Back to the browser's speech, nothing read aloud, for the stories that follow.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Voice" }).click();
   await voice.getByRole("radio", { name: "Your browser" }).check();
   await voice.getByRole("switch", { name: "Read answers aloud" }).uncheck();
@@ -2506,25 +2578,33 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
 });
 
 test("settings: sections, theme and language", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await page.getByRole("tab", { name: "Assistant" }).click();
   // One name for everyone: nothing to rename, only the guide and the setup assistant.
   await expect(page.getByRole("textbox", { name: "Agent name" })).toHaveCount(0);
   await expect(
-    page.getByRole("tabpanel", { name: "Bragnan" }).getByRole("button", { name: "Replay the guide" }),
+    page.getByRole("tabpanel", { name: "Assistant" }).getByRole("button", { name: "Replay the guide" }),
   ).toBeVisible();
-  // Settings hold how the assistant works; what is about you is in Your account.
-  const sections = page.getByRole("tablist", { name: "Settings sections" });
+  // Two spaces and no more: what is yours, and what applies to everyone. Each says so.
+  await expect(page.getByRole("dialog").getByText("Only you", { exact: true })).toBeVisible();
+  const sections = page.getByRole("tablist", { name: "My Bragnan sections" });
   await expect(sections.getByRole("tab")).toHaveText([
-    "Bragnan",
+    "Profile",
+    "Security",
+    "Devices",
+    "People",
+    "Assistant",
     "Models",
     "Voice",
-    "Usage & budgets",
     "Permissions",
-    "Storage",
+    "Usage & budgets",
+    "Notifications",
     "Email",
+    "Chats",
+    "Connected accounts",
     "Other apps (MCP)",
+    "Storage",
     "Import",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
@@ -2546,16 +2626,7 @@ test("settings: sections, theme and language", async () => {
   const message = page.getByRole("textbox", { name: "Message Bragnan" });
   await message.focus();
   expect(await message.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
-  await openAccount("Your account");
-  await expect(page.getByRole("tablist", { name: "Account sections" }).getByRole("tab")).toHaveText([
-    "Profile",
-    "Security",
-    "Devices",
-    "Notifications",
-    "Chats",
-    "Connected accounts",
-    "People",
-  ]);
+  await openAccount("My Bragnan");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
   await page.screenshot({ path: "e2e/.results/account-profile.png" });
@@ -2563,6 +2634,7 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByText("This device", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await openAccount("Administration");
+  await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Instance",
     "Memory search",
@@ -2574,27 +2646,32 @@ test("settings: sections, theme and language", async () => {
   await page.screenshot({ path: "e2e/.results/administration.png" });
   await page.keyboard.press("Escape");
 
-  // The header button names the theme it switches to.
+  // The theme is a small switch in the menu of the avatar.
+  const theme = async (name: string) => {
+    await page.getByRole("button", { name: /^Account menu for / }).click();
+    await page.getByRole("radio", { name }).check({ force: true });
+    await page.keyboard.press("Escape");
+  };
   const html = page.locator("html");
-  await page.getByRole("button", { name: "Theme: Dark" }).click();
+  await theme("Dark");
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "dark");
-  await page.mouse.move(0, 0); // drop the tooltip before the screenshot
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(600);
   await page.screenshot({ path: "e2e/.results/presence-dark.png" });
-  await page.getByRole("button", { name: "Theme: Light" }).click();
+  await theme("Light");
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "light");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(600);
   await page.screenshot({ path: "e2e/.results/presence-light.png" });
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("combobox", { name: "Language" }).click();
   await page.getByRole("option", { name: "Français" }).click();
   // A notification may still be shown with its own close button: close the panel itself.
   await page.getByRole("dialog").getByRole("button", { name: "Fermer" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // The run result replaced the greeting; the interface itself is now in French.
-  await expect(page.getByRole("button", { name: "Paramètres" }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ouvrir le menu" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Écrire à Bragnan" })).toBeVisible();
 });
 
