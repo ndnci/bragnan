@@ -23,6 +23,7 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { ImportFile, ImportLive } from "./Transfer";
@@ -330,18 +331,17 @@ function ConnectForm({ onDone }: { onDone: () => void }) {
       )}
       <FormActions onCancel={onDone}>
         {vaults?.length ? (
-          <Button type="submit" loading={connect.isPending} disabled={picked.size === 0 || !name.trim()}>
+          <SubmitButton loading={connect.isPending} disabled={picked.size === 0 || !name.trim()}>
             {t("connect")}
-          </Button>
+          </SubmitButton>
         ) : (
-          <Button
-            type="submit"
+          <SubmitButton
             loading={find.isPending}
             disabled={!url.trim() || !token}
             leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
           >
             {t("findVaults")}
-          </Button>
+          </SubmitButton>
         )}
       </FormActions>
     </form>

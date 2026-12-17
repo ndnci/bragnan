@@ -46,6 +46,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { STATUSES } from "./meta";
@@ -291,9 +292,9 @@ function Editor({
         </div>
         {!readOnly && (
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="submit" size="compact-sm" loading={update.isPending} disabled={!title.trim()}>
+            <SubmitButton size="compact-sm" loading={update.isPending} disabled={!title.trim()}>
               {tc("save")}
-            </Button>
+            </SubmitButton>
             {d.needs_review && (
               <Button
                 size="compact-sm"
@@ -397,9 +398,9 @@ function Subtasks({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) 
             maxLength={300}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <Button type="submit" size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
             {t("add")}
-          </Button>
+          </SubmitButton>
         </form>
       )}
     </Section>
@@ -577,9 +578,9 @@ function AddLink({ task, onDone }: { task: string; onDone: () => void }) {
         onChange={(e) => setUrl(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!url.trim()} loading={add.isPending}>
+        <SubmitButton disabled={!url.trim()} loading={add.isPending}>
           {t("add")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -676,9 +677,9 @@ function AddReminder({ task, onDone }: { task: string; onDone: () => void }) {
         onChange={(e) => setAt(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!at} loading={add.isPending}>
+        <SubmitButton disabled={!at} loading={add.isPending}>
           {t("add")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

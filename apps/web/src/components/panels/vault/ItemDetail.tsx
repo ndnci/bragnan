@@ -23,7 +23,7 @@ import {
   type VaultKind,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason } from "../../Explain";
+import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
@@ -457,9 +457,9 @@ function ShareForm({
         onChange={setWho}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!who} loading={share.isPending}>
+        <SubmitButton disabled={!who} loading={share.isPending}>
           {t("sharing.share")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

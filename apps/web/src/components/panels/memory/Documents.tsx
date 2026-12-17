@@ -20,6 +20,7 @@ import {
   useSources,
   useUploadSource,
 } from "@/lib/api";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
@@ -237,9 +238,9 @@ function AddNote({ onDone }: { onDone: () => void }) {
           onChange={(e) => setText(e.currentTarget.value)}
         />
         <FormActions onCancel={onDone}>
-          <Button type="submit" disabled={!text.trim()} loading={add.isPending}>
+          <SubmitButton disabled={!text.trim()} loading={add.isPending}>
             {t("notes.save")}
-          </Button>
+          </SubmitButton>
         </FormActions>
       </form>
     </div>

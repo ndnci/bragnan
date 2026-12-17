@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useApiTokens, useCreateApiToken, useRevokeApiToken } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -202,9 +203,9 @@ function CreateForm({
         error={errs.password ?? other}
       />
       <FormActions onCancel={onCancel}>
-        <Button type="submit" loading={create.isPending} disabled={!password || !name.trim()}>
+        <SubmitButton loading={create.isPending} disabled={!password || !name.trim()}>
           {t("createShort")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

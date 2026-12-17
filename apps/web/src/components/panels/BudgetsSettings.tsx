@@ -19,6 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -318,9 +319,9 @@ function NewBudget({
       />
       <p className="m-0 text-xs text-muted">{t("limitHelp")}</p>
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!valid} loading={create.isPending}>
+        <SubmitButton disabled={!valid} loading={create.isPending}>
           {t("create")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -608,9 +609,9 @@ function NewPrice({
       </div>
       <p className="m-0 text-xs text-muted">{t("help")}</p>
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!valid} loading={add.isPending}>
+        <SubmitButton disabled={!valid} loading={add.isPending}>
           {t("save")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

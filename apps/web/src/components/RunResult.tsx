@@ -37,6 +37,7 @@ import { speaker } from "@/lib/speaker";
 import { speechText } from "@/lib/voice";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
+import { SubmitButton } from "./Explain";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
 
@@ -573,9 +574,9 @@ function ChangeTopic({
               maxLength={200}
               onChange={(e) => setTitle(e.currentTarget.value)}
             />
-            <Button size="xs" type="submit" variant="default" disabled={!title.trim()}>
+            <SubmitButton size="xs" variant="default" disabled={!title.trim()}>
               {t("create")}
-            </Button>
+            </SubmitButton>
           </form>
         </div>
       </Popover.Dropdown>

@@ -39,6 +39,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
@@ -446,9 +447,9 @@ function AddMemory({ onDone }: { onDone: () => void }) {
           data={LAYERS.map((l) => ({ value: l, label: t(`layers.${l}`) }))}
         />
         <FormActions onCancel={onDone}>
-          <Button type="submit" disabled={content.trim().length < 3} loading={create.isPending}>
+          <SubmitButton disabled={content.trim().length < 3} loading={create.isPending}>
             {t("add.submit")}
-          </Button>
+          </SubmitButton>
         </FormActions>
       </form>
     </div>
@@ -554,9 +555,9 @@ function ForgetAll({ onDone }: { onDone: () => void }) {
         onChange={(e) => setTyped(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" color="red" disabled={!ready} loading={forgetAll.isPending}>
+        <SubmitButton color="red" disabled={!ready} loading={forgetAll.isPending}>
           {t("forgetAll.button")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

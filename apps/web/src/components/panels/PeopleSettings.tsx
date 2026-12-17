@@ -19,6 +19,7 @@ import {
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -175,9 +176,9 @@ function NewSpace({ onDone }: { onDone: () => void }) {
         </Alert>
       )}
       <FormActions onCancel={onDone}>
-        <Button type="submit" loading={create.isPending} disabled={!name.trim()}>
+        <SubmitButton loading={create.isPending} disabled={!name.trim()}>
           {t("create")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -408,9 +409,9 @@ function InviteForm({
         </Alert>
       )}
       <FormActions onCancel={onCancel}>
-        <Button type="submit" loading={create.isPending} disabled={!email.trim()}>
+        <SubmitButton loading={create.isPending} disabled={!email.trim()}>
           {t("createLink")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

@@ -16,6 +16,7 @@ import {
   useUpdateProvider,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProfileSettings } from "./ProfileSettings";
 import { PanelSkeleton, useNotify } from "./ui";
@@ -318,9 +319,9 @@ function ReplaceKey({ id, onDone }: { id: string; onDone: () => void }) {
         error={errors.api_key}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!key.trim()} loading={update.isPending}>
+        <SubmitButton disabled={!key.trim()} loading={update.isPending}>
           {t("saveKey")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -444,9 +445,9 @@ function AddProvider({
         </>
       )}
       <FormActions onCancel={onCancel}>
-        <Button type="submit" disabled={!entry} loading={create.isPending}>
+        <SubmitButton disabled={!entry} loading={create.isPending}>
           {t("save")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

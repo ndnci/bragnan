@@ -16,7 +16,8 @@
     "continue": "Continuer",
     "finish": "Terminer",
     "skip": "Passer",
-    "done": "Terminé"
+    "done": "Terminé",
+    "fillRequired": "Remplissez d’abord les champs nécessaires."
   },
   "presence": {
     "greeting": "À quoi pensez-vous ?",

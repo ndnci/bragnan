@@ -7,7 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useAddPasskey, usePasskeys, useRemovePasskey } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -130,9 +130,9 @@ function AddForm({ onDone }: { onDone: () => void }) {
         error={error}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" loading={add.isPending} disabled={!password}>
+        <SubmitButton loading={add.isPending} disabled={!password}>
           {t("create")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

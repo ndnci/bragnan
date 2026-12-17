@@ -16,7 +16,8 @@
     "continue": "Continua",
     "finish": "Fine",
     "skip": "Salta",
-    "done": "Fatto"
+    "done": "Fatto",
+    "fillRequired": "Compila prima i campi necessari."
   },
   "presence": {
     "greeting": "A cosa stai pensando?",

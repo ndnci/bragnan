@@ -14,6 +14,7 @@ import {
   type TwoFactorProof,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { PanelSkeleton, useNotify } from "./ui";
@@ -157,9 +158,9 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
           error={error}
         />
         <FormActions onCancel={onCancel}>
-          <Button type="submit" loading={setup.isPending} disabled={!password}>
+          <SubmitButton loading={setup.isPending} disabled={!password}>
             {t("next")}
-          </Button>
+          </SubmitButton>
         </FormActions>
       </form>
     );
@@ -199,9 +200,9 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         error={error}
       />
       <FormActions onCancel={onCancel}>
-        <Button type="submit" loading={confirm.isPending} disabled={code.length !== 6}>
+        <SubmitButton loading={confirm.isPending} disabled={code.length !== 6}>
           {t("confirm")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

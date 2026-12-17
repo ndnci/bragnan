@@ -1,6 +1,7 @@
 "use client";
 
-import { Badge, Tooltip, type BadgeProps } from "@mantine/core";
+import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 /**
@@ -49,5 +50,22 @@ export function InfoBadge({
         {children}
       </Badge>
     </Tooltip>
+  );
+}
+
+/** A form's submit button: while something is missing it is off, and says so. */
+export function SubmitButton({
+  disabled,
+  reason,
+  children,
+  ...props
+}: Omit<ButtonProps, "type"> & { reason?: string; children: ReactNode }) {
+  const t = useTranslations("common");
+  return (
+    <DisabledReason reason={disabled ? (reason ?? t("fillRequired")) : null}>
+      <Button {...props} type="submit" disabled={disabled}>
+        {children}
+      </Button>
+    </DisabledReason>
   );
 }

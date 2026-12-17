@@ -16,7 +16,8 @@
     "continue": "Weiter",
     "finish": "Fertig",
     "skip": "Überspringen",
-    "done": "Fertig"
+    "done": "Fertig",
+    "fillRequired": "Fülle zuerst die nötigen Felder aus."
   },
   "presence": {
     "greeting": "Was beschäftigt dich?",

@@ -16,7 +16,8 @@
     "continue": "Continue",
     "finish": "Finish",
     "skip": "Skip",
-    "done": "Done"
+    "done": "Done",
+    "fillRequired": "Fill in the required fields first."
   },
   "presence": {
     "greeting": "What’s on your mind?",

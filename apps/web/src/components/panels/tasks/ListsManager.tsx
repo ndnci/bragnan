@@ -14,6 +14,7 @@ import {
   useUpdateTaskList,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { COLORS, mantineColor } from "./meta";
@@ -237,9 +238,9 @@ function NewList({ onDone }: { onDone: () => void }) {
         <ColorSelect value={color} onChange={setColor} />
       </div>
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+        <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("add")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -280,9 +281,9 @@ function NewLabel({ onDone }: { onDone: () => void }) {
       />
       <ColorSelect value={color} onChange={setColor} />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+        <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("add")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

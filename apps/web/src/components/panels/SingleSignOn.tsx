@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useLinkIdentity, useLinkedIdentities, useOidcStatus, useUnlinkIdentity } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { Card, ListSkeleton, useNotify } from "./ui";
@@ -106,9 +107,9 @@ function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
         error={errs.password ?? (link.error && !errs.password ? errorMessage(link.error, tc) : undefined)}
       />
       <FormActions onCancel={onCancel}>
-        <Button type="submit" loading={link.isPending || link.isSuccess} disabled={!password}>
+        <SubmitButton loading={link.isPending || link.isSuccess} disabled={!password}>
           {t("proceed", { name })}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

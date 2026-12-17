@@ -13,7 +13,7 @@ import {
   type VaultItem,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { DisabledReason } from "../../Explain";
+import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 
@@ -145,9 +145,9 @@ function AddSignIn({
         error={errors.site}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" loading={add.isPending} disabled={!secretId || !site.trim()}>
+        <SubmitButton loading={add.isPending} disabled={!secretId || !site.trim()}>
           {t("add")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

@@ -27,6 +27,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
@@ -266,9 +267,9 @@ function NewFolder({
         onChange={(e) => setName(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!name.trim()} loading={create.isPending}>
+        <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("create")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

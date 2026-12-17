@@ -17,6 +17,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { relationshipLabel } from "@/lib/relationship";
 import { useUi } from "@/lib/store";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { RelationshipField } from "./RelationshipField";
@@ -225,9 +226,9 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
         onChange={(e) => setRemind(e.currentTarget.checked)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!person && !name.trim()} loading={mutation.isPending}>
+        <SubmitButton disabled={!person && !name.trim()} loading={mutation.isPending}>
           {t("actions.save")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

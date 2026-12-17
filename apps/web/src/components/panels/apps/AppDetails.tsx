@@ -17,6 +17,7 @@ import {
   type AppInstall,
   type AppVersion,
 } from "@/lib/api";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { AppIcon } from "../AppsPanel";
 import { Card, useNotify } from "../ui";
@@ -460,9 +461,9 @@ function SecretForm({
         onChange={(e) => setValue(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!value} loading={save.isPending}>
+        <SubmitButton disabled={!value} loading={save.isPending}>
           {tc("save")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

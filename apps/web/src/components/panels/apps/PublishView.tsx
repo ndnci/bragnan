@@ -17,6 +17,7 @@ import {
   type RegistrySubmission,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { describePermission, localized } from "./text";
@@ -180,9 +181,9 @@ function SubmitForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setNotes(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" disabled={!file} loading={submit.isPending}>
+        <SubmitButton disabled={!file} loading={submit.isPending}>
           {t("send")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );
@@ -516,14 +517,13 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
             <Button variant="default" onClick={() => setAsk(null)}>
               {tc("cancel")}
             </Button>
-            <Button
-              type="submit"
+            <SubmitButton
               color="red"
               disabled={!reason.trim()}
               loading={review.isPending || unpublish.isPending}
             >
               {ask === "reject" ? t("reject") : t("unpublish")}
-            </Button>
+            </SubmitButton>
           </div>
         </form>
       </Modal>

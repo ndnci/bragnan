@@ -27,6 +27,7 @@ import {
   type VaultImportPreview,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
@@ -195,9 +196,9 @@ export function ImportFile({
       )}
       <FormActions onCancel={onCancel}>
         {items.length > 0 && (
-          <Button type="submit" loading={run.isPending} disabled={picked.size === 0}>
+          <SubmitButton loading={run.isPending} disabled={picked.size === 0}>
             {t("importButton", { count: picked.size })}
-          </Button>
+          </SubmitButton>
         )}
       </FormActions>
     </form>
@@ -366,18 +367,17 @@ export function ImportLive({
       )}
       <FormActions onCancel={onCancel}>
         {items.length > 0 ? (
-          <Button type="submit" loading={run.isPending} disabled={picked.size === 0}>
+          <SubmitButton loading={run.isPending} disabled={picked.size === 0}>
             {t("importButton", { count: picked.size })}
-          </Button>
+          </SubmitButton>
         ) : (
-          <Button
-            type="submit"
+          <SubmitButton
             loading={preview.isPending}
             disabled={!url.trim() || (source === "1password_connect" && !token)}
             leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
           >
             {tl("read")}
-          </Button>
+          </SubmitButton>
         )}
       </FormActions>
     </form>
@@ -549,14 +549,13 @@ function ExportForm({ onDone }: { onDone: () => void }) {
         error={error}
       />
       <FormActions onCancel={onDone}>
-        <Button
-          type="submit"
+        <SubmitButton
           loading={run.isPending}
           disabled={!password}
           leftSection={<IconDownload size={14} aria-hidden="true" />}
         >
           {t("exportButton")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

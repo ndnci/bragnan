@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useMe, useSetPassword } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, useNotify } from "./ui";
 
@@ -94,9 +95,9 @@ function PasswordForm({ has: initial, onDone }: { has: boolean; onDone: () => vo
         error={errs.password ?? (stale ? t("signInAgain") : other ? errorMessage(set.error, tc) : undefined)}
       />
       <FormActions onCancel={onDone}>
-        <Button type="submit" loading={set.isPending} disabled={!next || (has && !current)}>
+        <SubmitButton loading={set.isPending} disabled={!next || (has && !current)}>
           {t(has ? "change" : "choose")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

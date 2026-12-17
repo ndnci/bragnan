@@ -43,6 +43,7 @@ import {
   type FileEntry,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { folderPaths, formatBytes, previewKind } from "./format";
@@ -269,9 +270,9 @@ function Details({
             >
               {t("trash")}
             </Button>
-            <Button size="compact-sm" type="submit" disabled={!dirty} loading={update.isPending}>
+            <SubmitButton size="compact-sm" disabled={!dirty} loading={update.isPending}>
               {t("save")}
-            </Button>
+            </SubmitButton>
           </div>
         )}
       </form>
