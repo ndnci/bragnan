@@ -229,7 +229,10 @@
       "mcp": "Otras apps (MCP)",
       "connections": "Cuentas conectadas",
       "voice": "Voz",
-      "import": "Importar"
+      "import": "Importar",
+      "providers": "Modelos compartidos",
+      "limits": "Límites y precios",
+      "voices": "Modelos de voz"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -314,7 +317,12 @@
       },
       "defaultInfo": "Tu asistente usa este proveedor cuando no se ha elegido otro.",
       "sharedInfo": "Todos en esta instancia pueden usar este proveedor, con la misma clave.",
-      "localInfo": "Funciona en esta máquina o en tu red: lo que escribes no se envía a ninguna empresa externa."
+      "localInfo": "Funciona en esta máquina o en tu red: lo que escribes no se envía a ninguna empresa externa.",
+      "yours": "Los tuyos",
+      "lent": "Compartidos con todos aquí",
+      "manageLent": "Gestionar en Administración",
+      "lentIntro": "Todas las personas de esta instancia pueden usar estos modelos. El uso se factura a las claves introducidas aquí, que nadie puede leer.",
+      "noneLent": "Todavía no hay modelos compartidos. Hasta que añadas uno, cada persona necesita su propio proveedor."
     },
     "permissions": {
       "killTitle": "Detener Bragnan",
@@ -450,7 +458,9 @@
       "limitHelp": "Indica un importe, un número de tokens o ambos. Los periodos siguen la hora UTC. Los modelos sin precio conocido solo cuentan para los límites de tokens.",
       "byAdminInfo": "Un administrador ha fijado este límite: solo un administrador puede cambiarlo.",
       "currencyNeeds": "Escribe primero otra moneda: tres letras, como EUR o USD.",
-      "needsAmount": "Introduce un importe, un número de tokens o ambos."
+      "needsAmount": "Introduce un importe, un número de tokens o ambos.",
+      "everyoneIntro": "Los límites de toda la instancia o de un espacio, y los que cada persona se ha puesto. Un límite estricto detiene a Bragnan; uno flexible solo avisa.",
+      "someone": "Otra persona"
     },
     "usage": {
       "title": "Consumo, últimos 30 días",
@@ -485,7 +495,10 @@
       "note": "Fuente (opcional)",
       "notePlaceholder": "p. ej. página de precios del proveedor, revisada hoy",
       "help": "Un nuevo precio se aplica desde su fecha; el consumo anterior conserva su precio.",
-      "save": "Añadir precio"
+      "save": "Añadir precio",
+      "sharedTitle": "Precios de los modelos compartidos",
+      "noOwnModel": "No tienes un proveedor propio. Un administrador fija los precios de los modelos compartidos.",
+      "noSharedModel": "Primero comparte un modelo, en Modelos compartidos."
     },
     "embeddings": {
       "title": "Búsqueda semántica",
@@ -2688,7 +2701,7 @@
         "ok": "La transcripción y las voces funcionan en este servidor ({stt} y {tts} instalados); el audio no sale de él.",
         "off": "No hay servicio de voz en este servidor; cada persona usa la voz de su navegador o un proveedor de modelos. Define BRAGNAN_VOICE_URL para añadir uno.",
         "unreachable": "El servicio de voz no responde en su dirección. Mientras tanto, la voz pasa por el navegador o un proveedor.",
-        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Mi Bragnan <arrow></arrow> Voz.",
+        "missing": "El servicio de voz responde, pero falta un modelo de transcripción o una voz. Instálalos en Administración <arrow></arrow> Modelos de voz.",
         "unfit": "Este servidor es demasiado pequeño para algunos modelos instalados ({unfit}): la voz puede ir muy lenta. Elige un modelo más pequeño."
       }
     }
@@ -3570,7 +3583,8 @@
       "installedInfo": "Este modelo está en el servidor y listo para usarse.",
       "receivingInfo": "El servidor está descargando este modelo. Puedes salir de esta página."
     },
-    "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta."
+    "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta.",
+    "manageModels": "Modelos de voz de este servidor"
   },
   "drafts": {
     "title": "Apps que escribió tu asistente",

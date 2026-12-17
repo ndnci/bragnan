@@ -229,7 +229,10 @@
       "mcp": "Other apps (MCP)",
       "connections": "Connected accounts",
       "voice": "Voice",
-      "import": "Import"
+      "import": "Import",
+      "providers": "Shared models",
+      "limits": "Limits & prices",
+      "voices": "Voice models"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -314,7 +317,12 @@
       },
       "defaultInfo": "Your assistant uses this provider when nothing else was chosen.",
       "sharedInfo": "Everyone on this instance can use this provider, with the same key.",
-      "localInfo": "It runs on this machine or your network: what you write is sent to no outside company."
+      "localInfo": "It runs on this machine or your network: what you write is sent to no outside company.",
+      "yours": "Yours",
+      "lent": "Shared with everyone here",
+      "manageLent": "Manage in Administration",
+      "lentIntro": "Everyone on this instance can use these models. What they use is billed to the keys entered here, which nobody can read.",
+      "noneLent": "No shared model yet. Everyone needs a provider of their own until you add one."
     },
     "permissions": {
       "killTitle": "Stop Bragnan",
@@ -450,7 +458,9 @@
       "limitHelp": "Set an amount, a number of tokens, or both. Periods follow UTC. Models without a known price only count towards token limits.",
       "byAdminInfo": "An administrator set this limit: only an administrator can change it.",
       "currencyNeeds": "Type another currency first: three letters, such as EUR or USD.",
-      "needsAmount": "Enter an amount, a number of tokens, or both."
+      "needsAmount": "Enter an amount, a number of tokens, or both.",
+      "everyoneIntro": "Limits on the whole instance or on a workspace, and those people set for themselves. A hard limit stops Bragnan; a soft one only warns.",
+      "someone": "Someone else"
     },
     "usage": {
       "title": "Usage, last 30 days",
@@ -485,7 +495,10 @@
       "note": "Source (optional)",
       "notePlaceholder": "e.g. provider price page, checked today",
       "help": "A new price applies from its date; older usage keeps the price it had.",
-      "save": "Add price"
+      "save": "Add price",
+      "sharedTitle": "Prices of the shared models",
+      "noOwnModel": "You have no provider of your own. An administrator sets the prices of the shared models.",
+      "noSharedModel": "Share a model first, in Shared models."
     },
     "embeddings": {
       "title": "Semantic search",
@@ -2688,7 +2701,7 @@
         "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
         "off": "No voice service on this server; people use their browser’s speech or a model provider. Set BRAGNAN_VOICE_URL to add one.",
         "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
-        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in My Bragnan <arrow></arrow> Voice.",
+        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Administration <arrow></arrow> Voice models.",
         "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model."
       }
     }
@@ -3570,7 +3583,8 @@
       "installedInfo": "This model is on the server and ready to use.",
       "receivingInfo": "The server is fetching this model. You can leave this page."
     },
-    "conversationNeeds": "Turn on Read answers aloud first."
+    "conversationNeeds": "Turn on Read answers aloud first.",
+    "manageModels": "Voice models of this server"
   },
   "drafts": {
     "title": "Apps your assistant wrote",

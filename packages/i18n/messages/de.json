@@ -229,7 +229,10 @@
       "mcp": "Andere Apps (MCP)",
       "connections": "Verbundene Konten",
       "voice": "Sprache",
-      "import": "Importieren"
+      "import": "Importieren",
+      "providers": "Geteilte Modelle",
+      "limits": "Limits und Preise",
+      "voices": "Sprachmodelle"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -314,7 +317,12 @@
       },
       "defaultInfo": "Dein Assistent nutzt diesen Anbieter, wenn nichts anderes gewählt wurde.",
       "sharedInfo": "Alle auf dieser Instanz können diesen Anbieter mit demselben Schlüssel nutzen.",
-      "localInfo": "Er läuft auf diesem Rechner oder in deinem Netzwerk: Was du schreibst, geht an kein fremdes Unternehmen."
+      "localInfo": "Er läuft auf diesem Rechner oder in deinem Netzwerk: Was du schreibst, geht an kein fremdes Unternehmen.",
+      "yours": "Deine",
+      "lent": "Hier mit allen geteilt",
+      "manageLent": "In der Verwaltung bearbeiten",
+      "lentIntro": "Alle auf dieser Instanz können diese Modelle nutzen. Die Nutzung wird über die hier eingegebenen Schlüssel abgerechnet, die niemand lesen kann.",
+      "noneLent": "Noch kein geteiltes Modell. Bis du eines hinzufügst, braucht jede Person einen eigenen Anbieter."
     },
     "permissions": {
       "killTitle": "Bragnan stoppen",
@@ -450,7 +458,9 @@
       "limitHelp": "Gib einen Betrag, eine Tokenzahl oder beides an. Zeiträume folgen UTC. Modelle ohne bekannten Preis zählen nur für Token-Limits.",
       "byAdminInfo": "Eine Administratorin oder ein Administrator hat dieses Limit festgelegt; nur sie können es ändern.",
       "currencyNeeds": "Gib zuerst eine andere Währung ein: drei Buchstaben, etwa EUR oder USD.",
-      "needsAmount": "Gib einen Betrag, eine Anzahl Tokens oder beides ein."
+      "needsAmount": "Gib einen Betrag, eine Anzahl Tokens oder beides ein.",
+      "everyoneIntro": "Limits für die ganze Instanz oder einen Arbeitsbereich und die, die sich Personen selbst gesetzt haben. Ein hartes Limit stoppt Bragnan, ein weiches warnt nur.",
+      "someone": "Eine andere Person"
     },
     "usage": {
       "title": "Nutzung, letzte 30 Tage",
@@ -485,7 +495,10 @@
       "note": "Quelle (optional)",
       "notePlaceholder": "z. B. Preisseite des Anbieters, heute geprüft",
       "help": "Ein neuer Preis gilt ab seinem Datum; frühere Nutzung behält ihren Preis.",
-      "save": "Preis hinzufügen"
+      "save": "Preis hinzufügen",
+      "sharedTitle": "Preise der geteilten Modelle",
+      "noOwnModel": "Du hast keinen eigenen Anbieter. Die Preise der geteilten Modelle legt eine Administratorin oder ein Administrator fest.",
+      "noSharedModel": "Teile zuerst ein Modell unter Geteilte Modelle."
     },
     "embeddings": {
       "title": "Semantische Suche",
@@ -2688,7 +2701,7 @@
         "ok": "Spracherkennung und Stimmen laufen auf diesem Server ({stt} und {tts} installiert); Audio verlässt ihn nicht.",
         "off": "Kein Sprachdienst auf diesem Server; alle nutzen die Sprachfunktionen ihres Browsers oder einen Modellanbieter. Setze BRAGNAN_VOICE_URL, um einen hinzuzufügen.",
         "unreachable": "Der Sprachdienst antwortet nicht unter seiner Adresse. Bis dahin läuft Sprache über den Browser oder einen Anbieter.",
-        "missing": "Der Sprachdienst antwortet, aber es fehlt ein Spracherkennungsmodell oder eine Stimme. Installiere sie unter Mein Bragnan <arrow></arrow> Sprache.",
+        "missing": "Der Sprachdienst antwortet, aber es fehlt ein Spracherkennungsmodell oder eine Stimme. Installiere sie unter Verwaltung <arrow></arrow> Sprachmodelle.",
         "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}): Sprache kann sehr langsam sein. Wähle ein kleineres Modell."
       }
     }
@@ -3570,7 +3583,8 @@
       "installedInfo": "Dieses Modell liegt auf dem Server und ist einsatzbereit.",
       "receivingInfo": "Der Server lädt dieses Modell. Du kannst diese Seite verlassen."
     },
-    "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein."
+    "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
+    "manageModels": "Sprachmodelle dieses Servers"
   },
   "drafts": {
     "title": "Apps, die dein Assistent geschrieben hat",

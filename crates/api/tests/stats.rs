@@ -265,6 +265,25 @@ async fn stats_totals_rollup_budgets_roles_and_exports() {
             serde_json::from_str::<Value>(&body).unwrap()
         }
     };
+    // Whom a limit applies to: Ada, who administers the instance, sees Bob's and it is not hers.
+    sqlx::query(
+        "INSERT INTO budgets (id, tenant_id, scope, user_id, period, limit_micros, created_by)
+         VALUES ($1, $2, 'user', $3, 'total', 100000000, $3)",
+    )
+    .bind(Uuid::now_v7())
+    .bind(tenant)
+    .bind(bob_id)
+    .execute(pool)
+    .await
+    .unwrap();
+    let applies = |v: Value| -> Vec<bool> {
+        let rows = v["budgets"].as_array().unwrap().iter();
+        rows.map(|b| b["applies_to_you"].as_bool().unwrap()).collect()
+    };
+    let seen = applies(stats("/api/v1/budgets".into(), ada.clone()).await);
+    assert_eq!(seen, [true, false]);
+    let seen = applies(stats("/api/v1/budgets".into(), bob.clone()).await);
+    assert_eq!(seen, [true], "nobody else's limits");
     let year = stats("/api/v1/stats?days=365".into(), ada.clone()).await;
     let t = &year["totals"];
     assert_eq!(t["calls"], 4, "only Ada's own calls");

@@ -5,7 +5,7 @@ import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import {
   useCreateProvider,
   useDeleteProvider,
@@ -17,6 +17,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { providerKind } from "@/lib/providers";
+import { useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProfileSettings } from "./ProfileSettings";
@@ -34,9 +35,118 @@ function notifyError(e: unknown, t: ReturnType<typeof useTranslations>) {
   });
 }
 
+/**
+ * My Bragnan → Models: your own providers, those lent to everyone (read only here) and which model
+ * answers you. The setup assistant has no other step for models: an administrator also manages
+ * the shared ones there.
+ */
 export function ModelsSettings() {
   const t = useTranslations("settings.models");
   const providers = useProviders();
+  const me = useMe();
+  const openSettings = useUi((s) => s.openSettings);
+  const onboarding = useUi((s) => s.onboardingOpen);
+  if (providers.isLoading || !me.data) return <PanelSkeleton />;
+  const admin = me.data.user.is_instance_admin;
+  const all = providers.data ?? [];
+  const own = all.filter((p) => !p.shared);
+  const lent = all.filter((p) => p.shared);
+  return (
+    <div className="flex flex-col gap-5">
+      <AddBar intro={t("intro")} />
+      {all.length === 0 && <NoProvider>{t("empty")}</NoProvider>}
+      {own.length > 0 && (
+        <ProviderList title={lent.length > 0 ? t("yours") : undefined} providers={own} manage />
+      )}
+      {lent.length > 0 && (
+        <ProviderList
+          title={t("lent")}
+          providers={lent}
+          manage={admin && onboarding}
+          // Yours come first: the default of the shared ones only counts without any.
+          hideDefault={own.some((p) => p.is_default && p.enabled)}
+          action={
+            admin &&
+            !onboarding && (
+              <Button size="compact-sm" variant="subtle" onClick={() => openSettings("providers")}>
+                {t("manageLent")}
+              </Button>
+            )
+          }
+        />
+      )}
+      {all.length > 0 && <ProfileSettings />}
+    </div>
+  );
+}
+
+/** Administration → Shared models: the providers everyone here can use, with their keys. */
+export function SharedModelsSettings() {
+  const t = useTranslations("settings.models");
+  const providers = useProviders();
+  if (providers.isLoading) return <PanelSkeleton />;
+  const lent = (providers.data ?? []).filter((p) => p.shared);
+  return (
+    <div className="flex flex-col gap-5">
+      <AddBar intro={t("lentIntro")} share />
+      {lent.length === 0 ? (
+        <NoProvider>{t("noneLent")}</NoProvider>
+      ) : (
+        <ProviderList providers={lent} manage />
+      )}
+    </div>
+  );
+}
+
+function NoProvider({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">{children}</p>
+  );
+}
+
+function ProviderList({
+  title,
+  providers,
+  manage = false,
+  hideDefault = false,
+  action,
+}: {
+  title?: string;
+  providers: Provider[];
+  manage?: boolean;
+  hideDefault?: boolean;
+  action?: ReactNode;
+}) {
+  const catalog = useProviderCatalog();
+  const titleId = useId();
+  return (
+    <section className="flex flex-col gap-2" aria-labelledby={title && titleId}>
+      {(title || action) && (
+        <div className="flex min-h-[26px] flex-wrap items-center justify-between gap-2">
+          <h3 id={titleId} className="m-0 text-sm font-semibold">
+            {title}
+          </h3>
+          {action}
+        </div>
+      )}
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {providers.map((p) => (
+          <ProviderCard
+            key={p.id}
+            provider={p}
+            entry={catalog.data?.find((k) => k.kind === p.kind)}
+            manage={manage}
+            hideDefault={hideDefault}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** What the page is about, and the button that adds a provider. */
+function AddBar({ intro, share = false }: { intro: string; share?: boolean }) {
+  const t = useTranslations("settings.models");
   const catalog = useProviderCatalog();
   const refresh = useRefreshModels();
   const update = useUpdateProvider();
@@ -55,36 +165,24 @@ export function ModelsSettings() {
     });
   };
 
-  if (providers.isLoading || catalog.isLoading) return <PanelSkeleton />;
-  const kinds = catalog.data ?? [];
-
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="m-0 min-w-0 flex-1 basis-64 text-sm text-muted">{t("intro")}</p>
-        <Button
-          size="xs"
-          leftSection={<IconPlus size={14} aria-hidden="true" />}
-          onClick={() => setAdding(true)}
-        >
-          {t("add")}
-        </Button>
-      </div>
-      {(providers.data ?? []).length === 0 ? (
-        <p className="m-0 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
-          {t("empty")}
-        </p>
-      ) : (
-        <ul className="m-0 flex list-none flex-col gap-3 p-0">
-          {(providers.data ?? []).map((p) => (
-            <ProviderCard key={p.id} provider={p} entry={kinds.find((k) => k.kind === p.kind)} />
-          ))}
-        </ul>
-      )}
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <p className="m-0 min-w-0 flex-1 basis-64 text-sm text-muted">{intro}</p>
+      <Button
+        size="xs"
+        leftSection={<IconPlus size={14} aria-hidden="true" />}
+        onClick={() => setAdding(true)}
+      >
+        {t("add")}
+      </Button>
       <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
-        <AddProvider catalog={kinds} onAdded={added} onCancel={() => setAdding(false)} />
+        <AddProvider
+          catalog={catalog.data ?? []}
+          share={share}
+          onAdded={added}
+          onCancel={() => setAdding(false)}
+        />
       </FormModal>
-      {(providers.data ?? []).length > 0 && <ProfileSettings />}
     </div>
   );
 }
@@ -108,7 +206,18 @@ function CapabilityList({ entry }: { entry?: CatalogEntry }) {
   );
 }
 
-function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: CatalogEntry }) {
+function ProviderCard({
+  provider: p,
+  entry,
+  manage,
+  hideDefault,
+}: {
+  provider: Provider;
+  entry?: CatalogEntry;
+  /** Shows its controls; a shared provider has them in Administration. */
+  manage: boolean;
+  hideDefault: boolean;
+}) {
   const t = useTranslations("settings.models");
   const tAll = useTranslations();
   const update = useUpdateProvider();
@@ -135,7 +244,7 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
       <div className="flex flex-wrap items-center gap-2">
         <h4 className="m-0 text-[15px] font-semibold">{p.label}</h4>
         {kind && <span className="text-xs text-muted">{kind}</span>}
-        {p.is_default && (
+        {p.is_default && !hideDefault && (
           <InfoBadge info={t("defaultInfo")} variant="light" color="accent">
             {t("default")}
           </InfoBadge>
@@ -156,13 +265,13 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
             {t("local")}
           </InfoBadge>
         )}
-        {!p.managed && (
+        {!p.managed && manage && (
           <span className="ml-auto text-xs text-muted">
             {p.has_key ? t("keyHint", { hint: p.key_hint ?? "" }) : entry?.requires_key ? t("noKey") : null}
           </span>
         )}
       </div>
-      {p.base_url && !p.managed && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
+      {p.base_url && !p.managed && manage && <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>}
       <CapabilityList entry={entry} />
 
       {p.managed ? (
@@ -190,16 +299,18 @@ function ProviderCard({ provider: p, entry }: { provider: Provider; entry?: Cata
               )}
             </dl>
           )}
-          {isAdmin && !p.is_default && (
+          {isAdmin && manage && !p.is_default && (
             <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
               {t("makeDefault")}
             </Button>
           )}
         </div>
-      ) : !p.editable ? (
-        <p className="m-0 mt-2 text-xs text-muted">
-          {t("readOnly")} {p.default_model && `· ${p.default_model}`}
-        </p>
+      ) : !p.editable || !manage ? (
+        (!p.editable || p.default_model) && (
+          <p className="m-0 mt-2 text-xs text-muted">
+            {[!p.editable && t("readOnly"), p.default_model].filter(Boolean).join(" · ")}
+          </p>
+        )
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-end gap-2">
@@ -335,10 +446,13 @@ function ReplaceKey({ id, onDone }: { id: string; onDone: () => void }) {
 
 function AddProvider({
   catalog,
+  share,
   onAdded,
   onCancel,
 }: {
   catalog: CatalogEntry[];
+  /** From Administration: what is added there is for everyone. */
+  share: boolean;
   onAdded: (p: Provider) => void;
   onCancel: () => void;
 }) {
@@ -350,7 +464,7 @@ function AddProvider({
   const [label, setLabel] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
-  const [shared, setShared] = useState(false);
+  const [shared, setShared] = useState(share);
   const [allowPrivate, setAllowPrivate] = useState(false);
   const entry = catalog.find((c) => c.kind === kind);
   const isAdmin = me.data?.user.is_instance_admin ?? false;
@@ -389,7 +503,7 @@ function AddProvider({
         onChange={(v) => {
           setKind(v);
           setAllowPrivate(Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin);
-          setShared(Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin);
+          setShared(share || (Boolean(catalog.find((c) => c.kind === v)?.local) && isAdmin));
         }}
         error={errors.kind}
         allowDeselect={false}
@@ -426,11 +540,13 @@ function AddProvider({
           )}
           {isAdmin ? (
             <>
-              <Checkbox
-                label={t("shared")}
-                checked={shared}
-                onChange={(e) => setShared(e.currentTarget.checked)}
-              />
+              {!share && (
+                <Checkbox
+                  label={t("shared")}
+                  checked={shared}
+                  onChange={(e) => setShared(e.currentTarget.checked)}
+                />
+              )}
               {shared && entry.custom_base_url && (
                 <Checkbox
                   label={t("allowPrivate")}

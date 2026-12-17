@@ -229,7 +229,10 @@
       "mcp": "Altre app (MCP)",
       "connections": "Account collegati",
       "voice": "Voce",
-      "import": "Importa"
+      "import": "Importa",
+      "providers": "Modelli condivisi",
+      "limits": "Limiti e prezzi",
+      "voices": "Modelli vocali"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -314,7 +317,12 @@
       },
       "defaultInfo": "Il tuo assistente usa questo fornitore quando non è stato scelto altro.",
       "sharedInfo": "Tutti su questa istanza possono usare questo fornitore, con la stessa chiave.",
-      "localInfo": "Funziona su questa macchina o nella tua rete: ciò che scrivi non viene inviato ad aziende esterne."
+      "localInfo": "Funziona su questa macchina o nella tua rete: ciò che scrivi non viene inviato ad aziende esterne.",
+      "yours": "I tuoi",
+      "lent": "Condivisi con tutti qui",
+      "manageLent": "Gestisci in Amministrazione",
+      "lentIntro": "Tutti su questa istanza possono usare questi modelli. L’uso è addebitato alle chiavi inserite qui, che nessuno può leggere.",
+      "noneLent": "Ancora nessun modello condiviso. Finché non ne aggiungi uno, ognuno ha bisogno di un proprio fornitore."
     },
     "permissions": {
       "killTitle": "Ferma Bragnan",
@@ -450,7 +458,9 @@
       "limitHelp": "Indica un importo, un numero di token o entrambi. I periodi seguono l’ora UTC. I modelli senza prezzo noto contano solo per i limiti in token.",
       "byAdminInfo": "Un amministratore ha fissato questo limite: solo un amministratore può cambiarlo.",
       "currencyNeeds": "Prima scrivi un’altra valuta: tre lettere, come EUR o USD.",
-      "needsAmount": "Inserisci un importo, un numero di token o entrambi."
+      "needsAmount": "Inserisci un importo, un numero di token o entrambi.",
+      "everyoneIntro": "I limiti di tutta l’istanza o di uno spazio, e quelli che ognuno si è dato. Un limite rigido ferma Bragnan; uno flessibile avvisa soltanto.",
+      "someone": "Un’altra persona"
     },
     "usage": {
       "title": "Consumo, ultimi 30 giorni",
@@ -485,7 +495,10 @@
       "note": "Fonte (facoltativa)",
       "notePlaceholder": "es. pagina prezzi del fornitore, verificata oggi",
       "help": "Un nuovo prezzo vale dalla sua data; i consumi precedenti mantengono il loro prezzo.",
-      "save": "Aggiungi prezzo"
+      "save": "Aggiungi prezzo",
+      "sharedTitle": "Prezzi dei modelli condivisi",
+      "noOwnModel": "Non hai un fornitore tuo. Un amministratore imposta i prezzi dei modelli condivisi.",
+      "noSharedModel": "Prima condividi un modello, in Modelli condivisi."
     },
     "embeddings": {
       "title": "Ricerca semantica",
@@ -2688,7 +2701,7 @@
         "ok": "Trascrizione e voci funzionano su questo server ({stt} e {tts} installati); l’audio non ne esce.",
         "off": "Nessun servizio vocale su questo server; ognuno usa la voce del proprio browser o un fornitore di modelli. Imposta BRAGNAN_VOICE_URL per aggiungerne uno.",
         "unreachable": "Il servizio vocale non risponde al suo indirizzo. Nel frattempo la voce passa dal browser o da un fornitore.",
-        "missing": "Il servizio vocale risponde, ma manca un modello di trascrizione o una voce. Installali in Il mio Bragnan <arrow></arrow> Voce.",
+        "missing": "Il servizio vocale risponde, ma manca un modello di trascrizione o una voce. Installali in Amministrazione <arrow></arrow> Modelli vocali.",
         "unfit": "Questo server è troppo piccolo per alcuni modelli installati ({unfit}): la voce può essere molto lenta. Scegli un modello più piccolo."
       }
     }
@@ -3570,7 +3583,8 @@
       "installedInfo": "Questo modello è sul server e pronto all’uso.",
       "receivingInfo": "Il server sta scaricando questo modello. Puoi lasciare questa pagina."
     },
-    "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte."
+    "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
+    "manageModels": "Modelli vocali di questo server"
   },
   "drafts": {
     "title": "App scritte dal tuo assistente",

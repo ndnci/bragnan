@@ -229,7 +229,10 @@
       "mcp": "Autres applications (MCP)",
       "connections": "Comptes connectés",
       "voice": "Voix",
-      "import": "Importer"
+      "import": "Importer",
+      "providers": "Modèles partagés",
+      "limits": "Limites et prix",
+      "voices": "Modèles vocaux"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -314,7 +317,12 @@
       },
       "defaultInfo": "Votre assistant utilise ce fournisseur quand rien d’autre n’a été choisi.",
       "sharedInfo": "Tout le monde sur cette instance peut utiliser ce fournisseur, avec la même clé.",
-      "localInfo": "Il fonctionne sur cette machine ou votre réseau : ce que vous écrivez n’est envoyé à aucune entreprise extérieure."
+      "localInfo": "Il fonctionne sur cette machine ou votre réseau : ce que vous écrivez n’est envoyé à aucune entreprise extérieure.",
+      "yours": "Les vôtres",
+      "lent": "Partagés avec tout le monde ici",
+      "manageLent": "Gérer dans Administration",
+      "lentIntro": "Tout le monde sur cette instance peut utiliser ces modèles. L’usage est facturé aux clés saisies ici, que personne ne peut lire.",
+      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas."
     },
     "permissions": {
       "killTitle": "Arrêter Bragnan",
@@ -450,7 +458,9 @@
       "limitHelp": "Indiquez un montant, un nombre de jetons, ou les deux. Les périodes suivent l’heure UTC. Les modèles sans prix connu ne comptent que pour les limites en jetons.",
       "byAdminInfo": "Un administrateur a fixé cette limite : seul un administrateur peut la modifier.",
       "currencyNeeds": "Saisissez d’abord une autre devise : trois lettres, comme EUR ou USD.",
-      "needsAmount": "Saisissez un montant, un nombre de tokens, ou les deux."
+      "needsAmount": "Saisissez un montant, un nombre de tokens, ou les deux.",
+      "everyoneIntro": "Les limites de toute l’instance ou d’un espace, et celles que chacun s’est fixées. Une limite stricte arrête Bragnan ; une limite souple prévient seulement.",
+      "someone": "Une autre personne"
     },
     "usage": {
       "title": "Consommation, 30 derniers jours",
@@ -485,7 +495,10 @@
       "note": "Source (facultatif)",
       "notePlaceholder": "ex. page tarifs du fournisseur, vérifiée aujourd’hui",
       "help": "Un nouveau prix s’applique à partir de sa date ; la consommation passée garde son prix.",
-      "save": "Ajouter le prix"
+      "save": "Ajouter le prix",
+      "sharedTitle": "Prix des modèles partagés",
+      "noOwnModel": "Vous n’avez pas de fournisseur à vous. Un administrateur fixe les prix des modèles partagés.",
+      "noSharedModel": "Partagez d’abord un modèle, dans Modèles partagés."
     },
     "embeddings": {
       "title": "Recherche sémantique",
@@ -2688,7 +2701,7 @@
         "ok": "La transcription et les voix fonctionnent sur ce serveur ({stt} et {tts} installés) ; l’audio n’en sort pas.",
         "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles. Définissez BRAGNAN_VOICE_URL pour en ajouter un.",
         "unreachable": "Le service vocal ne répond pas à son adresse. La voix passe par le navigateur ou un fournisseur en attendant.",
-        "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Mon Bragnan <arrow></arrow> Voix.",
+        "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Administration <arrow></arrow> Modèles vocaux.",
         "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit."
       }
     }
@@ -3570,7 +3583,8 @@
       "installedInfo": "Ce modèle est sur le serveur, prêt à servir.",
       "receivingInfo": "Le serveur télécharge ce modèle. Vous pouvez quitter cette page."
     },
-    "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute."
+    "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
+    "manageModels": "Modèles vocaux de ce serveur"
   },
   "drafts": {
     "title": "Apps écrites par votre assistant",

@@ -296,7 +296,7 @@ test("models: add a provider, test it and pick its model", async () => {
   // The offline model declares every capability.
   await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(5);
   // Adding tests the connection and selects the first model it reports.
-  await expect(card.getByRole("combobox", { name: "Model" })).toHaveValue(/bragnan-offline-echo/);
+  await expect(card).toContainText("bragnan-offline-echo");
   await page.screenshot({ path: "e2e/.results/settings-models.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -355,9 +355,14 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
 });
 
 test("models: take back a provider shared with everyone, then share it again", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  // My Bragnan shows it without its controls, and leads to where it is managed.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   const card = page.getByRole("listitem", { name: "Offline test model" });
+  await expect(page.getByRole("region", { name: "Shared with everyone here" })).toContainText("Offline test");
+  await expect(card.getByRole("switch")).toHaveCount(0);
+  await page.getByRole("button", { name: "Manage in Administration" }).click();
+  await expect(page.getByRole("tab", { name: "Shared models", selected: true })).toBeVisible();
   const share = card.getByRole("switch", { name: "Share with everyone" });
   const badge = card.getByText("Shared", { exact: true });
   // An administrator's local model is shared from the start. Taking it back says who uses it first.
@@ -371,16 +376,22 @@ test("models: take back a provider shared with everyone, then share it again", a
   await page.screenshot({ path: "e2e/.results/settings-models-sharing.png" });
   await stop.click();
   await expect(taking).toBeHidden();
+  // Taken back, it leaves Administration for My Bragnan, where it can be shared again.
+  await expect(card).toHaveCount(0);
+  await expect(page.getByText("No shared model yet.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
   await expect(share).not.toBeChecked();
   await expect(badge).toBeHidden();
   await expect(card.getByText("Default")).toBeVisible();
-  // Shared again, as the stories after this one expect.
   await share.click();
   const sharing = page.getByRole("dialog", { name: "Share Offline test model with everyone?" });
   await expect(sharing).toContainText("billed to its key");
   await sharing.getByRole("button", { name: "Share", exact: true }).click();
   await expect(sharing).toBeHidden();
-  await expect(share).toBeChecked();
+  await expect(page.getByRole("region", { name: "Shared with everyone here" })).toBeVisible();
+  await expect(card.getByRole("switch")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -411,6 +422,11 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   // Runs so far had no price: their cost is unknown, never zero.
   await expect(page.getByTestId("usage-table")).toBeVisible();
   await expect(page.getByText(/no known price/)).toBeVisible();
+  // The model is shared with everyone: its price is set in Administration.
+  await expect(page.getByRole("button", { name: "New price" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Limits & prices" }).click();
   await page.getByRole("button", { name: "New price" }).click();
   const prices = page.getByRole("form", { name: "New price" });
   await prices.getByRole("combobox", { name: "Provider" }).click();
@@ -420,7 +436,14 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await prices.getByRole("textbox", { name: "Output (USD / M tokens)" }).fill("2");
   await prices.getByRole("button", { name: "Add price" }).click();
   await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
+  await page.screenshot({ path: "e2e/.results/administration-limits.png" });
+  await page.keyboard.press("Escape");
 
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Usage & budgets" }).click();
+  // Seen here too, without the button that deletes it.
+  await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
+  await expect(page.getByTestId("price").getByRole("button")).toHaveCount(0);
   await page.getByRole("button", { name: "New limit" }).click();
   const limit = page.getByRole("form", { name: "New limit" });
   await limit.getByRole("textbox", { name: "Amount (USD)" }).fill("5");
@@ -2716,7 +2739,6 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(voice.getByRole("note")).toContainText("not private");
   // No voice service on this instance: the local mode is offered only with one.
   await expect(voice.getByRole("radio", { name: "This server" })).toBeDisabled();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
   await voice.getByRole("radio", { name: "A model provider" }).check();
   await voice.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -2726,6 +2748,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await voice.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
+  // The models this server can run are for everyone: Administration.
+  await page.getByRole("button", { name: "Voice models of this server" }).click();
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -2862,6 +2887,9 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Instance",
+    "Shared models",
+    "Limits & prices",
+    "Voice models",
     "Memory search",
     "File storage",
     "Updates",

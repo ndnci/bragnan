@@ -18,11 +18,11 @@ import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { BrowserSettings } from "./BrowserSettings";
-import { VoiceSettings } from "./VoiceSettings";
-import { BudgetsSettings } from "./BudgetsSettings";
+import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
+import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
-import { ModelsSettings } from "./ModelsSettings";
+import { ModelsSettings, SharedModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
@@ -60,6 +60,9 @@ export const sections: Record<string, React.ComponentType> = {
   storage: StorageSettings,
   email: MailSettings,
   instance: InstanceSettings,
+  providers: SharedModelsSettings,
+  limits: InstanceLimitsSettings,
+  voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   locations: StorageLocations,
   updates: UpdatesSettings,

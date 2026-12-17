@@ -18921,7 +18921,8 @@
           "spent_micros",
           "spent_tokens",
           "period_start",
-          "editable"
+          "editable",
+          "applies_to_you"
         ],
         "properties": {
           "agent_id": {
@@ -18934,6 +18935,10 @@
           "alert_percent": {
             "type": "integer",
             "format": "int32"
+          },
+          "applies_to_you": {
+            "type": "boolean",
+            "description": "Whether it limits the caller. Administrators also see the limits of others."
           },
           "editable": {
             "type": "boolean",
@@ -18984,6 +18989,13 @@
           "spent_tokens": {
             "type": "integer",
             "format": "int64"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the workspace or of the person it limits, when that is not the caller."
           },
           "user_id": {
             "type": [

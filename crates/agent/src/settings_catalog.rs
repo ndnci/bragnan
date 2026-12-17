@@ -106,6 +106,14 @@ pub const CATALOG: &[Setting] = &[
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with.", SCREEN),
+    // Administration.
+    setting("shared_models", "providers", "settings.tabs.providers", "Administrators: model providers everyone can use.", SCREEN),
+    setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
+    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
+    setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
+    setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
+    setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
+    setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
 ];
 
 pub fn get(id: &str) -> Option<&'static Setting> {
@@ -115,7 +123,9 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
     match section {
-        "instance" | "memory" | "locations" | "updates" => "Administration",
+        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" => {
+            "Administration"
+        }
         _ => "My Bragnan",
     }
 }

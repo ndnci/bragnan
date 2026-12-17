@@ -5858,6 +5858,8 @@ export interface components {
             agent_id?: string | null;
             /** Format: int32 */
             alert_percent: number;
+            /** @description Whether it limits the caller. Administrators also see the limits of others. */
+            applies_to_you: boolean;
             /** @description Whether the caller may change or remove it. */
             editable: boolean;
             hard_stop: boolean;
@@ -5882,6 +5884,8 @@ export interface components {
             spent_micros: number;
             /** Format: int64 */
             spent_tokens: number;
+            /** @description Name of the workspace or of the person it limits, when that is not the caller. */
+            subject?: string | null;
             /** Format: uuid */
             user_id?: string | null;
             /** Format: uuid */
