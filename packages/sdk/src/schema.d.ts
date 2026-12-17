@@ -253,6 +253,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/platform": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPlatform"];
+        /** @description Tests the address and the token, then saves them. Nothing is saved when the test fails. */
+        put: operations["connectPlatform"];
+        post?: never;
+        /** @description Forgets the address and the token. Delete the token on the platform too. */
+        delete: operations["disconnectPlatform"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/platform/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Asks the platform where the last change stands. It has succeeded once this server is the new one. */
+        get: operations["getPlatformChange"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/platform/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Chooses the optional services on the platform and deploys. Follow it with getPlatformChange. Nothing happens when they are the ones that run. */
+        put: operations["setPlatformServices"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/platform/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Tests the saved connection; the outcome is in `connection.last_test_error`. */
+        post: operations["testPlatform"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/platform/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Sets the version on the platform and deploys it. Follow it with getPlatformChange: Bragnan restarts on the way, so requests fail for a moment. */
+        post: operations["updateWithPlatform"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/sandbox": {
         parameters: {
             query?: never;
@@ -6040,6 +6126,19 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        ConnectPlatformRequest: {
+            /**
+             * @description The address of the platform's dashboard. Any page of it works: only the scheme, the host
+             *     and the port are kept.
+             */
+            address: string;
+            /** @description The account password: the token acts on the platform. */
+            password: string;
+            /** @description This deployment's id on the platform, when Bragnan cannot find it by itself. */
+            resource_id?: string | null;
+            /** @description May be left out to keep the saved token, when the address stays the same. */
+            token?: string | null;
+        };
         ConnectVaultSource: components["schemas"]["VaultSourceAccess"] & {
             name: string;
             /** @description The vaults to read (from `vault/sources/vaults`): one made for Bragnan, ideally. */
@@ -7693,6 +7792,81 @@ export interface components {
         };
         /** @enum {string} */
         Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt";
+        /** @description The last change Bragnan asked the platform for. */
+        PlatformChange: {
+            /**
+             * @description Why it failed, or why its state cannot be read now: a code of the platform connection, or
+             *     `deployment_failed` (the platform's own log says why), `not_applied` (the platform
+             *     finished, but this server did not change), `timed_out`.
+             */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            kind: components["schemas"]["PlatformChangeKind"];
+            /** Format: date-time */
+            requested_at: string;
+            state: components["schemas"]["PlatformChangeState"];
+            /** @description The version, or the optional services with commas between them (empty: none). */
+            target: string;
+        };
+        /** @enum {string} */
+        PlatformChangeKind: "update" | "services";
+        /** @enum {string} */
+        PlatformChangeState: "running" | "succeeded" | "failed";
+        /** @description The connection as administrators see it: never its token. */
+        PlatformConnection: {
+            address: string;
+            /** Format: date-time */
+            last_test_at?: string | null;
+            /** @description Why the last test failed; absent when it went well. */
+            last_test_error?: string | null;
+            /** @description This deployment on the platform, and the name it has there. */
+            resource_id: string;
+            resource_name: string;
+            /** @description The token's last characters. */
+            token_hint?: string | null;
+        };
+        /** @description Which optional services run, or should run. */
+        PlatformServices: {
+            /** @description ClamAV, which checks every file added. */
+            antivirus: boolean;
+            /** @description Speech on this server. */
+            voice: boolean;
+        };
+        /** @description The platform this instance runs on, what Bragnan can do through it, and the connection. */
+        PlatformSettings: {
+            change?: components["schemas"]["PlatformChange"] | null;
+            connection?: components["schemas"]["PlatformConnection"] | null;
+            current_version: string;
+            /** @description This deployment's id when the platform gave it: no need to ask for it. */
+            known_resource_id?: string | null;
+            /**
+             * @description `coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing
+             *     else here applies.
+             */
+            platform?: string | null;
+            /** @description The optional services that are on now. */
+            services: components["schemas"]["PlatformServices"];
+            /**
+             * @description Why optional services cannot be changed here: `old_template`, `custom_profiles` (somebody
+             *     added profiles to `COMPOSE_PROFILES`) or `not_supported` (OpenShip). Absent when they can.
+             */
+            services_blocked?: string | null;
+            /**
+             * @description Whether turning a service off also stops its container. Dokploy leaves it running, unused,
+             *     until somebody stops the deployment there.
+             */
+            stops_services: boolean;
+            /**
+             * @description Why the platform cannot update Bragnan for you: `old_template` (deployed with a template
+             *     without `BRAGNAN_VERSION`, or with the all-in-one image). Absent when it can.
+             */
+            update_blocked?: string | null;
+        };
+        PlatformUpdateRequest: {
+            /** @description One of the releases of `getUpdates`. */
+            version: string;
+        };
         PriceDto: {
             /**
              * Format: int64
@@ -9892,6 +10066,277 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    connectPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectPlatformRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disconnectPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPlatformChange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformChange"] | null;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPlatformServices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlatformServices"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateWithPlatform: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlatformUpdateRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformSettings"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

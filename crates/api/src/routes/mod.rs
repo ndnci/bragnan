@@ -23,6 +23,7 @@ pub mod oauth;
 pub mod oidc;
 pub mod pairing;
 pub mod passkeys;
+pub mod platform;
 pub mod providers;
 pub mod purchases;
 pub mod python_apps;

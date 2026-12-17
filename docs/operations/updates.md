@@ -6,7 +6,7 @@ since theirs. How it updates depends on the install:
 | Install | **Update** button |
 |---|---|
 | [Installer](install.md) with the [manager](manager.md) | Backs up, downloads, restarts, checks, and goes back on failure |
-| Coolify, Dokploy, OpenShip, connected in Administration | Through the platform's API ([platforms](platforms.md)) |
+| Coolify, Dokploy, OpenShip, connected in Administration | Through the platform's API ([Updating](platforms.md#updating)) |
 | Anything else | The notes, and the steps below |
 
 ## Update checks

@@ -573,6 +573,7 @@ dependencies = [
  "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
+ "bragnan-platforms",
  "bragnan-providers",
  "bragnan-queue",
  "bragnan-releases",
@@ -970,6 +971,29 @@ dependencies = [
  "utoipa",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-platforms"
+version = "0.2.0"
+dependencies = [
+ "axum",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "bragnan-platforms",
+ "bragnan-vault",
+ "futures-util",
+ "semver",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
 ]
 
 [[package]]
