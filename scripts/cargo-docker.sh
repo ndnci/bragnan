@@ -2,8 +2,15 @@
 # Runs cargo inside the official Rust image when no native C toolchain is available.
 # Caches (registry, git, target) persist in named Docker volumes; the repository is bind-mounted.
 # Usage: scripts/cargo-docker.sh <cargo args...>
+#
+# A computer that can build natively builds natively: a build in a container is slower and easy to
+# forget (AGENTS.md, Disk space). BRAGNAN_CARGO_DOCKER=1 (make CARGO_MODE=docker) asks for it anyway.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$ROOT/scripts/lib.sh"
+if [ "${BRAGNAN_CARGO_DOCKER:-0}" != 1 ] && host="$(host_cargo)" && [ -n "$host" ] && "$host" --version >/dev/null 2>&1; then
+  die "this computer builds Rust itself ($host): run cargo there, or set BRAGNAN_CARGO_DOCKER=1 to build in the Rust image anyway"
+fi
 IMAGE="${BRAGNAN_RUST_IMAGE:-rust:1.100.1-trixie}"
 TTY_FLAGS=()
 [ -t 1 ] && TTY_FLAGS=(-t)
