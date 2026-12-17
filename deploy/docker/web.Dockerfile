@@ -20,6 +20,8 @@ RUN BRAGNAN_API_URL="$BRAGNAN_API_URL" pnpm --filter @bragnan/web build
 FROM ${NODE_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built. The server runs
 # with node alone: npm, npx and corepack (and the packages they carry) are removed.
+# The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/* \

@@ -53,6 +53,8 @@ RUN set -eu; \
 FROM ${NODE_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built. The service runs
 # with node alone: npm, npx and corepack (and the packages they carry) are removed.
+# The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ffmpeg libgomp1 tini \
