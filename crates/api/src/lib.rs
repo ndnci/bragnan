@@ -447,6 +447,22 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::automations::set_paused),
         )
         .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route(
+            "/automations/{id}/script",
+            get(routes::automations::script_versions),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/approve",
+            post(routes::automations::approve_script),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/reject",
+            post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/schedule",
+            axum::routing::put(routes::automations::set_schedule),
+        )
         .route("/automations/{id}/runs", get(routes::automations::runs))
         .route(
             "/automations/{id}/sign-ins",

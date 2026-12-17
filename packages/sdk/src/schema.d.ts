@@ -1072,6 +1072,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setAutomationSchedule"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationScripts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/{version_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person approves a version of the program, with its sites and permissions: it runs from now
+         *     on. Only from a person's session; no tool can do it.
+         */
+        post: operations["approveAutomationScript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/script/{version_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rejectAutomationScript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/sign-ins": {
         parameters: {
             query?: never;
@@ -5603,6 +5671,13 @@ export interface components {
             run_at?: string | null;
             schedule?: string | null;
             schedule_kind?: string | null;
+            /** @description A version of the program waits for the person's approval. */
+            script_pending: boolean;
+            /**
+             * Format: int32
+             * @description The approved version of a script automation's program (none: nothing runs yet).
+             */
+            script_version?: number | null;
             /**
              * Format: int64
              * @description Spent by this automation's agent runs this month (UTC).
@@ -5619,7 +5694,7 @@ export interface components {
             workspace_id: string;
         };
         /** @enum {string} */
-        AutomationAction: "agent_run" | "create_task" | "notify";
+        AutomationAction: "agent_run" | "create_task" | "notify" | "script";
         /** @description Planned runs in a period, for the calendar. */
         AutomationCalendar: {
             occurrences: components["schemas"]["AutomationOccurrence"][];
@@ -5676,6 +5751,18 @@ export interface components {
             automation_id: string;
             name: string;
         };
+        /** @description What the assistant may do without asking, so many times a day, in the runs a program wakes. */
+        AutomationPermission: {
+            /** @description What it is for, in the person's words (e.g. "job applications"). */
+            label: string;
+            /**
+             * Format: int64
+             * @description Uses a day (in the automation's time zone), 1 to [`MAX_PER_DAY`].
+             */
+            per_day: number;
+            /** @description A tool of [`GRANTABLE`]. */
+            tool: string;
+        };
         /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
         AutomationPreview: {
             /** @description What the action would do with these settings (e.g. the task title for the first run). */
@@ -5695,17 +5782,25 @@ export interface components {
             cost_micros: number;
             /** Format: date-time */
             created_at: string;
+            ending?: string | null;
             error_code?: string | null;
             /** Format: date-time */
             finished_at?: string | null;
             /** Format: uuid */
             id: string;
+            log?: string | null;
             /** Format: uuid */
             notification_id?: string | null;
             /** Format: uuid */
             run_id?: string | null;
             /** Format: date-time */
             scheduled_for: string;
+            /**
+             * Format: int32
+             * @description Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)
+             *     and what it printed (cut).
+             */
+            script_version?: number | null;
             /** Format: date-time */
             started_at?: string | null;
             status: components["schemas"]["AutomationRunStatus"];
@@ -5715,6 +5810,39 @@ export interface components {
         };
         /** @enum {string} */
         AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
+        /** @description A new schedule for an automation; a script automation keeps its approved program. */
+        AutomationSchedule: {
+            schedule: string;
+            /** @description `cron` or `rrule`. */
+            schedule_kind: string;
+            /** @description IANA zone; unchanged when absent. */
+            timezone?: string | null;
+        };
+        /** @description A version of an automation's program. */
+        AutomationScript: {
+            /** Format: uuid */
+            automation_id: string;
+            code: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            language: string;
+            /** Format: int32 */
+            max_wakes_per_day: number;
+            permissions: components["schemas"]["AutomationPermission"][];
+            sites: string[];
+            /** @description `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`. */
+            status: string;
+            summary: string;
+            /** @description The assistant's last test run: `{ok, ending, log, at}`. */
+            test?: Record<string, never> | null;
+            /** Format: int32 */
+            version: number;
+            wake_prompt?: string | null;
+        };
         /** @description A saved login an automation may use on a site. */
         AutomationSignIn: {
             /** Format: uuid */
@@ -11821,6 +11949,152 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationSchedule"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationScripts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationScript"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveAutomationScript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rejectAutomationScript: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationScript"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -3137,6 +3137,221 @@
         }
       }
     },
+    "/api/v1/automations/{id}/schedule": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "setAutomationSchedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationSchedule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomationScripts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AutomationScript"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script/{version_id}/approve": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The person approves a version of the program, with its sites and permissions: it runs from now\non. Only from a person's session; no tool can do it.",
+        "operationId": "approveAutomationScript",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/script/{version_id}/reject": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "rejectAutomationScript",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationScript"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/sign-ins": {
       "get": {
         "tags": [
@@ -18104,6 +18319,7 @@
           "created_by_agent",
           "spent_micros",
           "has_webhook_secret",
+          "script_pending",
           "created_at",
           "updated_at"
         ],
@@ -18210,6 +18426,18 @@
               "null"
             ]
           },
+          "script_pending": {
+            "type": "boolean",
+            "description": "A version of the program waits for the person's approval."
+          },
+          "script_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The approved version of a script automation's program (none: nothing runs yet)."
+          },
           "spent_micros": {
             "type": "integer",
             "format": "int64",
@@ -18243,7 +18471,8 @@
         "enum": [
           "agent_run",
           "create_task",
-          "notify"
+          "notify",
+          "script"
         ]
       },
       "AutomationCalendar": {
@@ -18420,6 +18649,30 @@
           }
         }
       },
+      "AutomationPermission": {
+        "type": "object",
+        "description": "What the assistant may do without asking, so many times a day, in the runs a program wakes.",
+        "required": [
+          "tool",
+          "per_day",
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "What it is for, in the person's words (e.g. \"job applications\")."
+          },
+          "per_day": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Uses a day (in the automation's time zone), 1 to [`MAX_PER_DAY`]."
+          },
+          "tool": {
+            "type": "string",
+            "description": "A tool of [`GRANTABLE`]."
+          }
+        }
+      },
       "AutomationPreview": {
         "type": "object",
         "description": "What a dry run shows: the next occurrences and what the action would do, without doing it.",
@@ -18482,6 +18735,12 @@
             "type": "string",
             "format": "date-time"
           },
+          "ending": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "error_code": {
             "type": [
               "string",
@@ -18498,6 +18757,12 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "log": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "notification_id": {
             "type": [
@@ -18516,6 +18781,14 @@
           "scheduled_for": {
             "type": "string",
             "format": "date-time"
+          },
+          "script_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)\nand what it printed (cut)."
           },
           "started_at": {
             "type": [
@@ -18549,6 +18822,114 @@
           "skipped",
           "cancelled"
         ]
+      },
+      "AutomationSchedule": {
+        "type": "object",
+        "description": "A new schedule for an automation; a script automation keeps its approved program.",
+        "required": [
+          "schedule_kind",
+          "schedule"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "string"
+          },
+          "schedule_kind": {
+            "type": "string",
+            "description": "`cron` or `rrule`."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone; unchanged when absent."
+          }
+        }
+      },
+      "AutomationScript": {
+        "type": "object",
+        "description": "A version of an automation's program.",
+        "required": [
+          "id",
+          "automation_id",
+          "version",
+          "language",
+          "code",
+          "sites",
+          "summary",
+          "max_wakes_per_day",
+          "permissions",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "language": {
+            "type": "string"
+          },
+          "max_wakes_per_day": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutomationPermission"
+            }
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending` (waits for the person), `approved` (runs), `rejected` or `superseded`."
+          },
+          "summary": {
+            "type": "string"
+          },
+          "test": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The assistant's last test run: `{ok, ending, log, at}`."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wake_prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
       },
       "AutomationSignIn": {
         "type": "object",

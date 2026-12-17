@@ -1281,6 +1281,123 @@ async fn automations_crud_preview_and_signed_webhooks() {
 }
 
 #[tokio::test]
+async fn automation_programs_wait_for_approval_and_change_schedule() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let get = |uri: &str| {
+        Request::get(uri)
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap()
+    };
+    let program = json!({
+        "name": "PS5 in stock", "trigger": "schedule", "schedule_kind": "cron",
+        "schedule": "*/15 * * * *", "action": "script", "action_config": {}
+    });
+    // A person cannot write a program by hand: the assistant writes it (ADR-0066).
+    let (s, _, err) = call(&app, send("POST", "/api/v1/automations", program.clone())).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{err}");
+
+    let (tenant, user): (uuid::Uuid, uuid::Uuid) =
+        bragnan_db::sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = 'ada@example.test'")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    let scope = bragnan_db::Scope {
+        tenant_id: tenant,
+        user_id: user,
+    };
+    let mut tx = db.scoped(scope).await.unwrap();
+    let draft = bragnan_automations::script::Draft {
+        language: "python".into(),
+        code: "print('checked')\n".into(),
+        sites: vec!["shop.example".into()],
+        summary: "Opens the PS5 page and tells you when it can be bought.".into(),
+        wake_prompt: None,
+        max_wakes_per_day: Some(0),
+        permissions: vec![],
+    };
+    let (a, v1) = bragnan_automations::script::create(
+        &mut tx,
+        &serde_json::from_value(program).unwrap(),
+        &draft,
+        time::OffsetDateTime::now_utc(),
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let id = a.id;
+
+    let (_, _, a) = call(&app, get(&format!("/api/v1/automations/{id}"))).await;
+    assert_eq!(a["action"], "script");
+    assert_eq!(a["script_pending"], true);
+    assert!(a["script_version"].is_null());
+    let (s, _, err) = call(
+        &app,
+        send("POST", &format!("/api/v1/automations/{id}/run"), json!({})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "nothing runs before the approval: {err}");
+
+    let (s, _, versions) = call(&app, get(&format!("/api/v1/automations/{id}/script"))).await;
+    assert_eq!(s, StatusCode::OK, "{versions}");
+    assert_eq!(versions[0]["status"], "pending");
+    assert_eq!(versions[0]["sites"], json!(["shop.example"]));
+
+    let approve = format!("/api/v1/automations/{id}/script/{}/approve", v1.id);
+    let (s, _, a) = call(&app, send("POST", &approve, json!({}))).await;
+    assert_eq!(s, StatusCode::OK, "{a}");
+    assert_eq!(a["script_version"], 1);
+    assert_eq!(a["script_pending"], false);
+    assert!(a["next_run_at"].is_string());
+    let (s, _, _) = call(&app, send("POST", &approve, json!({}))).await;
+    assert_eq!(s, StatusCode::CONFLICT, "a version is approved once");
+    let reject = format!("/api/v1/automations/{id}/script/{}/reject", v1.id);
+    let (s, _, _) = call(&app, send("POST", &reject, json!({}))).await;
+    assert_eq!(
+        s,
+        StatusCode::CONFLICT,
+        "an approved version is no longer waiting"
+    );
+
+    let schedule = format!("/api/v1/automations/{id}/schedule");
+    let (s, _, err) = call(
+        &app,
+        send(
+            "PUT",
+            &schedule,
+            json!({ "schedule_kind": "cron", "schedule": "* * * * *" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{err}");
+    assert!(err.to_string().contains("too_frequent"), "{err}");
+    let (s, _, a) = call(
+        &app,
+        send(
+            "PUT",
+            &schedule,
+            json!({ "schedule_kind": "cron", "schedule": "0 * * * *" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{a}");
+    assert_eq!(a["schedule"], "0 * * * *");
+    assert_eq!(a["script_version"], 1, "the approved program stays");
+
+    let unknown = uuid::Uuid::now_v7();
+    let (s, _, _) = call(&app, get(&format!("/api/v1/automations/{unknown}/script"))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
 async fn files_upload_download_share_and_storage_admin() {
     let (app, db) = app().await;
     let (cookie, csrf) = signed_in(&app, &db).await;
