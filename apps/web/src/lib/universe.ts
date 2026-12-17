@@ -116,7 +116,12 @@ export function planet(node: UniverseNode): Planet {
 
 /** Planets from far to near (the order they are drawn in), and the threads between them. */
 export function universe(nodes: UniverseNode[], edges: UniverseEdge[]) {
-  const planets = nodes.map(planet).sort((a, b) => b.depth - a.depth || (a.id < b.id ? -1 : 1));
+  // Their place never depends on the others; with hundreds of them they are all drawn a little smaller.
+  const crowd = Math.max(0.6, Math.min(1, Math.sqrt(90 / Math.max(1, nodes.length))));
+  const planets = nodes
+    .map(planet)
+    .map((p) => ({ ...p, size: p.size * crowd }))
+    .sort((a, b) => b.depth - a.depth || (a.id < b.id ? -1 : 1));
   const known = new Map(nodes.map((n) => [n.id, n]));
   const threads: Thread[] = planets.map((p) => ({
     from: null,

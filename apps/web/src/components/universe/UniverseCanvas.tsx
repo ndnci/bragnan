@@ -487,11 +487,13 @@ function FrameDriver({
   active,
   motion,
   spin,
+  orb,
   changes,
 }: {
   active: boolean;
   motion: Motion;
   spin: RefObject<OrbSpin>;
+  orb: UniverseProps["orb"];
   changes: unknown[];
 }) {
   const invalidate = useThree((s) => s.invalidate);
@@ -499,19 +501,24 @@ function FrameDriver({
     let raf = 0;
     let last = 0;
     let turned = spin.current.orientation;
+    let place = "";
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      // Standing still, the sphere still follows the hand.
-      if (!active && spin.current.orientation === turned) return;
-      turned = spin.current.orientation;
+      // Standing still, the sphere still follows the hand, and its place when the page changes
+      // around it (a taller composer, a smaller window).
+      const box = active ? null : orb.current?.getBoundingClientRect();
+      const at = box ? `${box.x} ${box.y} ${box.width}` : "";
+      if (!active && spin.current.orientation === turned && at === place) return;
       const wait = motion.busy || spin.current.moving ? 0 : 1000 / REST_FPS - 4;
       if (now - last < wait) return;
+      place = at;
+      turned = spin.current.orientation;
       last = now;
       invalidate();
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, invalidate, motion, spin]);
+  }, [active, invalidate, motion, spin, orb]);
   // Standing still: a few frames after each change, so that colours and places settle.
   useEffect(() => {
     if (active) return;
@@ -573,6 +580,7 @@ export default function UniverseCanvas(props: UniverseProps) {
         active={visible && !props.paused && !reducedMotion}
         motion={motion}
         spin={props.spin}
+        orb={props.orb}
         changes={[props.state, props.theme, props.planets, reducedMotion]}
       />
     </Canvas>

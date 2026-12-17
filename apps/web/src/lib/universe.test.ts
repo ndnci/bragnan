@@ -68,6 +68,15 @@ describe("the universe", () => {
     expect(threads.filter((t) => t.from !== null)).toHaveLength(1);
   });
 
+  it("keeps every place in a crowd, with smaller planets", () => {
+    const nodes = Array.from({ length: 400 }, (_, i) => node(i));
+    const alone = universe(nodes.slice(0, 1), []).planets[0]!;
+    const among = universe(nodes, []).planets.find((p) => p.id === alone.id)!;
+    expect(among).toEqual({ ...alone, size: among.size });
+    expect(among.size).toBeCloseTo(alone.size * 0.6);
+    expect(universe(nodes.slice(0, 90), []).planets.find((p) => p.id === alone.id)).toEqual(alone);
+  });
+
   it("gives well spread numbers", () => {
     const values = Array.from({ length: 500 }, (_, i) => randoms(node(i).id)).flat();
     const mean = values.reduce((a, b) => a + b, 0) / values.length;

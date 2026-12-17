@@ -254,8 +254,8 @@ export function Presence() {
         className={`relative isolate z-[1] flex flex-col items-center justify-center px-5 max-sm:px-4 ${
           // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
           run
-            ? "h-dvh pb-[176px] pt-[76px] max-sm:pb-[186px] max-sm:pt-[64px]"
-            : "min-h-dvh pb-[150px] pt-[90px] max-sm:pb-[170px] max-sm:pt-[70px]"
+            ? "h-dvh pb-[calc(var(--composer-height,150px)+14px)] pt-[76px] max-sm:pt-[64px]"
+            : "min-h-dvh pb-[calc(var(--composer-height,150px)+10px)] pt-[80px] max-sm:pt-[64px]"
         }`}
       >
         <div
@@ -264,7 +264,8 @@ export function Presence() {
           className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
             run
               ? "w-[min(220px,48vw,26dvh)]"
-              : "-mt-4 w-[min(510px,92vw)] max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
+              : // Smaller when the composer is tall or the window low: the greeting stays above it.
+                "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]"
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
