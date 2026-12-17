@@ -2,6 +2,12 @@
 //! asks the user first (sensitive), shows the next runs in the approval, and is refused inside a run
 //! started by an automation, so automations never multiply themselves. Webhooks are created by people
 //! only: their secret is shown once, to a person.
+//!
+//! Script automations (ADR-0066): the agent writes a program for a recurring request
+//! (`create_automation_script`), changes it (`update_automation_script`) and tries it in the code
+//! sandbox (`test_automation_script`). Writing a program changes nothing that runs: every version
+//! waits for the person, who approves it on screen with its sites and permissions. Testing reaches
+//! the program's sites, so it is sensitive, like code with internet access.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -53,8 +59,18 @@ fn describe(a: &automations::Automation) -> String {
         Action::AgentRun => "asks the agent",
         Action::CreateTask => "creates a task",
         Action::Notify => "sends a notification",
+        Action::Script => "runs a program",
     };
     let mut parts = vec![format!("[{}] {}", a.id, a.name), when, what.into()];
+    if a.action == Action::Script {
+        match a.script_version {
+            Some(v) => parts.push(format!("program version {v} approved")),
+            None => parts.push("program not approved yet".into()),
+        }
+        if a.script_pending {
+            parts.push("a new version waits for approval".into());
+        }
+    }
     if a.status == Status::Paused {
         parts.push("paused".into());
     } else if let Some(n) = a.next_run_at {

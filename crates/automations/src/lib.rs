@@ -1,7 +1,8 @@
 //! Automations (T-002): something to do, when, and how.
 //!
-//! - **What** (`action`): ask the user's agent (`agent_run`), create a task (`create_task`), or
-//!   send a notification (`notify`).
+//! - **What** (`action`): run a program the assistant wrote and the person approved (`script`,
+//!   see [`script`]), ask the user's agent (`agent_run`), create a task (`create_task`), or send a
+//!   notification (`notify`).
 //! - **When** (`trigger`): a cron or RRULE schedule in an IANA time zone, once at a given time, on
 //!   an internal event (`task.created`, `task.completed`, `task.assigned`), on a signed webhook,
 //!   or only by hand.
@@ -14,6 +15,7 @@
 
 pub mod engine;
 pub mod schedule;
+pub mod script;
 pub mod webhook;
 
 use bragnan_core::error::{Error, ErrorKind, FieldError};
@@ -52,6 +54,8 @@ pub enum Action {
     AgentRun,
     CreateTask,
     Notify,
+    /// A program written by the assistant and approved by the person (ADR-0066).
+    Script,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, sqlx::Type, utoipa::ToSchema)]
@@ -177,6 +181,10 @@ pub struct Automation {
     pub spent_micros: i64,
     /// The webhook secret is set (only for webhook triggers; never returned).
     pub has_webhook_secret: bool,
+    /// The approved version of a script automation's program (none: nothing runs yet).
+    pub script_version: Option<i32>,
+    /// A version of the program waits for the person's approval.
+    pub script_pending: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
@@ -190,6 +198,8 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
     COALESCE((SELECT sum(r.cost_micros) FROM runs r WHERE r.automation_id = a.id
               AND r.created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'), 0)::bigint AS spent_micros,
     EXISTS (SELECT 1 FROM automation_webhook_keys k WHERE k.id = a.id) AS has_webhook_secret,
+    (SELECT s.version FROM automation_scripts s WHERE s.id = a.script_id) AS script_version,
+    EXISTS (SELECT 1 FROM automation_scripts s WHERE s.automation_id = a.id AND s.status = 'pending') AS script_pending,
     a.created_at, a.updated_at";
 
 /// A validated definition, ready to store.
@@ -326,6 +336,8 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             }
             json!({ "title": title, "body": body, "priority": priority })
         }
+        // The program and its settings are versions of their own (see [`script`]).
+        Action::Script => json!({}),
     }
 }
 
@@ -527,7 +539,7 @@ pub fn render_title(template: &str, local_date: &str) -> String {
     template.replace("{date}", local_date)
 }
 
-async fn user_timezone(tx: &mut Tx) -> Result<String, Error> {
+pub(crate) async fn user_timezone(tx: &mut Tx) -> Result<String, Error> {
     sqlx::query_scalar("SELECT timezone FROM users WHERE id = app_user()")
         .fetch_one(&mut **tx)
         .await
@@ -744,6 +756,10 @@ pub async fn create(
 /// Replaces the definition. The next run is computed again from now.
 pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) -> Result<Automation, Error> {
     let current = get(tx, id).await?;
+    // A script automation stays one (its program is approved apart), and nothing becomes one here.
+    if (current.action == Action::Script) != (d.action == Action::Script) {
+        return Err(Error::field("action", "invalid"));
+    }
     let tz = user_timezone(tx).await?;
     let v = validate(d, &tz, now)?;
     let ws = resolve_workspace(tx, v.workspace_id.or(Some(current.workspace_id))).await?;
@@ -795,7 +811,7 @@ pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
-fn definition_of(a: &Automation) -> Definition {
+pub(crate) fn definition_of(a: &Automation) -> Definition {
     let fmt = |t: OffsetDateTime| t.format(&time::format_description::well_known::Rfc3339).ok();
     Definition {
         name: a.name.clone(),
@@ -877,6 +893,11 @@ pub struct AutomationRun {
     pub notification_id: Option<Uuid>,
     pub cost_micros: i64,
     pub error_code: Option<String>,
+    /// Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)
+    /// and what it printed (cut).
+    pub script_version: Option<i32>,
+    pub ending: Option<String>,
+    pub log: Option<String>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub started_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -887,7 +908,7 @@ pub struct AutomationRun {
 
 const RUN_COLUMNS: &str =
     "id, automation_id, trigger, scheduled_for, status, attempt, run_id, task_id, notification_id,
-    cost_micros, error_code, started_at, finished_at, created_at";
+    cost_micros, error_code, script_version, ending, log, started_at, finished_at, created_at";
 
 /// History, newest first.
 pub async fn runs(tx: &mut Tx, automation_id: Uuid, limit: i64) -> Result<Vec<AutomationRun>, Error> {
@@ -923,6 +944,12 @@ pub async fn run_now(
     let a = get(tx, automation_id).await?;
     if a.status == Status::Paused {
         return Err(Error::new(ErrorKind::Conflict, "This automation is paused."));
+    }
+    if a.action == Action::Script && a.script_version.is_none() {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This automation waits for your approval of its program.",
+        ));
     }
     let id = Uuid::now_v7();
     // One manual run per automation and second: a double click does not run twice.
