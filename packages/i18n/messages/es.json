@@ -2735,8 +2735,10 @@
       "vault_keys": {
         "title": "Claves de la bóveda",
         "ok": "Todos los secretos usan la versión {key_version} de la clave maestra.",
-        "warning": "{outdated, plural, one {# secreto aún usa} other {# secretos aún usan}} una clave maestra antigua. Ejecuta «bragnan vault rotate» para volver a cifrarlos.",
-        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK."
+        "warning": "{outdated, plural, one {# secreto usa} other {# secretos usan}} todavía una clave maestra antigua. Vuelve a cifrarlos con la clave actual; se hace en segundo plano.",
+        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
+        "rotating": "{outdated, plural, one {# secreto se está} other {# secretos se están}} volviendo a cifrar con la versión {key_version} de la clave maestra, en segundo plano.",
+        "action": "Volver a cifrar ahora"
       },
       "admins_sign_in": {
         "title": "Acceso de administradores",

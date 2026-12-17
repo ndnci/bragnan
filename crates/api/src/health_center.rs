@@ -262,11 +262,12 @@ async fn vault_keys(state: &AppState) -> Check {
                 .filter(|(v, _)| i64::from(*v) < current)
                 .map(|(_, n)| n)
                 .sum();
+            let rotating = outdated > 0 && bragnan_vault::rewrap::running(&state.db).await.unwrap_or(false);
             check(
                 "vault_keys",
                 Category::Required,
                 if outdated > 0 { Status::Warning } else { Status::Ok },
-                json!({ "key_version": current, "outdated": outdated }),
+                json!({ "key_version": current, "outdated": outdated, "rotating": rotating }),
             )
         }
         Err(_) => check("vault_keys", Category::Required, Status::Unknown, json!({})),

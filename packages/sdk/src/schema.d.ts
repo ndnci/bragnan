@@ -472,6 +472,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/vault/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Re-encrypts, in the background, the secrets that still use an older master key (administrators).
+         *     The health center shows it running; asking again meanwhile changes nothing.
+         */
+        post: operations["rotateVaultKeys"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/agent/halt": {
         parameters: {
             query?: never;
@@ -9323,6 +9343,10 @@ export interface components {
             /** @description `reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history. */
             purpose: string;
         };
+        VaultRotationDto: {
+            /** @description A new re-encryption was queued; false when one was already queued or running. */
+            queued: boolean;
+        };
         VaultShare: {
             /** Format: date-time */
             created_at: string;
@@ -10561,6 +10585,33 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rotateVaultKeys: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VaultRotationDto"];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

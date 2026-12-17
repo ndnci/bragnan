@@ -2735,8 +2735,10 @@
       "vault_keys": {
         "title": "Clés du coffre",
         "ok": "Tous les secrets utilisent la version {key_version} de la clé maîtresse.",
-        "warning": "{outdated, plural, one {# secret utilise} other {# secrets utilisent}} encore une ancienne clé maîtresse. Lancez « bragnan vault rotate » pour les rechiffrer.",
-        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+        "warning": "{outdated, plural, one {# secret utilise} other {# secrets utilisent}} encore une ancienne clé maîtresse. Chiffrez-les à nouveau avec la clé actuelle ; cela se fait en arrière-plan.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
+        "rotating": "{outdated, plural, one {# secret est} other {# secrets sont}} en cours de chiffrement avec la version {key_version} de la clé maîtresse, en arrière-plan.",
+        "action": "Chiffrer à nouveau"
       },
       "admins_sign_in": {
         "title": "Connexion des administrateurs",

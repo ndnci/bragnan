@@ -2217,7 +2217,18 @@ export function useHealth() {
   return useQuery({
     queryKey: ["health"],
     queryFn: () => unwrap(api.GET("/api/v1/health")),
-    refetchInterval: 60_000,
+    // Often while secrets are re-encrypted, so the check turns OK when it is done.
+    refetchInterval: (q) =>
+      q.state.data?.checks.some((c) => (c.facts as { rotating?: boolean } | null)?.rotating) ? 5000 : 60_000,
+  });
+}
+
+/** Re-encrypts the secrets that still use an older master key, in the background. */
+export function useRotateVaultKeys() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/vault/rotate")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["health"] }),
   });
 }
 

@@ -38,6 +38,10 @@ its Conventional Commits.
 - `bragnan embeddings install` downloads a model of the same list with the same checks, and
   `bragnan embeddings remove` removes one.
 
+### Health
+- Secrets that still use an older master key are re-encrypted with a button in the health center,
+  instead of `bragnan vault rotate`.
+
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size

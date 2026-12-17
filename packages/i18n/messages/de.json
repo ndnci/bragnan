@@ -2735,8 +2735,10 @@
       "vault_keys": {
         "title": "Tresorschlüssel",
         "ok": "Alle Geheimnisse verwenden Version {key_version} des Hauptschlüssels.",
-        "warning": "{outdated, plural, one {# Geheimnis verwendet} other {# Geheimnisse verwenden}} noch einen älteren Hauptschlüssel. Führen Sie „bragnan vault rotate“ aus, um sie neu zu verschlüsseln.",
-        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+        "warning": "{outdated, plural, one {# Geheimnis nutzt} other {# Geheimnisse nutzen}} noch einen älteren Hauptschlüssel. Verschlüssle sie mit dem aktuellen Schlüssel neu; das läuft im Hintergrund.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "rotating": "{outdated, plural, one {# Geheimnis wird} other {# Geheimnisse werden}} im Hintergrund mit Version {key_version} des Hauptschlüssels neu verschlüsselt.",
+        "action": "Jetzt neu verschlüsseln"
       },
       "admins_sign_in": {
         "title": "Anmeldung der Administration",

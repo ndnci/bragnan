@@ -1403,6 +1403,35 @@
         }
       }
     },
+    "/api/v1/admin/vault/rotate": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Re-encrypts, in the background, the secrets that still use an older master key (administrators).\nThe health center shows it running; asking again meanwhile changes nothing.",
+        "operationId": "rotateVaultKeys",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultRotationDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/agent/halt": {
       "put": {
         "tags": [
@@ -29751,6 +29780,18 @@
           "purpose": {
             "type": "string",
             "description": "`reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history."
+          }
+        }
+      },
+      "VaultRotationDto": {
+        "type": "object",
+        "required": [
+          "queued"
+        ],
+        "properties": {
+          "queued": {
+            "type": "boolean",
+            "description": "A new re-encryption was queued; false when one was already queued or running."
           }
         }
       },

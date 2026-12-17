@@ -64,6 +64,10 @@ pub fn router(state: AppState) -> Router {
         .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
+        .route(
+            "/admin/vault/rotate",
+            post(routes::health_center::rotate_vault_keys),
+        )
         .route("/apps", get(routes::apps::list))
         .route("/apps/drafts", get(routes::app_drafts::list))
         .route(

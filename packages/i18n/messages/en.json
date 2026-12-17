@@ -2735,8 +2735,10 @@
       "vault_keys": {
         "title": "Vault keys",
         "ok": "Every secret uses master key version {key_version}.",
-        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Run “bragnan vault rotate” to re-encrypt them.",
-        "unknown": "Bragnan could not check this. It is not counted as OK."
+        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Re-encrypt them with the current key; it runs in the background.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "rotating": "{outdated, plural, one {# secret is} other {# secrets are}} being re-encrypted with master key version {key_version}, in the background.",
+        "action": "Re-encrypt now"
       },
       "admins_sign_in": {
         "title": "Administrator sign-in",

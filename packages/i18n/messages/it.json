@@ -2735,8 +2735,10 @@
       "vault_keys": {
         "title": "Chiavi della cassaforte",
         "ok": "Tutti i segreti usano la versione {key_version} della chiave principale.",
-        "warning": "{outdated, plural, one {# segreto usa} other {# segreti usano}} ancora una chiave principale precedente. Esegui «bragnan vault rotate» per cifrarli di nuovo.",
-        "unknown": "Bragnan non è riuscito a verificarlo. Non conta come OK."
+        "warning": "{outdated, plural, one {# segreto usa} other {# segreti usano}} ancora una vecchia chiave principale. Cifrali di nuovo con la chiave attuale; avviene in background.",
+        "unknown": "Bragnan non è riuscito a verificarlo. Non conta come OK.",
+        "rotating": "{outdated, plural, one {# segreto viene cifrato} other {# segreti vengono cifrati}} di nuovo con la versione {key_version} della chiave principale, in background.",
+        "action": "Cifra di nuovo ora"
       },
       "admins_sign_in": {
         "title": "Accesso degli amministratori",
