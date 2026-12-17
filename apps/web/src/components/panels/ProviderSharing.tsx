@@ -81,16 +81,18 @@ export function ProviderSharing({ provider: p }: { provider: Schemas["ProviderDt
             <Button variant="default" onClick={() => setOpen(false)}>
               {tAll("common.cancel")}
             </Button>
-            <Button
-              // Never before the list of who is affected is on screen.
-              disabled={taking && (usage.isFetching || !usage.data || !!blocked)}
-              loading={update.isPending}
-              onClick={() =>
-                update.mutate({ id: p.id, body: { shared: !taking } }, { onSuccess: () => setOpen(false) })
-              }
-            >
-              {taking ? t("unshare") : t("share")}
-            </Button>
+            <DisabledReason reason={blocked ? t(`blocked.${blocked}`) : null}>
+              <Button
+                // Never before the list of who is affected is on screen.
+                disabled={taking && (usage.isFetching || !usage.data || !!blocked)}
+                loading={update.isPending}
+                onClick={() =>
+                  update.mutate({ id: p.id, body: { shared: !taking } }, { onSuccess: () => setOpen(false) })
+                }
+              >
+                {taking ? t("unshare") : t("share")}
+              </Button>
+            </DisabledReason>
           </div>
         </div>
       </FormModal>

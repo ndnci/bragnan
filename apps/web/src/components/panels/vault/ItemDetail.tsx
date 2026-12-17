@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, RingProgress, Select, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, RingProgress, Select, Tooltip } from "@mantine/core";
 import {
   IconCopy,
   IconExternalLink,
@@ -23,7 +23,7 @@ import {
   type VaultKind,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason, SubmitButton } from "../../Explain";
+import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
@@ -118,9 +118,9 @@ export function ItemDetail({
           {item.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {item.tags.map((tag) => (
-                <Badge key={tag} size="xs" variant="light">
+                <WordBadge key={tag} size="xs" variant="light">
                   {tag}
-                </Badge>
+                </WordBadge>
               ))}
             </div>
           )}
@@ -457,7 +457,7 @@ function ShareForm({
         onChange={setWho}
       />
       <FormActions onCancel={onDone}>
-        <SubmitButton disabled={!who} loading={share.isPending}>
+        <SubmitButton disabled={!who} reason={t("sharing.needs")} loading={share.isPending}>
           {t("sharing.share")}
         </SubmitButton>
       </FormActions>

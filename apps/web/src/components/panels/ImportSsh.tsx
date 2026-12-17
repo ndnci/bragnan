@@ -16,6 +16,7 @@ import {
 } from "@/lib/api";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { DisabledReason } from "../Explain";
 import { ListSkeleton } from "./ui";
 
 const FOLDERS = ["openclaw", "hermes", "claude_code", "path"] as const;
@@ -238,9 +239,11 @@ function Steps({ remote, onFetched }: { remote: AgentImportRemote; onFetched: (i
       <Step n={3} title={t("fetch.title")}>
         <p className="m-0 text-xs text-muted">{t("fetch.intro")}</p>
         <div className="flex flex-wrap gap-2">
-          <Button disabled={!key || !same} loading={fetch.isPending} onClick={go}>
-            {fetch.isPending ? t("fetch.running") : t("fetch.go")}
-          </Button>
+          <DisabledReason reason={!key || !same ? t("fetch.needs") : null}>
+            <Button disabled={!key || !same} loading={fetch.isPending} onClick={go}>
+              {fetch.isPending ? t("fetch.running") : t("fetch.go")}
+            </Button>
+          </DisabledReason>
           <Button
             variant="subtle"
             color="gray"

@@ -24,6 +24,7 @@ export function DisabledReason({
       label={reason}
       disabled={!reason}
       multiline
+      w="max-content"
       maw={280}
       events={{ hover: true, focus: true, touch: true }}
     >
@@ -38,6 +39,11 @@ export function DisabledReason({
   );
 }
 
+/** A badge can be read with the keyboard, unless it is inside a button, which holds one stop only. */
+function focusable(badge: HTMLDivElement | null) {
+  if (badge && !badge.closest("button, a, summary")) badge.tabIndex = 0;
+}
+
 /** A badge that explains its word ("default", "shared"…) on hover, focus or touch. */
 export function InfoBadge({
   info,
@@ -45,12 +51,23 @@ export function InfoBadge({
   ...badge
 }: BadgeProps & { info: ReactNode; children: ReactNode }) {
   return (
-    <Tooltip label={info} multiline maw={280} events={{ hover: true, focus: true, touch: true }}>
-      <Badge {...badge} tabIndex={0} style={{ cursor: "help" }}>
+    <Tooltip
+      label={info}
+      multiline
+      w="max-content"
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <Badge {...badge} ref={focusable} style={{ cursor: "help" }}>
         {children}
       </Badge>
     </Tooltip>
   );
+}
+
+/** A badge that holds a word a person chose (a tag, a label): there is nothing to explain. */
+export function WordBadge({ children, ...badge }: BadgeProps & { children: ReactNode }) {
+  return <Badge {...badge}>{children}</Badge>;
 }
 
 /** A form's submit button: while something is missing it is off, and says so. */

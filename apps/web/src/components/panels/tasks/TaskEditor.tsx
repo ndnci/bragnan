@@ -4,7 +4,6 @@ import type { Schemas } from "@bragnan/sdk";
 import {
   ActionIcon,
   Anchor,
-  Badge,
   Button,
   Loader,
   MultiSelect,
@@ -46,7 +45,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { STATUSES } from "./meta";
@@ -180,6 +179,7 @@ function Editor({
           value={title}
           maxLength={300}
           disabled={readOnly}
+          data-reason-shown
           error={errs.title}
           onChange={(e) => setTitle(e.currentTarget.value)}
         />
@@ -191,6 +191,7 @@ function Editor({
           label={t("editor.notes")}
           value={notes}
           disabled={readOnly}
+          data-reason-shown
           error={errs.notes}
           onChange={(e) => setNotes(e.currentTarget.value)}
         />
@@ -202,6 +203,7 @@ function Editor({
             value={status}
             allowDeselect={false}
             disabled={readOnly}
+            data-reason-shown
             onChange={(v) => setStatus(v ?? "todo")}
           />
           <Select
@@ -211,6 +213,7 @@ function Editor({
             value={priority}
             allowDeselect={false}
             disabled={readOnly}
+            data-reason-shown
             onChange={(v) => setPriority(v ?? "0")}
           />
           <TextInput
@@ -219,17 +222,20 @@ function Editor({
             label={t("editor.dueDate")}
             value={dueDate}
             disabled={readOnly}
+            data-reason-shown
             error={errs.due}
             onChange={(e) => setDueDate(e.currentTarget.value)}
           />
-          <TextInput
-            size="xs"
-            type="time"
-            label={t("editor.dueTime")}
-            value={dueTime}
-            disabled={readOnly || !dueDate}
-            onChange={(e) => setDueTime(e.currentTarget.value)}
-          />
+          <DisabledReason className="block" reason={!readOnly && !dueDate ? t("editor.needsDate") : null}>
+            <TextInput
+              size="xs"
+              type="time"
+              label={t("editor.dueTime")}
+              value={dueTime}
+              disabled={readOnly || !dueDate}
+              onChange={(e) => setDueTime(e.currentTarget.value)}
+            />
+          </DisabledReason>
           {!d.parent_id && (
             <Select
               size="xs"
@@ -238,6 +244,7 @@ function Editor({
               value={listId ?? ""}
               allowDeselect={false}
               disabled={readOnly}
+              data-reason-shown
               onChange={(v) => setListId(v || null)}
             />
           )}
@@ -249,6 +256,7 @@ function Editor({
             clearable
             placeholder={t("editor.nobody")}
             disabled={readOnly}
+            data-reason-shown
             error={errs.assignee_user_id}
             onChange={setAssignee}
           />
@@ -261,6 +269,7 @@ function Editor({
               .map((l) => ({ value: l.id, label: l.name }))}
             value={labelIds}
             disabled={readOnly}
+            data-reason-shown
             error={errs.label_ids}
             onChange={setLabelIds}
           />
@@ -276,9 +285,10 @@ function Editor({
               value={progress}
               step={5}
               disabled={readOnly}
+              data-reason-shown
               label={(v) => `${v}%`}
               onChange={setProgress}
-              aria-label={t("editor.progress")}
+              thumbLabel={t("editor.progress")}
             />
           </div>
           <Switch
@@ -287,12 +297,18 @@ function Editor({
             label={t("editor.agent")}
             checked={agent}
             disabled={readOnly}
+            data-reason-shown
             onChange={(e) => setAgent(e.currentTarget.checked)}
           />
         </div>
         {!readOnly && (
           <div className="flex flex-wrap items-center gap-2">
-            <SubmitButton size="compact-sm" loading={update.isPending} disabled={!title.trim()}>
+            <SubmitButton
+              size="compact-sm"
+              loading={update.isPending}
+              disabled={!title.trim()}
+              reason={t("needsTitle")}
+            >
               {tc("save")}
             </SubmitButton>
             {d.needs_review && (
@@ -398,7 +414,13 @@ function Subtasks({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) 
             maxLength={300}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <SubmitButton size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton
+            size="compact-sm"
+            mb={2}
+            disabled={!title.trim()}
+            reason={t("needsTitle")}
+            loading={create.isPending}
+          >
             {t("add")}
           </SubmitButton>
         </form>
@@ -432,9 +454,9 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
                   aria-label={t("blocked")}
                 />
               ) : (
-                <Badge size="xs" variant="light" color="gray">
+                <InfoBadge info={t(`statusesInfo.${x.status}`)} size="xs" variant="light" color="gray">
                   {t(`statuses.${x.status}`)}
-                </Badge>
+                </InfoBadge>
               )}
               <Anchor
                 component="button"

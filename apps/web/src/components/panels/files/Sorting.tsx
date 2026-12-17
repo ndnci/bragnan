@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "@mantine/core";
 import { IconArrowBackUp, IconCheck, IconPlayerPlay, IconPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -19,7 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
-import { DisabledReason } from "../../Explain";
+import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
@@ -146,9 +146,14 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
       <div className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-2 text-sm">
           {rule.name}
-          <Badge size="xs" variant="light" color={rule.mode === "move" ? "accent" : "gray"}>
+          <InfoBadge
+            info={t(`modesInfo.${rule.mode}`)}
+            size="xs"
+            variant="light"
+            color={rule.mode === "move" ? "accent" : "gray"}
+          >
             {t(`modes.${rule.mode}`)}
-          </Badge>
+          </InfoBadge>
         </span>
         <span className="block text-xs text-muted">
           {summary(rule)} {rich.arrow()} {folder}
@@ -165,22 +170,24 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
           save.mutate({ ...rule, id: rule.id, enabled: e.currentTarget.checked }, { onError: notify.error })
         }
       />
-      <Button
-        size="xs"
-        variant="subtle"
-        color="gray"
-        leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-        loading={run.isPending}
-        disabled={!rule.enabled}
-        onClick={() =>
-          run.mutate(rule.id, {
-            onSuccess: (r) => notify.saved(t("ran", { moved: r.moved, suggested: r.suggested })),
-            onError: notify.error,
-          })
-        }
-      >
-        {t("run")}
-      </Button>
+      <DisabledReason reason={rule.enabled ? null : t("runNeeds")}>
+        <Button
+          size="xs"
+          variant="subtle"
+          color="gray"
+          leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+          loading={run.isPending}
+          disabled={!rule.enabled}
+          onClick={() =>
+            run.mutate(rule.id, {
+              onSuccess: (r) => notify.saved(t("ran", { moved: r.moved, suggested: r.suggested })),
+              onError: notify.error,
+            })
+          }
+        >
+          {t("run")}
+        </Button>
+      </DisabledReason>
       <Button size="xs" variant="subtle" color="gray" onClick={onEdit}>
         {t("edit")}
       </Button>
@@ -368,14 +375,16 @@ function RuleForm({
       )}
 
       <FormActions onCancel={onDone}>
-        <Button
-          variant="light"
-          loading={preview.isPending}
-          disabled={!form.target_folder_id}
-          onClick={() => preview.mutate(body())}
-        >
-          {t("check")}
-        </Button>
+        <DisabledReason reason={form.target_folder_id ? null : t("checkNeeds")}>
+          <Button
+            variant="light"
+            loading={preview.isPending}
+            disabled={!form.target_folder_id}
+            onClick={() => preview.mutate(body())}
+          >
+            {t("check")}
+          </Button>
+        </DisabledReason>
         <Button type="submit" loading={save.isPending}>
           {t("save")}
         </Button>
@@ -445,9 +454,14 @@ function Past({ action: a, folder }: { action: FileSorting; folder: string }) {
           {format.dateTime(new Date(when), { dateStyle: "medium", timeStyle: "short" })}
         </span>
       </div>
-      <Badge size="sm" variant="light" color={a.status === "applied" ? "accent" : "gray"}>
+      <InfoBadge
+        info={t(`statusInfo.${a.status}`)}
+        size="sm"
+        variant="light"
+        color={a.status === "applied" ? "accent" : "gray"}
+      >
         {t(`status.${a.status}`)}
-      </Badge>
+      </InfoBadge>
       {a.status === "applied" && (
         <Button
           size="xs"

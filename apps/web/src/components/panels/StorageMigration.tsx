@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Progress, Select } from "@mantine/core";
+import { Button, Progress, Select } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -14,6 +14,7 @@ import {
   type StorageMigration,
 } from "@/lib/api";
 import { rich } from "@/lib/rich";
+import { InfoBadge } from "../Explain";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
 
@@ -152,9 +153,14 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
         <span className="text-sm">
           {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })}
         </span>
-        <Badge size="sm" variant="light" color={m.status === "failed" ? "red" : "accent"}>
+        <InfoBadge
+          info={t(`statusInfo.${m.status}`)}
+          size="sm"
+          variant="light"
+          color={m.status === "failed" ? "red" : "accent"}
+        >
           {t(`status.${m.status}`)}
-        </Badge>
+        </InfoBadge>
       </div>
       <Progress value={pct} color={m.status === "failed" ? "red" : "accent"} aria-label={t("progress")} />
       <span className="text-xs text-muted">
@@ -228,9 +234,9 @@ function Past({ migration: m, name }: { migration: StorageMigration; name: (id: 
         })}{" "}
         · {t("objects", { count: m.total_objects, size: formatBytes(m.total_bytes) })}
       </span>
-      <Badge size="xs" variant="light" color="gray">
+      <InfoBadge info={t(`statusInfo.${m.status}`)} size="xs" variant="light" color="gray">
         {t(`status.${m.status}`)}
-      </Badge>
+      </InfoBadge>
     </li>
   );
 }

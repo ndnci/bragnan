@@ -25,7 +25,7 @@ export function Card({
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="min-w-0 sm:flex-[1_1_280px]">
           <h3 id={id} className="m-0 text-[15px] font-semibold">
             {title}
           </h3>

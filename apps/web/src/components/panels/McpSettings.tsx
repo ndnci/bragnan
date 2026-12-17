@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Badge,
   Button,
   CopyButton,
   Modal,
@@ -38,6 +37,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useRelativeTime } from "@/lib/time";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 /** Failures a server check can report (field `url` or `token`). */
@@ -117,15 +117,17 @@ function Variables({ vars, onChange }: { vars: Variable[]; onChange: (v: Variabl
         </div>
       ))}
       <div>
-        <Button
-          size="compact-xs"
-          variant="default"
-          leftSection={<IconPlus size={12} aria-hidden="true" />}
-          disabled={vars.length >= 64}
-          onClick={() => onChange([...vars, { name: "", value: "" }])}
-        >
-          {t("envAdd")}
-        </Button>
+        <DisabledReason reason={vars.length >= 64 ? t("envMax") : null}>
+          <Button
+            size="compact-xs"
+            variant="default"
+            leftSection={<IconPlus size={12} aria-hidden="true" />}
+            disabled={vars.length >= 64}
+            onClick={() => onChange([...vars, { name: "", value: "" }])}
+          >
+            {t("envAdd")}
+          </Button>
+        </DisabledReason>
       </div>
     </fieldset>
   );
@@ -201,17 +203,17 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
         <div className="flex flex-wrap items-center gap-2">
           <b className="text-[13px] font-medium">{tool.title ?? tool.name}</b>
           {tool.read_only ? (
-            <Badge size="xs" variant="dot" color="teal">
+            <InfoBadge info={t("readOnlyInfo")} size="xs" variant="dot" color="teal">
               {t("readOnly")}
-            </Badge>
+            </InfoBadge>
           ) : tool.destructive ? (
-            <Badge size="xs" variant="dot" color="red">
+            <InfoBadge info={t("destructiveInfo")} size="xs" variant="dot" color="red">
               {t("destructive")}
-            </Badge>
+            </InfoBadge>
           ) : (
-            <Badge size="xs" variant="dot" color="yellow">
+            <InfoBadge info={t("changesInfo")} size="xs" variant="dot" color="yellow">
               {t("changes")}
-            </Badge>
+            </InfoBadge>
           )}
         </div>
         {tool.description && <p className="m-0 mt-1 text-xs text-muted">{tool.description}</p>}
@@ -245,21 +247,21 @@ function ServerRow({ server: s }: { server: McpServer }) {
   };
   const status =
     s.status === "ok" ? (
-      <Badge size="sm" variant="dot" color="teal">
+      <InfoBadge info={t("statusInfo.ok")} size="sm" variant="dot" color="teal">
         {t("status.ok")}
-      </Badge>
+      </InfoBadge>
     ) : s.status === "review" ? (
-      <Badge size="sm" variant="dot" color="yellow">
+      <InfoBadge info={t("statusInfo.review")} size="sm" variant="dot" color="yellow">
         {t("status.review")}
-      </Badge>
+      </InfoBadge>
     ) : waiting ? (
-      <Badge size="sm" variant="dot" color="yellow">
+      <InfoBadge info={t("statusInfo.signIn")} size="sm" variant="dot" color="yellow">
         {t("status.signIn")}
-      </Badge>
+      </InfoBadge>
     ) : (
-      <Badge size="sm" variant="dot" color="red">
+      <InfoBadge info={t("statusInfo.error")} size="sm" variant="dot" color="red">
         {t("status.error")}
-      </Badge>
+      </InfoBadge>
     );
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
@@ -274,14 +276,14 @@ function ServerRow({ server: s }: { server: McpServer }) {
             <b className="text-[13px] font-medium">{s.name}</b>
             {status}
             {program && (
-              <Badge size="xs" variant="light" color="gray">
+              <InfoBadge info={t("programInfo")} size="xs" variant="light" color="gray">
                 {t("program")}
-              </Badge>
+              </InfoBadge>
             )}
             {program && s.network && (
-              <Badge size="xs" variant="light" color="blue">
+              <InfoBadge info={t("internetInfo")} size="xs" variant="light" color="blue">
                 {t("internet")}
-              </Badge>
+              </InfoBadge>
             )}
           </div>
           <small className="block truncate text-[11px] text-muted">
@@ -472,15 +474,17 @@ function EditProgram({
           </p>
         )}
         {(online || s.network) && (
-          <Switch
-            color="accent"
-            label={t("network")}
-            description={t("networkHint")}
-            checked={network}
-            error={errs.network}
-            disabled={!online && !network}
-            onChange={(e) => setNetwork(e.currentTarget.checked)}
-          />
+          <DisabledReason reason={!online && !network ? t("networkOff") : null}>
+            <Switch
+              color="accent"
+              label={t("network")}
+              description={t("networkHint")}
+              checked={network}
+              error={errs.network}
+              disabled={!online && !network}
+              onChange={(e) => setNetwork(e.currentTarget.checked)}
+            />
+          </DisabledReason>
         )}
         <div className="flex justify-end gap-2">
           <Button variant="default" onClick={close}>

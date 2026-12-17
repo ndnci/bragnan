@@ -2,7 +2,6 @@
 
 import {
   Alert,
-  Badge,
   Button,
   Checkbox,
   FileInput,
@@ -27,7 +26,7 @@ import {
   type VaultImportPreview,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, useNotify } from "../ui";
 import { cardLabel, KindIcon } from "./kinds";
@@ -196,7 +195,7 @@ export function ImportFile({
       )}
       <FormActions onCancel={onCancel}>
         {items.length > 0 && (
-          <SubmitButton loading={run.isPending} disabled={picked.size === 0}>
+          <SubmitButton loading={run.isPending} disabled={picked.size === 0} reason={t("needs")}>
             {t("importButton", { count: picked.size })}
           </SubmitButton>
         )}
@@ -367,7 +366,7 @@ export function ImportLive({
       )}
       <FormActions onCancel={onCancel}>
         {items.length > 0 ? (
-          <SubmitButton loading={run.isPending} disabled={picked.size === 0}>
+          <SubmitButton loading={run.isPending} disabled={picked.size === 0} reason={t("needs")}>
             {t("importButton", { count: picked.size })}
           </SubmitButton>
         ) : (
@@ -463,24 +462,24 @@ function PreviewTable({
               <Table.Td>
                 <span className="flex flex-wrap gap-1">
                   {i.duplicate_of && (
-                    <Badge size="xs" color="yellow" variant="light">
+                    <InfoBadge info={t("duplicateInfo")} size="xs" color="yellow" variant="light">
                       {t("duplicate")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {i.repeated && (
-                    <Badge size="xs" color="yellow" variant="light">
+                    <InfoBadge info={t("repeatedInfo")} size="xs" color="yellow" variant="light">
                       {t("repeated")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {i.has_totp && (
-                    <Badge size="xs" variant="light">
+                    <InfoBadge info={t("hasCodeInfo")} size="xs" variant="light">
                       {t("hasCode")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {i.notes.includes("totp_dropped") && (
-                    <Badge size="xs" color="red" variant="light">
+                    <InfoBadge info={t("codeDroppedInfo")} size="xs" color="red" variant="light">
                       {t("codeDropped")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                 </span>
               </Table.Td>

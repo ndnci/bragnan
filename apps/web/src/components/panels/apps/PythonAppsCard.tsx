@@ -1,8 +1,9 @@
 "use client";
 
-import { Badge, Switch } from "@mantine/core";
+import { Switch } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { usePythonApps, useSetPythonApps } from "@/lib/api";
+import { InfoBadge } from "../../Explain";
 import { Card, ListSkeleton, useNotify } from "../ui";
 
 /**
@@ -17,17 +18,17 @@ export function PythonAppsCard() {
   const s = status.data;
   const busy = s !== undefined && s.enabled && (s.state === "off" || s.state === "downloading");
   const badge = !s ? null : s.enabled && s.state === "ready" ? (
-    <Badge variant="light" color="green">
+    <InfoBadge info={t("readyInfo")} variant="light" color="green">
       {t("ready")}
-    </Badge>
+    </InfoBadge>
   ) : busy ? (
-    <Badge variant="light" color="blue">
+    <InfoBadge info={t("downloadingInfo")} variant="light" color="blue">
       {t("downloading")}
-    </Badge>
+    </InfoBadge>
   ) : s.enabled && s.state === "failed" ? (
-    <Badge variant="light" color="red">
+    <InfoBadge info={t("failedWhy")} variant="light" color="red">
       {t("failed")}
-    </Badge>
+    </InfoBadge>
   ) : null;
   return (
     <Card id="apps-python" title={t("title")} intro={t("intro")} actions={badge}>

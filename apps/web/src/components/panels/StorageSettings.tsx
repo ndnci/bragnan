@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
+import { Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,6 +15,7 @@ import {
   type StorageBackend,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
@@ -145,14 +146,19 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
           </span>
         </span>
         {b.is_active && (
-          <Badge size="sm" variant="light" color="accent">
+          <InfoBadge info={t("activeInfo")} size="sm" variant="light" color="accent">
             {t("active")}
-          </Badge>
+          </InfoBadge>
         )}
         {b.last_test_ok != null && (
-          <Badge size="sm" variant="light" color={b.last_test_ok ? "accent" : "red"}>
+          <InfoBadge
+            info={b.last_test_ok ? t("testOkInfo") : t("testFailedInfo")}
+            size="sm"
+            variant="light"
+            color={b.last_test_ok ? "accent" : "red"}
+          >
             {b.last_test_ok ? t("testOk") : t("testFailed")}
-          </Badge>
+          </InfoBadge>
         )}
       </div>
       {b.last_test_ok === false && b.last_test_error && (
@@ -176,23 +182,27 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
           {t("test")}
         </Button>
         {!b.is_active && (
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconCheck size={14} aria-hidden="true" />}
-            loading={activate.isPending}
-            disabled={b.kind === "s3" && b.last_test_ok !== true}
-            onClick={() => {
-              if (window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))) {
-                activate.mutate(b.id, {
-                  onError: notify.error,
-                  onSuccess: () => notify.saved(t("activated")),
-                });
-              }
-            }}
-          >
-            {t("activate")}
-          </Button>
+          <DisabledReason reason={b.kind === "s3" && b.last_test_ok !== true ? t("activateNeeds") : null}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconCheck size={14} aria-hidden="true" />}
+              loading={activate.isPending}
+              disabled={b.kind === "s3" && b.last_test_ok !== true}
+              onClick={() => {
+                if (
+                  window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))
+                ) {
+                  activate.mutate(b.id, {
+                    onError: notify.error,
+                    onSuccess: () => notify.saved(t("activated")),
+                  });
+                }
+              }}
+            >
+              {t("activate")}
+            </Button>
+          </DisabledReason>
         )}
         {b.kind === "s3" && !b.is_active && b.objects === 0 && (
           <Button
@@ -278,13 +288,6 @@ function NewBackend({ onAdded, onCancel }: { onAdded: (b: StorageBackend) => voi
           error={errors.bucket}
         />
         <TextInput
-          label={t("fields.prefix")}
-          description={t("fields.prefixHelp")}
-          value={form.prefix}
-          onChange={set("prefix")}
-          error={errors.prefix}
-        />
-        <TextInput
           label={t("fields.accessKey")}
           value={form.access_key}
           onChange={set("access_key")}
@@ -299,6 +302,14 @@ function NewBackend({ onAdded, onCancel }: { onAdded: (b: StorageBackend) => voi
           required
           autoComplete="new-password"
           error={errors.secret_key}
+        />
+        <TextInput
+          className="sm:col-span-2"
+          label={t("fields.prefix")}
+          description={t("fields.prefixHelp")}
+          value={form.prefix}
+          onChange={set("prefix")}
+          error={errors.prefix}
         />
       </div>
       <Switch

@@ -3,7 +3,6 @@
 import type { Schemas } from "@bragnan/sdk";
 import {
   ActionIcon,
-  Badge,
   Button,
   FileButton,
   Modal,
@@ -39,7 +38,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
@@ -245,9 +244,14 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
             </form>
           )}
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-            <Badge size="xs" variant="light" color={statusColor(item.status)}>
+            <InfoBadge
+              info={t(`statusesInfo.${item.status}`)}
+              size="xs"
+              variant="light"
+              color={statusColor(item.status)}
+            >
               {t(`statuses.${item.status}`)}
-            </Badge>
+            </InfoBadge>
             <span>{t(`layers.${item.layer}`)}</span>
             <span aria-hidden="true">·</span>
             <span>{t(`authors.${item.author}`)}</span>
@@ -255,9 +259,9 @@ function MemoryRow({ item, onWhy }: { item: Item; onWhy: () => void }) {
             <span>{format.dateTime(new Date(item.observed_at), { dateStyle: "medium" })}</span>
             {item.version > 1 && <span>· {t("memories.version", { n: item.version })}</span>}
             {item.shared && (
-              <Badge size="xs" variant="outline" color="gray">
+              <InfoBadge info={t("memories.sharedInfo")} size="xs" variant="outline" color="gray">
                 {t("memories.shared")}
-              </Badge>
+              </InfoBadge>
             )}
           </div>
         </div>
@@ -447,7 +451,11 @@ function AddMemory({ onDone }: { onDone: () => void }) {
           data={LAYERS.map((l) => ({ value: l, label: t(`layers.${l}`) }))}
         />
         <FormActions onCancel={onDone}>
-          <SubmitButton disabled={content.trim().length < 3} loading={create.isPending}>
+          <SubmitButton
+            disabled={content.trim().length < 3}
+            reason={t("add.needs")}
+            loading={create.isPending}
+          >
             {t("add.submit")}
           </SubmitButton>
         </FormActions>
@@ -555,7 +563,12 @@ function ForgetAll({ onDone }: { onDone: () => void }) {
         onChange={(e) => setTyped(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <SubmitButton color="red" disabled={!ready} loading={forgetAll.isPending}>
+        <SubmitButton
+          color="red"
+          disabled={!ready}
+          reason={t("forgetAll.needs", { phrase })}
+          loading={forgetAll.isPending}
+        >
           {t("forgetAll.button")}
         </SubmitButton>
       </FormActions>

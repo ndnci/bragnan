@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
+import { Alert, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconFileImport,
@@ -23,7 +23,8 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
-import { SubmitButton } from "../../Explain";
+import { BrandLogo } from "../../BrandLogo";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { ImportFile, ImportLive } from "./Transfer";
@@ -41,10 +42,10 @@ const SOURCE_ERRORS = new Set([
 
 /** The password managers Bragnan knows, with the export files each one makes (V-004). */
 const MANAGERS = [
-  { id: "onepassword", name: "1Password", mark: "1", files: ".1pux,.csv" },
-  { id: "bitwarden", name: "Bitwarden", mark: "B", files: ".json,.csv" },
-  { id: "protonpass", name: "Proton Pass", mark: "P", files: ".zip,.json,.csv" },
-  { id: "lastpass", name: "LastPass", mark: "L", files: ".csv" },
+  { id: "onepassword", name: "1Password", mark: <BrandLogo brand="onepassword" />, files: ".1pux,.csv" },
+  { id: "bitwarden", name: "Bitwarden", mark: <BrandLogo brand="bitwarden" />, files: ".json,.csv" },
+  { id: "protonpass", name: "Proton Pass", mark: <BrandLogo brand="proton" />, files: ".zip,.json,.csv" },
+  { id: "lastpass", name: "LastPass", mark: <BrandLogo brand="lastpass" />, files: ".csv" },
   { id: "csv", name: null, mark: <IconFileTypeCsv size={18} />, files: ".csv" },
 ] as const;
 type Manager = (typeof MANAGERS)[number];
@@ -143,12 +144,11 @@ export function Sources({ onImported }: { onImported: () => void }) {
   );
 }
 
-/** A neutral drawing in place of a manager's logo: its initial, never a remote picture. */
 function Mark({ children }: { children: ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-bg text-sm font-semibold text-accent"
+      className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-bg text-accent"
     >
       {children}
     </span>
@@ -166,9 +166,9 @@ function SourceRow({ source }: { source: VaultSource }) {
     <div className="flex flex-col gap-2 rounded-md border border-line p-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-ink">{source.name}</span>
-        <Badge size="xs" variant="light">
+        <InfoBadge info={t("onepasswordInfo")} size="xs" variant="light">
           {t("onepassword")}
-        </Badge>
+        </InfoBadge>
         <span className="text-xs text-muted">{t("items", { count: source.items })}</span>
       </div>
       <span className="truncate text-xs text-muted">{source.url}</span>
@@ -331,7 +331,11 @@ function ConnectForm({ onDone }: { onDone: () => void }) {
       )}
       <FormActions onCancel={onDone}>
         {vaults?.length ? (
-          <SubmitButton loading={connect.isPending} disabled={picked.size === 0 || !name.trim()}>
+          <SubmitButton
+            loading={connect.isPending}
+            disabled={picked.size === 0 || !name.trim()}
+            reason={t("needs")}
+          >
             {t("connect")}
           </SubmitButton>
         ) : (

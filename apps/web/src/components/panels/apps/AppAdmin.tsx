@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, FileButton, Modal, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Modal, TextInput, Tooltip } from "@mantine/core";
 import { IconBan, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -12,7 +12,7 @@ import {
   type App,
   type AppsList,
 } from "@/lib/api";
-import { SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 import { appName } from "./text";
 
@@ -145,9 +145,9 @@ export function AppVersions({ app }: { app: App }) {
               <span className="flex flex-wrap items-center gap-2 text-sm">
                 {v.version}
                 {v.blocked && (
-                  <Badge size="xs" variant="light" color="red">
+                  <InfoBadge info={t("blockedInfo")} size="xs" variant="light" color="red">
                     {t("blockedBadge")}
-                  </Badge>
+                  </InfoBadge>
                 )}
               </span>
               <span className="block text-xs text-muted">
@@ -170,17 +170,19 @@ export function AppVersions({ app }: { app: App }) {
                 <IconBan size={16} aria-hidden="true" />
               </ActionIcon>
             </Tooltip>
-            <Tooltip label={(v.installs ?? 0) > 0 ? t("inUse") : t("remove", { version: v.version })}>
-              <ActionIcon
-                variant="subtle"
-                color="red"
-                disabled={(v.installs ?? 0) > 0}
-                aria-label={t("remove", { version: v.version })}
-                onClick={() => remove.mutate(v.checksum, { onError: notify.error })}
-              >
-                <IconTrash size={16} aria-hidden="true" />
-              </ActionIcon>
-            </Tooltip>
+            <DisabledReason reason={(v.installs ?? 0) > 0 ? t("inUse") : null}>
+              <Tooltip label={t("remove", { version: v.version })} disabled={(v.installs ?? 0) > 0}>
+                <ActionIcon
+                  variant="subtle"
+                  color="red"
+                  disabled={(v.installs ?? 0) > 0}
+                  aria-label={t("remove", { version: v.version })}
+                  onClick={() => remove.mutate(v.checksum, { onError: notify.error })}
+                >
+                  <IconTrash size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
+            </DisabledReason>
           </li>
         ))}
       </ul>
