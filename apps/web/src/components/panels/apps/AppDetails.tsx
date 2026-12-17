@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Anchor, Badge, Button, Checkbox, Modal, PasswordInput, Switch } from "@mantine/core";
+import { Alert, Anchor, Button, Checkbox, Modal, PasswordInput, Switch } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconExternalLink } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import {
   type AppInstall,
   type AppVersion,
 } from "@/lib/api";
-import { SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { AppIcon } from "../AppsPanel";
 import { Card, useNotify } from "../ui";
@@ -99,15 +99,17 @@ export function AppDetails({ app, admin, onBack }: { app: App; admin: boolean; o
               </Button>
             )
           ) : (
-            <Button
-              size="compact-sm"
-              disabled={!!app.latest.blocked}
-              onClick={() =>
-                setReview({ kind: "install", version: app.latest, permissions: app.latest.permissions })
-              }
-            >
-              {t("details.install")}
-            </Button>
+            <DisabledReason reason={app.latest.blocked ? t("badgesInfo.blocked") : null}>
+              <Button
+                size="compact-sm"
+                disabled={!!app.latest.blocked}
+                onClick={() =>
+                  setReview({ kind: "install", version: app.latest, permissions: app.latest.permissions })
+                }
+              >
+                {t("details.install")}
+              </Button>
+            </DisabledReason>
           )
         }
       >
@@ -128,17 +130,22 @@ export function AppDetails({ app, admin, onBack }: { app: App; admin: boolean; o
             <dd className="m-0 flex flex-wrap items-center gap-1">
               {version.version}
               {version.source === "draft" ? (
-                <Badge size="xs" variant="light" color="grape">
+                <InfoBadge info={t("badgesInfo.draft")} size="xs" variant="light" color="grape">
                   {t("badges.draft")}
-                </Badge>
+                </InfoBadge>
               ) : version.trusted ? (
-                <Badge size="xs" variant="light" color="accent">
+                <InfoBadge info={t("badgesInfo.verified")} size="xs" variant="light" color="accent">
                   {t("badges.verified")}
-                </Badge>
+                </InfoBadge>
               ) : (
-                <Badge size="xs" variant="light" color="yellow">
+                <InfoBadge
+                  info={version.signed ? t("badgesInfo.unknownPublisher") : t("badgesInfo.unsigned")}
+                  size="xs"
+                  variant="light"
+                  color="yellow"
+                >
                   {version.signed ? t("badges.unknownPublisher") : t("badges.unsigned")}
-                </Badge>
+                </InfoBadge>
               )}
             </dd>
             <dt className="text-muted">{t("details.license")}</dt>
@@ -225,12 +232,13 @@ export function AppDetails({ app, admin, onBack }: { app: App; admin: boolean; o
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
               {version.tools.map((tool) => (
                 <li key={tool.name}>
-                  <Badge
+                  <InfoBadge
+                    info={t(`effectsInfo.${tool.effect}`)}
                     variant="light"
                     color={tool.risk === "low" ? "gray" : tool.risk === "sensitive" ? "yellow" : "red"}
                   >
                     {localized(tool.title, locale)} · {t(`effects.${tool.effect}`)}
-                  </Badge>
+                  </InfoBadge>
                 </li>
               ))}
             </ul>

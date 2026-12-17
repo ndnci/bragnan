@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
 import {
   IconDownload,
   IconFileText,
@@ -20,7 +20,7 @@ import {
   useSources,
   useUploadSource,
 } from "@/lib/api";
-import { SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
@@ -119,9 +119,14 @@ function SourceRow({ source: s }: { source: Source }) {
         <div className="min-w-0 flex-1">
           <p className="m-0 truncate text-sm font-medium">{s.title}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-            <Badge size="xs" variant="light" color={statusColor(s.status)}>
+            <InfoBadge
+              info={t(`documents.statusesInfo.${s.status}`)}
+              size="xs"
+              variant="light"
+              color={statusColor(s.status)}
+            >
               {t(`documents.statuses.${s.status}`)}
-            </Badge>
+            </InfoBadge>
             <span>{format.number(s.bytes / 1024, { maximumFractionDigits: 0 })} KB</span>
             {s.status === "indexed" && (
               <>
@@ -147,16 +152,18 @@ function SourceRow({ source: s }: { source: Source }) {
               }
             />
           )}
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={t("documents.passagesButton")}
-            aria-expanded={open}
-            disabled={s.status !== "indexed"}
-            onClick={() => setOpen(!open)}
-          >
-            <IconListDetails size={16} />
-          </ActionIcon>
+          <DisabledReason reason={s.status === "indexed" ? null : t(`documents.statusesInfo.${s.status}`)}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={t("documents.passagesButton")}
+              aria-expanded={open}
+              disabled={s.status !== "indexed"}
+              onClick={() => setOpen(!open)}
+            >
+              <IconListDetails size={16} />
+            </ActionIcon>
+          </DisabledReason>
           <ActionIcon
             component="a"
             href={`/api/v1/memory/sources/${s.id}/original`}

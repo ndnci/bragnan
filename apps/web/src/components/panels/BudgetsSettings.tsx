@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, NumberInput, Progress, Select, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, Progress, Select, Switch, TextInput } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -19,7 +19,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
-import { SubmitButton } from "../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -45,24 +45,28 @@ export function CurrencySettings() {
           value={currency ?? cur}
           onChange={(e) => setCurrencyInput(e.currentTarget.value.toUpperCase())}
         />
-        <Button
-          size="compact-sm"
-          variant="default"
-          disabled={!currency || currency === cur || currency.length !== 3}
-          loading={setCurrency.isPending}
-          onClick={() =>
-            currency &&
-            setCurrency.mutate(currency, {
-              onError: notify.error,
-              onSuccess: () => {
-                setCurrencyInput(null);
-                notify.saved();
-              },
-            })
-          }
+        <DisabledReason
+          reason={!currency || currency === cur || currency.length !== 3 ? t("currencyNeeds") : null}
         >
-          {t("saveCurrency")}
-        </Button>
+          <Button
+            size="compact-sm"
+            variant="default"
+            disabled={!currency || currency === cur || currency.length !== 3}
+            loading={setCurrency.isPending}
+            onClick={() =>
+              currency &&
+              setCurrency.mutate(currency, {
+                onError: notify.error,
+                onSuccess: () => {
+                  setCurrencyInput(null);
+                  notify.saved();
+                },
+              })
+            }
+          >
+            {t("saveCurrency")}
+          </Button>
+        </DisabledReason>
       </div>
     </Card>
   );
@@ -127,13 +131,18 @@ function Budgets() {
                   <span className="text-sm font-medium">
                     {t("label", { scope: t(`scope.${b.scope}`), period: t(`period.${b.period}`) })}
                   </span>
-                  <Badge size="xs" variant="light" color={b.hard_stop ? "red" : "gray"}>
+                  <InfoBadge
+                    info={b.hard_stop ? t("hardHelp") : t("softHelp")}
+                    size="xs"
+                    variant="light"
+                    color={b.hard_stop ? "red" : "gray"}
+                  >
                     {b.hard_stop ? t("hard") : t("soft")}
-                  </Badge>
+                  </InfoBadge>
                   {b.set_by_admin && (
-                    <Badge size="xs" variant="outline" color="gray">
+                    <InfoBadge info={t("byAdminInfo")} size="xs" variant="outline" color="gray">
                       {t("byAdmin")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {b.editable && (
                     <div className="ml-auto flex items-center gap-2">
@@ -319,7 +328,11 @@ function NewBudget({
       />
       <p className="m-0 text-xs text-muted">{t("limitHelp")}</p>
       <FormActions onCancel={onDone}>
-        <SubmitButton disabled={!valid} loading={create.isPending}>
+        <SubmitButton
+          disabled={!valid}
+          reason={moneyMicros || tokenLimit ? undefined : t("needsAmount")}
+          loading={create.isPending}
+        >
           {t("create")}
         </SubmitButton>
       </FormActions>

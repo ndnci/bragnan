@@ -2,7 +2,6 @@
 
 import {
   ActionIcon,
-  Badge,
   Button,
   CopyButton,
   FileButton,
@@ -43,7 +42,7 @@ import {
   type FileEntry,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { folderPaths, formatBytes, previewKind } from "./format";
@@ -208,11 +207,13 @@ function Details({
           );
         }}
       >
+        {!f.can_edit && <p className="m-0 text-xs text-muted">{t("readOnly")}</p>}
         <TextInput
           label={t("fields.name")}
           value={name}
           onChange={(e) => setName(e.currentTarget.value)}
           disabled={!f.can_edit}
+          data-reason-shown
           error={errors.name}
         />
         <div className="grid gap-3 sm:grid-cols-2">
@@ -222,6 +223,7 @@ function Details({
             value={folder}
             onChange={(v) => setFolder(v ?? "")}
             disabled={!f.can_edit}
+            data-reason-shown
             allowDeselect={false}
             searchable
           />
@@ -230,6 +232,7 @@ function Details({
             value={tags}
             onChange={setTags}
             disabled={!f.can_edit}
+            data-reason-shown
             maxTags={20}
             error={errors.tags}
           />
@@ -270,7 +273,12 @@ function Details({
             >
               {t("trash")}
             </Button>
-            <SubmitButton size="compact-sm" disabled={!dirty} loading={update.isPending}>
+            <SubmitButton
+              size="compact-sm"
+              disabled={!dirty}
+              reason={tc("common.nothingChanged")}
+              loading={update.isPending}
+            >
               {t("save")}
             </SubmitButton>
           </div>
@@ -347,9 +355,9 @@ function Versions({ file: f }: { file: FileEntry }) {
                   </span>
                 </span>
                 {current && (
-                  <Badge size="xs" variant="light" color="accent">
+                  <InfoBadge info={t("versions.currentInfo")} size="xs" variant="light" color="accent">
                     {t("versions.current")}
-                  </Badge>
+                  </InfoBadge>
                 )}
                 <div className="flex items-center gap-1">
                   {f.scan_status !== "infected" && (
@@ -462,9 +470,14 @@ function Links({ file: f }: { file: FileEntry }) {
                     max: l.max_downloads ?? 0,
                   })}
                 </span>
-                <Badge size="xs" variant="light" color={state === "active" ? "accent" : "gray"}>
+                <InfoBadge
+                  info={t(`links.statesInfo.${state}`)}
+                  size="xs"
+                  variant="light"
+                  color={state === "active" ? "accent" : "gray"}
+                >
                   {t(`links.states.${state}`)}
-                </Badge>
+                </InfoBadge>
                 {state === "active" && (
                   <Tooltip label={t("links.revoke")}>
                     <ActionIcon

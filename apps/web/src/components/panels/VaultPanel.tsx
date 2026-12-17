@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowLeft,
@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useVaultItems, useVaultItem, type VaultItem } from "@/lib/api";
+import { InfoBadge } from "../Explain";
 import { Empty, PanelSkeleton, ListSkeleton } from "./ui";
 import { ItemDetail } from "./vault/ItemDetail";
 import { ItemEditor } from "./vault/ItemEditor";
@@ -201,30 +202,39 @@ function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpe
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">
         {item.expired ? (
-          <Badge size="xs" color="red" variant="light">
+          <InfoBadge info={t("badgesInfo.expired")} size="xs" color="red" variant="light">
             {t("badges.expired")}
-          </Badge>
+          </InfoBadge>
         ) : (
           item.rotation_due && (
-            <Badge size="xs" color="yellow" variant="light">
+            <InfoBadge info={t("badgesInfo.rotate")} size="xs" color="yellow" variant="light">
               {t("badges.rotate")}
-            </Badge>
+            </InfoBadge>
           )
         )}
         {item.pending && (
-          <Badge size="xs" color="yellow" variant="light">
+          <InfoBadge info={t("badgesInfo.pending")} size="xs" color="yellow" variant="light">
             {t("badges.pending")}
-          </Badge>
+          </InfoBadge>
         )}
         {item.source_name && (
-          <Badge size="xs" variant="outline" className="max-w-[110px]">
+          <InfoBadge
+            info={t("badgesInfo.source", { name: item.source_name })}
+            size="xs"
+            variant="outline"
+            className="max-w-[110px]"
+          >
             {item.source_name}
-          </Badge>
+          </InfoBadge>
         )}
         {(item.shared_with_me || item.shares > 0) && (
-          <Badge size="xs" variant="light">
+          <InfoBadge
+            info={item.shared_with_me ? t("badgesInfo.sharedWithMe") : t("badgesInfo.shared")}
+            size="xs"
+            variant="light"
+          >
             {item.shared_with_me ? t("badges.sharedWithMe") : t("badges.shared")}
-          </Badge>
+          </InfoBadge>
         )}
       </span>
     </button>

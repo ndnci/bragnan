@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Select, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Select, TextInput } from "@mantine/core";
 import { IconArchive, IconArchiveOff, IconPlus, IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -14,7 +14,7 @@ import {
   useUpdateTaskList,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { COLORS, mantineColor } from "./meta";
@@ -84,9 +84,14 @@ function Lists() {
               key={l.id}
               className="flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <Badge size="xs" variant="dot" color={mantineColor(l.color)}>
+              <InfoBadge
+                info={t(`lists.kindsInfo.${l.kind}`)}
+                size="xs"
+                variant="dot"
+                color={mantineColor(l.color)}
+              >
                 {t(`lists.kinds.${l.kind}`)}
-              </Badge>
+              </InfoBadge>
               <span className={`min-w-0 flex-1 truncate text-sm ${l.archived_at ? "text-muted" : ""}`}>
                 {l.name}
                 {l.archived_at && ` · ${t("lists.archived")}`}
@@ -162,7 +167,7 @@ function Labels() {
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {labels.data.map((l) => (
             <li key={l.id}>
-              <Badge
+              <WordBadge
                 variant="dot"
                 color={mantineColor(l.color)}
                 rightSection={
@@ -178,7 +183,7 @@ function Labels() {
                 }
               >
                 {l.name} · {l.tasks}
-              </Badge>
+              </WordBadge>
             </li>
           ))}
         </ul>

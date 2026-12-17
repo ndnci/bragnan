@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Badge,
   Button,
   Modal,
   NumberInput,
@@ -30,6 +29,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Security = "tls" | "starttls" | "none";
@@ -151,11 +151,23 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
           </small>
         )}
       </div>
-      <Badge variant="light" color={ok ? "accent" : a.status === "unknown" ? "gray" : "red"}>
+      <InfoBadge
+        info={t(`statusInfo.${ok ? "ok" : a.status === "unknown" ? "unchecked" : "error"}`)}
+        variant="light"
+        color={ok ? "accent" : a.status === "unknown" ? "gray" : "red"}
+      >
         {ok ? t("status.ok") : a.status === "unknown" ? t("status.unchecked") : t("status.error")}
-      </Badge>
-      {provider && <Badge variant="outline">{t(`oauth.via.${provider}`)}</Badge>}
-      {a.commands_enabled && <Badge variant="outline">{t("commands.on")}</Badge>}
+      </InfoBadge>
+      {provider && (
+        <InfoBadge info={t("oauth.viaInfo")} variant="outline">
+          {t(`oauth.via.${provider}`)}
+        </InfoBadge>
+      )}
+      {a.commands_enabled && (
+        <InfoBadge info={t("commands.onInfo")} variant="outline">
+          {t("commands.on")}
+        </InfoBadge>
+      )}
       <div className="flex gap-2">
         {provider && providers.data?.[provider] && (needsSignIn || a.status !== "ok") && (
           <Button
@@ -545,9 +557,14 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
             <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("commands.recent")}>
               {commands.data.map((c) => (
                 <li key={c.id} className="flex items-center gap-2 text-xs">
-                  <Badge size="xs" variant="light" color={c.status === "accepted" ? "accent" : "red"}>
+                  <InfoBadge
+                    info={t(`commands.${c.status === "accepted" ? "acceptedInfo" : "refusedInfo"}`)}
+                    size="xs"
+                    variant="light"
+                    color={c.status === "accepted" ? "accent" : "red"}
+                  >
                     {t(`commands.${c.status === "accepted" ? "accepted" : "refused"}`)}
-                  </Badge>
+                  </InfoBadge>
                   <span className="min-w-0 flex-1 truncate">
                     {c.sender} · {c.subject || "—"}
                     {c.reason && ` · ${t(`commands.reasons.${c.reason}`)}`}

@@ -18,6 +18,7 @@ import { useState } from "react";
 import { useCreateVaultItem, useMe, useUpdateVaultItem, type VaultItem, type VaultKind } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { generatePassword } from "@/lib/password";
+import { DisabledReason } from "../../Explain";
 import { useNotify } from "../ui";
 import { vaultKinds } from "./kinds";
 
@@ -211,16 +212,18 @@ export function ItemEditor({
             autoComplete="off"
           />
           {secret("password", t("fields.password"), true)}
-          <TextInput
-            size="xs"
-            label={t("fields.totp")}
-            description={editing && item.has_totp ? t("editor.keep") : t("editor.totpHelp")}
-            value={fields.totp ?? ""}
-            onChange={(e) => set("totp")(e.currentTarget.value)}
-            error={errors["fields.totp"]}
-            autoComplete="off"
-            disabled={dropCode}
-          />
+          <DisabledReason className="block" reason={dropCode ? t("editor.codeDropping") : null}>
+            <TextInput
+              size="xs"
+              label={t("fields.totp")}
+              description={editing && item.has_totp ? t("editor.keep") : t("editor.totpHelp")}
+              value={fields.totp ?? ""}
+              onChange={(e) => set("totp")(e.currentTarget.value)}
+              error={errors["fields.totp"]}
+              autoComplete="off"
+              disabled={dropCode}
+            />
+          </DisabledReason>
           {editing && item.has_totp && (
             <Checkbox
               className="self-end"

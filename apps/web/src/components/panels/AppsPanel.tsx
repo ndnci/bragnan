@@ -1,11 +1,12 @@
 "use client";
 
-import { Badge, SegmentedControl } from "@mantine/core";
+import { SegmentedControl } from "@mantine/core";
 import { IconPuzzle } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { appFileUrl, useApps, type App } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { InfoBadge } from "../Explain";
 import { AppAdmin } from "./apps/AppAdmin";
 import { PythonAppsCard } from "./apps/PythonAppsCard";
 import { AppDetails } from "./apps/AppDetails";
@@ -127,19 +128,19 @@ function AppList({ apps, label, onOpen }: { apps: App[]; label: string; onOpen: 
               </span>
               <span className="flex flex-wrap items-center justify-end gap-1">
                 {blocked && (
-                  <Badge size="xs" variant="light" color="red">
+                  <InfoBadge info={t("badgesInfo.blocked")} size="xs" variant="light" color="red">
                     {t("badges.blocked")}
-                  </Badge>
+                  </InfoBadge>
                 )}
                 {a.installed && !a.installed.enabled && (
-                  <Badge size="xs" variant="light" color="gray">
+                  <InfoBadge info={t("badgesInfo.off")} size="xs" variant="light" color="gray">
                     {t("badges.off")}
-                  </Badge>
+                  </InfoBadge>
                 )}
                 {a.installed?.update && (
-                  <Badge size="xs" variant="light" color="accent">
+                  <InfoBadge info={t("badgesInfo.update")} size="xs" variant="light" color="accent">
                     {t("badges.update")}
-                  </Badge>
+                  </InfoBadge>
                 )}
                 <span className="text-xs text-muted">{a.installed?.version ?? a.latest.version}</span>
               </span>

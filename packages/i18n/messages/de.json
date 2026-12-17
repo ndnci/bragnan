@@ -17,7 +17,8 @@
     "finish": "Fertig",
     "skip": "Überspringen",
     "done": "Fertig",
-    "fillRequired": "Fülle zuerst die nötigen Felder aus."
+    "fillRequired": "Fülle zuerst die nötigen Felder aus.",
+    "nothingChanged": "Es hat sich noch nichts geändert."
   },
   "presence": {
     "greeting": "Was beschäftigt dich?",
@@ -260,7 +261,10 @@
       },
       "providerPlaceholder": "Anbieter wählen",
       "devVmOnly": "In der Entwicklung auf deinem eigenen Computer sind echte Modelle ausgeschaltet: Mit einem echten Modell könnte Bragnan auf deine Dateien und Konten zugreifen. Das Offline-Modell funktioniert hier; starte make dev-vm, um echte Modelle in der Wegwerf-Entwicklungs-VM zu nutzen.",
-      "devVmOnlyShort": "nur Entwicklungs-VM"
+      "devVmOnlyShort": "nur Entwicklungs-VM",
+      "defaultInfo": "Dein Assistent nutzt diesen Anbieter, wenn nichts anderes gewählt wurde.",
+      "sharedInfo": "Alle auf dieser Instanz können diesen Anbieter mit demselben Schlüssel nutzen.",
+      "localInfo": "Er läuft auf diesem Rechner oder in deinem Netzwerk: Was du schreibst, geht an kein fremdes Unternehmen."
     },
     "permissions": {
       "killTitle": "Bragnan stoppen",
@@ -298,7 +302,12 @@
       "criticalNote": "Kritische Aktionen fragen jedes Mal.",
       "remembered": "Durch eine deiner Antworten erlaubt.",
       "rememberedUntil": "Durch eine deiner Antworten erlaubt bis {date}.",
-      "instancePaused": "Pausiert"
+      "instancePaused": "Pausiert",
+      "effectInfo": {
+        "read": "Schaut nur nach und ändert nichts.",
+        "write": "Ändert etwas in Bragnan, etwa eine Aufgabe oder eine Datei.",
+        "external": "Handelt außerhalb von Bragnan: verschickt, bucht oder bezahlt zum Beispiel."
+      }
     },
     "profiles": {
       "title": "Modellprofil",
@@ -341,7 +350,13 @@
       },
       "addModel": "Modell hinzufügen",
       "addFallback": "Ersatz hinzufügen",
-      "save": "Reihenfolge speichern"
+      "save": "Reihenfolge speichern",
+      "firstAlready": "Dieses Modell steht schon an erster Stelle.",
+      "lastAlready": "Dieses Modell steht schon an letzter Stelle.",
+      "maxModels": "Höchstens {count} Modelle: Entferne eines, um ein anderes hinzuzufügen.",
+      "noUsable": "Noch passt kein Anbieter zu diesem Profil. Füge zuerst im Bereich Modelle einen hinzu.",
+      "lightNeeds": "Füge oben zuerst ein Hauptmodell hinzu.",
+      "incomplete": "Wähle in jeder Zeile einen Anbieter und ein Modell."
     },
     "budgets": {
       "title": "Ausgabenlimits",
@@ -382,7 +397,10 @@
       "hardHelp": "Bragnan stoppt und sagt dir, warum.",
       "softHelp": "Du wirst gewarnt, die Arbeit geht weiter.",
       "create": "Limit hinzufügen",
-      "limitHelp": "Gib einen Betrag, eine Tokenzahl oder beides an. Zeiträume folgen UTC. Modelle ohne bekannten Preis zählen nur für Token-Limits."
+      "limitHelp": "Gib einen Betrag, eine Tokenzahl oder beides an. Zeiträume folgen UTC. Modelle ohne bekannten Preis zählen nur für Token-Limits.",
+      "byAdminInfo": "Eine Administratorin oder ein Administrator hat dieses Limit festgelegt; nur sie können es ändern.",
+      "currencyNeeds": "Gib zuerst eine andere Währung ein: drei Buchstaben, etwa EUR oder USD.",
+      "needsAmount": "Gib einen Betrag, eine Anzahl Tokens oder beides ein."
     },
     "usage": {
       "title": "Nutzung, letzte 30 Tage",
@@ -443,7 +461,11 @@
       "model": "Embedding-Modell",
       "allowRemote": "Private Texte an diesen Anbieter senden erlauben",
       "allowRemoteHelp": "Nötig für Anbieter außerhalb deines Netzwerks. Deine Erinnerungen und Dokumente würden diesen Server verlassen.",
-      "save": "Speichern"
+      "save": "Speichern",
+      "modelInfo": "Das Modell, mit dem die Suche die Bedeutung deiner Texte versteht.",
+      "unavailableInfo": "Ohne Modell findet die Suche nur genau die Wörter, die du eingibst.",
+      "localInfo": "Deine Texte werden hier gelesen und an niemanden gesendet.",
+      "remoteInfo": "Deine Texte werden an diesen Anbieter gesendet, der daraus einen Index erstellt."
     },
     "sectionsOf": {
       "account": "Bereiche des Kontos",
@@ -487,9 +509,14 @@
         "format": "Eine pro Zeile: ein Host (pypi.org), seine Subdomains (*.github.com) oder Host:Port für einen Dienst in deinem Netzwerk.",
         "save": "Websites speichern",
         "invalid": "Einer davon ist kein Host, *.Domain oder Host:Port.",
-        "tooMany": "Höchstens 100 Websites."
-      }
-    }
+        "tooMany": "Höchstens 100 Websites.",
+        "needs": "Gib mindestens eine Website an oder erlaube alle."
+      },
+      "gvisorInfo": "Programme laufen hinter einer zusätzlichen Barriere, gVisor, die sie von diesem Server fernhält.",
+      "containerInfo": "Programme laufen in einem Container ohne die zusätzliche Barriere von gVisor. Das ist weniger sicher: Installiere gVisor auf dem Server, um sie zu ergänzen.",
+      "unreachableInfo": "Die Sandbox antwortet nicht: Bis sie zurück ist, kann kein Programm laufen."
+    },
+    "currentDeviceInfo": "Das Gerät, das du gerade benutzt."
   },
   "guide": {
     "steps": {
@@ -633,6 +660,11 @@
         "hint": "Übernimm die Steuerung, erledige das Verlangte und antworte dann.",
         "done": "Erledigt, weiter",
         "stop": "Abbrechen"
+      },
+      "riskInfo": {
+        "low": "Harmlos: läuft ohne Rückfrage, sofern du nichts anderes festgelegt hast.",
+        "sensitive": "Du wirst vorher gefragt. Du kannst es auch für einen Tag oder dauerhaft erlauben.",
+        "critical": "Du wirst jedes Mal gefragt: Eine dauerhafte Erlaubnis gibt es nicht."
       }
     },
     "fallback": "{from} hat nicht geantwortet; gewechselt zu {to} ({provider}).",
@@ -674,7 +706,8 @@
       "move": "Verschieben",
       "new": "Oder ein neues Thema",
       "create": "Erstellen und verschieben",
-      "done": "Nach „{title}“ verschoben."
+      "done": "Nach „{title}“ verschoben.",
+      "needs": "Wähle zuerst ein Thema aus der Liste."
     },
     "openKind": {
       "task": "Aufgabe öffnen",
@@ -686,7 +719,9 @@
     "live": {
       "open": "Browser ansehen"
     },
-    "codeOmitted": "(Code auf dem Bildschirm)"
+    "codeOmitted": "(Code auf dem Bildschirm)",
+    "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
+    "pauseNotNow": "Pausieren geht nur, während dein Assistent arbeitet."
   },
   "memory": {
     "tabs": {
@@ -701,7 +736,8 @@
       "topics": "{count, plural, one {# Thema} other {# Themen}}",
       "documents": "{count, plural, one {# Dokument} other {# Dokumente}}",
       "people": "{count, plural, one {# Person} other {# Personen}}",
-      "review": "{count, plural, one {# zu prüfen} other {# zu prüfen}}"
+      "review": "{count, plural, one {# zu prüfen} other {# zu prüfen}}",
+      "reviewInfo": "Vermutungen zum Prüfen und Fakten, die sich widersprechen. Du findest sie bei den Erinnerungen unter „Zu prüfen“."
     },
     "search": {
       "hybrid": "Suche nach Bedeutung und Wörtern",
@@ -723,7 +759,7 @@
       "layer": "Art",
       "allLayers": "Alle Arten",
       "nothingToReview": "Nichts zu prüfen: keine Widersprüche oder Vermutungen.",
-      "none": "Noch nichts gemerkt. Erzähl Bragnan von dir oder füge unten eine Erinnerung hinzu.",
+      "none": "Noch nichts gemerkt. Erzähl Bragnan von dir oder füge eine Erinnerung hinzu.",
       "noResults": "Keine Treffer.",
       "results": "Suchergebnisse",
       "fromDocument": "Aus „{title}“",
@@ -733,7 +769,8 @@
       "shared": "Geteilt",
       "conflict": "Das widerspricht etwas, das Bragnan wusste. Was stimmt?",
       "keepThis": "Dieses behalten",
-      "keepOld": "Das vorherige behalten"
+      "keepOld": "Das vorherige behalten",
+      "sharedInfo": "Auch die anderen Personen in diesem Bereich sehen es."
     },
     "statuses": {
       "confirmed": "Bestätigt",
@@ -775,7 +812,8 @@
       "intro": "Etwas, das Bragnan immer berücksichtigen soll. Was du selbst hinzufügst, gilt als bestätigt.",
       "content": "Erinnerung",
       "placeholder": "Morgens bevorzuge ich kurze Antworten.",
-      "submit": "Merken"
+      "submit": "Merken",
+      "needs": "Schreibe zuerst ein paar Wörter."
     },
     "outcomes": {
       "created": "Gemerkt.",
@@ -795,7 +833,8 @@
       "phrase": "alles vergessen",
       "type": "Gib „{phrase}“ zur Bestätigung ein",
       "button": "Alles vergessen",
-      "done": "Alles wurde vergessen."
+      "done": "Alles wurde vergessen.",
+      "needs": "Gib zuerst „{phrase}“ in das Feld oben ein."
     },
     "topics": {
       "title": "Themen",
@@ -818,7 +857,10 @@
       "splitTitle": "Neues Thema für die gewählten Nachrichten",
       "split": "{count, plural, one {# Nachricht verschieben} other {# Nachrichten verschieben}}",
       "mergeInto": "Zusammenführen mit",
-      "merge": "Zusammenführen"
+      "merge": "Zusammenführen",
+      "pinnedInfo": "Es bleibt ganz oben in deinen Themen.",
+      "splitNeeds": "Hake mindestens eine Nachricht an und gib einen Titel ein.",
+      "mergeNeeds": "Wähle zuerst das andere Thema."
     },
     "documents": {
       "title": "Dokumente",
@@ -836,7 +878,12 @@
       "passages": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
       "share": "Teilen",
       "passagesButton": "Abschnitte anzeigen",
-      "download": "Original herunterladen"
+      "download": "Original herunterladen",
+      "statusesInfo": {
+        "pending": "Bragnan liest dieses Dokument noch. Die Passagen folgen, sobald es fertig ist.",
+        "indexed": "Bragnan hat es gelesen und kann es finden und zitieren.",
+        "failed": "Bragnan hat in diesem Dokument keinen lesbaren Text gefunden."
+      }
     },
     "notes": {
       "title": "Notiz schreiben",
@@ -924,7 +971,18 @@
         "manager": "Vorgesetzte/r",
         "client": "Kunde/Kundin",
         "neighbour": "Nachbar/in"
-      }
+      },
+      "fromAgentInfo": "Bragnan hat einen Teil dieser Karte aus deinen Unterhaltungen ausgefüllt. Bearbeite sie, um sie zu korrigieren.",
+      "nameFixed": "Der Name einer bestehenden Karte lässt sich nicht ändern. Du kannst einen Spitznamen hinzufügen."
+    },
+    "searchInfo": {
+      "hybrid": "Die Suche findet auch Texte, die dasselbe mit anderen Worten sagen.",
+      "lexical": "Die Suche findet nur die eingegebenen Wörter. Die Suche nach Bedeutung kann die Administration hinzufügen."
+    },
+    "statusesInfo": {
+      "confirmed": "Du hast es gesagt oder bestätigt. Bragnan überschreibt es nie von sich aus.",
+      "inferred": "Bragnan hat es aus deinen Worten geschlossen. Korrigiere es, wenn es falsch ist.",
+      "hypothesis": "Bragnan ist sich nicht sicher. Bestätige, korrigiere oder lösche es."
     }
   },
   "tasks": {
@@ -941,7 +999,7 @@
       "inbox": "Eingang"
     },
     "showDone": "Erledigte und abgebrochene Aufgaben anzeigen",
-    "empty": "Hier gibt es keine Aufgaben. Füge unten eine hinzu oder frag Bragnan.",
+    "empty": "Hier gibt es keine Aufgaben. Füge oben eine hinzu oder frag Bragnan.",
     "noResults": "Keine Aufgabe passt zu deiner Suche.",
     "new": "Neue Aufgabe",
     "newPlaceholder": "Was ist zu tun?",
@@ -995,7 +1053,11 @@
       "archived": "archiviert",
       "delete": "{name} löschen",
       "confirmDelete": "Liste löschen",
-      "new": "Neue Liste"
+      "new": "Neue Liste",
+      "kindsInfo": {
+        "list": "Eine einfache Liste zusammengehöriger Aufgaben.",
+        "project": "Aufgaben mit einem Ziel, etwa eine Reise oder ein Umzug."
+      }
     },
     "labels": {
       "title": "Labels",
@@ -1049,7 +1111,8 @@
       "noReminders": "Keine Erinnerung. Nur du siehst deine Erinnerungen.",
       "removeReminder": "Erinnerung entfernen",
       "addReminder": "Erinnere mich am",
-      "newReminder": "Erinnerung hinzufügen"
+      "newReminder": "Erinnerung hinzufügen",
+      "needsDate": "Wähle zuerst ein Fälligkeitsdatum."
     },
     "linkKinds": {
       "run": "Unterhaltung",
@@ -1097,7 +1160,17 @@
       "more": "{count, plural, one {# weitere} other {# weitere}}",
       "less": "Weniger anzeigen",
       "automation": "{count, plural, one {Automatisierung: {name} um {time}} other {Automatisierung: {name} um {time}, # Mal an diesem Tag}}",
-      "truncated": "Manche Automatisierungen laufen zu oft, um hier jeden Lauf aufzulisten: Ihr Verlauf zeigt alle."
+      "truncated": "Manche Automatisierungen laufen zu oft, um hier jeden Lauf aufzulisten: Ihr Verlauf zeigt alle.",
+      "todayShown": "Dieser Monat wird schon angezeigt."
+    },
+    "needsTitle": "Gib zuerst einen Titel ein.",
+    "blockedInfo": "Zuerst muss eine andere Aufgabe erledigt sein. Öffne diese, um zu sehen, welche.",
+    "priorityInfo": "Wie wichtig diese Aufgabe im Vergleich zu den anderen ist.",
+    "statusesInfo": {
+      "todo": "Diese Aufgabe hat noch niemand begonnen.",
+      "in_progress": "Jemand arbeitet an dieser Aufgabe.",
+      "done": "Diese Aufgabe ist erledigt: Sie hält nichts mehr auf.",
+      "cancelled": "Diese Aufgabe wurde aufgegeben."
     }
   },
   "inbox": {
@@ -1129,7 +1202,8 @@
       "file": {
         "quarantined": "Datei in Quarantäne"
       }
-    }
+    },
+    "allRead": "Du hast alles gelesen."
   },
   "notificationSettings": {
     "test": "Test senden",
@@ -1377,8 +1451,19 @@
         "paused": "Automation pausiert",
         "user_disabled": "Konto deaktiviert",
         "failed": "die Ausführung von Bragnan ist fehlgeschlagen"
+      },
+      "statusesInfo": {
+        "queued": "Startet, sobald sie an der Reihe ist.",
+        "running": "Dein Assistent arbeitet gerade daran.",
+        "succeeded": "Sie lief ohne Fehler bis zum Ende.",
+        "failed": "Sie brach mit einem Fehler ab. Du kannst sie erneut starten.",
+        "skipped": "Dieser Lauf wurde nicht gestartet. Der Grund steht daneben.",
+        "cancelled": "Jemand hat diesen Lauf vor dem Ende gestoppt."
       }
-    }
+    },
+    "byAgentInfo": "Dein Assistent hat diese Automatisierung angelegt. Du kannst sie wie deine eigenen ändern oder löschen.",
+    "pausedInfo": "Sie läuft erst wieder, wenn du sie einschaltest.",
+    "runPaused": "Schalte diese Automatisierung zuerst ein."
   },
   "files": {
     "title": "Dateien",
@@ -1474,7 +1559,8 @@
       "restoreNamed": "Version {n} zur aktuellen machen",
       "delete": "Diese Version löschen",
       "deleteNamed": "Version {n} löschen",
-      "deleteConfirm": "Version {n} endgültig löschen?"
+      "deleteConfirm": "Version {n} endgültig löschen?",
+      "currentInfo": "Die Version, die du öffnest, herunterlädst und teilst."
     },
     "links": {
       "title": "Freigabelinks",
@@ -1496,7 +1582,13 @@
         "used": "Limit erreicht",
         "revoked": "Widerrufen"
       },
-      "revoke": "Diesen Link widerrufen"
+      "revoke": "Diesen Link widerrufen",
+      "statesInfo": {
+        "active": "Alle, die diesen Link haben, können die Datei herunterladen.",
+        "expired": "Das Enddatum ist vorbei: Der Link funktioniert nicht mehr.",
+        "used": "Er wurde so oft genutzt wie erlaubt: Der Link funktioniert nicht mehr.",
+        "revoked": "Du hast diesen Link abgeschaltet: Er funktioniert nicht mehr."
+      }
     },
     "path": "Ordnerpfad",
     "results": "Ergebnisse für „{q}“",
@@ -1578,7 +1670,25 @@
         "applied": "Verschoben",
         "dismissed": "Abgelehnt",
         "undone": "Rückgängig gemacht"
-      }
+      },
+      "modesInfo": {
+        "suggest": "Die Regel schlägt jede Verschiebung vor und wartet auf deine Antwort.",
+        "move": "Die Regel verschiebt Dateien von selbst. Jede Verschiebung lässt sich rückgängig machen."
+      },
+      "statusInfo": {
+        "applied": "Die Datei liegt im Ordner, den die Regel gewählt hat.",
+        "dismissed": "Du hast diese Verschiebung abgelehnt: Die Datei blieb, wo sie war.",
+        "undone": "Die Datei liegt wieder dort, wo sie war."
+      },
+      "runNeeds": "Schalte diese Regel zuerst ein.",
+      "checkNeeds": "Wähle zuerst den Ordner, in den die Dateien sollen."
+    },
+    "readOnly": "Du kannst diese Datei öffnen, aber nicht ändern: Sie liegt in einem Bereich, in dem du nur liest.",
+    "trashIsEmpty": "Im Papierkorb liegt nichts.",
+    "byAgentInfo": "Dein Assistent hat diese Datei erstellt.",
+    "scanInfo": {
+      "infected": "Ein Malware-Scan hat diese Datei gemeldet: Sie lässt sich nicht öffnen, herunterladen oder teilen.",
+      "pending": "Die Datei wird auf Malware geprüft."
     }
   },
   "storage": {
@@ -1661,8 +1771,21 @@
       "deleteSource": "Alte Kopien löschen",
       "deleteSourceConfirm": "Alle verschobenen Dateien aus „{name}“ löschen? Danach kannst du nicht mehr zurück.",
       "needsBoth": "Wähle zuerst zwei verschiedene Orte.",
-      "needsPreview": "Starte zuerst die Vorschau, um zu sehen, was verschoben wird."
-    }
+      "needsPreview": "Starte zuerst die Vorschau, um zu sehen, was verschoben wird.",
+      "statusInfo": {
+        "copying": "Die Dateien werden in den neuen Speicher kopiert. Geöffnet werden sie noch aus dem alten.",
+        "ready": "Alle Dateien wurden kopiert und geprüft. Jetzt fehlt nur noch der Wechsel.",
+        "switched": "Die Dateien werden aus dem neuen Speicher geöffnet. Die alten Kopien sind noch da.",
+        "failed": "Einige Dateien konnten nicht kopiert werden. Es wurde nichts umgestellt.",
+        "cancelled": "Der Umzug wurde abgebrochen: Die Dateien blieben, wo sie waren.",
+        "rolled_back": "Die Dateien werden wieder aus dem alten Speicher geöffnet.",
+        "source_deleted": "Die Dateien liegen im neuen Speicher und die alten Kopien wurden gelöscht."
+      }
+    },
+    "activeInfo": "Neue Dateien werden hier gespeichert.",
+    "testOkInfo": "Bragnan hat dort eine kleine Datei geschrieben und wieder gelesen.",
+    "testFailedInfo": "Bragnan konnte dort keine Datei schreiben und wieder lesen. Behebe, was die Meldung sagt, und teste erneut.",
+    "activateNeeds": "Teste diesen Speicher zuerst: Er lässt sich nutzen, sobald der Test gelingt."
   },
   "search": {
     "open": "Suchen (Strg K)",
@@ -1776,7 +1899,8 @@
       "truncated": "Der Code ist zu lang, um ihn vollständig anzuzeigen.",
       "makeApp": "Daraus eine App machen",
       "request": "Mach aus diesem Programm eine dauerhafte App, die ich in Apps erneut starten kann. Behalte bei, was es tut, und frag mich, was sich zwischen den Ausführungen ändern soll."
-    }
+    },
+    "stopRequested": "Sie wird schon gestoppt."
   },
   "vault": {
     "search": "Tresor durchsuchen",
@@ -1851,7 +1975,8 @@
       "save": "Speichern",
       "expiryPlaceholder": "MM/JJ",
       "countryHelp": "Zwei Buchstaben, etwa DE oder US.",
-      "cardHelp": "Der Assistent sieht diese Karte nie: Er füllt damit einen Bezahlvorgang aus und bezahlt nur, wenn du zustimmst oder eine Kaufregel es erlaubt. Eine virtuelle Karte mit Ausgabelimit, die viele Banken anbieten, ist die sicherste Wahl."
+      "cardHelp": "Der Assistent sieht diese Karte nie: Er füllt damit einen Bezahlvorgang aus und bezahlt nur, wenn du zustimmst oder eine Kaufregel es erlaubt. Eine virtuelle Karte mit Ausgabelimit, die viele Banken anbieten, ist die sicherste Wahl.",
+      "codeDropping": "Nimm den Haken zum Entfernen des Einmalcodes weg, um einen neuen einzugeben."
     },
     "show": "Anzeigen",
     "hide": "Verbergen",
@@ -1881,7 +2006,8 @@
       "share": "Teilen",
       "revoke": "Entziehen",
       "nobody": "Niemand sonst ist im Arbeitsbereich dieses Eintrags. Lege ihn in einen gemeinsamen Arbeitsbereich, um ihn zu teilen.",
-      "everyone": "Mit allen im Arbeitsbereich geteilt."
+      "everyone": "Mit allen im Arbeitsbereich geteilt.",
+      "needs": "Wähle zuerst eine Person."
     },
     "history": {
       "title": "Verlauf",
@@ -1977,7 +2103,12 @@
         }
       },
       "importFile": "Datei importieren",
-      "export": "Exportieren"
+      "export": "Exportieren",
+      "needs": "Hake mindestens einen Eintrag zum Importieren an.",
+      "duplicateInfo": "Derselbe Eintrag liegt schon im Tresor. Hake ihn nur an, wenn du ihn doppelt willst.",
+      "repeatedInfo": "Die Datei enthält diesen Eintrag mehrfach: Eine Kopie genügt.",
+      "hasCodeInfo": "Der Einmalcode kommt mit: Der Tresor zeigt dir die 6 Ziffern.",
+      "codeDroppedInfo": "Der Schlüssel des Einmalcodes war nicht lesbar. Richte den Code auf der Website neu ein."
     },
     "sources": {
       "open": "Passwortmanager",
@@ -2025,7 +2156,9 @@
           "protonpass": "Exportiere deinen Tresor in Proton Pass unverschlüsselt (ZIP, JSON oder CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird.",
           "lastpass": "Exportiere deinen Tresor in LastPass unverschlüsselt (CSV) und wähle die Datei dann hier aus. Nichts wird gespeichert, bevor du auswählst, was importiert wird."
         }
-      }
+      },
+      "needs": "Gib einen Namen an und hake mindestens einen Tresor an.",
+      "onepasswordInfo": "Erreichbar über deinen eigenen 1Password-Connect-Server."
     },
     "brands": {
       "visa": "Visa",
@@ -2080,7 +2213,26 @@
         "denied": "Abgelehnt",
         "expired": "Unbeantwortet",
         "cancelled": "Abgebrochen"
+      },
+      "expiredInfo": "Das Enddatum ist vorbei: Der Assistent fragt dich wieder, bevor er in diesem Shop bezahlt.",
+      "statusInfo": {
+        "asked": "Der Assistent wartet auf deine Antwort, bevor er bezahlt.",
+        "approved": "Die Zahlung wurde erlaubt und ist noch nicht abgeschickt.",
+        "submitted": "Die Zahlung wurde auf der Seite des Shops abgeschickt.",
+        "bank_confirmation": "Deine Bank möchte, dass du diese Zahlung selbst bestätigst.",
+        "failed": "Die Zahlung kam nicht zustande.",
+        "denied": "Du hast diese Zahlung abgelehnt: Es wurde nichts bezahlt.",
+        "expired": "Niemand hat rechtzeitig geantwortet: Es wurde nichts bezahlt.",
+        "cancelled": "Die Anfrage wurde vor der Zahlung gestoppt."
       }
+    },
+    "badgesInfo": {
+      "expired": "Das Ablaufdatum ist vorbei. Öffne den Eintrag, um neue Werte und ein neues Datum zu setzen.",
+      "rotate": "Der Termin, den du zum Ändern gesetzt hast, ist da.",
+      "pending": "Dein Assistent hat ihn für eine nicht bestätigte Registrierung gespeichert. Öffne ihn, um ihn zu behalten oder zu löschen.",
+      "shared": "Du teilst diesen Eintrag mit anderen Personen.",
+      "sharedWithMe": "Jemand teilt diesen Eintrag mit dir: Du kannst ihn nutzen, aber nicht ändern.",
+      "source": "Dieser Eintrag bleibt in {name}. Bragnan liest ihn dort nur, wenn er gebraucht wird."
     }
   },
   "password": {
@@ -2127,7 +2279,9 @@
     "saved": "Ich habe sie gespeichert",
     "copied": "Kopiert.",
     "copyFailed": "Kopieren nicht möglich. Markiere die Codes und kopiere sie von Hand.",
-    "fileHeader": "Bragnan-Wiederherstellungscodes. Jeder Code funktioniert einmal."
+    "fileHeader": "Bragnan-Wiederherstellungscodes. Jeder Code funktioniert einmal.",
+    "onInfo": "Zum Anmelden brauchst du dein Passwort und einen Code aus deiner Authenticator-App.",
+    "codeNeeds": "Gib die 6 Ziffern aus deiner Authenticator-App ein."
   },
   "pairing": {
     "open": "Gerät koppeln",
@@ -2207,7 +2361,17 @@
     "sentTo": "{place}, {role}",
     "expires": "läuft am {date} ab",
     "revoke": "Widerrufen",
-    "invitations": "Einladungen"
+    "invitations": "Einladungen",
+    "kindsInfo": {
+      "family": "Ein mit deiner Familie geteilter Bereich. Die Mitglieder sehen, was darin liegt.",
+      "team": "Ein mit Kolleginnen und Kollegen geteilter Bereich. Die Mitglieder sehen, was darin liegt."
+    },
+    "rolesInfo": {
+      "owner": "Leitet diesen Bereich: darf alles darin und bestimmt die Admins.",
+      "admin": "Lädt Personen ein, vergibt Rollen und ändert die Inhalte dieses Bereichs.",
+      "member": "Sieht und ändert die Inhalte dieses Bereichs.",
+      "viewer": "Sieht die Inhalte dieses Bereichs, kann sie aber nicht ändern."
+    }
   },
   "invite": {
     "title": "Du bist eingeladen",
@@ -2645,7 +2809,8 @@
       "blockBody": "Sie stoppt sofort für alle, auch laufende Ausführungen. Die Personen sehen den Grund.",
       "reason": "Grund",
       "reasonHint": "Wird den Personen angezeigt, die sie installiert haben.",
-      "block": "Sperren"
+      "block": "Sperren",
+      "blockedInfo": "Niemand kann diese Version installieren oder starten, bis die Sperre aufgehoben ist."
     },
     "tabs": {
       "apps": "Apps",
@@ -2662,7 +2827,23 @@
       "downloading": "Wird heruntergeladen…",
       "failed": "Nicht verfügbar",
       "failedWhy": "Die Laufzeit konnte nicht geladen werden.",
-      "byHand": "Du kannst {file} aus dem Release dieser Version selbst in den Ordner runtimes des App-Ordners legen: Die Datei wird genauso geprüft."
+      "byHand": "Du kannst {file} aus dem Release dieser Version selbst in den Ordner runtimes des App-Ordners legen: Die Datei wird genauso geprüft.",
+      "readyInfo": "Die Python-Laufzeit liegt auf diesem Server: In Python geschriebene Apps können laufen.",
+      "downloadingInfo": "Der Server lädt die Python-Laufzeit. Du kannst diese Seite verlassen."
+    },
+    "badgesInfo": {
+      "blocked": "Deine Administration hat diese App gesperrt: Derzeit kann sie niemand installieren oder nutzen.",
+      "off": "Du hast sie ausgeschaltet: Werkzeuge und Oberfläche sind nicht verfügbar, die Daten bleiben erhalten.",
+      "update": "Es gibt eine neuere Version. Öffne die App, um die Änderungen zu sehen und sie zu aktualisieren.",
+      "verified": "Signiert von einem Herausgeber, dem diese Instanz vertraut, und seitdem unverändert.",
+      "unknownPublisher": "Sie ist signiert, aber diese Instanz kennt den Herausgeber nicht. Installiere sie nur, wenn du ihrer Herkunft vertraust.",
+      "unsigned": "Niemand hat sie signiert, ihre Herkunft lässt sich also nicht prüfen. Installiere sie nur, wenn du ihr vertraust.",
+      "draft": "Dein Assistent hat diese App für dich geschrieben. Niemand sonst hat diese Version."
+    },
+    "effectsInfo": {
+      "read": "Dieses Werkzeug schaut nur nach.",
+      "write": "Dieses Werkzeug ändert nur die eigenen Daten der App.",
+      "external": "Dieses Werkzeug handelt außerhalb der App, auf einer Website oder in einem anderen Dienst."
     }
   },
   "skills": {
@@ -2724,7 +2905,20 @@
     "fileKind": {
       "reference": "Referenz",
       "script": "Skript"
-    }
+    },
+    "statusInfo": {
+      "review": "Bragnan nutzt ihn erst, wenn du ihn freigibst.",
+      "disabled": "Bragnan ignoriert ihn, bis du ihn einschaltest."
+    },
+    "sourceInfo": {
+      "agent": "Dein Assistent hat diesen Skill geschrieben.",
+      "import": "Er stammt aus einer Datei, die du importiert hast."
+    },
+    "fileKindInfo": {
+      "reference": "Ein Text, den Bragnan liest, wenn es diesem Skill folgt.",
+      "script": "Ein Programm, das Bragnan in der Sandbox ausführen kann, nachdem du jeden Lauf freigibst."
+    },
+    "needs": "Gib einen Namen an, sage, wann er passt, und schreibe die Schritte."
   },
   "registry": {
     "title": "App-Registry",
@@ -2751,7 +2945,8 @@
       "notesHint": "Was sich geändert hat, wie man sie ausprobiert, wozu sie ihre Berechtigungen braucht.",
       "send": "Zur Prüfung einreichen",
       "sent": "Eingereicht: sie wartet jetzt auf Prüfung.",
-      "checksFailed": "Die automatischen Prüfungen sind fehlgeschlagen: sehen Sie, was zu beheben ist."
+      "checksFailed": "Die automatischen Prüfungen sind fehlgeschlagen: sehen Sie, was zu beheben ist.",
+      "needs": "Wähle zuerst ein Paket."
     },
     "mine": {
       "title": "Ihre Einreichungen",
@@ -2833,9 +3028,24 @@
       "inCatalogue": "Im Katalog",
       "add": "Zum Katalog hinzufügen",
       "added": "{name} wurde zum Katalog hinzugefügt.",
-      "noPermissions": "Keine Berechtigungen"
+      "noPermissions": "Keine Berechtigungen",
+      "inCatalogueInfo": "Personen auf dieser Instanz können sie unter Apps schon installieren."
     },
-    "checksFailed": "Eine automatische Prüfung ist fehlgeschlagen: Sie muss vor dem Veröffentlichen behoben werden."
+    "checksFailed": "Eine automatische Prüfung ist fehlgeschlagen: Sie muss vor dem Veröffentlichen behoben werden.",
+    "checksInfo": {
+      "pass": "Keine Auffälligkeiten.",
+      "warn": "Jemand sollte das vor der Veröffentlichung prüfen.",
+      "fail": "Das muss behoben werden, bevor die App veröffentlicht werden kann."
+    },
+    "statusInfo": {
+      "pending": "Vor der Veröffentlichung muss sie jemand aus dieser Registry prüfen.",
+      "published": "Instanzen, die dieser Registry folgen, können sie installieren.",
+      "rejected": "Sie wurde bei der Prüfung abgelehnt. Der Grund steht in der Einreichung.",
+      "withdrawn": "Wer sie eingereicht hat, hat sie zurückgezogen.",
+      "unpublished": "Sie war veröffentlicht und wurde dann aus der Registry genommen."
+    },
+    "newInfo": "Die zuvor veröffentlichte Version verlangte das nicht.",
+    "needsReason": "Schreibe zuerst den Grund: Die einreichende Person liest ihn."
   },
   "mail": {
     "title": "E-Mail-Konten",
@@ -2906,7 +3116,10 @@
         "unreadable": "unlesbar",
         "no_authentication_results": "vom Server nicht geprüft",
         "not_authenticated": "Absender nicht authentifiziert"
-      }
+      },
+      "onInfo": "Nachrichten, die du von deinen erlaubten Adressen an dieses Postfach schickst, werden zu Anfragen an deinen Assistenten.",
+      "acceptedInfo": "Der Absender wurde bestätigt und dein Assistent hat die Anfrage erhalten.",
+      "refusedInfo": "Dein Assistent hat diese Nachricht ignoriert. Der Grund steht daneben."
     },
     "oauth": {
       "title": "Mit Ihrem Anbieter anmelden",
@@ -2921,7 +3134,13 @@
         "microsoft": "Microsoft-Anmeldung"
       },
       "again": "Erneut anmelden",
-      "noPassword": "Dieses Konto meldet sich über seinen Anbieter an: Hier gibt es kein Passwort zu ändern."
+      "noPassword": "Dieses Konto meldet sich über seinen Anbieter an: Hier gibt es kein Passwort zu ändern.",
+      "viaInfo": "Über die Anmeldeseite des Anbieters verbunden: Bragnan speichert kein Passwort."
+    },
+    "statusInfo": {
+      "ok": "Bragnan hat dieses Postfach bei der letzten Prüfung erreicht.",
+      "unchecked": "Das Passwort hat sich seit der letzten Prüfung geändert. Prüfe das Postfach, um es zu testen.",
+      "error": "Bragnan kann dieses Postfach gerade nicht nutzen. Der Grund steht unter dem Namen."
     }
   },
   "chats": {
@@ -3045,7 +3264,20 @@
       "busy": "Die Code-Sandbox ist ausgelastet. Versuch es gleich noch einmal.",
       "not_mcp": "Dieses Programm antwortet nicht wie ein MCP-Server.",
       "timeout": "Das Programm hat zu lange für die Antwort gebraucht."
-    }
+    },
+    "readOnlyInfo": "Schaut nur nach und läuft daher ohne Rückfrage.",
+    "changesInfo": "Kann in der anderen App etwas ändern, daher wirst du vorher gefragt.",
+    "destructiveInfo": "Kann etwas löschen oder überschreiben, daher wirst du jedes Mal gefragt.",
+    "statusInfo": {
+      "ok": "Der Server antwortet und dein Assistent kann seine Werkzeuge nutzen.",
+      "review": "Der Server hat seine Werkzeuge geändert. Sieh dir die Änderungen unten an und akzeptiere sie oder nicht.",
+      "signIn": "Der Server verlangt eine Anmeldung, bevor dein Assistent ihn nutzen kann.",
+      "error": "Die letzte Prüfung schlug fehl. Der Grund steht unter dem Namen des Servers."
+    },
+    "programInfo": "Dieser Server ist ein Programm, das hier in der Sandbox läuft, statt einer Adresse im Web.",
+    "internetInfo": "Dieses Programm darf die Websites erreichen, die die Administration erlaubt.",
+    "envMax": "Ein Programm kann höchstens 64 Variablen haben.",
+    "networkOff": "Der Internetzugang für Programme wurde von der Administration ausgeschaltet."
   },
   "oauth": {
     "title": "Verbundene Konten",
@@ -3089,6 +3321,12 @@
       "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melden Sie sich erneut an.",
       "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfen Sie, ob IMAP für dieses Konto aktiviert ist.",
       "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen."
+    },
+    "statusInfo": {
+      "active": "Dieses Konto ist verbunden und antwortet.",
+      "needs_reconnect": "Der Anbieter akzeptiert diese Verbindung nicht mehr. Melde dich erneut an, um sie zu nutzen.",
+      "missing_scopes": "Bei der Anmeldung wurden einige Berechtigungen abgelehnt. Melde dich erneut an und akzeptiere alle.",
+      "unreachable": "Der Anbieter hat bei der letzten Prüfung nicht geantwortet. Prüfe es später noch einmal."
     }
   },
   "onboarding": {
@@ -3230,7 +3468,14 @@
       "removeConfirm": "{name} von diesem Server entfernen?",
       "measure": "Messen",
       "benchFast": "{factor} s Arbeit pro Sekunde Sprache: schnell genug, um mitzuhalten.",
-      "benchSlow": "{factor} s Arbeit pro Sekunde Sprache: langsamer als Sprechen."
+      "benchSlow": "{factor} s Arbeit pro Sekunde Sprache: langsamer als Sprechen.",
+      "ratingInfo": {
+        "suited": "Dieser Server ist stark genug für dieses Modell.",
+        "limited": "Es läuft auf diesem Server, aber mit Einschränkungen. Die Gründe stehen hier.",
+        "not_recommended": "Dieser Server ist zu klein für dieses Modell. Die Gründe stehen hier."
+      },
+      "installedInfo": "Dieses Modell liegt auf dem Server und ist einsatzbereit.",
+      "receivingInfo": "Der Server lädt dieses Modell. Du kannst diese Seite verlassen."
     },
     "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein."
   },
@@ -3291,7 +3536,13 @@
     "notesHint": "Was die App tut und wie man sie ausprobiert.",
     "reviewed": "Ich habe ihre {files} Dateien gelesen: Sie enthalten keine Geheimnisse und nichts Privates, und ich möchte sie veröffentlichen.",
     "needsBuild": "Noch nicht gebaut: Bitte deinen Assistenten darum.",
-    "holdsSecrets": "Dieser Entwurf scheint ein Geheimnis zu enthalten: Entferne es, bevor du die App teilst."
+    "holdsSecrets": "Dieser Entwurf scheint ein Geheimnis zu enthalten: Entferne es, bevor du die App teilst.",
+    "statusInfo": {
+      "built": "Die neueste Version wurde gebaut und hat ihre Tests bestanden. Du kannst sie installieren.",
+      "failed": "Der Build oder seine Tests schlugen fehl. Bitte deinen Assistenten, es zu beheben.",
+      "notBuilt": "Die letzten Änderungen wurden noch nicht gebaut. Bitte deinen Assistenten, sie zu bauen und zu testen."
+    },
+    "needsReviewed": "Hake zuerst das Kästchen oben an, um zu bestätigen, dass du sie geprüft hast."
   },
   "demo": {
     "badge": "Demo",
@@ -3304,7 +3555,8 @@
     "loading": "Demo wird geladen",
     "failed": "Die Demo wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen.",
     "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen.",
-    "hide": "Hinweis ausblenden"
+    "hide": "Hinweis ausblenden",
+    "current": "aktiv"
   },
   "agentImports": {
     "title": "Aus einem anderen Assistenten importieren",
@@ -3471,6 +3723,17 @@
         "not_read": "Nicht gelesen, bevor das Lesen beendet wurde",
         "skipped": "Übersprungen",
         "failed": "Das Modell konnte es nicht lesen"
+      },
+      "statusInfo": {
+        "running": "Bragnan liest deine Auswahl, um daraus zu lernen.",
+        "paused": "Das Lesen ruht. Setze es fort, um dort weiterzumachen, wo es aufhörte.",
+        "done": "Bragnan hat alles gelesen, was du ausgewählt hast.",
+        "cancelled": "Du hast das Lesen gestoppt. Bereits Gelerntes bleibt im Gedächtnis."
+      },
+      "outcomesInfo": {
+        "new": "Etwas, das Bragnan noch nicht wusste.",
+        "updated": "Es ergänzt etwas, das Bragnan schon wusste.",
+        "conflict": "Es widerspricht etwas, das Bragnan wusste. Wähle im Gedächtnis, was stimmt."
       }
     },
     "methods": {
@@ -3514,7 +3777,8 @@
         "title": "Ordner holen",
         "intro": "Der Ordner wird auf dem Server archiviert, per SSH hierher gesendet und vor jedem Import in der Vorschau gezeigt.",
         "go": "Holen und Vorschau zeigen",
-        "running": "Wird geholt…"
+        "running": "Wird geholt…",
+        "needs": "Zeige zuerst den Fingerabdruck des Servers an und bestätige dann, dass er übereinstimmt."
       },
       "cancel": "Diesen Schlüssel löschen",
       "errors": {
@@ -3528,6 +3792,14 @@
         "timeout": "Das Holen des Ordners hat zu lange gedauert.",
         "not_waiting": "Dieser Import wartet nicht mehr auf seinen Ordner. Fang neu an."
       }
-    }
+    },
+    "statusInfo": {
+      "previewed": "Das Archiv wurde gelesen. Importiert wird erst, wenn du auswählst, was bleibt.",
+      "running": "Deine Auswahl wird gerade kopiert. Du kannst diese Seite verlassen.",
+      "done": "Alles, was du ausgewählt hast, ist jetzt in Bragnan.",
+      "failed": "Ein Fehler hat den Import vor dem Ende gestoppt.",
+      "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu."
+    },
+    "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde."
   }
 }

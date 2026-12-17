@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, PasswordInput, Skeleton, TextInput } from "@mantine/core";
+import { Alert, Button, PasswordInput, Skeleton, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconCopy, IconDownload, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import QRCode from "qrcode";
@@ -14,7 +14,7 @@ import {
   type TwoFactorProof,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../Explain";
+import { InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
 import { PanelSkeleton, useNotify } from "./ui";
@@ -51,9 +51,13 @@ export function SecuritySettings() {
         <h3 id="two-factor" className="m-0 text-[15px] font-semibold">
           {t("title")}
         </h3>
-        <Badge variant="light" color={s?.enabled ? "teal" : "gray"}>
+        <InfoBadge
+          info={s?.enabled ? t("onInfo") : t("offWarning")}
+          variant="light"
+          color={s?.enabled ? "teal" : "gray"}
+        >
           {s?.enabled ? t("on") : t("off")}
-        </Badge>
+        </InfoBadge>
       </div>
       <p className="m-0 text-sm text-muted">{t("intro")}</p>
 
@@ -200,7 +204,7 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         error={error}
       />
       <FormActions onCancel={onCancel}>
-        <SubmitButton loading={confirm.isPending} disabled={code.length !== 6}>
+        <SubmitButton loading={confirm.isPending} disabled={code.length !== 6} reason={t("codeNeeds")}>
           {t("confirm")}
         </SubmitButton>
       </FormActions>

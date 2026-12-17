@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, Switch, Textarea, TextInput } from "@mantine/core";
 import { IconCake, IconPencil, IconPlus } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { relationshipLabel } from "@/lib/relationship";
 import { useUi } from "@/lib/store";
-import { SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { RelationshipField } from "./RelationshipField";
@@ -121,9 +121,9 @@ function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void 
           )}
           {p.mentions > 1 && <span>{t("people.mentions", { count: p.mentions - 1 })}</span>}
           {Object.values(confirmed).includes("agent") && (
-            <Badge size="xs" variant="light" color="gray">
+            <InfoBadge info={t("people.fromAgentInfo")} size="xs" variant="light" color="gray">
               {t("people.fromAgent")}
-            </Badge>
+            </InfoBadge>
           )}
         </div>
         {p.notes && <p className="m-0 mt-1 text-xs">{p.notes}</p>}
@@ -183,14 +183,16 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
       }}
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <TextInput
-          data-autofocus
-          label={t("people.name")}
-          value={name}
-          disabled={!!person}
-          error={errs.name}
-          onChange={(e) => setName(e.currentTarget.value)}
-        />
+        <DisabledReason className="block" reason={person ? t("people.nameFixed") : null}>
+          <TextInput
+            data-autofocus
+            label={t("people.name")}
+            value={name}
+            disabled={!!person}
+            error={errs.name}
+            onChange={(e) => setName(e.currentTarget.value)}
+          />
+        </DisabledReason>
         <RelationshipField value={relationship} error={errs.relationship} onChange={setRelationship} />
         <TextInput
           label={t("people.nickname")}

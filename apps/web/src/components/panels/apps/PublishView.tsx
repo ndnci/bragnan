@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, CopyButton, FileButton, Modal, Textarea, TextInput } from "@mantine/core";
+import { Alert, Button, CopyButton, FileButton, Modal, Textarea, TextInput } from "@mantine/core";
 import { IconArrowLeft, IconCheck, IconCopy, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import {
   type RegistrySubmission,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { describePermission, localized } from "./text";
@@ -181,7 +181,7 @@ function SubmitForm({ onDone }: { onDone: () => void }) {
         onChange={(e) => setNotes(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
-        <SubmitButton disabled={!file} loading={submit.isPending}>
+        <SubmitButton disabled={!file} reason={t("needs")} loading={submit.isPending}>
           {t("send")}
         </SubmitButton>
       </FormActions>
@@ -246,9 +246,14 @@ function SubmissionList({
                 {format.dateTime(new Date(s.created_at), { dateStyle: "medium", timeStyle: "short" })}
               </span>
             </span>
-            <Badge size="xs" variant="light" color={STATUS_COLOR[s.status] ?? "gray"}>
+            <InfoBadge
+              info={t(`statusInfo.${s.status}`)}
+              size="xs"
+              variant="light"
+              color={STATUS_COLOR[s.status] ?? "gray"}
+            >
               {t(`status.${s.status}`)}
-            </Badge>
+            </InfoBadge>
           </button>
         </li>
       ))}
@@ -307,9 +312,13 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
         title={`${name} ${s.version}`}
         intro={localized(s.description, locale)}
         actions={
-          <Badge variant="light" color={STATUS_COLOR[s.status] ?? "gray"}>
+          <InfoBadge
+            info={t(`statusInfo.${s.status}`)}
+            variant="light"
+            color={STATUS_COLOR[s.status] ?? "gray"}
+          >
             {t(`status.${s.status}`)}
-          </Badge>
+          </InfoBadge>
         }
       >
         <p className="m-0 text-sm text-muted">
@@ -386,14 +395,15 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
               key={c.code}
               className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <Badge
+              <InfoBadge
+                info={t(`checksInfo.${c.status}`)}
                 size="xs"
                 variant="light"
                 className="mt-0.5 shrink-0"
                 color={c.status === "pass" ? "green" : c.status === "warn" ? "yellow" : "red"}
               >
                 {t(`checks.${c.status}`)}
-              </Badge>
+              </InfoBadge>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm">{t(`checks.codes.${c.code}`)}</span>
                 <span className="block text-xs text-muted">{c.detail}</span>
@@ -418,9 +428,9 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
               <li key={p}>
                 {describePermission(p, ta, locale)}{" "}
                 {new_permissions.includes(p) && previous_version && (
-                  <Badge size="xs" variant="light" color="yellow">
+                  <InfoBadge info={t("newInfo")} size="xs" variant="light" color="yellow">
                     {t("newBadge")}
-                  </Badge>
+                  </InfoBadge>
                 )}
               </li>
             ))}

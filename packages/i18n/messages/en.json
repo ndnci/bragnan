@@ -17,7 +17,8 @@
     "finish": "Finish",
     "skip": "Skip",
     "done": "Done",
-    "fillRequired": "Fill in the required fields first."
+    "fillRequired": "Fill in the required fields first.",
+    "nothingChanged": "Nothing has changed yet."
   },
   "presence": {
     "greeting": "What’s on your mind?",
@@ -260,7 +261,10 @@
       },
       "providerPlaceholder": "Choose a provider",
       "devVmOnly": "In development on your own computer, real models are off: with a real model, Bragnan could act on your files and accounts. The offline model works here; run make dev-vm to use real models in the disposable dev VM.",
-      "devVmOnlyShort": "dev VM only"
+      "devVmOnlyShort": "dev VM only",
+      "defaultInfo": "Your assistant uses this provider when nothing else was chosen.",
+      "sharedInfo": "Everyone on this instance can use this provider, with the same key.",
+      "localInfo": "It runs on this machine or your network: what you write is sent to no outside company."
     },
     "permissions": {
       "killTitle": "Stop Bragnan",
@@ -298,7 +302,12 @@
       "criticalNote": "Critical actions ask every time.",
       "remembered": "Allowed from one of your answers.",
       "rememberedUntil": "Allowed from one of your answers until {date}.",
-      "instancePaused": "Paused"
+      "instancePaused": "Paused",
+      "effectInfo": {
+        "read": "It only looks things up and changes nothing.",
+        "write": "It changes something inside Bragnan, such as a task or a file.",
+        "external": "It acts outside Bragnan: it sends, books or pays, for example."
+      }
     },
     "profiles": {
       "title": "Model profile",
@@ -341,7 +350,13 @@
       },
       "addModel": "Add a model",
       "addFallback": "Add a fallback",
-      "save": "Save order"
+      "save": "Save order",
+      "firstAlready": "This model is already first.",
+      "lastAlready": "This model is already last.",
+      "maxModels": "{count} models at most: remove one to add another.",
+      "noUsable": "No provider fits this profile yet. Add one in the Models section first.",
+      "lightNeeds": "Add a main model above first.",
+      "incomplete": "Choose a provider and a model on every line."
     },
     "budgets": {
       "title": "Spending limits",
@@ -382,7 +397,10 @@
       "hardHelp": "Bragnan stops and tells you why.",
       "softHelp": "You are warned; work continues.",
       "create": "Add limit",
-      "limitHelp": "Set an amount, a number of tokens, or both. Periods follow UTC. Models without a known price only count towards token limits."
+      "limitHelp": "Set an amount, a number of tokens, or both. Periods follow UTC. Models without a known price only count towards token limits.",
+      "byAdminInfo": "An administrator set this limit: only an administrator can change it.",
+      "currencyNeeds": "Type another currency first: three letters, such as EUR or USD.",
+      "needsAmount": "Enter an amount, a number of tokens, or both."
     },
     "usage": {
       "title": "Usage, last 30 days",
@@ -443,7 +461,11 @@
       "model": "Embedding model",
       "allowRemote": "Allow sending private text to this provider",
       "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
-      "save": "Save"
+      "save": "Save",
+      "modelInfo": "The model that lets search understand the meaning of your texts.",
+      "unavailableInfo": "Without a model, search only finds the exact words you type.",
+      "localInfo": "Your texts are read here and sent to nobody.",
+      "remoteInfo": "Your texts are sent to this provider, which turns them into an index."
     },
     "sectionsOf": {
       "account": "Account sections",
@@ -487,9 +509,14 @@
         "format": "One per line: a host (pypi.org), its subdomains (*.github.com), or host:port for a service on your network.",
         "save": "Save sites",
         "invalid": "One of these is not a host, *.domain or host:port.",
-        "tooMany": "At most 100 sites."
-      }
-    }
+        "tooMany": "At most 100 sites.",
+        "needs": "Write at least one site, or allow them all."
+      },
+      "gvisorInfo": "Programs run behind an extra wall, gVisor, that keeps them away from this server.",
+      "containerInfo": "Programs run in a container, without gVisor’s extra wall. It is less safe: install gVisor on the server to add it.",
+      "unreachableInfo": "The sandbox does not answer: no program can run until it is back."
+    },
+    "currentDeviceInfo": "The device you are using right now."
   },
   "guide": {
     "steps": {
@@ -633,6 +660,11 @@
         "hint": "Take control, do what is asked, then answer.",
         "done": "Done, continue",
         "stop": "Stop"
+      },
+      "riskInfo": {
+        "low": "Harmless: it runs without asking you, unless you decided otherwise.",
+        "sensitive": "It asks you first. You can also allow it for a day or for good.",
+        "critical": "It asks you every single time: it cannot be allowed for good."
       }
     },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
@@ -674,7 +706,8 @@
       "move": "Move",
       "new": "Or a new topic",
       "create": "Create and move",
-      "done": "Moved to “{title}”."
+      "done": "Moved to “{title}”.",
+      "needs": "Choose a topic in the list first."
     },
     "openKind": {
       "task": "Open the task",
@@ -686,7 +719,9 @@
     "live": {
       "open": "Watch the browser"
     },
-    "codeOmitted": "(code shown on screen)"
+    "codeOmitted": "(code shown on screen)",
+    "pauseRequested": "It pauses as soon as the current step ends.",
+    "pauseNotNow": "It can be paused only while your assistant is working."
   },
   "memory": {
     "tabs": {
@@ -701,7 +736,8 @@
       "topics": "{count, plural, one {# topic} other {# topics}}",
       "documents": "{count, plural, one {# document} other {# documents}}",
       "people": "{count, plural, one {# person} other {# people}}",
-      "review": "{count, plural, one {# to review} other {# to review}}"
+      "review": "{count, plural, one {# to review} other {# to review}}",
+      "reviewInfo": "Guesses to check and facts that contradict each other. See them under Memories, To review."
     },
     "search": {
       "hybrid": "Search by meaning and words",
@@ -723,7 +759,7 @@
       "layer": "Kind",
       "allLayers": "All kinds",
       "nothingToReview": "Nothing to review: no contradictions or unverified guesses.",
-      "none": "Nothing remembered yet. Tell Bragnan about yourself, or add a memory below.",
+      "none": "Nothing remembered yet. Tell Bragnan about yourself, or add a memory.",
       "noResults": "Nothing matches.",
       "results": "Search results",
       "fromDocument": "From “{title}”",
@@ -733,7 +769,8 @@
       "shared": "Shared",
       "conflict": "This contradicts something Bragnan knew. Which is right?",
       "keepThis": "Keep this one",
-      "keepOld": "Keep the previous one"
+      "keepOld": "Keep the previous one",
+      "sharedInfo": "The other people of this space see it too."
     },
     "statuses": {
       "confirmed": "Confirmed",
@@ -775,7 +812,8 @@
       "intro": "Something Bragnan should always keep in mind. What you add yourself is confirmed.",
       "content": "Memory",
       "placeholder": "I prefer short answers in the morning.",
-      "submit": "Remember"
+      "submit": "Remember",
+      "needs": "Write a few words first."
     },
     "outcomes": {
       "created": "Remembered.",
@@ -795,7 +833,8 @@
       "phrase": "forget everything",
       "type": "Type “{phrase}” to confirm",
       "button": "Forget everything",
-      "done": "Everything was forgotten."
+      "done": "Everything was forgotten.",
+      "needs": "Type “{phrase}” in the field above first."
     },
     "topics": {
       "title": "Topics",
@@ -818,7 +857,10 @@
       "splitTitle": "New topic for the selected messages",
       "split": "{count, plural, one {Move # message} other {Move # messages}}",
       "mergeInto": "Merge into",
-      "merge": "Merge"
+      "merge": "Merge",
+      "pinnedInfo": "It stays at the top of your topics.",
+      "splitNeeds": "Tick at least one message and type a title.",
+      "mergeNeeds": "Choose the other topic first."
     },
     "documents": {
       "title": "Documents",
@@ -836,7 +878,12 @@
       "passages": "{count, plural, one {# passage} other {# passages}}",
       "share": "Share",
       "passagesButton": "Show passages",
-      "download": "Download the original"
+      "download": "Download the original",
+      "statusesInfo": {
+        "pending": "Bragnan is still reading this document. Its passages come when it is done.",
+        "indexed": "Bragnan read it: it can find it and quote it.",
+        "failed": "Bragnan found no readable text in this document."
+      }
     },
     "notes": {
       "title": "Write a note",
@@ -924,7 +971,18 @@
         "manager": "Manager",
         "client": "Client",
         "neighbour": "Neighbour"
-      }
+      },
+      "fromAgentInfo": "Bragnan filled in part of this card from your conversations. Edit it to correct it.",
+      "nameFixed": "The name of an existing card cannot be changed. You can add a nickname."
+    },
+    "searchInfo": {
+      "hybrid": "Search also finds texts that say the same thing with other words.",
+      "lexical": "Search only finds the words you type. An administrator can add search by meaning."
+    },
+    "statusesInfo": {
+      "confirmed": "You said it or confirmed it. Bragnan never overwrites it by itself.",
+      "inferred": "Bragnan worked it out from what you said. Correct it if it is wrong.",
+      "hypothesis": "Bragnan is not sure of it. Confirm it, correct it or delete it."
     }
   },
   "tasks": {
@@ -941,7 +999,7 @@
       "inbox": "Inbox"
     },
     "showDone": "Show finished and cancelled tasks",
-    "empty": "No tasks here. Add one below or ask Bragnan.",
+    "empty": "No tasks here. Add one above or ask Bragnan.",
     "noResults": "No task matches your search.",
     "new": "New task",
     "newPlaceholder": "What needs doing?",
@@ -995,7 +1053,11 @@
       "archived": "archived",
       "delete": "Delete {name}",
       "confirmDelete": "Delete the list",
-      "new": "New list"
+      "new": "New list",
+      "kindsInfo": {
+        "list": "A plain list of tasks that go together.",
+        "project": "Tasks that lead to one result, such as a trip or a move."
+      }
     },
     "labels": {
       "title": "Labels",
@@ -1049,7 +1111,8 @@
       "noReminders": "No reminder. Only you see your reminders.",
       "removeReminder": "Remove the reminder",
       "addReminder": "Remind me at",
-      "newReminder": "Add a reminder"
+      "newReminder": "Add a reminder",
+      "needsDate": "Choose a due date first."
     },
     "linkKinds": {
       "run": "conversation",
@@ -1097,7 +1160,17 @@
       "more": "{count, plural, one {# more} other {# more}}",
       "less": "Show less",
       "automation": "{count, plural, one {Automation: {name} at {time}} other {Automation: {name} at {time} and # times that day}}",
-      "truncated": "Some automations run too often to list every run here: their history shows them all."
+      "truncated": "Some automations run too often to list every run here: their history shows them all.",
+      "todayShown": "This month is already on screen."
+    },
+    "needsTitle": "Type a title first.",
+    "blockedInfo": "Another task has to be done first. Open this one to see which.",
+    "priorityInfo": "How much this task matters next to your others.",
+    "statusesInfo": {
+      "todo": "Nobody started this task yet.",
+      "in_progress": "Someone is working on this task.",
+      "done": "This task is finished: it holds nothing up.",
+      "cancelled": "This task was given up."
     }
   },
   "inbox": {
@@ -1129,7 +1202,8 @@
       "file": {
         "quarantined": "File quarantined"
       }
-    }
+    },
+    "allRead": "You have read everything."
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -1377,8 +1451,19 @@
         "paused": "automation paused",
         "user_disabled": "account disabled",
         "failed": "Bragnan's run failed"
+      },
+      "statusesInfo": {
+        "queued": "It starts as soon as its turn comes.",
+        "running": "Your assistant is working on it now.",
+        "succeeded": "It ran to the end without an error.",
+        "failed": "It stopped on an error. You can start it again.",
+        "skipped": "This run did not start. The reason is next to it.",
+        "cancelled": "Someone stopped this run before its end."
       }
-    }
+    },
+    "byAgentInfo": "Your assistant created this automation. You can change or delete it like your own.",
+    "pausedInfo": "It does not run until you turn it on again.",
+    "runPaused": "Turn this automation on first."
   },
   "files": {
     "title": "Files",
@@ -1474,7 +1559,8 @@
       "restoreNamed": "Make version {n} current",
       "delete": "Delete this version",
       "deleteNamed": "Delete version {n}",
-      "deleteConfirm": "Delete version {n} for good?"
+      "deleteConfirm": "Delete version {n} for good?",
+      "currentInfo": "The version you open, download and share."
     },
     "links": {
       "title": "Share links",
@@ -1496,7 +1582,13 @@
         "used": "Limit reached",
         "revoked": "Revoked"
       },
-      "revoke": "Revoke this link"
+      "revoke": "Revoke this link",
+      "statesInfo": {
+        "active": "Anyone who has this link can download the file.",
+        "expired": "Its end date has passed: the link no longer works.",
+        "used": "It was downloaded as often as you allowed: the link no longer works.",
+        "revoked": "You turned this link off: it no longer works."
+      }
     },
     "path": "Folder path",
     "results": "Results for “{q}”",
@@ -1578,7 +1670,25 @@
         "applied": "Moved",
         "dismissed": "Dismissed",
         "undone": "Undone"
-      }
+      },
+      "modesInfo": {
+        "suggest": "The rule proposes each move and waits for your answer.",
+        "move": "The rule moves files by itself. You can undo each move."
+      },
+      "statusInfo": {
+        "applied": "The file is in the folder the rule chose.",
+        "dismissed": "You refused this move: the file stayed where it was.",
+        "undone": "The file went back to where it was."
+      },
+      "runNeeds": "Turn this rule on first.",
+      "checkNeeds": "Choose the folder to put files in first."
+    },
+    "readOnly": "You can open this file but not change it: it belongs to a space where you only read.",
+    "trashIsEmpty": "There is nothing in the trash.",
+    "byAgentInfo": "Your assistant made this file.",
+    "scanInfo": {
+      "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
+      "pending": "The file is being checked for malware."
     }
   },
   "storage": {
@@ -1661,8 +1771,21 @@
       "deleteSource": "Delete old copies",
       "deleteSourceConfirm": "Delete every moved file from “{name}”? You will not be able to go back.",
       "needsBoth": "Choose two different places first.",
-      "needsPreview": "Run the preview first, to see what will move."
-    }
+      "needsPreview": "Run the preview first, to see what will move.",
+      "statusInfo": {
+        "copying": "Files are being copied to the new storage. They still open from the old one.",
+        "ready": "Every file was copied and checked. It waits for you to switch.",
+        "switched": "Files open from the new storage. The old copies are still there.",
+        "failed": "Some files could not be copied. Nothing was switched.",
+        "cancelled": "The move was given up: files stayed where they were.",
+        "rolled_back": "Files open from the old storage again.",
+        "source_deleted": "Files are in the new storage and the old copies were deleted."
+      }
+    },
+    "activeInfo": "New files are stored here.",
+    "testOkInfo": "Bragnan wrote a small file there and read it back.",
+    "testFailedInfo": "Bragnan could not write a file there and read it back. Fix what the message says, then test again.",
+    "activateNeeds": "Test this storage first: it can be used once the test passes."
   },
   "search": {
     "open": "Search (Ctrl K)",
@@ -1776,7 +1899,8 @@
       "truncated": "The code is too long to show in full.",
       "makeApp": "Make it an app",
       "request": "Make this program a lasting app I can run again from Apps. Keep what it does, and ask me what should change between runs."
-    }
+    },
+    "stopRequested": "It is already stopping."
   },
   "vault": {
     "search": "Search the vault",
@@ -1851,7 +1975,8 @@
       "save": "Save",
       "expiryPlaceholder": "MM/YY",
       "countryHelp": "Two letters, such as FR or US.",
-      "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice."
+      "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice.",
+      "codeDropping": "Untick “Remove the one-time code” to enter a new one."
     },
     "show": "Show",
     "hide": "Hide",
@@ -1881,7 +2006,8 @@
       "share": "Share",
       "revoke": "Revoke",
       "nobody": "Nobody else is in this item’s workspace. Put it in a shared workspace to share it.",
-      "everyone": "Shared with everyone in its workspace."
+      "everyone": "Shared with everyone in its workspace.",
+      "needs": "Choose a person first."
     },
     "history": {
       "title": "History",
@@ -1977,7 +2103,12 @@
         }
       },
       "importFile": "Import a file",
-      "export": "Export"
+      "export": "Export",
+      "needs": "Tick at least one item to import.",
+      "duplicateInfo": "The same item is in your vault. Tick it only if you want it twice.",
+      "repeatedInfo": "The file holds this item more than once: one copy is enough.",
+      "hasCodeInfo": "Its one-time code comes too: the vault will show you the 6 digits.",
+      "codeDroppedInfo": "The key of its one-time code could not be read. Set up the code again on the site."
     },
     "sources": {
       "open": "Password managers",
@@ -2025,7 +2156,9 @@
           "protonpass": "In Proton Pass, export your vault without encryption (ZIP, JSON or CSV), then choose the file here. Nothing is saved until you choose what to import.",
           "lastpass": "In LastPass, export your vault without encryption (CSV), then choose the file here. Nothing is saved until you choose what to import."
         }
-      }
+      },
+      "needs": "Give it a name and tick at least one vault.",
+      "onepasswordInfo": "Reached through your own 1Password Connect server."
     },
     "brands": {
       "visa": "Visa",
@@ -2080,7 +2213,26 @@
         "denied": "Declined",
         "expired": "Not answered",
         "cancelled": "Cancelled"
+      },
+      "expiredInfo": "Its end date has passed: the assistant asks you before paying this shop again.",
+      "statusInfo": {
+        "asked": "The assistant waits for your answer before it pays.",
+        "approved": "The payment was allowed and is not sent yet.",
+        "submitted": "The payment was sent on the shop’s page.",
+        "bank_confirmation": "Your bank wants you to confirm this payment yourself.",
+        "failed": "The payment did not go through.",
+        "denied": "You refused this payment: nothing was paid.",
+        "expired": "Nobody answered in time: nothing was paid.",
+        "cancelled": "The request was stopped before the payment."
       }
+    },
+    "badgesInfo": {
+      "expired": "Its end date has passed. Open it to set new values and a new date.",
+      "rotate": "The date you set to change it has come.",
+      "pending": "Your assistant saved it for a sign-up that was not confirmed. Open it to keep or delete it.",
+      "shared": "You share this item with other people.",
+      "sharedWithMe": "Someone shares this item with you: you can use it, not change it.",
+      "source": "This item lives in {name}. Bragnan reads it there only when it is used."
     }
   },
   "password": {
@@ -2127,7 +2279,9 @@
     "saved": "I saved them",
     "copied": "Copied.",
     "copyFailed": "Could not copy. Select the codes and copy them by hand.",
-    "fileHeader": "Bragnan recovery codes. Each code works once."
+    "fileHeader": "Bragnan recovery codes. Each code works once.",
+    "onInfo": "Signing in takes your password and a code from your authenticator app.",
+    "codeNeeds": "Type the 6 digits your authenticator app shows."
   },
   "pairing": {
     "open": "Pair a device",
@@ -2207,7 +2361,17 @@
     "sentTo": "{place}, {role}",
     "expires": "expires {date}",
     "revoke": "Revoke",
-    "invitations": "Invitations"
+    "invitations": "Invitations",
+    "kindsInfo": {
+      "family": "A space shared with your family. Its members see what is put in it.",
+      "team": "A space shared with colleagues. Its members see what is put in it."
+    },
+    "rolesInfo": {
+      "owner": "Runs this space: can do everything in it and choose its admins.",
+      "admin": "Invites people, gives them roles and changes what is in this space.",
+      "member": "Sees and changes what is in this space.",
+      "viewer": "Sees what is in this space but cannot change it."
+    }
   },
   "invite": {
     "title": "You are invited",
@@ -2645,7 +2809,8 @@
       "blockBody": "It stops at once for everyone, including runs in progress. People see the reason.",
       "reason": "Reason",
       "reasonHint": "Shown to the people who installed it.",
-      "block": "Block"
+      "block": "Block",
+      "blockedInfo": "Nobody can install or run this version until the block is lifted."
     },
     "tabs": {
       "apps": "Apps",
@@ -2662,7 +2827,23 @@
       "downloading": "Downloading…",
       "failed": "Not available",
       "failedWhy": "The runtime could not be fetched.",
-      "byHand": "You can put {file} from this version's release in the apps folder's runtimes folder yourself: it is checked the same way."
+      "byHand": "You can put {file} from this version's release in the apps folder's runtimes folder yourself: it is checked the same way.",
+      "readyInfo": "The Python runtime is on this server: apps written in Python can run.",
+      "downloadingInfo": "The server is fetching the Python runtime. You can leave this page."
+    },
+    "badgesInfo": {
+      "blocked": "Your administrator blocked this app: nobody can install or use it for now.",
+      "off": "You turned it off: its tools and interface are unavailable, its data is kept.",
+      "update": "A newer version exists. Open the app to see what changes and update it.",
+      "verified": "Signed by a publisher this instance trusts, and not modified since.",
+      "unknownPublisher": "It is signed, but this instance does not know the publisher. Install it only if you trust where it comes from.",
+      "unsigned": "Nobody signed it, so where it comes from cannot be checked. Install it only if you trust it.",
+      "draft": "Your assistant wrote this app for you. Nobody else has this version."
+    },
+    "effectsInfo": {
+      "read": "This tool only looks things up.",
+      "write": "This tool changes the app’s own data, nothing else.",
+      "external": "This tool acts outside the app, on a website or another service."
     }
   },
   "skills": {
@@ -2724,7 +2905,20 @@
     "fileKind": {
       "reference": "Reference",
       "script": "Script"
-    }
+    },
+    "statusInfo": {
+      "review": "Bragnan does not use it until you approve it.",
+      "disabled": "Bragnan ignores it until you turn it on."
+    },
+    "sourceInfo": {
+      "agent": "Your assistant wrote this skill.",
+      "import": "It comes from a file you imported."
+    },
+    "fileKindInfo": {
+      "reference": "A text Bragnan reads when it follows this skill.",
+      "script": "A program Bragnan can run in the sandbox, after you approve each run."
+    },
+    "needs": "Give it a name, say when to use it and write its steps."
   },
   "registry": {
     "title": "App registry",
@@ -2751,7 +2945,8 @@
       "notesHint": "What changed, how to try it, why it needs its permissions.",
       "send": "Submit for review",
       "sent": "Submitted: it now waits for review.",
-      "checksFailed": "The automatic checks failed: see what to fix."
+      "checksFailed": "The automatic checks failed: see what to fix.",
+      "needs": "Choose a package first."
     },
     "mine": {
       "title": "Your submissions",
@@ -2833,9 +3028,24 @@
       "inCatalogue": "In the catalogue",
       "add": "Add to catalogue",
       "added": "{name} added to the catalogue.",
-      "noPermissions": "No permissions"
+      "noPermissions": "No permissions",
+      "inCatalogueInfo": "People on this instance can already install it, under Apps."
     },
-    "checksFailed": "An automatic check failed: it must be fixed before this can be published."
+    "checksFailed": "An automatic check failed: it must be fixed before this can be published.",
+    "checksInfo": {
+      "pass": "Nothing to report.",
+      "warn": "A reviewer should look at this before publishing.",
+      "fail": "This must be fixed before the app can be published."
+    },
+    "statusInfo": {
+      "pending": "A reviewer of this registry has to look at it before it is published.",
+      "published": "Instances that follow this registry can install it.",
+      "rejected": "A reviewer refused it. The reason is in the submission.",
+      "withdrawn": "The person who sent it took it back.",
+      "unpublished": "It was published, then taken out of the registry."
+    },
+    "newInfo": "The version published before did not ask for this.",
+    "needsReason": "Write the reason first: the submitter reads it."
   },
   "mail": {
     "title": "Email accounts",
@@ -2906,7 +3116,10 @@
         "unreadable": "unreadable",
         "no_authentication_results": "not checked by the server",
         "not_authenticated": "sender not authenticated"
-      }
+      },
+      "onInfo": "Messages you send to this mailbox from your allowed addresses become requests to your assistant.",
+      "acceptedInfo": "The sender was verified and your assistant received the request.",
+      "refusedInfo": "Your assistant ignored this message. The reason is next to it."
     },
     "oauth": {
       "title": "Sign in with your provider",
@@ -2921,7 +3134,13 @@
         "microsoft": "Microsoft sign-in"
       },
       "again": "Sign in again",
-      "noPassword": "This account signs in with its provider: there is no password to change here."
+      "noPassword": "This account signs in with its provider: there is no password to change here.",
+      "viaInfo": "Connected on the provider’s own sign-in page: Bragnan keeps no password."
+    },
+    "statusInfo": {
+      "ok": "Bragnan reached this mailbox at the last check.",
+      "unchecked": "The password changed since the last check. Press Check to try it.",
+      "error": "Bragnan cannot use this mailbox right now. The reason is under its name."
     }
   },
   "chats": {
@@ -3045,7 +3264,20 @@
       "busy": "The code sandbox is busy. Try again in a moment.",
       "not_mcp": "This program does not answer like an MCP server.",
       "timeout": "The program took too long to answer."
-    }
+    },
+    "readOnlyInfo": "It only looks things up, so it runs without asking you.",
+    "changesInfo": "It may change things in the other app, so it asks you first.",
+    "destructiveInfo": "It may delete or overwrite things, so it asks you every time.",
+    "statusInfo": {
+      "ok": "The server answers and your assistant can use its tools.",
+      "review": "The server changed its tools. Look at the changes below and accept them, or not.",
+      "signIn": "The server wants you to sign in before your assistant can use it.",
+      "error": "The last check did not work. The reason is under the server’s name."
+    },
+    "programInfo": "This server is a program that runs here, in the sandbox, instead of an address on the web.",
+    "internetInfo": "This program may reach the sites the administrator allows.",
+    "envMax": "A program can have 64 variables at most.",
+    "networkOff": "An administrator turned off internet access for programs."
   },
   "oauth": {
     "title": "Connected accounts",
@@ -3089,6 +3321,12 @@
       "needs_reconnect": "The service no longer accepts this connection. Sign in again.",
       "auth_failed": "Signed in, but the mail server refused the access. Check that IMAP is turned on for this account.",
       "tls": "Signed in, but a secure connection to the mail server failed."
+    },
+    "statusInfo": {
+      "active": "This account is connected and answers.",
+      "needs_reconnect": "The provider no longer accepts this connection. Sign in again to use it.",
+      "missing_scopes": "Some permissions were refused at sign-in. Sign in again and accept them all.",
+      "unreachable": "The provider did not answer the last check. Try the check again later."
     }
   },
   "onboarding": {
@@ -3230,7 +3468,14 @@
       "removeConfirm": "Remove {name} from this server?",
       "measure": "Measure",
       "benchFast": "{factor} s of work per second of speech: fast enough to keep up.",
-      "benchSlow": "{factor} s of work per second of speech: slower than speaking."
+      "benchSlow": "{factor} s of work per second of speech: slower than speaking.",
+      "ratingInfo": {
+        "suited": "This server has enough power for this model.",
+        "limited": "It works on this server, but not comfortably. The reasons are listed here.",
+        "not_recommended": "This server is too small for this model. The reasons are listed here."
+      },
+      "installedInfo": "This model is on the server and ready to use.",
+      "receivingInfo": "The server is fetching this model. You can leave this page."
     },
     "conversationNeeds": "Turn on Read answers aloud first."
   },
@@ -3291,7 +3536,13 @@
     "notesHint": "What the app does and how to try it.",
     "reviewed": "I have read its {files} files: they hold no secret and nothing private, and I want to publish it.",
     "needsBuild": "Not built yet: ask your assistant to build it.",
-    "holdsSecrets": "This draft seems to hold a secret: remove it before sharing the app."
+    "holdsSecrets": "This draft seems to hold a secret: remove it before sharing the app.",
+    "statusInfo": {
+      "built": "The latest version was built and its tests passed. You can install it.",
+      "failed": "The build or its tests failed. Ask your assistant to fix it.",
+      "notBuilt": "The latest changes were not built yet. Ask your assistant to build and test them."
+    },
+    "needsReviewed": "Tick the box above to say you looked at it first."
   },
   "demo": {
     "badge": "Demo",
@@ -3304,7 +3555,8 @@
     "loading": "Loading the demo",
     "failed": "The demo did not load. Reload the page to try again.",
     "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything.",
-    "hide": "Hide this note"
+    "hide": "Hide this note",
+    "current": "in use"
   },
   "agentImports": {
     "title": "Import from another assistant",
@@ -3471,6 +3723,17 @@
         "not_read": "Not read before the reading stopped",
         "skipped": "Skipped",
         "failed": "The model could not read it"
+      },
+      "statusInfo": {
+        "running": "Bragnan is reading what you chose, to learn from it.",
+        "paused": "Reading is on hold. Resume it to go on from where it stopped.",
+        "done": "Bragnan read everything you chose.",
+        "cancelled": "You stopped the reading. What was already learned stays in Memory."
+      },
+      "outcomesInfo": {
+        "new": "Something Bragnan did not know yet.",
+        "updated": "It completes something Bragnan already knew.",
+        "conflict": "It contradicts something Bragnan knew. Choose which one is right, in Memory."
       }
     },
     "methods": {
@@ -3514,7 +3777,8 @@
         "title": "Fetch the folder",
         "intro": "The folder is archived on the server, sent here over SSH and previewed before anything is imported.",
         "go": "Fetch and preview",
-        "running": "Fetching…"
+        "running": "Fetching…",
+        "needs": "Show the server’s fingerprint first, then tick that it is the same."
       },
       "cancel": "Delete this key",
       "errors": {
@@ -3528,6 +3792,14 @@
         "timeout": "Fetching the folder took too long.",
         "not_waiting": "This import no longer waits for its folder. Start again."
       }
-    }
+    },
+    "statusInfo": {
+      "previewed": "The archive was read. Nothing is imported until you choose what to keep.",
+      "running": "What you chose is being copied. You can leave this page.",
+      "done": "Everything you chose is now in Bragnan.",
+      "failed": "An error stopped the import before its end.",
+      "cancelled": "This import was cancelled: nothing more comes from it."
+    },
+    "platformInfo": "The assistant this conversation was imported from."
   }
 }

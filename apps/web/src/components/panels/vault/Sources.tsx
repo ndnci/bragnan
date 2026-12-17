@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
+import { Alert, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconFileImport,
@@ -23,7 +23,7 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
-import { SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { ImportFile, ImportLive } from "./Transfer";
@@ -166,9 +166,9 @@ function SourceRow({ source }: { source: VaultSource }) {
     <div className="flex flex-col gap-2 rounded-md border border-line p-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-ink">{source.name}</span>
-        <Badge size="xs" variant="light">
+        <InfoBadge info={t("onepasswordInfo")} size="xs" variant="light">
           {t("onepassword")}
-        </Badge>
+        </InfoBadge>
         <span className="text-xs text-muted">{t("items", { count: source.items })}</span>
       </div>
       <span className="truncate text-xs text-muted">{source.url}</span>
@@ -331,7 +331,11 @@ function ConnectForm({ onDone }: { onDone: () => void }) {
       )}
       <FormActions onCancel={onDone}>
         {vaults?.length ? (
-          <SubmitButton loading={connect.isPending} disabled={picked.size === 0 || !name.trim()}>
+          <SubmitButton
+            loading={connect.isPending}
+            disabled={picked.size === 0 || !name.trim()}
+            reason={t("needs")}
+          >
             {t("connect")}
           </SubmitButton>
         ) : (
