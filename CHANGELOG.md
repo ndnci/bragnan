@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Development
+
+- Test databases no longer pile up: each one carries its creation time in its name, and the first
+  test of a run drops those of runs that are over. `make test-db-clean` also drops the
+  evaluations' databases and leaves alone the ones still in use.
+
 ### Documentation
 - **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
   in your browser, with an account that has history and a new one. It answers from a recording of

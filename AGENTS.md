@@ -90,6 +90,29 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 7. **A checklist item is done only with evidence** (passing test, command output). Failing tests are blockers, never hidden.
 8. **No placeholder UI**: no lorem ipsum, no dead buttons. Unconfigured integrations are shown as disabled with a reason.
 
+## Disk space
+
+A full build takes about 20 GB and every test run creates databases; left alone, they fill the
+disk. These rules are not optional.
+
+- **Build on this computer, through `make` or the host `cargo`.** Never run cargo in a container
+  with a target folder of its own (a named Docker volume): it hides tens of gigabytes where nobody
+  looks. `scripts/cargo-docker.sh` is the fallback for a computer without a C toolchain, and it
+  writes into the repository's own `target/`. If the host toolchain is broken, fix it or report
+  it; do not work around it.
+- **One `target/` for all worktrees.** A worktree builds with
+  `CARGO_TARGET_DIR=<main checkout>/target`, so dependencies are built once. Another worktree
+  may replace a binary there at any time: build it right before running it (`cargo run`, or
+  `cargo build` then start it).
+- **Test databases clean up after themselves.** `bragnan_db::testing::fresh_db` names each
+  database `bragnan_test_<unix seconds>_<random>` and drops those older than an hour at the
+  first test of a run. Never create test databases another way. A database made by hand for a
+  manual check (a lab, an E2E run) is dropped when the check ends.
+- **Check before a big build or a full test run**: `df -h .`. Under 20 GB free, run
+  `make test-db-clean` and `make prune-build APPLY=1` first.
+- **Leave nothing behind.** At the end of a task, remove the worktrees, containers, volumes,
+  images and databases you created, after checking each one is yours.
+
 ## Language and commit conventions
 
 - Everything in the repository is written in English: code, identifiers, comments,
