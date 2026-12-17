@@ -1,7 +1,15 @@
 "use client";
 
 import { ActionIcon, Badge, Button, RingProgress, Select, Tooltip } from "@mantine/core";
-import { IconCopy, IconExternalLink, IconEye, IconEyeOff, IconPencil, IconTrash } from "@tabler/icons-react";
+import {
+  IconCopy,
+  IconExternalLink,
+  IconEye,
+  IconEyeOff,
+  IconPencil,
+  IconTrash,
+  IconUserPlus,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
@@ -15,6 +23,8 @@ import {
   type VaultKind,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { DisabledReason, SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
 
@@ -360,12 +370,29 @@ function Shares({
 }) {
   const t = useTranslations("vault");
   const notify = useNotify();
-  const share = useShareVaultItem();
   const unshare = useUnshareVaultItem();
-  const [who, setWho] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const nobody =
+    candidates.length > 0 ? null : shares.length > 0 ? t("sharing.everyone") : t("sharing.nobody");
 
   return (
-    <Card id="vault-shares" title={t("sharing.title")} intro={t("sharing.intro")}>
+    <Card
+      id="vault-shares"
+      title={t("sharing.title")}
+      intro={t("sharing.intro")}
+      actions={
+        <DisabledReason reason={nobody}>
+          <Button
+            size="xs"
+            disabled={nobody !== null}
+            leftSection={<IconUserPlus size={14} aria-hidden="true" />}
+            onClick={() => setSharing(true)}
+          >
+            {t("sharing.share")}
+          </Button>
+        </DisabledReason>
+      }
+    >
       {shares.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {shares.map((s) => (
@@ -383,31 +410,57 @@ function Shares({
           ))}
         </ul>
       )}
-      {candidates.length === 0 ? (
-        <Empty>{shares.length > 0 ? t("sharing.everyone") : t("sharing.nobody")}</Empty>
-      ) : (
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            size="xs"
-            className="min-w-[200px] flex-1"
-            label={t("sharing.with")}
-            data={candidates.map((c) => ({ value: c.user_id, label: c.display_name }))}
-            value={who}
-            onChange={setWho}
-          />
-          <Button
-            size="xs"
-            disabled={!who}
-            loading={share.isPending}
-            onClick={() =>
-              who &&
-              share.mutate({ id, user_id: who }, { onSuccess: () => setWho(null), onError: notify.error })
-            }
-          >
-            {t("sharing.share")}
-          </Button>
-        </div>
-      )}
+      {nobody && <Empty>{nobody}</Empty>}
+      <FormModal opened={sharing} onClose={() => setSharing(false)} title={t("sharing.with")} size="md">
+        <ShareForm id={id} candidates={candidates} onDone={() => setSharing(false)} />
+      </FormModal>
     </Card>
+  );
+}
+
+function ShareForm({
+  id,
+  candidates,
+  onDone,
+}: {
+  id: string;
+  candidates: { user_id: string; display_name: string }[];
+  onDone: () => void;
+}) {
+  const t = useTranslations("vault");
+  const notify = useNotify();
+  const share = useShareVaultItem();
+  const [who, setWho] = useState<string | null>(null);
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("sharing.with")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!who) return;
+        share.mutate(
+          { id, user_id: who },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <Select
+        label={t("sharing.with")}
+        data={candidates.map((c) => ({ value: c.user_id, label: c.display_name }))}
+        value={who}
+        onChange={setWho}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!who} loading={share.isPending}>
+          {t("sharing.share")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }

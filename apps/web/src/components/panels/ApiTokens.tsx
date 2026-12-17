@@ -1,13 +1,15 @@
 "use client";
 
-import { Alert, Button, CopyButton, PasswordInput, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Button, CopyButton, PasswordInput, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { IconCheck, IconCopy, IconKey } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useApiTokens, useCreateApiToken, useRevokeApiToken } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
-import { useNotify, ListSkeleton } from "./ui";
+import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const LIFETIMES = ["7", "30", "90", "180", "366"] as const;
 
@@ -24,43 +26,23 @@ export function ApiTokens() {
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   return (
-    <section
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4"
-      aria-labelledby="api-tokens"
+    <Card
+      id="api-tokens"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconKey size={14} aria-hidden="true" />}
+          onClick={() => {
+            setCreated(null);
+            setAdding(true);
+          }}
+        >
+          {t("create")}
+        </Button>
+      }
     >
-      <h3 id="api-tokens" className="m-0 text-[15px] font-semibold">
-        {t("title")}
-      </h3>
-      <p className="m-0 text-sm text-muted">{t("intro")}</p>
-      {created && (
-        <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3" role="status">
-          <b className="text-sm">{t("createdTitle", { name: created.name })}</b>
-          <p className="m-0 text-sm text-muted">{t("createdHelp")}</p>
-          <div className="flex items-center gap-2">
-            <code
-              data-testid="api-token"
-              className="min-w-0 flex-1 break-all rounded-md bg-surface px-2 py-1 text-xs"
-            >
-              {created.token}
-            </code>
-            <CopyButton value={created.token}>
-              {({ copied, copy }) => (
-                <Button
-                  size="compact-xs"
-                  variant="default"
-                  leftSection={copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
-                  onClick={copy}
-                >
-                  {copied ? t("copied") : t("copy")}
-                </Button>
-              )}
-            </CopyButton>
-          </div>
-          <Button size="compact-xs" variant="subtle" className="self-start" onClick={() => setCreated(null)}>
-            {t("done")}
-          </Button>
-        </div>
-      )}
       {list.isLoading ? (
         <ListSkeleton />
       ) : list.data?.length ? (
@@ -95,31 +77,58 @@ export function ApiTokens() {
           ))}
         </ul>
       ) : (
-        <p className="m-0 text-sm text-muted">{t("none")}</p>
+        <Empty>{t("none")}</Empty>
       )}
-      {adding ? (
-        <CreateForm
-          onCancel={() => setAdding(false)}
-          onCreated={(name, token) => {
-            setAdding(false);
-            setCreated({ name, token });
-          }}
-        />
-      ) : (
-        <Button
-          size="xs"
-          variant="light"
-          className="self-start"
-          leftSection={<IconKey size={14} aria-hidden="true" />}
-          onClick={() => {
-            setCreated(null);
-            setAdding(true);
-          }}
+      <FormModal
+        opened={adding}
+        onClose={() => setAdding(false)}
+        title={t("create")}
+        guarded={created !== null}
+      >
+        {created ? (
+          <Created name={created.name} token={created.token} onDone={() => setAdding(false)} />
+        ) : (
+          <CreateForm
+            onCancel={() => setAdding(false)}
+            onCreated={(name, token) => setCreated({ name, token })}
+          />
+        )}
+      </FormModal>
+    </Card>
+  );
+}
+
+/** The new token, shown this one time. */
+function Created({ name, token, onDone }: { name: string; token: string; onDone: () => void }) {
+  const t = useTranslations("apiTokens");
+  return (
+    <div className="flex flex-col gap-3" role="status">
+      <b className="text-sm">{t("createdTitle", { name })}</b>
+      <p className="m-0 text-sm text-muted">{t("createdHelp")}</p>
+      <div className="flex items-center gap-2">
+        <code
+          data-testid="api-token"
+          className="min-w-0 flex-1 break-all rounded-md bg-surface px-2 py-1 text-xs"
         >
-          {t("create")}
-        </Button>
-      )}
-    </section>
+          {token}
+        </code>
+        <CopyButton value={token}>
+          {({ copied, copy }) => (
+            <Button
+              size="compact-xs"
+              variant="default"
+              leftSection={copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
+              onClick={copy}
+            >
+              {copied ? t("copied") : t("copy")}
+            </Button>
+          )}
+        </CopyButton>
+      </div>
+      <Button className="self-end" onClick={onDone}>
+        {t("done")}
+      </Button>
+    </div>
   );
 }
 
@@ -150,7 +159,7 @@ function CreateForm({
   return (
     <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("create")}>
       <TextInput
-        size="xs"
+        data-autofocus
         label={t("name")}
         description={t("nameHelp")}
         required
@@ -164,7 +173,6 @@ function CreateForm({
           {t("access")}
         </span>
         <SegmentedControl
-          size="xs"
           className="self-start"
           aria-labelledby="api-token-access"
           value={access}
@@ -179,7 +187,6 @@ function CreateForm({
         </span>
       </div>
       <Select
-        size="xs"
         label={t("lifetime")}
         allowDeselect={false}
         value={days}
@@ -187,7 +194,6 @@ function CreateForm({
         data={LIFETIMES.map((d) => ({ value: d, label: t("days", { count: Number(d) }) }))}
       />
       <PasswordInput
-        size="xs"
         label={t("password")}
         description={noPassword}
         autoComplete="current-password"
@@ -196,14 +202,11 @@ function CreateForm({
         onChange={(e) => setPassword(e.currentTarget.value)}
         error={errs.password ?? other}
       />
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={create.isPending} disabled={!password || !name.trim()}>
+      <FormActions onCancel={onCancel}>
+        <SubmitButton loading={create.isPending} disabled={!password || !name.trim()}>
           {t("createShort")}
-        </Button>
-        <Button size="xs" variant="default" onClick={onCancel}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+        </SubmitButton>
+      </FormActions>
     </form>
   );
 }

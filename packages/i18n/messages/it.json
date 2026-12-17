@@ -15,7 +15,9 @@
     "back": "Indietro",
     "continue": "Continua",
     "finish": "Fine",
-    "skip": "Salta"
+    "skip": "Salta",
+    "done": "Fatto",
+    "fillRequired": "Compila prima i campi necessari."
   },
   "presence": {
     "greeting": "A cosa stai pensando?",
@@ -218,7 +220,6 @@
       "provider": "Fornitore",
       "label": "Nome",
       "apiKey": "Chiave API",
-      "apiKeyKeep": "Lascia vuoto per mantenere la chiave attuale",
       "baseUrl": "URL del server",
       "shared": "Condividi con tutti su questa istanza",
       "sharedHelp": "Solo gli amministratori possono condividere i fornitori.",
@@ -1007,13 +1008,15 @@
       "unarchive": "Ripristina",
       "archived": "archiviato",
       "delete": "Elimina {name}",
-      "confirmDelete": "Elimina l’elenco"
+      "confirmDelete": "Elimina l’elenco",
+      "new": "Nuovo elenco"
     },
     "labels": {
       "title": "Etichette",
       "name": "Etichetta",
       "none": "Ancora nessuna etichetta.",
-      "delete": "Elimina l’etichetta {name}"
+      "delete": "Elimina l’etichetta {name}",
+      "new": "Nuova etichetta"
     },
     "colors": {
       "violet": "Viola",
@@ -1059,7 +1062,8 @@
       "reminders": "I miei promemoria",
       "noReminders": "Nessun promemoria. Solo tu vedi i tuoi promemoria.",
       "removeReminder": "Rimuovi il promemoria",
-      "addReminder": "Ricordamelo il"
+      "addReminder": "Ricordamelo il",
+      "newReminder": "Aggiungi un promemoria"
     },
     "linkKinds": {
       "run": "conversazione",
@@ -1348,7 +1352,8 @@
       "login": "Credenziale salvata",
       "loginPlaceholder": "Scegli una credenziale",
       "site": "Sito",
-      "add": "Consenti"
+      "add": "Consenti",
+      "new": "Consenti un accesso"
     },
     "history": {
       "title": "Cronologia delle esecuzioni",
@@ -1526,7 +1531,6 @@
       "edit": "Modifica",
       "delete": "Elimina",
       "deleteConfirm": "Eliminare la regola “{name}”? I file già spostati restano dove sono.",
-      "cancel": "Annulla",
       "check": "Anteprima",
       "save": "Salva regola",
       "fields": {
@@ -1610,7 +1614,6 @@
     "delete": "Rimuovi",
     "deleteConfirm": "Rimuovere l’archivio «{name}»?",
     "s3Help": "Qualsiasi servizio compatibile S3: Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Le chiavi sono cifrate su questo server e non vengono più mostrate. Un test scrive, legge ed elimina un piccolo file.",
-    "cancel": "Annulla",
     "save": "Aggiungi e prova",
     "fields": {
       "label": "Nome",
@@ -1985,7 +1988,9 @@
           "invalid": "Questo indirizzo non è valido.",
           "token": "Serve un token Connect."
         }
-      }
+      },
+      "importFile": "Importa un file",
+      "export": "Esporta"
     },
     "sources": {
       "open": "Gestori di password",
@@ -2010,7 +2015,30 @@
       "connect": "Collega",
       "connected": "Gestore di password collegato.",
       "from": "da {name}",
-      "readOnly": "Questo elemento viene da un gestore di password: modificalo lì."
+      "readOnly": "Questo elemento viene da un gestore di password: modificalo lì.",
+      "managers": {
+        "title": "Collega o importa",
+        "intro": "Un gestore collegato resta aggiornato. Un’importazione è una copia una tantum in questa cassaforte.",
+        "other": "Un altro (CSV)",
+        "importFile": "Importa un file",
+        "importFrom": "Importa un file da {name}",
+        "importCsv": "Importa un file da un altro gestore (CSV)",
+        "readServe": "Leggi da bw serve",
+        "can": {
+          "onepassword": "Resta collegato tramite un server 1Password Connect, oppure si importa da un file di esportazione.",
+          "bitwarden": "Si importa una volta, da un file di esportazione o direttamente da bw serve in esecuzione.",
+          "protonpass": "Si importa una volta, da un file di esportazione. Non può restare collegato.",
+          "csv": "Si importa una volta, da un file CSV con una colonna title, come un’esportazione di Apple Password.",
+          "lastpass": "Si importa una volta, da un file di esportazione. Non può restare collegato."
+        },
+        "steps": {
+          "csv": "Scegli un file CSV la cui prima riga dà il nome alle colonne: title, poi a scelta url, username, password, otpauth e notes. Nulla viene salvato finché non scegli cosa importare.",
+          "onepassword": "In 1Password, esporta la cassaforte senza cifratura (1PUX o CSV), poi scegli il file qui. Nulla viene salvato finché non scegli cosa importare.",
+          "bitwarden": "In Bitwarden, esporta la cassaforte senza cifratura (JSON o CSV), poi scegli il file qui. Nulla viene salvato finché non scegli cosa importare.",
+          "protonpass": "In Proton Pass, esporta la cassaforte senza cifratura (ZIP, JSON o CSV), poi scegli il file qui. Nulla viene salvato finché non scegli cosa importare.",
+          "lastpass": "In LastPass, esporta la cassaforte senza cifratura (CSV), poi scegli il file qui. Nulla viene salvato finché non scegli cosa importare."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",
@@ -2183,7 +2211,6 @@
     "role": "Ruolo",
     "accountOnly": "Solo un account, senza spazio condiviso",
     "createLink": "Crea link di invito",
-    "close": "Chiudi",
     "linkReady": "Invito per {email}",
     "linkHelp": "Invia questo link alla persona. Non verrà mostrato di nuovo.",
     "copyLink": "Copia link",
@@ -2192,7 +2219,8 @@
     "sent": "Inviti in attesa",
     "sentTo": "{place}, {role}",
     "expires": "scade il {date}",
-    "revoke": "Revoca"
+    "revoke": "Revoca",
+    "invitations": "Inviti"
   },
   "invite": {
     "title": "Sei invitato",
@@ -2589,10 +2617,12 @@
       "toolExternal": "Agire fuori da Bragnan con «{tool}» (ti chiede prima)"
     },
     "secrets": {
-      "isSet": "Salvato. Inserisci un nuovo valore per sostituirlo.",
+      "isSet": "Salvato.",
       "notSet": "Non ancora impostato.",
       "clear": "Rimuovi",
-      "saved": "{label} salvato."
+      "saved": "{label} salvato.",
+      "enter": "Inserisci un valore",
+      "replace": "Sostituisci"
     },
     "frame": {
       "confirmTitle": "Consentire questa azione?",

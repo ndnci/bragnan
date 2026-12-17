@@ -12,6 +12,7 @@ import {
   type App,
   type AppsList,
 } from "@/lib/api";
+import { SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 import { appName } from "./text";
 
@@ -233,9 +234,9 @@ export function AppVersions({ app }: { app: App }) {
             <Button variant="default" onClick={() => setTarget(null)}>
               {tc("cancel")}
             </Button>
-            <Button type="submit" color="red" loading={block.isPending} disabled={!reason.trim()}>
+            <SubmitButton color="red" loading={block.isPending} disabled={!reason.trim()}>
               {t("block")}
-            </Button>
+            </SubmitButton>
           </div>
         </form>
       </Modal>

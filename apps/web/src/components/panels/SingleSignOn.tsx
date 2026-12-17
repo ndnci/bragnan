@@ -6,8 +6,10 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useLinkIdentity, useLinkedIdentities, useOidcStatus, useUnlinkIdentity } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { useNoPasswordNote } from "./PasswordSettings";
-import { useNotify, ListSkeleton } from "./ui";
+import { Card, ListSkeleton, useNotify } from "./ui";
 
 /** Accounts at the instance's sign-in provider linked to this person (B-009). */
 export function SingleSignOn() {
@@ -25,14 +27,23 @@ export function SingleSignOn() {
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   return (
-    <section
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4"
-      aria-labelledby="single-sign-on"
+    <Card
+      id="single-sign-on"
+      title={t("title", { name })}
+      intro={t("intro", { name })}
+      actions={
+        !identities.isLoading &&
+        !identities.data?.length && (
+          <Button
+            size="xs"
+            leftSection={<IconLink size={14} aria-hidden="true" />}
+            onClick={() => setLinking(true)}
+          >
+            {t("link", { name })}
+          </Button>
+        )
+      }
     >
-      <h3 id="single-sign-on" className="m-0 text-[15px] font-semibold">
-        {t("title", { name })}
-      </h3>
-      <p className="m-0 text-sm text-muted">{t("intro", { name })}</p>
       {identities.isLoading ? (
         <ListSkeleton />
       ) : identities.data?.length ? (
@@ -64,22 +75,10 @@ export function SingleSignOn() {
           ))}
         </ul>
       ) : null}
-      {linking ? (
+      <FormModal opened={linking} onClose={() => setLinking(false)} title={t("link", { name })}>
         <LinkForm name={name} onCancel={() => setLinking(false)} />
-      ) : (
-        !identities.data?.length && (
-          <Button
-            size="xs"
-            variant="light"
-            className="self-start"
-            leftSection={<IconLink size={14} aria-hidden="true" />}
-            onClick={() => setLinking(true)}
-          >
-            {t("link", { name })}
-          </Button>
-        )
-      )}
-    </section>
+      </FormModal>
+    </Card>
   );
 }
 
@@ -98,7 +97,7 @@ function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
   return (
     <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("link", { name })}>
       <PasswordInput
-        size="xs"
+        data-autofocus
         label={t("password")}
         description={noPassword ?? t("passwordHelp", { name })}
         autoComplete="current-password"
@@ -107,14 +106,11 @@ function LinkForm({ name, onCancel }: { name: string; onCancel: () => void }) {
         onChange={(e) => setPassword(e.currentTarget.value)}
         error={errs.password ?? (link.error && !errs.password ? errorMessage(link.error, tc) : undefined)}
       />
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={link.isPending || link.isSuccess} disabled={!password}>
+      <FormActions onCancel={onCancel}>
+        <SubmitButton loading={link.isPending || link.isSuccess} disabled={!password}>
           {t("proceed", { name })}
-        </Button>
-        <Button size="xs" variant="default" onClick={onCancel}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+        </SubmitButton>
+      </FormActions>
     </form>
   );
 }

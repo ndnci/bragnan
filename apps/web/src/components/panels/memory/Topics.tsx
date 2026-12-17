@@ -22,6 +22,7 @@ import {
   useUpdateContext,
 } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Context = Schemas["Context"];
@@ -86,9 +87,9 @@ export function Topics() {
             value={title}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <Button type="submit" size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
             {t("topics.create")}
-          </Button>
+          </SubmitButton>
         </form>
       </Card>
     </div>

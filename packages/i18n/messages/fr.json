@@ -15,7 +15,9 @@
     "back": "Retour",
     "continue": "Continuer",
     "finish": "Terminer",
-    "skip": "Passer"
+    "skip": "Passer",
+    "done": "Terminé",
+    "fillRequired": "Remplissez d’abord les champs nécessaires."
   },
   "presence": {
     "greeting": "À quoi pensez-vous ?",
@@ -218,7 +220,6 @@
       "provider": "Fournisseur",
       "label": "Nom",
       "apiKey": "Clé d’API",
-      "apiKeyKeep": "Laisser vide pour conserver la clé actuelle",
       "baseUrl": "URL du serveur",
       "shared": "Partager avec tout le monde sur cette instance",
       "sharedHelp": "Seuls les administrateurs peuvent partager des fournisseurs.",
@@ -1007,13 +1008,15 @@
       "unarchive": "Restaurer",
       "archived": "archivée",
       "delete": "Supprimer {name}",
-      "confirmDelete": "Supprimer la liste"
+      "confirmDelete": "Supprimer la liste",
+      "new": "Nouvelle liste"
     },
     "labels": {
       "title": "Étiquettes",
       "name": "Étiquette",
       "none": "Aucune étiquette pour l’instant.",
-      "delete": "Supprimer l’étiquette {name}"
+      "delete": "Supprimer l’étiquette {name}",
+      "new": "Nouvelle étiquette"
     },
     "colors": {
       "violet": "Violet",
@@ -1059,7 +1062,8 @@
       "reminders": "Mes rappels",
       "noReminders": "Aucun rappel. Vous seul voyez vos rappels.",
       "removeReminder": "Retirer le rappel",
-      "addReminder": "Me le rappeler le"
+      "addReminder": "Me le rappeler le",
+      "newReminder": "Ajouter un rappel"
     },
     "linkKinds": {
       "run": "conversation",
@@ -1348,7 +1352,8 @@
       "login": "Identifiant enregistré",
       "loginPlaceholder": "Choisir un identifiant",
       "site": "Site",
-      "add": "Autoriser"
+      "add": "Autoriser",
+      "new": "Autoriser une connexion"
     },
     "history": {
       "title": "Historique des exécutions",
@@ -1526,7 +1531,6 @@
       "edit": "Modifier",
       "delete": "Supprimer",
       "deleteConfirm": "Supprimer la règle « {name} » ? Les fichiers déjà déplacés restent où ils sont.",
-      "cancel": "Annuler",
       "check": "Aperçu",
       "save": "Enregistrer la règle",
       "fields": {
@@ -1610,7 +1614,6 @@
     "delete": "Retirer",
     "deleteConfirm": "Retirer le stockage « {name} » ?",
     "s3Help": "Tout service compatible S3 : Amazon S3, Cloudflare R2, Backblaze B2, Scaleway, MinIO… Les clés sont chiffrées sur ce serveur et ne sont plus jamais affichées. Un test écrit, lit puis supprime un petit fichier.",
-    "cancel": "Annuler",
     "save": "Ajouter et tester",
     "fields": {
       "label": "Nom",
@@ -1985,7 +1988,9 @@
           "invalid": "Cette adresse n’est pas valide.",
           "token": "Un jeton Connect est requis."
         }
-      }
+      },
+      "importFile": "Importer un fichier",
+      "export": "Exporter"
     },
     "sources": {
       "open": "Gestionnaires de mots de passe",
@@ -2010,7 +2015,30 @@
       "connect": "Connecter",
       "connected": "Gestionnaire de mots de passe connecté.",
       "from": "depuis {name}",
-      "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas."
+      "readOnly": "Cet élément vient d'un gestionnaire de mots de passe : modifiez-le là-bas.",
+      "managers": {
+        "title": "Connecter ou importer",
+        "intro": "Un gestionnaire connecté reste à jour. Un import est une copie ponctuelle dans ce coffre.",
+        "other": "Un autre (CSV)",
+        "importFile": "Importer un fichier",
+        "importFrom": "Importer un fichier de {name}",
+        "importCsv": "Importer un fichier d’un autre (CSV)",
+        "readServe": "Lire depuis bw serve",
+        "can": {
+          "onepassword": "Reste connecté grâce à un serveur 1Password Connect, ou s’importe depuis un fichier d’export.",
+          "bitwarden": "S’importe en une fois, depuis un fichier d’export ou directement depuis bw serve s’il est lancé.",
+          "protonpass": "S’importe en une fois, depuis un fichier d’export. Il ne peut pas rester connecté.",
+          "csv": "S’importe en une fois, depuis un fichier CSV avec une colonne title, comme un export d’Apple Mots de passe.",
+          "lastpass": "S’importe en une fois, depuis un fichier d’export. Il ne peut pas rester connecté."
+        },
+        "steps": {
+          "csv": "Choisissez un fichier CSV dont la première ligne nomme les colonnes : title, puis au choix url, username, password, otpauth et notes. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "onepassword": "Dans 1Password, exportez votre coffre sans chiffrement (1PUX ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "bitwarden": "Dans Bitwarden, exportez votre coffre sans chiffrement (JSON ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "protonpass": "Dans Proton Pass, exportez votre coffre sans chiffrement (ZIP, JSON ou CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer.",
+          "lastpass": "Dans LastPass, exportez votre coffre sans chiffrement (CSV), puis choisissez le fichier ici. Rien n’est enregistré avant que vous choisissiez quoi importer."
+        }
+      }
     },
     "brands": {
       "visa": "Visa",
@@ -2183,7 +2211,6 @@
     "role": "Rôle",
     "accountOnly": "Un compte seulement, sans espace partagé",
     "createLink": "Créer le lien d’invitation",
-    "close": "Fermer",
     "linkReady": "Invitation pour {email}",
     "linkHelp": "Envoyez-lui ce lien. Il ne sera plus affiché.",
     "copyLink": "Copier le lien",
@@ -2192,7 +2219,8 @@
     "sent": "Invitations en attente",
     "sentTo": "{place}, {role}",
     "expires": "expire le {date}",
-    "revoke": "Révoquer"
+    "revoke": "Révoquer",
+    "invitations": "Invitations"
   },
   "invite": {
     "title": "Vous êtes invité",
@@ -2589,10 +2617,12 @@
       "toolExternal": "Agir hors de Bragnan avec « {tool} » (vous demande d’abord)"
     },
     "secrets": {
-      "isSet": "Enregistré. Saisissez une nouvelle valeur pour le remplacer.",
+      "isSet": "Enregistré.",
       "notSet": "Pas encore renseigné.",
       "clear": "Retirer",
-      "saved": "{label} enregistré."
+      "saved": "{label} enregistré.",
+      "enter": "Saisir une valeur",
+      "replace": "Remplacer"
     },
     "frame": {
       "confirmTitle": "Autoriser cette action ?",

@@ -19,6 +19,8 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
+import { DisabledReason } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
 
@@ -62,30 +64,20 @@ export function Sorting({ workspace }: { workspace?: string }) {
         title={t("rules")}
         intro={t("intro")}
         actions={
-          editing === null && (
+          <DisabledReason reason={paths.length === 0 ? t("needFolder") : null}>
             <Button
               size="xs"
-              variant="light"
-              color="accent"
               leftSection={<IconPlus size={14} aria-hidden="true" />}
               disabled={paths.length === 0}
               onClick={() => setEditing("new")}
             >
               {t("newRule")}
             </Button>
-          )
+          </DisabledReason>
         }
       >
-        {editing !== null && (
-          <RuleForm
-            rule={editing === "new" ? undefined : editing}
-            workspace={workspace}
-            folders={paths}
-            onDone={() => setEditing(null)}
-          />
-        )}
         {!rules.data ? null : rules.data.length === 0 ? (
-          editing === null && <Empty>{paths.length === 0 ? t("needFolder") : t("empty")}</Empty>
+          <Empty>{paths.length === 0 ? t("needFolder") : t("empty")}</Empty>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("rules")}>
             {rules.data.map((r) => (
@@ -93,13 +85,26 @@ export function Sorting({ workspace }: { workspace?: string }) {
                 key={r.id}
                 rule={r}
                 folder={pathOf(r.target_folder_id) ?? ""}
-                editing={editing !== null && editing !== "new" && editing.id === r.id}
                 onEdit={() => setEditing(r)}
               />
             ))}
           </ul>
         )}
       </Card>
+      {editing !== null && (
+        <FormModal
+          opened
+          onClose={() => setEditing(null)}
+          title={editing === "new" ? t("newRule") : t("editRule")}
+        >
+          <RuleForm
+            rule={editing === "new" ? undefined : editing}
+            workspace={workspace}
+            folders={paths}
+            onDone={() => setEditing(null)}
+          />
+        </FormModal>
+      )}
 
       {history.length > 0 && (
         <Card id="files-sorting-history" title={t("history")}>
@@ -128,17 +133,7 @@ function useSummary() {
       .join(" · ");
 }
 
-function RuleRow({
-  rule,
-  folder,
-  editing,
-  onEdit,
-}: {
-  rule: FileRule;
-  folder: string;
-  editing: boolean;
-  onEdit: () => void;
-}) {
+function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onEdit: () => void }) {
   const t = useTranslations("files.sorting");
   const notify = useNotify();
   const summary = useSummary();
@@ -186,11 +181,9 @@ function RuleRow({
       >
         {t("run")}
       </Button>
-      {!editing && (
-        <Button size="xs" variant="subtle" color="gray" onClick={onEdit}>
-          {t("edit")}
-        </Button>
-      )}
+      <Button size="xs" variant="subtle" color="gray" onClick={onEdit}>
+        {t("edit")}
+      </Button>
       <Button
         size="xs"
         variant="subtle"
@@ -261,14 +254,24 @@ function RuleForm({
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex flex-col gap-3"
       aria-label={rule ? t("editRule") : t("newRule")}
       onSubmit={(e) => {
         e.preventDefault();
-        save.mutate({ ...body(), id: rule?.id }, { onSuccess: onDone, onError: notify.error });
+        save.mutate(
+          { ...body(), id: rule?.id },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
       }}
     >
       <TextInput
+        data-autofocus
         label={t("fields.name")}
         placeholder={t("fields.namePlaceholder")}
         value={form.name}
@@ -364,24 +367,19 @@ function RuleForm({
         </div>
       )}
 
-      <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="subtle" color="gray" size="xs" onClick={onDone}>
-          {t("cancel")}
-        </Button>
+      <FormActions onCancel={onDone}>
         <Button
           variant="light"
-          color="accent"
-          size="xs"
           loading={preview.isPending}
           disabled={!form.target_folder_id}
           onClick={() => preview.mutate(body())}
         >
           {t("check")}
         </Button>
-        <Button type="submit" color="accent" size="xs" loading={save.isPending}>
+        <Button type="submit" loading={save.isPending}>
           {t("save")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

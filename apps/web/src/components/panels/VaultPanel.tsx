@@ -160,7 +160,7 @@ export default function VaultPanel() {
               />
             )}
             {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
-            {mode.view === "sources" && <Sources />}
+            {mode.view === "sources" && <Sources onImported={() => setMode({ view: "none" })} />}
             {mode.view === "purchases" && <Purchases />}
             {mode.view === "edit" && (
               <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />

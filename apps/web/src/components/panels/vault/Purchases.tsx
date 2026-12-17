@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Badge, Button, TextInput, Tooltip } from "@mantine/core";
-import { IconTrash } from "@tabler/icons-react";
+import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -13,6 +13,7 @@ import {
   type PurchaseRule,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 
 /**
@@ -24,13 +25,23 @@ export function Purchases() {
   const rules = usePurchaseRules();
   const attempts = usePurchases();
   const list = rules.data ?? [];
+  const [adding, setAdding] = useState(false);
   const tried = attempts.data ?? [];
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3" aria-labelledby="vault-purchase-rules">
-        <h3 id="vault-purchase-rules" className="m-0 text-base font-semibold text-ink">
-          {t("rulesTitle")}
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="vault-purchase-rules" className="m-0 text-base font-semibold text-ink">
+            {t("rulesTitle")}
+          </h3>
+          <Button
+            size="xs"
+            leftSection={<IconPlus size={14} aria-hidden="true" />}
+            onClick={() => setAdding(true)}
+          >
+            {t("newRule")}
+          </Button>
+        </div>
         <p className="m-0 text-sm text-muted">{t("rulesHelp")}</p>
         <p className="m-0 text-xs text-muted">{t("virtualCard")}</p>
         {rules.isSuccess && list.length === 0 && <p className="m-0 text-sm text-muted">{t("noRules")}</p>}
@@ -43,7 +54,9 @@ export function Purchases() {
             ))}
           </ul>
         )}
-        <RuleForm />
+        <FormModal opened={adding} onClose={() => setAdding(false)} title={t("newRule")}>
+          <RuleForm onDone={() => setAdding(false)} />
+        </FormModal>
       </section>
       <section className="flex flex-col gap-3" aria-labelledby="vault-purchases">
         <h3 id="vault-purchases" className="m-0 text-base font-semibold text-ink">
@@ -115,7 +128,7 @@ function RuleRow({ rule }: { rule: PurchaseRule }) {
   );
 }
 
-function RuleForm() {
+function RuleForm({ onDone }: { onDone: () => void }) {
   const t = useTranslations("vault.purchases");
   const tc = useTranslations();
   const notify = useNotify();
@@ -140,7 +153,10 @@ function RuleForm() {
         expires_at: form.expires ? new Date(`${form.expires}T23:59:59`).toISOString() : null,
       },
       {
-        onSuccess: () => setForm(empty),
+        onSuccess: () => {
+          notify.saved();
+          onDone();
+        },
         onError: (err) => {
           const f = fieldErrors(err, tc);
           setErrors(f);
@@ -150,16 +166,11 @@ function RuleForm() {
     );
   };
   return (
-    <form
-      onSubmit={submit}
-      className="flex flex-col gap-3 rounded-xl border border-line p-3"
-      aria-label={t("newRule")}
-    >
-      <h4 className="m-0 text-sm font-semibold text-ink">{t("newRule")}</h4>
+    <form onSubmit={submit} className="flex flex-col gap-3" aria-label={t("newRule")}>
       <div className="grid gap-3 sm:grid-cols-2">
         <TextInput
-          size="xs"
           required
+          data-autofocus
           label={t("merchant")}
           description={t("merchantHelp")}
           placeholder="shop.example"
@@ -168,7 +179,6 @@ function RuleForm() {
           error={errors.merchant}
         />
         <TextInput
-          size="xs"
           label={t("productLabel")}
           description={t("productHelp")}
           value={form.product}
@@ -177,7 +187,6 @@ function RuleForm() {
         />
         <div className="grid grid-cols-[1fr_88px] gap-3">
           <TextInput
-            size="xs"
             required
             inputMode="decimal"
             label={t("maxAmount")}
@@ -186,7 +195,6 @@ function RuleForm() {
             error={errors.max_amount}
           />
           <TextInput
-            size="xs"
             required
             label={t("currency")}
             maxLength={3}
@@ -196,7 +204,6 @@ function RuleForm() {
           />
         </div>
         <TextInput
-          size="xs"
           inputMode="decimal"
           label={t("monthlyCap")}
           description={t("monthlyCapHelp")}
@@ -205,7 +212,6 @@ function RuleForm() {
           error={errors.monthly_cap}
         />
         <TextInput
-          size="xs"
           type="date"
           label={t("expires")}
           value={form.expires}
@@ -213,11 +219,11 @@ function RuleForm() {
           error={errors.expires_at}
         />
       </div>
-      <div className="flex justify-end">
-        <Button size="xs" type="submit" loading={create.isPending}>
+      <FormActions onCancel={onDone}>
+        <Button type="submit" loading={create.isPending}>
           {t("add")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

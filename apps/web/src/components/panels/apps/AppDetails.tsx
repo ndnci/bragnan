@@ -17,6 +17,8 @@ import {
   type AppInstall,
   type AppVersion,
 } from "@/lib/api";
+import { SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { AppIcon } from "../AppsPanel";
 import { Card, useNotify } from "../ui";
 import { AppFrame } from "./AppFrame";
@@ -375,27 +377,76 @@ function Installed({
   );
 }
 
+/** One secret of an app: whether it has a value (never shown), a form to set it, and its removal. */
 function SecretField({ appId, secret }: { appId: string; secret: AppInstall["secrets"][number] }) {
   const t = useTranslations("apps.secrets");
-  const tc = useTranslations("common");
   const locale = useLocale();
   const notify = useNotify();
-  const save = useSetAppSecret();
   const clear = useClearAppSecret();
-  const [value, setValue] = useState("");
+  const [editing, setEditing] = useState(false);
   const label = localized(secret.label, locale);
+  const action = secret.set ? t("replace") : t("enter");
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <div className="min-w-0 flex-1">
+        <span className="block text-sm font-medium">{label}</span>
+        <span className="block text-xs text-muted">{secret.set ? t("isSet") : t("notSet")}</span>
+      </div>
+      <Button
+        size="compact-sm"
+        variant={secret.set ? "default" : "filled"}
+        aria-label={`${action} · ${label}`}
+        onClick={() => setEditing(true)}
+      >
+        {action}
+      </Button>
+      {secret.set && (
+        <Button
+          variant="default"
+          size="compact-sm"
+          aria-label={`${t("clear")} · ${label}`}
+          loading={clear.isPending}
+          onClick={() => clear.mutate({ app_id: appId, name: secret.name }, { onError: notify.error })}
+        >
+          {t("clear")}
+        </Button>
+      )}
+      <FormModal opened={editing} onClose={() => setEditing(false)} title={label} size="md">
+        <SecretForm appId={appId} name={secret.name} label={label} onDone={() => setEditing(false)} />
+      </FormModal>
+    </div>
+  );
+}
+
+function SecretForm({
+  appId,
+  name,
+  label,
+  onDone,
+}: {
+  appId: string;
+  name: string;
+  label: string;
+  onDone: () => void;
+}) {
+  const t = useTranslations("apps.secrets");
+  const tc = useTranslations("common");
+  const notify = useNotify();
+  const save = useSetAppSecret();
+  const [value, setValue] = useState("");
   return (
     <form
-      className="flex flex-wrap items-end gap-2"
+      className="flex flex-col gap-3"
+      aria-label={label}
       onSubmit={(e) => {
         e.preventDefault();
         if (!value) return;
         save.mutate(
-          { app_id: appId, name: secret.name, value },
+          { app_id: appId, name, value },
           {
             onSuccess: () => {
-              setValue("");
               notify.saved(t("saved", { label }));
+              onDone();
             },
             onError: notify.error,
           },
@@ -403,26 +454,17 @@ function SecretField({ appId, secret }: { appId: string; secret: AppInstall["sec
       }}
     >
       <PasswordInput
-        className="min-w-[220px] flex-1"
+        data-autofocus
         label={label}
-        description={secret.set ? t("isSet") : t("notSet")}
         value={value}
         autoComplete="off"
         onChange={(e) => setValue(e.currentTarget.value)}
       />
-      <Button type="submit" size="sm" disabled={!value} loading={save.isPending}>
-        {tc("save")}
-      </Button>
-      {secret.set && (
-        <Button
-          variant="default"
-          size="sm"
-          loading={clear.isPending}
-          onClick={() => clear.mutate({ app_id: appId, name: secret.name }, { onError: notify.error })}
-        >
-          {t("clear")}
-        </Button>
-      )}
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!value} loading={save.isPending}>
+          {tc("save")}
+        </SubmitButton>
+      </FormActions>
     </form>
   );
 }

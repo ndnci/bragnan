@@ -1,10 +1,17 @@
 "use client";
 
 import { Alert, Badge, Button, Checkbox, PasswordInput, TextInput } from "@mantine/core";
-import { IconAlertTriangle, IconPlugConnected, IconRefresh, IconTrash } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconFileImport,
+  IconFileTypeCsv,
+  IconPlugConnected,
+  IconRefresh,
+  IconTrash,
+} from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   useConnectVaultSource,
   useDisconnectVaultSource,
@@ -16,7 +23,10 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
-import { useNotify } from "../ui";
+import { SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
+import { Card, Empty, useNotify } from "../ui";
+import { ImportFile, ImportLive } from "./Transfer";
 
 /** Codes a source's last sync, or a connection attempt, can fail with (shared with live import). */
 const SOURCE_ERRORS = new Set([
@@ -29,28 +39,119 @@ const SOURCE_ERRORS = new Set([
   "invalid",
 ]);
 
+/** The password managers Bragnan knows, with the export files each one makes (V-004). */
+const MANAGERS = [
+  { id: "onepassword", name: "1Password", mark: "1", files: ".1pux,.csv" },
+  { id: "bitwarden", name: "Bitwarden", mark: "B", files: ".json,.csv" },
+  { id: "protonpass", name: "Proton Pass", mark: "P", files: ".zip,.json,.csv" },
+  { id: "lastpass", name: "LastPass", mark: "L", files: ".csv" },
+  { id: "csv", name: null, mark: <IconFileTypeCsv size={18} />, files: ".csv" },
+] as const;
+type Manager = (typeof MANAGERS)[number];
+
 /**
- * Connected password managers (ADR-0048): Bragnan lists their items and reads a value only when
- * it is used. Nothing from them is stored but names and addresses.
+ * Password managers: the connected ones (ADR-0048), then every one Bragnan can connect to or import
+ * from. Of a connected one, Bragnan lists the items and reads a value only when it is used: nothing
+ * is stored but names and addresses.
  */
-export function Sources() {
+export function Sources({ onImported }: { onImported: () => void }) {
   const t = useTranslations("vault.sources");
   const sources = useVaultSources();
   const list = sources.data ?? [];
+  const [open, setOpen] = useState<{ how: "connect" | "serve" | "file"; manager: Manager } | null>(null);
+  const close = () => setOpen(null);
+  const nameOf = (m: Manager) => m.name ?? t("managers.other");
+  const importTitle = (m: Manager) =>
+    m.name ? t("managers.importFrom", { name: m.name }) : t("managers.importCsv");
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3" aria-labelledby="vault-sources">
-        <h3 id="vault-sources" className="m-0 text-base font-semibold text-ink">
-          {t("title")}
-        </h3>
-        <p className="m-0 text-sm text-muted">{t("help")}</p>
-        {sources.isSuccess && list.length === 0 && <p className="m-0 text-sm text-muted">{t("empty")}</p>}
+    <div className="flex flex-col gap-4">
+      <Card id="vault-sources" title={t("title")} intro={t("help")}>
+        {sources.isSuccess && list.length === 0 && <Empty>{t("empty")}</Empty>}
         {list.map((s) => (
           <SourceRow key={s.id} source={s} />
         ))}
-      </section>
-      <ConnectForm />
+      </Card>
+      <Card id="vault-managers" title={t("managers.title")} intro={t("managers.intro")}>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-labelledby="vault-managers">
+          {MANAGERS.map((m) => (
+            <li
+              key={m.id}
+              className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-3"
+            >
+              <Mark>{m.mark}</Mark>
+              <div className="min-w-[180px] flex-1">
+                <span className="block text-sm font-medium text-ink">{nameOf(m)}</span>
+                <span className="block text-xs text-muted">{t(`managers.can.${m.id}`)}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {m.id === "onepassword" && (
+                  <Button
+                    size="xs"
+                    aria-label={t("connectTitle")}
+                    leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+                    onClick={() => setOpen({ how: "connect", manager: m })}
+                  >
+                    {t("connect")}
+                  </Button>
+                )}
+                {m.id === "bitwarden" && (
+                  <Button
+                    size="xs"
+                    variant="default"
+                    leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+                    onClick={() => setOpen({ how: "serve", manager: m })}
+                  >
+                    {t("managers.readServe")}
+                  </Button>
+                )}
+                <Button
+                  size="xs"
+                  variant="default"
+                  aria-label={importTitle(m)}
+                  leftSection={<IconFileImport size={14} aria-hidden="true" />}
+                  onClick={() => setOpen({ how: "file", manager: m })}
+                >
+                  {t("managers.importFile")}
+                </Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Card>
+      {open?.how === "connect" && (
+        <FormModal opened onClose={close} title={t("connectTitle")}>
+          <ConnectForm onDone={close} />
+        </FormModal>
+      )}
+      {open?.how === "serve" && (
+        <FormModal opened onClose={close} title={t("managers.readServe")}>
+          <ImportLive only="bitwarden_serve" onDone={onImported} onCancel={close} />
+        </FormModal>
+      )}
+      {open?.how === "file" && (
+        <FormModal opened onClose={close} title={importTitle(open.manager)}>
+          <ImportFile
+            help={t(`managers.steps.${open.manager.id}`)}
+            accept={open.manager.files}
+            anyCsv={open.manager.id === "csv"}
+            onDone={onImported}
+            onCancel={close}
+          />
+        </FormModal>
+      )}
     </div>
+  );
+}
+
+/** A neutral drawing in place of a manager's logo: its initial, never a remote picture. */
+function Mark({ children }: { children: ReactNode }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-bg text-sm font-semibold text-accent"
+    >
+      {children}
+    </span>
   );
 }
 
@@ -112,7 +213,7 @@ function SourceRow({ source }: { source: VaultSource }) {
   );
 }
 
-function ConnectForm() {
+function ConnectForm({ onDone }: { onDone: () => void }) {
   const t = useTranslations("vault.sources");
   const tl = useTranslations("vault.transfer.live");
   const tc = useTranslations();
@@ -136,8 +237,7 @@ function ConnectForm() {
     return errorMessage(e, tc);
   }
 
-  function lookUp(e: React.FormEvent) {
-    e.preventDefault();
+  function lookUp() {
     setError(null);
     setVaults(null);
     setPicked(new Set());
@@ -159,10 +259,7 @@ function ConnectForm() {
       {
         onSuccess: () => {
           notify.saved(t("connected"));
-          setToken("");
-          setUrl("");
-          setVaults(null);
-          setPicked(new Set());
+          onDone();
         },
         onError: (err) => setError(explain(err)),
       },
@@ -171,92 +268,82 @@ function ConnectForm() {
 
   const origins = allowed.data?.private_origins ?? [];
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="vault-sources-connect">
-      <h3 id="vault-sources-connect" className="m-0 text-base font-semibold text-ink">
-        {t("connectTitle")}
-      </h3>
-      <p className="m-0 text-xs text-muted">{t("advice")}</p>
-      <form className="flex flex-col gap-3" onSubmit={lookUp}>
-        <TextInput
-          size="xs"
-          label={t("name")}
-          required
-          maxLength={80}
-          value={name}
-          onChange={(e) => setName(e.currentTarget.value)}
-        />
-        <TextInput
-          size="xs"
-          label={tl("url")}
-          placeholder="https://connect.example.org"
-          required
-          value={url}
-          onChange={(e) => {
-            setUrl(e.currentTarget.value);
-            setVaults(null);
-          }}
-          error={error}
-        />
-        <PasswordInput
-          size="xs"
-          label={tl("token")}
-          autoComplete="off"
-          required
-          value={token}
-          onChange={(e) => {
-            setToken(e.currentTarget.value);
-            setVaults(null);
-          }}
-        />
-        <p className="m-0 text-xs text-muted">
-          {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
-        </p>
-        <Button
-          size="xs"
-          type="submit"
-          variant={vaults ? "default" : "filled"}
-          className="self-start"
-          loading={find.isPending}
-          disabled={!url.trim() || !token}
-          leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
-        >
-          {t("findVaults")}
-        </Button>
-      </form>
-      {vaults && (
-        <div className="flex flex-col gap-2">
-          {vaults.length === 0 ? (
-            <p className="m-0 text-sm text-muted">{t("noVaults")}</p>
-          ) : (
-            <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-              <legend className="mb-1 text-sm text-ink">{t("pickVaults")}</legend>
-              {vaults.map((v) => (
-                <Checkbox
-                  key={v.id}
-                  size="xs"
-                  label={v.name}
-                  checked={picked.has(v.id)}
-                  onChange={(e) => {
-                    const next = new Set(picked);
-                    if (e.currentTarget.checked) next.add(v.id);
-                    else next.delete(v.id);
-                    setPicked(next);
-                  }}
-                />
-              ))}
-            </fieldset>
-          )}
-          <Button
-            size="xs"
-            className="self-start"
-            onClick={submit}
-            loading={connect.isPending}
-            disabled={picked.size === 0 || !name.trim()}
-          >
-            {t("connect")}
-          </Button>
-        </div>
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (vaults?.length) submit();
+        else lookUp();
+      }}
+    >
+      <p className="m-0 text-sm text-muted">{t("advice")}</p>
+      <TextInput
+        label={t("name")}
+        required
+        maxLength={80}
+        value={name}
+        onChange={(e) => setName(e.currentTarget.value)}
+      />
+      <TextInput
+        data-autofocus
+        label={tl("url")}
+        placeholder="https://connect.example.org"
+        required
+        value={url}
+        onChange={(e) => {
+          setUrl(e.currentTarget.value);
+          setVaults(null);
+        }}
+        error={error}
+      />
+      <PasswordInput
+        label={tl("token")}
+        autoComplete="off"
+        required
+        value={token}
+        onChange={(e) => {
+          setToken(e.currentTarget.value);
+          setVaults(null);
+        }}
+      />
+      <p className="m-0 text-xs text-muted">
+        {origins.length > 0 ? tl("allowed", { origins: origins.join(", ") }) : tl("publicOnly")}
+      </p>
+      {vaults?.length === 0 && <p className="m-0 text-sm text-muted">{t("noVaults")}</p>}
+      {vaults && vaults.length > 0 && (
+        <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+          <legend className="mb-1 text-sm text-ink">{t("pickVaults")}</legend>
+          {vaults.map((v) => (
+            <Checkbox
+              key={v.id}
+              size="xs"
+              label={v.name}
+              checked={picked.has(v.id)}
+              onChange={(e) => {
+                const next = new Set(picked);
+                if (e.currentTarget.checked) next.add(v.id);
+                else next.delete(v.id);
+                setPicked(next);
+              }}
+            />
+          ))}
+        </fieldset>
       )}
-    </section>
+      <FormActions onCancel={onDone}>
+        {vaults?.length ? (
+          <SubmitButton loading={connect.isPending} disabled={picked.size === 0 || !name.trim()}>
+            {t("connect")}
+          </SubmitButton>
+        ) : (
+          <SubmitButton
+            loading={find.isPending}
+            disabled={!url.trim() || !token}
+            leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+          >
+            {t("findVaults")}
+          </SubmitButton>
+        )}
+      </FormActions>
+    </form>
   );
 }

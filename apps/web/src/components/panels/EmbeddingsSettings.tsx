@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useEmbeddingSettings, useMe, useProviders, useSetEmbeddingSettings } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { SubmitButton } from "../Explain";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Draft = { mode: string; provider_id: string | null; model: string; allow_remote: boolean };
@@ -148,9 +149,9 @@ export function EmbeddingsSettings() {
           </div>
         )}
         <div>
-          <Button type="submit" size="compact-sm" disabled={!draft} loading={save.isPending}>
+          <SubmitButton size="compact-sm" disabled={!draft} loading={save.isPending}>
             {t("save")}
-          </Button>
+          </SubmitButton>
         </div>
       </form>
     </Card>
