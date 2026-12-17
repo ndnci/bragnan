@@ -8,6 +8,7 @@ import { type KeyboardEvent, type MouseEvent, type WheelEvent, useEffect, useRef
 import { sendBrowserInput, useBrowserControl, useRunBrowser } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { keyFor } from "@/lib/liveBrowser";
+import { useUi } from "@/lib/store";
 
 interface Frame {
   src: string;

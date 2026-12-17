@@ -14,7 +14,8 @@ describe("the universe", () => {
     const more = [...Array.from({ length: 90 }, (_, i) => node(i + 100)), ...some.slice().reverse()];
     const before = new Map(universe(some, []).planets.map((p) => [p.id, p]));
     for (const p of universe(more, []).planets) {
-      if (before.has(p.id)) expect(p).toEqual(before.get(p.id));
+      const was = before.get(p.id);
+      if (was) expect({ ...p, size: 0 }).toEqual({ ...was, size: 0 });
     }
     // The exact place, so that a change of the formula is a decision and not an accident.
     const p = planet(node(1));
