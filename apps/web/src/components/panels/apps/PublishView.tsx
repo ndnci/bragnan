@@ -1,9 +1,10 @@
 "use client";
 
-import { Alert, Badge, Button, CopyButton, FileButton, Modal, Textarea, TextInput } from "@mantine/core";
+import { Alert, Button, CopyButton, FileButton, Modal, Textarea, TextInput } from "@mantine/core";
 import { IconArrowLeft, IconCheck, IconCopy, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   submissionFileUrl,
   useRegistryInfo,
@@ -16,6 +17,8 @@ import {
   type RegistrySubmission,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { InfoBadge, SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { describePermission, localized } from "./text";
 
@@ -103,13 +106,56 @@ function RegistryCard() {
 
 function SubmitCard() {
   const t = useTranslations("registry.submit");
+  const [open, setOpen] = useState(false);
+  return (
+    <Card
+      id="registry-submit"
+      title={t("title")}
+      intro={t("intro")}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconUpload size={14} aria-hidden="true" />}
+          onClick={() => setOpen(true)}
+        >
+          {t("title")}
+        </Button>
+      }
+    >
+      <FormModal opened={open} onClose={() => setOpen(false)} title={t("title")}>
+        <SubmitForm onDone={() => setOpen(false)} />
+      </FormModal>
+    </Card>
+  );
+}
+
+function SubmitForm({ onDone }: { onDone: () => void }) {
+  const t = useTranslations("registry.submit");
   const notify = useNotify();
   const submit = useSubmitApp();
   const setFocus = useUi((s) => s.setFocusSubmission);
   const [file, setFile] = useState<File | null>(null);
   const [notes, setNotes] = useState("");
   return (
-    <Card id="registry-submit" title={t("title")} intro={t("intro")}>
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("title")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!file) return;
+        submit.mutate(
+          { file, notes },
+          {
+            onSuccess: (s) => {
+              notify.saved(s.status === "pending" ? t("sent") : t("checksFailed"));
+              onDone();
+              setFocus(s.id);
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <FileButton accept=".bragnan,application/zip,application/octet-stream" onChange={setFile}>
           {(props) => (
@@ -134,31 +180,12 @@ function SubmitCard() {
         minRows={2}
         onChange={(e) => setNotes(e.currentTarget.value)}
       />
-      <div>
-        <Button
-          size="compact-sm"
-          disabled={!file}
-          loading={submit.isPending}
-          onClick={() =>
-            file &&
-            submit.mutate(
-              { file, notes },
-              {
-                onSuccess: (s) => {
-                  notify.saved(s.status === "pending" ? t("sent") : t("checksFailed"));
-                  setFile(null);
-                  setNotes("");
-                  setFocus(s.id);
-                },
-                onError: notify.error,
-              },
-            )
-          }
-        >
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!file} reason={t("needs")} loading={submit.isPending}>
           {t("send")}
-        </Button>
-      </div>
-    </Card>
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 
@@ -219,9 +246,14 @@ function SubmissionList({
                 {format.dateTime(new Date(s.created_at), { dateStyle: "medium", timeStyle: "short" })}
               </span>
             </span>
-            <Badge size="xs" variant="light" color={STATUS_COLOR[s.status] ?? "gray"}>
+            <InfoBadge
+              info={t(`statusInfo.${s.status}`)}
+              size="xs"
+              variant="light"
+              color={STATUS_COLOR[s.status] ?? "gray"}
+            >
               {t(`status.${s.status}`)}
-            </Badge>
+            </InfoBadge>
           </button>
         </li>
       ))}
@@ -280,9 +312,13 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
         title={`${name} ${s.version}`}
         intro={localized(s.description, locale)}
         actions={
-          <Badge variant="light" color={STATUS_COLOR[s.status] ?? "gray"}>
+          <InfoBadge
+            info={t(`statusInfo.${s.status}`)}
+            variant="light"
+            color={STATUS_COLOR[s.status] ?? "gray"}
+          >
             {t(`status.${s.status}`)}
-          </Badge>
+          </InfoBadge>
         }
       >
         <p className="m-0 text-sm text-muted">
@@ -313,20 +349,22 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
         <div className="flex flex-wrap gap-2">
           {reviewer && s.status === "pending" && (
             <>
-              <Button
-                size="compact-sm"
-                color="green"
-                disabled={failed}
-                loading={review.isPending}
-                onClick={() =>
-                  review.mutate(
-                    { id, approve: true },
-                    { onSuccess: () => notify.saved(t("publishedToast", { name })), onError: notify.error },
-                  )
-                }
-              >
-                {t("approve")}
-              </Button>
+              <DisabledReason reason={failed ? t("checksFailed") : null}>
+                <Button
+                  size="compact-sm"
+                  color="green"
+                  disabled={failed}
+                  loading={review.isPending}
+                  onClick={() =>
+                    review.mutate(
+                      { id, approve: true },
+                      { onSuccess: () => notify.saved(t("publishedToast", { name })), onError: notify.error },
+                    )
+                  }
+                >
+                  {t("approve")}
+                </Button>
+              </DisabledReason>
               <Button size="compact-sm" variant="light" color="red" onClick={() => setAsk("reject")}>
                 {t("reject")}
               </Button>
@@ -357,14 +395,15 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
               key={c.code}
               className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <Badge
+              <InfoBadge
+                info={t(`checksInfo.${c.status}`)}
                 size="xs"
                 variant="light"
                 className="mt-0.5 shrink-0"
                 color={c.status === "pass" ? "green" : c.status === "warn" ? "yellow" : "red"}
               >
                 {t(`checks.${c.status}`)}
-              </Badge>
+              </InfoBadge>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm">{t(`checks.codes.${c.code}`)}</span>
                 <span className="block text-xs text-muted">{c.detail}</span>
@@ -389,9 +428,9 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
               <li key={p}>
                 {describePermission(p, ta, locale)}{" "}
                 {new_permissions.includes(p) && previous_version && (
-                  <Badge size="xs" variant="light" color="yellow">
+                  <InfoBadge info={t("newInfo")} size="xs" variant="light" color="yellow">
                     {t("newBadge")}
-                  </Badge>
+                  </InfoBadge>
                 )}
               </li>
             ))}
@@ -488,14 +527,13 @@ function SubmissionDetails({ id, reviewer, onBack }: { id: string; reviewer: boo
             <Button variant="default" onClick={() => setAsk(null)}>
               {tc("cancel")}
             </Button>
-            <Button
-              type="submit"
+            <SubmitButton
               color="red"
               disabled={!reason.trim()}
               loading={review.isPending || unpublish.isPending}
             >
               {ask === "reject" ? t("reject") : t("unpublish")}
-            </Button>
+            </SubmitButton>
           </div>
         </form>
       </Modal>

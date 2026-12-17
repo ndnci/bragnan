@@ -1,6 +1,6 @@
 import { ApiError } from "@bragnan/sdk";
 
-type Translator = (key: string) => string;
+type Translator = ((key: string) => string) & { has?: (key: string) => boolean };
 
 const known = new Set([
   "network",
@@ -23,5 +23,8 @@ export function errorMessage(err: unknown, t: Translator): string {
 /** Maps field-level validation errors to translated messages keyed by field name. */
 export function fieldErrors(err: unknown, t: Translator): Record<string, string> {
   if (!(err instanceof ApiError)) return {};
-  return Object.fromEntries(err.fields.map((f) => [f.field, t(`errors.fields.${f.code}`)]));
+  // A newer server may send a code this page does not know yet.
+  const message = (code: string) =>
+    t(`errors.fields.${t.has?.(`errors.fields.${code}`) === false ? "invalid" : code}`);
+  return Object.fromEntries(err.fields.map((f) => [f.field, message(f.code)]));
 }

@@ -1,3 +1,9 @@
+/*
+ * Mantine's styles come before Tailwind's utilities: a class written on a Mantine component wins
+ * over the component's own style. Without this line the order is the order of the imports, and
+ * `sm:hidden` or `px-3` on a Mantine button does nothing.
+ */
+@layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
 @import "@mantine/core/styles.css" layer(mantine);
 @import "@mantine/notifications/styles.css" layer(mantine);
@@ -24,6 +30,9 @@
   --danger: #f2a0a7;
   --shadow: 0 24px 80px #0006;
   --orb-glow: #7560e020;
+  /* Mantine's dark yellow is a solid brown: a tint of our own warning ink reads better. */
+  --mantine-color-yellow-light: color-mix(in srgb, var(--warn) 13%, transparent);
+  --mantine-color-yellow-light-color: var(--warn);
 }
 [data-mantine-color-scheme="light"] {
   --bg: #f4f3f9;
@@ -41,6 +50,15 @@
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
+  /* Outlined badges: Mantine's own shades are too pale for small words on white. */
+  --mantine-color-gray-outline: var(--muted);
+  --mantine-color-teal-outline: var(--ok);
+  --mantine-color-yellow-outline: var(--warn);
+  --mantine-color-blue-outline: var(--mantine-color-blue-9);
+}
+/* Our own palette gets its variables from Mantine's provider, whose selector is stronger. */
+:root:root[data-mantine-color-scheme="light"] {
+  --mantine-color-accent-outline: var(--mantine-color-accent-7);
 }
 
 /* Mantine's neutral surfaces follow our tokens (default buttons, inputs, popovers, notifications). */
@@ -93,6 +111,44 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/*
+ * Text fields draw nothing around themselves when focused: the caret and a slightly different
+ * surface show where you type. Everything else keeps the outline, for people who use the keyboard.
+ */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea):focus-visible {
+  outline: none;
+}
+[data-variant="default"] > .mantine-Input-input:focus {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+[data-variant="default"][data-error] > .mantine-Input-input:focus {
+  border-color: var(--mantine-color-error);
+}
+
+/* Scrollbars: a thin rounded thumb on no track, in our colours. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 35%, transparent) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -102,7 +158,53 @@ body {
   }
 }
 
-/* Toasts sit under the header so they never cover the composer. */
-.mantine-Notifications-root[data-position="top-right"] {
-  top: 88px;
+/*
+ * Toasts come up from the bottom right, above every modal (providers.tsx). On narrow screens the composer takes the
+ * whole width, so they stay above it (Composer.tsx publishes its height).
+ */
+@media (max-width: 1100px) {
+  .mantine-Notifications-root[data-position="bottom-right"] {
+    bottom: calc(var(--composer-height, 0px) + 16px);
+  }
+}
+
+/*
+ * A panel keeps one size whatever its tab shows: the header stays, the content scrolls, and the
+ * room for the scrollbar is always there. Nothing moves when the content gets longer.
+ */
+.panel-modal .mantine-Modal-content {
+  display: flex;
+  flex-direction: column;
+  height: min(780px, calc(100dvh - 6dvh));
+  max-height: none;
+  overflow: hidden;
+}
+.panel-modal .mantine-Modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* The demo's note (components/demo/DemoBanner.tsx): bottom left, above the composer when narrow. */
+.demo-note {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+}
+@media (max-width: 1320px) {
+  .demo-note {
+    bottom: calc(var(--composer-height, 0px) + 16px);
+  }
+}
+
+/* A disabled control swallows the pointer: its wrapper (components/Explain.tsx) takes it instead. */
+[data-disabled-reason] {
+  cursor: not-allowed;
+}
+[data-disabled-reason] > * {
+  pointer-events: none;
 }

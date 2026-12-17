@@ -16,6 +16,7 @@ import { errorMessage } from "@/lib/errors";
 import { MicrophoneError, record, type Recording } from "@/lib/recorder";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
+import { DisabledReason } from "./Explain";
 import { RecentRequests } from "./RecentRequests";
 
 /** Minimal typing for the Web Speech API (not in lib.dom for all engines). */
@@ -269,8 +270,29 @@ export function Composer({
     submitText(text);
   };
 
+  const empty = !text.trim() && files.length === 0;
+
+  // Toasts and the demo's note stay above the composer on narrow screens (globals.css).
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      root.style.setProperty("--composer-height", `${el.offsetHeight}px`),
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--composer-height");
+    };
+  }, []);
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-bg to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3">
+    <div
+      ref={bar}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-bg to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3"
+    >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">
           <div className="rounded-2xl border border-dashed border-accent px-8 py-6 text-accent">
@@ -413,13 +435,17 @@ export function Composer({
               </ActionIcon>
             </>
           ) : (
-            <Tooltip label={canSend ? t("send") : t("unavailable")} multiline w={260} disabled={canSend}>
-              <span>
-                <ActionIcon type="submit" size={38} radius={13} aria-label={t("send")} disabled={!canSend}>
-                  <IconArrowUp size={20} stroke={1.8} />
-                </ActionIcon>
-              </span>
-            </Tooltip>
+            <DisabledReason reason={!canSend ? t("unavailable") : empty ? t("empty") : null}>
+              <ActionIcon
+                type="submit"
+                size={38}
+                radius={13}
+                aria-label={t("send")}
+                disabled={!canSend || empty}
+              >
+                <IconArrowUp size={20} stroke={1.8} />
+              </ActionIcon>
+            </DisabledReason>
           )}
         </div>
         {!canSend && <p className="px-2 pt-1 text-[11px] text-muted">{t("unavailable")}</p>}

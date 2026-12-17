@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Badge,
   Button,
   Modal,
   NumberInput,
@@ -13,7 +12,7 @@ import {
 } from "@mantine/core";
 import { IconBrandGoogle, IconBrandWindows, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   goToSignIn,
@@ -29,6 +28,8 @@ import {
   type MailAccountInput,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Security = "tls" | "starttls" | "none";
@@ -120,7 +121,7 @@ export function MailSettings() {
 
 function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () => void }) {
   const t = useTranslations("mail");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const test = useTestMailAccount();
   const remove = useDeleteMailAccount();
@@ -138,7 +139,7 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
         <b className="block truncate text-[13px] font-medium">{a.label}</b>
         <small className="block truncate text-[11px] text-muted">
           {a.address}
-          {a.checked_at && ` · ${t("checked", { date: format.relativeTime(new Date(a.checked_at)) })}`}
+          {a.checked_at && ` · ${t("checked", { date: ago(a.checked_at) })}`}
         </small>
         {!ok && (
           <small className="block text-[11px] text-red-600">
@@ -150,11 +151,23 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
           </small>
         )}
       </div>
-      <Badge variant="light" color={ok ? "accent" : a.status === "unknown" ? "gray" : "red"}>
+      <InfoBadge
+        info={t(`statusInfo.${ok ? "ok" : a.status === "unknown" ? "unchecked" : "error"}`)}
+        variant="light"
+        color={ok ? "accent" : a.status === "unknown" ? "gray" : "red"}
+      >
         {ok ? t("status.ok") : a.status === "unknown" ? t("status.unchecked") : t("status.error")}
-      </Badge>
-      {provider && <Badge variant="outline">{t(`oauth.via.${provider}`)}</Badge>}
-      {a.commands_enabled && <Badge variant="outline">{t("commands.on")}</Badge>}
+      </InfoBadge>
+      {provider && (
+        <InfoBadge info={t("oauth.viaInfo")} variant="outline">
+          {t(`oauth.via.${provider}`)}
+        </InfoBadge>
+      )}
+      {a.commands_enabled && (
+        <InfoBadge info={t("commands.onInfo")} variant="outline">
+          {t("commands.on")}
+        </InfoBadge>
+      )}
       <div className="flex gap-2">
         {provider && providers.data?.[provider] && (needsSignIn || a.status !== "ok") && (
           <Button
@@ -437,7 +450,7 @@ function AddAccount({ opened, onClose }: { opened: boolean; onClose: () => void 
 function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: () => void }) {
   const t = useTranslations("mail");
   const tc = useTranslations("common");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const update = useUpdateMailAccount();
   const notify = useNotify();
   const commands = useMailCommands(a.id);
@@ -544,14 +557,19 @@ function EditAccount({ account: a, onClose }: { account: MailAccount; onClose: (
             <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("commands.recent")}>
               {commands.data.map((c) => (
                 <li key={c.id} className="flex items-center gap-2 text-xs">
-                  <Badge size="xs" variant="light" color={c.status === "accepted" ? "accent" : "red"}>
+                  <InfoBadge
+                    info={t(`commands.${c.status === "accepted" ? "acceptedInfo" : "refusedInfo"}`)}
+                    size="xs"
+                    variant="light"
+                    color={c.status === "accepted" ? "accent" : "red"}
+                  >
                     {t(`commands.${c.status === "accepted" ? "accepted" : "refused"}`)}
-                  </Badge>
+                  </InfoBadge>
                   <span className="min-w-0 flex-1 truncate">
                     {c.sender} · {c.subject || "—"}
                     {c.reason && ` · ${t(`commands.reasons.${c.reason}`)}`}
                   </span>
-                  <small className="text-muted">{format.relativeTime(new Date(c.received_at))}</small>
+                  <small className="text-muted">{ago(c.received_at)}</small>
                 </li>
               ))}
             </ul>

@@ -28,6 +28,8 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { SshImport } from "./ImportSsh";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -42,7 +44,7 @@ const STATUS_COLOR: Record<string, string> = {
 /** Settings → Import (ADR-0055): bring what another assistant knows, after a preview. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const imports = useAgentImports();
   const [shown, setShown] = useState<string | null>(null);
   const current = imports.data?.find((i) => i.id === shown) ?? imports.data?.[0];
@@ -64,12 +66,16 @@ export function ImportSettings() {
                 <div className="min-w-0 flex-1">
                   <b className="block text-[13px] font-medium">{t(`platforms.${i.platform}`)}</b>
                   <small className="block truncate text-[11px] text-muted">
-                    {[i.file_name, format.relativeTime(new Date(i.created_at))].filter(Boolean).join(" · ")}
+                    {[i.file_name, ago(i.created_at)].filter(Boolean).join(" · ")}
                   </small>
                 </div>
-                <Badge color={STATUS_COLOR[i.status] ?? "gray"} variant="light">
+                <InfoBadge
+                  info={t(`statusInfo.${i.status}`)}
+                  color={STATUS_COLOR[i.status] ?? "gray"}
+                  variant="light"
+                >
                   {t(`status.${i.status}`)}
-                </Badge>
+                </InfoBadge>
                 {i.id !== current?.id && i.status !== "cancelled" && (
                   <Button size="xs" variant="subtle" onClick={() => setShown(i.id)}>
                     {t("show")}
@@ -508,9 +514,13 @@ function DigestCard({ item }: { item: AgentImport }) {
     <Card id="agent-import-digest" title={t("title")} intro={t("intro")}>
       <div className="flex flex-wrap items-center gap-3">
         <IconBrain size={18} className="text-accent" aria-hidden="true" />
-        <Badge color={DIGEST_COLOR[d.status] ?? "gray"} variant="light">
+        <InfoBadge
+          info={t(`statusInfo.${d.status}`)}
+          color={DIGEST_COLOR[d.status] ?? "gray"}
+          variant="light"
+        >
           {t(`status.${d.status}`)}
-        </Badge>
+        </InfoBadge>
         <div className="flex min-w-40 flex-1 flex-col gap-1">
           <Progress
             value={d.total > 0 ? (finished / d.total) * 100 : 0}
@@ -587,9 +597,14 @@ function DigestCard({ item }: { item: AgentImport }) {
                 {r.learned.map((l) => (
                   <li key={l.id} className="flex flex-wrap items-baseline gap-2 text-[13px]">
                     <span>{l.content}</span>
-                    <Badge size="xs" variant="light" color={l.outcome === "conflict" ? "orange" : "gray"}>
+                    <InfoBadge
+                      info={t(`outcomesInfo.${l.outcome}`)}
+                      size="xs"
+                      variant="light"
+                      color={l.outcome === "conflict" ? "orange" : "gray"}
+                    >
                       {t(`outcomes.${l.outcome}`)}
-                    </Badge>
+                    </InfoBadge>
                   </li>
                 ))}
               </ul>
@@ -635,9 +650,9 @@ function ImportedConversations() {
                 <span className="min-w-0 flex-1 truncate font-medium">
                   {c.title ?? t("conversations.untitled")}
                 </span>
-                <Badge size="sm" variant="light">
+                <InfoBadge info={t("platformInfo")} size="sm" variant="light">
                   {t(`platforms.${c.imported_from}`)}
-                </Badge>
+                </InfoBadge>
               </button>
               {open === c.id && <Messages id={c.id} />}
             </li>

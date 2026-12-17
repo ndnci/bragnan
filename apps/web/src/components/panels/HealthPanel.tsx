@@ -14,6 +14,7 @@ import {
 import { useFormatter, useTranslations } from "next-intl";
 import { useDiagnostics, useHealth, useMe, type HealthCheck } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
 import { PanelSkeleton, useNotify } from "./ui";
 
@@ -154,7 +155,9 @@ export default function HealthPanel() {
                     {t(`status.${c.status}`)} · {t(`category.${c.category}`)}
                   </span>
                 </div>
-                <p className="m-0 text-sm text-muted">{t(`checks.${c.id}.${variant(c)}`, values(c))}</p>
+                <p className="m-0 text-sm text-muted">
+                  {t.rich(`checks.${c.id}.${variant(c)}`, { ...rich, ...values(c) })}
+                </p>
                 {action?.when.includes(c.status) && (
                   <div>
                     <Button size="compact-xs" variant="default" onClick={() => openSettings(action.section)}>

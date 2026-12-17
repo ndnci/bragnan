@@ -19,12 +19,13 @@ export function Card({
   intro?: string;
   /** Right-aligned controls next to the title. */
   actions?: ReactNode;
-  children: ReactNode;
+  /** Left out for a card that is only a title, a line and a button. */
+  children?: ReactNode;
 }) {
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-4" aria-labelledby={id}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="min-w-0 sm:flex-[1_1_280px]">
           <h3 id={id} className="m-0 text-[15px] font-semibold">
             {title}
           </h3>

@@ -27,6 +27,8 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { DisabledReason, SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
@@ -130,7 +132,7 @@ export default function FilesPanel() {
               }
             />
           )}
-          {view === "trash" && <EmptyTrash disabled={!!empty} workspace={listing?.workspace_id} />}
+          {view === "trash" && <EmptyTrash empty={!!empty} workspace={listing?.workspace_id} />}
         </div>
 
         {view === "all" && !q && !folder && suggestions > 0 && (
@@ -199,48 +201,9 @@ export default function FilesPanel() {
 
 function Actions({ folder, workspace }: { folder?: string; workspace?: string }) {
   const t = useTranslations("files");
-  const notify = useNotify();
-  const create = useCreateFolder();
   const [naming, setNaming] = useState(false);
-  const [name, setName] = useState("");
   const uploads = useUploads();
 
-  if (naming) {
-    return (
-      <form
-        className="flex items-center gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!name.trim()) return;
-          create.mutate(
-            { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
-            {
-              onSuccess: () => {
-                setNaming(false);
-                setName("");
-              },
-              onError: notify.error,
-            },
-          );
-        }}
-      >
-        <TextInput
-          size="xs"
-          autoFocus
-          value={name}
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder={t("folderName")}
-          aria-label={t("folderName")}
-        />
-        <Button size="compact-sm" type="submit" loading={create.isPending}>
-          {t("create")}
-        </Button>
-        <Button size="compact-sm" variant="subtle" color="gray" onClick={() => setNaming(false)}>
-          {t("cancel")}
-        </Button>
-      </form>
-    );
-  }
   return (
     <>
       <Button
@@ -258,7 +221,57 @@ function Actions({ folder, workspace }: { folder?: string; workspace?: string })
           </Button>
         )}
       </FileButton>
+      <FormModal opened={naming} onClose={() => setNaming(false)} title={t("newFolder")} size="md">
+        <NewFolder folder={folder} workspace={workspace} onDone={() => setNaming(false)} />
+      </FormModal>
     </>
+  );
+}
+
+function NewFolder({
+  folder,
+  workspace,
+  onDone,
+}: {
+  folder?: string;
+  workspace?: string;
+  onDone: () => void;
+}) {
+  const t = useTranslations("files");
+  const notify = useNotify();
+  const create = useCreateFolder();
+  const [name, setName] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("newFolder")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        create.mutate(
+          { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("folderName")}
+        value={name}
+        onChange={(e) => setName(e.currentTarget.value)}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!name.trim()} loading={create.isPending}>
+          {t("create")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 
@@ -393,29 +406,31 @@ function DropZone({
   );
 }
 
-function EmptyTrash({ disabled, workspace }: { disabled: boolean; workspace?: string }) {
+function EmptyTrash({ empty: nothing, workspace }: { empty: boolean; workspace?: string }) {
   const t = useTranslations("files");
   const notify = useNotify();
   const empty = useEmptyTrash();
   return (
-    <Button
-      size="compact-sm"
-      variant="default"
-      color="red"
-      leftSection={<IconTrash size={14} aria-hidden="true" />}
-      disabled={disabled}
-      loading={empty.isPending}
-      onClick={() => {
-        if (window.confirm(t("emptyTrashConfirm"))) {
-          empty.mutate(workspace, {
-            onError: notify.error,
-            onSuccess: () => notify.saved(t("trashEmptied")),
-          });
-        }
-      }}
-    >
-      {t("emptyTrashAction")}
-    </Button>
+    <DisabledReason reason={nothing ? t("trashIsEmpty") : null}>
+      <Button
+        size="compact-sm"
+        variant="default"
+        color="red"
+        leftSection={<IconTrash size={14} aria-hidden="true" />}
+        disabled={nothing}
+        loading={empty.isPending}
+        onClick={() => {
+          if (window.confirm(t("emptyTrashConfirm"))) {
+            empty.mutate(workspace, {
+              onError: notify.error,
+              onSuccess: () => notify.saved(t("trashEmptied")),
+            });
+          }
+        }}
+      >
+        {t("emptyTrashAction")}
+      </Button>
+    </DisabledReason>
   );
 }
 

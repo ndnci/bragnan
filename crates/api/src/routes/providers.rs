@@ -257,6 +257,10 @@ pub struct UpdateProviderRequest {
     pub default_model: Option<Option<String>>,
     pub enabled: Option<bool>,
     pub is_default: Option<bool>,
+    /// Share with every user of the instance, or take it back as your own (administrators only).
+    /// Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
+    /// `private_address`.
+    pub shared: Option<bool>,
 }
 
 #[utoipa::path(patch, operation_id = "updateProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),
@@ -282,12 +286,48 @@ pub async fn update(
             default_model: req.default_model,
             enabled: req.enabled,
             is_default: req.is_default,
+            shared: req.shared,
         },
     )
     .await?;
     let is_admin = admin(&mut tx).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok(Json(dto(row, is_admin)))
+}
+
+/// What depends on a provider besides you, as counts: read it before you stop sharing it.
+#[derive(Serialize, ToSchema)]
+pub struct ProviderSharingDto {
+    /// Other people whose own models name it.
+    pub people: i64,
+    /// Other people who use it because they have no provider of their own.
+    pub by_default: i64,
+    /// Workspaces with other members whose models name it.
+    pub workspaces: i64,
+    /// Other people whose voice goes through it.
+    pub voice: i64,
+    /// Why it has to stay shared: `managed` (it comes with the hosting), `memory_search` (the
+    /// instance's memory search uses it) or `private_address` (only shared providers may use one).
+    pub blocked: Option<String>,
+}
+
+#[utoipa::path(get, operation_id = "getProviderSharing", path = "/api/v1/providers/{id}/sharing", tag = "providers",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = ProviderSharingDto), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn sharing(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<ProviderSharingDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let (i, blocked) = providers::sharing_impact(&mut tx, id).await?;
+    Ok(Json(ProviderSharingDto {
+        people: i.people,
+        by_default: i.by_default,
+        workspaces: i.workspaces,
+        voice: i.voice,
+        blocked: blocked.map(Into::into),
+    }))
 }
 
 #[utoipa::path(delete, operation_id = "deleteProvider", path = "/api/v1/providers/{id}", tag = "providers", params(("id" = Uuid, Path)),

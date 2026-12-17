@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Accordion,
-  Alert,
-  Badge,
-  Button,
-  FileButton,
-  Switch,
-  TagsInput,
-  TextInput,
-  Textarea,
-} from "@mantine/core";
+import { Accordion, Alert, Button, FileButton, Switch, TagsInput, TextInput, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconPlus, IconUpload } from "@tabler/icons-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -24,6 +14,7 @@ import {
   useUpdateSkill,
   type Skill,
 } from "@/lib/api";
+import { DisabledReason, InfoBadge } from "../../Explain";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 
 /**
@@ -128,19 +119,19 @@ function SkillList({
             </span>
             <span className="flex flex-wrap items-center justify-end gap-1">
               {s.status === "review" && (
-                <Badge size="xs" variant="light" color="yellow">
+                <InfoBadge info={t("statusInfo.review")} size="xs" variant="light" color="yellow">
                   {t("status.review")}
-                </Badge>
+                </InfoBadge>
               )}
               {s.status === "disabled" && (
-                <Badge size="xs" variant="light" color="gray">
+                <InfoBadge info={t("statusInfo.disabled")} size="xs" variant="light" color="gray">
                   {t("status.disabled")}
-                </Badge>
+                </InfoBadge>
               )}
               {s.source !== "user" && (
-                <Badge size="xs" variant="light" color="accent">
+                <InfoBadge info={t(`sourceInfo.${s.source}`)} size="xs" variant="light" color="accent">
                   {t(`source.${s.source}`)}
-                </Badge>
+                </InfoBadge>
               )}
             </span>
           </button>
@@ -265,13 +256,15 @@ function SkillEditor({ skill, onClose }: { skill: Skill | null; onClose: () => v
           />
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            loading={create.isPending || update.isPending}
-            disabled={!name || !description.trim() || !instructions.trim()}
-            onClick={save}
-          >
-            {skill ? tc("save") : t("create")}
-          </Button>
+          <DisabledReason reason={!name || !description.trim() || !instructions.trim() ? t("needs") : null}>
+            <Button
+              loading={create.isPending || update.isPending}
+              disabled={!name || !description.trim() || !instructions.trim()}
+              onClick={save}
+            >
+              {skill ? tc("save") : t("create")}
+            </Button>
+          </DisabledReason>
           {skill && (
             <>
               <Button
@@ -345,9 +338,14 @@ function SkillFiles({ id }: { id: string }) {
               <Accordion.Control>
                 <span className="flex items-center gap-2">
                   <span className="font-mono text-sm">{f.path}</span>
-                  <Badge size="xs" variant="light" color={f.kind === "script" ? "yellow" : "gray"}>
+                  <InfoBadge
+                    info={t(`fileKindInfo.${f.kind === "script" ? "script" : "reference"}`)}
+                    size="xs"
+                    variant="light"
+                    color={f.kind === "script" ? "yellow" : "gray"}
+                  >
                     {t(`fileKind.${f.kind === "script" ? "script" : "reference"}`)}
-                  </Badge>
+                  </InfoBadge>
                 </span>
               </Accordion.Control>
               <Accordion.Panel>

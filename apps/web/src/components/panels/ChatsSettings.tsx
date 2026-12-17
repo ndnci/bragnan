@@ -19,6 +19,7 @@ import {
   type ChatLink,
   type Chats,
 } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Channel = "telegram" | "whatsapp";
@@ -56,6 +57,7 @@ export function ChatsSettings() {
 function ChannelRow({ channel, chats, link }: { channel: Channel; chats: Chats; link?: ChatLink }) {
   const t = useTranslations("chats");
   const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const create = useCreateChatCode();
   const update = useUpdateChatLink();
@@ -75,7 +77,7 @@ function ChannelRow({ channel, chats, link }: { channel: Channel; chats: Chats; 
             {link
               ? t("linked", {
                   name: link.display_name || name,
-                  date: format.relativeTime(new Date(link.created_at)),
+                  date: ago(link.created_at),
                 })
               : t("notLinked")}
           </small>

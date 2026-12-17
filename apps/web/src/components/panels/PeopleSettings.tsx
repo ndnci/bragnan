@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
+import { Alert, Button, Loader, SegmentedControl, Select, TextInput } from "@mantine/core";
 import { IconCopy, IconLogout2, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -15,10 +15,13 @@ import {
   useSentInvitations,
   useSetMemberRole,
   useWorkspaceMembers,
+  type Invitation,
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { PanelSkeleton, useNotify } from "./ui";
+import { InfoBadge, SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
+import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const ROLES = ["admin", "member", "viewer"] as const;
 const card = "flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4";
@@ -35,8 +38,7 @@ export function PeopleSettings() {
     <div className="flex flex-col gap-4">
       <ForMe />
       <Spaces shared={shared} me={me.user.id} />
-      <Invite shared={shared.filter(manages)} instanceAdmin={me.user.is_instance_admin} />
-      <Sent />
+      <Invitations shared={shared.filter(manages)} instanceAdmin={me.user.is_instance_admin} />
     </div>
   );
 }
@@ -103,52 +105,56 @@ function Spaces({ shared, me }: { shared: Workspace[]; me: string }) {
   const t = useTranslations("people");
   const [creating, setCreating] = useState(false);
   return (
-    <section className={card} aria-labelledby="people-spaces">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 id="people-spaces" className="m-0 text-[15px] font-semibold">
-          {t("spaces")}
-        </h3>
-        {!creating && (
-          <Button
-            size="xs"
-            variant="light"
-            leftSection={<IconPlus size={14} aria-hidden="true" />}
-            onClick={() => setCreating(true)}
-          >
-            {t("newSpace")}
-          </Button>
-        )}
-      </div>
-      <p className="m-0 text-sm text-muted">{t("spacesIntro")}</p>
-      {creating && <NewSpace onDone={() => setCreating(false)} />}
-      {shared.length === 0 && !creating ? (
-        <p className="m-0 text-sm text-muted">{t("noSpaces")}</p>
+    <Card
+      id="people-spaces"
+      title={t("spaces")}
+      intro={t("spacesIntro")}
+      actions={
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setCreating(true)}
+        >
+          {t("newSpace")}
+        </Button>
+      }
+    >
+      {shared.length === 0 ? (
+        <Empty>{t("noSpaces")}</Empty>
       ) : (
         shared.map((w) => <Space key={w.id} workspace={w} me={me} />)
       )}
-    </section>
+      <FormModal opened={creating} onClose={() => setCreating(false)} title={t("newSpace")}>
+        <NewSpace onDone={() => setCreating(false)} />
+      </FormModal>
+    </Card>
   );
 }
 
 function NewSpace({ onDone }: { onDone: () => void }) {
   const t = useTranslations("people");
   const tc = useTranslations();
+  const notify = useNotify();
   const create = useCreateWorkspace();
   const [name, setName] = useState("");
   const [kind, setKind] = useState<"family" | "team">("family");
   const errs = fieldErrors(create.error, tc);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    create.mutate({ name: name.trim(), kind }, { onSuccess: onDone });
+    create.mutate(
+      { name: name.trim(), kind },
+      {
+        onSuccess: () => {
+          notify.saved();
+          onDone();
+        },
+      },
+    );
   };
   return (
-    <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
-      onSubmit={submit}
-      aria-label={t("newSpace")}
-    >
+    <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("newSpace")}>
       <TextInput
-        size="xs"
+        data-autofocus
         label={t("spaceName")}
         required
         maxLength={120}
@@ -169,14 +175,11 @@ function NewSpace({ onDone }: { onDone: () => void }) {
           {errorMessage(create.error, tc)}
         </Alert>
       )}
-      <div className="flex gap-2">
-        <Button size="xs" type="submit" loading={create.isPending} disabled={!name.trim()}>
+      <FormActions onCancel={onDone}>
+        <SubmitButton loading={create.isPending} disabled={!name.trim()}>
           {t("create")}
-        </Button>
-        <Button size="xs" variant="default" onClick={onDone}>
-          {tc("common.cancel")}
-        </Button>
-      </div>
+        </SubmitButton>
+      </FormActions>
     </form>
   );
 }
@@ -204,9 +207,14 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold">{workspace.name}</span>
-        <Badge variant="light" color="gray" size="sm">
+        <InfoBadge
+          info={t(`kindsInfo.${workspace.kind as "family" | "team"}`)}
+          variant="light"
+          color="gray"
+          size="sm"
+        >
           {t(`kinds.${workspace.kind as "family" | "team"}`)}
-        </Badge>
+        </InfoBadge>
         <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
       </div>
       {members.isLoading ? (
@@ -245,9 +253,9 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
                       }
                     />
                   ) : (
-                    <Badge variant="light" color="gray">
+                    <InfoBadge info={t(`rolesInfo.${m.role}`)} variant="light" color="gray">
                       {t(`roles.${m.role}`)}
-                    </Badge>
+                    </InfoBadge>
                   )}
                   {self ? (
                     <Button
@@ -287,18 +295,74 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   );
 }
 
-function Invite({ shared, instanceAdmin }: { shared: Workspace[]; instanceAdmin: boolean }) {
+/** Invitations: the ones still waiting, and a new one for an account or a shared space. */
+function Invitations({ shared, instanceAdmin }: { shared: Workspace[]; instanceAdmin: boolean }) {
+  const t = useTranslations("people");
+  const sent = useSentInvitations();
+  const [inviting, setInviting] = useState(false);
+  const [created, setCreated] = useState<NewInvitation | null>(null);
+  const canInvite = instanceAdmin || shared.length > 0;
+  const waiting = sent.data ?? [];
+  if (!canInvite && !waiting.length) return null;
+  return (
+    <Card
+      id="people-invite"
+      title={t("invitations")}
+      intro={t("inviteIntro")}
+      actions={
+        canInvite && (
+          <Button
+            size="xs"
+            leftSection={<IconUserPlus size={14} aria-hidden="true" />}
+            onClick={() => {
+              setCreated(null);
+              setInviting(true);
+            }}
+          >
+            {t("invite")}
+          </Button>
+        )
+      }
+    >
+      {waiting.length > 0 && <Sent waiting={waiting} />}
+      <FormModal
+        opened={inviting}
+        onClose={() => setInviting(false)}
+        title={t("invite")}
+        guarded={created !== null}
+      >
+        {created ? (
+          <CreatedLink created={created} onDone={() => setInviting(false)} />
+        ) : (
+          <InviteForm
+            shared={shared}
+            instanceAdmin={instanceAdmin}
+            onCreated={setCreated}
+            onCancel={() => setInviting(false)}
+          />
+        )}
+      </FormModal>
+    </Card>
+  );
+}
+
+function InviteForm({
+  shared,
+  instanceAdmin,
+  onCreated,
+  onCancel,
+}: {
+  shared: Workspace[];
+  instanceAdmin: boolean;
+  onCreated: (created: NewInvitation) => void;
+  onCancel: () => void;
+}) {
   const t = useTranslations("people");
   const tc = useTranslations();
   const create = useCreateInvitation();
   const [email, setEmail] = useState("");
-  // Until a place is picked, the first shared space the caller manages (it may appear later).
-  const [picked, setPlace] = useState<string | null>(null);
-  const place = picked ?? shared[0]?.id ?? "";
+  const [place, setPlace] = useState(shared[0]?.id ?? "");
   const [role, setRole] = useState<string>("member");
-  const [created, setCreated] = useState<NewInvitation | null>(null);
-  if (!instanceAdmin && shared.length === 0) return null;
-
   const places = [
     ...shared.map((w) => ({ value: w.id, label: w.name })),
     ...(instanceAdmin ? [{ value: "", label: t("accountOnly") }] : []),
@@ -308,127 +372,103 @@ function Invite({ shared, instanceAdmin }: { shared: Workspace[]; instanceAdmin:
     e.preventDefault();
     create.mutate(
       { email: email.trim(), workspace_id: place || null, role: place ? role : null },
-      {
-        onSuccess: (r) => {
-          setCreated(r);
-          setEmail("");
-        },
-      },
+      { onSuccess: onCreated },
     );
   };
 
   return (
-    <section className={card} aria-labelledby="people-invite">
-      <h3 id="people-invite" className="m-0 text-[15px] font-semibold">
-        {t("invite")}
-      </h3>
-      <p className="m-0 text-sm text-muted">{t("inviteIntro")}</p>
-      {created && <CreatedLink created={created} onClose={() => setCreated(null)} />}
-      <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("invite")}>
-        <div className="grid gap-3 md:grid-cols-3">
-          <TextInput
-            size="xs"
-            type="email"
-            label={t("email")}
-            required
-            autoComplete="off"
-            value={email}
-            onChange={(e) => setEmail(e.currentTarget.value)}
-            error={errs.email}
-          />
+    <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("invite")}>
+      <TextInput
+        data-autofocus
+        type="email"
+        label={t("email")}
+        required
+        autoComplete="off"
+        value={email}
+        onChange={(e) => setEmail(e.currentTarget.value)}
+        error={errs.email}
+      />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Select
+          label={t("place")}
+          value={place}
+          data={places}
+          allowDeselect={false}
+          onChange={(v) => setPlace(v ?? "")}
+          error={errs.workspace_id}
+        />
+        {place && (
           <Select
-            size="xs"
-            label={t("place")}
-            value={place}
-            data={places}
-            allowDeselect={false}
-            onChange={(v) => setPlace(v ?? "")}
-            error={errs.workspace_id}
-          />
-          <Select
-            size="xs"
             label={t("role")}
             value={role}
-            disabled={!place}
             data={ROLES.map((r) => ({ value: r, label: t(`roles.${r}`) }))}
             allowDeselect={false}
             onChange={(v) => setRole(v ?? "member")}
             error={errs.role}
           />
-        </div>
-        {create.error && !Object.keys(errs).length && (
-          <Alert color="red" variant="light">
-            {errorMessage(create.error, tc)}
-          </Alert>
         )}
-        <Button
-          size="xs"
-          type="submit"
-          className="self-start"
-          loading={create.isPending}
-          disabled={!email.trim()}
-          leftSection={<IconUserPlus size={14} aria-hidden="true" />}
-        >
+      </div>
+      {create.error && !Object.keys(errs).length && (
+        <Alert color="red" variant="light">
+          {errorMessage(create.error, tc)}
+        </Alert>
+      )}
+      <FormActions onCancel={onCancel}>
+        <SubmitButton loading={create.isPending} disabled={!email.trim()}>
           {t("createLink")}
-        </Button>
-      </form>
-    </section>
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 
-function CreatedLink({ created, onClose }: { created: NewInvitation; onClose: () => void }) {
+/** The new invitation's link, shown this one time. */
+function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () => void }) {
   const t = useTranslations("people");
+  const tc = useTranslations("common");
   const notify = useNotify();
   return (
-    <Alert
-      variant="light"
-      color="teal"
-      withCloseButton
-      closeButtonLabel={t("close")}
-      onClose={onClose}
-      title={t("linkReady", { email: created.invitation.email })}
-    >
-      <div className="flex flex-col gap-2">
-        <span className="text-sm">{t("linkHelp")}</span>
-        <div className="flex items-center gap-2">
-          <code
-            className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1 text-xs"
-            data-testid="invitation-link"
-          >
-            {created.link}
-          </code>
-          <Button
-            size="compact-xs"
-            variant="subtle"
-            aria-label={t("copyLink")}
-            onClick={() =>
-              void navigator.clipboard.writeText(created.link).then(
-                () => notify.saved(t("copied")),
-                () => notify.warn(t("copyFailed")),
-              )
-            }
-          >
-            <IconCopy size={14} aria-hidden="true" />
-          </Button>
-        </div>
+    <div className="flex flex-col gap-3" role="status">
+      <b className="text-sm">{t("linkReady", { email: created.invitation.email })}</b>
+      <span className="text-sm text-muted">{t("linkHelp")}</span>
+      <div className="flex items-center gap-2">
+        <code
+          className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1 text-xs"
+          data-testid="invitation-link"
+        >
+          {created.link}
+        </code>
+        <Button
+          size="compact-sm"
+          variant="default"
+          leftSection={<IconCopy size={14} aria-hidden="true" />}
+          onClick={() =>
+            void navigator.clipboard.writeText(created.link).then(
+              () => notify.saved(t("copied")),
+              () => notify.warn(t("copyFailed")),
+            )
+          }
+        >
+          {t("copyLink")}
+        </Button>
       </div>
-    </Alert>
+      <Button className="self-end" onClick={onDone}>
+        {tc("done")}
+      </Button>
+    </div>
   );
 }
 
-function Sent() {
+function Sent({ waiting }: { waiting: Invitation[] }) {
   const t = useTranslations("people");
   const format = useFormatter();
-  const sent = useSentInvitations();
   const revoke = useRevokeInvitation();
-  const waiting = sent.data ?? [];
-  if (!waiting.length) return null;
   return (
-    <section className={card} aria-labelledby="people-sent">
-      <h3 id="people-sent" className="m-0 text-[15px] font-semibold">
+    <div className="flex flex-col gap-2">
+      <h4 id="people-sent" className="m-0 text-[13px] font-semibold">
         {t("sent")}
-      </h3>
-      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+      </h4>
+      <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-labelledby="people-sent">
         {waiting.map((i) => (
           <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-1">
             <span className="min-w-0 text-sm">
@@ -453,6 +493,6 @@ function Sent() {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Table } from "@mantine/core";
+import { Button, Table } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   useAutomationRunAction,
@@ -10,6 +10,7 @@ import {
   type AutomationRun,
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
+import { InfoBadge } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 const COLORS: Record<AutomationRun["status"], string> = {
@@ -75,9 +76,14 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   <Table.Td>{t(`causes.${r.trigger}`)}</Table.Td>
                   <Table.Td>
                     <span className="flex flex-wrap items-center gap-2">
-                      <Badge size="xs" variant="light" color={COLORS[r.status]}>
+                      <InfoBadge
+                        info={t(`statusesInfo.${r.status}`)}
+                        size="xs"
+                        variant="light"
+                        color={COLORS[r.status]}
+                      >
                         {t(`statuses.${r.status}`)}
-                      </Badge>
+                      </InfoBadge>
                       {r.error_code && r.status !== "cancelled" && (
                         <span className="text-muted">
                           {t.has(`errors.${r.error_code}`) ? t(`errors.${r.error_code}`) : r.error_code}

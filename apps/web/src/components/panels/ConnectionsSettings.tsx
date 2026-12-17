@@ -1,8 +1,8 @@
 "use client";
 
-import { Badge, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { IconBrandGoogle, IconBrandWindows, IconPlugConnected, IconRefresh } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import {
   useCheckOAuthConnection,
   useDeleteOAuthConnection,
@@ -10,6 +10,8 @@ import {
   type OAuthConnection,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const providerIcon = {
@@ -49,7 +51,7 @@ export function ConnectionsSettings() {
 
 function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
   const t = useTranslations("oauth");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const check = useCheckOAuthConnection();
   const remove = useDeleteOAuthConnection();
@@ -64,7 +66,10 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <b className="truncate text-[13px] font-medium">{c.account}</b>
-          <Badge
+          <InfoBadge
+            info={t(
+              `statusInfo.${["active", "needs_reconnect", "missing_scopes", "unreachable"].includes(c.status) ? c.status : "unreachable"}`,
+            )}
             size="sm"
             variant="dot"
             color={active ? "teal" : c.status === "unreachable" ? "yellow" : "red"}
@@ -72,12 +77,12 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
             {t(
               `status.${["active", "needs_reconnect", "missing_scopes", "unreachable"].includes(c.status) ? c.status : "unreachable"}`,
             )}
-          </Badge>
+          </InfoBadge>
         </div>
         <small className="block truncate text-[11px] text-muted">
           {provider}
           {c.used_by && ` · ${t("usedBy", { name: c.used_by })}`}
-          {c.last_used_at && ` · ${t("lastUsed", { date: format.relativeTime(new Date(c.last_used_at)) })}`}
+          {c.last_used_at && ` · ${t("lastUsed", { date: ago(c.last_used_at) })}`}
         </small>
         {c.scopes_granted.length > 0 && (
           <small className="block truncate text-[11px] text-muted" title={c.scopes_granted.join(" ")}>

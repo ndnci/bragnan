@@ -4,6 +4,7 @@ import { Button } from "@mantine/core";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useUpdateTask } from "@/lib/api";
+import { DisabledReason } from "../../Explain";
 import { Empty, useNotify } from "../ui";
 import { TaskMeta, type Task } from "./meta";
 
@@ -74,15 +75,17 @@ function Card({ task, column, onOpen }: { task: Task; column: Column; onOpen: (i
             </Button>
           )}
           {next && (
-            <Button
-              size="compact-xs"
-              variant="light"
-              rightSection={<IconArrowRight size={12} />}
-              disabled={update.isPending || (next === "done" && task.blocked)}
-              onClick={() => move(next)}
-            >
-              {t(`statuses.${next}`)}
-            </Button>
+            <DisabledReason reason={next === "done" && task.blocked ? t("blockedInfo") : null}>
+              <Button
+                size="compact-xs"
+                variant="light"
+                rightSection={<IconArrowRight size={12} />}
+                disabled={update.isPending || (next === "done" && task.blocked)}
+                onClick={() => move(next)}
+              >
+                {t(`statuses.${next}`)}
+              </Button>
+            </DisabledReason>
           )}
         </div>
       )}

@@ -297,6 +297,9 @@ importers:
 
   packages/i18n:
     devDependencies:
+      '@formatjs/icu-messageformat-parser':
+        specifier: 3.5.23
+        version: 3.5.23
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12

@@ -15,7 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
   return (
     <MantineProvider theme={theme} defaultColorScheme="auto">
-      <Notifications position="top-right" containerWidth={360} />
+      <Notifications position="bottom-right" containerWidth={360} zIndex={1000} />
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     </MantineProvider>
   );

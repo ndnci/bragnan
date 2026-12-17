@@ -1,7 +1,15 @@
 "use client";
 
-import { ActionIcon, Badge, Button, RingProgress, Select, Tooltip } from "@mantine/core";
-import { IconCopy, IconExternalLink, IconEye, IconEyeOff, IconPencil, IconTrash } from "@tabler/icons-react";
+import { ActionIcon, Button, RingProgress, Select, Tooltip } from "@mantine/core";
+import {
+  IconCopy,
+  IconExternalLink,
+  IconEye,
+  IconEyeOff,
+  IconPencil,
+  IconTrash,
+  IconUserPlus,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
@@ -14,6 +22,9 @@ import {
   useVaultItem,
   type VaultKind,
 } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
+import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields } from "./kinds";
 
@@ -45,6 +56,7 @@ export function ItemDetail({
 }) {
   const t = useTranslations("vault");
   const format = useFormatter();
+  const ago = useRelativeTime();
   const notify = useNotify();
   const toClipboard = useCopy();
   const detail = useVaultItem(id);
@@ -90,9 +102,7 @@ export function ItemDetail({
             <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>
             {item.shared_with_me && <span>· {t("sharedBy", { name: item.owner_name ?? "?" })}</span>}
             {linked && <span>· {t("sources.from", { name: item.source_name ?? "?" })}</span>}
-            {item.last_used_at && (
-              <span>· {t("lastUsed", { when: format.relativeTime(new Date(item.last_used_at)) })}</span>
-            )}
+            {item.last_used_at && <span>· {t("lastUsed", { when: ago(item.last_used_at) })}</span>}
           </p>
           {item.url && (
             <a
@@ -108,9 +118,9 @@ export function ItemDetail({
           {item.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {item.tags.map((tag) => (
-                <Badge key={tag} size="xs" variant="light">
+                <WordBadge key={tag} size="xs" variant="light">
                   {tag}
-                </Badge>
+                </WordBadge>
               ))}
             </div>
           )}
@@ -360,12 +370,29 @@ function Shares({
 }) {
   const t = useTranslations("vault");
   const notify = useNotify();
-  const share = useShareVaultItem();
   const unshare = useUnshareVaultItem();
-  const [who, setWho] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const nobody =
+    candidates.length > 0 ? null : shares.length > 0 ? t("sharing.everyone") : t("sharing.nobody");
 
   return (
-    <Card id="vault-shares" title={t("sharing.title")} intro={t("sharing.intro")}>
+    <Card
+      id="vault-shares"
+      title={t("sharing.title")}
+      intro={t("sharing.intro")}
+      actions={
+        <DisabledReason reason={nobody}>
+          <Button
+            size="xs"
+            disabled={nobody !== null}
+            leftSection={<IconUserPlus size={14} aria-hidden="true" />}
+            onClick={() => setSharing(true)}
+          >
+            {t("sharing.share")}
+          </Button>
+        </DisabledReason>
+      }
+    >
       {shares.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {shares.map((s) => (
@@ -383,31 +410,57 @@ function Shares({
           ))}
         </ul>
       )}
-      {candidates.length === 0 ? (
-        <Empty>{shares.length > 0 ? t("sharing.everyone") : t("sharing.nobody")}</Empty>
-      ) : (
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            size="xs"
-            className="min-w-[200px] flex-1"
-            label={t("sharing.with")}
-            data={candidates.map((c) => ({ value: c.user_id, label: c.display_name }))}
-            value={who}
-            onChange={setWho}
-          />
-          <Button
-            size="xs"
-            disabled={!who}
-            loading={share.isPending}
-            onClick={() =>
-              who &&
-              share.mutate({ id, user_id: who }, { onSuccess: () => setWho(null), onError: notify.error })
-            }
-          >
-            {t("sharing.share")}
-          </Button>
-        </div>
-      )}
+      {nobody && <Empty>{nobody}</Empty>}
+      <FormModal opened={sharing} onClose={() => setSharing(false)} title={t("sharing.with")} size="md">
+        <ShareForm id={id} candidates={candidates} onDone={() => setSharing(false)} />
+      </FormModal>
     </Card>
+  );
+}
+
+function ShareForm({
+  id,
+  candidates,
+  onDone,
+}: {
+  id: string;
+  candidates: { user_id: string; display_name: string }[];
+  onDone: () => void;
+}) {
+  const t = useTranslations("vault");
+  const notify = useNotify();
+  const share = useShareVaultItem();
+  const [who, setWho] = useState<string | null>(null);
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("sharing.with")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!who) return;
+        share.mutate(
+          { id, user_id: who },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
+      }}
+    >
+      <Select
+        label={t("sharing.with")}
+        data={candidates.map((c) => ({ value: c.user_id, label: c.display_name }))}
+        value={who}
+        onChange={setWho}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!who} reason={t("sharing.needs")} loading={share.isPending}>
+          {t("sharing.share")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }

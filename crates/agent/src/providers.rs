@@ -1,13 +1,14 @@
 //! Configured model providers (table `model_providers`). Personal providers belong to one user;
 //! shared ones (owner NULL) are managed by instance administrators and usable by everyone in the
 //! tenant. API keys are envelope-encrypted; only a 4-character hint is ever shown again.
+//! An administrator can share a provider of theirs, or take a shared one back as their own.
 //!
 //! One shared provider may be **managed**: the host of the instance supplies it through settings
 //! (ADR-0050). It is written on the system path by [`ensure_managed`] and nobody edits or removes
 //! it from inside the instance.
 
 use bragnan_core::config::{ManagedProfileModels, ManagedProviderConfig, Mode};
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_providers::{ModelInfo, ProviderConfig, ProviderKind};
@@ -69,6 +70,21 @@ pub struct ProviderUpdate {
     pub default_model: Option<Option<String>>,
     pub enabled: Option<bool>,
     pub is_default: Option<bool>,
+    /// Share with everyone, or take back as the caller's own (administrators only).
+    pub shared: Option<bool>,
+}
+
+/// What depends on a provider besides the administrator asking, as counts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, sqlx::FromRow)]
+pub struct SharingImpact {
+    /// Other people whose own models name it.
+    pub people: i64,
+    /// Other people who use it because they have no provider of their own.
+    pub by_default: i64,
+    /// Workspaces with other members whose models name it.
+    pub workspaces: i64,
+    /// Other people whose voice goes through it.
+    pub voice: i64,
 }
 
 fn key_hint(key: &str) -> String {
@@ -242,6 +258,122 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<ProviderRow, Error> {
     .ok_or_else(Error::not_found)
 }
 
+/// Why a shared provider cannot become someone's own, as a stable code.
+async fn unshare_blocked(tx: &mut Tx, row: &ProviderRow) -> Result<Option<&'static str>, Error> {
+    if row.managed {
+        return Ok(Some("managed"));
+    }
+    let searching: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM instance_settings WHERE embedding_mode = 'provider' AND embedding_provider_id = $1)",
+    )
+    .bind(row.id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if searching {
+        return Ok(Some("memory_search"));
+    }
+    if row.allow_private && needs_private_address(row).await {
+        return Ok(Some("private_address"));
+    }
+    Ok(None)
+}
+
+/// Whether the provider only works with private addresses allowed, which a personal provider
+/// never is. An address that cannot be checked counts as private: nothing breaks silently.
+async fn needs_private_address(row: &ProviderRow) -> bool {
+    let kind = ProviderKind::parse(&row.kind);
+    if kind == Some(ProviderKind::Fake) {
+        return false; // Answers by itself: there is no address.
+    }
+    let default = kind.and_then(ProviderKind::default_base_url);
+    let Some(url) = row.base_url.as_deref().or(default) else {
+        return true;
+    };
+    match bragnan_net::validate_url(url) {
+        Ok(url) => bragnan_net::resolve_checked(&url, bragnan_net::Policy::PublicOnly)
+            .await
+            .is_err(),
+        Err(_) => true,
+    }
+}
+
+fn cannot_unshare(code: &'static str) -> Error {
+    let message = match code {
+        "managed" => "This provider comes with your hosting: it stays shared.",
+        "memory_search" => "Memory search uses this provider. Choose another one in Settings → Memory first.",
+        _ => "This provider is on a private address, which only shared providers may use.",
+    };
+    Error {
+        fields: vec![FieldError {
+            field: "shared".into(),
+            code: code.into(),
+        }],
+        ..Error::new(ErrorKind::Conflict, message)
+    }
+}
+
+/// What depends on a provider and why it cannot be taken back, if so (administrators only).
+pub async fn sharing_impact(tx: &mut Tx, id: Uuid) -> Result<(SharingImpact, Option<&'static str>), Error> {
+    if !is_admin(tx).await? {
+        return Err(Error::forbidden());
+    }
+    let row = get(tx, id).await?;
+    let impact = sqlx::query_as::<_, SharingImpact>("SELECT * FROM provider_sharing_impact($1)")
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let blocked = if row.owner_user_id.is_none() {
+        unshare_blocked(tx, &row).await?
+    } else {
+        None
+    };
+    Ok((impact, blocked))
+}
+
+/// Shares the caller's provider with everyone, or makes a shared one the caller's own. Other
+/// people's models and voice settings that name it are kept: they are skipped while it is
+/// personal, and work again if it is shared again.
+async fn set_shared(
+    tx: &mut Tx,
+    scope: Scope,
+    current: ProviderRow,
+    shared: bool,
+) -> Result<ProviderRow, Error> {
+    if !is_admin(tx).await? {
+        return Err(Error::forbidden());
+    }
+    if !shared {
+        // Locked against memory search choosing it at the same time.
+        sqlx::query("SELECT 1 FROM model_providers WHERE id = $1 FOR UPDATE")
+            .bind(current.id)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+        if let Some(code) = unshare_blocked(tx, &current).await? {
+            return Err(cannot_unshare(code));
+        }
+    }
+    let owner = (!shared).then_some(scope.user_id);
+    // One default per owner: it only takes that place where there is none.
+    sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
+        "UPDATE model_providers p SET owner_user_id = $2,
+            allow_private = allow_private AND $2 IS NULL,
+            is_default = NOT EXISTS (SELECT 1 FROM model_providers o
+                                     WHERE o.tenant_id = p.tenant_id AND o.is_default
+                                       AND o.owner_user_id IS NOT DISTINCT FROM $2),
+            updated_at = now()
+         WHERE id = $1 RETURNING {COLUMNS}"
+    )))
+    .bind(current.id)
+    .bind(owner)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::forbidden)
+}
+
 /// Updates a provider the caller may edit (own, or shared when administrator — enforced by RLS).
 pub async fn update(
     tx: &mut Tx,
@@ -260,6 +392,11 @@ pub async fn update(
     if current.managed && settings_touched {
         return Err(managed_is_fixed());
     }
+    let sharing = up.shared.filter(|s| *s != current.owner_user_id.is_none());
+    let current = match sharing {
+        Some(shared) => set_shared(tx, scope, current, shared).await?,
+        None => current,
+    };
     let kind = ProviderKind::parse(&current.kind).ok_or_else(Error::not_found)?;
     let label = up.label.map(|l| l.trim().to_string());
     if label
@@ -321,16 +458,11 @@ pub async fn update(
     .await
     .map_err(db_err)?
     .ok_or_else(Error::forbidden)?;
-    audit(
-        tx,
-        audit_entry(
-            scope,
-            "provider.update",
-            id,
-            serde_json::json!({ "key_changed": up.api_key.is_some() }),
-        ),
-    )
-    .await?;
+    let mut meta = serde_json::json!({ "key_changed": up.api_key.is_some() });
+    if let Some(shared) = sharing {
+        meta["shared"] = shared.into();
+    }
+    audit(tx, audit_entry(scope, "provider.update", id, meta)).await?;
     Ok(row)
 }
 

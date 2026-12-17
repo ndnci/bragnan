@@ -19,6 +19,12 @@ test.beforeAll(async ({ browser }) => {
   // Anything the Content-Security-Policy blocks is a bug: either an injection or a missing source.
   page.on("console", (m) => {
     if (m.type() === "error" && /Content Security Policy/i.test(m.text())) pageErrors.push(m.text());
+    // A broken message shows its key on screen; next-intl only says so here.
+    if (
+      m.type() === "error" &&
+      /(INVALID|MISSING|INSUFFICIENT)_\w+|FORMATTING_ERROR|ENVIRONMENT_FALLBACK/.test(m.text())
+    )
+      pageErrors.push(m.text());
   });
 });
 
@@ -48,12 +54,33 @@ test.afterEach(() => {
 test("first run: setup link creates the administrator", async () => {
   const token = process.env.SETUP_TOKEN;
   test.skip(!token, "SETUP_TOKEN not provided");
-  await page.goto(`/setup#token=${token}`);
+  // Opened without its link, as someone who types the address: the page says what is missing.
+  await page.goto("/setup");
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
+  await expect(page.getByText("Open your setup link")).toBeVisible();
+  const fillIn = async () => {
+    await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+    await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  };
+  await fillIn();
+  await page.getByRole("button", { name: "Create my instance" }).click();
+  await expect(page.getByText("The setup token is missing.")).toBeVisible();
+  // A link that was replaced says so, instead of the same words as no link at all.
+  await page.evaluate(() => void (location.hash = "#token=bgb_replaced-by-a-newer-one"));
+  await expect(page.getByText("Open your setup link")).toBeHidden();
+  await page.getByRole("button", { name: "Create my instance" }).click();
+  await expect(page.getByText("This setup link no longer works")).toBeVisible();
+  // The right link, opened in the same tab, then another language: the token stays.
+  await page.evaluate((t) => void (location.hash = `#token=${t}`), token);
+  for (const language of ["Français", "English"]) {
+    await page.getByRole("combobox").click();
+    await page.getByRole("option", { name: language }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
+  await page.reload();
   await expect(page).not.toHaveURL(/token=/); // fragment removed from the address bar
-  await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
-  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await fillIn();
   await page.getByRole("button", { name: "Create my instance" }).click();
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 });
@@ -163,9 +190,12 @@ test("models: add a provider, test it and pick its model", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Models" }).click();
   await expect(page.getByText(/No model provider yet/)).toBeVisible();
-  await page.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("button", { name: "Add a provider" }).click();
+  const adding = page.getByRole("dialog", { name: "Add a provider" });
+  await adding.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await page.getByRole("button", { name: "Add provider" }).click();
+  await adding.getByRole("button", { name: "Add provider" }).click();
+  await expect(adding).toHaveCount(0);
   const card = page.getByRole("listitem", { name: "Offline test model" });
   await expect(card).toBeVisible();
   await expect(card.getByText("Default")).toBeVisible();
@@ -230,6 +260,37 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("models: take back a provider shared with everyone, then share it again", async () => {
+  await page.getByRole("button", { name: "Settings" }).first().click();
+  await page.getByRole("tab", { name: "Models" }).click();
+  const card = page.getByRole("listitem", { name: "Offline test model" });
+  const share = card.getByRole("switch", { name: "Share with everyone" });
+  const badge = card.getByText("Shared", { exact: true });
+  // An administrator's local model is shared from the start. Taking it back says who uses it first.
+  await expect(badge).toBeVisible();
+  await expect(share).toBeChecked();
+  await share.click();
+  const taking = page.getByRole("dialog", { name: "Stop sharing Offline test model?" });
+  await expect(taking).toContainText("Nobody else uses it.");
+  const stop = taking.getByRole("button", { name: "Stop sharing" });
+  await stop.click({ trial: true }); // the modal has finished opening
+  await page.screenshot({ path: "e2e/.results/settings-models-sharing.png" });
+  await stop.click();
+  await expect(taking).toBeHidden();
+  await expect(share).not.toBeChecked();
+  await expect(badge).toBeHidden();
+  await expect(card.getByText("Default")).toBeVisible();
+  // Shared again, as the stories after this one expect.
+  await share.click();
+  const sharing = page.getByRole("dialog", { name: "Share Offline test model with everyone?" });
+  await expect(sharing).toContainText("billed to its key");
+  await sharing.getByRole("button", { name: "Share", exact: true }).click();
+  await expect(sharing).toBeHidden();
+  await expect(share).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("budgets: model order, a price, a spending limit and the cost of a run", async () => {
   await page.getByRole("button", { name: "Settings" }).first().click();
   await page.getByRole("tab", { name: "Models" }).click();
@@ -256,6 +317,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   // Runs so far had no price: their cost is unknown, never zero.
   await expect(page.getByTestId("usage-table")).toBeVisible();
   await expect(page.getByText(/no known price/)).toBeVisible();
+  await page.getByRole("button", { name: "New price" }).click();
   const prices = page.getByRole("form", { name: "New price" });
   await prices.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -265,6 +327,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await prices.getByRole("button", { name: "Add price" }).click();
   await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
 
+  await page.getByRole("button", { name: "New limit" }).click();
   const limit = page.getByRole("form", { name: "New limit" });
   await limit.getByRole("textbox", { name: "Amount (USD)" }).fill("5");
   await limit.getByRole("button", { name: "Add limit" }).click();
@@ -383,7 +446,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await dialog.getByRole("tab", { name: "People" }).click();
   await dialog.getByRole("button", { name: "Add a person" }).click();
   await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Anna Example");
-  await dialog.getByRole("textbox", { name: "Relationship" }).fill("sister");
+  await dialog.getByRole("combobox", { name: "Relationship" }).fill("sister");
   await dialog.getByRole("textbox", { name: "Day", exact: true }).fill("3");
   await dialog.getByRole("textbox", { name: "Month", exact: true }).fill("4");
   await dialog.getByRole("button", { name: "Save" }).click();
@@ -503,8 +566,10 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await editor.getByRole("textbox", { name: "Add a subtask" }).fill("Compare prices");
   await editor.getByRole("button", { name: "Add", exact: true }).first().click();
   await expect(editor).toContainText("Compare prices");
-  await editor.getByLabel("Remind me at").fill("2031-03-10T09:00");
-  await editor.getByRole("button", { name: "Add", exact: true }).last().click();
+  await editor.getByRole("button", { name: "Add a reminder" }).click();
+  const reminder = page.getByRole("form", { name: "Add a reminder" });
+  await reminder.getByLabel("Remind me at").fill("2031-03-10T09:00");
+  await reminder.getByRole("button", { name: "Add", exact: true }).click();
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/tasks-editor.png", fullPage: true });
@@ -553,11 +618,15 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // Lists and labels.
   await dialog.getByRole("button", { name: "Lists and labels" }).click();
   const manager = dialog.getByRole("region", { name: "Lists, projects and labels" });
-  await manager.getByRole("textbox", { name: "Name" }).fill("Trip");
-  await manager.getByRole("button", { name: "Add", exact: true }).first().click();
+  await manager.getByRole("button", { name: "New list" }).click();
+  const newList = page.getByRole("form", { name: "New list" });
+  await newList.getByRole("textbox", { name: "Name" }).fill("Trip");
+  await newList.getByRole("button", { name: "Add", exact: true }).click();
   await expect(manager).toContainText("Trip");
-  await manager.getByRole("textbox", { name: "Label" }).fill("Errands");
-  await manager.getByRole("button", { name: "Add", exact: true }).last().click();
+  await manager.getByRole("button", { name: "New label" }).click();
+  const newLabel = page.getByRole("form", { name: "New label" });
+  await newLabel.getByRole("textbox", { name: "Label" }).fill("Errands");
+  await newLabel.getByRole("button", { name: "Add", exact: true }).click();
   await expect(manager).toContainText("Errands");
   await page.screenshot({ path: "e2e/.results/tasks-lists.png" });
   await page.keyboard.press("Escape");
@@ -752,6 +821,10 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
 
   // A share link: shown once, it downloads (a public route), then it is revoked.
   await dialog.getByRole("button", { name: "Create a link" }).click();
+  await page
+    .getByRole("form", { name: "Create a link" })
+    .getByRole("button", { name: "Create a link" })
+    .click();
   const shareUrl = dialog.getByLabel("Share link", { exact: true });
   await expect(shareUrl).toBeVisible();
   const url = await shareUrl.textContent();
@@ -762,6 +835,7 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   expect(shared.headers()["content-disposition"]).toContain("attachment");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/files-details.png", fullPage: true });
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke this link" }).click();
   await expect(dialog.getByRole("list", { name: "Share links" })).toContainText("Revoked");
   expect((await page.request.fetch(url ?? "")).status()).toBe(404);
@@ -872,7 +946,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   const rules = dialog.getByRole("region", { name: "Sorting rules" });
   await expect(rules).toContainText("No rules yet.");
   await rules.getByRole("button", { name: "New rule" }).click();
-  const form = rules.getByRole("form", { name: "New rule" });
+  const form = page.getByRole("form", { name: "New rule" });
   await form.getByRole("textbox", { name: "Rule name" }).fill("Photos to Reports");
   await form.getByRole("combobox", { name: "Type" }).click();
   await page.getByRole("option", { name: "Images" }).click();
@@ -883,7 +957,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await expect(form.getByRole("status")).toContainText("beach.png");
   await form.getByRole("button", { name: "Save rule" }).click();
   const rule = rules.getByRole("listitem").filter({ hasText: "Photos to Reports" });
-  await expect(rule).toContainText("Images → Reports");
+  await expect(rule).toContainText("Images Reports");
 
   // Suggest mode: running it proposes the move; nothing moves until accepted.
   await rule.getByRole("button", { name: "Sort existing files" }).click();
@@ -894,7 +968,7 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await page.screenshot({ path: "e2e/.results/files-sorting.png", fullPage: true });
   await suggestions.getByRole("button", { name: "Move", exact: true }).click();
   const history = dialog.getByRole("list", { name: "Recent moves" });
-  await expect(history).toContainText("“beach.png” → Reports");
+  await expect(history).toContainText("“beach.png” Reports");
   await expect(history).toContainText("Moved");
 
   // Undo puts it back.
@@ -1083,6 +1157,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
     "https://bank.example.test,ada,pw-bank-123,,,Bank,Money,0\n" +
     "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n" +
     "https://mail.example.test,ada,pw-mail-456,,,Mail,,0\n";
+  await dialog.getByRole("button", { name: "Import a file" }).click();
   await dialog.locator('input[type="file"]').setInputFiles({
     name: "lastpass_export.csv",
     mimeType: "text/csv",
@@ -1108,6 +1183,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
 
   // A second look at the same file sees every entry as already there.
   await dialog.getByRole("button", { name: "Import or export" }).click();
+  await dialog.getByRole("button", { name: "Import a file" }).click();
   await dialog.locator('input[type="file"]').setInputFiles({
     name: "lastpass_export.csv",
     mimeType: "text/csv",
@@ -1116,8 +1192,11 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   await expect(dialog.getByText("Already in your vault")).toHaveCount(3);
   await expect(dialog.getByRole("button", { name: "Import 0 items" })).toBeDisabled();
 
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+
   // Live import: a private address the administrator did not allow is refused before any request.
-  const live = dialog.getByRole("region", { name: "Import from a running password manager" });
+  await dialog.getByRole("button", { name: "Import from a running password manager" }).click();
+  const live = page.getByRole("dialog", { name: "Import from a running password manager" });
   await expect(live.getByText("Only public HTTPS addresses can be read.", { exact: false })).toBeVisible();
   await live.getByText("1Password Connect", { exact: true }).click();
   await live.getByRole("textbox", { name: "Address" }).fill("http://10.255.255.1:8080");
@@ -1128,6 +1207,12 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
     live.getByText("This address is on a private network that is not allowed, or is not HTTPS."),
   ).toBeVisible();
 
+  // Escape closes the form, not the vault behind it.
+  await page.keyboard.press("Escape");
+  await expect(live).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+
+  await dialog.getByRole("button", { name: "Export", exact: true }).click();
   const pw = dialog.getByLabel("Your account password");
   await pw.fill("not the password");
   await dialog.getByRole("button", { name: "Download export" }).click();
@@ -1141,7 +1226,23 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   const doc = JSON.parse(text) as { encrypted: boolean; items: { name: string }[] };
   expect(doc.encrypted).toBe(false);
   expect(doc.items.map((i) => i.name).sort()).toEqual(["Bank", "Mail"]);
-  await expect(pw).toHaveValue("");
+  await expect(pw).toHaveCount(0);
+
+  // Every password manager is listed, with what is possible and the form for it.
+  await dialog.getByRole("button", { name: "Password managers" }).click();
+  const managers = dialog.getByRole("list", { name: "Connect or import" }).getByRole("listitem");
+  await expect(managers).toHaveCount(5);
+  await expect(managers.filter({ hasText: "Proton Pass" })).toContainText("from an export file");
+  await managers.getByRole("button", { name: "Import a file from Proton Pass" }).click();
+  const proton = page.getByRole("dialog", { name: "Import a file from Proton Pass" });
+  await expect(proton.locator('input[type="file"]')).toHaveAttribute("accept", ".zip,.json,.csv");
+  await proton.getByRole("button", { name: "Cancel" }).click();
+  await managers.getByRole("button", { name: "Connect 1Password" }).click();
+  const connect = page.getByRole("dialog", { name: "Connect 1Password" });
+  await expect(connect.getByLabel("Connect token")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/vault-managers.png" });
+  await connect.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1238,6 +1339,7 @@ test("devices: pair a command-line client with a one-time code", async () => {
   await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Backup script");
   // A code works once.
   expect((await page.request.post("/api/v1/auth/pair", { data: { code } })).status()).toBe(401);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1321,6 +1423,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
   expect(await files.text()).toContain("Sourdough notes (");
   await expect(dialog.getByText("The device is paired.", { exact: false })).toBeVisible({ timeout: 10_000 });
   await expect(dialog.getByRole("list", { name: "Signed-in devices" })).toContainText("Chrome");
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1354,6 +1457,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
   ).toBe(403);
   expect((await outside.request.get("/api/v1/vault/items", { headers: auth })).status()).toBe(403);
 
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await dialog.getByRole("button", { name: "Revoke API token Dashboard script" }).click();
   await expect(dialog.getByText("No API tokens.")).toBeVisible();
   expect((await outside.request.get("/api/v1/me", { headers: auth })).status()).toBe(401);
@@ -1475,6 +1579,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const space = dialog.getByRole("group", { name: "Lovelace family" });
   await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Ada Lovelace");
 
+  await dialog.getByRole("button", { name: "Invite someone" }).click();
   const invite = dialog.getByRole("form", { name: "Invite someone" });
   await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
   await invite.getByRole("button", { name: "Create invitation link" }).click();
@@ -1486,6 +1591,8 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
   // The invited person opens the link in their own browser and creates an account.
   const other = await (await browser.newContext()).newPage();
@@ -1719,6 +1826,7 @@ test("registry: submit an app, review and publish it, then add it to the catalog
 
   // Submit a signed package with notes for the reviewers.
   const chooser = page.waitForEvent("filechooser");
+  await dialog.getByRole("button", { name: "Submit an app" }).click();
   await dialog.getByRole("button", { name: "Choose a package" }).click();
   await (await chooser).setFiles(pkg!);
   await dialog.getByLabel("Notes for the reviewers").fill("Adds a link to the project page.");
@@ -2136,6 +2244,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await form.getByRole("button", { name: "Create token" }).click();
   const token = (await dialog.getByTestId("api-token").textContent()) ?? "";
   expect(token).toMatch(/^bgk_/);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -2504,7 +2613,25 @@ test("settings: sections, theme and language", async () => {
     "Other apps (MCP)",
     "Import",
   ]);
+  // The panel keeps its size and its place whatever the tab shows: nothing jumps.
+  const frame = page.locator(".mantine-Modal-content").first();
+  const before = await frame.boundingBox();
+  for (const name of ["Models", "Voice", "Usage & budgets", "Email"]) {
+    await sections.getByRole("tab", { name, exact: true }).click();
+    await expect(page.getByRole("tabpanel", { name, exact: true })).toBeVisible();
+    expect(await frame.boundingBox(), name).toEqual(before);
+  }
   await page.keyboard.press("Escape");
+  // One search button, not one per screen size.
+  await expect(page.getByRole("button", { name: /search/i })).toHaveCount(1);
+  // Nothing to send: the button is off and says why.
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+  await page.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toHaveText("Write something or attach a file first.");
+  // Text fields draw no outline when focused.
+  const message = page.getByRole("textbox", { name: "Message Bragnan" });
+  await message.focus();
+  expect(await message.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
   await openAccount("Your account");
   await expect(page.getByRole("tablist", { name: "Account sections" }).getByRole("tab")).toHaveText([
     "Profile",

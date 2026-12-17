@@ -1,11 +1,11 @@
 "use client";
 
-import { Badge, Button, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconDevices, IconLogout } from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
@@ -13,6 +13,8 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
+import { InfoBadge } from "../Explain";
 import { BrowserSettings } from "./BrowserSettings";
 import { VoiceSettings } from "./VoiceSettings";
 import { BudgetsSettings } from "./BudgetsSettings";
@@ -88,7 +90,9 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       <Tabs.List
         aria-label={t(`sectionsOf.${panel}`)}
         className={
-          narrow ? "flex-nowrap overflow-x-auto pb-1" : "shrink-0 self-start border-r border-line pr-4"
+          narrow
+            ? "flex-nowrap overflow-x-auto pb-1"
+            : "sticky top-0 shrink-0 self-start border-r border-line pr-4"
         }
       >
         {tabs.map(({ id, icon: Icon }) => (
@@ -275,7 +279,7 @@ function Guide() {
 
 function Sessions() {
   const t = useTranslations();
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const { data, isLoading, error, refetch } = useSessions();
   const revoke = useRevokeSession();
   const logout = useLogout();
@@ -291,8 +295,10 @@ function Sessions() {
     );
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-sm text-muted">{t("settings.sessionsIntro")}</p>
-      <DevicePairing />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-sm text-muted">{t("settings.sessionsIntro")}</p>
+        <DevicePairing />
+      </div>
       <ul className="m-0 list-none divide-y divide-line p-0" aria-label={t("pairing.devices")}>
         {data?.map((s) => (
           <li key={s.id} className="flex items-center gap-3 py-3">
@@ -302,11 +308,13 @@ function Sessions() {
                 {s.device_name ?? s.user_agent ?? t("settings.unknownDevice")}
               </b>
               <small className="block text-[11px] text-muted">
-                {s.kind} · {t("settings.lastSeen", { date: format.relativeTime(new Date(s.last_seen_at)) })}
+                {s.kind} · {t("settings.lastSeen", { date: ago(s.last_seen_at) })}
               </small>
             </div>
             {s.current ? (
-              <Badge variant="light">{t("settings.currentDevice")}</Badge>
+              <InfoBadge info={t("settings.currentDeviceInfo")} variant="light">
+                {t("settings.currentDevice")}
+              </InfoBadge>
             ) : (
               <Button
                 size="xs"

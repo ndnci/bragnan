@@ -4,6 +4,7 @@ import { Button, Modal } from "@mantine/core";
 import { IconShieldCheck } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppVersion } from "@/lib/api";
+import { rich } from "@/lib/rich";
 import { describePermission } from "./text";
 
 /**
@@ -57,7 +58,7 @@ export function PermissionReview({
             </ul>
           </>
         )}
-        <p className="m-0 text-xs text-muted">{t("review.always")}</p>
+        <p className="m-0 text-xs text-muted">{t.rich("review.always", rich)}</p>
         <div className="flex justify-end gap-2">
           <Button variant="default" onClick={onClose}>
             {tc("cancel")}

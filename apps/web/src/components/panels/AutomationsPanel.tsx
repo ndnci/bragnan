@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Badge, Button, Switch, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Switch, Tooltip } from "@mantine/core";
 import { IconPlayerPlay, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -12,6 +12,7 @@ import {
   type Automation,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
 import { SignIns } from "./automations/SignIns";
@@ -105,14 +106,14 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
           <span aria-hidden="true">·</span>
           <span>{t(`actions.${a.action}`)}</span>
           {a.created_by_agent && (
-            <Badge size="xs" variant="light" color="accent">
+            <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
               {t("byAgent")}
-            </Badge>
+            </InfoBadge>
           )}
           {!active && (
-            <Badge size="xs" variant="light" color="gray">
+            <InfoBadge info={t("pausedInfo")} size="xs" variant="light" color="gray">
               {t("paused")}
-            </Badge>
+            </InfoBadge>
           )}
           {active && a.next_run_at && (
             <span>
@@ -128,20 +129,22 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
         </span>
       </button>
       <div className="flex items-center gap-1">
-        <Tooltip label={t("runNow")}>
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={t("runNowNamed", { name: a.name })}
-            disabled={!active}
-            loading={run.isPending}
-            onClick={() =>
-              run.mutate(a.id, { onSuccess: () => notify.saved(t("queued")), onError: notify.error })
-            }
-          >
-            <IconPlayerPlay size={16} aria-hidden="true" />
-          </ActionIcon>
-        </Tooltip>
+        <DisabledReason reason={active ? null : t("runPaused")}>
+          <Tooltip label={t("runNow")} disabled={!active}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={t("runNowNamed", { name: a.name })}
+              disabled={!active}
+              loading={run.isPending}
+              onClick={() =>
+                run.mutate(a.id, { onSuccess: () => notify.saved(t("queued")), onError: notify.error })
+              }
+            >
+              <IconPlayerPlay size={16} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        </DisabledReason>
         <Tooltip label={t("delete")}>
           <ActionIcon
             variant="subtle"

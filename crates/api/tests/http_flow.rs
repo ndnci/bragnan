@@ -694,6 +694,37 @@ async fn provider_settings_never_return_keys() {
 }
 
 #[tokio::test]
+async fn administrators_choose_memory_search() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let provider =
+        |shared: bool| json!({ "kind": "openai", "api_key": "sk-test-0123456789", "shared": shared });
+    let choose = |id: &Value| json!({ "mode": "provider", "provider_id": id, "model": "embed-1", "allow_remote": true });
+    let (_, _, personal) = call(&app, send("POST", "/api/v1/providers", provider(false))).await;
+    let (_, _, shared) = call(&app, send("POST", "/api/v1/providers", provider(true))).await;
+
+    let uri = "/api/v1/admin/embeddings";
+    let (s, _, v) = call(&app, send("PUT", uri, choose(&personal["id"]))).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("shared_only"))
+    );
+    let (s, _, v) = call(&app, send("PUT", uri, choose(&shared["id"]))).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        (&v["mode"], &v["provider_id"], &v["model"], &v["allow_remote"]),
+        (&json!("provider"), &shared["id"], &json!("embed-1"), &json!(true))
+    );
+}
+
+#[tokio::test]
 async fn permissions_kill_switches_and_run_controls() {
     let (app, db) = app().await;
     let (cookie, csrf) = signed_in(&app, &db).await;

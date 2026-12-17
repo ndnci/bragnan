@@ -1,9 +1,10 @@
 "use client";
 
-import { Alert, Badge, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
+import { Alert, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason, InfoBadge } from "@/components/Explain";
 import {
   draftPackageUrl,
   draftScreenshotUrl,
@@ -16,6 +17,7 @@ import {
   type AppDraftDetail,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { useRelativeTime } from "@/lib/time";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "../ui";
 import { PermissionReview } from "./PermissionReview";
 
@@ -39,7 +41,7 @@ function status(d: AppDraft): { key: string; color: string } {
 function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useTranslations("drafts");
   const drafts = useAppDrafts();
-  const format = useFormatter();
+  const ago = useRelativeTime();
   if (!drafts.data) return <PanelSkeleton rows={2} />;
   return (
     <Card id="drafts" title={t("title")} intro={t("intro")}>
@@ -62,13 +64,13 @@ function DraftList({ onOpen }: { onOpen: (id: string) => void }) {
                       {t("line", {
                         id: d.app_id ?? "—",
                         revision: d.revision,
-                        when: format.relativeTime(new Date(d.updated_at)),
+                        when: ago(d.updated_at),
                       })}
                     </span>
                   </span>
-                  <Badge size="xs" variant="light" color={s.color}>
+                  <InfoBadge info={t(`statusInfo.${s.key}`)} size="xs" variant="light" color={s.color}>
                     {t(`status.${s.key}`)}
-                  </Badge>
+                  </InfoBadge>
                 </button>
               </li>
             );
@@ -104,6 +106,8 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
   const s = status(d);
   const registry = list.data?.registry ?? false;
 
+  const shareBlocked = !d.built ? t("needsBuild") : d.secret_lines.length > 0 ? t("holdsSecrets") : null;
+
   return (
     <div className="flex flex-col gap-4">
       <BackButton onBack={onBack} />
@@ -112,9 +116,9 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
         title={name}
         intro={t("summaryIntro")}
         actions={
-          <Badge variant="light" color={s.color}>
+          <InfoBadge info={t(`statusInfo.${s.key}`)} variant="light" color={s.color}>
             {t(`status.${s.key}`)}
-          </Badge>
+          </InfoBadge>
         }
       >
         <p className="m-0 text-sm">
@@ -127,30 +131,36 @@ function DraftDetails({ id, onBack }: { id: string; onBack: () => void }) {
         )}
         {!d.built && <p className="m-0 text-xs text-muted">{t("askBuild")}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="compact-sm" disabled={!d.built} onClick={() => setReviewing(true)}>
-            {t("install")}
-          </Button>
+          <DisabledReason reason={d.built ? null : t("needsBuild")}>
+            <Button size="compact-sm" disabled={!d.built} onClick={() => setReviewing(true)}>
+              {t("install")}
+            </Button>
+          </DisabledReason>
           {registry && (
+            <DisabledReason reason={shareBlocked}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                disabled={shareBlocked !== null}
+                onClick={() => setPublishing(true)}
+              >
+                {t("publish")}
+              </Button>
+            </DisabledReason>
+          )}
+          <DisabledReason reason={shareBlocked}>
             <Button
               size="compact-sm"
               variant="default"
-              disabled={!d.built || d.secret_lines.length > 0}
-              onClick={() => setPublishing(true)}
+              component="a"
+              href={shareBlocked === null ? draftPackageUrl(d.id) : undefined}
+              download
+              disabled={shareBlocked !== null}
+              leftSection={<IconDownload size={14} aria-hidden="true" />}
             >
-              {t("publish")}
+              {t("download")}
             </Button>
-          )}
-          <Button
-            size="compact-sm"
-            variant="default"
-            component="a"
-            href={d.built && d.secret_lines.length === 0 ? draftPackageUrl(d.id) : undefined}
-            download
-            disabled={!d.built || d.secret_lines.length > 0}
-            leftSection={<IconDownload size={14} aria-hidden="true" />}
-          >
-            {t("download")}
-          </Button>
+          </DisabledReason>
           <Button
             size="compact-sm"
             variant="subtle"
@@ -246,15 +256,11 @@ function BackButton({ onBack }: { onBack: () => void }) {
 function BuildCard({ draft }: { draft: AppDraftDetail }) {
   const t = useTranslations("drafts");
   const tr = useTranslations("registry");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const b = draft.build;
   if (!b) return null;
   return (
-    <Card
-      id="draft-build"
-      title={t("build.title")}
-      intro={t("build.intro", { when: format.relativeTime(new Date(b.at)) })}
-    >
+    <Card id="draft-build" title={t("build.title")} intro={t("build.intro", { when: ago(b.at) })}>
       {b.status !== "passed" && (
         <Alert color="red" title={t(`build.failedAt.${b.stage}`)}>
           {t("build.failedHint")}
@@ -301,14 +307,15 @@ function BuildCard({ draft }: { draft: AppDraftDetail }) {
               key={c.code}
               className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
             >
-              <Badge
+              <InfoBadge
+                info={tr(`checksInfo.${c.status}`)}
                 size="xs"
                 variant="light"
                 className="mt-0.5 shrink-0"
                 color={c.status === "pass" ? "green" : c.status === "warn" ? "yellow" : "red"}
               >
                 {tr(`checks.${c.status}`)}
-              </Badge>
+              </InfoBadge>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm">{tr(`checks.codes.${c.code}`)}</span>
                 <span className="block text-xs text-muted">{c.detail}</span>
@@ -399,24 +406,26 @@ function PublishModal({
           <Button variant="default" onClick={onClose}>
             {tc("cancel")}
           </Button>
-          <Button
-            disabled={!reviewed}
-            loading={submit.isPending}
-            onClick={() =>
-              submit.mutate(
-                { id: draft.id, notes },
-                {
-                  onSuccess: (s) => {
-                    onClose();
-                    openSubmission(s.id);
+          <DisabledReason reason={reviewed ? null : t("needsReviewed")}>
+            <Button
+              disabled={!reviewed}
+              loading={submit.isPending}
+              onClick={() =>
+                submit.mutate(
+                  { id: draft.id, notes },
+                  {
+                    onSuccess: (s) => {
+                      onClose();
+                      openSubmission(s.id);
+                    },
+                    onError: notify.error,
                   },
-                  onError: notify.error,
-                },
-              )
-            }
-          >
-            {t("publish")}
-          </Button>
+                )
+              }
+            >
+              {t("publish")}
+            </Button>
+          </DisabledReason>
         </div>
       </div>
     </Modal>

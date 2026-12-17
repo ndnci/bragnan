@@ -8,6 +8,7 @@ import { useAutomationCalendar, useTasks, type TaskQuery } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { addDays, addMonths, utc, weeksOf } from "@/lib/calendar";
+import { DisabledReason } from "../../Explain";
 import { isOverdue, type Task } from "./meta";
 
 /** Entries shown in a day before "+N more". */
@@ -87,16 +88,18 @@ export function Calendar({ base, onOpen }: { base: TaskQuery; onOpen: (id: strin
         <ActionIcon variant="default" aria-label={t("next")} onClick={() => setMonth(addMonths(month, 1))}>
           <IconChevronRight size={16} />
         </ActionIcon>
-        <Button
-          size="compact-xs"
-          variant="default"
-          disabled={month === today.slice(0, 7)}
-          onClick={() => setMonth(today.slice(0, 7))}
-        >
-          {t("today")}
-        </Button>
+        <DisabledReason reason={month === today.slice(0, 7) ? t("todayShown") : null}>
+          <Button
+            size="compact-xs"
+            variant="default"
+            disabled={month === today.slice(0, 7)}
+            onClick={() => setMonth(today.slice(0, 7))}
+          >
+            {t("today")}
+          </Button>
+        </DisabledReason>
       </div>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="calendar-month">
         <table aria-labelledby="calendar-month" className="w-full min-w-[640px] table-fixed border-collapse">
           <thead>
             <tr>

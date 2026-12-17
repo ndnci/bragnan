@@ -3,9 +3,10 @@
 import { ActionIcon, Loader, Popover, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconHistory, IconSearch } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { type RecentRequest, useRecentRequests } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
 
 /**
  * The person's recent requests, from the composer: reopen one to see its result again and carry
@@ -13,7 +14,7 @@ import { type RecentRequest, useRecentRequests } from "@/lib/api";
  */
 export function RecentRequests({ onOpen }: { onOpen: (r: RecentRequest) => void }) {
   const t = useTranslations("composer.recent");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const [opened, setOpened] = useState(false);
   const [query, setQuery] = useState("");
   const [q] = useDebouncedValue(query.trim(), 250);
@@ -78,7 +79,7 @@ export function RecentRequests({ onOpen }: { onOpen: (r: RecentRequest) => void 
                   >
                     <span className="line-clamp-2 text-[13px]">{r.question}</span>
                     <span className="text-[11px] text-muted">
-                      {format.relativeTime(new Date(r.created_at))}
+                      {ago(r.created_at)}
                       {r.context_title && ` · ${t("topic", { title: r.context_title })}`}
                     </span>
                   </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, Checkbox, Select, Switch, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Select, Switch, TextInput } from "@mantine/core";
 import {
   IconArchive,
   IconArrowBackUp,
@@ -10,7 +10,7 @@ import {
   IconPinnedOff,
   IconTrash,
 } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   useContextMessages,
@@ -21,6 +21,8 @@ import {
   useSplitContext,
   useUpdateContext,
 } from "@/lib/api";
+import { useRelativeTime } from "@/lib/time";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Context = Schemas["Context"];
@@ -85,9 +87,9 @@ export function Topics() {
             value={title}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <Button type="submit" size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
             {t("topics.create")}
-          </Button>
+          </SubmitButton>
         </form>
       </Card>
     </div>
@@ -106,7 +108,7 @@ function TopicRow({
   onToggle: () => void;
 }) {
   const t = useTranslations("memory");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   const update = useUpdateContext();
   const forget = useForgetContext();
   const notify = useNotify();
@@ -153,11 +155,11 @@ function TopicRow({
             <span aria-hidden="true">·</span>
             <span>{t("topics.memories", { count: c.memory_count })}</span>
             <span aria-hidden="true">·</span>
-            <span>{format.relativeTime(new Date(c.last_active_at))}</span>
+            <span>{ago(c.last_active_at)}</span>
             {c.pinned && (
-              <Badge size="xs" variant="light" color="accent">
+              <InfoBadge info={t("topics.pinnedInfo")} size="xs" variant="light" color="accent">
                 {t("topics.pinned")}
-              </Badge>
+              </InfoBadge>
             )}
           </div>
           {c.summary && <p className="m-0 mt-1 text-xs text-muted">{c.summary}</p>}
@@ -250,27 +252,29 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
           value={title}
           onChange={(e) => setTitle(e.currentTarget.value)}
         />
-        <Button
-          size="compact-sm"
-          variant="default"
-          mb={2}
-          disabled={picked.length === 0 || !title.trim()}
-          loading={split.isPending}
-          onClick={() =>
-            split.mutate(
-              { id: c.id, title: title.trim(), message_ids: picked },
-              {
-                onError: notify.error,
-                onSuccess: () => {
-                  setPicked([]);
-                  setTitle("");
+        <DisabledReason reason={picked.length === 0 || !title.trim() ? t("topics.splitNeeds") : null}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            mb={2}
+            disabled={picked.length === 0 || !title.trim()}
+            loading={split.isPending}
+            onClick={() =>
+              split.mutate(
+                { id: c.id, title: title.trim(), message_ids: picked },
+                {
+                  onError: notify.error,
+                  onSuccess: () => {
+                    setPicked([]);
+                    setTitle("");
+                  },
                 },
-              },
-            )
-          }
-        >
-          {t("topics.split", { count: picked.length })}
-        </Button>
+              )
+            }
+          >
+            {t("topics.split", { count: picked.length })}
+          </Button>
+        </DisabledReason>
       </div>
       {others.length > 0 && (
         <div className="flex flex-wrap items-end gap-2">
@@ -282,16 +286,18 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
             onChange={setInto}
             data={others.map((o) => ({ value: o.id, label: o.title }))}
           />
-          <Button
-            size="compact-sm"
-            variant="default"
-            mb={2}
-            disabled={!into}
-            loading={merge.isPending}
-            onClick={() => into && merge.mutate({ id: c.id, into }, { onError: notify.error })}
-          >
-            {t("topics.merge")}
-          </Button>
+          <DisabledReason reason={into ? null : t("topics.mergeNeeds")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              mb={2}
+              disabled={!into}
+              loading={merge.isPending}
+              onClick={() => into && merge.mutate({ id: c.id, into }, { onError: notify.error })}
+            >
+              {t("topics.merge")}
+            </Button>
+          </DisabledReason>
         </div>
       )}
     </div>

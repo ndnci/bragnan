@@ -130,6 +130,7 @@ filechooser
 flate
 Flocalhost
 Foauth
+formatjs
 fract
 frameloop
 Fruntime
@@ -199,6 +200,7 @@ MASTERKEY
 mawk
 MAXTIME
 memsize
+messageformat
 Meteo
 mmin
 MMYY
@@ -273,6 +275,7 @@ PYTHONSTARTUP
 quicktime
 QUJD
 Qulcy
+qwen
 readyz
 REALBASE
 REEXEC
@@ -356,6 +359,7 @@ Unconfigured
 unionpay
 Unlicense
 unrun
+unstub
 urandom
 ustar
 utoipa

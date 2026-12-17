@@ -26,6 +26,8 @@ import {
   type ActivityFilter,
 } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
+import { useRelativeTime } from "@/lib/time";
+import { DisabledReason } from "../Explain";
 import { RunMap } from "./activity/RunMap";
 import { statusColor } from "./activity/status";
 import { StepInspector } from "./activity/StepInspector";
@@ -121,7 +123,7 @@ export default function ActivityPanel() {
 
 function RunRow({ run, active, onOpen }: { run: ActivityRun; active: boolean; onOpen: () => void }) {
   const t = useTranslations("activity");
-  const format = useFormatter();
+  const ago = useRelativeTime();
   return (
     <button
       type="button"
@@ -140,7 +142,7 @@ function RunRow({ run, active, onOpen }: { run: ActivityRun; active: boolean; on
       <span className="text-xs text-muted">
         {t(`status.${run.status}`)} · {t("steps", { count: run.steps })}
         {run.pending_approvals > 0 && <> · {t("approvals", { count: run.pending_approvals })}</>} ·{" "}
-        <time dateTime={run.created_at}>{format.relativeTime(new Date(run.created_at))}</time>
+        <time dateTime={run.created_at}>{ago(run.created_at)}</time>
       </span>
     </button>
   );
@@ -271,31 +273,35 @@ function RunHeader({ graph, currency }: { graph: ActivityGraph; currency: string
               </Button>
             ) : (
               running && (
-                <Button
-                  size="xs"
-                  variant="default"
-                  leftSection={<IconPlayerPause size={14} aria-hidden="true" />}
-                  disabled={run.pause_requested}
-                  loading={pause.isPending}
-                  onClick={() => pause.mutate(run.id, after)}
-                >
-                  {run.pause_requested ? tr("pausing") : tr("pause")}
-                </Button>
+                <DisabledReason reason={run.pause_requested ? tr("pauseRequested") : null}>
+                  <Button
+                    size="xs"
+                    variant="default"
+                    leftSection={<IconPlayerPause size={14} aria-hidden="true" />}
+                    disabled={run.pause_requested}
+                    loading={pause.isPending}
+                    onClick={() => pause.mutate(run.id, after)}
+                  >
+                    {run.pause_requested ? tr("pausing") : tr("pause")}
+                  </Button>
+                </DisabledReason>
               )
             )}
-            <Button
-              size="xs"
-              variant="light"
-              color="red"
-              leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
-              disabled={run.cancel_requested}
-              loading={cancel.isPending}
-              onClick={() => {
-                if (window.confirm(t("confirmStop"))) cancel.mutate(run.id, after);
-              }}
-            >
-              {t("stop")}
-            </Button>
+            <DisabledReason reason={run.cancel_requested ? t("stopRequested") : null}>
+              <Button
+                size="xs"
+                variant="light"
+                color="red"
+                leftSection={<IconPlayerStop size={14} aria-hidden="true" />}
+                disabled={run.cancel_requested}
+                loading={cancel.isPending}
+                onClick={() => {
+                  if (window.confirm(t("confirmStop"))) cancel.mutate(run.id, after);
+                }}
+              >
+                {t("stop")}
+              </Button>
+            </DisabledReason>
           </div>
         )}
       </div>

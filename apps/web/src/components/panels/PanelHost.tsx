@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { menuItems } from "@/lib/menu";
 import { useUi, type PanelId } from "@/lib/store";
+import { useFormOpen } from "../FormModal";
 
 // Heavy modules are loaded only when their panel opens.
 const SettingsPanel = dynamic(() => import("./SettingsPanel"));
@@ -47,6 +48,7 @@ export function PanelHost() {
   const open = useUi((s) => s.panel !== null);
   const panel = useUi((s) => s.panel ?? s.lastPanel);
   const close = useUi((s) => s.closePanel);
+  const formOpen = useFormOpen();
   const item = menuItems.find((m) => m.id === panel);
   const Body = panel ? implemented[panel] : undefined;
   const Icon = item?.icon ?? (panel ? extraIcons[panel] : undefined);
@@ -55,7 +57,9 @@ export function PanelHost() {
     <Modal
       opened={open}
       onClose={close}
+      closeOnEscape={!formOpen}
       size={980}
+      className="panel-modal"
       centered
       closeButtonProps={{ "aria-label": t("common.close") }}
       title={
@@ -66,11 +70,13 @@ export function PanelHost() {
                 <Icon size={20} stroke={1.55} aria-hidden="true" />
               </span>
             )}
-            <span>
-              <span className="block text-[19px] font-semibold tracking-[-0.4px]">
+            <span className="flex flex-col gap-1.5">
+              <span className="block text-[19px] font-semibold leading-tight tracking-[-0.4px]">
                 {t(`menu.items.${panel}.label`)}
               </span>
-              <span className="block text-xs text-muted">{t(`menu.items.${panel}.description`)}</span>
+              <span className="block text-xs leading-snug text-muted">
+                {t(`menu.items.${panel}.description`)}
+              </span>
             </span>
           </div>
         )

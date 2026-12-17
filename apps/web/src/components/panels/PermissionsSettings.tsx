@@ -1,11 +1,12 @@
 "use client";
 
-import { Badge, SegmentedControl, Switch } from "@mantine/core";
+import { SegmentedControl, Switch } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertOctagon } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { InfoBadge } from "../Explain";
 import { PanelSkeleton } from "./ui";
 
 type Choice = "default" | "allow" | "ask" | "deny";
@@ -16,6 +17,7 @@ type Choice = "default" | "allow" | "ask" | "deny";
  */
 export function PermissionsSettings() {
   const t = useTranslations("settings.permissions");
+  const tr = useTranslations("run.approval");
   const tc = useTranslations();
   const format = useFormatter();
   const tools = useTools();
@@ -54,17 +56,22 @@ export function PermissionsSettings() {
               <li key={tool.name} className="py-3" data-testid={`tool-${tool.name}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium">{tool.title}</span>
-                  <Badge size="xs" variant="light" color={riskColor(tool.risk)}>
+                  <InfoBadge
+                    info={tr(`riskInfo.${tool.risk}`)}
+                    size="xs"
+                    variant="light"
+                    color={riskColor(tool.risk)}
+                  >
                     {t(`risk.${tool.risk}`)}
-                  </Badge>
-                  <Badge size="xs" variant="outline" color="gray">
+                  </InfoBadge>
+                  <InfoBadge info={t(`effectInfo.${tool.effect}`)} size="xs" variant="outline" color="gray">
                     {t(`effect.${tool.effect}`)}
-                  </Badge>
+                  </InfoBadge>
                   <span className="ml-auto text-[11px] text-muted">
                     {t("effective", { decision: t(`decision.${tool.effective}`) })}
                   </span>
                 </div>
-                <p className="m-0 mt-1 text-xs text-muted">{tool.description}</p>
+                <p className="m-0 mt-1 text-xs text-muted [overflow-wrap:anywhere]">{tool.description}</p>
                 <SegmentedControl
                   mt="xs"
                   size="xs"

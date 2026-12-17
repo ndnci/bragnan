@@ -140,7 +140,7 @@ sed -i "s/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=$recipient/" "$dir/.env"
 step "change the data, then restore the encrypted backup"
 psql "UPDATE users SET display_name = 'Changed'"
 in_objects 'echo changed > /data/restore-marker'
-check "a corrupted backup is refused" bash -c "cp '$enc' '$tmp/bad.tar.age'; cut -d' ' -f1 '$enc.sha256' | sed 's/^./0/' > '$tmp/bad.tar.age.sha256'; ! '$dir/install.sh' restore '$tmp/bad.tar.age' --identity '$tmp/age.key' --yes >/dev/null 2>&1"
+check "a corrupted backup is refused" bash -c "cp '$enc' '$tmp/bad.tar.age'; printf '%064d\\n' 0 > '$tmp/bad.tar.age.sha256'; ! '$dir/install.sh' restore '$tmp/bad.tar.age' --identity '$tmp/age.key' --yes >/dev/null 2>&1"
 "$dir/install.sh" restore "$enc" --identity "$tmp/age.key" --yes >"$log" 2>&1
 check "the user is back" test "$(psql "SELECT display_name FROM users")" = Ada
 check "the files are back" test "$(in_objects 'cat /data/restore-marker')" = original

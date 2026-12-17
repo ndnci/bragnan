@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useBrowserSettings, useDeleteBrowserRecordings, useSetBrowserSettings } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { rich } from "@/lib/rich";
 import { Card, useNotify } from "./ui";
 
 /**
@@ -45,7 +46,7 @@ function BrowserForm({
         className="self-start"
       />
       <p className="m-0 text-xs text-muted" data-testid="browser-recording-hint">
-        {recording === "off" ? t("offHint") : t("capturesHint")}
+        {recording === "off" ? t("offHint") : t.rich("capturesHint", rich)}
       </p>
       {recording === "captures" && (
         <p className="m-0 rounded-xl border border-warn/40 p-3 text-xs" role="note">

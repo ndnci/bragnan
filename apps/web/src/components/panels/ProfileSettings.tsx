@@ -8,11 +8,13 @@ import { useMemo, useState } from "react";
 import {
   useModelProfiles,
   useProviderCatalog,
+  useProviderName,
   useProviders,
   useSetModelProfile,
   useSetModelRoutes,
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { DisabledReason } from "../Explain";
 import { PanelSkeleton } from "./ui";
 
 const PROFILES = ["economical", "balanced", "performance", "local_private"] as const;
@@ -46,6 +48,7 @@ export function ProfileSettings() {
   const profiles = useModelProfiles();
   const providers = useProviders();
   const catalog = useProviderCatalog();
+  const providerName = useProviderName();
   const setProfile = useSetModelProfile();
   const setRoutes = useSetModelRoutes();
   const [editing, setEditing] = useState<string | null>(null);
@@ -152,7 +155,7 @@ export function ProfileSettings() {
                     aria-label={t("provider", { n: i + 1 })}
                     placeholder={t("chooseProvider")}
                     value={r.provider_id}
-                    data={usable.map((p) => ({ value: p.id, label: p.label }))}
+                    data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
                     onChange={(v) =>
                       setRows((all) => all.map((x, j) => (j === i ? { provider_id: v, model: "" } : x)))
                     }
@@ -167,24 +170,28 @@ export function ProfileSettings() {
                     onChange={(v) => setRows((all) => all.map((x, j) => (j === i ? { ...x, model: v } : x)))}
                   />
                   <div className="flex w-[92px] shrink-0 justify-end gap-1">
-                    <ActionIcon
-                      variant="subtle"
-                      color="gray"
-                      aria-label={t("moveUp")}
-                      disabled={i === 0}
-                      onClick={() => move(i, -1)}
-                    >
-                      <IconArrowUp size={16} />
-                    </ActionIcon>
-                    <ActionIcon
-                      variant="subtle"
-                      color="gray"
-                      aria-label={t("moveDown")}
-                      disabled={i === rows.length - 1}
-                      onClick={() => move(i, 1)}
-                    >
-                      <IconArrowDown size={16} />
-                    </ActionIcon>
+                    <DisabledReason reason={i === 0 ? t("firstAlready") : null}>
+                      <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("moveUp")}
+                        disabled={i === 0}
+                        onClick={() => move(i, -1)}
+                      >
+                        <IconArrowUp size={16} />
+                      </ActionIcon>
+                    </DisabledReason>
+                    <DisabledReason reason={i === rows.length - 1 ? t("lastAlready") : null}>
+                      <ActionIcon
+                        variant="subtle"
+                        color="gray"
+                        aria-label={t("moveDown")}
+                        disabled={i === rows.length - 1}
+                        onClick={() => move(i, 1)}
+                      >
+                        <IconArrowDown size={16} />
+                      </ActionIcon>
+                    </DisabledReason>
                     <ActionIcon
                       variant="subtle"
                       color="gray"
@@ -201,15 +208,25 @@ export function ProfileSettings() {
         )}
         <p className="m-0 text-[11px] text-muted">{t("fallbackHelp")}</p>
         <div>
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconPlus size={14} />}
-            disabled={rows.length >= MAX_MODELS || usable.length === 0}
-            onClick={() => setRows((r) => [...r, { provider_id: null, model: "" }])}
+          <DisabledReason
+            reason={
+              usable.length === 0
+                ? t("noUsable")
+                : rows.length >= MAX_MODELS
+                  ? t("maxModels", { count: MAX_MODELS })
+                  : null
+            }
           >
-            {rows.length === 0 ? t("addModel") : t("addFallback")}
-          </Button>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconPlus size={14} />}
+              disabled={rows.length >= MAX_MODELS || usable.length === 0}
+              onClick={() => setRows((r) => [...r, { provider_id: null, model: "" }])}
+            >
+              {rows.length === 0 ? t("addModel") : t("addFallback")}
+            </Button>
+          </DisabledReason>
         </div>
         <div className="flex flex-col gap-2 border-t border-line pt-3" data-testid="route-light">
           <p className="m-0 text-sm font-medium">{t("light.title")}</p>
@@ -222,7 +239,7 @@ export function ProfileSettings() {
                 aria-label={t("light.provider")}
                 placeholder={t("chooseProvider")}
                 value={light.provider_id}
-                data={usable.map((p) => ({ value: p.id, label: p.label }))}
+                data={usable.map((p) => ({ value: p.id, label: providerName(p) }))}
                 onChange={(v) => setLight({ provider_id: v, model: "" })}
               />
               <Autocomplete
@@ -247,47 +264,53 @@ export function ProfileSettings() {
             </div>
           ) : (
             <div>
-              <Button
-                size="compact-sm"
-                variant="default"
-                leftSection={<IconPlus size={14} />}
-                disabled={rows.length === 0 || usable.length === 0}
-                onClick={() => setLight({ provider_id: null, model: "" })}
+              <DisabledReason
+                reason={usable.length === 0 ? t("noUsable") : rows.length === 0 ? t("lightNeeds") : null}
               >
-                {t("light.add")}
-              </Button>
+                <Button
+                  size="compact-sm"
+                  variant="default"
+                  leftSection={<IconPlus size={14} />}
+                  disabled={rows.length === 0 || usable.length === 0}
+                  onClick={() => setLight({ provider_id: null, model: "" })}
+                >
+                  {t("light.add")}
+                </Button>
+              </DisabledReason>
             </div>
           )}
           <p className="m-0 text-[11px] text-muted">{t("light.help")}</p>
         </div>
         <div className="flex justify-end">
-          <Button
-            size="compact-sm"
-            disabled={!dirty || !complete}
-            loading={setRoutes.isPending}
-            onClick={() =>
-              setRoutes.mutate(
-                {
-                  profile,
-                  models: rows.map((r) => ({ provider_id: r.provider_id ?? "", model: r.model.trim() })),
-                  light: light ? { provider_id: light.provider_id ?? "", model: light.model.trim() } : null,
-                },
-                {
-                  onError,
-                  onSuccess: () => {
-                    setDraft(null);
-                    notifications.show({
-                      message: tc("common.saved"),
-                      color: "accent",
-                      closeButtonProps: { "aria-label": tc("common.close") },
-                    });
+          <DisabledReason reason={!dirty ? tc("common.nothingChanged") : !complete ? t("incomplete") : null}>
+            <Button
+              size="compact-sm"
+              disabled={!dirty || !complete}
+              loading={setRoutes.isPending}
+              onClick={() =>
+                setRoutes.mutate(
+                  {
+                    profile,
+                    models: rows.map((r) => ({ provider_id: r.provider_id ?? "", model: r.model.trim() })),
+                    light: light ? { provider_id: light.provider_id ?? "", model: light.model.trim() } : null,
                   },
-                },
-              )
-            }
-          >
-            {t("save")}
-          </Button>
+                  {
+                    onError,
+                    onSuccess: () => {
+                      setDraft(null);
+                      notifications.show({
+                        message: tc("common.saved"),
+                        color: "accent",
+                        closeButtonProps: { "aria-label": tc("common.close") },
+                      });
+                    },
+                  },
+                )
+              }
+            >
+              {t("save")}
+            </Button>
+          </DisabledReason>
         </div>
       </div>
     </section>

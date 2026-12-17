@@ -29,6 +29,7 @@ import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@/lib/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { SubmitButton } from "../../Explain";
 import { Card, useNotify } from "../ui";
 
 type Trigger = AutomationDefinition["trigger"];
@@ -513,9 +514,9 @@ export function AutomationEditor({
           >
             {t("preview.button")}
           </Button>
-          <Button type="submit" size="compact-sm" loading={save.isPending} disabled={!name.trim()}>
+          <SubmitButton size="compact-sm" loading={save.isPending} disabled={!name.trim()}>
             {a ? tc("common.save") : t("create")}
-          </Button>
+          </SubmitButton>
         </div>
       </form>
       {a?.trigger === "webhook" && <WebhookSecret automation={a} />}

@@ -5,33 +5,12 @@ import { ApiError, unwrap } from "@bragnan/sdk";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell } from "@/components/AuthShell";
 import { api, useOidcStatus, useSetupStatus } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
-
-let capturedToken: string | undefined;
-let capturedOutcome: string | undefined;
-/**
- * Reads the URL fragment once (the fragment is never sent to servers): the one-time token of a
- * setup link, or how a sign-in at the provider ended.
- */
-function capture() {
-  if (capturedToken !== undefined) return;
-  const p = new URLSearchParams(window.location.hash.slice(1));
-  capturedToken = p.get("token") ?? "";
-  capturedOutcome = p.get("oidc") ?? "";
-}
-function fragmentToken(): string {
-  capture();
-  return capturedToken ?? "";
-}
-function fragmentOutcome(): string {
-  capture();
-  return capturedOutcome ?? "";
-}
-const noopSubscribe = () => () => {};
+import { setupLink } from "@/lib/setupLink";
 
 export default function SetupPage() {
   const t = useTranslations();
@@ -39,23 +18,19 @@ export default function SetupPage() {
   const currentLocale = useLocale();
   const status = useSetupStatus();
   const oidc = useOidcStatus();
-  const outcome = useSyncExternalStore(noopSubscribe, fragmentOutcome, () => "");
+  const link = useSyncExternalStore(setupLink.subscribe, setupLink.get, setupLink.getServer);
+  const { token: initialToken, outcome } = link;
   const [withLink, setWithLink] = useState(false);
-  const initialToken = useSyncExternalStore(noopSubscribe, fragmentToken, () => "");
-  const [tokenInput, setToken] = useState<string | null>(null);
-  const token = tokenInput ?? initialToken;
+  // Typed by hand, until another link is opened in this tab.
+  const [typed, setTyped] = useState<{ over: string; token: string } | null>(null);
+  const token = typed?.over === initialToken ? typed.token : initialToken;
+  const [missing, setMissing] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [locale, setLocale] = useState(currentLocale);
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
-
-  // Remove the token, or the provider's answer, from the address bar once captured.
-  useEffect(() => {
-    if ((initialToken || outcome) && window.location.hash)
-      history.replaceState(null, "", window.location.pathname);
-  }, [initialToken, outcome]);
 
   if (status.data?.initialized) {
     return (
@@ -92,8 +67,11 @@ export default function SetupPage() {
   const errs = fieldErrors(error, t);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setPending(true);
     setError(null);
+    // Not the server's "invalid or expired": no link was ever opened.
+    setMissing(!token.trim());
+    if (!token.trim()) return;
+    setPending(true);
     try {
       await unwrap(
         api.POST("/api/v1/setup/bootstrap", {
@@ -107,6 +85,7 @@ export default function SetupPage() {
           },
         }),
       );
+      setupLink.forget();
       setLocaleCookie(locale);
       router.replace("/");
       router.refresh();
@@ -132,11 +111,20 @@ export default function SetupPage() {
             {topError}
           </Alert>
         )}
+        {!initialToken && (
+          <Alert color="accent" variant="light" title={t("setup.noLinkTitle")}>
+            {t("setup.noLink")}
+          </Alert>
+        )}
         <PasswordInput
           label={t("setup.token")}
           description={t("setup.tokenHelp")}
           value={token}
-          onChange={(e) => setToken(e.currentTarget.value)}
+          onChange={(e) => {
+            setTyped({ over: initialToken, token: e.currentTarget.value });
+            setMissing(false);
+          }}
+          error={missing ? t("setup.tokenMissing") : undefined}
           required
           autoComplete="off"
         />

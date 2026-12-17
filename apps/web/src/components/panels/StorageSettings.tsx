@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
+import { Button, PasswordInput, Progress, Switch, TextInput } from "@mantine/core";
 import { IconCheck, IconPlugConnected, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -15,6 +15,8 @@ import {
   type StorageBackend,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { DisabledReason, InfoBadge } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
 import { Card, PanelSkeleton, useNotify, ListSkeleton } from "./ui";
@@ -71,25 +73,30 @@ function Migration() {
 function Backends() {
   const t = useTranslations("storage");
   const list = useStorageBackends(true);
+  const notify = useNotify();
+  const test = useTestStorageBackend();
   const [adding, setAdding] = useState(false);
+  // Test right away: activation needs a successful test.
+  const added = (b: StorageBackend) => {
+    setAdding(false);
+    notify.saved();
+    test.mutate(b.id, { onError: notify.error });
+  };
   return (
     <Card
       id="storage-backends"
       title={t("title")}
       intro={t("intro")}
       actions={
-        !adding && (
-          <Button
-            size="compact-sm"
-            leftSection={<IconPlus size={14} aria-hidden="true" />}
-            onClick={() => setAdding(true)}
-          >
-            {t("add")}
-          </Button>
-        )
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("add")}
+        </Button>
       }
     >
-      {adding && <NewBackend onDone={() => setAdding(false)} />}
       {!list.data ? (
         <ListSkeleton />
       ) : (
@@ -99,6 +106,9 @@ function Backends() {
           ))}
         </ul>
       )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("add")}>
+        <NewBackend onAdded={added} onCancel={() => setAdding(false)} />
+      </FormModal>
     </Card>
   );
 }
@@ -136,14 +146,19 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
           </span>
         </span>
         {b.is_active && (
-          <Badge size="sm" variant="light" color="accent">
+          <InfoBadge info={t("activeInfo")} size="sm" variant="light" color="accent">
             {t("active")}
-          </Badge>
+          </InfoBadge>
         )}
         {b.last_test_ok != null && (
-          <Badge size="sm" variant="light" color={b.last_test_ok ? "accent" : "red"}>
+          <InfoBadge
+            info={b.last_test_ok ? t("testOkInfo") : t("testFailedInfo")}
+            size="sm"
+            variant="light"
+            color={b.last_test_ok ? "accent" : "red"}
+          >
             {b.last_test_ok ? t("testOk") : t("testFailed")}
-          </Badge>
+          </InfoBadge>
         )}
       </div>
       {b.last_test_ok === false && b.last_test_error && (
@@ -167,23 +182,27 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
           {t("test")}
         </Button>
         {!b.is_active && (
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconCheck size={14} aria-hidden="true" />}
-            loading={activate.isPending}
-            disabled={b.kind === "s3" && b.last_test_ok !== true}
-            onClick={() => {
-              if (window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))) {
-                activate.mutate(b.id, {
-                  onError: notify.error,
-                  onSuccess: () => notify.saved(t("activated")),
-                });
-              }
-            }}
-          >
-            {t("activate")}
-          </Button>
+          <DisabledReason reason={b.kind === "s3" && b.last_test_ok !== true ? t("activateNeeds") : null}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconCheck size={14} aria-hidden="true" />}
+              loading={activate.isPending}
+              disabled={b.kind === "s3" && b.last_test_ok !== true}
+              onClick={() => {
+                if (
+                  window.confirm(t("activateConfirm", { name: b.kind === "local" ? t("local") : b.label }))
+                ) {
+                  activate.mutate(b.id, {
+                    onError: notify.error,
+                    onSuccess: () => notify.saved(t("activated")),
+                  });
+                }
+              }}
+            >
+              {t("activate")}
+            </Button>
+          </DisabledReason>
         )}
         {b.kind === "s3" && !b.is_active && b.objects === 0 && (
           <Button
@@ -217,12 +236,11 @@ const EMPTY: NewS3Backend = {
   allow_private: false,
 };
 
-function NewBackend({ onDone }: { onDone: () => void }) {
+function NewBackend({ onAdded, onCancel }: { onAdded: (b: StorageBackend) => void; onCancel: () => void }) {
   const t = useTranslations("storage");
   const tc = useTranslations();
   const notify = useNotify();
   const create = useCreateStorageBackend();
-  const test = useTestStorageBackend();
   const [form, setForm] = useState<NewS3Backend>(EMPTY);
   const errors = fieldErrors(create.error, tc);
   const set = (k: keyof NewS3Backend) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -230,17 +248,11 @@ function NewBackend({ onDone }: { onDone: () => void }) {
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex flex-col gap-3"
+      aria-label={t("add")}
       onSubmit={(e) => {
         e.preventDefault();
-        create.mutate(form, {
-          onSuccess: (b) => {
-            // Test right away: activation needs a successful test.
-            test.mutate(b.id, { onError: notify.error });
-            onDone();
-          },
-          onError: notify.error,
-        });
+        create.mutate(form, { onSuccess: onAdded, onError: notify.error });
       }}
     >
       <p className="m-0 text-xs text-muted">{t("s3Help")}</p>
@@ -276,13 +288,6 @@ function NewBackend({ onDone }: { onDone: () => void }) {
           error={errors.bucket}
         />
         <TextInput
-          label={t("fields.prefix")}
-          description={t("fields.prefixHelp")}
-          value={form.prefix}
-          onChange={set("prefix")}
-          error={errors.prefix}
-        />
-        <TextInput
           label={t("fields.accessKey")}
           value={form.access_key}
           onChange={set("access_key")}
@@ -298,6 +303,14 @@ function NewBackend({ onDone }: { onDone: () => void }) {
           autoComplete="new-password"
           error={errors.secret_key}
         />
+        <TextInput
+          className="sm:col-span-2"
+          label={t("fields.prefix")}
+          description={t("fields.prefixHelp")}
+          value={form.prefix}
+          onChange={set("prefix")}
+          error={errors.prefix}
+        />
       </div>
       <Switch
         label={t("fields.pathStyle")}
@@ -311,14 +324,11 @@ function NewBackend({ onDone }: { onDone: () => void }) {
         checked={form.allow_private}
         onChange={(e) => setForm({ ...form, allow_private: e.currentTarget.checked })}
       />
-      <div className="flex justify-end gap-2">
-        <Button variant="subtle" color="gray" onClick={onDone}>
-          {t("cancel")}
-        </Button>
+      <FormActions onCancel={onCancel}>
         <Button type="submit" loading={create.isPending}>
           {t("save")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

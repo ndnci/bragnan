@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useHardware, useMe, useUpdateMe } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { useFormOpen } from "./FormModal";
 import { guideDone } from "./Guide";
 import { sections } from "./panels/SettingsPanel";
 
@@ -38,6 +39,7 @@ export default function Onboarding() {
   const setGuideStep = useUi((s) => s.setGuideStep);
   const me = useMe();
   const update = useUpdateMe();
+  const formOpen = useFormOpen();
   const [mode, setMode] = useState<Mode>("simple");
   const [current, setCurrent] = useState("general");
   const admin = me.data?.user.is_instance_admin ?? false;
@@ -64,6 +66,7 @@ export default function Onboarding() {
     <Modal
       opened={open}
       onClose={close}
+      closeOnEscape={!formOpen}
       size="xl"
       radius="lg"
       closeButtonProps={{ "aria-label": tCommon("close") }}
@@ -100,9 +103,11 @@ export default function Onboarding() {
             {t("later")}
           </Button>
           <div className="flex gap-2">
-            <Button variant="default" disabled={at === 0} onClick={() => setCurrent(steps[at - 1]!.id)}>
-              {t("back")}
-            </Button>
+            {at > 0 && (
+              <Button variant="default" onClick={() => setCurrent(steps[at - 1]!.id)}>
+                {t("back")}
+              </Button>
+            )}
             <Button onClick={() => (last ? close() : setCurrent(steps[at + 1]!.id))}>
               {last ? t("finish") : t("next")}
             </Button>

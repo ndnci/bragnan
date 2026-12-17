@@ -4,7 +4,6 @@ import type { Schemas } from "@bragnan/sdk";
 import {
   ActionIcon,
   Anchor,
-  Badge,
   Button,
   Loader,
   MultiSelect,
@@ -14,7 +13,15 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
-import { IconBell, IconExternalLink, IconLink, IconLock, IconTrash, IconX } from "@tabler/icons-react";
+import {
+  IconBell,
+  IconExternalLink,
+  IconLink,
+  IconLock,
+  IconPlus,
+  IconTrash,
+  IconX,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -38,6 +45,8 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
@@ -170,6 +179,7 @@ function Editor({
           value={title}
           maxLength={300}
           disabled={readOnly}
+          data-reason-shown
           error={errs.title}
           onChange={(e) => setTitle(e.currentTarget.value)}
         />
@@ -181,6 +191,7 @@ function Editor({
           label={t("editor.notes")}
           value={notes}
           disabled={readOnly}
+          data-reason-shown
           error={errs.notes}
           onChange={(e) => setNotes(e.currentTarget.value)}
         />
@@ -192,6 +203,7 @@ function Editor({
             value={status}
             allowDeselect={false}
             disabled={readOnly}
+            data-reason-shown
             onChange={(v) => setStatus(v ?? "todo")}
           />
           <Select
@@ -201,6 +213,7 @@ function Editor({
             value={priority}
             allowDeselect={false}
             disabled={readOnly}
+            data-reason-shown
             onChange={(v) => setPriority(v ?? "0")}
           />
           <TextInput
@@ -209,17 +222,20 @@ function Editor({
             label={t("editor.dueDate")}
             value={dueDate}
             disabled={readOnly}
+            data-reason-shown
             error={errs.due}
             onChange={(e) => setDueDate(e.currentTarget.value)}
           />
-          <TextInput
-            size="xs"
-            type="time"
-            label={t("editor.dueTime")}
-            value={dueTime}
-            disabled={readOnly || !dueDate}
-            onChange={(e) => setDueTime(e.currentTarget.value)}
-          />
+          <DisabledReason className="block" reason={!readOnly && !dueDate ? t("editor.needsDate") : null}>
+            <TextInput
+              size="xs"
+              type="time"
+              label={t("editor.dueTime")}
+              value={dueTime}
+              disabled={readOnly || !dueDate}
+              onChange={(e) => setDueTime(e.currentTarget.value)}
+            />
+          </DisabledReason>
           {!d.parent_id && (
             <Select
               size="xs"
@@ -228,6 +244,7 @@ function Editor({
               value={listId ?? ""}
               allowDeselect={false}
               disabled={readOnly}
+              data-reason-shown
               onChange={(v) => setListId(v || null)}
             />
           )}
@@ -239,6 +256,7 @@ function Editor({
             clearable
             placeholder={t("editor.nobody")}
             disabled={readOnly}
+            data-reason-shown
             error={errs.assignee_user_id}
             onChange={setAssignee}
           />
@@ -251,6 +269,7 @@ function Editor({
               .map((l) => ({ value: l.id, label: l.name }))}
             value={labelIds}
             disabled={readOnly}
+            data-reason-shown
             error={errs.label_ids}
             onChange={setLabelIds}
           />
@@ -266,9 +285,10 @@ function Editor({
               value={progress}
               step={5}
               disabled={readOnly}
+              data-reason-shown
               label={(v) => `${v}%`}
               onChange={setProgress}
-              aria-label={t("editor.progress")}
+              thumbLabel={t("editor.progress")}
             />
           </div>
           <Switch
@@ -277,14 +297,20 @@ function Editor({
             label={t("editor.agent")}
             checked={agent}
             disabled={readOnly}
+            data-reason-shown
             onChange={(e) => setAgent(e.currentTarget.checked)}
           />
         </div>
         {!readOnly && (
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="submit" size="compact-sm" loading={update.isPending} disabled={!title.trim()}>
+            <SubmitButton
+              size="compact-sm"
+              loading={update.isPending}
+              disabled={!title.trim()}
+              reason={t("needsTitle")}
+            >
               {tc("save")}
-            </Button>
+            </SubmitButton>
             {d.needs_review && (
               <Button
                 size="compact-sm"
@@ -332,10 +358,21 @@ function Editor({
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-2">
-      <h4 className="m-0 text-[13px] font-semibold">{title}</h4>
+      <div className="flex min-h-[26px] items-center justify-between gap-2">
+        <h4 className="m-0 text-[13px] font-semibold">{title}</h4>
+        {action}
+      </div>
       {children}
     </div>
   );
@@ -377,9 +414,15 @@ function Subtasks({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) 
             maxLength={300}
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
-          <Button type="submit" size="compact-sm" mb={2} disabled={!title.trim()} loading={create.isPending}>
+          <SubmitButton
+            size="compact-sm"
+            mb={2}
+            disabled={!title.trim()}
+            reason={t("needsTitle")}
+            loading={create.isPending}
+          >
             {t("add")}
-          </Button>
+          </SubmitButton>
         </form>
       )}
     </Section>
@@ -411,9 +454,9 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
                   aria-label={t("blocked")}
                 />
               ) : (
-                <Badge size="xs" variant="light" color="gray">
+                <InfoBadge info={t(`statusesInfo.${x.status}`)} size="xs" variant="light" color="gray">
                   {t(`statuses.${x.status}`)}
-                </Badge>
+                </InfoBadge>
               )}
               <Anchor
                 component="button"
@@ -461,13 +504,25 @@ function Dependencies({ detail: d, onOpen }: { detail: Detail; onOpen: (id: stri
 
 function Links({ detail: d }: { detail: Detail }) {
   const t = useTranslations("tasks");
-  const add = useAddTaskLink();
   const removeLink = useRemoveTaskLink();
   const notify = useNotify();
-  const errs = fieldErrors(add.error, useTranslations());
-  const [url, setUrl] = useState("");
+  const [adding, setAdding] = useState(false);
   return (
-    <Section title={t("editor.links")}>
+    <Section
+      title={t("editor.links")}
+      action={
+        d.can_edit && (
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconPlus size={14} aria-hidden="true" />}
+            onClick={() => setAdding(true)}
+          >
+            {t("editor.addLink")}
+          </Button>
+        )
+      }
+    >
       {d.link_list.length === 0 ? (
         <Empty>{t("editor.noLinks")}</Empty>
       ) : (
@@ -504,45 +559,77 @@ function Links({ detail: d }: { detail: Detail }) {
           ))}
         </ul>
       )}
-      {d.can_edit && (
-        <form
-          className="flex items-end gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            add.mutate({ id: d.id, url: url.trim() }, { onError: notify.error, onSuccess: () => setUrl("") });
-          }}
-        >
-          <TextInput
-            className="min-w-0 flex-1"
-            size="xs"
-            type="url"
-            aria-label={t("editor.addLink")}
-            placeholder="https://"
-            value={url}
-            error={errs.url}
-            onChange={(e) => setUrl(e.currentTarget.value)}
-          />
-          <Button type="submit" size="compact-sm" mb={2} disabled={!url.trim()} loading={add.isPending}>
-            {t("add")}
-          </Button>
-        </form>
-      )}
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("editor.addLink")} size="md">
+        <AddLink task={d.id} onDone={() => setAdding(false)} />
+      </FormModal>
     </Section>
+  );
+}
+
+function AddLink({ task, onDone }: { task: string; onDone: () => void }) {
+  const t = useTranslations("tasks");
+  const add = useAddTaskLink();
+  const notify = useNotify();
+  const errs = fieldErrors(add.error, useTranslations());
+  const [url, setUrl] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("editor.addLink")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        add.mutate(
+          { id: task, url: url.trim() },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        type="url"
+        label={t("editor.addLink")}
+        placeholder="https://"
+        value={url}
+        error={errs.url}
+        onChange={(e) => setUrl(e.currentTarget.value)}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!url.trim()} loading={add.isPending}>
+          {t("add")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 
 function Reminders({ detail: d }: { detail: Detail }) {
   const t = useTranslations("tasks");
   const format = useFormatter();
-  const add = useAddReminder();
   const removeReminder = useRemoveReminder();
   const notify = useNotify();
-  const errs = fieldErrors(add.error, useTranslations());
   const tz = useTimeZone();
-  const [at, setAt] = useState("");
+  const [adding, setAdding] = useState(false);
   const pending = d.reminders.filter((r) => !r.sent_at);
   return (
-    <Section title={t("editor.reminders")}>
+    <Section
+      title={t("editor.reminders")}
+      action={
+        <Button
+          size="compact-sm"
+          variant="default"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => setAdding(true)}
+        >
+          {t("editor.newReminder")}
+        </Button>
+      }
+    >
       {pending.length === 0 ? (
         <Empty>{t("editor.noReminders")}</Empty>
       ) : (
@@ -571,30 +658,52 @@ function Reminders({ detail: d }: { detail: Detail }) {
           ))}
         </ul>
       )}
-      <form
-        className="flex items-end gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          add.mutate(
-            { id: d.id, remind_at: zonedToIso(at.slice(0, 10), at.slice(11, 16), tz) },
-            { onError: notify.error, onSuccess: () => setAt("") },
-          );
-        }}
-      >
-        <TextInput
-          className="min-w-0 flex-1"
-          size="xs"
-          type="datetime-local"
-          aria-label={t("editor.addReminder")}
-          value={at}
-          error={errs.remind_at}
-          onChange={(e) => setAt(e.currentTarget.value)}
-        />
-        <Button type="submit" size="compact-sm" mb={2} disabled={!at} loading={add.isPending}>
-          {t("add")}
-        </Button>
-      </form>
+      <FormModal opened={adding} onClose={() => setAdding(false)} title={t("editor.newReminder")} size="md">
+        <AddReminder task={d.id} onDone={() => setAdding(false)} />
+      </FormModal>
     </Section>
+  );
+}
+
+function AddReminder({ task, onDone }: { task: string; onDone: () => void }) {
+  const t = useTranslations("tasks");
+  const add = useAddReminder();
+  const notify = useNotify();
+  const errs = fieldErrors(add.error, useTranslations());
+  const tz = useTimeZone();
+  const [at, setAt] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("editor.newReminder")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        add.mutate(
+          { id: task, remind_at: zonedToIso(at.slice(0, 10), at.slice(11, 16), tz) },
+          {
+            onError: notify.error,
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+          },
+        );
+      }}
+    >
+      <TextInput
+        data-autofocus
+        type="datetime-local"
+        label={t("editor.addReminder")}
+        value={at}
+        error={errs.remind_at}
+        onChange={(e) => setAt(e.currentTarget.value)}
+      />
+      <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!at} loading={add.isPending}>
+          {t("add")}
+        </SubmitButton>
+      </FormActions>
+    </form>
   );
 }
 

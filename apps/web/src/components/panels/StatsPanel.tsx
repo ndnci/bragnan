@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useExportStats, useMe, useStats, type Stats } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
+import { rolledUpSince } from "@/lib/stats";
 import { Card, Empty, useNotify, PanelSkeleton } from "./ui";
 
 const PERIODS = ["7", "30", "90", "365"] as const;
@@ -156,7 +157,8 @@ function Body({ data }: { data: Stats }) {
           <p className="m-0 text-xs text-muted">{t("savingsMethod")}</p>
         </Card>
       </div>
-      {data.detail_from && (
+      {/* Only when the period shown reaches back that far: otherwise nothing here comes from it. */}
+      {rolledUpSince(data.from, data.detail_from) && (
         <p className="m-0 text-xs text-muted">
           {t("rolledUp", { date: format.dateTime(new Date(data.detail_from), { dateStyle: "medium" }) })}
         </p>

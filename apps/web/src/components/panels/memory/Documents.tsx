@@ -1,8 +1,15 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Badge, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
-import { IconDownload, IconFileText, IconListDetails, IconTrash, IconUpload } from "@tabler/icons-react";
+import { ActionIcon, Button, FileButton, Switch, Textarea, TextInput } from "@mantine/core";
+import {
+  IconDownload,
+  IconFileText,
+  IconListDetails,
+  IconPencil,
+  IconTrash,
+  IconUpload,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -13,6 +20,8 @@ import {
   useSources,
   useUploadSource,
 } from "@/lib/api";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 
 type Source = Schemas["Source"];
@@ -30,6 +39,7 @@ export function Documents() {
   const sources = useSources();
   const upload = useUploadSource();
   const notify = useNotify();
+  const [writing, setWriting] = useState(false);
   return (
     <div className="flex flex-col gap-4">
       <Card
@@ -37,31 +47,41 @@ export function Documents() {
         title={t("documents.title")}
         intro={t("documents.intro")}
         actions={
-          <FileButton
-            accept={ACCEPT}
-            onChange={(file) => {
-              if (!file) return;
-              if (file.size > MAX_BYTES) {
-                notify.error(new Error(t("documents.tooLarge")));
-                return;
-              }
-              upload.mutate(file, {
-                onError: notify.error,
-                onSuccess: (r) => notify.saved(r.queued ? t("documents.queued") : t("documents.unchanged")),
-              });
-            }}
-          >
-            {(props) => (
-              <Button
-                {...props}
-                size="compact-sm"
-                leftSection={<IconUpload size={14} />}
-                loading={upload.isPending}
-              >
-                {t("documents.upload")}
-              </Button>
-            )}
-          </FileButton>
+          <>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconPencil size={14} aria-hidden="true" />}
+              onClick={() => setWriting(true)}
+            >
+              {t("notes.title")}
+            </Button>
+            <FileButton
+              accept={ACCEPT}
+              onChange={(file) => {
+                if (!file) return;
+                if (file.size > MAX_BYTES) {
+                  notify.error(new Error(t("documents.tooLarge")));
+                  return;
+                }
+                upload.mutate(file, {
+                  onError: notify.error,
+                  onSuccess: (r) => notify.saved(r.queued ? t("documents.queued") : t("documents.unchanged")),
+                });
+              }}
+            >
+              {(props) => (
+                <Button
+                  {...props}
+                  size="compact-sm"
+                  leftSection={<IconUpload size={14} />}
+                  loading={upload.isPending}
+                >
+                  {t("documents.upload")}
+                </Button>
+              )}
+            </FileButton>
+          </>
         }
       >
         {!sources.data ? (
@@ -76,7 +96,9 @@ export function Documents() {
           </ul>
         )}
       </Card>
-      <AddNote />
+      <FormModal opened={writing} onClose={() => setWriting(false)} title={t("notes.title")}>
+        <AddNote onDone={() => setWriting(false)} />
+      </FormModal>
     </div>
   );
 }
@@ -97,9 +119,14 @@ function SourceRow({ source: s }: { source: Source }) {
         <div className="min-w-0 flex-1">
           <p className="m-0 truncate text-sm font-medium">{s.title}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-            <Badge size="xs" variant="light" color={statusColor(s.status)}>
+            <InfoBadge
+              info={t(`documents.statusesInfo.${s.status}`)}
+              size="xs"
+              variant="light"
+              color={statusColor(s.status)}
+            >
               {t(`documents.statuses.${s.status}`)}
-            </Badge>
+            </InfoBadge>
             <span>{format.number(s.bytes / 1024, { maximumFractionDigits: 0 })} KB</span>
             {s.status === "indexed" && (
               <>
@@ -125,16 +152,18 @@ function SourceRow({ source: s }: { source: Source }) {
               }
             />
           )}
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            aria-label={t("documents.passagesButton")}
-            aria-expanded={open}
-            disabled={s.status !== "indexed"}
-            onClick={() => setOpen(!open)}
-          >
-            <IconListDetails size={16} />
-          </ActionIcon>
+          <DisabledReason reason={s.status === "indexed" ? null : t(`documents.statusesInfo.${s.status}`)}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={t("documents.passagesButton")}
+              aria-expanded={open}
+              disabled={s.status !== "indexed"}
+              onClick={() => setOpen(!open)}
+            >
+              <IconListDetails size={16} />
+            </ActionIcon>
+          </DisabledReason>
           <ActionIcon
             component="a"
             href={`/api/v1/memory/sources/${s.id}/original`}
@@ -175,16 +204,18 @@ function SourceRow({ source: s }: { source: Source }) {
   );
 }
 
-function AddNote() {
+function AddNote({ onDone }: { onDone: () => void }) {
   const t = useTranslations("memory");
   const add = useAddNote();
   const notify = useNotify();
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   return (
-    <Card id="note-title" title={t("notes.title")} intro={t("notes.intro")}>
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-sm text-muted">{t("notes.intro")}</p>
       <form
         className="flex flex-col gap-3"
+        aria-label={t("notes.title")}
         onSubmit={(e) => {
           e.preventDefault();
           add.mutate(
@@ -192,34 +223,33 @@ function AddNote() {
             {
               onError: notify.error,
               onSuccess: () => {
-                setTitle("");
-                setText("");
                 notify.saved(t("documents.queued"));
+                onDone();
               },
             },
           );
         }}
       >
         <TextInput
-          size="xs"
+          data-autofocus
           label={t("notes.name")}
           value={title}
           onChange={(e) => setTitle(e.currentTarget.value)}
         />
         <Textarea
-          size="xs"
           autosize
-          minRows={3}
+          minRows={6}
+          maxRows={16}
           label={t("notes.text")}
           value={text}
           onChange={(e) => setText(e.currentTarget.value)}
         />
-        <div>
-          <Button type="submit" size="compact-sm" disabled={!text.trim()} loading={add.isPending}>
+        <FormActions onCancel={onDone}>
+          <SubmitButton disabled={!text.trim()} loading={add.isPending}>
             {t("notes.save")}
-          </Button>
-        </div>
+          </SubmitButton>
+        </FormActions>
       </form>
-    </Card>
+    </div>
   );
 }

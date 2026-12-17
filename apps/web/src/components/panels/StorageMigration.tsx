@@ -1,9 +1,10 @@
 "use client";
 
-import { Badge, Button, Progress, Select } from "@mantine/core";
+import { Button, Progress, Select } from "@mantine/core";
 import { IconArrowsExchange } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { DisabledReason } from "@/components/Explain";
 import {
   useMigrationAction,
   usePreviewStorageMigration,
@@ -12,6 +13,8 @@ import {
   type StorageBackend,
   type StorageMigration,
 } from "@/lib/api";
+import { rich } from "@/lib/rich";
+import { InfoBadge } from "../Explain";
 import { formatBytes } from "./files/format";
 import { Card, Empty, useNotify, ListSkeleton } from "./ui";
 
@@ -95,24 +98,38 @@ function Plan({ backends }: { backends: StorageBackend[] }) {
         </p>
       )}
       <div className="flex flex-wrap justify-end gap-2">
-        <Button
-          variant="default"
-          disabled={!req}
-          loading={preview.isPending}
-          onClick={() => req && preview.mutate(req, { onError: notify.error })}
+        <DisabledReason reason={req ? null : t("needsBoth")}>
+          <Button
+            variant="default"
+            disabled={!req}
+            loading={preview.isPending}
+            onClick={() => req && preview.mutate(req, { onError: notify.error })}
+          >
+            {t("preview")}
+          </Button>
+        </DisabledReason>
+        <DisabledReason
+          reason={
+            !req
+              ? t("needsBoth")
+              : !preview.data
+                ? t("needsPreview")
+                : preview.data.objects === 0
+                  ? t("nothingToMove")
+                  : null
+          }
         >
-          {t("preview")}
-        </Button>
-        <Button
-          leftSection={<IconArrowsExchange size={14} aria-hidden="true" />}
-          disabled={!req || !preview.data || preview.data.objects === 0}
-          loading={start.isPending}
-          onClick={() => {
-            if (req && window.confirm(t("startConfirm"))) start.mutate(req, { onError: notify.error });
-          }}
-        >
-          {t("start")}
-        </Button>
+          <Button
+            leftSection={<IconArrowsExchange size={14} aria-hidden="true" />}
+            disabled={!req || !preview.data || preview.data.objects === 0}
+            loading={start.isPending}
+            onClick={() => {
+              if (req && window.confirm(t("startConfirm"))) start.mutate(req, { onError: notify.error });
+            }}
+          >
+            {t("start")}
+          </Button>
+        </DisabledReason>
       </div>
     </div>
   );
@@ -133,10 +150,17 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
       aria-label={t("current")}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm">{t("route", { from: name(m.source_id), to: name(m.target_id) })}</span>
-        <Badge size="sm" variant="light" color={m.status === "failed" ? "red" : "accent"}>
+        <span className="text-sm">
+          {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })}
+        </span>
+        <InfoBadge
+          info={t(`statusInfo.${m.status}`)}
+          size="sm"
+          variant="light"
+          color={m.status === "failed" ? "red" : "accent"}
+        >
           {t(`status.${m.status}`)}
-        </Badge>
+        </InfoBadge>
       </div>
       <Progress value={pct} color={m.status === "failed" ? "red" : "accent"} aria-label={t("progress")} />
       <span className="text-xs text-muted">
@@ -203,16 +227,16 @@ function Past({ migration: m, name }: { migration: StorageMigration; name: (id: 
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">
       <span className="min-w-0 flex-1">
-        {t("route", { from: name(m.source_id), to: name(m.target_id) })} ·{" "}
+        {t.rich("route", { ...rich, from: name(m.source_id), to: name(m.target_id) })} ·{" "}
         {format.dateTime(new Date(m.finished_at ?? m.updated_at), {
           dateStyle: "medium",
           timeStyle: "short",
         })}{" "}
         · {t("objects", { count: m.total_objects, size: formatBytes(m.total_bytes) })}
       </span>
-      <Badge size="xs" variant="light" color="gray">
+      <InfoBadge info={t(`statusInfo.${m.status}`)} size="xs" variant="light" color="gray">
         {t(`status.${m.status}`)}
-      </Badge>
+      </InfoBadge>
     </li>
   );
 }

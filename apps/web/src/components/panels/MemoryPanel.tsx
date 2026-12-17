@@ -1,10 +1,11 @@
 "use client";
 
-import { Badge, Switch, Tabs } from "@mantine/core";
+import { Switch, Tabs } from "@mantine/core";
 import { IconBrain, IconFileText, IconHierarchy3, IconMessages, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemoryStatus, useSetPrivateMode } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { InfoBadge } from "../Explain";
 import { Documents } from "./memory/Documents";
 import { GraphView } from "./memory/GraphView";
 import { Memories } from "./memory/Memories";
@@ -82,13 +83,18 @@ function StatusBar() {
         <span aria-hidden="true">·</span>
         <span>{t("counts.people", { count: s.people })}</span>
         {s.to_review > 0 && (
-          <Badge size="sm" color="yellow" variant="light">
+          <InfoBadge info={t("counts.reviewInfo")} size="sm" color="yellow" variant="light">
             {t("counts.review", { count: s.to_review })}
-          </Badge>
+          </InfoBadge>
         )}
-        <Badge size="sm" variant="light" color={s.search === "hybrid" ? "accent" : "gray"}>
+        <InfoBadge
+          info={t(`searchInfo.${s.search === "hybrid" ? "hybrid" : "lexical"}`)}
+          size="sm"
+          variant="light"
+          color={s.search === "hybrid" ? "accent" : "gray"}
+        >
           {t(`search.${s.search === "hybrid" ? "hybrid" : "lexical"}`)}
-        </Badge>
+        </InfoBadge>
       </div>
       <Switch
         size="sm"

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "@mantine/core";
+import { Button, SegmentedControl, Select, Switch, TagsInput, TextInput } from "@mantine/core";
 import { IconArrowBackUp, IconCheck, IconPlayerPlay, IconPlus, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -18,6 +18,9 @@ import {
   type FileSorting,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { rich } from "@/lib/rich";
+import { DisabledReason, InfoBadge } from "../../Explain";
+import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
 
@@ -61,30 +64,20 @@ export function Sorting({ workspace }: { workspace?: string }) {
         title={t("rules")}
         intro={t("intro")}
         actions={
-          editing === null && (
+          <DisabledReason reason={paths.length === 0 ? t("needFolder") : null}>
             <Button
               size="xs"
-              variant="light"
-              color="accent"
               leftSection={<IconPlus size={14} aria-hidden="true" />}
               disabled={paths.length === 0}
               onClick={() => setEditing("new")}
             >
               {t("newRule")}
             </Button>
-          )
+          </DisabledReason>
         }
       >
-        {editing !== null && (
-          <RuleForm
-            rule={editing === "new" ? undefined : editing}
-            workspace={workspace}
-            folders={paths}
-            onDone={() => setEditing(null)}
-          />
-        )}
         {!rules.data ? null : rules.data.length === 0 ? (
-          editing === null && <Empty>{paths.length === 0 ? t("needFolder") : t("empty")}</Empty>
+          <Empty>{paths.length === 0 ? t("needFolder") : t("empty")}</Empty>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("rules")}>
             {rules.data.map((r) => (
@@ -92,13 +85,26 @@ export function Sorting({ workspace }: { workspace?: string }) {
                 key={r.id}
                 rule={r}
                 folder={pathOf(r.target_folder_id) ?? ""}
-                editing={editing !== null && editing !== "new" && editing.id === r.id}
                 onEdit={() => setEditing(r)}
               />
             ))}
           </ul>
         )}
       </Card>
+      {editing !== null && (
+        <FormModal
+          opened
+          onClose={() => setEditing(null)}
+          title={editing === "new" ? t("newRule") : t("editRule")}
+        >
+          <RuleForm
+            rule={editing === "new" ? undefined : editing}
+            workspace={workspace}
+            folders={paths}
+            onDone={() => setEditing(null)}
+          />
+        </FormModal>
+      )}
 
       {history.length > 0 && (
         <Card id="files-sorting-history" title={t("history")}>
@@ -127,17 +133,7 @@ function useSummary() {
       .join(" · ");
 }
 
-function RuleRow({
-  rule,
-  folder,
-  editing,
-  onEdit,
-}: {
-  rule: FileRule;
-  folder: string;
-  editing: boolean;
-  onEdit: () => void;
-}) {
+function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onEdit: () => void }) {
   const t = useTranslations("files.sorting");
   const notify = useNotify();
   const summary = useSummary();
@@ -150,12 +146,17 @@ function RuleRow({
       <div className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-2 text-sm">
           {rule.name}
-          <Badge size="xs" variant="light" color={rule.mode === "move" ? "accent" : "gray"}>
+          <InfoBadge
+            info={t(`modesInfo.${rule.mode}`)}
+            size="xs"
+            variant="light"
+            color={rule.mode === "move" ? "accent" : "gray"}
+          >
             {t(`modes.${rule.mode}`)}
-          </Badge>
+          </InfoBadge>
         </span>
         <span className="block text-xs text-muted">
-          {summary(rule)} → {folder}
+          {summary(rule)} {rich.arrow()} {folder}
           {rule.add_tags.length > 0 && ` · ${rule.add_tags.map((x) => `#${x}`).join(" ")}`}
         </span>
       </div>
@@ -169,27 +170,27 @@ function RuleRow({
           save.mutate({ ...rule, id: rule.id, enabled: e.currentTarget.checked }, { onError: notify.error })
         }
       />
-      <Button
-        size="xs"
-        variant="subtle"
-        color="gray"
-        leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-        loading={run.isPending}
-        disabled={!rule.enabled}
-        onClick={() =>
-          run.mutate(rule.id, {
-            onSuccess: (r) => notify.saved(t("ran", { moved: r.moved, suggested: r.suggested })),
-            onError: notify.error,
-          })
-        }
-      >
-        {t("run")}
-      </Button>
-      {!editing && (
-        <Button size="xs" variant="subtle" color="gray" onClick={onEdit}>
-          {t("edit")}
+      <DisabledReason reason={rule.enabled ? null : t("runNeeds")}>
+        <Button
+          size="xs"
+          variant="subtle"
+          color="gray"
+          leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+          loading={run.isPending}
+          disabled={!rule.enabled}
+          onClick={() =>
+            run.mutate(rule.id, {
+              onSuccess: (r) => notify.saved(t("ran", { moved: r.moved, suggested: r.suggested })),
+              onError: notify.error,
+            })
+          }
+        >
+          {t("run")}
         </Button>
-      )}
+      </DisabledReason>
+      <Button size="xs" variant="subtle" color="gray" onClick={onEdit}>
+        {t("edit")}
+      </Button>
       <Button
         size="xs"
         variant="subtle"
@@ -260,14 +261,24 @@ function RuleForm({
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex flex-col gap-3"
       aria-label={rule ? t("editRule") : t("newRule")}
       onSubmit={(e) => {
         e.preventDefault();
-        save.mutate({ ...body(), id: rule?.id }, { onSuccess: onDone, onError: notify.error });
+        save.mutate(
+          { ...body(), id: rule?.id },
+          {
+            onSuccess: () => {
+              notify.saved();
+              onDone();
+            },
+            onError: notify.error,
+          },
+        );
       }}
     >
       <TextInput
+        data-autofocus
         label={t("fields.name")}
         placeholder={t("fields.namePlaceholder")}
         value={form.name}
@@ -363,24 +374,21 @@ function RuleForm({
         </div>
       )}
 
-      <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="subtle" color="gray" size="xs" onClick={onDone}>
-          {t("cancel")}
-        </Button>
-        <Button
-          variant="light"
-          color="accent"
-          size="xs"
-          loading={preview.isPending}
-          disabled={!form.target_folder_id}
-          onClick={() => preview.mutate(body())}
-        >
-          {t("check")}
-        </Button>
-        <Button type="submit" color="accent" size="xs" loading={save.isPending}>
+      <FormActions onCancel={onDone}>
+        <DisabledReason reason={form.target_folder_id ? null : t("checkNeeds")}>
+          <Button
+            variant="light"
+            loading={preview.isPending}
+            disabled={!form.target_folder_id}
+            onClick={() => preview.mutate(body())}
+          >
+            {t("check")}
+          </Button>
+        </DisabledReason>
+        <Button type="submit" loading={save.isPending}>
           {t("save")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }
@@ -438,15 +446,22 @@ function Past({ action: a, folder }: { action: FileSorting; folder: string }) {
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <div className="min-w-0 flex-1">
-        <span className="block truncate text-sm">{t("movedTo", { file: a.file_name, folder })}</span>
+        <span className="block truncate text-sm">
+          {t.rich("movedTo", { ...rich, file: a.file_name, folder })}
+        </span>
         <span className="block text-xs text-muted">
           {t("byRule", { rule: a.rule_name })} ·{" "}
           {format.dateTime(new Date(when), { dateStyle: "medium", timeStyle: "short" })}
         </span>
       </div>
-      <Badge size="sm" variant="light" color={a.status === "applied" ? "accent" : "gray"}>
+      <InfoBadge
+        info={t(`statusInfo.${a.status}`)}
+        size="sm"
+        variant="light"
+        color={a.status === "applied" ? "accent" : "gray"}
+      >
         {t(`status.${a.status}`)}
-      </Badge>
+      </InfoBadge>
       {a.status === "applied" && (
         <Button
           size="xs"

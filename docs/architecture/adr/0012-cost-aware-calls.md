@@ -16,7 +16,8 @@ right**, with no hidden trade-off and no untested magic thresholds.
 - The system prompt has two parts. `system` stays the same across one user's calls: identity,
   language, rules and tool usage. `context` holds what changes per call: the date and time,
   private mode, an ambiguity note and retrieved memory. Adapters always send `system` (and the
-  tools) before `context`.
+  tools) before `context`. (Since 2026-12-17, `context` comes after the conversation: see the
+  addendum.)
 - Anthropic: one cache breakpoint at the end of the stable system text, which caches the tools
   together with the system text. Inside a tool loop (when the messages already contain tool
   results), a second breakpoint goes on the last message, because the next call repeats it. A
@@ -62,3 +63,41 @@ right**, with no hidden trade-off and no untested magic thresholds.
   or complex requests reach it first. It found missing German and Italian action words, which have
   been added. Success rate, cost and latency per task need a real model and provider keys, so no
   savings are claimed. The 400-character limit and the 12-tool limit are parameters, not findings.
+
+## Addendum (2026-12-17): the conversation is part of the prefix, and Claude through OpenRouter
+
+Two things kept most calls from using a cache. The date, the time and retrieved memory came right
+after the stable instructions, before the conversation, so a conversation never matched the one of
+the minute before. And Claude models used through OpenRouter got no breakpoint at all, so nothing
+was cached.
+
+- **Order**: the tools, `system`, the conversation, then `context`. This replaces "`system` before
+  `context`" above. Every adapter adds `context` at the end of the latest request the person
+  wrote, and it stays there while tools run. It is neither a message of its own (some servers
+  refuse a user message right after a tool's answer) nor a system message in the middle of the
+  conversation (many refuse that too).
+- **Trust**: `context` carries Bragnan's own instructions, and it now travels inside a user turn.
+  It is wrapped in `<bragnan_note>` tags that the stable instructions explain. The tag's name is
+  rewritten wherever else it appears (messages, files, tool results, retrieved memory), so that
+  no outside text can pass for a note or close it early. Retrieved memory is still introduced as
+  data, not instructions.
+- **OpenRouter**: models that cache only when asked (Claude, and the Qwen models its documentation
+  lists) get the same `cache_control` breakpoints as the Anthropic adapter, whatever the alias
+  (`~anthropic/…`) or variant (`:nitro`). Other models there cache by themselves. No other
+  OpenAI-compatible server is ever sent the field. Cache writes are read from
+  `prompt_tokens_details.cache_write_tokens`; like cache reads, they are part of `prompt_tokens`.
+  A first system message that no longer changes also helps OpenRouter keep a conversation on the
+  same provider, whose cache is warm.
+- **A breakpoint at the end of the latest request**, for models that need one, only when the next
+  message will most likely repeat it: the conversation already has an answer, all of it is in the
+  request, and the tools are not chosen per request. A cache write costs more than plain input, so
+  it must have a chance to be read. A first message still pays for no write on its messages.
+
+What still limits reuse between two messages: with more than 12 tools, the offered set follows
+each request, and the tools come first in the prefix. Calls of the same run share their prefix;
+the next message shares it only when it gets the same tools. Keeping the set steady within a
+conversation would trade tool relevance for cache reads and is left for a measured decision.
+Attached files are also sent in full only with the message that brings them.
+
+Sources: [OpenRouter, prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching),
+[Anthropic, prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).

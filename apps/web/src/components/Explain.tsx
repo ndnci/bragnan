@@ -1,0 +1,88 @@
+"use client";
+
+import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+
+/**
+ * Wraps a control that may be disabled and says why on hover, focus or touch. A disabled control
+ * gets no pointer events of its own, so the wrapper takes them, and takes the focus while it is off.
+ * Every disabled control whose reason is not obvious uses this.
+ */
+export function DisabledReason({
+  reason,
+  children,
+  className,
+}: {
+  /** Why it is off; null or undefined when it is on. */
+  reason: ReactNode | null | undefined;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Tooltip
+      label={reason}
+      disabled={!reason}
+      multiline
+      w="max-content"
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <span
+        className={className ?? "inline-flex"}
+        tabIndex={reason ? 0 : undefined}
+        data-disabled-reason={reason ? "" : undefined}
+      >
+        {children}
+      </span>
+    </Tooltip>
+  );
+}
+
+/** A badge can be read with the keyboard, unless it is inside a button, which holds one stop only. */
+function focusable(badge: HTMLDivElement | null) {
+  if (badge && !badge.closest("button, a, summary")) badge.tabIndex = 0;
+}
+
+/** A badge that explains its word ("default", "shared"…) on hover, focus or touch. */
+export function InfoBadge({
+  info,
+  children,
+  ...badge
+}: BadgeProps & { info: ReactNode; children: ReactNode }) {
+  return (
+    <Tooltip
+      label={info}
+      multiline
+      w="max-content"
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <Badge {...badge} ref={focusable} style={{ cursor: "help" }}>
+        {children}
+      </Badge>
+    </Tooltip>
+  );
+}
+
+/** A badge that holds a word a person chose (a tag, a label): there is nothing to explain. */
+export function WordBadge({ children, ...badge }: BadgeProps & { children: ReactNode }) {
+  return <Badge {...badge}>{children}</Badge>;
+}
+
+/** A form's submit button: while something is missing it is off, and says so. */
+export function SubmitButton({
+  disabled,
+  reason,
+  children,
+  ...props
+}: Omit<ButtonProps, "type"> & { reason?: string; children: ReactNode }) {
+  const t = useTranslations("common");
+  return (
+    <DisabledReason reason={disabled ? (reason ?? t("fillRequired")) : null}>
+      <Button {...props} type="submit" disabled={disabled}>
+        {children}
+      </Button>
+    </DisabledReason>
+  );
+}
