@@ -345,6 +345,11 @@ async fn a_provider_the_instance_needs_stays_shared() {
         );
         assert_eq!(ada.provider(&id).await.unwrap()["shared"], true);
     }
+    // The offline model has no address at all, whatever the form asked for it.
+    let offline = ada
+        .add(json!({ "kind": "fake", "shared": true, "allow_private": true }))
+        .await;
+    assert_eq!(ada.impact(&offline).await.1["blocked"], Value::Null);
     // One that was only allowed to, and has a public address, keeps working without it.
     let id = ada
         .add(json!({ "kind": "openai_compatible", "base_url": "https://1.1.1.1/v1", "shared": true, "allow_private": true }))

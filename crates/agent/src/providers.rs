@@ -282,7 +282,11 @@ async fn unshare_blocked(tx: &mut Tx, row: &ProviderRow) -> Result<Option<&'stat
 /// Whether the provider only works with private addresses allowed, which a personal provider
 /// never is. An address that cannot be checked counts as private: nothing breaks silently.
 async fn needs_private_address(row: &ProviderRow) -> bool {
-    let default = ProviderKind::parse(&row.kind).and_then(ProviderKind::default_base_url);
+    let kind = ProviderKind::parse(&row.kind);
+    if kind == Some(ProviderKind::Fake) {
+        return false; // Answers by itself: there is no address.
+    }
+    let default = kind.and_then(ProviderKind::default_base_url);
     let Some(url) = row.base_url.as_deref().or(default) else {
         return true;
     };
