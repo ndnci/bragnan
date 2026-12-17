@@ -5,7 +5,8 @@
 //! - Resolve-then-check: every resolved address is checked; cloud metadata endpoints are always
 //!   blocked, loopback/private/link-local/CGNAT/ULA ranges unless the policy allows private targets.
 //! - The checked addresses are pinned in the client (no second DNS lookup → no DNS rebinding).
-//! - Redirects are never followed automatically; public targets must use HTTPS.
+//! - Redirects are never followed automatically ([`download`] checks each one); public targets must
+//!   use HTTPS.
 
 pub mod proxy;
 
@@ -156,6 +157,69 @@ pub async fn client_for(url: &Url, policy: Policy, timeout: Duration) -> Result<
     builder.build().map_err(|_| NetError::Client)
 }
 
+#[derive(Debug, thiserror::Error)]
+pub enum DownloadError {
+    #[error(transparent)]
+    Net(#[from] NetError),
+    #[error("the download failed: {0}")]
+    Failed(reqwest::Error),
+    #[error("the download redirected nowhere")]
+    BadRedirect,
+    #[error("the server answered {0}")]
+    Status(reqwest::StatusCode),
+    #[error("the file is larger than expected")]
+    TooLarge,
+}
+
+/// Most redirects a download follows.
+const MAX_HOPS: u8 = 5;
+
+/// Downloads a file of at most `max` bytes. Up to five redirects are followed (release files are
+/// often served from another host), each address checked by the guard like the first one.
+pub async fn download(
+    url: &str,
+    policy: Policy,
+    timeout: Duration,
+    max: usize,
+) -> Result<Vec<u8>, DownloadError> {
+    let mut url = validate_url(url)?;
+    let mut hops = 0;
+    let mut res = loop {
+        let res = client_for(&url, policy, timeout)
+            .await?
+            .get(url.clone())
+            .send()
+            .await
+            .map_err(DownloadError::Failed)?;
+        if !res.status().is_redirection() || hops == MAX_HOPS {
+            break res;
+        }
+        let next = res
+            .headers()
+            .get(reqwest::header::LOCATION)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|l| url.join(l).ok())
+            .ok_or(DownloadError::BadRedirect)?;
+        url = validate_url(next.as_str())?;
+        hops += 1;
+    };
+    if !res.status().is_success() {
+        return Err(DownloadError::Status(res.status()));
+    }
+    if res.content_length().is_some_and(|n| n > max as u64) {
+        return Err(DownloadError::TooLarge);
+    }
+    // The announced length may be absent or wrong: stop reading as soon as it is too much.
+    let mut body = Vec::new();
+    while let Some(chunk) = res.chunk().await.map_err(DownloadError::Failed)? {
+        if body.len() + chunk.len() > max {
+            return Err(DownloadError::TooLarge);
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(body)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -242,5 +306,78 @@ mod tests {
             resolve_checked(&meta, Policy::AllowPrivate).await,
             Err(NetError::Forbidden)
         );
+    }
+
+    /// A server that answers each path with fixed bytes, for the download tests.
+    async fn serve(pages: &'static [(&'static str, &'static str)]) -> String {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .unwrap_or_else(|e| panic!("{e}"));
+        let addr = listener.local_addr().unwrap_or_else(|e| panic!("{e}"));
+        tokio::spawn(async move {
+            while let Ok((mut s, _)) = listener.accept().await {
+                let mut buf = [0u8; 2048];
+                let n = s.read(&mut buf).await.unwrap_or(0);
+                let req = String::from_utf8_lossy(&buf[..n]).into_owned();
+                let path = req.split(' ').nth(1).unwrap_or("/");
+                let answer = pages
+                    .iter()
+                    .find(|(p, _)| *p == path)
+                    .map_or("HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n", |(_, a)| a);
+                let _ = s.write_all(answer.as_bytes()).await;
+                let _ = s.shutdown().await;
+            }
+        });
+        format!("http://{addr}")
+    }
+
+    #[tokio::test]
+    async fn downloads_follow_checked_redirects_and_stop_at_the_limit() {
+        let base = serve(&[
+            (
+                "/a",
+                "HTTP/1.1 302 Found\r\nlocation: /b\r\ncontent-length: 0\r\n\r\n",
+            ),
+            ("/b", "HTTP/1.1 200 OK\r\ncontent-length: 5\r\n\r\nhello"),
+            ("/unsized", "HTTP/1.1 200 OK\r\nconnection: close\r\n\r\nhello"),
+            (
+                "/loop",
+                "HTTP/1.1 302 Found\r\nlocation: /loop\r\ncontent-length: 0\r\n\r\n",
+            ),
+            (
+                "/metadata",
+                "HTTP/1.1 302 Found\r\nlocation: http://169.254.169.254/latest\r\ncontent-length: 0\r\n\r\n",
+            ),
+        ])
+        .await;
+        let get = async |path: &str, max| {
+            download(
+                &format!("{base}{path}"),
+                Policy::AllowPrivate,
+                Duration::from_secs(5),
+                max,
+            )
+            .await
+        };
+        assert_eq!(get("/a", 5).await.ok().as_deref(), Some(&b"hello"[..]));
+        assert!(matches!(get("/a", 4).await, Err(DownloadError::TooLarge)));
+        assert!(matches!(get("/unsized", 4).await, Err(DownloadError::TooLarge)));
+        assert!(matches!(get("/loop", 5).await, Err(DownloadError::Status(s)) if s.is_redirection()));
+        assert!(matches!(get("/none", 5).await, Err(DownloadError::Status(s)) if s == 404));
+        assert!(matches!(
+            get("/metadata", 5).await,
+            Err(DownloadError::Net(NetError::Forbidden))
+        ));
+        assert!(matches!(
+            download(
+                &format!("{base}/b"),
+                Policy::PublicOnly,
+                Duration::from_secs(5),
+                5
+            )
+            .await,
+            Err(DownloadError::Net(_))
+        ));
     }
 }
