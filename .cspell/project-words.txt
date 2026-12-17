@@ -39,6 +39,7 @@ blockedbyclient
 bragnan
 bragtgl
 brandmark
+brevo
 browserbar
 browserbottom
 browserdots

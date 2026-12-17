@@ -232,7 +232,8 @@
       "import": "Import",
       "providers": "Shared models",
       "limits": "Limits & prices",
-      "voices": "Voice models"
+      "voices": "Voice models",
+      "outgoing": "Outgoing email"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -711,7 +712,8 @@
       "invalid_card_number": "This is not a valid card number.",
       "invalid_expiry": "Write the expiry as MM/YY.",
       "invalid_cvc": "The security code has 3 or 4 digits.",
-      "invalid_country": "Write the country as two letters, such as FR."
+      "invalid_country": "Write the country as two letters, such as FR.",
+      "no_channel": "Notifications cannot reach you yet: turn on this browser or another channel first."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -1314,7 +1316,6 @@
   },
   "notificationSettings": {
     "test": "Send a test",
-    "testSent": "Test notification sent.",
     "browser": {
       "title": "This browser",
       "intro": "Get notifications on this device, even when Bragnan is closed.",
@@ -1337,17 +1338,19 @@
     },
     "channels": {
       "title": "Where notifications go",
-      "intro": "The inbox always keeps every notification. Choose what also reaches your devices and your email.",
+      "intro": "These settings are yours alone. The inbox keeps every notification: choose what also reaches your devices and your email, {address}.",
       "push": "Push notifications",
       "email": "Email",
-      "emailUnavailable": "Email is not set up on this server.",
+      "emailUnavailable": "This server cannot send email yet. Ask an administrator to set up its outgoing email.",
       "kind": "Notification",
       "pushShort": "Push",
       "emailShort": "Email",
       "chat": "Chat apps",
       "chatHint": "Your linked Telegram and WhatsApp chats.",
       "chatShort": "Chat",
-      "channelOff": "{channel} is off: turn it on above first."
+      "channelOff": "{channel} is off: turn it on above first.",
+      "emailUnavailableAdmin": "This server has no account to send email from yet.",
+      "emailSetUp": "Set up outgoing email"
     },
     "quiet": {
       "title": "Quiet hours",
@@ -1363,6 +1366,35 @@
       "enable": "Send a daily digest",
       "hour": "Time",
       "needsEmail": "The digest is sent by email: turn email on first, in Where notifications go."
+    },
+    "try": {
+      "title": "Do they arrive?",
+      "intro": "A test goes through everything that is on, right away.",
+      "nothing": "Not possible yet: notifications are off everywhere. Turn them on in this browser first, or turn on another channel below and save.",
+      "results": "Result of the test",
+      "thisBrowser": "{name} (this browser)",
+      "waiting": "Sending…",
+      "late": "Not sent: the part of Bragnan that works in the background did not answer. An administrator can look at Health.",
+      "arrived": "Arrived.",
+      "delivered": {
+        "push": "Handed to the push service.",
+        "email": "Sent to {address}.",
+        "chat": "Sent."
+      },
+      "unseen": "Nothing on screen? Your computer or phone is hiding it: look at its notification settings and at “Do not disturb”.",
+      "unseenEmail": "Email not there? Look in your spam folder.",
+      "reasons": {
+        "expired": "This device no longer takes notifications, so it was removed. Turn them on there again.",
+        "unauthorized": "The push service refused this server (answer {status}). Turn notifications off and on again on that device.",
+        "rejected": "The push service refused the message (answer {status}).",
+        "serverError": "The push service has a problem (answer {status}). Try again later.",
+        "unreachable": "This server could not reach the push service. Check its Internet connection and its firewall.",
+        "rateLimited": "Too many in the last hour. Try again later.",
+        "mailAccount": "The server's outgoing email does not work. An administrator can test it in Administration, Outgoing email.",
+        "mailRefused": "The mail server refused the message for {address}.",
+        "window": "WhatsApp only lets Bragnan write within 24 hours of your last message. Write to it first.",
+        "other": "It could not be delivered."
+      }
     }
   },
   "automations": {
@@ -2666,7 +2698,8 @@
       "email": {
         "title": "Email",
         "ok": "Email sending is set up.",
-        "off": "Email sending is not set up. Bragnan works without it; set the BRAGNAN_SMTP_* settings to send emails."
+        "off": "This server has no outgoing email yet, so it cannot send notifications by email. Bragnan works without it.",
+        "action": "Set up outgoing email"
       },
       "malware_scan": {
         "title": "Malware scan",
@@ -3908,5 +3941,25 @@
       "cancelled": "This import was cancelled: nothing more comes from it."
     },
     "platformInfo": "The assistant this conversation was imported from."
+  },
+  "outgoing": {
+    "title": "Outgoing email",
+    "intro": "The account this server sends notifications and daily digests from, for everyone here.",
+    "empty": "No account yet: notifications cannot go out by email.",
+    "setUp": "Set up",
+    "edit": "Edit",
+    "remove": "Remove",
+    "removeConfirm": "Remove this account? This server will no longer send any email.",
+    "test": "Send a test",
+    "sent": "Sent to {address}. Not there in a minute? Look in the spam folder.",
+    "notSent": "Not sent. {reason}",
+    "rejected": "The server refused the message. Is the sender address allowed to send from this account?",
+    "environment": "Set by the server",
+    "environmentInfo": "Whoever runs this server set it in its configuration (BRAGNAN_SMTP_*), which always wins. Change it there.",
+    "fromAddress": "Sender address",
+    "fromName": "Sender name",
+    "usernameHint": "Usually the email address. Empty if the server asks for no sign-in.",
+    "keepPassword": "Leave empty to keep the current one.",
+    "save": "Check and save"
   }
 }

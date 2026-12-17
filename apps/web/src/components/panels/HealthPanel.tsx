@@ -33,6 +33,7 @@ const actions: Partial<Record<string, { section: string; when: Status[] }>> = {
   own_sign_in: { section: "security", when: ["warning"] },
   models: { section: "models", when: ["warning"] },
   budgets: { section: "limits", when: ["warning"] },
+  email: { section: "outgoing", when: ["off"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
   voice: { section: "voices", when: ["warning"] },
 };

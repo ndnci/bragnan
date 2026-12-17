@@ -8,6 +8,7 @@ import { useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
+import { finished } from "./testDelivery";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -1607,7 +1608,18 @@ export type NotificationSettings = Schemas["NotificationSettings"];
 export const notificationKeys = {
   settings: ["notification-settings"] as const,
   devices: ["notification-devices"] as const,
+  deliveries: (id: string) => ["notification-deliveries", id] as const,
 };
+
+/** A device added or removed also changes what can reach the person (`reach`). */
+function useDevicesChanged() {
+  const qc = useQueryClient();
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+      qc.invalidateQueries({ queryKey: notificationKeys.settings }),
+    ]);
+}
 
 export function useNotificationSettings() {
   return useQuery({
@@ -1632,29 +1644,29 @@ export function usePushDevices() {
 }
 
 export function useAddPushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (body: { endpoint: string; p256dh: string; auth: string; label?: string }) =>
       unwrap(api.POST("/api/v1/notifications/devices", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
 export function useDeletePushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/notifications/devices/{id}", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
 export function useForgetPushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (endpoint: string) =>
       unwrap(api.POST("/api/v1/notifications/devices/forget", { body: { endpoint } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
@@ -1662,8 +1674,70 @@ export function useSendTestNotification() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/test")),
-    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+    onSuccess: (sent) => {
+      qc.setQueryData(notificationKeys.deliveries(sent.id), sent.deliveries);
+      return qc.invalidateQueries({ queryKey: inboxKeys.all });
+    },
   });
+}
+
+/** What became of a notification, asked every second until the worker is done or `waiting` ends. */
+export function useNotificationDeliveries(id: string | undefined, waiting: boolean) {
+  return useQuery({
+    queryKey: notificationKeys.deliveries(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/notifications/{id}/deliveries", { params: { path: { id: id! } } })),
+    refetchInterval: (q) => (waiting && !finished(q.state.data ?? []) ? 1_000 : false),
+    // A push takes the focus away from the page that waits for it.
+    refetchIntervalInBackground: true,
+  });
+}
+
+// ── Outgoing email (administrators) ──────────────────────────────────────────
+
+export type OutgoingEmailAccount = Schemas["OutgoingEmailAccount"];
+export type OutgoingEmailInput = Schemas["OutgoingEmailInput"];
+
+const outgoingKey = ["outgoing-email"] as const;
+
+export function useOutgoingEmail(enabled = true) {
+  return useQuery({
+    queryKey: outgoingKey,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/outgoing-email")),
+  });
+}
+
+function useOutgoingChanged() {
+  const qc = useQueryClient();
+  return (now: Schemas["OutgoingEmail"]) => {
+    qc.setQueryData(outgoingKey, now);
+    return Promise.all([
+      qc.invalidateQueries({ queryKey: notificationKeys.settings }),
+      qc.invalidateQueries({ queryKey: ["health"] }),
+    ]);
+  };
+}
+
+export function useSaveOutgoingEmail() {
+  const changed = useOutgoingChanged();
+  return useMutation({
+    mutationFn: (body: OutgoingEmailInput) => unwrap(api.PUT("/api/v1/admin/outgoing-email", { body })),
+    onSuccess: changed,
+  });
+}
+
+export function useRemoveOutgoingEmail() {
+  const changed = useOutgoingChanged();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/outgoing-email")),
+    onSuccess: changed,
+  });
+}
+
+export function useTestOutgoingEmail() {
+  return useMutation({ mutationFn: () => unwrap(api.POST("/api/v1/admin/outgoing-email/test")) });
 }
 
 // ── Automations (T-002) ─────────────────────────────────────────────────────
