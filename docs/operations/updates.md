@@ -1,21 +1,28 @@
 # Updates
 
-Bragnan never updates itself. It can tell administrators when a new version exists, show what
-is new, and explain how to update and how to go back. You update with your own tools.
+Bragnan tells administrators when a new version exists and shows what changed in each version
+since theirs. How it updates depends on the install:
 
-## Turning update checks on
+| Install | **Update** button |
+|---|---|
+| [Installer](install.md) with the [manager](manager.md) | Backs up, downloads, restarts, checks, and goes back on failure |
+| Coolify, Dokploy, OpenShip, connected in Administration | Through the platform's API ([platforms](platforms.md)) |
+| Anything else | The notes, and the steps below |
 
-Update checks are off by default. To turn them on, set both values given by whoever publishes
-the releases you follow:
+## Update checks
+
+Published images check the project's signed release list on their own: its address and public
+key are built in. An administrator can switch the checks off in **Administration → Updates**. To
+follow another list, or none, set:
 
 | Setting | Meaning |
 |---|---|
-| `BRAGNAN_UPDATE_MANIFEST_URL` | The release list (JSON). Its signature is read from the same URL plus `.sig`. |
-| `BRAGNAN_UPDATE_PUBLIC_KEY` | The Ed25519 public key that signs the list (32 bytes, base64). |
+| `BRAGNAN_UPDATE_MANIFEST_URL` | The release list (JSON). Its signature is read from the same URL plus `.sig`. `off` turns checks off. |
+| `BRAGNAN_UPDATE_PUBLIC_KEY` | The Ed25519 public key that signs that list (32 bytes, base64). |
 | `BRAGNAN_UPDATE_CHANNEL` | `stable` (default) or `beta`, which also offers pre-releases. |
 
-The worker reads the list every six hours, and when an administrator clicks **Check now** in
-Administration, Updates. In production the list must be on a public HTTPS address.
+The worker reads the list every six hours, and when an administrator clicks **Check now**. In
+production the list must be on a public HTTPS address.
 
 The list is trusted only if its signature matches the key. A tampered or unsigned list is
 refused and nothing from it is shown. When a check fails, Bragnan keeps what the last good
@@ -48,24 +55,44 @@ Each release says whether going back is safe:
 
 ## Publishing releases (maintainers)
 
+A version tag publishes the list by itself. Once `images.yml` has pushed the images, its
+**release list** job:
+
+1. waits for `bragnan-deploy-<version>.tar.gz` from `release.yml`;
+2. runs `scripts/release-list.sh`, which writes one entry per version of `CHANGELOG.md` with its
+   notes, and for the new version the SHA-256 of the deployment files and each image's digest;
+3. signs the list with the `BRAGNAN_UPDATE_SIGNING_KEY` secret and attaches `releases.json` and
+   `releases.json.sig` to the release.
+
+Once, before the first release:
+
 ```sh
-bragnan release keygen --out release.key   # once; prints the public key to publish
-bragnan release sign releases.json --key release.key   # writes releases.json.sig
+bragnan release keygen --out release.key   # prints the public key
 ```
 
-Keep the private key offline. Publish `releases.json` and `releases.json.sig` side by side.
+- Put the content of `release.key` in the repository secret `BRAGNAN_UPDATE_SIGNING_KEY`, and keep
+  a copy offline.
+- Set the repository variables `BRAGNAN_UPDATE_PUBLIC_KEY` (the printed key) and
+  `BRAGNAN_UPDATE_MANIFEST_URL`, for example `https://get.example.com/releases/releases.json`
+  redirecting to `https://github.com/OWNER/REPO/releases/latest/download/releases.json`. Images
+  built after that have both built in.
+
+By hand, `bragnan release sign releases.json --key release.key` writes `releases.json.sig`. It
+refuses a list that instances would reject: another schema, a version that is not semantic, a link
+without HTTPS, an unknown channel or rollback value.
 
 ```json
 {
   "schema": 1,
   "releases": [
     {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "channel": "stable",
       "date": "2027-01-10",
-      "notes": { "en": "What changed…", "fr": "Ce qui change…" },
+      "notes": { "en": "What changed…" },
       "images": { "server": "sha256:…", "web": "sha256:…" },
-      "url": "https://…/releases/0.2.0",
+      "bundle": { "url": "https://…/bragnan-deploy-0.3.0.tar.gz", "sha256": "…" },
+      "url": "https://…/releases/tag/v0.3.0",
       "rollback": "restore",
       "breaking": false
     }
@@ -73,5 +100,5 @@ Keep the private key offline. Publish `releases.json` and `releases.json.sig` si
 }
 ```
 
-`sign` refuses a list that instances would reject: another schema, a version that is not
-semantic, a link without HTTPS, an unknown channel or rollback value.
+The manager updates only to a version whose list entry has `bundle` and the digests of the images
+the install uses.
