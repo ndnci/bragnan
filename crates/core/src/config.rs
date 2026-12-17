@@ -5,6 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
+use crate::platform::{CLAMAV_ADDR, Service, VOICE_URL};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -139,6 +140,8 @@ pub struct Config {
     /// The code sandbox controller (X-003, ADR-0025); code tools are off while
     /// `BRAGNAN_SANDBOX_URL` is unset.
     pub sandbox: Option<SandboxConfig>,
+    /// The self-hosting platform this instance was deployed on, when it runs on one (ADR-0064).
+    pub platform: Option<crate::platform::Installation>,
     /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
     pub voice: Option<VoiceConfig>,
     /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
@@ -485,13 +488,25 @@ impl Config {
                 reason: "must be between 1 and 3650".into(),
             });
         }
+        let platform = crate::platform::detect(&get);
+        if platform.is_none()
+            && let Some(name) = get("BRAGNAN_PLATFORM").filter(|v| !v.trim().is_empty())
+        {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PLATFORM",
+                reason: format!("must be coolify, dokploy or openship, not {name}"),
+            });
+        }
+        // On a platform, the optional services that are on are used without another setting.
+        let platform_service = |s: Service| platform.as_ref().is_some_and(|p| p.has(s));
         let files = FilesConfig {
             max_upload_bytes: max_upload_mb * 1024 * 1024,
             default_quota_bytes: (quota_mb > 0).then_some(quota_mb * 1024 * 1024),
             trash_days,
             clamav_addr: get("BRAGNAN_CLAMAV_ADDR")
                 .map(|v| v.trim().to_owned())
-                .filter(|v| !v.is_empty()),
+                .filter(|v| !v.is_empty())
+                .or_else(|| platform_service(Service::Antivirus).then(|| CLAMAV_ADDR.to_owned())),
         };
 
         let oidc = oidc_from(&get, mode)?;
@@ -510,7 +525,12 @@ impl Config {
                 reason: crate::isolation::REAL_MODELS_NEED_THE_VM.into(),
             });
         }
-        let voice = voice_from(&get)?;
+        let voice = voice_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
+            None if key == "BRAGNAN_VOICE_URL" && platform_service(Service::Voice) => {
+                Some(VOICE_URL.to_owned())
+            }
+            value => value,
+        })?;
         let mobile_push = mobile_push_from(&get, mode)?;
         let oauth_google = oauth_app_from(
             &get,
@@ -594,6 +614,7 @@ impl Config {
             telegram,
             whatsapp,
             sandbox,
+            platform,
             voice,
             mobile_push,
         })
@@ -1515,6 +1536,43 @@ mod tests {
             .is_err(),
             "plain HTTP only on loopback outside production"
         );
+    }
+
+    #[test]
+    fn a_platform_turns_on_the_optional_services_it_runs() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+            ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
+        ];
+        let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
+        let on = |services: &'static str| {
+            with(&[
+                ("BRAGNAN_PLATFORM", "coolify"),
+                ("BRAGNAN_PLATFORM_SERVICES", services),
+            ])
+            .unwrap_or_else(|e| panic!("{e}"))
+        };
+        let none = on("");
+        assert!(none.platform.is_some());
+        assert!(none.voice.is_none() && none.files.clamav_addr.is_none());
+        let both = on("antivirus,voice");
+        assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
+        assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));
+        // Without a platform these variables do nothing, and an unknown platform is a mistake.
+        assert!(
+            with(&[("BRAGNAN_PLATFORM_SERVICES", "voice")])
+                .unwrap_or_else(|e| panic!("{e}"))
+                .voice
+                .is_none()
+        );
+        assert!(matches!(
+            with(&[("BRAGNAN_PLATFORM", "heroku")]),
+            Err(ConfigError::Invalid {
+                key: "BRAGNAN_PLATFORM",
+                ..
+            })
+        ));
     }
 
     #[test]
