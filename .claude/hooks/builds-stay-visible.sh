@@ -21,8 +21,9 @@ case "$tool" in
   *) exit 0 ;;
 esac
 
-# The sanctioned fallback itself may hold its docker command.
-case "$path" in */scripts/cargo-docker.sh) exit 0 ;; esac
+# The sanctioned fallback itself may hold its docker command, and a text that is not run (notes,
+# documentation, a pull request description) may describe the rule.
+case "$path" in */scripts/cargo-docker.sh | *.md | *.txt | *.json) exit 0 ;; esac
 
 deny() {
   jq -n --arg reason "$1" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'
