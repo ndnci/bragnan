@@ -15,8 +15,13 @@ For each it starts the stack with local images (make docker-build), waits for th
 creates the first administrator through the setup link, restarts the server to check the vault key
 and the data persist, signs in, and removes everything it created.
 
+For Coolify and Dokploy it also checks what the update and the optional services rely on: every
+Bragnan image follows BRAGNAN_VERSION, COMPOSE_PROFILES starts the antivirus or the voice service,
+and the voice service takes the token the server has (started when its image is here).
+
   scripts/test-platform-templates.py [coolify] [dokploy] [openship]
-  SERVER_IMAGE, WEB_IMAGE, TAG: the images (default bragnan-server:dev, bragnan-web:dev)
+  SERVER_IMAGE, WEB_IMAGE, VOICE_IMAGE, TAG: the images (default bragnan-server:dev,
+  bragnan-web:dev, bragnan-voice:dev)
 """
 
 import base64
@@ -39,8 +44,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLATFORMS = ROOT / "deploy" / "platforms"
-SERVER = f"{os.environ.get('SERVER_IMAGE', 'bragnan-server')}:{os.environ.get('TAG', 'dev')}"
-WEB = f"{os.environ.get('WEB_IMAGE', 'bragnan-web')}:{os.environ.get('TAG', 'dev')}"
+TAG = os.environ.get("TAG", "dev")
+NAMES = {
+    "bragnan-server": os.environ.get("SERVER_IMAGE", "bragnan-server"),
+    "bragnan-web": os.environ.get("WEB_IMAGE", "bragnan-web"),
+    "bragnan-voice": os.environ.get("VOICE_IMAGE", "bragnan-voice"),
+}
+SERVER, WEB, VOICE = (f"{name}:{TAG}" for name in NAMES.values())
+# The optional services of the Compose templates: the profile that starts each one.
+OPTIONAL = {"antivirus": "clamav", "voice": "voice"}
 OPENSHIP_SCHEMA = "https://openship.io/app.schema.json"
 
 
@@ -57,9 +69,33 @@ def alnum(n):
 
 
 def images(text):
-    return text.replace("@IMAGE_PREFIX@/bragnan-server:@VERSION@", SERVER).replace(
-        "@IMAGE_PREFIX@/bragnan-web:@VERSION@", WEB
-    )
+    """The local images in place of the released ones; the version stays what the template says."""
+    for released, local in NAMES.items():
+        text = text.replace(f"@IMAGE_PREFIX@/{released}:", f"{local}:")
+    return text.replace("@VERSION@", TAG)
+
+
+def check_compose_template(name, doc):
+    """What the update, the detection and the optional services need of a Compose template."""
+    for svc_name, svc in doc["services"].items():
+        for forbidden in ("ports", "container_name", "networks"):
+            if forbidden in svc:
+                fail(f"{name}: service {svc_name} sets {forbidden}")
+        if "@IMAGE_PREFIX@" in svc["image"] and not svc["image"].endswith(":${BRAGNAN_VERSION:-@VERSION@}"):
+            fail(f"{name}: the image of {svc_name} does not follow BRAGNAN_VERSION")
+    for svc_name in ("api", "worker"):
+        env = dict(e.partition("=")[::2] for e in doc["services"][svc_name]["environment"])
+        expected = {
+            "BRAGNAN_PLATFORM": name,
+            "BRAGNAN_VERSION": "${BRAGNAN_VERSION:-@VERSION@}",
+            "BRAGNAN_PLATFORM_SERVICES": "${COMPOSE_PROFILES:-}",
+        }
+        for k, v in expected.items():
+            if env.get(k) != v:
+                fail(f"{name}: {svc_name} needs {k}={v}")
+    optional = {p: n for n, svc in doc["services"].items() for p in svc.get("profiles", [])}
+    if optional != OPTIONAL:
+        fail(f"{name}: the optional services are {optional}, not {OPTIONAL}")
 
 
 def free_port():
@@ -93,10 +129,11 @@ def render_coolify(url, work):
     if not (PLATFORMS / "coolify" / Path(header["logo"]).name).is_file():
         fail("coolify: the logo file is missing")
     doc = yaml.safe_load(text)
-    for name, svc in doc["services"].items():
-        for forbidden in ("ports", "container_name", "networks"):
-            if forbidden in svc:
-                fail(f"coolify: service {name} sets {forbidden}")
+    check_compose_template("coolify", doc)
+    # An optional service that is off must not count as a service that is down.
+    for service in OPTIONAL.values():
+        if doc["services"][service].get("exclude_from_hc") is not True:
+            fail(f"coolify: {service} must be left out of the state with exclude_from_hc")
     key = base64.b64encode(secrets.token_bytes(32)).decode()
     env = {
         "SERVICE_URL_WEB": url,
@@ -104,11 +141,15 @@ def render_coolify(url, work):
         "SERVICE_PASSWORD_DBOWNER": alnum(32),
         "SERVICE_PASSWORD_POSTGRES": alnum(32),
         "SERVICE_REALBASE64_32_MASTERKEY": key,
+        "BRAGNAN_VERSION": TAG,
+        "COMPOSE_PROFILES": "",
     }
     used = set(re.findall(r"\$\{?(SERVICE_[A-Z0-9_]+)", text))
     missing = {u for u in used if u not in env and u != "SERVICE_URL_WEB_3000"}
     if missing:
         fail(f"coolify: magic variables this test does not fill: {sorted(missing)}")
+    # Coolify reads this key and takes it out before it runs Compose, which does not know it.
+    text = re.sub(r"^    exclude_from_hc: true\n", "", text, flags=re.M)
     (work / "compose.yml").write_text(images(text))
     return env, key
 
@@ -150,10 +191,7 @@ def render_dokploy(url, work):
     compose_text = (folder / "docker-compose.yml").read_text()
     check_metadata("dokploy", compose_text + (folder / "template.toml").read_text())
     doc = yaml.safe_load(compose_text)
-    for name, svc in doc["services"].items():
-        for forbidden in ("ports", "container_name", "networks"):
-            if forbidden in svc:
-                fail(f"dokploy: service {name} sets {forbidden}")
+    check_compose_template("dokploy", doc)
     template = tomllib.loads((folder / "template.toml").read_text())
     domain = url.split("://", 1)[1]
     variables = {}
@@ -168,6 +206,11 @@ def render_dokploy(url, work):
     if env["BRAGNAN_PUBLIC_URL"] != f"https://{domain}":
         fail("dokploy: BRAGNAN_PUBLIC_URL must be https on the domain")
     env["BRAGNAN_PUBLIC_URL"] = url
+    if env["BRAGNAN_VERSION"] != "@VERSION@" or env["COMPOSE_PROFILES"] != "":
+        fail("dokploy: template.toml gives the release's version, and no optional service")
+    env["BRAGNAN_VERSION"] = TAG
+    # Dokploy adds the name of the deployment to the environment itself.
+    env["APP_NAME"] = "bragnan-test"
     used = set(re.findall(r"\$\{([A-Z0-9_]+)\}", compose_text))  # without a :- default
     missing = used - set(env)
     if missing:
@@ -202,6 +245,8 @@ def render_openship(url, work):
 
     services, volumes = {}, {}
     for svc in app["services"]:
+        if "bragnan-server" in svc["image"] and svc["environment"].get("BRAGNAN_PLATFORM") != "openship":
+            fail(f"openship: {svc['name']} needs BRAGNAN_PLATFORM=openship")
         env = {k: fill(v) for k, v in svc.get("environment", {}).items()}
         for f in app.get("configFields", []):
             if f["service"] == svc["name"]:
@@ -283,6 +328,56 @@ def http(url, data=None, origin=None):
         return e.code
 
 
+def write_env(work, env):
+    (work / ".env").write_text("".join(f"{k}={v}\n" for k, v in env.items()))
+    os.chmod(work / ".env", 0o600)
+
+
+def config(project, work, env):
+    """The services Compose would run with these variables, as {name: image}."""
+    write_env(work, env)
+    doc = json.loads(run(project, work, "config", "--format", "json", capture=True).stdout)
+    return {name: svc["image"] for name, svc in doc["services"].items()}
+
+
+def check_variables(name, project, work, env):
+    """The two variables Bragnan sets through the platform do what they say."""
+    base = set(config(project, work, env))
+    for profiles in ("antivirus", "voice", "antivirus,voice"):
+        services = config(project, work, {**env, "COMPOSE_PROFILES": profiles, "BRAGNAN_VERSION": "9.8.7"})
+        if set(services) - base != {OPTIONAL[p] for p in profiles.split(",")}:
+            fail(f"{name}: COMPOSE_PROFILES={profiles} starts {sorted(set(services) - base)}")
+        ours = {n: i for n, i in services.items() if i.rsplit(":", 1)[0] in NAMES.values()}
+        if len(ours) < 3 or any(not i.endswith(":9.8.7") for i in ours.values()):
+            fail(f"{name}: BRAGNAN_VERSION=9.8.7 gives {ours}")
+    write_env(work, env)
+    ok(f"{name}: every image follows BRAGNAN_VERSION, COMPOSE_PROFILES chooses the optional services")
+
+
+def check_voice(name, project, work, env):
+    if subprocess.run(["docker", "image", "inspect", VOICE], capture_output=True).returncode != 0:
+        print(f"  ! {name}: the voice service is not started (no image {VOICE})")
+        return
+    write_env(work, {**env, "COMPOSE_PROFILES": "voice"})
+    run(project, work, "up", "-d", "--quiet-pull")
+    wait_healthy(project, work)
+    seen = run(project, work, "exec", "-T", "api", "printenv", "BRAGNAN_PLATFORM_SERVICES", capture=True).stdout.strip()
+    if seen != "voice":
+        fail(f"{name}: the server sees the services {seen!r}, not voice")
+    token = run(project, work, "exec", "-T", "api", "cat", "/run/secrets/bragnan-voice/token", capture=True).stdout.strip()
+    if len(token) < 32:
+        fail(f"{name}: the token of the voice service is too short")
+    script = (
+        "let t='';process.stdin.on('data',d=>t+=d).on('end',async()=>{const s=async a=>"
+        "(await fetch('http://voice:8096/v1/status',{headers:{authorization:'Bearer '+a}})).status;"
+        "console.log(await s(t.trim()),await s('x'.repeat(40)))})"
+    )
+    answers = run(project, work, "exec", "-T", "web", "node", "-e", script, capture=True, stdin=token).stdout.split()
+    if answers != ["200", "401"]:
+        fail(f"{name}: the voice service answers {answers} to the right and a wrong token")
+    ok(f"{name}: COMPOSE_PROFILES=voice starts the voice service, with the token the server has")
+
+
 def deploy(name, render):
     print(f"\n\033[1m{name}\033[0m", flush=True)
     port = free_port()
@@ -291,11 +386,12 @@ def deploy(name, render):
     work = Path(tempfile.mkdtemp(prefix=f"bragnan-{name}-"))
     try:
         env, key = render(url, work)
-        (work / ".env").write_text("".join(f"{k}={v}\n" for k, v in env.items()))
-        os.chmod(work / ".env", 0o600)
+        write_env(work, env)
         (work / "local.yml").write_text(f'services:\n  web:\n    ports: ["127.0.0.1:{port}:3000"]\n')
         run(project, work, "config", "--quiet")
         ok(f"{name}: docker compose accepts it")
+        if name != "openship":
+            check_variables(name, project, work, env)
         run(project, work, "up", "-d", "--quiet-pull")
         wait_healthy(project, work)
         ok(f"{name}: every service is running and healthy")
@@ -330,6 +426,8 @@ def deploy(name, render):
         if http(f"{url}/api/v1/auth/login", {"email": "admin@example.org", "password": password}, origin=url) != 200:
             fail(f"{name}: signing in after a restart failed")
         ok(f"{name}: after a restart the key and the account are still there")
+        if name != "openship":
+            check_voice(name, project, work, env)
     finally:
         run(project, work, "down", "-v", "--remove-orphans", check=False, capture=True)
         shutil.rmtree(work, ignore_errors=True)

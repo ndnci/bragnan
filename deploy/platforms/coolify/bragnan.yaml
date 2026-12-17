@@ -7,7 +7,7 @@
 
 services:
   web:
-    image: "@IMAGE_PREFIX@/bragnan-web:@VERSION@"
+    image: "@IMAGE_PREFIX@/bragnan-web:${BRAGNAN_VERSION:-@VERSION@}"
     environment:
       - SERVICE_URL_WEB_3000
     depends_on:
@@ -32,10 +32,20 @@ services:
       retries: 5
 
   api:
-    image: "@IMAGE_PREFIX@/bragnan-server:@VERSION@"
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
     environment:
       - BRAGNAN_MODE=production
       - BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}
+      # Which platform this is, the version and the optional services it runs: Administration,
+      # Updates reads them (docs/operations/platforms.md).
+      - BRAGNAN_PLATFORM=coolify
+      - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
+      - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
+      - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+      # Update checks: the signed release list (docs/operations/updates.md).
+      - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
+      - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
+      - BRAGNAN_UPDATE_CHANNEL=${BRAGNAN_UPDATE_CHANNEL:-stable}
       - DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan
       - BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key
       - BRAGNAN_STORAGE_DIR=/var/lib/bragnan
@@ -58,6 +68,7 @@ services:
     volumes:
       - bragnan-objects:/var/lib/bragnan
       - bragnan-secrets:/run/secrets/bragnan:ro
+      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -75,11 +86,19 @@ services:
       retries: 5
 
   worker:
-    image: "@IMAGE_PREFIX@/bragnan-server:@VERSION@"
+    image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
     command: ["bragnan-worker"]
     environment:
       - BRAGNAN_MODE=production
       - BRAGNAN_PUBLIC_URL=${SERVICE_URL_WEB}
+      # As for the api service.
+      - BRAGNAN_PLATFORM=coolify
+      - BRAGNAN_VERSION=${BRAGNAN_VERSION:-@VERSION@}
+      - BRAGNAN_PLATFORM_SERVICES=${COMPOSE_PROFILES:-}
+      - BRAGNAN_VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+      - BRAGNAN_UPDATE_MANIFEST_URL=${BRAGNAN_UPDATE_MANIFEST_URL:-}
+      - BRAGNAN_UPDATE_PUBLIC_KEY=${BRAGNAN_UPDATE_PUBLIC_KEY:-}
+      - BRAGNAN_UPDATE_CHANNEL=${BRAGNAN_UPDATE_CHANNEL:-stable}
       - DATABASE_URL=postgres://bragnan_owner:${SERVICE_PASSWORD_DBOWNER}@postgres:5432/bragnan
       - BRAGNAN_MASTER_KEY_FILE=/run/secrets/bragnan/master.key
       - BRAGNAN_STORAGE_DIR=/var/lib/bragnan
@@ -94,6 +113,7 @@ services:
     volumes:
       - bragnan-objects:/var/lib/bragnan
       - bragnan-secrets:/run/secrets/bragnan:ro
+      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
     depends_on:
       api:
         condition: service_healthy
@@ -107,8 +127,9 @@ services:
       disable: true
 
   # PostgreSQL with pgvector. Before the server starts it creates the vault master key in the
-  # bragnan-secrets volume (from BRAGNAN_MASTER_KEY on the first start, kept afterwards) and, on
-  # the first start only, the Bragnan roles and extensions.
+  # bragnan-secrets volume (from BRAGNAN_MASTER_KEY on the first start, kept afterwards), the token
+  # the server and the voice service share and, on the first start only, the Bragnan roles and
+  # extensions.
   postgres:
     image: pgvector/pgvector:0.8.1-pg17
     shm_size: 256m
@@ -121,6 +142,7 @@ services:
     volumes:
       - bragnan-pgdata:/var/lib/postgresql/data
       - bragnan-secrets:/secrets
+      - bragnan-voice-token:/voice-secret
     entrypoint:
       - sh
       - -c
@@ -132,6 +154,11 @@ services:
         fi
         chown 10001:10001 /secrets/master.key
         chmod 600 /secrets/master.key
+        if [ ! -s /voice-secret/token ]; then
+          head -c 48 /dev/urandom | base64 -w 0 > /voice-secret/token
+        fi
+        chown 10001:10001 /voice-secret/token
+        chmod 600 /voice-secret/token
         umask 022
         cat > /docker-entrypoint-initdb.d/01-bragnan.sql <<'SQL'
         \set ON_ERROR_STOP on
@@ -158,7 +185,48 @@ services:
       timeout: 3s
       retries: 30
 
+  # Optional services, off unless COMPOSE_PROFILES names them: antivirus, voice, or both with a
+  # comma between them. The server uses the ones that are on.
+  # Coolify leaves them out of the service's state (exclude_from_hc), or it would say it is down
+  # while they are off.
+
+  # ClamAV checks every file added. It needs about 1.5 GB of memory, twice that while it reads new
+  # signatures, and downloads them on its first start.
+  clamav:
+    profiles: [antivirus]
+    image: clamav/clamav:1.5.5
+    exclude_from_hc: true
+    volumes:
+      - bragnan-clamav:/var/lib/clamav
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    pids_limit: 128
+
+  # Speech to text and text to speech on this server (docs/operations/voice.md).
+  voice:
+    profiles: [voice]
+    image: "@IMAGE_PREFIX@/bragnan-voice:${BRAGNAN_VERSION:-@VERSION@}"
+    exclude_from_hc: true
+    environment:
+      - VOICE_TOKEN_FILE=/run/secrets/bragnan-voice/token
+    volumes:
+      - bragnan-voice-models:/var/lib/bragnan-voice
+      - bragnan-voice-token:/run/secrets/bragnan-voice:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 128
+
 volumes:
   bragnan-pgdata:
   bragnan-objects:
   bragnan-secrets:
+  bragnan-voice-token:
+  bragnan-voice-models:
+  bragnan-clamav:
