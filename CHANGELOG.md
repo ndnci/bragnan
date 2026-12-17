@@ -50,6 +50,19 @@ its Conventional Commits.
 - The antivirus (ClamAV) and the voice service are optional services of the Coolify and Dokploy
   templates, chosen with `COMPOSE_PROFILES`.
 
+### Notifications
+- **Send a test** tells the truth: it is off, with the reason, when nothing is turned on; otherwise
+  it goes out at once and shows the result for each browser, phone, chat and email address. You can
+  send another one right away (ADR-0061).
+- Set the account Bragnan sends email from in **Administration → Outgoing email**, with a test and
+  without a restart. `BRAGNAN_SMTP_*` still works and wins.
+- The notifications page says that its settings are yours alone and which address email goes to, and
+  leads an administrator to the outgoing email when it is missing.
+- Fixed: push services could refuse every message of an instance on `localhost` or without HTTPS,
+  because the contact they were given was not one they accept. Set `BRAGNAN_PUSH_CONTACT` to give
+  yours.
+- Fixed: turning notifications on again in a browser could keep an address that no longer worked.
+
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the

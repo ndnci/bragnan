@@ -83,7 +83,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         models(state).await,
         budgets(state).await,
         backups(state).await,
-        email(state),
+        email(state).await,
         malware_scan(state).await,
         code_sandbox(state).await,
         voice(state).await,
@@ -414,10 +414,11 @@ async fn backups(state: &AppState) -> Check {
     }
 }
 
-fn email(state: &AppState) -> Check {
-    match &state.cfg.smtp {
-        Some(_) => check("email", Category::Optional, Status::Ok, json!({})),
-        None => check("email", Category::Optional, Status::Off, json!({})),
+async fn email(state: &AppState) -> Check {
+    match state.outgoing.is_set(state.db.system()).await {
+        Ok(true) => check("email", Category::Optional, Status::Ok, json!({})),
+        Ok(false) => check("email", Category::Optional, Status::Off, json!({})),
+        Err(_) => check("email", Category::Optional, Status::Unknown, json!({})),
     }
 }
 

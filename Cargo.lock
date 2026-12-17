@@ -933,6 +933,7 @@ dependencies = [
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-mail",
  "bragnan-net",
  "bragnan-vault",
  "jiff",

@@ -232,7 +232,8 @@
       "import": "Importa",
       "providers": "Modelli condivisi",
       "limits": "Limiti e prezzi",
-      "voices": "Modelli vocali"
+      "voices": "Modelli vocali",
+      "outgoing": "Posta in uscita"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -761,7 +762,8 @@
       "platform_custom_profiles": "Questo deployment ha servizi aggiunti da te. Cambia COMPOSE_PROFILES sulla piattaforma.",
       "platform_no_services": "Questa piattaforma non può attivare questi servizi.",
       "not_on_platform": "Qui Bragnan non gira su Coolify, Dokploy o OpenShip.",
-      "unknown_release": "Questa versione non è tra gli aggiornamenti disponibili."
+      "unknown_release": "Questa versione non è tra gli aggiornamenti disponibili.",
+      "no_channel": "Le notifiche non possono ancora raggiungerti: attiva prima questo browser o un altro canale."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -1364,7 +1366,6 @@
   },
   "notificationSettings": {
     "test": "Invia una prova",
-    "testSent": "Notifica di prova inviata.",
     "browser": {
       "title": "Questo browser",
       "intro": "Ricevi le notifiche su questo dispositivo, anche quando Bragnan è chiuso.",
@@ -1387,17 +1388,19 @@
     },
     "channels": {
       "title": "Dove arrivano le notifiche",
-      "intro": "La casella conserva sempre ogni notifica. Scegli cosa arriva anche sui tuoi dispositivi e via email.",
+      "intro": "Queste impostazioni riguardano solo te. La casella conserva ogni notifica: scegli cosa arriva anche sui tuoi dispositivi e alla tua email, {address}.",
       "push": "Notifiche push",
       "email": "Email",
-      "emailUnavailable": "L'email non è configurata su questo server.",
+      "emailUnavailable": "Questo server non può ancora inviare email. Chiedi a un amministratore di configurare la posta in uscita.",
       "kind": "Notifica",
       "pushShort": "Push",
       "emailShort": "Email",
       "chat": "App di messaggistica",
       "chatHint": "Le tue chat Telegram e WhatsApp collegate.",
       "chatShort": "Chat",
-      "channelOff": "{channel} è disattivato: attivalo prima qui sopra."
+      "channelOff": "{channel} è disattivato: attivalo prima qui sopra.",
+      "emailUnavailableAdmin": "Questo server non ha ancora un account da cui inviare email.",
+      "emailSetUp": "Configura la posta in uscita"
     },
     "quiet": {
       "title": "Ore di silenzio",
@@ -1413,6 +1416,35 @@
       "enable": "Invia un riepilogo giornaliero",
       "hour": "Ora",
       "needsEmail": "Il riepilogo arriva per email: attiva prima l’email, nella scheda dei canali qui sopra."
+    },
+    "try": {
+      "title": "Arrivano?",
+      "intro": "Una prova passa subito da tutto ciò che è attivo.",
+      "nothing": "Non ancora possibile: le notifiche sono disattivate ovunque. Attivale prima in questo browser, o attiva un altro canale qui sotto e salva.",
+      "results": "Risultato della prova",
+      "thisBrowser": "{name} (questo browser)",
+      "waiting": "Invio in corso…",
+      "late": "Non inviata: la parte di Bragnan che lavora in background non ha risposto. Un amministratore può guardare Salute.",
+      "arrived": "Arrivata.",
+      "delivered": {
+        "push": "Consegnata al servizio push.",
+        "email": "Inviata a {address}.",
+        "chat": "Inviata."
+      },
+      "unseen": "Niente sullo schermo? Il computer o il telefono la nasconde: controlla le sue impostazioni delle notifiche e “Non disturbare”.",
+      "unseenEmail": "L'email non c'è? Guarda nella posta indesiderata.",
+      "reasons": {
+        "expired": "Questo dispositivo non accetta più notifiche, quindi è stato rimosso. Riattivale da lì.",
+        "unauthorized": "Il servizio push ha rifiutato questo server (risposta {status}). Disattiva e riattiva le notifiche su quel dispositivo.",
+        "rejected": "Il servizio push ha rifiutato il messaggio (risposta {status}).",
+        "serverError": "Il servizio push ha un problema (risposta {status}). Riprova più tardi.",
+        "unreachable": "Questo server non è riuscito a raggiungere il servizio push. Controlla la connessione a Internet e il firewall.",
+        "rateLimited": "Troppe nell'ultima ora. Riprova più tardi.",
+        "mailAccount": "La posta in uscita del server non funziona. Un amministratore può provarla in Amministrazione, Posta in uscita.",
+        "mailRefused": "Il server di posta ha rifiutato il messaggio per {address}.",
+        "window": "WhatsApp permette a Bragnan di scrivere solo entro 24 ore dal tuo ultimo messaggio. Scrivigli prima tu.",
+        "other": "Non è stato possibile consegnarla."
+      }
     }
   },
   "automations": {
@@ -2716,7 +2748,8 @@
       "email": {
         "title": "Email",
         "ok": "L'invio di email è configurato.",
-        "off": "L'invio di email non è configurato. Bragnan funziona anche senza; imposta BRAGNAN_SMTP_* per inviare email."
+        "off": "Questo server non ha ancora una posta in uscita, quindi non può inviare notifiche via email. Bragnan funziona anche senza.",
+        "action": "Configura la posta in uscita"
       },
       "malware_scan": {
         "title": "Scansione antivirus",
@@ -3958,5 +3991,25 @@
       "cancelled": "Questa importazione è stata annullata: non porterà altro."
     },
     "platformInfo": "L’assistente da cui è stata importata questa conversazione."
+  },
+  "outgoing": {
+    "title": "Posta in uscita",
+    "intro": "L'account da cui questo server invia le notifiche e i riepiloghi giornalieri, per tutti.",
+    "empty": "Ancora nessun account: le notifiche non possono partire via email.",
+    "setUp": "Configura",
+    "edit": "Modifica",
+    "remove": "Rimuovi",
+    "removeConfirm": "Rimuovere questo account? Questo server non invierà più email.",
+    "test": "Invia una prova",
+    "sent": "Inviata a {address}. Non c'è dopo un minuto? Guarda nella posta indesiderata.",
+    "notSent": "Non inviata. {reason}",
+    "rejected": "Il server ha rifiutato il messaggio. L'indirizzo del mittente può inviare da questo account?",
+    "environment": "Impostato dal server",
+    "environmentInfo": "Chi gestisce questo server l'ha impostato nella sua configurazione (BRAGNAN_SMTP_*), che ha sempre la precedenza. Modificalo lì.",
+    "fromAddress": "Indirizzo del mittente",
+    "fromName": "Nome del mittente",
+    "usernameHint": "Di solito l'indirizzo email. Vuoto se il server non chiede l'accesso.",
+    "keepPassword": "Lascia vuoto per mantenere quella attuale.",
+    "save": "Verifica e salva"
   }
 }

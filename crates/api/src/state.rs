@@ -40,6 +40,8 @@ pub struct AppState {
     pub apps: Arc<std::sync::Mutex<Option<Arc<bragnan_apps::runtime::Runtime>>>>,
     /// Telegram and WhatsApp, when configured.
     pub chats: bragnan_channels::Clients,
+    /// The instance's outgoing email, from the environment or set by an administrator.
+    pub outgoing: bragnan_notify::outgoing::Outgoing,
     /// OAuth sign-in for email and MCP servers (C-005).
     pub oauth: bragnan_oauth::Clients,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
@@ -91,6 +93,10 @@ impl AppState {
                     &cfg,
                     files.clone(),
                 )),
+            outgoing: bragnan_notify::outgoing::Outgoing::from_config(&cfg).unwrap_or_else(|e| {
+                tracing::error!(error = %e.message, "outgoing email is unavailable");
+                bragnan_notify::outgoing::Outgoing::default()
+            }),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),

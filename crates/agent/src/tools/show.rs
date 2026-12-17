@@ -73,6 +73,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.voices", "speech models on this server"),
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
+    ("section.outgoing", "the email account this server sends from"),
     ("section.updates", "new versions"),
 ];
 

@@ -21,6 +21,7 @@ pub mod memory;
 pub mod notifications;
 pub mod oauth;
 pub mod oidc;
+pub mod outgoing;
 pub mod pairing;
 pub mod passkeys;
 pub mod platform;

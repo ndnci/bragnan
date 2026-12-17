@@ -137,9 +137,10 @@ pub fn config_report(cfg: &Config) -> (Vec<String>, Vec<Finding>) {
         format!("trust proxy headers: {}", yes_no(cfg.trust_proxy_headers)),
         format!(
             "email: {}",
-            cfg.smtp
-                .as_ref()
-                .map_or("off".to_string(), |s| format!("{}:{}", s.host, s.port))
+            cfg.smtp.as_ref().map_or(
+                "not set here (an administrator can set it in the app)".to_string(),
+                |s| format!("{}:{}", s.host, s.port)
+            )
         ),
         format!(
             "single sign-on: {}",

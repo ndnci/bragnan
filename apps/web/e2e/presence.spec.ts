@@ -116,12 +116,12 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 14 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 15 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 14 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 15 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 14 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 15 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
   for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
@@ -760,7 +760,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await page.keyboard.press("Escape");
 });
 
-test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
+test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
   await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
@@ -768,33 +768,94 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await expect(dialog.getByRole("region", { name: "This browser" })).toContainText(
     /Notifications are (off|blocked)|cannot receive notifications/,
   );
-  // No SMTP on the test instance: email cannot be turned on.
-  await expect(dialog.getByRole("switch", { name: /^Email/ })).toBeDisabled();
-  await expect(dialog.getByText("Email is not set up on this server.")).toBeVisible();
+  // Nothing is on: a test is not possible, and says why instead of claiming it was sent.
+  const attempt = dialog.getByRole("region", { name: "Do they arrive?" });
+  await expect(attempt.getByRole("button", { name: "Send a test" })).toBeDisabled();
+  await attempt.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toContainText("notifications are off everywhere");
 
   const channels = dialog.getByRole("region", { name: "Where notifications go" });
+  // These settings are personal, and email goes to the address of the account.
+  await expect(channels).toContainText(`yours alone. The inbox keeps every notification`);
+  await expect(channels).toContainText(email);
   await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
   await quiet.getByLabel("From", { exact: true }).fill("21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
+
+  // Nothing to send email from yet: the switch and the digest are off, and an administrator sets it up.
+  await expect(channels.getByRole("switch", { name: /^Email/ })).toBeDisabled();
+  await expect(dialog.getByRole("switch", { name: "Send a daily digest" })).toBeDisabled();
+  await channels.getByRole("button", { name: "Set up outgoing email" }).click();
+  const outgoing = page.getByRole("region", { name: "Outgoing email" });
+  await expect(outgoing).toContainText("No account yet");
+  await outgoing.getByRole("button", { name: "Set up" }).click();
+  const form = page.getByRole("dialog", { name: "Outgoing email" });
+  await form.getByLabel("Sender address").fill("bragnan@example.test");
+  // The development stack's test mail server takes messages without a sign-in.
+  await form.getByLabel("User name").fill("");
+  await form.getByLabel("Server").fill("127.0.0.1");
+  await form.getByLabel("Port").fill("1");
+  await form.getByRole("combobox", { name: "Security" }).click();
+  await page.getByRole("option", { name: "None (local network)" }).click();
+  // The server is checked before anything is saved.
+  await form.getByRole("button", { name: "Check and save" }).click();
+  await expect(form.getByRole("alert")).toBeVisible();
+  await form.getByLabel("Port").fill(process.env.MAIL_SMTP_PORT ?? "53025");
+  await form.getByRole("button", { name: "Check and save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(outgoing).toContainText("bragnan@example.test");
+  await outgoing.getByRole("button", { name: "Send a test" }).click();
+  await expect(outgoing.getByRole("status")).toContainText(`Sent to ${email}.`, { timeout: 20_000 });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-outgoing-email.png", fullPage: true });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Email can now be turned on; the test says what became of it, and works again at once.
+  await openAccount("My Bragnan");
+  await dialog.getByRole("tab", { name: "Notifications" }).click();
+  await channels.getByRole("switch", { name: "Email", exact: true }).click({ force: true });
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  const testButton = attempt.getByRole("button", { name: "Send a test" });
+  await expect(testButton).toBeEnabled();
+  for (let i = 0; i < 2; i++) {
+    await testButton.click();
+    await expect(attempt.getByRole("status")).toContainText(`Sent to ${email}.`, { timeout: 20_000 });
+  }
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/settings-notifications.png", fullPage: true });
+  const inbox = `http://127.0.0.1:${process.env.MAIL_API_PORT ?? "53080"}/api/user/${email}/messages`;
+  await expect
+    .poll(async () => ((await (await fetch(inbox)).json()) as unknown[]).length)
+    .toBeGreaterThanOrEqual(3);
 
-  // The test notification arrives in the inbox and leads back here.
-  await dialog.getByRole("button", { name: "Send a test" }).click();
-  await expect(page.getByText("Test notification sent.")).toBeVisible();
+  // The test notification is in the inbox too and leads back here.
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByText("Notifications reach you here.")).toBeVisible({ timeout: 35_000 });
-  await page.getByRole("button", { name: /Test notification/ }).click();
-  const settings = page.getByRole("dialog");
-  await expect(settings.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
+  await expect(page.getByText("Notifications reach you here.").first()).toBeVisible({ timeout: 35_000 });
+  await page
+    .getByRole("button", { name: /Test notification/ })
+    .first()
+    .click();
+  await expect(dialog.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(settings.getByLabel("From", { exact: true })).toHaveValue("21:30");
-  await settings.getByRole("button", { name: "Close" }).first().click();
+  await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
+
+  // The next stories run without email.
+  await channels.getByRole("switch", { name: "Email", exact: true }).click({ force: true });
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(testButton).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Outgoing email" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await outgoing.getByRole("button", { name: "Remove" }).click();
+  await expect(outgoing).toContainText("No account yet");
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -2894,6 +2955,7 @@ test("settings: sections, theme and language", async () => {
     "Voice models",
     "Memory search",
     "File storage",
+    "Outgoing email",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

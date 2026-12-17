@@ -456,6 +456,20 @@ pub fn router(state: AppState) -> Router {
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
         .route(
+            "/notifications/{id}/deliveries",
+            get(routes::notifications::deliveries),
+        )
+        .route(
+            "/admin/outgoing-email",
+            get(routes::outgoing::get_outgoing)
+                .put(routes::outgoing::put_outgoing)
+                .delete(routes::outgoing::delete_outgoing),
+        )
+        .route(
+            "/admin/outgoing-email/test",
+            post(routes::outgoing::test_outgoing),
+        )
+        .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
         )

@@ -112,6 +112,7 @@ pub const CATALOG: &[Setting] = &[
     setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
     setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
+    setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
 ];
@@ -123,7 +124,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// The space of the app a section is in (`panel` in `settingsTabs.ts`).
 pub fn space(section: &str) -> &'static str {
     match section {
-        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "updates" => {
+        "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates" => {
             "Administration"
         }
         _ => "My Bragnan",

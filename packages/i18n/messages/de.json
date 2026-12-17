@@ -232,7 +232,8 @@
       "import": "Importieren",
       "providers": "Geteilte Modelle",
       "limits": "Limits und Preise",
-      "voices": "Sprachmodelle"
+      "voices": "Sprachmodelle",
+      "outgoing": "Ausgehende E-Mails"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -761,7 +762,8 @@
       "platform_custom_profiles": "Dieses Deployment hat eigene Dienste. Ändere COMPOSE_PROFILES auf der Plattform.",
       "platform_no_services": "Diese Plattform kann diese Dienste nicht einschalten.",
       "not_on_platform": "Bragnan läuft hier nicht auf Coolify, Dokploy oder OpenShip.",
-      "unknown_release": "Diese Version ist nicht unter den verfügbaren Updates."
+      "unknown_release": "Diese Version ist nicht unter den verfügbaren Updates.",
+      "no_channel": "Benachrichtigungen können dich noch nicht erreichen: Aktiviere zuerst diesen Browser oder einen anderen Kanal."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -1364,7 +1366,6 @@
   },
   "notificationSettings": {
     "test": "Test senden",
-    "testSent": "Testbenachrichtigung gesendet.",
     "browser": {
       "title": "Dieser Browser",
       "intro": "Erhalten Sie Benachrichtigungen auf diesem Gerät, auch wenn Bragnan geschlossen ist.",
@@ -1387,17 +1388,19 @@
     },
     "channels": {
       "title": "Wohin Benachrichtigungen gehen",
-      "intro": "Der Posteingang behält jede Benachrichtigung. Wählen Sie, was zusätzlich auf Ihre Geräte und per E-Mail kommt.",
+      "intro": "Diese Einstellungen gelten nur für dich. Der Posteingang behält jede Benachrichtigung: Wähle, was auch auf deine Geräte und an deine E-Mail {address} geht.",
       "push": "Push-Benachrichtigungen",
       "email": "E-Mail",
-      "emailUnavailable": "E-Mail ist auf diesem Server nicht eingerichtet.",
+      "emailUnavailable": "Dieser Server kann noch keine E-Mails senden. Bitte einen Administrator, die ausgehenden E-Mails einzurichten.",
       "kind": "Benachrichtigung",
       "pushShort": "Push",
       "emailShort": "E-Mail",
       "chat": "Chat-Apps",
       "chatHint": "Deine verknüpften Telegram- und WhatsApp-Chats.",
       "chatShort": "Chat",
-      "channelOff": "{channel} ist aus: Schalte es zuerst oben ein."
+      "channelOff": "{channel} ist aus: Schalte es zuerst oben ein.",
+      "emailUnavailableAdmin": "Dieser Server hat noch kein Konto, über das er E-Mails senden kann.",
+      "emailSetUp": "Ausgehende E-Mails einrichten"
     },
     "quiet": {
       "title": "Ruhezeiten",
@@ -1413,6 +1416,35 @@
       "enable": "Tägliche Zusammenfassung senden",
       "hour": "Uhrzeit",
       "needsEmail": "Die Zusammenfassung kommt per E-Mail: Schalte zuerst E-Mail ein, oben bei den Kanälen."
+    },
+    "try": {
+      "title": "Kommen sie an?",
+      "intro": "Ein Test geht sofort über alles, was aktiviert ist.",
+      "nothing": "Noch nicht möglich: Benachrichtigungen sind überall aus. Aktiviere sie zuerst in diesem Browser oder einen anderen Kanal weiter unten und speichere.",
+      "results": "Ergebnis des Tests",
+      "thisBrowser": "{name} (dieser Browser)",
+      "waiting": "Wird gesendet…",
+      "late": "Nicht gesendet: Der Teil von Bragnan, der im Hintergrund arbeitet, hat nicht geantwortet. Ein Administrator kann unter Zustand nachsehen.",
+      "arrived": "Angekommen.",
+      "delivered": {
+        "push": "An den Push-Dienst übergeben.",
+        "email": "An {address} gesendet.",
+        "chat": "Gesendet."
+      },
+      "unseen": "Nichts zu sehen? Dein Computer oder Telefon blendet sie aus: Prüfe dessen Benachrichtigungseinstellungen und „Nicht stören“.",
+      "unseenEmail": "E-Mail nicht da? Sieh im Spam-Ordner nach.",
+      "reasons": {
+        "expired": "Dieses Gerät nimmt keine Benachrichtigungen mehr an und wurde entfernt. Aktiviere sie dort erneut.",
+        "unauthorized": "Der Push-Dienst hat diesen Server abgelehnt (Antwort {status}). Schalte die Benachrichtigungen auf diesem Gerät aus und wieder ein.",
+        "rejected": "Der Push-Dienst hat die Nachricht abgelehnt (Antwort {status}).",
+        "serverError": "Der Push-Dienst hat ein Problem (Antwort {status}). Versuche es später erneut.",
+        "unreachable": "Dieser Server konnte den Push-Dienst nicht erreichen. Prüfe seine Internetverbindung und seine Firewall.",
+        "rateLimited": "Zu viele in der letzten Stunde. Versuche es später erneut.",
+        "mailAccount": "Die ausgehenden E-Mails des Servers funktionieren nicht. Ein Administrator kann sie unter Verwaltung, Ausgehende E-Mails testen.",
+        "mailRefused": "Der Mailserver hat die Nachricht für {address} abgelehnt.",
+        "window": "WhatsApp erlaubt Bragnan nur innerhalb von 24 Stunden nach deiner letzten Nachricht zu schreiben. Schreib ihm zuerst.",
+        "other": "Sie konnte nicht zugestellt werden."
+      }
     }
   },
   "automations": {
@@ -2716,7 +2748,8 @@
       "email": {
         "title": "E-Mail",
         "ok": "Der E-Mail-Versand ist eingerichtet.",
-        "off": "Der E-Mail-Versand ist nicht eingerichtet. Bragnan funktioniert auch ohne; setzen Sie die Einstellungen BRAGNAN_SMTP_*, um E-Mails zu senden."
+        "off": "Dieser Server hat noch keine ausgehenden E-Mails und kann deshalb keine Benachrichtigungen per E-Mail senden. Bragnan funktioniert auch ohne.",
+        "action": "Ausgehende E-Mails einrichten"
       },
       "malware_scan": {
         "title": "Malware-Prüfung",
@@ -3958,5 +3991,25 @@
       "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu."
     },
     "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde."
+  },
+  "outgoing": {
+    "title": "Ausgehende E-Mails",
+    "intro": "Das Konto, über das dieser Server Benachrichtigungen und tägliche Zusammenfassungen sendet, für alle hier.",
+    "empty": "Noch kein Konto: Benachrichtigungen können nicht per E-Mail verschickt werden.",
+    "setUp": "Einrichten",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "removeConfirm": "Dieses Konto entfernen? Dieser Server sendet dann keine E-Mails mehr.",
+    "test": "Test senden",
+    "sent": "An {address} gesendet. Nach einer Minute nicht da? Sieh im Spam-Ordner nach.",
+    "notSent": "Nicht gesendet. {reason}",
+    "rejected": "Der Server hat die Nachricht abgelehnt. Darf die Absenderadresse über dieses Konto senden?",
+    "environment": "Vom Server vorgegeben",
+    "environmentInfo": "Wer diesen Server betreibt, hat es in dessen Konfiguration (BRAGNAN_SMTP_*) festgelegt, die immer Vorrang hat. Ändere es dort.",
+    "fromAddress": "Absenderadresse",
+    "fromName": "Absendername",
+    "usernameHint": "Meist die E-Mail-Adresse. Leer, wenn der Server keine Anmeldung verlangt.",
+    "keepPassword": "Leer lassen, um das aktuelle zu behalten.",
+    "save": "Prüfen und speichern"
   }
 }
