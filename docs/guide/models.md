@@ -12,6 +12,19 @@ Each kind declares what it can do (tools, images, embeddings, audio). A request 
 something a model cannot do is refused before it is sent, with the reason. Calls go through the
 egress guard. A server on a private address is reached only if an administrator allowed it.
 
+### Sharing a provider
+
+A provider is yours alone unless an administrator shares it: then everyone on the instance can
+use it, on the administrator's key, without seeing it. In **Settings → Models**, an administrator
+turns **Share with everyone** on or off for their own and the shared providers at any time.
+
+Turning it off makes the provider the administrator's own. Bragnan first says how many other
+people, workspaces and voice settings use it. Their choices are kept but skipped: the next model
+of their list answers, else the default provider, and nobody else sees the provider's prices. If
+it is shared again, their choices work as before. Three providers stay shared: the one memory
+search uses (choose another for it first), one on a private address such as a local Ollama (only
+shared providers may reach one), and the one included by your host.
+
 ### A provider included by your host
 
 Whoever hosts your instance can include model access. Settings → Models then shows a provider

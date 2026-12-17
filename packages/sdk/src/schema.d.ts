@@ -3470,6 +3470,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers/{id}/sharing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getProviderSharing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/registry": {
         parameters: {
             query?: never;
@@ -7755,6 +7771,34 @@ export interface components {
             light?: string | null;
             performance?: string | null;
         };
+        /** @description What depends on a provider besides you, as counts: read it before you stop sharing it. */
+        ProviderSharingDto: {
+            /**
+             * @description Why it has to stay shared: `managed` (it comes with the hosting), `memory_search` (the
+             *     instance's memory search uses it) or `private_address` (only shared providers may use one).
+             */
+            blocked?: string | null;
+            /**
+             * Format: int64
+             * @description Other people who use it because they have no provider of their own.
+             */
+            by_default: number;
+            /**
+             * Format: int64
+             * @description Other people whose own models name it.
+             */
+            people: number;
+            /**
+             * Format: int64
+             * @description Other people whose voice goes through it.
+             */
+            voice: number;
+            /**
+             * Format: int64
+             * @description Workspaces with other members whose models name it.
+             */
+            workspaces: number;
+        };
         /** @description One purchase attempt as the person sees it. */
         PurchaseAttempt: {
             /** @description A decimal number. */
@@ -8864,6 +8908,12 @@ export interface components {
             enabled?: boolean | null;
             is_default?: boolean | null;
             label?: string | null;
+            /**
+             * @description Share with every user of the instance, or take it back as your own (administrators only).
+             *     Taking it back is refused with a code on `shared`: `managed`, `memory_search` or
+             *     `private_address`.
+             */
+            shared?: boolean | null;
         };
         UpdateVaultItem: {
             /** Format: date-time */
@@ -17609,6 +17659,43 @@ export interface operations {
                 };
             };
             502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getProviderSharing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderSharingDto"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

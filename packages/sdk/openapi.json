@@ -10997,6 +10997,54 @@
         }
       }
     },
+    "/api/v1/providers/{id}/sharing": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "operationId": "getProviderSharing",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderSharingDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/registry": {
       "get": {
         "tags": [
@@ -24971,6 +25019,45 @@
           }
         }
       },
+      "ProviderSharingDto": {
+        "type": "object",
+        "description": "What depends on a provider besides you, as counts: read it before you stop sharing it.",
+        "required": [
+          "people",
+          "by_default",
+          "workspaces",
+          "voice"
+        ],
+        "properties": {
+          "blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it has to stay shared: `managed` (it comes with the hosting), `memory_search` (the\ninstance's memory search uses it) or `private_address` (only shared providers may use one)."
+          },
+          "by_default": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Other people who use it because they have no provider of their own."
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Other people whose own models name it."
+          },
+          "voice": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Other people whose voice goes through it."
+          },
+          "workspaces": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Workspaces with other members whose models name it."
+          }
+        }
+      },
       "PurchaseAttempt": {
         "type": "object",
         "description": "One purchase attempt as the person sees it.",
@@ -28504,6 +28591,13 @@
               "string",
               "null"
             ]
+          },
+          "shared": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Share with every user of the instance, or take it back as your own (administrators only).\nTaking it back is refused with a code on `shared`: `managed`, `memory_search` or\n`private_address`."
           }
         }
       },
