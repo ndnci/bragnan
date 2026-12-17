@@ -167,6 +167,7 @@ export function Search() {
   return (
     <>
       <UnstyledButton
+        data-guide="search"
         onClick={spotlight.open}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
@@ -181,6 +182,7 @@ export function Search() {
         size={40}
         radius={13}
         aria-label={t("open")}
+        data-guide="search"
         onClick={spotlight.open}
         className="sm:hidden"
       >

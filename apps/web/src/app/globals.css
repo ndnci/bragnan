@@ -252,6 +252,23 @@ body {
   --angle: 360deg;
 }
 
+/* The guide (components/Guide): dark everywhere but on one place. */
+.guide-veil {
+  background: rgb(4 3 10 / 66%);
+}
+.guide-ring {
+  border: 1.5px solid var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 34px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: opacity 200ms;
+}
+.guide-card {
+  /* It takes the focus to be read out; its light is enough to show it. */
+  outline: none !important;
+  transition: opacity 180ms;
+}
+
 /* The universe behind the home screen (components/universe). Towards the composer it gets more and
  * more out of focus and ends in the colour of the page: the text there is always readable. */
 .universe-veil {

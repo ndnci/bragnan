@@ -207,7 +207,7 @@
     "language": "Language",
     "timezone": "Time zone",
     "displayName": "Your name",
-    "replayGuide": "Replay the guide",
+    "replayGuide": "Take the tour",
     "sessionsIntro": "Devices currently signed in to your account.",
     "currentDevice": "This device",
     "unknownDevice": "Unknown device",
@@ -506,22 +506,47 @@
     }
   },
   "guide": {
-    "steps": {
+    "next": "Next",
+    "title": "Guide",
+    "back": "Back",
+    "done": "Got it",
+    "leave": "Leave the guide",
+    "progress": "{at} of {count}",
+    "missing": "This is not on your screen right now.",
+    "places": {
+      "sphere": "The sphere",
+      "avatar": "Your menu"
+    },
+    "tour": {
       "sphere": {
-        "title": "Meet Bragnan",
-        "body": "Click the living sphere to open the menu around it."
+        "title": "This is Bragnan",
+        "body": "Its colour and its movement show what it is doing. Click it to open the menu, or drag it to turn it."
+      },
+      "menu": {
+        "title": "Everything is around it",
+        "body": "Memory is what it remembers about you. You can read it, correct it and erase it. The planets in the background are the same memory."
+      },
+      "avatar": {
+        "title": "The same menu, from anywhere",
+        "body": "The same places as a list, with the light or dark theme and signing out."
+      },
+      "inbox": {
+        "title": "When it needs you",
+        "body": "Before anything sensitive, Bragnan asks first. Its questions and its news arrive here."
+      },
+      "account": {
+        "title": "Make it yours",
+        "body": "My Bragnan holds what is yours: your language, your theme, your models, your voice and your notifications."
+      },
+      "voice": {
+        "title": "Or just speak",
+        "body": "Say it instead of typing it. Bragnan can answer aloud too."
       },
       "composer": {
-        "title": "Just talk",
-        "body": "Write or speak below. No thread to choose: Bragnan finds the right context."
-      },
-      "settings": {
-        "title": "Make it yours",
-        "body": "Settings holds your language, theme, models and devices."
+        "title": "Your turn",
+        "body": "Ask for anything here. If you are looking for something in the app, ask too: Bragnan shows you the way like this."
       }
-    },
-    "next": "Next",
-    "dismiss": "Dismiss"
+    }
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -700,7 +725,8 @@
     "live": {
       "open": "Watch the browser"
     },
-    "codeOmitted": "(code shown on screen)"
+    "codeOmitted": "(code shown on screen)",
+    "showMe": "Show me again"
   },
   "memory": {
     "tabs": {

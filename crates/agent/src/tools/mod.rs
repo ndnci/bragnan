@@ -22,6 +22,7 @@ pub mod mail;
 pub mod mcp;
 pub mod memory;
 pub mod settings;
+pub mod show;
 pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
@@ -384,6 +385,7 @@ impl Registry {
             .chain(files::all())
             .chain(skills::all())
             .chain(settings::all())
+            .chain(show::all())
         {
             // Built-ins are covered by tests; a failure here is a programming error.
             if let Err(e) = r.register(t) {
@@ -458,6 +460,7 @@ mod tests {
                 + files::all().len()
                 + skills::all().len()
                 + settings::all().len()
+                + show::all().len()
         );
     }
 

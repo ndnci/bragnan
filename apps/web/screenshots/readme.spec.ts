@@ -88,9 +88,9 @@ test("a fresh instance with fictional data", async () => {
   await expect(wizard).toBeVisible();
   for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
   await wizard.getByRole("button", { name: "Finish" }).click();
-  const guide = page.getByRole("dialog", { name: "Meet Bragnan" });
+  const guide = page.getByRole("dialog", { name: "This is Bragnan" });
   await expect(guide).toBeVisible();
-  await guide.getByRole("button", { name: "Dismiss" }).click();
+  await guide.getByRole("button", { name: "Leave the guide" }).click();
   await closeDialogs();
 
   // The offline model of the demo mode answers without any provider or key.

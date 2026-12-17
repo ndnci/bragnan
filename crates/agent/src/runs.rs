@@ -111,6 +111,8 @@ pub struct StartRun {
     pub automation: Option<(Uuid, Uuid)>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
+    /// The screen it was written on can show a guide (`show_in_app`).
+    pub shows_guides: bool,
 }
 
 /// Files one message can carry.
@@ -261,8 +263,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .map_err(db_err)?;
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
-                           trigger, automation_id, automation_run_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {RUN_COLUMNS}"
+                           trigger, automation_id, automation_run_id, shows_guides)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
     .bind(scope.tenant_id)
@@ -275,6 +277,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(if input.automation.is_some() { "automation" } else { "user" })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
+    .bind(input.shows_guides)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

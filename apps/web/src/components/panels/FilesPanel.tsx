@@ -216,7 +216,12 @@ function Actions({ folder, workspace }: { folder?: string; workspace?: string })
       </Button>
       <FileButton multiple onChange={(files) => uploads.start(files, { folder, workspace })}>
         {(props) => (
-          <Button {...props} size="compact-sm" leftSection={<IconUpload size={14} aria-hidden="true" />}>
+          <Button
+            {...props}
+            data-guide="files.upload"
+            size="compact-sm"
+            leftSection={<IconUpload size={14} aria-hidden="true" />}
+          >
             {t("upload")}
           </Button>
         )}

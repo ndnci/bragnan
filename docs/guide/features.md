@@ -26,6 +26,14 @@ notification channels, quiet hours, daily digest, browser recording). The answer
 Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
 where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
 
+## Showing the way
+
+Ask "where do I add a model?" or "I can't find my tasks": Bragnan opens the right screen, darkens
+everything but the button or the section you need, and writes next to it what to do. Use the
+button, or press **Next**; Escape leaves. It only shows: it never clicks for you. The same guide
+presents the app on your first visit, and **My Bragnan → Assistant → Take the tour** plays it
+again. ([ADR-0059](../architecture/adr/0059-showing-the-way-in-the-app.md))
+
 ## Memory
 
 The agent keeps memories in **contexts**, each with where it came from. Search them, correct

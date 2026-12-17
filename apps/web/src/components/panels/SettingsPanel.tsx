@@ -12,6 +12,7 @@ import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
+import { tour, useGuide } from "@/lib/guide";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
@@ -111,6 +112,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
             )}
             <Tabs.Tab
               value={id}
+              data-guide={`section.${id}`}
               leftSection={<Icon size={16} aria-hidden="true" />}
               className={narrow ? "shrink-0" : undefined}
             >
@@ -260,29 +262,23 @@ function Agent() {
   if (!me) return <PanelSkeleton />;
   return (
     <div className="flex flex-col gap-4">
-      <Guide />
+      <GuideAndSetup />
       <BrowserSettings />
     </div>
   );
 }
 
 /** Replays the guide or opens the onboarding; not from inside the onboarding, where this is a step. */
-function Guide() {
+function GuideAndSetup() {
   const t = useTranslations();
-  const setGuideStep = useUi((s) => s.setGuideStep);
+  const startGuide = useGuide((s) => s.start);
   const closePanel = useUi((s) => s.closePanel);
   const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
   const onboarding = useUi((s) => s.onboardingOpen);
   if (onboarding) return null;
   return (
     <section className="flex max-w-md flex-wrap gap-2 rounded-2xl border border-line bg-bg p-4">
-      <Button
-        variant="default"
-        onClick={() => {
-          closePanel();
-          setGuideStep(0);
-        }}
-      >
+      <Button variant="default" onClick={() => startGuide(tour)}>
         {t("settings.replayGuide")}
       </Button>
       <Button

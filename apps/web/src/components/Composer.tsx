@@ -302,6 +302,7 @@ export function Composer({
       )}
       <form
         onSubmit={submit}
+        data-guide="composer"
         className="pointer-events-auto w-full max-w-[680px] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
         <Textarea
@@ -375,6 +376,7 @@ export function Composer({
                   color="gray"
                   size={35}
                   aria-label={t("attach")}
+                  data-guide="attach"
                   onClick={() => fileInput.current?.click()}
                 >
                   <IconPaperclip size={20} stroke={1.6} />
@@ -389,6 +391,7 @@ export function Composer({
               size={35}
               aria-label={listening ? t("micStop") : t("mic")}
               aria-pressed={listening}
+              data-guide="voice"
               onClick={toggleMic}
             >
               <IconMicrophone size={20} stroke={1.6} />

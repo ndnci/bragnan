@@ -18,6 +18,8 @@ export function Header() {
   const { data: me } = useMe();
   const openPanel = useUi((s) => s.openPanel);
   const logout = useLogout();
+  const avatarOpen = useUi((s) => s.avatarOpen);
+  const setAvatarOpen = useUi((s) => s.setAvatarOpen);
   if (!me) return null;
   const places = menuFor(me.user);
   const initial = me.user.display_name.trim().charAt(0).toUpperCase();
@@ -28,7 +30,15 @@ export function Header() {
       <div className="pointer-events-auto flex items-center gap-2">
         <Search />
         <Inbox />
-        <Menu position="bottom-end" width={264} radius="lg" shadow="md" offset={10}>
+        <Menu
+          opened={avatarOpen}
+          onChange={setAvatarOpen}
+          position="bottom-end"
+          width={264}
+          radius="lg"
+          shadow="md"
+          offset={10}
+        >
           <Menu.Target>
             <ActionIcon
               variant="default"

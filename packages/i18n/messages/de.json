@@ -207,7 +207,7 @@
     "language": "Sprache",
     "timezone": "Zeitzone",
     "displayName": "Dein Name",
-    "replayGuide": "Anleitung erneut abspielen",
+    "replayGuide": "Rundgang starten",
     "sessionsIntro": "Geräte, die derzeit mit deinem Konto angemeldet sind.",
     "currentDevice": "Dieses Gerät",
     "unknownDevice": "Unbekanntes Gerät",
@@ -506,22 +506,47 @@
     }
   },
   "guide": {
-    "steps": {
+    "next": "Weiter",
+    "title": "Anleitung",
+    "back": "Zurück",
+    "done": "Verstanden",
+    "leave": "Anleitung verlassen",
+    "progress": "{at} von {count}",
+    "missing": "Das ist gerade nicht auf deinem Bildschirm.",
+    "places": {
+      "sphere": "Die Kugel",
+      "avatar": "Dein Menü"
+    },
+    "tour": {
       "sphere": {
         "title": "Das ist Bragnan",
-        "body": "Klicke auf die lebendige Kugel, um das Menü um sie herum zu öffnen."
+        "body": "Farbe und Bewegung zeigen, was er gerade tut. Klicke darauf, um das Menü zu öffnen, oder ziehe, um sie zu drehen."
+      },
+      "menu": {
+        "title": "Alles ist drumherum",
+        "body": "Das Gedächtnis ist, was er über dich weiß. Du kannst es lesen, korrigieren und löschen. Die Planeten im Hintergrund sind dasselbe Gedächtnis."
+      },
+      "avatar": {
+        "title": "Dasselbe Menü, immer da",
+        "body": "Dieselben Bereiche als Liste, dazu das helle oder dunkle Design und das Abmelden."
+      },
+      "inbox": {
+        "title": "Wenn er dich braucht",
+        "body": "Vor jeder heiklen Aktion fragt Bragnan zuerst. Seine Fragen und Neuigkeiten kommen hier an."
+      },
+      "account": {
+        "title": "Mach ihn zu deinem",
+        "body": "Mein Bragnan enthält, was dir gehört: Sprache, Design, Modelle, Stimme und Benachrichtigungen."
+      },
+      "voice": {
+        "title": "Oder sprich einfach",
+        "body": "Sag es, statt es zu tippen. Bragnan kann auch laut antworten."
       },
       "composer": {
-        "title": "Einfach sprechen",
-        "body": "Schreib oder sprich unten. Kein Verlauf zum Auswählen: Bragnan findet den richtigen Kontext."
-      },
-      "settings": {
-        "title": "Mach es zu deinem",
-        "body": "In den Einstellungen findest du Sprache, Design, Modelle und Geräte."
+        "title": "Jetzt du",
+        "body": "Bitte hier um alles, was du willst. Wenn du etwas in der App suchst, frag auch: Bragnan zeigt dir den Weg genau so."
       }
-    },
-    "next": "Weiter",
-    "dismiss": "Schließen"
+    }
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
@@ -700,7 +725,8 @@
     "live": {
       "open": "Browser ansehen"
     },
-    "codeOmitted": "(Code auf dem Bildschirm)"
+    "codeOmitted": "(Code auf dem Bildschirm)",
+    "showMe": "Noch einmal zeigen"
   },
   "memory": {
     "tabs": {

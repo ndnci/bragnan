@@ -132,12 +132,34 @@ test("presence screen: sphere, status, composer, guide", async () => {
   await expect(page.getByText(/Here when you need me|Your intelligence|Not another chatbot/)).toHaveCount(0);
   await expect(page.locator("header").getByRole("button")).toHaveCount(3);
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
-  // The guide starts once the setup assistant closes and opens the orbital menu.
-  await expect(page.getByRole("dialog", { name: "Meet Bragnan" })).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Dismiss" }).click();
+  // The tour starts once the setup assistant closes. Using the control it shows goes on.
+  await expect(page.getByRole("dialog", { name: "This is Bragnan" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/presence-first-visit.png" });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Everything is around it" });
+  await expect(menu).toBeVisible();
+  await expect(menu).toContainText("2 of 7");
+  await expect(page.getByRole("menuitem", { name: "Memory" })).toBeVisible();
+  // The rest of the screen is out of reach, and a click there changes nothing.
+  await page.mouse.click(30, 300);
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next" }).click();
+  // It opens the panel the place is in, then leaves it for the next one.
+  await expect(page.getByRole("dialog", { name: "Make it yours" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Profile" })).toBeVisible();
+  const results = await new AxeBuilder({ page }).include('[data-testid="guide"]').analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("dialog", { name: "Or just speak" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Profile" })).toHaveCount(0);
+  await page.keyboard.press("ArrowRight");
+  await page.getByRole("button", { name: "Got it" }).click();
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+  // It was seen: another visit does not start it again.
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
+  await expect(page.getByTestId("guide")).toHaveCount(0);
 });
 
 test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
@@ -2628,6 +2650,34 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("the agent shows where something is, once, then on demand", async () => {
+  const steps = [
+    { place: "avatar", text: "Open your menu." },
+    { place: "section.budgets", text: "Your spending limits are here." },
+  ];
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  await composer.fill(`Where are my limits? [[tool:show_in_app ${JSON.stringify({ steps })}]]`);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const first = page.getByRole("dialog", { name: "Your menu" });
+  await expect(first).toBeVisible({ timeout: 30_000 });
+  await expect(first).toContainText("Open your menu.");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  const second = page.getByRole("dialog", { name: "Usage & budgets" });
+  await expect(second).toContainText("Your spending limits are here.");
+  await expect(page.getByRole("tab", { name: "Usage & budgets" })).toHaveAttribute("aria-selected", "true");
+  // Escape leaves the guide, not the panel it opened.
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "Usage & budgets" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Show me again" }).click();
+  await expect(first).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
@@ -2635,7 +2685,7 @@ test("settings: sections, theme and language", async () => {
   // One name for everyone: nothing to rename, only the guide and the setup assistant.
   await expect(page.getByRole("textbox", { name: "Agent name" })).toHaveCount(0);
   await expect(
-    page.getByRole("tabpanel", { name: "Assistant" }).getByRole("button", { name: "Replay the guide" }),
+    page.getByRole("tabpanel", { name: "Assistant" }).getByRole("button", { name: "Take the tour" }),
   ).toBeVisible();
   // Two spaces and no more: what is yours, and what applies to everyone. Each says so.
   await expect(page.getByRole("dialog").getByText("Only you", { exact: true })).toBeVisible();

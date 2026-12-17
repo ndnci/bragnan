@@ -207,7 +207,7 @@
     "language": "Langue",
     "timezone": "Fuseau horaire",
     "displayName": "Votre nom",
-    "replayGuide": "Rejouer le guide",
+    "replayGuide": "Suivre la visite guidée",
     "sessionsIntro": "Appareils actuellement connectés à votre compte.",
     "currentDevice": "Cet appareil",
     "unknownDevice": "Appareil inconnu",
@@ -506,22 +506,47 @@
     }
   },
   "guide": {
-    "steps": {
+    "next": "Suivant",
+    "title": "Guide",
+    "back": "Retour",
+    "done": "C’est compris",
+    "leave": "Quitter le guide",
+    "progress": "{at} sur {count}",
+    "missing": "Cet élément n’est pas à l’écran pour le moment.",
+    "places": {
+      "sphere": "La sphère",
+      "avatar": "Votre menu"
+    },
+    "tour": {
       "sphere": {
         "title": "Voici Bragnan",
-        "body": "Cliquez sur la sphère vivante pour ouvrir le menu autour d’elle."
+        "body": "Sa couleur et ses mouvements montrent ce qu’il fait. Cliquez dessus pour ouvrir le menu, ou faites-la tourner."
+      },
+      "menu": {
+        "title": "Tout est autour",
+        "body": "La mémoire, c’est ce qu’il retient de vous. Vous pouvez la lire, la corriger et l’effacer. Les planètes en arrière-plan sont cette même mémoire."
+      },
+      "avatar": {
+        "title": "Le même menu, toujours là",
+        "body": "Les mêmes rubriques en liste, avec le thème clair ou sombre et la déconnexion."
+      },
+      "inbox": {
+        "title": "Quand il a besoin de vous",
+        "body": "Avant toute action sensible, Bragnan demande votre accord. Ses questions et ses nouvelles arrivent ici."
+      },
+      "account": {
+        "title": "Faites-en le vôtre",
+        "body": "Mon Bragnan réunit ce qui est à vous : votre langue, votre thème, vos modèles, votre voix et vos notifications."
+      },
+      "voice": {
+        "title": "Ou parlez-lui",
+        "body": "Dites-le au lieu de l’écrire. Bragnan peut aussi répondre à voix haute."
       },
       "composer": {
-        "title": "Parlez simplement",
-        "body": "Écrivez ou parlez ci-dessous. Aucun fil à choisir : Bragnan trouve le bon contexte."
-      },
-      "settings": {
-        "title": "Personnalisez",
-        "body": "Les Paramètres regroupent langue, thème, modèles et appareils."
+        "title": "À vous",
+        "body": "Demandez ce que vous voulez ici. Si vous cherchez quelque chose dans l’application, demandez aussi : Bragnan vous montre le chemin comme ceci."
       }
-    },
-    "next": "Suivant",
-    "dismiss": "Ignorer"
+    }
   },
   "errors": {
     "generic": "Un problème est survenu. Veuillez réessayer.",
@@ -700,7 +725,8 @@
     "live": {
       "open": "Voir le navigateur"
     },
-    "codeOmitted": "(code affiché à l’écran)"
+    "codeOmitted": "(code affiché à l’écran)",
+    "showMe": "Me remontrer"
   },
   "memory": {
     "tabs": {

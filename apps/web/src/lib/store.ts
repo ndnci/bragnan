@@ -37,7 +37,6 @@ interface UiState {
   panel: PanelId | null;
   /** Last opened panel, kept while the modal plays its exit transition (title stays labelled). */
   lastPanel: PanelId | null;
-  guideStep: number | null;
   /** The task open in the Tasks panel (set from a notification too). */
   focusTask: string | null;
   /** The person to show in the Memory panel (from a birthday notification). */
@@ -60,7 +59,6 @@ interface UiState {
   setMenuOpen: (open: boolean) => void;
   openPanel: (id: PanelId) => void;
   closePanel: () => void;
-  setGuideStep: (step: number | null) => void;
   openTask: (id: string) => void;
   setFocusTask: (id: string | null) => void;
   openPerson: (id: string) => void;
@@ -91,6 +89,9 @@ interface UiState {
   /** The notification inbox in the header (opened from the sphere's approval badge too). */
   inboxOpen: boolean;
   setInboxOpen: (open: boolean) => void;
+  /** The menu of the avatar. */
+  avatarOpen: boolean;
+  setAvatarOpen: (open: boolean) => void;
   /** A request prepared elsewhere (Activity's "Make it an app"), put in the composer to read and send. */
   composerDraft: string | null;
   draftRequest: (text: string) => void;
@@ -105,7 +106,6 @@ export const useUi = create<UiState>((set) => ({
   menuOpen: false,
   panel: null,
   lastPanel: null,
-  guideStep: null,
   focusTask: null,
   focusPerson: null,
   settingsTab: null,
@@ -119,6 +119,7 @@ export const useUi = create<UiState>((set) => ({
   focusRequest: null,
   memoryQuery: null,
   inboxOpen: false,
+  avatarOpen: false,
   composerDraft: null,
   draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
   setComposerDraft: (composerDraft) => set({ composerDraft }),
@@ -142,7 +143,6 @@ export const useUi = create<UiState>((set) => ({
       focusDraft: null,
     }),
   closePanel: () => set({ panel: null }),
-  setGuideStep: (guideStep) => set({ guideStep }),
   openTask: (focusTask) => set({ panel: "tasks", lastPanel: "tasks", menuOpen: false, focusTask }),
   setFocusTask: (focusTask) => set({ focusTask }),
   openPerson: (focusPerson) => set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson }),
@@ -179,6 +179,7 @@ export const useUi = create<UiState>((set) => ({
     set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
   setInboxOpen: (inboxOpen) => set({ inboxOpen }),
+  setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
   setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
 }));
 

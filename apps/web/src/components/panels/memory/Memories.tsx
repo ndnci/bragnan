@@ -80,6 +80,7 @@ export function Memories() {
           <>
             <ExportImport />
             <Button
+              data-guide="memory.add"
               size="compact-sm"
               leftSection={<IconPlus size={14} aria-hidden="true" />}
               onClick={() => setAdding(true)}

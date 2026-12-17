@@ -207,7 +207,7 @@
     "language": "Lingua",
     "timezone": "Fuso orario",
     "displayName": "Il tuo nome",
-    "replayGuide": "Rivedi la guida",
+    "replayGuide": "Fai il tour guidato",
     "sessionsIntro": "Dispositivi attualmente connessi al tuo account.",
     "currentDevice": "Questo dispositivo",
     "unknownDevice": "Dispositivo sconosciuto",
@@ -506,22 +506,47 @@
     }
   },
   "guide": {
-    "steps": {
+    "next": "Avanti",
+    "title": "Guida",
+    "back": "Indietro",
+    "done": "Ho capito",
+    "leave": "Esci dalla guida",
+    "progress": "{at} di {count}",
+    "missing": "Questo elemento non è sullo schermo in questo momento.",
+    "places": {
+      "sphere": "La sfera",
+      "avatar": "Il tuo menu"
+    },
+    "tour": {
       "sphere": {
         "title": "Ecco Bragnan",
-        "body": "Fai clic sulla sfera viva per aprire il menu intorno a essa."
+        "body": "Il colore e i movimenti mostrano che cosa sta facendo. Fai clic per aprire il menu, o trascinala per farla girare."
+      },
+      "menu": {
+        "title": "Tutto è intorno",
+        "body": "La memoria è ciò che ricorda di te. Puoi leggerla, correggerla e cancellarla. I pianeti sullo sfondo sono quella stessa memoria."
+      },
+      "avatar": {
+        "title": "Lo stesso menu, sempre qui",
+        "body": "Le stesse sezioni in elenco, con il tema chiaro o scuro e l’uscita."
+      },
+      "inbox": {
+        "title": "Quando ha bisogno di te",
+        "body": "Prima di ogni azione delicata, Bragnan chiede il tuo consenso. Le sue domande e le novità arrivano qui."
+      },
+      "account": {
+        "title": "Rendilo tuo",
+        "body": "Il mio Bragnan riunisce ciò che è tuo: lingua, tema, modelli, voce e notifiche."
+      },
+      "voice": {
+        "title": "Oppure parla",
+        "body": "Dillo invece di scriverlo. Bragnan può anche rispondere a voce."
       },
       "composer": {
-        "title": "Parla e basta",
-        "body": "Scrivi o parla qui sotto. Nessuna conversazione da scegliere: Bragnan trova il contesto giusto."
-      },
-      "settings": {
-        "title": "Personalizzalo",
-        "body": "Le Impostazioni contengono lingua, tema, modelli e dispositivi."
+        "title": "Tocca a te",
+        "body": "Chiedi qui quello che vuoi. Se cerchi qualcosa nell’app, chiedi pure: Bragnan ti mostra la strada così."
       }
-    },
-    "next": "Avanti",
-    "dismiss": "Ignora"
+    }
   },
   "errors": {
     "generic": "Qualcosa è andato storto. Riprova.",
@@ -700,7 +725,8 @@
     "live": {
       "open": "Guarda il browser"
     },
-    "codeOmitted": "(codice mostrato sullo schermo)"
+    "codeOmitted": "(codice mostrato sullo schermo)",
+    "showMe": "Mostrami di nuovo"
   },
   "memory": {
     "tabs": {

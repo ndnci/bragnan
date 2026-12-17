@@ -75,9 +75,9 @@ async function leaveFirstVisit(page: Page) {
       await wizard.getByRole("button", { name: "Next" }).click({ timeout: CLICK });
     }
   }
-  const guide = page.getByRole("dialog", { name: /^Meet / });
+  const guide = page.getByRole("dialog", { name: /^This is Bragnan$/ });
   if (await guide.isVisible({ timeout: 2_000 }).catch(() => false)) {
-    await guide.getByRole("button", { name: "Dismiss" }).click({ timeout: CLICK });
+    await guide.getByRole("button", { name: "Leave the guide" }).click({ timeout: CLICK });
   }
   await closeDialogs(page);
 }

@@ -55,6 +55,7 @@ export function Inbox() {
               radius={13}
               aria-label={label}
               aria-expanded={open}
+              data-guide="inbox"
               onClick={() => setOpen(!open)}
             >
               <IconBell size={20} stroke={1.6} />

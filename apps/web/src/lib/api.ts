@@ -192,7 +192,8 @@ export function useStartRun() {
       new_topic?: boolean;
       conversation_id?: string;
       attachments?: string[];
-    }) => unwrap(api.POST("/api/v1/runs", { body })),
+      // The agent may show where things are, over these screens (`show_in_app`).
+    }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
 }
 
