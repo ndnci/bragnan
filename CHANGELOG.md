@@ -11,6 +11,21 @@ its Conventional Commits.
   in your browser, with an account that has history and a new one. It answers from a recording of
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
 
+### Interface
+- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
+  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
+  and place from one tab to the next, with a scrollbar that matches.
+- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- Messages show at the bottom right, over every window, and never over the composer on a phone.
+- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
+  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
+  are imported.
+- The setup page says when its link is missing, replaced or expired, and follows the right link
+  opened in the same tab.
+- How you know someone is a list in your language, and you can still type your own words.
+- Statistics mention the daily summary of old data only when the period you look at includes it.
+- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+
 ### Accounts
 - Change your password in **Settings → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the
