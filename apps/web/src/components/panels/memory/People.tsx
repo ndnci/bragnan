@@ -15,8 +15,10 @@ import {
   type PersonInput,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
+import { relationshipLabel } from "@/lib/relationship";
 import { useUi } from "@/lib/store";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
+import { RelationshipField } from "./RelationshipField";
 
 type Person = Schemas["Person"];
 
@@ -88,6 +90,7 @@ function birthdayLabel(p: Person, format: ReturnType<typeof useFormatter>) {
 
 function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void }) {
   const t = useTranslations("memory");
+  const tr = useTranslations("memory.people.relationships");
   const format = useFormatter();
   const birthday = birthdayLabel(p, format);
   const confirmed = (p.field_status as Record<string, string>) ?? {};
@@ -99,7 +102,7 @@ function PersonCard({ person: p, onEdit }: { person: Person; onEdit: () => void 
           {p.nickname && <span className="text-muted"> · {p.nickname}</span>}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-          {p.relationship && <span>{p.relationship}</span>}
+          {p.relationship && <span>{relationshipLabel(p.relationship, tr)}</span>}
           {birthday && (
             <span className="inline-flex items-center gap-1">
               <IconCake size={12} aria-hidden="true" />
@@ -172,13 +175,7 @@ function PersonForm({ person, onDone }: { person: Person | null; onDone: () => v
           error={errs.name}
           onChange={(e) => setName(e.currentTarget.value)}
         />
-        <TextInput
-          size="xs"
-          label={t("people.relationship")}
-          value={relationship}
-          error={errs.relationship}
-          onChange={(e) => setRelationship(e.currentTarget.value)}
-        />
+        <RelationshipField value={relationship} error={errs.relationship} onChange={setRelationship} />
         <TextInput
           size="xs"
           label={t("people.nickname")}
