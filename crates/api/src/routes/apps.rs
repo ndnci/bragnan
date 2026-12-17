@@ -201,7 +201,7 @@ pub(crate) fn version_dto(p: &PackageInfo, usage: Option<&BTreeMap<String, i64>>
     }
 }
 
-fn data_for(state: &AppState, scope: Scope, m: &Manifest) -> Result<Option<AppDb>, Error> {
+pub(crate) fn data_for(state: &AppState, scope: Scope, m: &Manifest) -> Result<Option<AppDb>, Error> {
     match &m.permissions.storage {
         Some(s) => AppDb::new(
             &state.cfg.apps.data_dir,
@@ -689,6 +689,7 @@ pub async fn file(
         m.ui.as_ref()
             .and_then(|u| u.entry.rsplit_once('/').map(|(d, _)| format!("{d}/")));
     let exposed = m.icon.as_deref() == Some(path.as_str())
+        || m.cover.as_deref() == Some(path.as_str())
         || m.screenshots.contains(&path)
         || m.ui.as_ref().is_some_and(|u| u.entry == path)
         || ui_dir

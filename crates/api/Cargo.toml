@@ -17,6 +17,7 @@ path = "src/main.rs"
 [dependencies]
 bragnan-apps.workspace = true
 url.workspace = true
+semver.workspace = true
 sysinfo.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
@@ -60,6 +61,7 @@ anyhow.workspace = true
 [dev-dependencies]
 jsonschema.workspace = true
 bragnan-mcp = { workspace = true, features = ["testing"] }
+bragnan-apps = { workspace = true, features = ["fake-registry"] }
 bragnan-sandbox = { workspace = true, features = ["testing"] }
 bragnan-oauth = { workspace = true, features = ["testing"] }
 bragnan-net.workspace = true
