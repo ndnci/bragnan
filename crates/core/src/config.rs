@@ -104,7 +104,7 @@ pub struct Config {
     /// Outgoing mail for notifications; email delivery is off when unset.
     pub smtp: Option<SmtpConfig>,
     /// Contact sent to Web Push services with every request (`mailto:` or `https:` URI, RFC 8292).
-    /// Defaults to the public URL.
+    /// Defaults to the public URL when it is a public HTTPS address, else to the project's page.
     pub push_contact: String,
     /// Files: upload limits, quotas, trash and malware scanning.
     pub files: FilesConfig,
@@ -467,7 +467,7 @@ impl Config {
                     reason: "must be a mailto: or https:// URI".into(),
                 });
             }
-            None => public_url.clone(),
+            None => default_push_contact(&public_url),
         };
 
         let max_upload_mb: u64 = parse_or(&get, "BRAGNAN_MAX_UPLOAD_MB", 512)?;
@@ -758,6 +758,33 @@ fn apps_from(
         registries,
         registry,
     })
+}
+
+/// The contact push services get when none is set: the public URL when the Internet knows it.
+/// Otherwise (`localhost`, an address or a name of the local network, plain HTTP) the project's
+/// page, because some push services refuse every message with such a contact.
+fn default_push_contact(public_url: &str) -> String {
+    const PRIVATE: &[&str] = &[
+        "localhost",
+        "local",
+        "internal",
+        "lan",
+        "home",
+        "arpa",
+        "intranet",
+        "test",
+        "invalid",
+    ];
+    let public = url::Url::parse(public_url).is_ok_and(|u| {
+        u.scheme() == "https"
+            && matches!(u.host(), Some(url::Host::Domain(d))
+                if d.rsplit_once('.').is_some_and(|(_, last)| !PRIVATE.contains(&last)))
+    });
+    if public {
+        public_url.to_owned()
+    } else {
+        env!("CARGO_PKG_REPOSITORY").to_owned()
+    }
 }
 
 fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>, ConfigError> {
@@ -2002,7 +2029,6 @@ mod tests {
         ];
         let c = cfg(&base).expect("valid");
         assert!(c.smtp.is_none());
-        assert_eq!(c.push_contact, "https://b.example");
         let mut with = base.to_vec();
         with.push(("BRAGNAN_SMTP_HOST", "smtp.example"));
         assert!(matches!(
@@ -2021,6 +2047,35 @@ mod tests {
         let mut bad = base.to_vec();
         bad.push(("BRAGNAN_PUSH_CONTACT", "admin@example.org"));
         assert!(cfg(&bad).is_err());
+    }
+
+    /// Push services take `mailto:` and `https:` contacts (RFC 8292); Apple's refuses every message
+    /// signed with a `localhost` one, so notifications turned on at `http://localhost:3100` never
+    /// arrived.
+    #[test]
+    fn push_services_never_get_a_contact_they_refuse() {
+        let contact = |public: &str, set: Option<&str>| {
+            let mut vars = vec![("BRAGNAN_PUBLIC_URL", public), ("DATABASE_URL", "postgres://x")];
+            vars.extend(set.map(|v| ("BRAGNAN_PUSH_CONTACT", v)));
+            cfg(&vars).expect("valid").push_contact
+        };
+        assert_eq!(contact("https://b.example.org", None), "https://b.example.org");
+        for private in [
+            "http://localhost:3100",
+            "https://localhost",
+            "https://192.168.1.20",
+            "https://[fd00::1]",
+            "https://bragnan",
+            "https://bragnan.local",
+            "https://nas.home.arpa",
+        ] {
+            assert_eq!(contact(private, None), env!("CARGO_PKG_REPOSITORY"), "{private}");
+        }
+        assert!(env!("CARGO_PKG_REPOSITORY").starts_with("https://"));
+        assert_eq!(
+            contact("http://localhost:3100", Some("mailto:ops@example.org")),
+            "mailto:ops@example.org"
+        );
     }
 
     #[test]
