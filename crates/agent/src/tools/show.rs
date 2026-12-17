@@ -73,6 +73,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.voices", "speech models on this server"),
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
+    ("section.outgoing", "the email account this server sends from"),
     ("section.updates", "new versions"),
 ];
 
@@ -208,6 +209,8 @@ async fn asked_on_screen(tx: &mut bragnan_db::Tx, run_id: Uuid) -> Result<bool, 
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
+
     use super::*;
 
     /// Every place exists in the web app, and every place of the web app is offered.
