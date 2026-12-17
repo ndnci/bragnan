@@ -98,8 +98,11 @@ disk. These rules are not optional.
 - **Build on this computer, through `make` or the host `cargo`.** Never run cargo in a container
   with a target folder of its own (a named Docker volume): it hides tens of gigabytes where nobody
   looks. `scripts/cargo-docker.sh` is the fallback for a computer without a C toolchain, and it
-  writes into the repository's own `target/`. If the host toolchain is broken, fix it or report
-  it; do not work around it.
+  writes into the repository's own `target/`, and it refuses to run when this computer can build
+  (`BRAGNAN_CARGO_DOCKER=1`, set by `make CARGO_MODE=docker`, asks for it anyway). If the host
+  toolchain is broken, fix it or report it; do not work around it. For AI agents, the hook
+  `.claude/hooks/builds-stay-visible.sh` refuses cargo in a container, a Docker volume for build
+  output, and a script that would do either.
 - **One `target/` for all worktrees.** A worktree builds with
   `CARGO_TARGET_DIR=<main checkout>/target`, so dependencies are built once. Another worktree
   may replace a binary there at any time: build it right before running it (`cargo run`, or
@@ -108,8 +111,9 @@ disk. These rules are not optional.
   database `bragnan_test_<unix seconds>_<random>` and drops those older than an hour at the
   first test of a run. Never create test databases another way. A database made by hand for a
   manual check (a lab, an E2E run) is dropped when the check ends.
-- **Check before a big build or a full test run**: `df -h .`. Under 20 GB free, run
-  `make test-db-clean` and `make prune-build APPLY=1` first.
+- **Check before a big build or a full test run**: `make doctor` (its Disk section shows free
+  space, the size of `target/`, Docker volumes holding build output and the number of test
+  databases). Under 20 GB free, run `make test-db-clean` and `make prune-build APPLY=1` first.
 - **Leave nothing behind.** At the end of a task, remove the worktrees, containers, volumes,
   images and databases you created, after checking each one is yours.
 
