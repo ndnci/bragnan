@@ -97,7 +97,6 @@
     "remove": "Quitar {name}",
     "drop": "Suelta archivos para adjuntarlos",
     "mic": "Entrada de voz",
-    "micStop": "Dejar de escuchar",
     "micUnsupported": "Este navegador no admite la entrada de voz.",
     "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Mi Bragnan para una privacidad total.",
     "send": "Enviar",
@@ -124,7 +123,41 @@
       "denied": "El acceso al micrófono está bloqueado. Permítelo en la configuración del sitio de tu navegador para hablar.",
       "unavailable": "No se pudo usar ningún micrófono."
     },
-    "empty": "Escribe algo o adjunta un archivo primero."
+    "empty": "Escribe algo o adjunta un archivo primero.",
+    "tooLong": "Un mensaje admite como máximo {max, number} caracteres: acórtalo en {over, number}.",
+    "attachments": {
+      "list": "Archivos adjuntos",
+      "view": "Ver",
+      "viewTab": "Ver en una pestaña nueva",
+      "viewNamed": "Ver {name}",
+      "noView": "Este tipo de archivo no se puede mostrar aquí. Se enviará tal cual.",
+      "noPdf": "Este navegador no puede mostrar archivos PDF. Se enviará tal cual.",
+      "broken": "Esta imagen no se puede mostrar: puede que el archivo esté dañado.",
+      "remove": "Quitar",
+      "removeTitle": "¿Quitar este archivo adjunto?",
+      "removeBody": "«{name}» no se enviará con tu mensaje.",
+      "insert": "Insertar",
+      "insertHint": "Poner este texto en el mensaje, donde está el cursor",
+      "insertNamed": "Insertar {name} en el mensaje",
+      "insertTooLong": "El mensaje superaría los {max, number} caracteres. Este texto sigue como archivo adjunto.",
+      "pastedText": "Texto pegado {n}",
+      "pastedImage": "Imagen pegada {n}",
+      "see": "Ver el archivo adjunto «{name}».",
+      "characters": "{count, plural, one {# carácter} other {# caracteres}}",
+      "cut": "Aquí solo se muestra el principio. Se enviará el archivo completo.",
+      "tooMany": "Un mensaje admite como máximo {max, number} archivos: quita {over, number}."
+    },
+    "voice": {
+      "label": "Entrada de voz",
+      "starting": "Esperando el micrófono…",
+      "hint": "Escuchando. Pulsa Esc para cancelar.",
+      "transcribing": "Transcribiendo lo que has dicho…",
+      "finish": "Terminar",
+      "cancel": "Cancelar la entrada de voz",
+      "elapsed": "Tiempo de escucha",
+      "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
+      "failed": "El reconocimiento de voz del navegador no ha respondido. Inténtalo de nuevo o elige otra voz en Ajustes."
+    }
   },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",

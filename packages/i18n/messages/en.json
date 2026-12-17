@@ -97,7 +97,6 @@
     "remove": "Remove {name}",
     "drop": "Drop files to attach them",
     "mic": "Voice input",
-    "micStop": "Stop listening",
     "micUnsupported": "Voice input is not supported by this browser.",
     "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in My Bragnan for full privacy.",
     "send": "Send",
@@ -124,7 +123,41 @@
       "denied": "Microphone access is blocked. Allow it in your browser’s site settings to speak.",
       "unavailable": "No microphone could be used."
     },
-    "empty": "Write something or attach a file first."
+    "empty": "Write something or attach a file first.",
+    "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
+    "attachments": {
+      "list": "Attachments",
+      "view": "View",
+      "viewTab": "View in a new tab",
+      "viewNamed": "View {name}",
+      "noView": "This kind of file can’t be shown here. It will be sent as it is.",
+      "noPdf": "This browser can’t show PDF files. It will be sent as it is.",
+      "broken": "This image can’t be shown: the file may be damaged.",
+      "remove": "Remove",
+      "removeTitle": "Remove this attachment?",
+      "removeBody": "“{name}” won’t be sent with your message.",
+      "insert": "Insert",
+      "insertHint": "Put this text in the message, where the cursor is",
+      "insertNamed": "Insert {name} in the message",
+      "insertTooLong": "The message would go over {max, number} characters. This text stays an attachment.",
+      "pastedText": "Pasted text {n}",
+      "pastedImage": "Pasted image {n}",
+      "see": "See attachment “{name}”.",
+      "characters": "{count, plural, one {# character} other {# characters}}",
+      "cut": "Only the beginning is shown here. The whole file will be sent.",
+      "tooMany": "A message takes {max, number} files at most: remove {over, number}."
+    },
+    "voice": {
+      "label": "Voice input",
+      "starting": "Waiting for the microphone…",
+      "hint": "Listening. Press Escape to cancel.",
+      "transcribing": "Writing down what you said…",
+      "finish": "Finish",
+      "cancel": "Cancel voice input",
+      "elapsed": "Time spent listening",
+      "nothing": "Nothing was heard. Check the microphone and try again.",
+      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
+    }
   },
   "panel": {
     "unavailableTitle": "Not available in this build yet",

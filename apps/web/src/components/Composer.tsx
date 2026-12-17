@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, CloseButton, Progress, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Progress, Textarea, Tooltip } from "@mantine/core";
 import {
   IconArrowUp,
   IconMicrophone,
@@ -10,33 +10,37 @@ import {
   IconVolumeOff,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { transcribeAudio, useVoiceSettings, type RecentRequest } from "@/lib/api";
-import { errorMessage } from "@/lib/errors";
-import { MicrophoneError, record, type Recording } from "@/lib/recorder";
+import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type FormEvent } from "react";
+import { flushSync } from "react-dom";
+import { useVoiceSettings, type RecentRequest } from "@/lib/api";
+import {
+  addFiles,
+  addText,
+  emptyDraft,
+  excess,
+  insertAt,
+  MAX_ATTACHMENTS,
+  MAX_CHARACTERS,
+  pasteOf,
+  removeItem,
+  uploadName,
+  withReferences,
+  type Draft,
+  type DraftItem,
+} from "@/lib/draft";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
+import { Attachments } from "./composer/Attachments";
+import { useVoice } from "./composer/useVoice";
+import { VoicePill } from "./composer/VoicePill";
 import { DisabledReason } from "./Explain";
 import { RecentRequests } from "./RecentRequests";
 
-/** Minimal typing for the Web Speech API (not in lib.dom for all engines). */
-interface SpeechRecognitionLike {
-  lang: string;
-  interimResults: boolean;
-  continuous: boolean;
-  onresult:
-    ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-  start(): void;
-  stop(): void;
-}
-
-function speechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
-  if (typeof window === "undefined") return null;
-  const w = window as unknown as Record<string, unknown>;
-  return (w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null) as
-    (new () => SpeechRecognitionLike) | null;
+/** A file ready to be uploaded: the name it gets in Files, and the one the message shows. */
+export interface OutgoingFile {
+  file: File;
+  name: string;
+  label: string;
 }
 
 export interface ComposerProps {
@@ -48,7 +52,8 @@ export interface ComposerProps {
   attachments?: boolean;
   /** Progress (0..1) of the attachments being uploaded before the message is sent. */
   uploading?: number | null;
-  onSend?: (text: string, files: File[], newTopic: boolean) => void;
+  /** Resolves to false when the message did not leave: what was written comes back. */
+  onSend?: (text: string, files: OutgoingFile[], newTopic: boolean) => Promise<boolean>;
   onStop?: () => void;
   /** While busy, sending adds an instruction to the request in progress. */
   onSteer?: (text: string) => void;
@@ -68,28 +73,21 @@ export function Composer({
   onOpenRecent,
 }: ComposerProps) {
   const t = useTranslations("composer");
-  const tc = useTranslations();
   const [text, setText] = useState("");
-  const [files, setFiles] = useState<File[]>([]);
+  const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
   const [newTopic, setNewTopic] = useState(false);
-  const [listening, setListening] = useState(false);
-  const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
-  const recognition = useRef<SpeechRecognitionLike | null>(null);
-  const recording = useRef<Recording | null>(null);
-  const setPresence = useUi((s) => s.setPresence);
+  const input = useRef<HTMLTextAreaElement>(null);
   const listenRequest = useUi((s) => s.listenRequest);
   const composerDraft = useUi((s) => s.composerDraft);
   const setComposerDraft = useUi((s) => s.setComposerDraft);
-  const voice = useVoiceSettings();
-  const mode = voice.data?.mode ?? "system";
-  const conversation = voice.data?.conversation ?? false;
+  const conversation = useVoiceSettings().data?.conversation ?? false;
   const speaking = useSpeaking();
-  // The latest values, for callbacks that outlive a render (recognition, recording).
-  const latest = useRef({ text, files, newTopic, busy, canSend, conversation });
+  // The latest values, for callbacks that outlive a render (voice, a message that comes back).
+  const latest = useRef({ text, draft, newTopic, busy, canSend, conversation });
   useEffect(() => {
-    latest.current = { text, files, newTopic, busy, canSend, conversation };
+    latest.current = { text, draft, newTopic, busy, canSend, conversation };
   });
 
   // A request prepared elsewhere replaces the text, for the person to read, change and send.
@@ -99,13 +97,55 @@ export function Composer({
     queueMicrotask(() => setText(composerDraft));
   }, [composerDraft, setComposerDraft]);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const incoming = Array.from(list);
-    setFiles((prev) => [
-      ...prev,
-      ...incoming.filter((f) => !prev.some((p) => p.name === f.name && p.size === f.size)),
-    ]);
+  const addPicked = useCallback((list: FileList) => {
+    const files = Array.from(list);
+    setDraft((d) => addFiles(d, files, null));
   }, []);
+
+  const onPaste = (e: ClipboardEvent) => {
+    if (!attachments) return;
+    const { files, types } = e.clipboardData;
+    const paste = pasteOf({
+      files: Array.from(files),
+      text: e.clipboardData.getData("text/plain"),
+      html: types.includes("text/html"),
+    });
+    if (!paste) return;
+    e.preventDefault();
+    setDraft((d) =>
+      paste.kind === "files"
+        ? addFiles(d, paste.files, (n) => t("attachments.pastedImage", { n }))
+        : addText(d, paste.text, (n) => t("attachments.pastedText", { n })),
+    );
+  };
+
+  /** The message as the server gets it, and how far over its limits it is. */
+  const see = useCallback((name: string) => t("attachments.see", { name }), [t]);
+  const overOf = useCallback(
+    (value: string, items: DraftItem[]) => excess(withReferences(value, items, see), items),
+    [see],
+  );
+
+  /** A pasted text goes back in the message, where the cursor is. */
+  const insert = (item: DraftItem) => {
+    const el = input.current;
+    const at = insertAt(
+      text,
+      item.text ?? "",
+      el?.selectionStart ?? text.length,
+      el?.selectionEnd ?? text.length,
+    );
+    flushSync(() => {
+      setText(at.text);
+      setDraft((d) => removeItem(d, item.key));
+    });
+    el?.focus();
+    el?.setSelectionRange(at.cursor, at.cursor);
+  };
+  const insertProblem = (item: DraftItem) =>
+    overOf(text + (item.text ?? ""), removeItem(draft, item.key).items).characters > 0
+      ? t("attachments.insertTooLong", { max: MAX_CHARACTERS })
+      : null;
 
   // Window-level drag & drop so files can be dropped anywhere on the presence screen.
   useEffect(() => {
@@ -125,7 +165,7 @@ export function Composer({
       e.preventDefault();
       depth = 0;
       setDragging(false);
-      if (e.dataTransfer?.files.length) addFiles(e.dataTransfer.files);
+      if (e.dataTransfer?.files.length) addPicked(e.dataTransfer.files);
     };
     window.addEventListener("dragenter", enter);
     window.addEventListener("dragleave", leave);
@@ -137,140 +177,91 @@ export function Composer({
       window.removeEventListener("dragover", over);
       window.removeEventListener("drop", drop);
     };
-  }, [addFiles, attachments]);
+  }, [addPicked, attachments]);
 
-  /** Sends a message (or steers the request in progress), as the send button does. */
+  /**
+   * Sends a message (or steers the request in progress), as the send button does. Returns false
+   * when it cannot leave as it is: nothing is cut or dropped without saying so.
+   */
   const submitText = useCallback(
-    (value: string) => {
+    (value: string): boolean => {
       const l = latest.current;
+      const text = value.trim();
       if (l.busy) {
-        if (uploading !== null || !onSteer || !value.trim()) return;
-        onSteer(value.trim());
+        if (uploading !== null || !onSteer || !text || excess(text, []).characters > 0) return false;
+        onSteer(text);
         setText("");
-        return;
+        return true;
       }
-      if (!l.canSend || (!value.trim() && l.files.length === 0)) return;
-      onSend?.(value.trim(), l.files, l.newTopic);
+      const { items } = l.draft;
+      const over = overOf(text, items);
+      if (!l.canSend || !onSend || (!text && items.length === 0) || over.characters || over.files)
+        return false;
+      const now = new Date();
+      const files = items.map((i) => ({ file: i.file, name: uploadName(i, now), label: i.label }));
       setText("");
-      setFiles([]);
+      setDraft(emptyDraft);
       setNewTopic(false);
+      void onSend(withReferences(text, items, see), files, l.newTopic).then((sent) => {
+        if (sent) return;
+        // It did not leave: everything comes back, before what was written since.
+        const since = latest.current;
+        setText([text, since.text].filter(Boolean).join("\n\n"));
+        setNewTopic(l.newTopic);
+        setDraft({
+          keys: l.draft.keys + since.draft.keys,
+          texts: l.draft.texts + since.draft.texts,
+          images: l.draft.images + since.draft.images,
+          items: [...items, ...since.draft.items.map((i) => ({ ...i, key: i.key + l.draft.keys }))],
+        });
+      });
+      return true;
     },
-    [onSend, onSteer, uploading],
+    [onSend, onSteer, overOf, see, uploading],
   );
 
   /** What was said: sent at once in a conversation, otherwise left to read over. */
-  const heard = useCallback(
-    (value: string) => {
-      if (latest.current.conversation && value.trim()) submitText(value);
-      else setText(value);
-    },
-    [submitText],
-  );
-
-  // The browser's own recognition (system mode).
-  const listenWithBrowser = useCallback(() => {
-    const Ctor = speechRecognitionCtor();
-    if (!Ctor) {
-      setVoiceNote(t("micUnsupported"));
-      return;
-    }
-    setVoiceNote(t("micPrivacy"));
-    const rec = new Ctor();
-    rec.lang = locale;
-    rec.interimResults = true;
-    rec.continuous = false;
-    const base = latest.current.text ? `${latest.current.text.trimEnd()} ` : "";
-    let said = "";
-    rec.onresult = (e) => {
-      said = Array.from(e.results)
-        .map((r) => r[0]?.transcript ?? "")
-        .join("");
-      setText(base + said);
-      setPresence("transcribing");
-    };
-    rec.onend = () => {
-      recognition.current = null;
-      setListening(false);
-      setPresence("idle");
-      if (said.trim()) heard(base + said);
-    };
-    rec.onerror = () => {
-      said = "";
-      setListening(false);
-      setPresence("idle");
-    };
-    recognition.current = rec;
-    rec.start();
-    setListening(true);
-    setPresence("listening");
-  }, [heard, locale, setPresence, t]);
-
-  // A recording turned into text on the server (the instance's voice or a provider).
-  const listenWithServer = useCallback(async () => {
-    const base = latest.current.text ? `${latest.current.text.trimEnd()} ` : "";
-    try {
-      recording.current = await record((audio) => {
-        recording.current = null;
-        setListening(false);
-        if (!audio) {
-          setPresence("idle");
-          return;
-        }
-        setPresence("transcribing");
-        transcribeAudio(audio, locale.split("-")[0])
-          .then((said) => {
-            if (said.trim()) heard(base + said.trim());
-          })
-          .catch((e: unknown) => setVoiceNote(errorMessage(e, tc)))
-          .finally(() => setPresence("idle"));
-      });
-      setVoiceNote(null);
-      setListening(true);
-      setPresence("listening");
-    } catch (e) {
-      setVoiceNote(e instanceof MicrophoneError ? t(`micError.${e.reason}`) : t("micUnsupported"));
-    }
-  }, [heard, locale, setPresence, t, tc]);
-
-  const startListening = useCallback(() => {
-    // Speaking over the assistant stops it.
-    speaker.stop();
-    if (mode === "system") listenWithBrowser();
-    else void listenWithServer();
-  }, [listenWithBrowser, listenWithServer, mode]);
-
-  const toggleMic = () => {
-    if (listening) {
-      recognition.current?.stop();
-      recording.current?.stop();
-      return;
-    }
-    startListening();
+  const heard = (said: string) => {
+    const before = latest.current.text.trimEnd();
+    const value = before ? `${before} ${said}` : said;
+    if (!latest.current.conversation || !submitText(value)) setText(value);
   };
+  const voice = useVoice(locale, heard);
+  const { start: startVoice } = voice;
+  const talking = voice.phase !== "idle";
+  /** The person opened the pill: the keyboard follows it, then comes back here. */
+  const [byPerson, setByPerson] = useState(false);
 
   // A conversation goes on: listen again once the answer was read.
   const lastRequest = useRef(listenRequest);
   useEffect(() => {
     if (listenRequest === lastRequest.current) return;
     lastRequest.current = listenRequest;
-    if (!recognition.current && !recording.current) queueMicrotask(startListening);
-  }, [listenRequest, startListening]);
+    queueMicrotask(() => {
+      setByPerson(false);
+      startVoice();
+    });
+  }, [listenRequest, startVoice]);
 
-  // Leaving the page releases the microphone.
-  useEffect(
-    () => () => {
-      recognition.current?.stop();
-      recording.current?.cancel();
-    },
-    [],
-  );
+  const wasTalking = useRef(false);
+  useEffect(() => {
+    if (wasTalking.current && !talking && byPerson) input.current?.focus();
+    wasTalking.current = talking;
+  }, [talking, byPerson]);
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
-    submitText(text);
+    if (!talking) submitText(text);
   };
 
-  const empty = !text.trim() && files.length === 0;
+  const empty = !text.trim() && draft.items.length === 0;
+  const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
+  const problem =
+    over.files > 0
+      ? t("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
+      : over.characters > 0
+        ? t("tooLong", { max: MAX_CHARACTERS, over: over.characters })
+        : null;
 
   // Toasts and the demo's note stay above the composer on narrow screens (globals.css).
   const bar = useRef<HTMLDivElement>(null);
@@ -300,12 +291,56 @@ export function Composer({
           </div>
         </div>
       )}
+      {/* Always there, so that changes are announced. */}
+      <span className="sr-only" role="status">
+        {talking &&
+          t(`voice.${voice.phase === "listening" ? "hint" : (voice.phase as "starting" | "transcribing")}`)}
+      </span>
+      {talking && (
+        <div className="pointer-events-auto flex w-full max-w-[680px] flex-col items-center gap-2.5">
+          {(text.trim() || voice.interim) && (
+            <p className="m-0 line-clamp-4 w-full max-w-[480px] rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm whitespace-pre-wrap">
+              {text.trim()} <span className="text-muted">{voice.interim}</span>
+            </p>
+          )}
+          <div className="flex w-full items-center justify-center gap-2.5">
+            <VoicePill
+              phase={voice.phase as Exclude<typeof voice.phase, "idle">}
+              meter={voice.meter}
+              focus={byPerson}
+              onFinish={voice.finish}
+              onCancel={voice.cancel}
+            />
+            {busy && <StopButton onStop={onStop} />}
+          </div>
+          {voice.note && (
+            <p className="m-0 max-w-[480px] text-center text-[11px] text-muted" role="status">
+              {voice.note}
+            </p>
+          )}
+        </div>
+      )}
       <form
         onSubmit={submit}
         data-guide="composer"
+        onPaste={onPaste}
+        // Kept while the pill takes its place: the text, the files and the cursor stay.
+        hidden={talking}
         className="pointer-events-auto w-full max-w-[680px] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
+        {draft.items.length > 0 && (
+          <Attachments
+            items={draft.items}
+            onRemove={(item) => {
+              setDraft((d) => removeItem(d, item.key));
+              input.current?.focus();
+            }}
+            onInsert={insert}
+            insertProblem={insertProblem}
+          />
+        )}
         <Textarea
+          ref={input}
           aria-label={t("label")}
           placeholder={busy && onSteer ? t("steerPlaceholder") : t("placeholder")}
           value={text}
@@ -323,23 +358,6 @@ export function Composer({
           variant="unstyled"
           styles={{ input: { fontSize: 15, lineHeight: 1.5, paddingInline: 8 } }}
         />
-        {files.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5 px-2 pb-1" aria-label={t("attach")}>
-            {files.map((f) => (
-              <li
-                key={`${f.name}-${f.size}`}
-                className="flex items-center gap-1 rounded-lg bg-surface-2 py-0.5 pl-2 pr-0.5 text-xs text-muted"
-              >
-                {f.name}
-                <CloseButton
-                  size="xs"
-                  aria-label={t("remove", { name: f.name })}
-                  onClick={() => setFiles((prev) => prev.filter((p) => p !== f))}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
         {uploading !== null && (
           <div className="flex items-center gap-2 px-2 pb-1" role="status">
             <Progress
@@ -352,9 +370,14 @@ export function Composer({
             <span className="text-[11px] text-muted">{t("uploading")}</span>
           </div>
         )}
-        {voiceNote && (
+        {problem && (
+          <p className="m-0 px-2 pb-1.5 text-[12px] text-danger" role="alert">
+            {problem}
+          </p>
+        )}
+        {voice.note && (
           <p className="px-2 pb-1 text-[11px] text-muted" role="status">
-            {voiceNote}
+            {voice.note}
           </p>
         )}
         <div className="flex items-center gap-1.5">
@@ -366,7 +389,7 @@ export function Composer({
                 multiple
                 hidden
                 onChange={(e) => {
-                  if (e.currentTarget.files) addFiles(e.currentTarget.files);
+                  if (e.currentTarget.files) addPicked(e.currentTarget.files);
                   e.currentTarget.value = "";
                 }}
               />
@@ -384,19 +407,24 @@ export function Composer({
               </Tooltip>
             </>
           )}
-          <Tooltip label={listening ? t("micStop") : t("mic")}>
-            <ActionIcon
-              variant={listening ? "light" : "subtle"}
-              color={listening ? "accent" : "gray"}
-              size={35}
-              aria-label={listening ? t("micStop") : t("mic")}
-              aria-pressed={listening}
-              data-guide="voice"
-              onClick={toggleMic}
-            >
-              <IconMicrophone size={20} stroke={1.6} />
-            </ActionIcon>
-          </Tooltip>
+          {/* Made again after the pill, or its tooltip would still be open. */}
+          {!talking && (
+            <Tooltip label={t("mic")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                size={35}
+                aria-label={t("mic")}
+                data-guide="voice"
+                onClick={() => {
+                  setByPerson(true);
+                  startVoice();
+                }}
+              >
+                <IconMicrophone size={20} stroke={1.6} />
+              </ActionIcon>
+            </Tooltip>
+          )}
           {speaking && (
             <Tooltip label={t("stopReading")}>
               <ActionIcon
@@ -423,28 +451,37 @@ export function Composer({
             </ActionIcon>
           </Tooltip>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
-          <span className="ml-auto hidden text-[11px] text-muted sm:inline">{t("sendHint")}</span>
+          <span className="ml-auto text-[11px] text-muted">
+            <span className="hidden sm:inline">{t("sendHint")}</span>
+          </span>
           {busy ? (
             <>
               {onSteer && text.trim() && (
-                <Tooltip label={t("steer")}>
-                  <ActionIcon type="submit" variant="light" size={38} radius={13} aria-label={t("steer")}>
-                    <IconArrowUp size={20} stroke={1.8} />
-                  </ActionIcon>
-                </Tooltip>
+                <DisabledReason reason={problem}>
+                  <Tooltip label={t("steer")} disabled={problem !== null}>
+                    <ActionIcon
+                      type="submit"
+                      variant="light"
+                      size={38}
+                      radius={13}
+                      aria-label={t("steer")}
+                      disabled={problem !== null}
+                    >
+                      <IconArrowUp size={20} stroke={1.8} />
+                    </ActionIcon>
+                  </Tooltip>
+                </DisabledReason>
               )}
-              <ActionIcon size={38} radius={13} aria-label={t("stop")} onClick={onStop}>
-                <IconPlayerStopFilled size={18} />
-              </ActionIcon>
+              <StopButton onStop={onStop} />
             </>
           ) : (
-            <DisabledReason reason={!canSend ? t("unavailable") : empty ? t("empty") : null}>
+            <DisabledReason reason={!canSend ? t("unavailable") : empty ? t("empty") : problem}>
               <ActionIcon
                 type="submit"
                 size={38}
                 radius={13}
                 aria-label={t("send")}
-                disabled={!canSend || empty}
+                disabled={!canSend || empty || problem !== null}
               >
                 <IconArrowUp size={20} stroke={1.8} />
               </ActionIcon>
@@ -454,5 +491,16 @@ export function Composer({
         {!canSend && <p className="px-2 pt-1 text-[11px] text-muted">{t("unavailable")}</p>}
       </form>
     </div>
+  );
+}
+
+function StopButton({ onStop }: { onStop?: () => void }) {
+  const t = useTranslations("composer");
+  return (
+    <Tooltip label={t("stop")}>
+      <ActionIcon size={38} radius={13} aria-label={t("stop")} onClick={onStop}>
+        <IconPlayerStopFilled size={18} />
+      </ActionIcon>
+    </Tooltip>
   );
 }

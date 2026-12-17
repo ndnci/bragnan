@@ -97,7 +97,6 @@
     "remove": "Retirer {name}",
     "drop": "Déposez des fichiers pour les joindre",
     "mic": "Saisie vocale",
-    "micStop": "Arrêter l’écoute",
     "micUnsupported": "La saisie vocale n’est pas prise en charge par ce navigateur.",
     "micPrivacy": "La reconnaissance vocale du navigateur peut envoyer l’audio au service de l’éditeur du navigateur. Utilisez la voix locale dans Mon Bragnan pour une confidentialité totale.",
     "send": "Envoyer",
@@ -124,7 +123,41 @@
       "denied": "L’accès au micro est bloqué. Autorisez-le dans les réglages du site de votre navigateur pour parler.",
       "unavailable": "Aucun micro n’a pu être utilisé."
     },
-    "empty": "Écrivez quelque chose ou joignez un fichier d’abord."
+    "empty": "Écrivez quelque chose ou joignez un fichier d’abord.",
+    "tooLong": "Un message contient au plus {max, number} caractères : raccourcissez-le de {over, number}.",
+    "attachments": {
+      "list": "Pièces jointes",
+      "view": "Voir",
+      "viewTab": "Voir dans un nouvel onglet",
+      "viewNamed": "Voir {name}",
+      "noView": "Ce type de fichier ne peut pas être affiché ici. Il sera envoyé tel quel.",
+      "noPdf": "Ce navigateur ne peut pas afficher les fichiers PDF. Il sera envoyé tel quel.",
+      "broken": "Cette image ne peut pas être affichée : le fichier est peut-être endommagé.",
+      "remove": "Retirer",
+      "removeTitle": "Retirer cette pièce jointe ?",
+      "removeBody": "« {name} » ne sera pas envoyé avec votre message.",
+      "insert": "Insérer",
+      "insertHint": "Mettre ce texte dans le message, à l’endroit du curseur",
+      "insertNamed": "Insérer {name} dans le message",
+      "insertTooLong": "Le message dépasserait {max, number} caractères. Ce texte reste une pièce jointe.",
+      "pastedText": "Texte collé {n}",
+      "pastedImage": "Image collée {n}",
+      "see": "Voir la pièce jointe « {name} ».",
+      "characters": "{count, plural, one {# caractère} other {# caractères}}",
+      "cut": "Seul le début est affiché ici. Le fichier entier sera envoyé.",
+      "tooMany": "Un message contient au plus {max, number} fichiers : retirez-en {over, number}."
+    },
+    "voice": {
+      "label": "Saisie vocale",
+      "starting": "En attente du micro…",
+      "hint": "À l’écoute. Appuyez sur Échap pour annuler.",
+      "transcribing": "Transcription de vos paroles…",
+      "finish": "Terminer",
+      "cancel": "Annuler la saisie vocale",
+      "elapsed": "Durée d’écoute",
+      "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
+      "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les Paramètres."
+    }
   },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",

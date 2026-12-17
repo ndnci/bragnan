@@ -140,7 +140,9 @@ In every case the fallback is explicit: the person picks the browser or a provid
 
 ### In the app
 - **Push to talk.** The microphone button records:
-  - in system mode, with Web Speech;
+  - in system mode, with Web Speech. It gives no level, so on desktop Chromium browsers the
+    microphone is also opened beside it, only to draw the waves; elsewhere a second capture can
+    silence the recognition, and the waves stay flat;
   - in the server modes, with `MediaRecorder` (Opus in WebM or Ogg, or MP4).
 - **When recording stops.** It stops when asked, after a 1.5 s pause once speech was heard, after
   8 s with nothing heard, or after two minutes. The microphone is released right after, so the

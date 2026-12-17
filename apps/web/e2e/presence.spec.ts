@@ -1008,7 +1008,7 @@ test("composer: attached files go to Files and the agent receives them", async (
     mimeType: "text/plain",
     buffer: Buffer.from("Launch on Monday."),
   });
-  await expect(page.getByRole("list", { name: "Attach files" })).toContainText("brief.txt");
+  await expect(page.getByRole("list", { name: "Attachments" })).toContainText("brief.txt");
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Summarize this");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByLabel("Attached files")).toContainText("brief.txt");
@@ -1018,6 +1018,81 @@ test("composer: attached files go to Files and the agent receives them", async (
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/composer-attachment.png" });
+});
+
+/** A paste event carrying what the clipboard holds, as the browser makes one. */
+async function paste(clip: { text?: string; png?: string }) {
+  await page.getByRole("textbox", { name: "Message Bragnan" }).evaluate((el: HTMLTextAreaElement, c) => {
+    const data = new DataTransfer();
+    if (c.text) data.setData("text/plain", c.text);
+    if (c.png) {
+      const bytes = Uint8Array.from(atob(c.png), (x) => x.charCodeAt(0));
+      data.items.add(new File([bytes], "image.png", { type: "image/png" }));
+    }
+    el.focus();
+    el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  }, clip);
+}
+
+test("composer: pasted images become thumbnails, seen large and removed after a confirmation", async () => {
+  const png =
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+  // Two screenshots have the same name and the same size: both stay, each with its number.
+  await paste({ png });
+  await paste({ png });
+  const list = page.getByRole("list", { name: "Attachments" });
+  await expect(list.getByRole("listitem")).toHaveCount(2);
+  await expect(list.getByRole("img", { name: "Pasted image 1" })).toBeVisible();
+  await page.getByRole("button", { name: "View Pasted image 2" }).click();
+  const viewer = page.getByRole("dialog", { name: "Pasted image 2" });
+  await expect(viewer.getByRole("img", { name: "Pasted image 2" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  // A file nothing can show says so on its button.
+  await page.locator('form input[type="file"]').setInputFiles({
+    name: "budget.xlsx",
+    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer: Buffer.from("PK"),
+  });
+  await expect(page.getByRole("button", { name: "View budget.xlsx" })).toBeDisabled();
+  for (const name of ["budget.xlsx", "Pasted image 2", "Pasted image 1"]) {
+    await page.getByRole("button", { name: `Remove ${name}` }).click();
+    const confirm = page.getByRole("dialog", { name: "Remove this attachment?" });
+    await expect(confirm).toContainText(name);
+    await confirm.getByRole("button", { name: "Remove", exact: true }).click();
+    await expect(confirm).toHaveCount(0);
+  }
+  await expect(list).toHaveCount(0);
+});
+
+test("composer: a long pasted text is an attachment, goes back in the message, or is sent and referred to", async () => {
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  const long = "The harbour opens at dawn. ".repeat(200).trim();
+  await composer.fill("Before  after");
+  await composer.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(7, 7));
+  await paste({ text: long });
+  await expect(composer).toHaveValue("Before  after");
+  await expect(page.getByRole("list", { name: "Attachments" })).toContainText("Pasted text 1");
+  await page.getByRole("button", { name: "Insert Pasted text 1 in the message" }).click();
+  await expect(composer).toHaveValue(`Before ${long} after`);
+  await expect(page.getByRole("list", { name: "Attachments" })).toHaveCount(0);
+
+  // Too long for a message: it can only stay an attachment, and the button says why.
+  await composer.fill("a".repeat(32_001));
+  await expect(page.getByText("A message takes 32,000 characters at most: shorten it by 1.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+  await composer.fill("Sum this up");
+  await paste({ text: long.repeat(6) });
+  await expect(page.getByRole("button", { name: "Insert Pasted text 2 in the message" })).toBeDisabled();
+
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByText("See attachment “Pasted text 2”.").first()).toBeVisible();
+  await expect(page.getByLabel("Attached files")).toContainText("Pasted text 2");
+  // The model got the file named as the message says, with its contents.
+  const reply = page.getByTestId("agent-reply");
+  await expect(reply).toContainText("Attached file: Pasted text 2 - ", { timeout: 30_000 });
+  await expect(reply).toContainText("Contents of Pasted text 2");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
 });
 
 test("files: sorting rules preview, suggest, accept and undo", async () => {
@@ -2658,10 +2733,24 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   const composer = page.getByRole("textbox", { name: "Message Bragnan" });
   await composer.fill("");
   await page.getByRole("button", { name: "Voice input" }).click();
-  const stop = page.getByRole("button", { name: "Stop listening" });
-  await expect(stop).toBeVisible();
+  const pill = page.getByTestId("voice-pill");
+  await expect(pill).toHaveAttribute("data-phase", "listening");
+  await expect(composer).toBeHidden();
+  // The bars follow the fake microphone, which beeps: they rise above their rest (3 px).
+  const tallest = () =>
+    page
+      .getByTestId("voice-waves")
+      .evaluate((w) => Math.max(...[...w.children].map((b) => b.getBoundingClientRect().height)));
+  await expect.poll(tallest, { intervals: [30], timeout: 5_000 }).toBeGreaterThan(6);
+  await page.screenshot({ path: "e2e/.results/voice-pill.png" });
+  // Escape drops what was said and gives the composer back as it was.
+  await page.keyboard.press("Escape");
+  await expect(pill).toHaveCount(0);
+  await expect(composer).toHaveValue("");
+  await page.getByRole("button", { name: "Voice input" }).click();
+  await expect(pill).toHaveAttribute("data-phase", "listening");
   await page.waitForTimeout(1200);
-  if (await stop.isVisible()) await stop.click();
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
   await expect(composer).toHaveValue(/Offline test transcript: \d+ bytes of audio\/(webm|ogg) received\./, {
     timeout: 15_000,
   });

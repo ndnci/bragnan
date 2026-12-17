@@ -115,4 +115,8 @@ MinIO…), without new infrastructure for small installs.
   (`message_attachments`, at most 10, only files the sender can read, never trashed or quarantined
   ones). The model sees every attachment named; for the message a run answers, images (≤ 4 MB) go
   inline when the main model has vision, and small text files (≤ 64 KB) go as their contents,
-  framed as data from the file rather than instructions.
+  framed as data from the file rather than instructions. A longer text, or one attached to an
+  earlier message, is announced as not included, with the call that reads it: `read_file` with the
+  file's id gives any text file in numbered parts of 15,000 bytes, cut between characters, under
+  the person's identity. What it returns counts as outside content (ADR-0039). PDF and office
+  documents are named only.

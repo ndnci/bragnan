@@ -186,6 +186,19 @@ body {
   scrollbar-gutter: stable;
 }
 
+/* The composer closing into the voice pill (components/composer/VoicePill.tsx). */
+.voice-pill {
+  max-width: 480px;
+  animation: voice-pill-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes voice-pill-in {
+  from {
+    max-width: 680px;
+    border-radius: 22px;
+    opacity: 0.4;
+  }
+}
+
 /* The demo's note (components/demo/DemoBanner.tsx): bottom left, above the composer when narrow. */
 .demo-note {
   position: fixed;

@@ -116,6 +116,12 @@ its Conventional Commits.
   Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
   requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
   longer takes `--agent-name` (ADR-0038).
+- Paste images, documents and long texts in the composer: they show as thumbnails you can look at
+  or remove. A text of more than 4,000 characters becomes an attachment, or goes back in the
+  message with **Insert**. The assistant now reads attached texts over
+  64 KB too, part by part.
+- Voice input opens a pill with waves that follow your voice, the time, and buttons to finish or
+  cancel (Escape).
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to

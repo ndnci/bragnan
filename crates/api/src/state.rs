@@ -78,6 +78,7 @@ impl AppState {
                     bragnan_channels::Clients::default()
                 }),
             tools: Registry::builtin()
+                .with_files(files.clone())
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: bragnan_oauth::Clients::from_config(&cfg),
