@@ -75,6 +75,9 @@ pub struct Config {
     pub db_max_connections: u32,
     pub master_key_file: PathBuf,
     pub storage_dir: PathBuf,
+    /// Another catalog of memory search models (`BRAGNAN_TEST_EMBEDDING_CATALOG`, a JSON file), so
+    /// that tests install tiny files from a local server. Refused outside test mode.
+    pub test_embedding_catalog: Option<PathBuf>,
     pub log_format: LogFormat,
     /// Also write logs to daily files in this directory (`BRAGNAN_LOG_DIR`); unset: standard
     /// output only.
@@ -437,6 +440,15 @@ impl Config {
         let storage_dir: PathBuf = get("BRAGNAN_STORAGE_DIR")
             .unwrap_or_else(|| "./data/objects".into())
             .into();
+        let test_embedding_catalog = get("BRAGNAN_TEST_EMBEDDING_CATALOG")
+            .filter(|v| !v.trim().is_empty())
+            .map(PathBuf::from);
+        if test_embedding_catalog.is_some() && mode != Mode::Test {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_TEST_EMBEDDING_CATALOG",
+                reason: "only test instances read another catalog".into(),
+            });
+        }
         let log_format = match get("BRAGNAN_LOG_FORMAT").as_deref() {
             Some("json") => LogFormat::Json,
             Some("pretty") | None => LogFormat::Pretty,
@@ -610,6 +622,7 @@ impl Config {
             db_max_connections,
             master_key_file,
             storage_dir,
+            test_embedding_catalog,
             log_format,
             log_dir,
             log_keep_days,

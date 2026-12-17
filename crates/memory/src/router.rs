@@ -59,6 +59,14 @@ impl Thresholds {
                 margin: 0.015,
                 stay: 0.78,
             },
+            // all-MiniLM-L6-v2: related English messages score lower than with E5. Measured with
+            // `bragnan eval run --users 1 --calibrate` on seeds 7, 8, 9 and 11 (the same best values).
+            Some(m) if m.to_ascii_lowercase().contains("minilm") => Self {
+                attach: 0.75,
+                new_below: 0.35,
+                margin: 0.03,
+                stay: 0.175,
+            },
             Some(_) => Self {
                 attach: 0.75,
                 new_below: 0.55,
@@ -483,6 +491,15 @@ pub async fn route_text(
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
     use super::*;
+
+    #[test]
+    fn every_catalog_model_has_its_own_thresholds() {
+        let generic = Thresholds::default_for(Some("some-other-model"));
+        for m in &crate::local_models::Catalog::builtin().models {
+            let t = Thresholds::default_for(Some(&format!("local:{}@{}", m.id, m.version)));
+            assert_ne!(t, generic, "{} uses the generic thresholds", m.id);
+        }
+    }
 
     fn c(n: u128, score: f32) -> Candidate {
         Candidate {

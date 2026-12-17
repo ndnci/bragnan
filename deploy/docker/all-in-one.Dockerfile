@@ -57,12 +57,15 @@ RUN set -eux; \
 # The server binaries (the `bragnan` command is wrapped: rootfs/usr/local/bin/bragnan) and the web
 # app with its Node.js runtime.
 COPY --from=server /usr/local/bin/bragnan-api /usr/local/bin/bragnan-worker /usr/local/bin/bragnan /usr/local/lib/bragnan/
+COPY --from=server /usr/local/lib/onnxruntime/ /usr/local/lib/onnxruntime/
+COPY --from=server /usr/share/doc/onnxruntime/ /usr/share/doc/onnxruntime/
 COPY --from=web /usr/local/bin/node /usr/local/bin/node
 COPY --from=web --chown=node:node /app /app
 COPY deploy/compose/initdb/01-roles.sh /usr/local/share/bragnan/01-roles.sh
 COPY deploy/docker/all-in-one/rootfs/ /
 
 ENV PATH=/usr/lib/postgresql/17/bin:/command:$PATH \
+    ORT_DYLIB_PATH=/usr/local/lib/onnxruntime/libonnxruntime.so \
     S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0 \
     S6_SERVICES_GRACETIME=20000 \

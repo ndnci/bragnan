@@ -101,11 +101,7 @@ impl AppState {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
-            embedders: bragnan_agent::memory::Embedders::new(
-                envelope.clone(),
-                cfg.mode,
-                cfg.storage_dir.join("models").join("embeddings"),
-            ),
+            embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),
             files,
             url_signer: Arc::new(tokio::sync::OnceCell::new()),
             oidc: cfg.oidc.clone().map(|o| {

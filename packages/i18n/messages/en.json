@@ -503,34 +503,130 @@
       "noSharedModel": "Share a model first, in Shared models."
     },
     "embeddings": {
-      "title": "Semantic search",
+      "title": "Memory search",
       "adminOnly": "Only an administrator can change how memory search works.",
-      "intro": "Embeddings let memory search understand meaning, not just words. A local model keeps your text on this server.",
-      "state": "Model in use:",
-      "unavailable": "None (words only)",
+      "intro": "Search can find your memories and documents by what they mean, not only by the words you type. For that, a model turns every text into numbers that capture its meaning.",
+      "state": "Search now uses:",
+      "unavailable": "Words only",
       "local": "On this server",
       "remote": "Remote",
-      "active": "Search uses it.",
-      "switching": "Indexing; search switches to it when done.",
+      "switching": "Your texts are being indexed again with {model}, in the background. Search switches to it once this is done.",
       "coverage": "Indexing progress",
       "covered": "{done} of {total} texts indexed",
       "modes": {
-        "local": "Local model",
+        "local": "On this server",
         "provider": "A provider",
         "off": "Words only"
       },
-      "localModel": "Installed model",
-      "noneInstalled": "No local model is installed. An administrator installs one on the server with `bragnan embeddings install`.",
-      "installHelp": "Models are installed on the server with `bragnan embeddings install`.",
       "provider": "Shared provider",
       "model": "Embedding model",
       "allowRemote": "Allow sending private text to this provider",
       "allowRemoteHelp": "Needed for providers outside your network. Your memories and documents would leave this server.",
-      "save": "Save",
-      "modelInfo": "The model that lets search understand the meaning of your texts.",
+      "modelInfo": "The model that lets search understand what your texts mean.",
       "unavailableInfo": "Without a model, search only finds the exact words you type.",
       "localInfo": "Your texts are read here and sent to nobody.",
-      "remoteInfo": "Your texts are sent to this provider, which turns them into an index."
+      "remoteInfo": "Your texts are sent to this provider, which turns them into an index.",
+      "indexing": "Your texts are being indexed with this model, in the background. Search finds them by meaning once this is done.",
+      "localIntro": "Install a model with one button: the worker downloads it, checks every file and runs it here. Your texts are never sent anywhere.",
+      "engine": {
+        "worker": "The worker, which downloads and runs the models, is not running right now. What you install waits for it.",
+        "build": "This server’s build cannot run models. The published Bragnan images can; until then, choose a provider.",
+        "library": "The engine that runs the models is missing on this server. The published Bragnan images include it; until then, choose a provider."
+      },
+      "machine": "This server: {cores} cores, {memory} of memory, {disk} free for models.",
+      "multilingual": "Many languages",
+      "memoryNeed": "needs {memory} of memory",
+      "tiers": {
+        "recommended": "Recommended",
+        "small": "Light",
+        "precise": "Precise"
+      },
+      "tierInfo": {
+        "recommended": "The best choice for most servers: good results in many languages, with moderate memory.",
+        "small": "Light and fast, for small servers. It understands English only.",
+        "precise": "Finds better matches, but needs more memory and time."
+      },
+      "byHand": "Added by hand",
+      "byHandInfo": "An operator placed this model on the server; it is not in Bragnan’s list.",
+      "rating": {
+        "suited": "Suited",
+        "limited": "Limited",
+        "not_recommended": "Not recommended"
+      },
+      "ratingInfo": {
+        "suited": "This server has enough power for this model.",
+        "limited": "It works on this server, but not comfortably. The reasons are listed below it.",
+        "not_recommended": "This server is too small for this model. The reasons are listed below it."
+      },
+      "reasons": {
+        "memory_low": "Not enough memory for this model.",
+        "memory_tight": "Memory is tight: other work may slow it down.",
+        "cpu_few": "Few processor cores: indexing will be slow.",
+        "disk_low": "Not enough free disk space."
+      },
+      "inUse": "In use",
+      "inUseInfo": "Memory search uses this model.",
+      "installed": "Installed",
+      "installedInfo": "This model is on the server, ready to use.",
+      "use": "Use",
+      "install": "Install",
+      "retry": "Try again",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeBlocked": {
+        "in_use": "Memory search uses this model. Choose another model or words only first.",
+        "installing": "Wait for the installation to end, or cancel it."
+      },
+      "downloadProgress": "Download of {name}",
+      "waiting": "Waiting for the worker to start the download.",
+      "waitingWorker": "Waiting for the worker, which is not running right now.",
+      "receiving": "Downloading: {percent} % ({done} of {total})",
+      "failed": {
+        "no_answer": "The model’s host did not answer. Try again later.",
+        "source": "The model’s host refused a file. Try again later.",
+        "interrupted": "The download was cut off. Try again: what already arrived is kept.",
+        "checksum": "A file was not the expected one, so it was deleted. Try again later.",
+        "disk_full": "There is not enough free disk space on this server.",
+        "disk": "The files could not be written on this server’s disk.",
+        "busy": "Another installation of this model was running. Try again.",
+        "stopped": "The worker stopped during the download. Try again.",
+        "unknown": "This model is no longer in the list.",
+        "other": "The installation failed. Try again."
+      },
+      "installTitle": "Install {name}?",
+      "installWhat": "The worker downloads the model from {host} and checks every file against its published checksum. Nothing is downloaded before you confirm.",
+      "facts": {
+        "size": "Download",
+        "memory": "Memory while in use",
+        "languages": "Languages",
+        "license": "Licence",
+        "source": "Source"
+      },
+      "installThenUsed": "Memory search uses it as soon as it is installed, and indexes your texts in the background.",
+      "installThenChoose": "Once it is installed, choose Use to switch memory search to it.",
+      "notRecommendedWarning": "This server is too small for this model: it may be very slow or fail.",
+      "installConfirm": "Download {size}",
+      "useTitle": "Use {name}?",
+      "useWhat": "Your texts are indexed again with this model, in the background. Until this is done, search keeps working as it does now.",
+      "useConfirm": "Use this model",
+      "removeTitle": "Remove {name}?",
+      "removeWhat": "Its files are deleted from this server. You can install it again later.",
+      "removeWhatByHand": "Its files are deleted from this server. It is not in Bragnan’s list, so it cannot be installed again from here.",
+      "providerIntro": "A provider shared on this server turns your texts into numbers. A provider outside your network receives your texts.",
+      "noShared": "No provider is shared yet. Share one in Administration, under Shared models.",
+      "useProvider": "Use this provider",
+      "wordsIntro": "Search finds only the words you type. No model is needed and nothing is indexed.",
+      "wordsChosen": "Search already uses words only.",
+      "useWords": "Use words only",
+      "problems": {
+        "not_installed": "The chosen model is not on this server. Install it again, or choose another.",
+        "engine": "This server cannot run models.",
+        "worker": "The worker, which runs the model, is not running right now.",
+        "incomplete": "Choose a provider and its embedding model.",
+        "provider": "The chosen provider cannot be used: it is no longer shared, or its settings are wrong.",
+        "remote_refused": "The provider is outside your network, and sending private texts to it is not allowed.",
+        "failed": "The model could not be loaded on this server."
+      }
     },
     "sectionsOf": {
       "account": "My Bragnan sections",
@@ -764,7 +860,14 @@
       "platform_no_services": "This platform cannot turn these services on.",
       "not_on_platform": "Bragnan does not run on Coolify, Dokploy or OpenShip here.",
       "unknown_release": "This version is not among the available updates.",
-      "no_channel": "Notifications cannot reach you yet: turn on this browser or another channel first."
+      "no_channel": "Notifications cannot reach you yet: turn on this browser or another channel first.",
+      "model_in_use": "Memory search uses this model. Choose another one first.",
+      "model_installing": "This model is being installed. Wait for the end, or cancel it first.",
+      "not_installed": "This model is not installed on this server.",
+      "not_offered": "This version is not in the signed list of releases.",
+      "no_manager": "This needs the manager, which this server does not have.",
+      "not_clamav": "No ClamAV answered at this address.",
+      "rejected": "The mail server refused this message."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -2719,8 +2822,10 @@
       "vault_keys": {
         "title": "Vault keys",
         "ok": "Every secret uses master key version {key_version}.",
-        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Run “bragnan vault rotate” to re-encrypt them.",
-        "unknown": "Bragnan could not check this. It is not counted as OK."
+        "warning": "{outdated, plural, one {# secret still uses} other {# secrets still use}} an older master key. Re-encrypt them with the current key; it runs in the background.",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "rotating": "{outdated, plural, one {# secret is} other {# secrets are}} being re-encrypted with master key version {key_version}, in the background.",
+        "action": "Re-encrypt now"
       },
       "admins_sign_in": {
         "title": "Administrator sign-in",
@@ -4113,7 +4218,9 @@
         "custom_profiles": "This deployment runs services of your own. Change COMPOSE_PROFILES on the platform.",
         "not_supported": "This platform cannot turn these services on.",
         "not_connected": "Connect Bragnan to the platform first, in Administration, Updates."
-      }
+      },
+      "runningInfo": "It is installed and answering.",
+      "stoppedInfo": "It is installed but not running. Health says why; installing it again restarts it."
     },
     "backups": {
       "title": "Backups",

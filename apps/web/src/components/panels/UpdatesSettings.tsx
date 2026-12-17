@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisabledReason } from "@/components/Explain";
+import { DisabledReason, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   useCheckUpdates,
@@ -477,13 +477,12 @@ function ConnectForm({ platform, onDone }: { platform: PlatformSettings; onDone:
         <Alert color="red">{errorMessage(connect.error, tc)}</Alert>
       )}
       <FormActions onCancel={onDone}>
-        <Button
-          type="submit"
+        <SubmitButton
           loading={connect.isPending}
           disabled={!address.trim() || !password || (!keepsToken && !token)}
         >
           {t("testAndSave")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

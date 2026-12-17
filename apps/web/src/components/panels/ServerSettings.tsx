@@ -4,7 +4,7 @@ import { Alert, Badge, Button, Switch, TextInput } from "@mantine/core";
 import { IconAlertTriangle, IconDatabaseExport, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisabledReason } from "@/components/Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   usePlatform,
@@ -171,9 +171,14 @@ function Parts({
                 <div className="flex flex-wrap items-center gap-2">
                   <b className="text-sm">{t(`parts.${c.component}.name`)}</b>
                   {c.installed && (
-                    <Badge size="sm" variant="light" color={c.running ? "green" : "yellow"}>
+                    <InfoBadge
+                      size="sm"
+                      variant="light"
+                      color={c.running ? "green" : "yellow"}
+                      info={t(c.running ? "parts.runningInfo" : "parts.stoppedInfo")}
+                    >
                       {t(c.running ? "parts.running" : "parts.stopped")}
-                    </Badge>
+                    </InfoBadge>
                   )}
                 </div>
                 <span className="text-xs text-muted">{t(`parts.${c.component}.what`)}</span>
@@ -381,9 +386,9 @@ function AddressForm({ initial, onDone }: { initial: string; onDone: () => void 
       />
       {save.isError && !errs.address && <Alert color="red">{errorMessage(save.error, tc)}</Alert>}
       <FormActions onCancel={onDone}>
-        <Button type="submit" loading={save.isPending} disabled={!address.trim()}>
+        <SubmitButton loading={save.isPending} disabled={!address.trim()}>
           {t("testAndSave")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

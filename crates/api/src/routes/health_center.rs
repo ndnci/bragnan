@@ -99,3 +99,45 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
         serde_json::to_string_pretty(&doc).unwrap_or_default(),
     ))
 }
+
+#[derive(Serialize, ToSchema)]
+pub struct VaultRotationDto {
+    /// A new re-encryption was queued; false when one was already queued or running.
+    pub queued: bool,
+}
+
+/// Re-encrypts, in the background, the secrets that still use an older master key (administrators).
+/// The health center shows it running; asking again meanwhile changes nothing.
+#[utoipa::path(post, operation_id = "rotateVaultKeys", path = "/api/v1/admin/vault/rotate", tag = "health",
+    responses((status = 202, body = VaultRotationDto), (status = 403, body = Problem)))]
+pub async fn rotate_vault_keys(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<(axum::http::StatusCode, Json<VaultRotationDto>)> {
+    if !ctx.is_instance_admin {
+        return Err(Error::forbidden().into());
+    }
+    let queued = bragnan_vault::rewrap::start(&state.db, &state.envelope).await?;
+    if queued.created {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        bragnan_db::audit(
+            &mut tx,
+            bragnan_db::AuditEntry {
+                tenant_id: Some(ctx.tenant_id),
+                actor_type: "user",
+                actor_id: Some(ctx.user_id),
+                target_type: Some("vault_keys"),
+                target_id: Some(state.envelope.keyring().current_version().to_string()),
+                ..bragnan_db::AuditEntry::new("vault.rotate", "success")
+            },
+        )
+        .await?;
+        tx.commit().await.map_err(Error::internal)?;
+    }
+    Ok((
+        axum::http::StatusCode::ACCEPTED,
+        Json(VaultRotationDto {
+            queued: queued.created,
+        }),
+    ))
+}

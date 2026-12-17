@@ -730,6 +730,157 @@
         }
       }
     },
+    "/api/v1/admin/embeddings/models/{id}": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Installs a model of the catalog on this server, in the background (administrators). The files\ncome from the catalog's fixed addresses and are kept only when their checksums match. Asking\nagain while it downloads changes nothing.",
+        "operationId": "installEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Removes a model from this server (administrators), unless memory search is set to it.",
+        "operationId": "removeEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/embeddings/models/{id}/cancel": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Stops the installation of a model (administrators).",
+        "operationId": "cancelEmbeddingModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingSettingsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/outgoing-email": {
       "get": {
         "tags": [
@@ -1963,6 +2114,35 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UpdatesDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/vault/rotate": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Re-encrypts, in the background, the secrets that still use an older master key (administrators).\nThe health center shows it running; asking again meanwhile changes nothing.",
+        "operationId": "rotateVaultKeys",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VaultRotationDto"
                 }
               }
             }
@@ -21225,7 +21405,14 @@
               "string",
               "null"
             ],
-            "description": "Why embeddings are unavailable."
+            "description": "The same, in English."
+          },
+          "reason_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why there is no model: `off`, `not_installed`, `engine`, `worker`, `incomplete`,\n`provider`, `remote_refused` or `failed`."
           }
         }
       },
@@ -21234,7 +21421,7 @@
         "required": [
           "mode",
           "allow_remote",
-          "installed",
+          "local",
           "state",
           "covered",
           "total"
@@ -21249,12 +21436,9 @@
             "format": "int64",
             "description": "Texts with a vector for the configured model, out of all texts."
           },
-          "installed": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Local models installed on the server."
+          "local": {
+            "$ref": "#/components/schemas/LocalModelsDto",
+            "description": "The models that run on this server."
           },
           "mode": {
             "type": "string",
@@ -23303,6 +23487,136 @@
           }
         }
       },
+      "LocalModelDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "languages",
+          "size",
+          "state",
+          "received",
+          "in_use"
+        ],
+        "properties": {
+          "assessment": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Assessment",
+                "description": "How well the machine runs it, when it is known."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last installation failed: `no_answer`, `source`, `interrupted`, `checksum`,\n`disk_full`, `disk`, `busy`, `stopped`, `unknown` or `other`."
+          },
+          "id": {
+            "type": "string"
+          },
+          "in_use": {
+            "type": "boolean",
+            "description": "Memory search is set to this model: it cannot be removed."
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Language codes, or `multi`."
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "memory_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Memory it takes while memory search uses it.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "received": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes received so far.",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Download size in bytes.",
+            "minimum": 0
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model's page."
+          },
+          "state": {
+            "type": "string",
+            "description": "`available`, `waiting`, `downloading`, `failed` or `installed`."
+          },
+          "tier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`recommended`, `small` or `precise`; nothing for a model installed by hand."
+          }
+        }
+      },
+      "LocalModelsDto": {
+        "type": "object",
+        "required": [
+          "engine",
+          "takes_next",
+          "models"
+        ],
+        "properties": {
+          "engine": {
+            "type": "string",
+            "description": "`ready`, or why this server cannot run models: `worker` (the worker is not running),\n`build` or `library` (this build lacks what they need)."
+          },
+          "machine": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ModelMachineDto",
+                "description": "The machine the models run on, when the worker has said it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocalModelDto"
+            },
+            "description": "The catalog, and what an operator installed by hand."
+          },
+          "takes_next": {
+            "type": "boolean",
+            "description": "Memory search has no model: the next one installed is used at once."
+          }
+        }
+      },
       "LocalStatus": {
         "type": "object",
         "required": [
@@ -24506,6 +24820,34 @@
           },
           "id": {
             "type": "string"
+          }
+        }
+      },
+      "ModelMachineDto": {
+        "type": "object",
+        "required": [
+          "cores",
+          "memory_mb"
+        ],
+        "properties": {
+          "cores": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "disk_free_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Free space for models, when it can be read.",
+            "minimum": 0
+          },
+          "memory_mb": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -31156,6 +31498,18 @@
           "purpose": {
             "type": "string",
             "description": "`reveal` (shown on screen) or `copy` (copied to the clipboard). Recorded in the history."
+          }
+        }
+      },
+      "VaultRotationDto": {
+        "type": "object",
+        "required": [
+          "queued"
+        ],
+        "properties": {
+          "queued": {
+            "type": "boolean",
+            "description": "A new re-encryption was queued; false when one was already queued or running."
           }
         }
       },

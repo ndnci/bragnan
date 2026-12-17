@@ -156,6 +156,7 @@ greppable
 gsub
 gvisor
 hashtext
+hashtextextended
 healthz
 heix
 hexdigit
@@ -166,6 +167,7 @@ hosters
 Hostinger
 hotp
 hsts
+huggingface
 iconbtn
 idlen
 IHDR
@@ -206,6 +208,7 @@ memsize
 messageformat
 Meteo
 MILTERD
+minilm
 mmin
 MMYY
 modalhead
@@ -230,6 +233,7 @@ newbot
 nistp
 NOARCH
 NOBYPASSRLS
+nocapture
 NOCASE
 noconfirm
 nodev

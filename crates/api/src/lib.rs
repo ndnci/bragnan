@@ -64,6 +64,10 @@ pub fn router(state: AppState) -> Router {
         .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
+        .route(
+            "/admin/vault/rotate",
+            post(routes::health_center::rotate_vault_keys),
+        )
         .route("/apps", get(routes::apps::list))
         .route("/apps/drafts", get(routes::app_drafts::list))
         .route(
@@ -656,6 +660,14 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/admin/embeddings",
             get(routes::memory::get_embeddings).put(routes::memory::set_embeddings),
+        )
+        .route(
+            "/admin/embeddings/models/{id}",
+            post(routes::memory::install_model).delete(routes::memory::remove_model),
+        )
+        .route(
+            "/admin/embeddings/models/{id}/cancel",
+            post(routes::memory::cancel_model),
         )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 

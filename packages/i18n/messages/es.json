@@ -503,34 +503,130 @@
       "noSharedModel": "Primero comparte un modelo, en Modelos compartidos."
     },
     "embeddings": {
-      "title": "Búsqueda semántica",
+      "title": "Búsqueda en la memoria",
       "adminOnly": "Solo un administrador puede cambiar cómo funciona la búsqueda en la memoria.",
-      "intro": "Los embeddings permiten que la búsqueda entienda el sentido, no solo las palabras. Un modelo local mantiene tus textos en este servidor.",
-      "state": "Modelo en uso:",
-      "unavailable": "Ninguno (solo palabras)",
+      "intro": "La búsqueda puede encontrar tus recuerdos y documentos por su significado, no solo por las palabras que escribes. Para ello, un modelo convierte cada texto en números que captan su significado.",
+      "state": "La búsqueda usa ahora:",
+      "unavailable": "Solo palabras",
       "local": "En este servidor",
       "remote": "Remoto",
-      "active": "La búsqueda lo usa.",
-      "switching": "Indexando; la búsqueda cambiará a este modelo al terminar.",
+      "switching": "Tus textos se vuelven a indexar con {model}, en segundo plano. La búsqueda pasará a este modelo cuando termine.",
       "coverage": "Progreso de la indexación",
       "covered": "{done} de {total} textos indexados",
       "modes": {
-        "local": "Modelo local",
+        "local": "En este servidor",
         "provider": "Un proveedor",
         "off": "Solo palabras"
       },
-      "localModel": "Modelo instalado",
-      "noneInstalled": "No hay ningún modelo local instalado. Un administrador lo instala en el servidor con `bragnan embeddings install`.",
-      "installHelp": "Los modelos se instalan en el servidor con `bragnan embeddings install`.",
       "provider": "Proveedor compartido",
       "model": "Modelo de embeddings",
       "allowRemote": "Permitir enviar textos privados a este proveedor",
       "allowRemoteHelp": "Necesario para proveedores fuera de tu red. Tus recuerdos y documentos saldrían de este servidor.",
-      "save": "Guardar",
       "modelInfo": "El modelo que permite a la búsqueda entender el significado de tus textos.",
       "unavailableInfo": "Sin un modelo, la búsqueda solo encuentra las palabras exactas que escribes.",
       "localInfo": "Tus textos se leen aquí y no se envían a nadie.",
-      "remoteInfo": "Tus textos se envían a este proveedor, que los convierte en un índice."
+      "remoteInfo": "Tus textos se envían a este proveedor, que los convierte en un índice.",
+      "indexing": "Tus textos se indexan con este modelo, en segundo plano. Cuando termine, la búsqueda los encontrará por su significado.",
+      "localIntro": "Instala un modelo con un clic: el worker lo descarga, comprueba cada archivo y lo ejecuta aquí. Tus textos nunca se envían a ningún sitio.",
+      "engine": {
+        "worker": "El worker, que descarga y ejecuta los modelos, no está funcionando ahora. Lo que instales lo espera.",
+        "build": "Esta compilación del servidor no puede ejecutar modelos. Las imágenes publicadas de Bragnan sí; mientras tanto, elige un proveedor.",
+        "library": "Falta en este servidor el motor que ejecuta los modelos. Las imágenes publicadas de Bragnan lo incluyen; mientras tanto, elige un proveedor."
+      },
+      "machine": "Este servidor: {cores} núcleos, {memory} de memoria, {disk} libres para modelos.",
+      "multilingual": "Muchos idiomas",
+      "memoryNeed": "necesita {memory} de memoria",
+      "tiers": {
+        "recommended": "Recomendado",
+        "small": "Ligero",
+        "precise": "Preciso"
+      },
+      "tierInfo": {
+        "recommended": "La mejor opción para la mayoría de los servidores: buenos resultados en muchos idiomas, con poca memoria.",
+        "small": "Ligero y rápido, para servidores pequeños. Solo entiende inglés.",
+        "precise": "Encuentra mejores coincidencias, pero necesita más memoria y tiempo."
+      },
+      "byHand": "Añadido a mano",
+      "byHandInfo": "Un operador puso este modelo en el servidor; no está en la lista de Bragnan.",
+      "rating": {
+        "suited": "Adecuado",
+        "limited": "Limitado",
+        "not_recommended": "No recomendado"
+      },
+      "ratingInfo": {
+        "suited": "Este servidor tiene potencia suficiente para este modelo.",
+        "limited": "Funciona en este servidor, pero sin margen. Los motivos se indican debajo.",
+        "not_recommended": "Este servidor es demasiado pequeño para este modelo. Los motivos se indican debajo."
+      },
+      "reasons": {
+        "memory_low": "No hay memoria suficiente para este modelo.",
+        "memory_tight": "La memoria es justa: otras tareas pueden ralentizarlo.",
+        "cpu_few": "Pocos núcleos de procesador: la indexación será lenta.",
+        "disk_low": "No hay suficiente espacio libre en disco."
+      },
+      "inUse": "En uso",
+      "inUseInfo": "La búsqueda en la memoria usa este modelo.",
+      "installed": "Instalado",
+      "installedInfo": "Este modelo está en el servidor, listo para usar.",
+      "use": "Usar",
+      "install": "Instalar",
+      "retry": "Reintentar",
+      "cancel": "Cancelar",
+      "remove": "Eliminar",
+      "removeBlocked": {
+        "in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro modelo o solo palabras.",
+        "installing": "Espera a que termine la instalación, o cancélala."
+      },
+      "downloadProgress": "Descarga de {name}",
+      "waiting": "Esperando a que el worker empiece la descarga.",
+      "waitingWorker": "Esperando al worker, que no está funcionando ahora.",
+      "receiving": "Descargando: {percent} % ({done} de {total})",
+      "failed": {
+        "no_answer": "El servidor del modelo no respondió. Vuelve a intentarlo más tarde.",
+        "source": "El servidor del modelo rechazó un archivo. Vuelve a intentarlo más tarde.",
+        "interrupted": "La descarga se cortó. Vuelve a intentarlo: lo que ya llegó se conserva.",
+        "checksum": "Un archivo no era el esperado, así que se eliminó. Vuelve a intentarlo más tarde.",
+        "disk_full": "No hay suficiente espacio libre en el disco de este servidor.",
+        "disk": "No se pudieron escribir los archivos en el disco de este servidor.",
+        "busy": "Había otra instalación de este modelo en curso. Vuelve a intentarlo.",
+        "stopped": "El worker se detuvo durante la descarga. Vuelve a intentarlo.",
+        "unknown": "Este modelo ya no está en la lista.",
+        "other": "La instalación falló. Vuelve a intentarlo."
+      },
+      "installTitle": "¿Instalar {name}?",
+      "installWhat": "El worker descarga el modelo desde {host} y comprueba cada archivo con su suma de verificación publicada. No se descarga nada antes de que confirmes.",
+      "facts": {
+        "size": "Descarga",
+        "memory": "Memoria durante el uso",
+        "languages": "Idiomas",
+        "license": "Licencia",
+        "source": "Origen"
+      },
+      "installThenUsed": "La búsqueda en la memoria lo usa en cuanto se instala e indexa tus textos en segundo plano.",
+      "installThenChoose": "Una vez instalado, elige Usar para que la búsqueda en la memoria pase a este modelo.",
+      "notRecommendedWarning": "Este servidor es demasiado pequeño para este modelo: puede ser muy lento o fallar.",
+      "installConfirm": "Descargar {size}",
+      "useTitle": "¿Usar {name}?",
+      "useWhat": "Tus textos se vuelven a indexar con este modelo, en segundo plano. Mientras tanto, la búsqueda sigue funcionando como ahora.",
+      "useConfirm": "Usar este modelo",
+      "removeTitle": "¿Eliminar {name}?",
+      "removeWhat": "Sus archivos se eliminan de este servidor. Podrás volver a instalarlo más tarde.",
+      "removeWhatByHand": "Sus archivos se eliminan de este servidor. No está en la lista de Bragnan, así que no podrá reinstalarse desde aquí.",
+      "providerIntro": "Un proveedor compartido en este servidor convierte tus textos en números. Un proveedor fuera de tu red recibe tus textos.",
+      "noShared": "Todavía no hay ningún proveedor compartido. Comparte uno en Administración, en Modelos compartidos.",
+      "useProvider": "Usar este proveedor",
+      "wordsIntro": "La búsqueda solo encuentra las palabras que escribes. No hace falta ningún modelo y no se indexa nada.",
+      "wordsChosen": "La búsqueda ya usa solo palabras.",
+      "useWords": "Usar solo palabras",
+      "problems": {
+        "not_installed": "El modelo elegido no está en este servidor. Vuelve a instalarlo o elige otro.",
+        "engine": "Este servidor no puede ejecutar modelos.",
+        "worker": "El worker, que ejecuta el modelo, no está funcionando ahora.",
+        "incomplete": "Elige un proveedor y su modelo de embeddings.",
+        "provider": "El proveedor elegido no se puede usar: ya no está compartido o su configuración es incorrecta.",
+        "remote_refused": "El proveedor está fuera de tu red y no se permite enviarle textos privados.",
+        "failed": "No se pudo cargar el modelo en este servidor."
+      }
     },
     "sectionsOf": {
       "account": "Secciones de Mi Bragnan",
@@ -764,7 +860,14 @@
       "platform_no_services": "Esta plataforma no puede activar estos servicios.",
       "not_on_platform": "Aquí Bragnan no funciona sobre Coolify, Dokploy ni OpenShip.",
       "unknown_release": "Esta versión no está entre las actualizaciones disponibles.",
-      "no_channel": "Las notificaciones aún no pueden llegarte: activa primero este navegador u otro canal."
+      "no_channel": "Las notificaciones aún no pueden llegarte: activa primero este navegador u otro canal.",
+      "model_in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro.",
+      "model_installing": "Este modelo se está instalando. Espera a que termine o cancélalo antes.",
+      "not_installed": "Este modelo no está instalado en este servidor.",
+      "not_offered": "Esta versión no está en la lista firmada de versiones.",
+      "no_manager": "Hace falta el manager, que este servidor no tiene.",
+      "not_clamav": "Ningún ClamAV respondió en esta dirección.",
+      "rejected": "El servidor de correo rechazó este mensaje."
     },
     "payload_too_large": "Supera el tamaño permitido."
   },
@@ -2719,8 +2822,10 @@
       "vault_keys": {
         "title": "Claves de la bóveda",
         "ok": "Todos los secretos usan la versión {key_version} de la clave maestra.",
-        "warning": "{outdated, plural, one {# secreto aún usa} other {# secretos aún usan}} una clave maestra antigua. Ejecuta «bragnan vault rotate» para volver a cifrarlos.",
-        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK."
+        "warning": "{outdated, plural, one {# secreto usa} other {# secretos usan}} todavía una clave maestra antigua. Vuelve a cifrarlos con la clave actual; se hace en segundo plano.",
+        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
+        "rotating": "{outdated, plural, one {# secreto se está} other {# secretos se están}} volviendo a cifrar con la versión {key_version} de la clave maestra, en segundo plano.",
+        "action": "Volver a cifrar ahora"
       },
       "admins_sign_in": {
         "title": "Acceso de administradores",
@@ -4113,7 +4218,9 @@
         "custom_profiles": "Este despliegue tiene servicios propios. Cambia COMPOSE_PROFILES en la plataforma.",
         "not_supported": "Esta plataforma no puede activar estos servicios.",
         "not_connected": "Conecta primero Bragnan a la plataforma, en Administración, Actualizaciones."
-      }
+      },
+      "runningInfo": "Está instalado y responde.",
+      "stoppedInfo": "Está instalado pero no se está ejecutando. Salud explica por qué; reinstalarlo lo reinicia."
     },
     "backups": {
       "title": "Copias de seguridad",

@@ -15,6 +15,7 @@ TELEGRAM_PORT=18091
 MCP_OAUTH_PORT=18092
 SANDBOX_PORT=18093
 SITE_PORT=18094
+MODELS_PORT=18095
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -22,6 +23,7 @@ telegram_pid=""
 mcp_oauth_pid=""
 sandbox_pid=""
 site_pid=""
+models_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -34,6 +36,7 @@ cleanup() {
   # The controller closes its sessions (containers) as it stops: wait for it.
   [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
+  [ -n "$models_pid" ] && kill "$models_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -41,7 +44,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -70,6 +73,13 @@ export BRAGNAN_APPS_ALLOW_UNSIGNED=true
 PORT=$MCP_OAUTH_PORT node apps/web/e2e/fake-mcp-oauth.mjs >"$LOG_DIR/mcp-oauth.log" 2>&1 &
 mcp_oauth_pid=$!
 export BRAGNAN_MCP_PRIVATE="http://127.0.0.1:$API_PORT,http://127.0.0.1:$MCP_OAUTH_PORT"
+# A test-only model host (apps/web/e2e/fake-models.mjs) and the catalog that points at it, for the
+# memory search story: the worker installs a tiny model from it with the button.
+mkdir -p apps/web/e2e/.results
+PORT=$MODELS_PORT CATALOG=apps/web/e2e/.results/embedding-models.json node apps/web/e2e/fake-models.mjs >"$LOG_DIR/models.log" 2>&1 &
+models_pid=$!
+for _ in $(seq 1 20); do [ -s apps/web/e2e/.results/embedding-models.json ] && break; sleep 0.2; done
+export BRAGNAN_TEST_EMBEDDING_CATALOG="$BRAGNAN_ROOT/apps/web/e2e/.results/embedding-models.json"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
@@ -129,6 +139,8 @@ if [ -n "$HOST_CARGO" ]; then
   api_pid=$!
 else
   scripts/cargo-docker.sh build -q -p bragnan-api -p bragnan-worker
+  # The same catalog, where the container sees the repository.
+  export BRAGNAN_TEST_EMBEDDING_CATALOG=/work/apps/web/e2e/.results/embedding-models.json
   BRAGNAN_DOCKER_NAME=bragnan-e2e-api scripts/cargo-docker.sh run -q -p bragnan-api >"$LOG_DIR/api.log" 2>&1 &
 fi
 for _ in $(seq 1 120); do curl -sf "localhost:$API_PORT/readyz" >/dev/null && break; sleep 1; done

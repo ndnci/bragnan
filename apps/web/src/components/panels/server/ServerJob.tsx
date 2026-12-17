@@ -1,6 +1,7 @@
 "use client";
 
 import { Alert, Button, Loader, PasswordInput } from "@mantine/core";
+import { SubmitButton } from "@/components/Explain";
 import { IconAlertTriangle, IconCircleCheck, IconCircleDashed } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -108,9 +109,9 @@ function JobFlow({
       )}
       {start.isError && !errs.password && <Alert color="red">{errorMessage(start.error, tc)}</Alert>}
       <FormActions onCancel={onClose}>
-        <Button type="submit" loading={start.isPending} disabled={asks && !password}>
+        <SubmitButton loading={start.isPending} disabled={asks && !password}>
           {t("start")}
-        </Button>
+        </SubmitButton>
       </FormActions>
     </form>
   );

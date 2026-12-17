@@ -8,6 +8,7 @@
 //! - Redirects are never followed automatically ([`download`] checks each one); public targets must
 //!   use HTTPS.
 
+pub mod download;
 pub mod proxy;
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
@@ -171,9 +172,6 @@ pub enum DownloadError {
     TooLarge,
 }
 
-/// Most redirects a download follows.
-const MAX_HOPS: u8 = 5;
-
 /// Downloads a file of at most `max` bytes. Up to five redirects are followed (release files are
 /// often served from another host), each address checked by the guard like the first one.
 pub async fn download(
@@ -182,27 +180,13 @@ pub async fn download(
     timeout: Duration,
     max: usize,
 ) -> Result<Vec<u8>, DownloadError> {
-    let mut url = validate_url(url)?;
-    let mut hops = 0;
-    let mut res = loop {
-        let res = client_for(&url, policy, timeout)
-            .await?
-            .get(url.clone())
-            .send()
-            .await
-            .map_err(DownloadError::Failed)?;
-        if !res.status().is_redirection() || hops == MAX_HOPS {
-            break res;
-        }
-        let next = res
-            .headers()
-            .get(reqwest::header::LOCATION)
-            .and_then(|v| v.to_str().ok())
-            .and_then(|l| url.join(l).ok())
-            .ok_or(DownloadError::BadRedirect)?;
-        url = validate_url(next.as_str())?;
-        hops += 1;
-    };
+    let mut res = download::follow(url, policy, timeout)
+        .await
+        .map_err(|e| match e {
+            download::FollowError::Address(e) | download::FollowError::Net(e) => DownloadError::Net(e),
+            download::FollowError::Failed(e) => DownloadError::Failed(e),
+            download::FollowError::Redirect => DownloadError::BadRedirect,
+        })?;
     if !res.status().is_success() {
         return Err(DownloadError::Status(res.status()));
     }
@@ -363,7 +347,7 @@ mod tests {
         assert_eq!(get("/a", 5).await.ok().as_deref(), Some(&b"hello"[..]));
         assert!(matches!(get("/a", 4).await, Err(DownloadError::TooLarge)));
         assert!(matches!(get("/unsized", 4).await, Err(DownloadError::TooLarge)));
-        assert!(matches!(get("/loop", 5).await, Err(DownloadError::Status(s)) if s.is_redirection()));
+        assert!(matches!(get("/loop", 5).await, Err(DownloadError::BadRedirect)));
         assert!(matches!(get("/none", 5).await, Err(DownloadError::Status(s)) if s == 404));
         assert!(matches!(
             get("/metadata", 5).await,

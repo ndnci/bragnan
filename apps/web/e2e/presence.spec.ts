@@ -609,6 +609,42 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("memory search: install a model on this server with a button and follow it until search uses it", async () => {
+  // The model host is apps/web/e2e/fake-models.mjs, named by the test catalog of scripts/e2e.sh.
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Memory search" }).click();
+  // Nothing is chosen yet: the page opens on this server, with no command to type.
+  await expect(dialog.getByRole("radio", { name: "On this server" })).toBeChecked();
+  await expect(dialog).not.toContainText("bragnan embeddings");
+  const row = dialog.getByTestId("embedding-model-e2e-mini");
+  await expect(row).toContainText("Recommended");
+  await row.getByRole("button", { name: "Install" }).click();
+  // Nothing is downloaded before the confirmation, which says what, from where and under which licence.
+  const confirm = page.getByRole("dialog", { name: "Install Test mini model?" });
+  await expect(confirm).toContainText("127.0.0.1:18095");
+  await expect(confirm).toContainText("MIT");
+  await expect(confirm).toContainText("Memory search uses it as soon as it is installed");
+  await confirm.getByRole("button", { name: /^Download/ }).click();
+  await expect(confirm).toHaveCount(0);
+  // The worker downloads it while the page follows, then memory search uses it.
+  await expect(row.getByRole("status")).toBeVisible();
+  await expect(row.getByRole("button", { name: "Cancel" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-search-downloading.png" });
+  await expect(row.getByText("In use", { exact: true })).toBeVisible({ timeout: 60_000 });
+  // A model in use stays, and says why.
+  await expect(row.getByRole("button", { name: "Remove" })).toBeDisabled();
+  await row.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toContainText("Memory search uses this model.");
+  await page.screenshot({ path: "e2e/.results/memory-search-installed.png" });
+  // Words only stays one click away. The model is left in use: in test mode it gives the same
+  // vectors as before the story, so the stories after this one search as they did.
+  await dialog.getByRole("radio", { name: "Words only" }).check({ force: true });
+  await expect(dialog.getByRole("button", { name: "Use words only" })).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("history: reopen a past request from the composer and move it to another topic", async () => {
   await send("Plan a picnic for Sunday");
   await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });

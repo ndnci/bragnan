@@ -78,11 +78,12 @@ async fn serve() -> anyhow::Result<()> {
     };
     let chat_db = db.clone();
     let queue = Queue::new(db);
-    let embedders = bragnan_agent::memory::Embedders::new(
-        envelope.clone(),
-        cfg.mode,
-        cfg.storage_dir.join("models").join("embeddings"),
-    );
+    let embedders = bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone());
+    if let Err(e) = bragnan_agent::embedding_models::clean(queue.db(), embedders.store()).await {
+        tracing::warn!(error = %e.message, "unfinished model installations were not cleaned up");
+    }
+
+    let question_embedders = embedders.clone();
 
     let app_runtime = std::sync::Arc::new(
         bragnan_apps::runtime::Runtime::new()
@@ -106,15 +107,18 @@ async fn serve() -> anyhow::Result<()> {
     });
     let worker = Worker::new(
         queue.clone(),
-        WorkerConfig::new(
-            worker_id,
-            vec![
-                bragnan_agent::RUN_QUEUE.into(),
-                DEFAULT_QUEUE.into(),
-                MAINTENANCE_QUEUE.into(),
-                bragnan_agent::memory::MEMORY_QUEUE.into(),
-            ],
-        ),
+        WorkerConfig {
+            machine: bragnan_agent::embedding_models::machine_report(embedders.store()),
+            ..WorkerConfig::new(
+                worker_id,
+                vec![
+                    bragnan_agent::RUN_QUEUE.into(),
+                    DEFAULT_QUEUE.into(),
+                    MAINTENANCE_QUEUE.into(),
+                    bragnan_agent::memory::MEMORY_QUEUE.into(),
+                ],
+            )
+        },
     )
     .register(maintenance::Purge {
         usage_detail_days: cfg.usage_detail_days,
@@ -161,6 +165,9 @@ async fn serve() -> anyhow::Result<()> {
     .register(memory_jobs::Sweep {
         embedders: embedders.clone(),
     })
+    .register(bragnan_agent::embedding_models::Install {
+        embedders: embedders.clone(),
+    })
     // Reading what was imported (ADR-0056), one segment per job.
     .register(bragnan_agent::imports::digest::Digester {
         envelope: envelope.clone(),
@@ -197,6 +204,11 @@ async fn serve() -> anyhow::Result<()> {
     });
 
     let shutdown = CancellationToken::new();
+    let questions = tokio::spawn(bragnan_agent::query_vectors::serve(
+        chat_db.clone(),
+        question_embedders,
+        shutdown.clone(),
+    ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
     let chat_loop = tokio::spawn(bragnan_worker::chat_jobs::run(
         chat_db,
@@ -215,6 +227,7 @@ async fn serve() -> anyhow::Result<()> {
     shutdown.cancel();
     let _ = schedule.await;
     let _ = chat_loop.await;
+    let _ = questions.await;
     signal.abort();
     Ok(())
 }

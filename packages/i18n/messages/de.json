@@ -503,34 +503,130 @@
       "noSharedModel": "Teile zuerst ein Modell unter Geteilte Modelle."
     },
     "embeddings": {
-      "title": "Semantische Suche",
+      "title": "Gedächtnissuche",
       "adminOnly": "Nur ein Administrator kann ändern, wie die Gedächtnissuche funktioniert.",
-      "intro": "Embeddings lassen die Suche die Bedeutung verstehen, nicht nur Wörter. Ein lokales Modell hält deine Texte auf diesem Server.",
-      "state": "Verwendetes Modell:",
-      "unavailable": "Keines (nur Wörter)",
+      "intro": "Die Suche kann deine Erinnerungen und Dokumente nach ihrer Bedeutung finden, nicht nur nach den Wörtern, die du eingibst. Dafür wandelt ein Modell jeden Text in Zahlen um, die seine Bedeutung erfassen.",
+      "state": "Die Suche nutzt jetzt:",
+      "unavailable": "Nur Wörter",
       "local": "Auf diesem Server",
       "remote": "Extern",
-      "active": "Die Suche verwendet es.",
-      "switching": "Wird indexiert; die Suche wechselt danach zu diesem Modell.",
+      "switching": "Deine Texte werden im Hintergrund mit {model} neu indexiert. Danach wechselt die Suche zu diesem Modell.",
       "coverage": "Fortschritt der Indexierung",
       "covered": "{done} von {total} Texten indexiert",
       "modes": {
-        "local": "Lokales Modell",
+        "local": "Auf diesem Server",
         "provider": "Ein Anbieter",
         "off": "Nur Wörter"
       },
-      "localModel": "Installiertes Modell",
-      "noneInstalled": "Kein lokales Modell installiert. Ein Administrator installiert es auf dem Server mit `bragnan embeddings install`.",
-      "installHelp": "Modelle werden auf dem Server mit `bragnan embeddings install` installiert.",
       "provider": "Geteilter Anbieter",
       "model": "Embedding-Modell",
       "allowRemote": "Private Texte an diesen Anbieter senden erlauben",
       "allowRemoteHelp": "Nötig für Anbieter außerhalb deines Netzwerks. Deine Erinnerungen und Dokumente würden diesen Server verlassen.",
-      "save": "Speichern",
-      "modelInfo": "Das Modell, mit dem die Suche die Bedeutung deiner Texte versteht.",
+      "modelInfo": "Das Modell, mit dem die Suche versteht, was deine Texte bedeuten.",
       "unavailableInfo": "Ohne Modell findet die Suche nur genau die Wörter, die du eingibst.",
       "localInfo": "Deine Texte werden hier gelesen und an niemanden gesendet.",
-      "remoteInfo": "Deine Texte werden an diesen Anbieter gesendet, der daraus einen Index erstellt."
+      "remoteInfo": "Deine Texte werden an diesen Anbieter gesendet, der daraus einen Index erstellt.",
+      "indexing": "Deine Texte werden im Hintergrund mit diesem Modell indexiert. Danach findet die Suche sie nach ihrer Bedeutung.",
+      "localIntro": "Installiere ein Modell mit einem Klick: Der Worker lädt es herunter, prüft jede Datei und führt es hier aus. Deine Texte werden nirgendwohin gesendet.",
+      "engine": {
+        "worker": "Der Worker, der die Modelle herunterlädt und ausführt, läuft gerade nicht. Was du installierst, wartet auf ihn.",
+        "build": "Dieser Server-Build kann keine Modelle ausführen. Die veröffentlichten Bragnan-Images können es; wähle bis dahin einen Anbieter.",
+        "library": "Auf diesem Server fehlt die Engine, die die Modelle ausführt. Die veröffentlichten Bragnan-Images enthalten sie; wähle bis dahin einen Anbieter."
+      },
+      "machine": "Dieser Server: {cores} Kerne, {memory} Arbeitsspeicher, {disk} frei für Modelle.",
+      "multilingual": "Viele Sprachen",
+      "memoryNeed": "braucht {memory} Arbeitsspeicher",
+      "tiers": {
+        "recommended": "Empfohlen",
+        "small": "Leicht",
+        "precise": "Genau"
+      },
+      "tierInfo": {
+        "recommended": "Die beste Wahl für die meisten Server: gute Ergebnisse in vielen Sprachen bei mäßigem Speicherbedarf.",
+        "small": "Leicht und schnell, für kleine Server. Er versteht nur Englisch.",
+        "precise": "Findet bessere Treffer, braucht aber mehr Speicher und Zeit."
+      },
+      "byHand": "Von Hand hinzugefügt",
+      "byHandInfo": "Ein Betreiber hat dieses Modell auf den Server gelegt; es steht nicht in Bragnans Liste.",
+      "rating": {
+        "suited": "Geeignet",
+        "limited": "Eingeschränkt",
+        "not_recommended": "Nicht empfohlen"
+      },
+      "ratingInfo": {
+        "suited": "Dieser Server hat genug Leistung für dieses Modell.",
+        "limited": "Es läuft auf diesem Server, aber ohne Reserve. Die Gründe stehen darunter.",
+        "not_recommended": "Dieser Server ist zu klein für dieses Modell. Die Gründe stehen darunter."
+      },
+      "reasons": {
+        "memory_low": "Nicht genug Arbeitsspeicher für dieses Modell.",
+        "memory_tight": "Der Speicher ist knapp: andere Arbeit kann es bremsen.",
+        "cpu_few": "Wenige Prozessorkerne: das Indexieren wird langsam.",
+        "disk_low": "Nicht genug freier Speicherplatz."
+      },
+      "inUse": "In Verwendung",
+      "inUseInfo": "Die Gedächtnissuche nutzt dieses Modell.",
+      "installed": "Installiert",
+      "installedInfo": "Dieses Modell liegt auf dem Server und ist bereit.",
+      "use": "Verwenden",
+      "install": "Installieren",
+      "retry": "Erneut versuchen",
+      "cancel": "Abbrechen",
+      "remove": "Entfernen",
+      "removeBlocked": {
+        "in_use": "Die Gedächtnissuche nutzt dieses Modell. Wähle zuerst ein anderes Modell oder nur Wörter.",
+        "installing": "Warte, bis die Installation fertig ist, oder brich sie ab."
+      },
+      "downloadProgress": "Download von {name}",
+      "waiting": "Wartet darauf, dass der Worker den Download startet.",
+      "waitingWorker": "Wartet auf den Worker, der gerade nicht läuft.",
+      "receiving": "Download: {percent} % ({done} von {total})",
+      "failed": {
+        "no_answer": "Der Host des Modells hat nicht geantwortet. Versuche es später erneut.",
+        "source": "Der Host des Modells hat eine Datei verweigert. Versuche es später erneut.",
+        "interrupted": "Der Download wurde unterbrochen. Versuche es erneut: Was schon angekommen ist, bleibt erhalten.",
+        "checksum": "Eine Datei war nicht die erwartete und wurde deshalb gelöscht. Versuche es später erneut.",
+        "disk_full": "Auf diesem Server ist nicht genug freier Speicherplatz.",
+        "disk": "Die Dateien konnten nicht auf die Festplatte dieses Servers geschrieben werden.",
+        "busy": "Eine andere Installation dieses Modells lief bereits. Versuche es erneut.",
+        "stopped": "Der Worker hat während des Downloads angehalten. Versuche es erneut.",
+        "unknown": "Dieses Modell steht nicht mehr in der Liste.",
+        "other": "Die Installation ist fehlgeschlagen. Versuche es erneut."
+      },
+      "installTitle": "{name} installieren?",
+      "installWhat": "Der Worker lädt das Modell von {host} herunter und prüft jede Datei mit ihrer veröffentlichten Prüfsumme. Vor deiner Bestätigung wird nichts heruntergeladen.",
+      "facts": {
+        "size": "Download",
+        "memory": "Speicher während der Nutzung",
+        "languages": "Sprachen",
+        "license": "Lizenz",
+        "source": "Quelle"
+      },
+      "installThenUsed": "Die Gedächtnissuche nutzt es, sobald es installiert ist, und indexiert deine Texte im Hintergrund.",
+      "installThenChoose": "Sobald es installiert ist, wähle Verwenden, um die Gedächtnissuche darauf umzustellen.",
+      "notRecommendedWarning": "Dieser Server ist zu klein für dieses Modell: Es kann sehr langsam sein oder scheitern.",
+      "installConfirm": "{size} herunterladen",
+      "useTitle": "{name} verwenden?",
+      "useWhat": "Deine Texte werden im Hintergrund mit diesem Modell neu indexiert. Bis dahin funktioniert die Suche wie jetzt.",
+      "useConfirm": "Dieses Modell verwenden",
+      "removeTitle": "{name} entfernen?",
+      "removeWhat": "Seine Dateien werden von diesem Server gelöscht. Du kannst es später erneut installieren.",
+      "removeWhatByHand": "Seine Dateien werden von diesem Server gelöscht. Es steht nicht in Bragnans Liste und kann daher nicht von hier aus neu installiert werden.",
+      "providerIntro": "Ein auf diesem Server geteilter Anbieter wandelt deine Texte in Zahlen um. Ein Anbieter außerhalb deines Netzwerks erhält deine Texte.",
+      "noShared": "Noch ist kein Anbieter geteilt. Teile einen unter Verwaltung, bei Geteilte Modelle.",
+      "useProvider": "Diesen Anbieter verwenden",
+      "wordsIntro": "Die Suche findet nur die Wörter, die du eingibst. Es braucht kein Modell und nichts wird indexiert.",
+      "wordsChosen": "Die Suche nutzt bereits nur Wörter.",
+      "useWords": "Nur Wörter verwenden",
+      "problems": {
+        "not_installed": "Das gewählte Modell ist nicht auf diesem Server. Installiere es erneut oder wähle ein anderes.",
+        "engine": "Dieser Server kann keine Modelle ausführen.",
+        "worker": "Der Worker, der das Modell ausführt, läuft gerade nicht.",
+        "incomplete": "Wähle einen Anbieter und sein Embedding-Modell.",
+        "provider": "Der gewählte Anbieter kann nicht genutzt werden: Er ist nicht mehr geteilt oder falsch eingestellt.",
+        "remote_refused": "Der Anbieter ist außerhalb deines Netzwerks, und private Texte an ihn zu senden ist nicht erlaubt.",
+        "failed": "Das Modell konnte auf diesem Server nicht geladen werden."
+      }
     },
     "sectionsOf": {
       "account": "Bereiche von Mein Bragnan",
@@ -764,7 +860,14 @@
       "platform_no_services": "Diese Plattform kann diese Dienste nicht einschalten.",
       "not_on_platform": "Bragnan läuft hier nicht auf Coolify, Dokploy oder OpenShip.",
       "unknown_release": "Diese Version ist nicht unter den verfügbaren Updates.",
-      "no_channel": "Benachrichtigungen können dich noch nicht erreichen: Aktiviere zuerst diesen Browser oder einen anderen Kanal."
+      "no_channel": "Benachrichtigungen können dich noch nicht erreichen: Aktiviere zuerst diesen Browser oder einen anderen Kanal.",
+      "model_in_use": "Die Gedächtnissuche nutzt dieses Modell. Wähle zuerst ein anderes.",
+      "model_installing": "Dieses Modell wird gerade installiert. Warte das Ende ab oder brich zuerst ab.",
+      "not_installed": "Dieses Modell ist auf diesem Server nicht installiert.",
+      "not_offered": "Diese Version steht nicht in der signierten Versionsliste.",
+      "no_manager": "Dafür braucht es den Manager, den dieser Server nicht hat.",
+      "not_clamav": "Unter dieser Adresse hat kein ClamAV geantwortet.",
+      "rejected": "Der Mailserver hat diese Nachricht abgelehnt."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -2719,8 +2822,10 @@
       "vault_keys": {
         "title": "Tresorschlüssel",
         "ok": "Alle Geheimnisse verwenden Version {key_version} des Hauptschlüssels.",
-        "warning": "{outdated, plural, one {# Geheimnis verwendet} other {# Geheimnisse verwenden}} noch einen älteren Hauptschlüssel. Führen Sie „bragnan vault rotate“ aus, um sie neu zu verschlüsseln.",
-        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK."
+        "warning": "{outdated, plural, one {# Geheimnis nutzt} other {# Geheimnisse nutzen}} noch einen älteren Hauptschlüssel. Verschlüssle sie mit dem aktuellen Schlüssel neu; das läuft im Hintergrund.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "rotating": "{outdated, plural, one {# Geheimnis wird} other {# Geheimnisse werden}} im Hintergrund mit Version {key_version} des Hauptschlüssels neu verschlüsselt.",
+        "action": "Jetzt neu verschlüsseln"
       },
       "admins_sign_in": {
         "title": "Anmeldung der Administration",
@@ -4113,7 +4218,9 @@
         "custom_profiles": "Diese Bereitstellung hat eigene Dienste. Ändere COMPOSE_PROFILES auf der Plattform.",
         "not_supported": "Diese Plattform kann diese Dienste nicht einschalten.",
         "not_connected": "Verbinde Bragnan zuerst mit der Plattform, unter Verwaltung, Updates."
-      }
+      },
+      "runningInfo": "Er ist installiert und antwortet.",
+      "stoppedInfo": "Er ist installiert, läuft aber nicht. Unter Zustand steht, warum; eine erneute Installation startet ihn neu."
     },
     "backups": {
       "title": "Sicherungen",

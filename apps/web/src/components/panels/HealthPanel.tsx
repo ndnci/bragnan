@@ -12,7 +12,7 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useDiagnostics, useHealth, useMe, type HealthCheck } from "@/lib/api";
+import { useDiagnostics, useHealth, useMe, useRotateVaultKeys, type HealthCheck } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
@@ -66,6 +66,7 @@ function variant(c: HealthCheck): string {
   if (c.id === "code_sandbox" && c.status === "warning" && f.browser_missing) return "browser";
   if (c.id === "code_sandbox" && c.status === "warning")
     return f.isolation ? "container" : f.reachable ? "engine" : "unreachable";
+  if (c.id === "vault_keys" && c.status === "warning" && f.rotating) return "rotating";
   if (c.id === "voice" && c.status === "warning")
     return f.reachable === false ? "unreachable" : f.unfit ? "unfit" : "missing";
   return c.status;
@@ -79,6 +80,7 @@ export default function HealthPanel() {
   const health = useHealth();
   const admin = Boolean(useMe().data?.user.is_instance_admin);
   const diagnostics = useDiagnostics();
+  const rotate = useRotateVaultKeys();
   const openSettings = useUi((s) => s.openSettings);
   const notify = useNotify();
 
@@ -177,6 +179,21 @@ export default function HealthPanel() {
                 <p className="m-0 text-sm text-muted">
                   {t.rich(`checks.${c.id}.${variant(c)}`, { ...rich, ...values(c) })}
                 </p>
+                {admin &&
+                  c.id === "vault_keys" &&
+                  c.status === "warning" &&
+                  !(c.facts as { rotating?: boolean }).rotating && (
+                    <div>
+                      <Button
+                        size="compact-xs"
+                        variant="default"
+                        loading={rotate.isPending}
+                        onClick={() => rotate.mutate(undefined, { onError: notify.error })}
+                      >
+                        {t("checks.vault_keys.action")}
+                      </Button>
+                    </div>
+                  )}
                 {action && (
                   <div>
                     <Button size="compact-xs" variant="default" onClick={() => openSettings(action.section)}>
