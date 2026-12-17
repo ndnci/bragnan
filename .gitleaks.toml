@@ -1,0 +1,22 @@
+# Secret scan (gitleaks, .github/workflows/security.yml): its own rules, plus the made-up values the
+# tests use. Fingerprints (.gitleaksignore) name a commit, so they stop matching when a pull request
+# is squashed; a sample value that is plainly a sample is recognized here by what it is instead.
+# Write new test keys with one of these sequences, never with something random.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Sample keys: a plain sequence of digits or letters, which no service issues"
+regexTarget = "match"
+regexes = [
+  '''0123456789''',
+  '''abcdefghijklmnop''',
+]
+
+[[allowlists]]
+description = "The key exchange of the SSH client, in prose"
+condition = "AND"
+paths = ['''^docs/architecture/adr/0057-imports-over-ssh\.md$''']
+regexTarget = "line"
+regexes = ['''curve25519 key exchange''']
