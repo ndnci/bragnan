@@ -29,6 +29,13 @@ pub struct Texts {
     pub rejected_title: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
+    /// A tool call of the assistant waits for the person's approval.
+    pub approval_title: &'static str,
+    /// `{action}`: the tool's title.
+    pub approval_body: &'static str,
+    /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
+    pub script_title: &'static str,
+    pub script_body: &'static str,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
@@ -52,6 +59,10 @@ static EN: Texts = Texts {
     published_body: "Your app is in the registry index. Instances reading this registry can now add it.",
     rejected_title: "{app} {version} was not published",
     unpublished_title: "{app} {version} was removed from the registry",
+    approval_title: "Your approval is needed",
+    approval_body: "{action}: Bragnan waits for your answer.",
+    script_title: "{name}: a program waits for your approval",
+    script_body: "Read it in Automations, with the sites it may reach, then approve it or not.",
     mobile_title: "Bragnan",
     mobile_body: "You have a new notification.",
 };
@@ -74,6 +85,10 @@ static FR: Texts = Texts {
     published_body: "Votre app figure dans l'index du registre. Les instances qui lisent ce registre peuvent maintenant l'ajouter.",
     rejected_title: "{app} {version} n'a pas été publiée",
     unpublished_title: "{app} {version} a été retirée du registre",
+    approval_title: "Votre accord est nécessaire",
+    approval_body: "{action} : Bragnan attend votre réponse.",
+    script_title: "{name} : un programme attend votre accord",
+    script_body: "Lisez-le dans Automatisations, avec les sites qu'il peut joindre, puis approuvez-le ou non.",
     mobile_title: "Bragnan",
     mobile_body: "Vous avez une nouvelle notification.",
 };
@@ -96,6 +111,10 @@ static DE: Texts = Texts {
     published_body: "Ihre App steht im Index der Registry. Instanzen, die diese Registry lesen, können sie jetzt hinzufügen.",
     rejected_title: "{app} {version} wurde nicht veröffentlicht",
     unpublished_title: "{app} {version} wurde aus der Registry entfernt",
+    approval_title: "Deine Zustimmung ist nötig",
+    approval_body: "{action}: Bragnan wartet auf deine Antwort.",
+    script_title: "{name}: ein Programm wartet auf deine Zustimmung",
+    script_body: "Lies es unter Automationen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
     mobile_title: "Bragnan",
     mobile_body: "Du hast eine neue Benachrichtigung.",
 };
@@ -118,6 +137,10 @@ static ES: Texts = Texts {
     published_body: "Tu app está en el índice del registro. Las instancias que leen este registro ya pueden añadirla.",
     rejected_title: "{app} {version} no se ha publicado",
     unpublished_title: "{app} {version} se ha retirado del registro",
+    approval_title: "Se necesita tu aprobación",
+    approval_body: "{action}: Bragnan espera tu respuesta.",
+    script_title: "{name}: un programa espera tu aprobación",
+    script_body: "Léelo en Automatizaciones, con los sitios a los que puede acceder, y apruébalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Tienes una notificación nueva.",
 };
@@ -140,6 +163,10 @@ static IT: Texts = Texts {
     published_body: "La tua app è nell'indice del registro. Le istanze che leggono questo registro ora possono aggiungerla.",
     rejected_title: "{app} {version} non è stata pubblicata",
     unpublished_title: "{app} {version} è stata rimossa dal registro",
+    approval_title: "Serve la tua approvazione",
+    approval_body: "{action}: Bragnan attende la tua risposta.",
+    script_title: "{name}: un programma attende la tua approvazione",
+    script_body: "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Hai una nuova notifica.",
 };
