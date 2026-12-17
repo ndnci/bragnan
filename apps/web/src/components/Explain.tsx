@@ -1,0 +1,53 @@
+"use client";
+
+import { Badge, Tooltip, type BadgeProps } from "@mantine/core";
+import type { ReactNode } from "react";
+
+/**
+ * Wraps a control that may be disabled and says why on hover, focus or touch. A disabled control
+ * gets no pointer events of its own, so the wrapper takes them, and takes the focus while it is off.
+ * Every disabled control whose reason is not obvious uses this.
+ */
+export function DisabledReason({
+  reason,
+  children,
+  className,
+}: {
+  /** Why it is off; null or undefined when it is on. */
+  reason: ReactNode | null | undefined;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Tooltip
+      label={reason}
+      disabled={!reason}
+      multiline
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <span
+        className={className ?? "inline-flex"}
+        tabIndex={reason ? 0 : undefined}
+        data-disabled-reason={reason ? "" : undefined}
+      >
+        {children}
+      </span>
+    </Tooltip>
+  );
+}
+
+/** A badge that explains its word ("default", "shared"…) on hover, focus or touch. */
+export function InfoBadge({
+  info,
+  children,
+  ...badge
+}: BadgeProps & { info: ReactNode; children: ReactNode }) {
+  return (
+    <Tooltip label={info} multiline maw={280} events={{ hover: true, focus: true, touch: true }}>
+      <Badge {...badge} tabIndex={0} style={{ cursor: "help" }}>
+        {children}
+      </Badge>
+    </Tooltip>
+  );
+}

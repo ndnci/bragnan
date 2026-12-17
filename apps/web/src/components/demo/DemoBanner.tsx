@@ -3,10 +3,11 @@
 // What the static demo adds to the page (ADR-0047): it says the data is fictional, switches between
 // the two demo accounts and suggests the requests it can answer.
 
-import { Anchor, Badge, Button, Group, Menu, Paper, Text } from "@mantine/core";
+import { Anchor, Badge, Button, CloseButton, Group, Menu, Paper, Text } from "@mantine/core";
 import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
 import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { useUi } from "@/lib/store";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -15,37 +16,34 @@ const docs = process.env.NEXT_PUBLIC_BRAGNAN_DOCS_URL ?? base.replace(/[^/]*$/, 
 
 export function DemoBanner({ data, account }: { data: DemoData; account: AccountName }) {
   const t = useTranslations("demo");
+  const [hidden, setHidden] = useState(false);
   const draftRequest = useUi((s) => s.draftRequest);
   const requests = suggestions(data);
   const accounts: AccountName[] = ["lived", "fresh"];
   const name = (a: AccountName) => (a === "lived" ? t("accountLived") : t("accountFresh"));
 
+  // A small note in the corner, never over the composer (globals.css places it).
+  if (hidden) return null;
   return (
     <Paper
       role="region"
       aria-label={t("badge")}
       shadow="md"
-      radius="xl"
+      radius="lg"
       withBorder
-      px="sm"
-      py={6}
-      style={{
-        position: "fixed",
-        left: "50%",
-        transform: "translateX(-50%)",
-        bottom: "calc(env(safe-area-inset-bottom) + 6.5rem)",
-        zIndex: 250,
-        width: "max-content",
-        maxWidth: "calc(100vw - 1.5rem)",
-      }}
+      p="sm"
+      className="demo-note"
     >
-      <Group gap="xs" wrap="nowrap">
+      <Group gap="xs" wrap="nowrap" align="flex-start">
         <Badge variant="light" color="grape" style={{ flex: "none" }}>
           {t("badge")}
         </Badge>
-        <Text size="xs" c="dimmed" visibleFrom="sm" style={{ minWidth: 0 }}>
+        <Text size="xs" c="dimmed" style={{ flex: 1, minWidth: 0 }}>
           {t("notice")}
         </Text>
+        <CloseButton size="xs" aria-label={t("hide")} onClick={() => setHidden(true)} />
+      </Group>
+      <Group gap="xs" mt="xs">
         <Menu position="top" withinPortal>
           <Menu.Target>
             <Button
@@ -87,12 +85,7 @@ export function DemoBanner({ data, account }: { data: DemoData; account: Account
             </Menu.Dropdown>
           </Menu>
         )}
-        <Anchor
-          size="xs"
-          href={`${docs}operations/install`}
-          visibleFrom="xs"
-          style={{ flex: "none", whiteSpace: "nowrap" }}
-        >
+        <Anchor size="xs" href={`${docs}operations/install`} style={{ flex: "none", whiteSpace: "nowrap" }}>
           {t("install")}
         </Anchor>
       </Group>

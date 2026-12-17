@@ -89,7 +89,9 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       <Tabs.List
         aria-label={t(`sectionsOf.${panel}`)}
         className={
-          narrow ? "flex-nowrap overflow-x-auto pb-1" : "shrink-0 self-start border-r border-line pr-4"
+          narrow
+            ? "flex-nowrap overflow-x-auto pb-1"
+            : "sticky top-0 shrink-0 self-start border-r border-line pr-4"
         }
       >
         {tabs.map(({ id, icon: Icon }) => (

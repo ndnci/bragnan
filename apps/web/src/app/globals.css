@@ -93,6 +93,44 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/*
+ * Text fields draw nothing around themselves when focused: the caret and a slightly different
+ * surface show where you type. Everything else keeps the outline, for people who use the keyboard.
+ */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea):focus-visible {
+  outline: none;
+}
+[data-variant="default"] > .mantine-Input-input:focus {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+[data-variant="default"][data-error] > .mantine-Input-input:focus {
+  border-color: var(--mantine-color-error);
+}
+
+/* Scrollbars: a thin rounded thumb on no track, in our colours. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 35%, transparent) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -102,7 +140,45 @@ body {
   }
 }
 
-/* Toasts sit under the header so they never cover the composer. */
-.mantine-Notifications-root[data-position="top-right"] {
-  top: 88px;
+/*
+ * Toasts come up from the bottom right, above every modal (providers.tsx). On narrow screens the composer takes the
+ * whole width, so they stay above it (Composer.tsx publishes its height).
+ */
+@media (max-width: 1100px) {
+  .mantine-Notifications-root[data-position="bottom-right"] {
+    bottom: calc(var(--composer-height, 0px) + 16px);
+  }
+}
+
+/*
+ * A panel keeps one size whatever its tab shows: the header stays, the content scrolls, and the
+ * room for the scrollbar is always there. Nothing moves when the content gets longer.
+ */
+.panel-modal .mantine-Modal-content {
+  display: flex;
+  flex-direction: column;
+  height: min(780px, calc(100dvh - 6dvh));
+  max-height: none;
+  overflow: hidden;
+}
+.panel-modal .mantine-Modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* The demo's note (components/demo/DemoBanner.tsx): bottom left, above the composer when narrow. */
+.demo-note {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+}
+@media (max-width: 1320px) {
+  .demo-note {
+    bottom: calc(var(--composer-height, 0px) + 16px);
+  }
 }

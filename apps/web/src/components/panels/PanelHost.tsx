@@ -56,6 +56,7 @@ export function PanelHost() {
       opened={open}
       onClose={close}
       size={980}
+      className="panel-modal"
       centered
       closeButtonProps={{ "aria-label": t("common.close") }}
       title={
@@ -66,11 +67,13 @@ export function PanelHost() {
                 <Icon size={20} stroke={1.55} aria-hidden="true" />
               </span>
             )}
-            <span>
-              <span className="block text-[19px] font-semibold tracking-[-0.4px]">
+            <span className="flex flex-col gap-1.5">
+              <span className="block text-[19px] font-semibold leading-tight tracking-[-0.4px]">
                 {t(`menu.items.${panel}.label`)}
               </span>
-              <span className="block text-xs text-muted">{t(`menu.items.${panel}.description`)}</span>
+              <span className="block text-xs leading-snug text-muted">
+                {t(`menu.items.${panel}.description`)}
+              </span>
             </span>
           </div>
         )
