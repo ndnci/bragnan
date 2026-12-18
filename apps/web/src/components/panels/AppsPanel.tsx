@@ -244,7 +244,8 @@ function Review({
   if (!page) return null;
   const update_ = pending.kind === "update";
   const permissions = update_ ? page.new_permissions : page.permissions;
-  const version = update_ ? (page.item.update ?? page.item.version) : page.item.version;
+  // The version this action brings: an update, or what Install takes (the instance's copy first).
+  const version = update_ ? (page.item.update ?? page.item.version) : (page.installs ?? page.item.version);
   return (
     <PermissionReview
       opened

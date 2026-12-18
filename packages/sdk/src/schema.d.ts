@@ -6326,6 +6326,11 @@ export interface components {
             author_url?: string | null;
             cover_url?: string | null;
             homepage?: string | null;
+            /**
+             * @description The version Install would bring: the instance's copy when it has one, else the catalog's
+             *     newest compatible version. None once installed.
+             */
+            installs?: string | null;
             item: components["schemas"]["AppStoreItem"];
             license?: string | null;
             /** @description What an update would add, to accept again. */
