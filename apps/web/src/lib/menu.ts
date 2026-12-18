@@ -60,6 +60,14 @@ export function orbitalPosition(angle: number, radius: number): { x: number; y: 
   return { x: -Math.sin(a) * radius, y: Math.cos(a) * radius };
 }
 
+/**
+ * Whether `count` items of `item` pixels fit on a circle of `radius` without covering each other:
+ * neighbours are a chord apart. When they do not, the menu is shown as a list.
+ */
+export function ringFits(radius: number, count: number, item: number): boolean {
+  return count < 2 || 2 * radius * Math.sin(Math.PI / count) >= item;
+}
+
 interface Box {
   left: number;
   top: number;
