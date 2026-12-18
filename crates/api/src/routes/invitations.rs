@@ -271,6 +271,7 @@ pub struct MemberDto {
     pub role: String,
     #[schema(value_type = String, format = DateTime)]
     pub joined_at: String,
+    pub avatar: crate::routes::me::AvatarDto,
 }
 
 #[utoipa::path(get, operation_id = "listWorkspaceMembers", path = "/api/v1/workspaces/{id}/members", tag = "workspaces",
@@ -282,10 +283,13 @@ pub async fn members(
 ) -> ApiResult<Json<Vec<MemberDto>>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let rows = invitations::members(&mut tx, ctx.scope(), id).await?;
+    let ids: Vec<Uuid> = rows.iter().map(|m| m.user_id).collect();
+    let mut avatars = bragnan_identity::avatar::of_users(&mut tx, &ids).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok(Json(
         rows.into_iter()
             .map(|m| MemberDto {
+                avatar: avatars.remove(&m.user_id).unwrap_or_default().into(),
                 user_id: m.user_id,
                 display_name: m.display_name,
                 email: m.email,

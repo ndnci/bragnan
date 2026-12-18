@@ -259,6 +259,7 @@ pub async fn create(
 pub struct ShareDto {
     pub user_id: Uuid,
     pub display_name: String,
+    pub avatar: crate::routes::me::AvatarDto,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
@@ -323,12 +324,15 @@ pub async fn get(
         Vec::new()
     };
     let history = items::history(&mut tx, id).await?;
+    let ids: Vec<Uuid> = shares.iter().map(|s| s.user_id).collect();
+    let mut avatars = bragnan_identity::avatar::of_users(&mut tx, &ids).await?;
     commit(tx).await?;
     Ok(Json(DetailDto {
         item: item.into(),
         shares: shares
             .into_iter()
             .map(|s| ShareDto {
+                avatar: avatars.remove(&s.user_id).unwrap_or_default().into(),
                 user_id: s.user_id,
                 display_name: s.display_name,
                 created_at: s.created_at,

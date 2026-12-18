@@ -223,6 +223,13 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/me/two-factor/disable", post(routes::two_factor::disable))
         .route("/workspaces", post(routes::workspaces::create))
+        .route("/me/avatar", put(routes::avatars::set_avatar))
+        .route("/users/{id}/picture", get(routes::avatars::user_picture))
+        .route(
+            "/workspaces/{id}",
+            axum::routing::patch(routes::avatars::update_workspace),
+        )
+        .route("/workspaces/{id}/icon", put(routes::avatars::set_workspace_icon))
         .route("/workspaces/{id}/members", get(routes::invitations::members))
         .route(
             "/workspaces/{id}/members/{user_id}",
@@ -646,6 +653,23 @@ pub fn router(state: AppState) -> Router {
             Duration::from_secs(3600),
         ));
     let api = api.merge(uploads);
+
+    // Avatars and workspace pictures: read whole (they are small), then re-encoded.
+    let pictures = Router::new()
+        .route("/me/picture", put(routes::avatars::set_my_picture))
+        .route(
+            "/workspaces/{id}/picture",
+            get(routes::avatars::workspace_picture).put(routes::avatars::set_workspace_picture),
+        )
+        .layer(axum::extract::DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(
+            bragnan_files::picture::MAX_UPLOAD_BYTES,
+        ))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(120),
+        ));
+    let api = api.merge(pictures);
 
     // Imports from other agents (ADR-0055): archives are streamed like file uploads, and a run
     // copies many files, so both may take long.

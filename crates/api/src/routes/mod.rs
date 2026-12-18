@@ -5,6 +5,7 @@ pub mod app_drafts;
 pub mod apps;
 pub mod auth;
 pub mod automations;
+pub mod avatars;
 pub mod billing;
 pub mod browser;
 pub mod chats;
