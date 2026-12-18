@@ -20,6 +20,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   fileContentUrl,
   useDeleteFileForever,
@@ -130,8 +131,12 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   color="red"
                   aria-label={t("deleteForeverNamed", { name: f.name })}
                   loading={forever.isPending}
-                  onClick={() => {
-                    if (window.confirm(t("deleteForeverConfirm", { name: f.name }))) {
+                  onClick={async () => {
+                    const asked = {
+                      message: t("deleteForeverConfirm", { name: f.name }),
+                      confirmLabel: t("deleteForever"),
+                    };
+                    if (await confirmAction(asked)) {
                       forever.mutate(f.id, { onError: notify.error });
                     }
                   }}

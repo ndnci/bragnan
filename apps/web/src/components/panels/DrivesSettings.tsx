@@ -18,6 +18,7 @@ import {
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   goToSignIn,
   useAddS3Drive,
@@ -271,8 +272,14 @@ function DriveRow({ drive: d, admin, googleFull }: { drive: Drive; admin: boolea
               <Menu.Item
                 color="red"
                 leftSection={<IconTrash size={14} aria-hidden="true" />}
-                onClick={() => {
-                  if (!window.confirm(t("removeConfirm", { name: d.label }))) return;
+                onClick={async () => {
+                  if (
+                    !(await confirmAction({
+                      message: t("removeConfirm", { name: d.label }),
+                      confirmLabel: t("remove"),
+                    }))
+                  )
+                    return;
                   remove.mutate(d.id, {
                     onSuccess: (r) =>
                       signedIn && !r.revoked

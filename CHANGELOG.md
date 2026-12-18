@@ -98,6 +98,8 @@ its Conventional Commits.
   opened in the same tab.
 - How you know someone is a list in your language, and you can still type your own words.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
+- Every question before an action (delete, remove, disconnect, stop, empty the trash) is asked in
+  Bragnan's own window, translated, with a button that names the action: never in the browser's.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.

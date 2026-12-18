@@ -3,6 +3,7 @@
 import { Button, Radio, Select, Slider, Switch, TextInput } from "@mantine/core";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import { DisabledReason } from "@/components/Explain";
 import {
   useBenchmarkVoiceModel,
@@ -450,8 +451,12 @@ function ModelRow({
               variant="subtle"
               color="red"
               loading={remove.isPending}
-              onClick={() => {
-                if (!window.confirm(t("removeConfirm", { name: model.name }))) return;
+              onClick={async () => {
+                const asked = {
+                  message: t("removeConfirm", { name: model.name }),
+                  confirmLabel: t("remove"),
+                };
+                if (!(await confirmAction(asked))) return;
                 remove.mutate(model.id, { onError: notify.error });
               }}
             >
@@ -465,14 +470,18 @@ function ModelRow({
               size="compact-sm"
               variant="light"
               loading={install.isPending}
-              onClick={() => {
-                const warn = rating === "not_recommended" ? `\n\n${t("notRecommendedWarning")}` : "";
-                if (
-                  !window.confirm(
-                    t("installConfirm", { name: model.name, size, host, license: model.license }) + warn,
-                  )
-                )
-                  return;
+              onClick={async () => {
+                const asked = t("installConfirm", { name: model.name, size, host, license: model.license });
+                const message =
+                  rating === "not_recommended" ? (
+                    <>
+                      <p className="m-0">{asked}</p>
+                      <p className="m-0 mt-2">{t("notRecommendedWarning")}</p>
+                    </>
+                  ) : (
+                    asked
+                  );
+                if (!(await confirmAction({ message, confirmLabel: t("install"), danger: false }))) return;
                 install.mutate(model.id, { onError: notify.error });
               }}
             >

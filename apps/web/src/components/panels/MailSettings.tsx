@@ -5,6 +5,7 @@ import { IconBrandGoogle, IconMail } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   goToSignIn,
   useCreateMailAccount,
@@ -166,8 +167,13 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
           variant="subtle"
           color="red"
           loading={remove.isPending}
-          onClick={() => {
-            if (window.confirm(t("deleteConfirm", { address: a.address }))) {
+          onClick={async () => {
+            if (
+              await confirmAction({
+                message: t("deleteConfirm", { address: a.address }),
+                confirmLabel: t("delete"),
+              })
+            ) {
               remove.mutate(a.id, { onError: notify.error });
             }
           }}

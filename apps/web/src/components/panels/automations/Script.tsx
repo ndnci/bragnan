@@ -4,6 +4,7 @@ import { ActionIcon, Button, NumberInput, SegmentedControl, Switch, Tooltip } fr
 import { IconArrowLeft, IconCode, IconPlayerPlay, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useAutomationScripts,
   useAutomations,
@@ -310,8 +311,13 @@ export function ScriptAutomation({
                 color="gray"
                 aria-label={t("deleteNamed", { name: a.name })}
                 loading={remove.isPending}
-                onClick={() => {
-                  if (window.confirm(t("deleteConfirm", { name: a.name }))) {
+                onClick={async () => {
+                  if (
+                    await confirmAction({
+                      message: t("deleteConfirm", { name: a.name }),
+                      confirmLabel: t("delete"),
+                    })
+                  ) {
                     remove.mutate(a.id, { onSuccess: onClose, onError: notify.error });
                   }
                 }}

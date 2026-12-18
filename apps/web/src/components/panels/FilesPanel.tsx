@@ -26,6 +26,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   fileKeys,
   uploadFile,
@@ -529,8 +530,8 @@ function EmptyTrash({ empty: nothing, workspace }: { empty: boolean; workspace?:
         leftSection={<IconTrash size={14} aria-hidden="true" />}
         disabled={nothing}
         loading={empty.isPending}
-        onClick={() => {
-          if (window.confirm(t("emptyTrashConfirm"))) {
+        onClick={async () => {
+          if (await confirmAction({ message: t("emptyTrashConfirm"), confirmLabel: t("emptyTrashAction") })) {
             empty.mutate(workspace, {
               onError: notify.error,
               onSuccess: () => notify.saved(t("trashEmptied")),

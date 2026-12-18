@@ -12,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   goToSignIn,
   useCalendarAccounts,
@@ -261,8 +262,13 @@ function AccountRow({
               variant="subtle"
               color="red"
               loading={remove.isPending}
-              onClick={() => {
-                if (window.confirm(t("deleteConfirm", { name: a.label })))
+              onClick={async () => {
+                if (
+                  await confirmAction({
+                    message: t("deleteConfirm", { name: a.label }),
+                    confirmLabel: t("delete"),
+                  })
+                )
                   remove.mutate(a.id, { onError: notify.error });
               }}
             >

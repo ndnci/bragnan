@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useChats,
   useCreateChatCode,
@@ -89,8 +90,14 @@ function ChannelRow({ channel, chats, link }: { channel: Channel; chats: Chats; 
             color="red"
             leftSection={<IconTrash size={14} aria-hidden="true" />}
             loading={remove.isPending}
-            onClick={() => {
-              if (!window.confirm(t("removeConfirm", { channel: name }))) return;
+            onClick={async () => {
+              if (
+                !(await confirmAction({
+                  message: t("removeConfirm", { channel: name }),
+                  confirmLabel: t("remove"),
+                }))
+              )
+                return;
               remove.mutate(link.id, { onSuccess: () => notify.saved(t("removed")), onError: notify.error });
             }}
           >

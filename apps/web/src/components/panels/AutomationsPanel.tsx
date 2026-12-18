@@ -4,6 +4,7 @@ import { ActionIcon, Button, Switch, Tooltip } from "@mantine/core";
 import { IconMessagePlus, IconPlayerPlay, IconSparkles, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { confirmAction } from "@/components/Confirm";
 import {
   useAutomations,
   useDeleteAutomation,
@@ -197,8 +198,13 @@ function Row({ automation: a, onOpen }: { automation: Automation; onOpen: () => 
             color="gray"
             aria-label={t("deleteNamed", { name: a.name })}
             loading={remove.isPending}
-            onClick={() => {
-              if (window.confirm(t("deleteConfirm", { name: a.name }))) {
+            onClick={async () => {
+              if (
+                await confirmAction({
+                  message: t("deleteConfirm", { name: a.name }),
+                  confirmLabel: t("delete"),
+                })
+              ) {
                 remove.mutate(a.id, { onError: notify.error });
               }
             }}
