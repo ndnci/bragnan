@@ -2,6 +2,7 @@
 
 pub mod app_jobs;
 pub mod automation_jobs;
+pub mod calendar_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
 pub mod mail_jobs;
@@ -119,6 +120,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(1);
         if let Err(e) = queue.enqueue(mail).await {
             tracing::warn!(error = %e, "could not schedule email commands");
+        }
+        // Calendar sync, every two minutes (only the accounts whose time has come).
+        let calendars = NewJob::new(DEFAULT_QUEUE, calendar_jobs::SYNC_KIND, serde_json::json!({}))
+            .idempotency_key(format!("calendar.sync:{}", now.unix_timestamp() / 120))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(calendars).await {
+            tracing::warn!(error = %e, "could not schedule calendar sync");
         }
         // Malware scans of new files, every minute (a no-op without a scanner).
         let scan = NewJob::new(DEFAULT_QUEUE, file_jobs::SCAN_KIND, serde_json::json!({}))

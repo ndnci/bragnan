@@ -75,6 +75,7 @@ async fn serve() -> anyhow::Result<()> {
     );
     let stores = bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone());
     let oauth = bragnan_oauth::Clients::from_config(&cfg);
+    let calendar_settings = bragnan_calendar::Settings::from_config(&cfg);
     let mail_settings = bragnan_mail::Settings {
         private_hosts: cfg.mail_private_hosts.clone(),
         oauth: oauth.clone(),
@@ -139,6 +140,10 @@ async fn serve() -> anyhow::Result<()> {
         envelope: envelope.clone(),
         settings: mail_settings.clone(),
     })
+    .register(bragnan_worker::calendar_jobs::Sync {
+        envelope: envelope.clone(),
+        settings: calendar_settings.clone(),
+    })
     .register(bragnan_worker::file_jobs::Scan {
         stores: stores.clone(),
         clamd: cfg.files.clamav_addr.clone(),
@@ -175,6 +180,7 @@ async fn serve() -> anyhow::Result<()> {
         tools: bragnan_agent::tools::Registry::builtin()
             .with_files(stores.clone())
             .with_mail(mail_settings.clone())
+            .with_calendar(calendar_settings.clone())
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                 &cfg,
