@@ -190,6 +190,7 @@ Kokoro
 lahf
 lastpass
 lavfi
+ldflags
 lettre
 libapp
 libexec
@@ -361,6 +362,7 @@ TQOJQ
 TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
+trimpath
 tzdb
 Ulimits
 Unconfigured
