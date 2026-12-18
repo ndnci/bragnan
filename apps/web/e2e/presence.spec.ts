@@ -3041,6 +3041,7 @@ test("settings: sections, theme and language", async () => {
     "Memory search",
     "File storage",
     "Outgoing email",
+    "Server",
     "Updates",
   ]);
   await page.mouse.move(0, 0);
