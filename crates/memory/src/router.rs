@@ -8,8 +8,11 @@
 //! 5. hybrid similarity against existing contexts (full-text + vectors), with thresholds calibrated
 //!    per embedding model (`bragnan eval calibrate`); a clear winner is attached, close candidates
 //!    are ambiguous (the agent asks when it matters), and no reliable link opens a new context.
+//! 6. only when the scores leave it open (close candidates, or a link too weak to trust and too
+//!    strong to ignore), an [`Arbiter`] (the run's light model) may pick one of the candidates or a
+//!    new topic. Its answer is checked against the candidates; no answer keeps rule 5's choice.
 //!
-//! No language model is called here: routing is deterministic and costs no tokens.
+//! Rules 1-5 are deterministic and cost no tokens.
 
 use bragnan_core::error::Error;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
@@ -17,6 +20,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use time::OffsetDateTime;
 use uuid::Uuid;
+
+use bragnan_providers::BoxFuture;
 
 use crate::contexts;
 use crate::embed::{EmbedKind, Embedder, cosine, from_sql, to_sql};
@@ -103,6 +108,95 @@ pub enum Decision {
     Ambiguous,
     Recent,
     New,
+    /// The scores left it open and the arbiter chose.
+    Arbitrated,
+}
+
+/// A topic the arbiter may choose.
+#[derive(Debug, Clone, Serialize)]
+pub struct Contender {
+    pub id: Uuid,
+    pub title: String,
+    pub summary: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Verdict {
+    Topic(Uuid),
+    New,
+}
+
+/// Settles what the scores leave open: a light model, given the message and a few candidate
+/// topics. `None` when it cannot tell (no model, no answer in time, an answer outside the list).
+pub trait Arbiter: Send + Sync {
+    fn arbitrate<'a>(
+        &'a self,
+        message: &'a str,
+        contenders: &'a [Contender],
+    ) -> BoxFuture<'a, Option<Verdict>>;
+}
+
+/// Topics the arbiter is shown at most.
+pub const CONTENDERS: usize = 3;
+
+/// Whether the scores leave the choice open: close candidates, or a best candidate in the grey
+/// zone between "unrelated" and "a reliable match". Pure, for tests and the evaluation.
+pub fn unsure(scored: &[Candidate], th: Thresholds, decision: Decision) -> bool {
+    match (decision, scored.first()) {
+        (Decision::Ambiguous, _) => true,
+        (Decision::New | Decision::Recent, Some(best)) => {
+            best.score >= th.new_below && best.score < th.attach
+        }
+        _ => false,
+    }
+}
+
+/// What the arbiter's verdict makes of the decision; an answer outside `contenders` is ignored.
+pub fn apply_verdict(
+    verdict: Option<Verdict>,
+    contenders: &[Contender],
+    scored: &[Candidate],
+) -> Option<(Option<Uuid>, Decision, f32)> {
+    let best = scored.first().map_or(0.0, |c| c.score);
+    match verdict? {
+        Verdict::New => Some((None, Decision::Arbitrated, best)),
+        Verdict::Topic(id) if contenders.iter().any(|c| c.id == id) => {
+            let score = scored.iter().find(|c| c.id == id).map_or(best, |c| c.score);
+            Some((Some(id), Decision::Arbitrated, score))
+        }
+        Verdict::Topic(_) => None,
+    }
+}
+
+/// The best candidates, and the conversation's recent topic when it is not among them.
+async fn contenders(
+    tx: &mut Tx,
+    scored: &[Candidate],
+    recent: Option<Uuid>,
+) -> Result<Vec<Contender>, Error> {
+    let mut ids: Vec<Uuid> = scored.iter().take(CONTENDERS).map(|c| c.id).collect();
+    if let Some(r) = recent
+        && !ids.contains(&r)
+    {
+        ids.push(r);
+    }
+    let rows: Vec<(Uuid, String, Option<String>)> = sqlx::query_as(
+        "SELECT id, title, summary FROM contexts
+         WHERE id = ANY($1) AND user_id = app_user() AND merged_into IS NULL AND archived_at IS NULL",
+    )
+    .bind(&ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(ids
+        .iter()
+        .filter_map(|id| rows.iter().find(|r| r.0 == *id))
+        .map(|(id, title, summary)| Contender {
+            id: *id,
+            title: title.clone(),
+            summary: summary.clone(),
+        })
+        .collect())
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -316,6 +410,7 @@ pub async fn route(
     tx: &mut Tx,
     scope: Scope,
     embedder: Option<&dyn Embedder>,
+    arbiter: Option<&dyn Arbiter>,
     input: &RouteInput,
 ) -> Result<Routed, Error> {
     let workspace_id: Uuid = sqlx::query_scalar("SELECT workspace_id FROM conversations WHERE id = $1")
@@ -362,7 +457,15 @@ pub async fn route(
             None => {
                 let (scored, method) = score(tx, embedder, &input.text, config).await?;
                 let th = thresholds(tx, judged_by(method, embedder)).await?;
-                let (c, d, conf, ask) = decide(&scored, th, prev, input.consequential);
+                let (mut c, mut d, mut conf, mut ask) = decide(&scored, th, prev, input.consequential);
+                if let Some(arbiter) = arbiter.filter(|_| unsure(&scored, th, d)) {
+                    let recent = prev.filter(|(_, gap)| *gap < 30 * 60).map(|(p, _)| p);
+                    let shown = contenders(tx, &scored, recent).await?;
+                    let verdict = arbiter.arbitrate(&input.text, &shown).await;
+                    if let Some((chosen, decision, score)) = apply_verdict(verdict, &shown, &scored) {
+                        (c, d, conf, ask) = (chosen, decision, score, false);
+                    }
+                }
                 (c, d, conf, ask, scored.into_iter().take(3).collect())
             }
         },
@@ -578,5 +681,55 @@ mod tests {
         // Short titles need a tag; words inside other words do not count.
         assert!(ids("taxis are expensive").is_empty());
         assert_eq!(ids("#tax deadline"), vec![2]);
+    }
+
+    #[test]
+    fn the_arbiter_is_asked_only_when_the_scores_leave_it_open() {
+        // Close candidates above `attach`.
+        let close = [c(1, 0.9), c(2, 0.88)];
+        let (_, d, _, _) = decide(&close, TH, None, false);
+        assert!(unsure(&close, TH, d));
+        // A clear winner, and nothing related at all, are not questions.
+        let clear = [c(1, 0.95), c(2, 0.5)];
+        let (_, d, _, _) = decide(&clear, TH, None, false);
+        assert!(!unsure(&clear, TH, d));
+        let unrelated = [c(1, 0.3)];
+        let (_, d, _, _) = decide(&unrelated, TH, None, false);
+        assert!(!unsure(&unrelated, TH, d));
+        // Too weak to trust, too strong to ignore.
+        let grey = [c(1, 0.7)];
+        let (_, d, _, _) = decide(&grey, TH, None, false);
+        assert_eq!(d, Decision::New);
+        assert!(unsure(&grey, TH, d));
+        // Explicit choices and mentions never get here.
+        assert!(!unsure(&grey, TH, Decision::Mention));
+    }
+
+    #[test]
+    fn the_verdict_is_kept_only_within_the_contenders() {
+        let scored = [c(1, 0.9), c(2, 0.88)];
+        let shown: Vec<Contender> = scored
+            .iter()
+            .map(|x| Contender {
+                id: x.id,
+                title: x.title.clone(),
+                summary: None,
+            })
+            .collect();
+        let two = Uuid::from_u128(2);
+        assert_eq!(
+            apply_verdict(Some(Verdict::Topic(two)), &shown, &scored),
+            Some((Some(two), Decision::Arbitrated, 0.88))
+        );
+        assert_eq!(
+            apply_verdict(Some(Verdict::New), &shown, &scored),
+            Some((None, Decision::Arbitrated, 0.9))
+        );
+        // A topic it was not shown, or no answer: the router's own choice stays.
+        assert_eq!(
+            apply_verdict(Some(Verdict::Topic(Uuid::from_u128(9))), &shown, &scored),
+            None
+        );
+        assert_eq!(apply_verdict(None, &shown, &scored), None);
     }
 }

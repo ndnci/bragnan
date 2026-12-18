@@ -566,6 +566,7 @@ async fn route_conversation(
             &mut tx,
             scope,
             embedder,
+            None,
             &RouteInput {
                 message_id: message,
                 conversation_id: conversation,
