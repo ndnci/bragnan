@@ -307,7 +307,7 @@ pub async fn doctor(cfg: Config, db: Db) -> anyhow::Result<bool> {
         };
         println!("{} {:<16} {:?}{facts}", mark(c.status), c.id, c.status);
     }
-    println!("(✓ ok, · off, ? cannot tell, ! warning, ✗ critical; details in Settings → Health)");
+    println!("(✓ ok, · off, ? cannot tell, ! warning, ✗ critical; details in Health)");
     Ok(!checks.iter().any(|c| c.status == Status::Critical))
 }
 

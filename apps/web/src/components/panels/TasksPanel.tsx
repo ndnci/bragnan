@@ -146,6 +146,7 @@ function QuickAdd({ listId }: { listId: string | null }) {
   const [title, setTitle] = useState("");
   return (
     <form
+      data-guide="tasks.add"
       className="flex items-end gap-2"
       onSubmit={(e) => {
         e.preventDefault();

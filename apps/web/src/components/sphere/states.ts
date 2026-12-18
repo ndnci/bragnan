@@ -5,31 +5,67 @@ export interface SphereTarget {
   energy: number;
   pulse: number;
   dim: number;
+  /** How much of the state's colour the sphere takes (0: its own violet). */
   stateMix: number;
-  state: "accent" | "teal" | "amber" | "red" | "green";
+  state: StateColor;
   spin: number;
 }
 
+export type StateColor = "violet" | "cyan" | "blue" | "green" | "pink" | "amber" | "orange" | "red" | "grey";
+
+/**
+ * One colour per kind of moment, so a glance is enough: violet at rest, cyan while it listens,
+ * blue while it thinks, green while it acts (and when it is done), pink while it speaks, amber
+ * when it waits for you, orange when you hold the browser, red when something failed.
+ */
 export const sphereTargets: Record<PresenceState, SphereTarget> = {
-  idle: { energy: 0.15, pulse: 0, dim: 0, stateMix: 0, state: "accent", spin: 0.12 },
-  listening: { energy: 0.5, pulse: 1, dim: 0, stateMix: 0.5, state: "teal", spin: 0.18 },
-  transcribing: { energy: 0.45, pulse: 0.5, dim: 0, stateMix: 0.4, state: "teal", spin: 0.2 },
-  thinking: { energy: 0.8, pulse: 0, dim: 0, stateMix: 0.15, state: "accent", spin: 0.45 },
-  working: { energy: 0.65, pulse: 0.2, dim: 0, stateMix: 0.25, state: "teal", spin: 0.32 },
-  speaking: { energy: 0.55, pulse: 0.8, dim: 0, stateMix: 0.2, state: "accent", spin: 0.2 },
-  waitingConfirmation: { energy: 0.35, pulse: 0.3, dim: 0, stateMix: 0.8, state: "amber", spin: 0.1 },
-  humanControl: { energy: 0.2, pulse: 0, dim: 0, stateMix: 0.6, state: "amber", spin: 0.05 },
-  offline: { energy: 0.05, pulse: 0, dim: 0.85, stateMix: 0, state: "accent", spin: 0.03 },
-  error: { energy: 0.3, pulse: 0.2, dim: 0, stateMix: 0.8, state: "red", spin: 0.08 },
-  success: { energy: 0.4, pulse: 0, dim: 0, stateMix: 0.7, state: "green", spin: 0.15 },
+  idle: { energy: 0.15, pulse: 0, dim: 0, stateMix: 0, state: "violet", spin: 0.12 },
+  listening: { energy: 0.5, pulse: 1, dim: 0, stateMix: 0.75, state: "cyan", spin: 0.18 },
+  transcribing: { energy: 0.45, pulse: 0.5, dim: 0, stateMix: 0.6, state: "cyan", spin: 0.2 },
+  thinking: { energy: 0.8, pulse: 0, dim: 0, stateMix: 0.75, state: "blue", spin: 0.45 },
+  working: { energy: 0.65, pulse: 0.2, dim: 0, stateMix: 0.75, state: "green", spin: 0.32 },
+  speaking: { energy: 0.55, pulse: 0.8, dim: 0, stateMix: 0.65, state: "pink", spin: 0.2 },
+  waitingConfirmation: { energy: 0.35, pulse: 0.3, dim: 0, stateMix: 0.85, state: "amber", spin: 0.1 },
+  humanControl: { energy: 0.2, pulse: 0, dim: 0, stateMix: 0.8, state: "orange", spin: 0.05 },
+  offline: { energy: 0.05, pulse: 0, dim: 0.85, stateMix: 0, state: "grey", spin: 0.03 },
+  error: { energy: 0.3, pulse: 0.2, dim: 0, stateMix: 0.85, state: "red", spin: 0.08 },
+  success: { energy: 0.4, pulse: 0, dim: 0, stateMix: 0.8, state: "green", spin: 0.15 },
 };
 
+type Rgb = [number, number, number];
+
 /** Colors follow the design reference; rgb in 0..1, `*A` are alphas. */
-const hex = (h: string): [number, number, number] => [
+export const hex = (h: string): Rgb => [
   parseInt(h.slice(1, 3), 16) / 255,
   parseInt(h.slice(3, 5), 16) / 255,
   parseInt(h.slice(5, 7), 16) / 255,
 ];
+
+/** The colour of each state, also used without WebGL and by the status dot. */
+export const stateColors: Record<"dark" | "light", Record<StateColor, string>> = {
+  dark: {
+    violet: "#9d8cff",
+    cyan: "#5fd9ec",
+    blue: "#6ea3ff",
+    green: "#66d9a6",
+    pink: "#ee8fd6",
+    amber: "#f0b95e",
+    orange: "#f58f5b",
+    red: "#f7707d",
+    grey: "#9194a7",
+  },
+  light: {
+    violet: "#7a66e8",
+    cyan: "#1aa5bd",
+    blue: "#3b74e6",
+    green: "#1f9a70",
+    pink: "#c94fac",
+    amber: "#cf8a1c",
+    orange: "#d9652b",
+    red: "#d23b4a",
+    grey: "#8a879b",
+  },
+};
 
 export const palettes = {
   dark: {
@@ -39,11 +75,9 @@ export const palettes = {
     high: [...hex("#e0dbff"), 0.2],
     rim: [...hex("#a9a0ff"), 0.33],
     dotHsl: [0.78, 0.6, 0.29],
-    accentState: hex("#b9b1ff"),
-    teal: [0.45, 0.9, 0.85],
-    amber: [0.95, 0.72, 0.42],
-    red: [0.98, 0.45, 0.5],
-    green: [0.53, 0.84, 0.66],
+    background: hex("#0b0d13"),
+    thread: hex("#a99cf4"),
+    threadAlpha: 0.2,
   },
   light: {
     base: [hex("#c5c1f3"), hex("#a7a0e3"), hex("#7b70bd"), hex("#8f82c8")],
@@ -52,11 +86,9 @@ export const palettes = {
     high: [...hex("#ffffff"), 0.4],
     rim: [...hex("#8174c9"), 0.33],
     dotHsl: [0.48, 0.36, 0.26],
-    accentState: hex("#6655c5"),
-    teal: [0.16, 0.6, 0.6],
-    amber: [0.78, 0.48, 0.16],
-    red: [0.78, 0.2, 0.26],
-    green: [0.14, 0.52, 0.38],
+    background: hex("#f4f3f9"),
+    thread: hex("#6655c5"),
+    threadAlpha: 0.22,
   },
 } as const;
 

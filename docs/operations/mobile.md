@@ -14,7 +14,7 @@ Design: ADR-0033.
 
 ## Pairing a phone
 
-1. In the web app, open **Settings → Devices → Pair a device**, keep **Phone** and create the code.
+1. In the web app, open **My Bragnan → Devices → Pair a device**, keep **Phone** and create the code.
 2. In the app, scan the QR code, or paste the link, or type the address and the code.
 3. The app shows the instance key's fingerprint. Compare it with the one under the code, then
    confirm.

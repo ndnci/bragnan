@@ -88,6 +88,7 @@ export default function AutomationsPanel() {
               </Button>
             </Tooltip>
             <Button
+              data-guide="automations.add"
               size="compact-sm"
               leftSection={<IconSparkles size={14} aria-hidden="true" />}
               onClick={openTemplates}

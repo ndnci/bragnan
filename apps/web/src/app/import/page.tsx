@@ -5,7 +5,7 @@ import { Suspense, useEffect } from "react";
 import { useUi } from "@/lib/store";
 
 /**
- * `/import` (ADR-0055): the link the hosted service may give a new customer. It opens Settings →
+ * `/import` (ADR-0055): the link the hosted service may give a new customer. It opens My Bragnan →
  * Import on the home screen, where the archive goes straight to this instance after sign-in.
  * `?method=ssh` opens it on the SSH tab, where this instance fetches the folder itself (ADR-0057).
  */

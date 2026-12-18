@@ -1,26 +1,28 @@
 "use client";
 
-import { Button, Select, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Select, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconDevices, IconLogout } from "@tabler/icons-react";
 import { localeNames, locales } from "@bragnan/i18n";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
+import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
+import { tour, useGuide } from "@/lib/guide";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { BrowserSettings } from "./BrowserSettings";
-import { VoiceSettings } from "./VoiceSettings";
-import { BudgetsSettings } from "./BudgetsSettings";
+import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
+import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
-import { ModelsSettings } from "./ModelsSettings";
+import { ModelsSettings, SharedModelsSettings } from "./ModelsSettings";
 import { NotificationsSettings } from "./NotificationsSettings";
 import { PeopleSettings } from "./PeopleSettings";
 import { PermissionsSettings } from "./PermissionsSettings";
@@ -58,14 +60,13 @@ export const sections: Record<string, React.ComponentType> = {
   storage: StorageSettings,
   email: MailSettings,
   instance: InstanceSettings,
+  providers: SharedModelsSettings,
+  limits: InstanceLimitsSettings,
+  voices: VoiceModelsSettings,
   memory: EmbeddingsSettings,
   locations: StorageLocations,
   updates: UpdatesSettings,
 };
-
-export default function SettingsPanel() {
-  return <SectionsPanel panel="settings" />;
-}
 
 /** Sections on the left (across the top on small screens), one panel at a time. */
 export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
@@ -85,7 +86,15 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       keepMounted={false}
       orientation={narrow ? "horizontal" : "vertical"}
       classNames={{ panel: narrow ? "pt-4" : "min-w-0 pl-5" }}
-      styles={narrow ? undefined : { tabLabel: { textAlign: "start" }, list: { width: 200, gap: 4 } }}
+      styles={
+        narrow
+          ? undefined
+          : {
+              tabLabel: { textAlign: "start" },
+              tab: { padding: "7px 12px", fontSize: 13 },
+              list: { width: 200, gap: 2 },
+            }
+      }
     >
       <Tabs.List
         aria-label={t(`sectionsOf.${panel}`)}
@@ -95,15 +104,25 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
             : "sticky top-0 shrink-0 self-start border-r border-line pr-4"
         }
       >
-        {tabs.map(({ id, icon: Icon }) => (
-          <Tabs.Tab
-            key={id}
-            value={id}
-            leftSection={<Icon size={16} aria-hidden="true" />}
-            className={narrow ? "shrink-0" : undefined}
-          >
-            {t(`tabs.${id}`)}
-          </Tabs.Tab>
+        {tabs.map(({ id, icon: Icon, group }, i) => (
+          <Fragment key={id}>
+            {!narrow && group && group !== tabs[i - 1]?.group && (
+              <span
+                aria-hidden="true"
+                className="px-3 pb-1 pt-3 text-[11px] font-medium text-muted first:pt-0"
+              >
+                {t(`groups.${group}`)}
+              </span>
+            )}
+            <Tabs.Tab
+              value={id}
+              data-guide={`section.${id}`}
+              leftSection={<Icon size={16} aria-hidden="true" />}
+              className={narrow ? "shrink-0" : undefined}
+            >
+              {t(`tabs.${id}`)}
+            </Tabs.Tab>
+          </Fragment>
         ))}
       </Tabs.List>
       {tabs.map(({ id }) => {
@@ -135,6 +154,7 @@ function General() {
   const update = useUpdateMe();
   const router = useRouter();
   const { setColorScheme } = useMantineColorScheme();
+  const pointerLight = usePointerLight();
   if (!me) return <PanelSkeleton />;
   const errs = fieldErrors(update.error, t);
 
@@ -187,6 +207,13 @@ function General() {
             });
           }}
           allowDeselect={false}
+          mb="sm"
+        />
+        <Switch
+          label={t("settings.pointer.label")}
+          description={t("settings.pointer.help")}
+          checked={pointerLight}
+          onChange={(e) => setPointerLight(e.currentTarget.checked)}
         />
       </section>
       <ProfileForm
@@ -239,29 +266,23 @@ function Agent() {
   if (!me) return <PanelSkeleton />;
   return (
     <div className="flex flex-col gap-4">
-      <Guide />
+      <GuideAndSetup />
       <BrowserSettings />
     </div>
   );
 }
 
 /** Replays the guide or opens the onboarding; not from inside the onboarding, where this is a step. */
-function Guide() {
+function GuideAndSetup() {
   const t = useTranslations();
-  const setGuideStep = useUi((s) => s.setGuideStep);
+  const startGuide = useGuide((s) => s.start);
   const closePanel = useUi((s) => s.closePanel);
   const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
   const onboarding = useUi((s) => s.onboardingOpen);
   if (onboarding) return null;
   return (
     <section className="flex max-w-md flex-wrap gap-2 rounded-2xl border border-line bg-bg p-4">
-      <Button
-        variant="default"
-        onClick={() => {
-          closePanel();
-          setGuideStep(0);
-        }}
-      >
+      <Button variant="default" onClick={() => startGuide(tour)}>
         {t("settings.replayGuide")}
       </Button>
       <Button

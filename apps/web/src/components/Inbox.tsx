@@ -112,6 +112,8 @@ export function Inbox() {
       onChange={setOpen}
       width={380}
       position="bottom-end"
+      // Fixed like the bar it hangs from, so that it never widens a phone's page (see Header).
+      floatingStrategy="fixed"
       shadow="md"
       radius="lg"
       // Under the modals (z-index 200), so a form opened from here (a new reminder) lies on top.
@@ -138,6 +140,7 @@ export function Inbox() {
               radius={13}
               aria-label={label}
               aria-expanded={open}
+              data-guide="inbox"
               onClick={() => setOpen(!open)}
             >
               <IconBell size={20} stroke={1.6} />

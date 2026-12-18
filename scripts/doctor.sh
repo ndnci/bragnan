@@ -48,8 +48,28 @@ else
   if [ -x ".tools/lima/$LIMA_VERSION/bin/limactl" ]; then c_ok "Lima $LIMA_VERSION downloaded (make vm-status)"; else c_info "Lima is downloaded on the first make dev-vm or make try"; fi
 fi
 
+echo "Disk (AGENTS.md, Disk space)"
 df_free=$(df -Pk . | awk 'NR==2 {print int($4/1024/1024)}')
-[ "${df_free:-0}" -ge 5 ] && c_ok "disk: ${df_free} GiB free" || fail "disk: only ${df_free} GiB free"
+if [ "${df_free:-0}" -ge 20 ]; then c_ok "disk: ${df_free} GiB free"
+elif [ "${df_free:-0}" -ge 5 ]; then c_warn "disk: ${df_free} GiB free (under 20: make test-db-clean, make prune-build APPLY=1)"
+else fail "disk: only ${df_free} GiB free (make test-db-clean, make prune-build APPLY=1)"; fi
+if [ -d target ]; then
+  target_gib=$(du -sk target 2>/dev/null | awk '{print int($1/1024/1024)}')
+  if [ "${target_gib:-0}" -lt 40 ]; then c_ok "target/: ${target_gib} GiB"; else c_warn "target/: ${target_gib} GiB (make prune-build APPLY=1)"; fi
+fi
+# A build kept in a Docker volume is out of sight: nothing in this repository creates one.
+hidden=$(docker system df -v 2>/dev/null | awk '/^VOLUME NAME/ {v=1; next} v && NF==0 {v=0} v && $1 ~ /(target|cargo-build|rust-build)/ {print $1 " (" $3 ")"}')
+if [ -n "$hidden" ]; then
+  while read -r line; do c_warn "Docker volume with build output: $line (docker volume rm, once nothing uses it)"; done <<<"$hidden"
+else
+  c_ok "no Docker volume holds build output"
+fi
+if grep -qx postgres <<<"$(compose_dev ps --status running --services 2>/dev/null)"; then
+  read -r test_dbs test_mib < <(compose_dev exec -T postgres psql -U postgres -At -F ' ' -c \
+    "SELECT count(*), (coalesce(sum(pg_database_size(datname)), 0) / 1048576)::bigint FROM pg_database WHERE datname ~ '^bragnan_(test|eval)_'" 2>/dev/null)
+  if [ "${test_dbs:-0}" -le 300 ]; then c_ok "test databases: ${test_dbs:-0} (${test_mib:-0} MiB)"
+  else c_warn "test databases: ${test_dbs} (${test_mib} MiB): make test-db-clean"; fi
+fi
 
 echo
 [ "$problems" -eq 0 ] && echo "No blocking problem found." || { echo "$problems problem(s) found."; exit 1; }

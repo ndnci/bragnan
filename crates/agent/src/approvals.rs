@@ -61,7 +61,7 @@ pub enum Remember {
     Once,
     /// Allow this tool without asking for 24 hours.
     Day,
-    /// Allow this tool without asking until changed in Settings → Permissions.
+    /// Allow this tool without asking until changed in My Bragnan → Permissions.
     Always,
 }
 

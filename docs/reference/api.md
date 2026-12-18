@@ -9,7 +9,7 @@ Everything the web app does goes through the same HTTP API, so a script can do i
 
 ## Signing in
 
-**Personal API tokens** are for scripts. Create one in **Settings → API tokens**. It is shown
+**Personal API tokens** are for scripts. Create one in **My Bragnan → Devices → API tokens**. It is shown
 once, starts with `bgk_`, and is sent as a bearer token:
 
 ```sh

@@ -24,7 +24,7 @@ pub struct AppState {
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
     pub envelope: Envelope,
-    /// Tools the agents can use (same registry as the worker), for Settings → Permissions.
+    /// Tools the agents can use (same registry as the worker), for My Bragnan → Permissions.
     pub tools: Registry,
     /// The instance's embedder (memory search), rebuilt when the settings change.
     pub embedders: bragnan_agent::memory::Embedders,
@@ -78,6 +78,7 @@ impl AppState {
                     bragnan_channels::Clients::default()
                 }),
             tools: Registry::builtin()
+                .with_files(files.clone())
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: bragnan_oauth::Clients::from_config(&cfg),

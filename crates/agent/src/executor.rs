@@ -48,6 +48,7 @@ use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
+use crate::tools::files::READ_FILE;
 use crate::tools::{Effect, Registry, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
@@ -189,6 +190,7 @@ async fn load_context(
     run: &Run,
     recall: Recall,
     inline: attachments::Inline<'_>,
+    can_read: bool,
 ) -> Result<PromptContext, Error> {
     let mut tx = db.scoped(scope).await?;
     let (display_name, locale, timezone): (String, String, String) =
@@ -245,8 +247,9 @@ async fn load_context(
             if m.content.trim().is_empty() {
                 msg.parts.clear();
             }
-            msg.parts
-                .extend(attachments::parts(db, scope, &m.attachments, current.then_some(inline)).await);
+            msg.parts.extend(
+                attachments::parts(db, scope, &m.attachments, current.then_some(inline), can_read).await,
+            );
         }
         picked.push(msg);
     }
@@ -454,7 +457,7 @@ async fn resolve_provider(
         if !mode.allows_fake_providers() {
             return Ok(Err((
                 "no_model_provider".into(),
-                "No AI model is connected yet. Add a provider in Settings → Models.".into(),
+                "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
             )));
         }
         let cfg = ProviderConfig {
@@ -517,7 +520,7 @@ async fn resolve_provider(
         return Ok(Err(first_err.unwrap_or_else(|| {
             (
                 "no_model_provider".into(),
-                "No AI model is connected yet. Add a provider in Settings → Models.".into(),
+                "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
             )
         })));
     }
@@ -588,11 +591,13 @@ pub async fn execute_with_files(
     };
     let recall = memory::recall(db, embedders, scope, &run, true).await;
     let ambiguous = !recall.ask_between.is_empty();
+    let capabilities = models.candidates[models.main_from].provider.capabilities();
     let inline = attachments::Inline {
         stores: files,
-        vision: models.candidates[models.main_from].provider.capabilities().vision,
+        vision: capabilities.vision,
     };
-    let ctx = load_context(db, scope, &run, recall, inline)
+    let can_read = capabilities.tools && tools.get(READ_FILE).is_some();
+    let ctx = load_context(db, scope, &run, recall, inline, can_read)
         .await
         .map_err(retry)?;
     let embedder = embedders.for_search(db, scope).await;
@@ -612,7 +617,7 @@ pub async fn execute_with_files(
 
     let main_from = models.main_from;
     let main_tools = models.candidates[main_from].provider.capabilities().tools;
-    let offered: BTreeSet<String> = if main_tools {
+    let mut offered: BTreeSet<String> = if main_tools {
         toolset::select(
             tools,
             &request,
@@ -624,6 +629,10 @@ pub async fn execute_with_files(
     } else {
         BTreeSet::new()
     };
+    // Attachments of this message or an earlier one say to read them with this tool.
+    if can_read && ctx.history.iter().any(|m| m.text_content().contains(READ_FILE)) {
+        offered.insert(READ_FILE.to_owned());
+    }
     let tier = if main_from > 0 {
         let a = tiering::assess(&request, has_images, ambiguous);
         if turns::load(db, scope, run.id).await.map_err(retry)?.is_empty() {
@@ -1257,7 +1266,7 @@ impl AgentLoop<'_> {
             .await
             .map_err(retry)?;
         Ok(LoopEnd::Answered(format!(
-            "I stopped before going over a spending limit: {}. It can be raised in Settings → Budgets.",
+            "I stopped before going over a spending limit: {}. It can be raised in My Bragnan → Budgets.",
             hit.describe()
         )))
     }

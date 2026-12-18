@@ -18,6 +18,17 @@ because that content could try to steer it; the approval says so. An administrat
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+## Your home screen
+
+The sphere shows what Bragnan is doing: each state has its own color and movement. Turn it with the
+mouse, a finger or the arrow keys, click it to open the menu. The planets around it are what
+Bragnan knows: topics, people and documents, always at the same place. What it remembers for a
+request lights up, and a new topic appears when it learns one.
+([ADR-0060](../architecture/adr/0060-living-home-and-two-spaces.md))
+
+Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
+**Administration**, for administrators only.
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says
@@ -25,6 +36,14 @@ its value and where it is, and changes it when you ask (name, language, theme, t
 notification channels, quiet hours, daily digest, browser recording). The answer says how to undo.
 Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
 where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
+
+## Showing the way
+
+Ask "where do I add a model?" or "I can't find my tasks": Bragnan opens the right screen, darkens
+everything but the button or the section you need, and writes next to it what to do. Use the
+button, or press **Next**; Escape leaves. It only shows: it never clicks for you. The same guide
+presents the app on your first visit, and **My Bragnan → Assistant → Take the tour** plays it
+again. ([ADR-0059](../architecture/adr/0059-showing-the-way-in-the-app.md))
 
 ## Memory
 
@@ -34,7 +53,7 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
-Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **Settings → Import** brings their
+Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
 the server the other assistant runs on, over SSH, with a key made for that import only.
@@ -42,7 +61,9 @@ the server the other assistant runs on, over SSH, with a key made for that impor
 
 ## Files
 
-Upload files and folders, share them in workspaces, attach them to a request. The trash keeps
+Upload files and folders, share them in workspaces, attach them to a request: pick them, drop
+them or paste them. A text of more than 4,000 characters pasted in the composer becomes an
+attachment too; the agent reads long ones part by part. The trash keeps
 deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or any
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))

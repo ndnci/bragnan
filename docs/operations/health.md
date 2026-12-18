@@ -23,7 +23,7 @@ Each check has a category and a status.
 
 | Check | Who sees it | What it looks at | How to fix it |
 |---|---|---|---|
-| Your sign-in | everyone | two-step sign-in or a passkey on your account | Your account → Security |
+| Your sign-in | everyone | two-step sign-in or a passkey on your account | My Bragnan → Security |
 | Database | admins | the database answers, no migration is pending | `bragnan db migrate`, then restart |
 | Background worker | admins | a worker reported in the last two minutes | start the worker service (`docker compose up -d worker`) |
 | Background jobs | admins | failed jobs, jobs waiting for more than five minutes | check the worker and its logs |
@@ -32,8 +32,8 @@ Each check has a category and a status.
 | HTTPS | admins | the public URL uses HTTPS (not needed on `localhost`) | put Bragnan behind a reverse proxy with a certificate ([Compose](docker-compose.md)) |
 | Vault keys | admins | every secret uses the newest master key | `bragnan vault rotate` |
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
-| Language models | admins | at least one model provider | Settings → Models |
-| Spending limits | admins | at least one budget | Settings → Budgets |
+| Language models | admins | at least one model provider | My Bragnan → Models |
+| Spending limits | admins | at least one budget | Administration → Limits & prices |
 | Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | `BRAGNAN_SMTP_*`, `BRAGNAN_CLAMAV_ADDR`, `BRAGNAN_OIDC_*` |
 

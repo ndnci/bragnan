@@ -23,23 +23,21 @@ import { setLocaleCookie } from "@/lib/locale";
 import { useDeepLinks } from "@/lib/deeplinks";
 import { useUi } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
-import { Composer } from "./Composer";
+import { OrbSpin } from "@/lib/orbSpin";
+import { signalUniverse } from "@/lib/universe";
+import { Composer, type OutgoingFile } from "./Composer";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
 import { RunResult } from "./RunResult";
-import { Sphere } from "./sphere/Sphere";
+import { Orb } from "./sphere/Orb";
+import { sphereTargets, stateColors } from "./sphere/states";
+import { Universe } from "./universe/Universe";
 
 // Loaded on a first visit, or when reopened from Settings.
 const Onboarding = dynamic(() => import("./Onboarding"));
-
-const dotColor: Record<string, string> = {
-  waitingConfirmation: "var(--warn)",
-  humanControl: "var(--warn)",
-  offline: "var(--muted)",
-  error: "var(--danger)",
-};
 
 export function Presence() {
   const t = useTranslations();
@@ -62,6 +60,8 @@ export function Presence() {
   const scheme = useComputedColorScheme("dark");
   const { ref: area, width } = useElementSize();
   const orbButton = useRef<HTMLButtonElement>(null);
+  const spin = useRef(new OrbSpin());
+  const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
@@ -104,22 +104,26 @@ export function Presence() {
       closeButtonProps: { "aria-label": t("common.close") },
     });
 
-  const send = async (text: string, files: File[], newTopic: boolean) => {
+  /** Resolves to false when the message did not leave. */
+  const send = async (text: string, files: OutgoingFile[], newTopic: boolean): Promise<boolean> => {
+    signalUniverse({ type: "sent" });
     const attachments: string[] = [];
     if (files.length > 0) {
       setUploading(0);
       try {
-        for (const [i, file] of files.entries()) {
-          const f = await uploadFile(file, { name: file.name }, (p) => setUploading((i + p) / files.length));
+        for (const [i, { file, name }] of files.entries()) {
+          const f = await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length));
           attachments.push(f.id);
         }
       } catch (e) {
         fail(e);
-        return;
+        return false;
       } finally {
         setUploading(null);
       }
     }
+    let sent: (ok: boolean) => void = () => undefined;
+    const left = new Promise<boolean>((resolve) => (sent = resolve));
     startRun.mutate(
       {
         text,
@@ -132,15 +136,20 @@ export function Presence() {
           setRun({
             id: created.run.id,
             question: text,
-            files: files.map((f) => f.name),
+            files: files.map((f) => f.label),
             conversationId: created.run.conversation_id,
             fresh: true,
           });
           setRunning(true);
+          sent(true);
         },
-        onError: fail,
+        onError: (e) => {
+          fail(e);
+          sent(false);
+        },
       },
     );
+    return left;
   };
 
   // Route unauthenticated visitors to setup (fresh instance) or sign-in.
@@ -150,11 +159,16 @@ export function Presence() {
     }
   }, [me.error, setup.data, router]);
 
+  const appliedTheme = useRef<string | null>(null);
   // Apply the user's stored preferences (theme, language) and start the guide on first visit.
   useEffect(() => {
     const user = me.data?.user;
     if (!user) return;
-    setColorScheme(user.theme === "system" ? "auto" : (user.theme as "light" | "dark"));
+    // Once per change: applying a theme, even the same one, stops every transition on the page.
+    if (appliedTheme.current !== user.theme) {
+      appliedTheme.current = user.theme;
+      setColorScheme(user.theme === "system" ? "auto" : (user.theme as "light" | "dark"));
+    }
     if (user.locale !== locale) {
       setLocaleCookie(user.locale);
       router.refresh();
@@ -229,43 +243,33 @@ export function Presence() {
   }
 
   const name = me.data.user.display_name.split(" ")[0];
+  const stateColor = stateColors[theme][sphereTargets[presence].state];
 
   return (
     <>
       <Header />
+      <Universe state={presence} theme={theme} orb={orbButton} spin={spin} />
       <main
-        className={`relative isolate flex flex-col items-center justify-center px-5 max-sm:px-4 ${
+        data-sky
+        className={`relative isolate z-[1] flex flex-col items-center justify-center px-5 max-sm:px-4 ${
           // A conversation fits the viewport exactly: the reply card takes the room left and scrolls.
           run
-            ? "h-dvh pb-[176px] pt-[76px] max-sm:pb-[186px] max-sm:pt-[64px]"
-            : "min-h-dvh pb-[150px] pt-[90px] max-sm:pb-[170px] max-sm:pt-[70px]"
+            ? "h-dvh pb-[calc(var(--composer-height,150px)+14px)] pt-[76px] max-sm:pt-[64px]"
+            : "min-h-dvh pb-[calc(var(--composer-height,150px)+10px)] pt-[80px] max-sm:pt-[64px]"
         }`}
       >
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{ background: "radial-gradient(ellipse at 50% 43%, var(--orb-glow), transparent 42%)" }}
-        />
-        <div
           ref={area}
+          data-sky
           className={`relative grid aspect-square shrink-0 place-items-center transition-[width] duration-500 ${
             run
               ? "w-[min(220px,48vw,26dvh)]"
-              : "-mt-4 w-[min(510px,92vw)] max-sm:mt-0 max-sm:w-[min(390px,94vw)]"
+              : // Smaller when the composer is tall or the window low: the greeting stays above it.
+                "w-[clamp(130px,calc(100dvh-var(--composer-height,150px)-170px),min(510px,92vw))]"
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
-            <button
-              ref={orbButton}
-              type="button"
-              aria-label={menuOpen ? t("menu.close") : t("menu.open")}
-              aria-expanded={menuOpen}
-              aria-haspopup="menu"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="relative grid aspect-square w-full place-items-center rounded-full p-0 drop-shadow-[0_0_32px_#8e73eb30] transition-transform duration-400 hover:scale-[1.025]"
-            >
-              <Sphere state={presence} theme={scheme === "light" ? "light" : "dark"} />
-            </button>
+            <Orb ref={orbButton} spin={spin} state={presence} theme={theme} />
             {waiting > 0 && !menuOpen && (
               // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
               <Tooltip label={t("presence.approvals", { count: waiting })}>
@@ -286,17 +290,15 @@ export function Presence() {
           </div>
           <RadialMenu areaSize={width} orbButton={orbButton} />
         </div>
+        {/* At rest there is nothing to say; otherwise what it is doing, in the colour of the sphere. */}
         <div
-          className="mt-3 flex shrink-0 items-center justify-center gap-2 text-xs text-muted"
+          className={`flex shrink-0 items-center justify-center gap-2 text-xs text-muted ${presence === "idle" ? "sr-only" : "mt-3"}`}
           role="status"
           aria-live="polite"
         >
           <span
             className="h-[7px] w-[7px] rounded-full"
-            style={{
-              background: dotColor[presence] ?? "var(--ok)",
-              boxShadow: `0 0 10px ${dotColor[presence] ?? "var(--ok)"}`,
-            }}
+            style={{ background: stateColor, boxShadow: `0 0 10px ${stateColor}` }}
           />
           <span>{t(`presence.state.${presence}`)}</span>
         </div>
@@ -310,12 +312,12 @@ export function Presence() {
             speak={run.fresh}
           />
         ) : (
-          <>
-            <h1 className="mb-1.5 mt-4 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]">
-              {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
-            </h1>
-            <p className="m-0 text-center text-[13px] text-muted">{t("presence.hint")}</p>
-          </>
+          <h1
+            data-sky
+            className="m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px]"
+          >
+            {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
+          </h1>
         )}
       </main>
       <Composer
@@ -324,7 +326,7 @@ export function Presence() {
         locale={locale}
         attachments
         uploading={uploading}
-        onSend={(text, files, newTopic) => void send(text, files, newTopic)}
+        onSend={send}
         onOpenRecent={(r) =>
           setRun({ id: r.run_id, question: r.question, files: [], conversationId: r.conversation_id })
         }
@@ -350,6 +352,7 @@ export function Presence() {
           )
         }
       />
+      <PointerLight color={stateColor} />
       <PanelHost />
       {onboardingOpen && <Onboarding />}
       <Guide />

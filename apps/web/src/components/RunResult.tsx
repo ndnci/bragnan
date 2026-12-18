@@ -15,6 +15,7 @@ import {
   IconCoins,
   IconPlayerPause,
   IconPlayerPlay,
+  IconRoute,
   IconShieldQuestion,
   IconX,
 } from "@tabler/icons-react";
@@ -36,6 +37,7 @@ import { formatMoney } from "@/lib/money";
 import { speaker } from "@/lib/speaker";
 import { speechText } from "@/lib/voice";
 import { type PendingApproval, type RunStep, type RunView, isTerminal, useRunStream } from "@/lib/runStream";
+import { useGuide } from "@/lib/guide";
 import { openSubject, useUi } from "@/lib/store";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { ScriptReview } from "./panels/automations/Script";
@@ -70,7 +72,7 @@ export function RunResult({
   const routed =
     view.routing !== null && (view.routing.tier === "light" || view.routing.reason === "escalated");
   const qc = useQueryClient();
-  const openPanel = useUi((s) => s.openPanel);
+  const openSettings = useUi((s) => s.openSettings);
   const pause = usePauseRun();
   const resume = useResumeRun();
   const done = isTerminal(view.phase);
@@ -108,6 +110,16 @@ export function RunResult({
         }),
     });
   }, [speak, done, view.phase, view.text, voice.data, locale, requestListen, t, tc]);
+  // What the agent shows opens once, when its answer just finished on this screen; reading an old
+  // answer again, or reconnecting, only offers the button.
+  const startGuide = useGuide((s) => s.start);
+  const guided = useRef(false);
+  const guide = view.guide;
+  useEffect(() => {
+    if (!speak || guided.current || !done || !guide) return;
+    guided.current = true;
+    if (sawRunning.current && view.phase === "succeeded") startGuide(guide.steps);
+  }, [speak, done, guide, view.phase, startGuide]);
   // A new request or leaving the answer stops the reading.
   useEffect(() => () => speaker.stop(), []);
   // Tools may have changed what the profile shows (the agent's name, permissions...).
@@ -310,7 +322,7 @@ export function RunResult({
               <p className="m-0 font-medium">{t("failed")}</p>
               {view.error && <p className="m-0 mt-0.5 text-muted">{view.error.message}</p>}
               {needsModels && (
-                <Button size="compact-sm" variant="light" mt="xs" onClick={() => openPanel("settings")}>
+                <Button size="compact-sm" variant="light" mt="xs" onClick={() => openSettings("models")}>
                   {t("openModels")}
                 </Button>
               )}
@@ -323,6 +335,17 @@ export function RunResult({
       {scripts.map((id) => (
         <ScriptReview key={id} automationId={id} inChat />
       ))}
+      {done && guide && (
+        <Button
+          size="compact-sm"
+          variant="light"
+          className="shrink-0 self-start"
+          leftSection={<IconRoute size={16} aria-hidden="true" />}
+          onClick={() => startGuide(guide.steps)}
+        >
+          {t("showMe")}
+        </Button>
+      )}
       {done && view.model && view.phase === "succeeded" && (
         <p className="m-0 shrink-0 text-[11px] text-muted">
           {t("usage", { model: view.model, tokens: view.tokens })}

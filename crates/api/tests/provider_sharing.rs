@@ -268,7 +268,7 @@ async fn an_administrator_takes_a_shared_provider_back_and_shares_it_again() {
     assert_eq!(model_of(&db, &bob).await.as_deref(), Some("other-model"));
     let (s, v) = bob.send("POST", "/voice/speak", json!({ "text": "Hi" })).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
-    assert!(v["title"].as_str().unwrap().contains("Settings → Voice"), "{v}");
+    assert!(v["title"].as_str().unwrap().contains("My Bragnan → Voice"), "{v}");
 
     // Shared again: another provider became the shared default meanwhile and keeps that place.
     let (s, _) = ada

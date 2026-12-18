@@ -1,0 +1,123 @@
+"use client";
+
+import { useReducedMotion } from "@mantine/hooks";
+import { useQueryClient } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { memoryKeys, useUniverse } from "@/lib/api";
+import type { OrbSpin } from "@/lib/orbSpin";
+import { useUi, type PresenceState } from "@/lib/store";
+import { onUniverseSignal, universe, type Planet } from "@/lib/universe";
+import type { SphereTheme } from "../sphere/states";
+import type { Projector } from "./UniverseCanvas";
+import { UniverseStill } from "./UniverseStill";
+
+const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false });
+
+let webgl2: boolean | undefined;
+function supportsWebGL2(): boolean {
+  if (webgl2 === undefined) {
+    try {
+      webgl2 = Boolean(document.createElement("canvas").getContext("webgl2"));
+    } catch {
+      webgl2 = false;
+    }
+  }
+  return webgl2;
+}
+const noopSubscribe = () => () => {};
+
+/** Whether the 3D scene can be drawn; null until the browser was asked. */
+export function useWebGL(): boolean | null {
+  return useSyncExternalStore<boolean | null>(noopSubscribe, supportsWebGL2, () => null);
+}
+
+/**
+ * What is behind the home screen: the sphere, and everything Bragnan knows around it. Decorative
+ * for assistive technologies (Memory lists the same things), so the pointer alone gives names.
+ */
+export function Universe({
+  state,
+  theme,
+  orb,
+  spin,
+}: {
+  state: PresenceState;
+  theme: SphereTheme;
+  orb: RefObject<HTMLElement | null>;
+  spin: RefObject<OrbSpin>;
+}) {
+  const webgl = useWebGL();
+  const reducedMotion = useReducedMotion() ?? false;
+  // Nothing moves behind a panel or the setup assistant: their blur would be redrawn every frame.
+  const paused = useUi((s) => s.panel !== null || s.onboardingOpen);
+  const graph = useUniverse();
+  const { planets, threads } = useMemo(
+    () => universe(graph.data?.nodes ?? [], graph.data?.edges ?? []),
+    [graph.data],
+  );
+  const projectRef = useRef<Projector | null>(null);
+
+  const qc = useQueryClient();
+  useEffect(
+    () =>
+      onUniverseSignal((s) => {
+        if (s.type === "learnt") void qc.invalidateQueries({ queryKey: memoryKeys.universe });
+      }),
+    [qc],
+  );
+
+  return (
+    <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {webgl === true && (
+        <UniverseCanvas
+          state={state}
+          theme={theme}
+          reducedMotion={reducedMotion}
+          paused={paused}
+          orb={orb}
+          spin={spin}
+          planets={planets}
+          threads={threads}
+          ready={!graph.isPending}
+          projectRef={projectRef}
+        />
+      )}
+      {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} />}
+      {/* Towards the composer the universe dissolves into the page. */}
+      <div className="universe-veil absolute inset-x-0 bottom-0" />
+      {webgl === true && <PlanetName projectRef={projectRef} />}
+    </div>
+  );
+}
+
+/** The name of the planet under the pointer, on the empty parts of the screen. */
+function PlanetName({ projectRef }: { projectRef: RefObject<Projector | null> }) {
+  const [hit, setHit] = useState<{ planet: Planet; x: number; y: number; radius: number } | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      cancelAnimationFrame(frame);
+      const empty = e.target instanceof Element && e.target.closest("[data-sky]") === e.target;
+      frame = requestAnimationFrame(() =>
+        setHit(empty ? (projectRef.current?.(e.clientX, e.clientY) ?? null) : null),
+      );
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, [projectRef]);
+  if (!hit) return null;
+  return (
+    <span
+      data-testid="planet-name"
+      className="absolute max-w-[220px] -translate-x-1/2 truncate rounded-lg border border-line bg-surface/85 px-2 py-1 text-[11px] text-ink shadow-sm"
+      style={{ left: hit.x, top: hit.y + hit.radius + 8 }}
+    >
+      {hit.planet.label}
+    </span>
+  );
+}

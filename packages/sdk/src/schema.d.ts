@@ -5149,7 +5149,7 @@ export interface components {
             source: components["schemas"]["Source"];
         };
         AgentDto: {
-            /** @description The user's kill switch is on (Settings → Permissions). */
+            /** @description The user's kill switch is on (My Bragnan → Permissions). */
             halted: boolean;
             /** Format: uuid */
             id: string;
@@ -6071,6 +6071,8 @@ export interface components {
             agent_id?: string | null;
             /** Format: int32 */
             alert_percent: number;
+            /** @description Whether it limits the caller. Administrators also see the limits of others. */
+            applies_to_you: boolean;
             /** @description Whether the caller may change or remove it. */
             editable: boolean;
             hard_stop: boolean;
@@ -6095,6 +6097,8 @@ export interface components {
             spent_micros: number;
             /** Format: int64 */
             spent_tokens: number;
+            /** @description Name of the workspace or of the person it limits, when that is not the caller. */
+            subject?: string | null;
             /** Format: uuid */
             user_id?: string | null;
             /** Format: uuid */
@@ -6397,6 +6401,11 @@ export interface components {
             conversation_id?: string | null;
             /** @description Start a new conversation ("new topic"). */
             new_topic?: boolean;
+            /**
+             * @description This client can show a guide over its screens (the `guide.shown` event). Without it the
+             *     agent explains the way in words.
+             */
+            shows_guides?: boolean;
             /** @description What the user asked, as typed in the composer. */
             text: string;
         };
@@ -7292,7 +7301,7 @@ export interface components {
             name: string;
             /** @description The program may reach the network through the sandbox's egress proxy. */
             network: boolean;
-            /** @description Signs in with OAuth (see Your account → Connected accounts) instead of a fixed token. */
+            /** @description Signs in with OAuth (see My Bragnan → Connected accounts) instead of a fixed token. */
             oauth: boolean;
             /** @description Different tools found by the last check, waiting for review. */
             pending_tools?: components["schemas"]["McpToolEntry"][] | null;
@@ -7787,7 +7796,7 @@ export interface components {
             password: string;
         };
         OidcLinkStart: {
-            /** @description Send the browser here; it comes back to Your account → Security. */
+            /** @description Send the browser here; it comes back to My Bragnan → Security. */
             url: string;
         };
         OidcStatus: {

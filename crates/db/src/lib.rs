@@ -216,22 +216,119 @@ impl<'a> AuditEntry<'a> {
 }
 
 /// Test support: creates an isolated database per test from `TEST_DATABASE_URL` (owner role with CREATEDB).
+///
+/// A test process cannot drop its databases when it ends, so the names carry their creation time
+/// and the first test of each run drops the ones an earlier run left behind (`drop_stale`).
 pub mod testing {
     use super::*;
     use sqlx::{Connection, PgConnection};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::{SystemTime, UNIX_EPOCH};
 
-    /// Returns a migrated, uniquely named database. Dropped databases are cleaned by `make test-db-clean`.
+    /// The prefix of every per-test database.
+    pub const TEST_PREFIX: &str = "bragnan_test_";
+
+    /// No test lasts an hour: a test database older than this belongs to a run that is over.
+    pub const TEST_MAX_AGE: Duration = Duration::from_secs(60 * 60);
+
+    static SWEPT: AtomicBool = AtomicBool::new(false);
+
+    fn now() -> u64 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs())
+    }
+
+    /// A new database name, `<prefix><unix seconds>_<random>`, safe to use as an identifier.
+    pub fn throwaway_name(prefix: &str) -> String {
+        let random = Uuid::new_v4().simple().to_string();
+        format!("{prefix}{}_{}", now(), &random[..12])
+    }
+
+    /// What `drop_stale` does with an existing database name.
+    #[derive(Debug, PartialEq, Eq)]
+    pub enum Leftover {
+        /// Not one of ours, or too young: kept.
+        Keep,
+        /// Created by a run that is over: dropped, even if a connection is still open.
+        Stale,
+        /// Named before the creation time was part of the name: dropped unless in use.
+        Unknown,
+    }
+
+    /// Classifies `name` for `drop_stale`, given the current time in Unix seconds.
+    pub fn leftover(name: &str, prefix: &str, max_age: Duration, now: u64) -> Leftover {
+        let Some(rest) = name.strip_prefix(prefix) else {
+            return Leftover::Keep;
+        };
+        if !rest
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+        {
+            return Leftover::Keep;
+        }
+        match rest.split_once('_') {
+            Some((secs, _)) => match secs.parse::<u64>() {
+                Ok(created) if now.saturating_sub(created) > max_age.as_secs() => Leftover::Stale,
+                _ => Leftover::Keep,
+            },
+            // The former `<prefix><uuid>` names.
+            None if rest.len() == 32 && rest.bytes().all(|b| b.is_ascii_hexdigit()) => Leftover::Unknown,
+            None => Leftover::Keep,
+        }
+    }
+
+    /// Drops the `prefix` databases left behind by earlier runs and returns how many went away.
+    /// A database this role cannot drop is skipped; the cleanup never fails a test.
+    pub async fn drop_stale(admin: &mut PgConnection, prefix: &str, max_age: Duration) -> usize {
+        let pattern = format!("{}%", prefix.replace('_', "\\_"));
+        let names: Vec<(String, bool)> = match sqlx::query_as(
+            "SELECT d.datname::text, EXISTS (SELECT 1 FROM pg_stat_activity a WHERE a.datname = d.datname) \
+             FROM pg_database d WHERE d.datname LIKE $1",
+        )
+        .bind(pattern)
+        .fetch_all(&mut *admin)
+        .await
+        {
+            Ok(rows) => rows,
+            Err(_) => return 0,
+        };
+        let now = now();
+        let mut dropped = 0;
+        for (name, in_use) in names {
+            let statement = match leftover(&name, prefix, max_age, now) {
+                Leftover::Stale => format!("DROP DATABASE IF EXISTS \"{name}\" WITH (FORCE)"),
+                Leftover::Unknown if !in_use => format!("DROP DATABASE IF EXISTS \"{name}\""),
+                _ => continue,
+            };
+            // `leftover` only accepts names made of lowercase letters, digits and underscores.
+            if sqlx::query(sqlx::AssertSqlSafe(statement))
+                .execute(&mut *admin)
+                .await
+                .is_ok()
+            {
+                dropped += 1;
+            }
+        }
+        dropped
+    }
+
+    /// Returns a migrated, uniquely named database. The first call of a test process also drops
+    /// the test databases of runs that are over; `make test-db-clean` drops them all.
     pub async fn fresh_db() -> Db {
         let base = std::env::var("TEST_DATABASE_URL")
             .or_else(|_| std::env::var("DATABASE_URL"))
             .unwrap_or_else(|_| {
                 panic!("TEST_DATABASE_URL or DATABASE_URL must be set for integration tests (run `make up`)")
             });
-        let name = format!("bragnan_test_{}", Uuid::new_v4().simple());
+        let name = throwaway_name(TEST_PREFIX);
         let mut admin = PgConnection::connect(&base)
             .await
             .unwrap_or_else(|e| panic!("connect: {e}"));
-        // `name` is generated from a UUID above, never from external input.
+        if !SWEPT.swap(true, Ordering::SeqCst) {
+            drop_stale(&mut admin, TEST_PREFIX, TEST_MAX_AGE).await;
+        }
+        // `name` is generated above, never taken from external input.
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
             .execute(&mut admin)
             .await
@@ -267,6 +364,41 @@ pub mod testing {
         match tail {
             Some(t) => format!("{base}/{name}?{t}"),
             None => format!("{base}/{name}"),
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        const HOUR: Duration = Duration::from_secs(3600);
+
+        #[test]
+        fn new_names_carry_their_creation_time() {
+            let name = throwaway_name(TEST_PREFIX);
+            assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now()), Leftover::Keep);
+            assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now() + 3601), Leftover::Stale);
+            assert!(name.len() < 64, "PostgreSQL cuts names at 63 bytes: {name}");
+        }
+
+        #[test]
+        fn only_our_own_databases_are_touched() {
+            let old = "bragnan_test_0123456789abcdef0123456789abcdef";
+            assert_eq!(leftover(old, TEST_PREFIX, HOUR, 0), Leftover::Unknown);
+            for name in [
+                "bragnan",
+                "bragnan_lab",
+                "bragnan_eval_1_abc",
+                "bragnan_test_1_A\"; DROP",
+                "bragnan_test_yesterday_abc",
+                "bragnan_test_short",
+            ] {
+                assert_eq!(
+                    leftover(name, TEST_PREFIX, HOUR, u64::MAX),
+                    Leftover::Keep,
+                    "{name}"
+                );
+            }
         }
     }
 }

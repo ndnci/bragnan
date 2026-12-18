@@ -978,6 +978,8 @@ async fn profiles_prices_budgets_and_usage() {
     assert_eq!(s, StatusCode::CREATED, "{b}");
     assert_eq!(b["currency"], "USD");
     let budget = &b["budgets"][0];
+    assert_eq!(budget["applies_to_you"], json!(true));
+    assert!(budget["subject"].is_null(), "your own limit needs no name");
     assert_eq!(budget["editable"], true);
     let id = budget["id"].as_str().unwrap();
     let (s, _, b) = call(

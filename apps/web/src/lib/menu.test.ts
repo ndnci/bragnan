@@ -1,28 +1,40 @@
 import { describe, expect, it } from "vitest";
-import { menuItems, orbitalPosition } from "./menu";
+import { isNear, menuFor, menuItems, orbitalAngle, orbitalPosition } from "./menu";
 
-describe("orbital menu geometry", () => {
-  it("places the first item at 6 o'clock", () => {
-    const p = orbitalPosition(0, menuItems.length, 100);
-    expect(p.x).toBeCloseTo(0);
-    expect(p.y).toBeCloseTo(100);
+describe("the menu around the sphere", () => {
+  it("starts at 6 o'clock and turns clockwise", () => {
+    const at = (angle: number) => orbitalPosition(angle, 100);
+    expect(at(0).x).toBeCloseTo(0);
+    expect(at(0).y).toBeCloseTo(100); // 6 o'clock
+    expect(at(90).x).toBeCloseTo(-100); // 9 o'clock
+    expect(at(180).y).toBeCloseTo(-100); // noon
+    expect(at(270).x).toBeCloseTo(100); // 3 o'clock
   });
 
   it("spreads items regularly over 360°", () => {
     const n = menuItems.length;
-    const pts = menuItems.map((_, i) => orbitalPosition(i, n, 1));
-    for (const p of pts) expect(Math.hypot(p.x, p.y)).toBeCloseTo(1);
-    const angles = pts.map((p) => Math.atan2(p.y, p.x));
-    for (let i = 1; i < n; i++) {
-      let d = (angles[i] ?? 0) - (angles[i - 1] ?? 0);
-      if (d < 0) d += 2 * Math.PI;
-      expect(d).toBeCloseTo((2 * Math.PI) / n);
-    }
+    const angles = menuItems.map((_, i) => orbitalAngle(i, n));
+    expect(angles[0]).toBe(0);
+    angles.slice(1).forEach((a, i) => expect(a - angles[i]!).toBeCloseTo(360 / n));
+    expect(360 - angles.at(-1)!).toBeCloseTo(360 / n);
   });
 
-  it("starts with Activity (eye) and ends with Settings", () => {
-    expect(menuItems[0]?.id).toBe("activity");
-    expect(menuItems.at(-1)?.id).toBe("settings");
-    expect(menuItems).toHaveLength(10);
+  it("is one list, with Administration for administrators only", () => {
+    const admin = menuFor({ is_instance_admin: true }).map((m) => m.id);
+    expect(admin).toEqual(menuItems.map((m) => m.id));
+    expect(admin[0]).toBe("activity");
+    expect(admin.slice(-2)).toEqual(["account", "admin"]);
+    expect(menuFor({ is_instance_admin: false }).map((m) => m.id)).toEqual(admin.slice(0, -1));
+    expect(menuFor(null).map((m) => m.id)).not.toContain("admin");
+  });
+
+  it("forgives a click just beside a button, not one far from all", () => {
+    const boxes = [{ left: 100, top: 100, right: 140, bottom: 140 }];
+    expect(isNear(120, 120, boxes)).toBe(true);
+    expect(isNear(170, 120, boxes)).toBe(true);
+    expect(isNear(160, 160, boxes)).toBe(true);
+    expect(isNear(175, 175, boxes)).toBe(false); // 49 px away, diagonally
+    expect(isNear(400, 120, boxes)).toBe(false);
+    expect(isNear(0, 0, [])).toBe(false);
   });
 });

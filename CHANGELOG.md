@@ -6,10 +6,34 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Development
+
+- Test databases no longer pile up: each one carries its creation time in its name, and the first
+  test of a run drops those of runs that are over. `make test-db-clean` also drops the
+  evaluations' databases and leaves alone the ones still in use.
+- Rust builds stay on the computer: `scripts/cargo-docker.sh` refuses to run where cargo works
+  natively (`BRAGNAN_CARGO_DOCKER=1` to insist), a Claude Code hook stops AI agents from building
+  in a container or keeping build output in a Docker volume, and `make doctor` reports free space,
+  `target/`, such volumes and the number of test databases.
+
 ### Documentation
 - **Try the demo** at <https://docs.bragnan.com/demo/>: the real interface with fictional data,
   in your browser, with an account that has history and a new one. It answers from a recording of
   a demo instance made with the screenshots; what you change is gone when you leave (ADR-0047).
+
+### Home screen
+- A calmer home: the sphere, a greeting and the composer. What Bragnan knows floats around the
+  sphere as planets, always at the same place; what it recalls for a request lights up, and a new
+  topic is born from the sphere.
+- Turn the sphere with the mouse, a finger or the keyboard. Each state has its own color, light
+  mode has a real glow, and a soft light follows the mouse (off in **My Bragnan → Profile**).
+- The menu opens like a clock, all around the sphere, and stays open when you click near it. The
+  menu of your avatar lists the same places, with the light or dark switch.
+- A new guide darkens the screen and points at the real buttons. Ask Bragnan where something is
+  and it shows you, step by step; it never clicks for you (ADR-0059).
+- Settings are in two places named by who they affect: **My Bragnan** (you) and
+  **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
+  voice models are in Administration (ADR-0060).
 
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
@@ -25,6 +49,8 @@ its Conventional Commits.
 - How you know someone is a list in your language, and you can still type your own words.
 - Statistics mention the daily summary of old data only when the period you look at includes it.
 - Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
 
 ### Automations
 - **Automations come from the chat.** Ask for something that repeats or needs watching ("tell me
@@ -57,7 +83,7 @@ its Conventional Commits.
 - An automation's result now reaches you as a notification under its subject.
 
 ### Accounts
-- Change your password in **Settings → Security**; your other browsers and devices are signed out.
+- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
 - A sign-in provider can now open an instance without a setup link or an invitation, when the
   operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
   first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
@@ -89,7 +115,7 @@ its Conventional Commits.
   spending limit (ADR-0054).
 
 ### Imports
-- **Move from another assistant** in **Settings → Import**: upload an archive of OpenClaw,
+- **Move from another assistant** in **My Bragnan → Import**: upload an archive of OpenClaw,
   Hermes Agent or Claude Code, or a ChatGPT export. A preview shows where each part goes; then
   instructions and memory become memories, skills wait for your review, conversations are kept
   read only, the secrets you tick go to your vault or become model providers, and every other
@@ -142,10 +168,15 @@ its Conventional Commits.
 
 ### Assistant
 - One assistant, one name: it is Bragnan for everyone. Setup no longer asks you to name your
-  agent, the interface says "Bragnan" where it said "your agent", and Settings → Agent is now
-  Settings → Bragnan. API clients: `agent_name` is ignored in setup, invitation and profile
+  agent, and the interface says "Bragnan" where it said "your agent". API clients: `agent_name` is ignored in setup, invitation and profile
   requests, `GET /api/v1/me` no longer returns `agent.name`, and `bragnan admin create` no
   longer takes `--agent-name` (ADR-0038).
+- Paste images, documents and long texts in the composer: they show as thumbnails you can look at
+  or remove. A text of more than 4,000 characters becomes an attachment, or goes back in the
+  message with **Insert**. The assistant now reads attached texts over
+  64 KB too, part by part.
+- Voice input opens a pill with waves that follow your voice, the time, and buttons to finish or
+  cancel (Escape).
 
 ### Activity
 - A step that ran a program shows its code. **Make it an app** puts a request in the composer to

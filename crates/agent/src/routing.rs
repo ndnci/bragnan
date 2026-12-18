@@ -326,7 +326,7 @@ async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolv
             profile,
             Err(NoModel {
                 code: "no_model_selected",
-                message: "Choose a model for your provider in Settings → Models.",
+                message: "Choose a model for your provider in My Bragnan → Models.",
             }),
             None,
         ));
@@ -345,7 +345,7 @@ async fn resolve(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<Resolv
 const NO_LOCAL: NoModel = NoModel {
     code: "no_local_model",
     message: "Private mode only uses local models, and none is available. Add a local model \
-              (for example Ollama) in Settings → Models, or choose another profile.",
+              (for example Ollama) in My Bragnan → Models, or choose another profile.",
 };
 
 #[cfg(test)]

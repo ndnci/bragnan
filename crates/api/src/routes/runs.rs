@@ -45,6 +45,10 @@ pub struct CreateRunRequest {
     /// Files to attach (upload them to Files first). At most 10.
     #[serde(default)]
     pub attachments: Vec<Uuid>,
+    /// This client can show a guide over its screens (the `guide.shown` event). Without it the
+    /// agent explains the way in words.
+    #[serde(default)]
+    pub shows_guides: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -218,6 +222,7 @@ pub async fn create(
             context_id: req.context_id,
             automation: None,
             attachments: req.attachments,
+            shows_guides: req.shows_guides,
         },
     )
     .await?;

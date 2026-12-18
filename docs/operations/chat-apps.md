@@ -1,7 +1,7 @@
 # Chat apps: Telegram and WhatsApp
 
 People can talk to their assistant from Telegram or WhatsApp, answer its approval requests there
-and get notifications there. Each person links their own chat in Your account → Chats with a
+and get notifications there. Each person links their own chat in My Bragnan → Chats with a
 one-time code. Design: ADR-0022.
 
 Set the variables below in the environment of **both the API and the worker**. Prefer the `_FILE`
@@ -71,7 +71,7 @@ title", or the number of new messages.
 
 ## Checking
 
-- Your account → Chats shows the apps this instance has. *Link* makes a code and a link that opens
+- My Bragnan → Chats shows the apps this instance has. *Link* makes a code and a link that opens
   the chat with the code ready to send.
 - The worker logs a line when an app refuses a message (`chat answer not sent`, `chat
   notification refused`: the bot was blocked, a template is missing). Tokens never appear in logs.

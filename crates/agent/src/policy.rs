@@ -9,7 +9,7 @@
 //!   an attached file), an outgoing (`external`) call asks even when a rule or the risk would let
 //!   it run, unless it stays on a site the request already opened (ADR-0039).
 //!
-//! Rules are written only by the user, through the API (Settings → Permissions) or by answering an
+//! Rules are written only by the user, through the API (My Bragnan → Permissions) or by answering an
 //! approval with "remember". No tool can write them (see `tools::Registry::register`).
 
 use bragnan_core::error::{Error, ErrorKind};
@@ -92,7 +92,7 @@ pub async fn halted(tx: &mut Tx, scope: Scope) -> Result<Option<&'static str>, E
             .await
             .map_err(db_err)?
             .flatten();
-    Ok(agent.map(|_| "Your agent is stopped (kill switch). Turn it back on in Settings → Permissions."))
+    Ok(agent.map(|_| "Your agent is stopped (kill switch). Turn it back on in My Bragnan → Permissions."))
 }
 
 async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
@@ -147,9 +147,10 @@ pub fn effective(rule: Option<Rule>, def: &ToolDef) -> Decision {
         return Decision::Allow;
     }
     match (rule, def.risk) {
-        (Some(Rule::Deny), _) => {
-            Decision::Deny(format!("You blocked “{}” in Settings → Permissions.", def.title))
-        }
+        (Some(Rule::Deny), _) => Decision::Deny(format!(
+            "You blocked “{}” in My Bragnan → Permissions.",
+            def.title
+        )),
         (Some(Rule::Ask), _) | (_, Risk::Critical) => Decision::Ask,
         (Some(Rule::Allow), _) | (None, Risk::Low) => Decision::Allow,
         (None, Risk::Sensitive) => Decision::Ask,

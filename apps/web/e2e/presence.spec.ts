@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
+// Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -12,6 +12,22 @@ test.describe.configure({ mode: "serial" });
 const email = "e2e-admin@example.test";
 const password = `e2e-${Math.random().toString(36).slice(2)}-passphrase`;
 let page: Page;
+
+/**
+ * Axe on a still page: transitions and animations that end are let finish first, so a colour
+ * is never measured half way through a fade. Endless ones (the sphere's glow) are left running.
+ */
+async function still() {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
+  return new AxeBuilder({ page });
+}
 
 test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext({ permissions: ["notifications", "microphone"] })).newPage();
@@ -111,7 +127,7 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
   ).toContainText(/This server: \d+ GB of memory, \d+ processor threads\./);
   await page.screenshot({ path: "e2e/.results/setup-assistant.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
@@ -131,24 +147,50 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
 });
 
 test("presence screen: sphere, status, composer, guide", async () => {
-  await expect(page.getByRole("status").filter({ hasText: "Here when you need me" })).toBeVisible();
+  // Only what is useful: no logo, slogan, idle status, theme, guide or settings buttons.
+  await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
+  await expect(page.getByText(/Here when you need me|Your intelligence|Not another chatbot/)).toHaveCount(0);
+  await expect(page.locator("header").getByRole("button")).toHaveCount(3);
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
-  // The guide starts once the setup assistant closes and opens the orbital menu.
-  await expect(page.getByRole("dialog", { name: "Meet Bragnan" })).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Dismiss" }).click();
+  // The tour starts once the setup assistant closes. Using the control it shows goes on.
+  await expect(page.getByRole("dialog", { name: "This is Bragnan" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/presence-first-visit.png" });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Everything is around it" });
+  await expect(menu).toBeVisible();
+  await expect(menu).toContainText("2 of 7");
+  await expect(page.getByRole("menuitem", { name: "Memory" })).toBeVisible();
+  // The rest of the screen is out of reach, and a click there changes nothing.
+  await page.mouse.click(30, 300);
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next" }).click();
+  // It opens the panel the place is in, then leaves it for the next one.
+  await expect(page.getByRole("dialog", { name: "Make it yours" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Profile" })).toBeVisible();
+  const results = await (await still()).include('[data-testid="guide"]').analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("dialog", { name: "Or just speak" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Profile" })).toHaveCount(0);
+  await page.keyboard.press("ArrowRight");
+  await page.getByRole("button", { name: "Got it" }).click();
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+  // It was seen: another visit does not start it again.
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
+  await expect(page.getByTestId("guide")).toHaveCount(0);
 });
 
-test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async () => {
+test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
   const orb = page.getByRole("button", { name: /Open menu|Close menu/ });
   // The guide may have left the menu open: start from a closed menu so focus handling is exercised.
   if ((await orb.getAttribute("aria-expanded")) === "true") await orb.click();
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await orb.click();
   const items = page.getByRole("menuitem");
-  await expect(items).toHaveCount(10);
+  await expect(items).toHaveCount(11);
+  const places = await items.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
   const orbBox = (await orb.boundingBox())!;
   const first = (await items.first().boundingBox())!;
   expect(Math.abs(first.x + first.width / 2 - (orbBox.x + orbBox.width / 2))).toBeLessThan(4);
@@ -157,10 +199,90 @@ test("orbital menu: 10 items, first at 6 o'clock, keyboard and Escape", async ()
   await page.keyboard.press("ArrowRight");
   await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(items.nth(9)).toBeFocused();
+  await expect(items.nth(10)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
+
+  // A click just beside a button is a miss; one far from all closes the menu.
+  await orb.click();
+  await page.mouse.click(first.x + first.width / 2, first.y + first.height + 20);
+  await expect(orb).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(30, 300);
+  await expect(orb).toHaveAttribute("aria-expanded", "false");
+
+  // The menu of the avatar has the same places, in the same order, then signing out.
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  await expect(page.getByRole("menuitem")).toHaveText([...(places as string[]), "Sign out of this device"]);
+  await page.keyboard.press("Escape");
+});
+
+test("the menu opens like the hand of a clock, and closes backwards", async ({ browser }) => {
+  const moving = await (
+    await browser.newContext({
+      storageState: await page.context().storageState(),
+      reducedMotion: "no-preference",
+    })
+  ).newPage();
+  await moving.goto("/");
+  const orb = moving.locator('[data-guide="sphere"]');
+  await expect(orb).toBeVisible();
+  /**
+   * The angle of each item, clockwise from 6 o'clock, while the menu opens or closes. The
+   * transitions are paused and moved through every 10 ms instead of raced: a slow machine sees
+   * the same frames as a fast one.
+   */
+  const film = () =>
+    orb.evaluate(async (el: HTMLElement) => {
+      const items = [...document.querySelectorAll(".orbit-item")];
+      const angles = () =>
+        items.map((i) => Number.parseFloat(getComputedStyle(i).getPropertyValue("--angle")));
+      const frames: number[][] = [angles()];
+      el.click();
+      await new Promise((r) => requestAnimationFrame(r));
+      angles();
+      const animations = items.flatMap((i) => i.getAnimations());
+      for (const a of animations) a.pause();
+      const end = Math.max(0, ...animations.map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0)));
+      for (let t = 0; t <= end; t += 10) {
+        for (const a of animations) a.currentTime = t;
+        frames.push(angles());
+      }
+      for (const a of animations) a.finish();
+      frames.push(angles());
+      return frames;
+    });
+  const opening = await film();
+  expect(opening.at(-1)!.map(Math.round)).toEqual(opening[0]!.map((_, i) => Math.round((i * 360) / 11)));
+  // Half way, the items not yet at their place travel together with the hand.
+  const middle = opening.find((f) => f[10]! > 60 && f[10]! < 280);
+  expect(middle, "the items are seen on their way").toBeDefined();
+  expect(middle!.filter((a) => Math.abs(a - middle![10]!) < 0.01).length).toBeGreaterThan(1);
+  expect(opening.every((f, i) => i === 0 || f[10]! >= opening[i - 1]![10]!)).toBe(true);
+  const closing = await film();
+  expect(closing.at(-1)).toEqual(opening[0]!.map(() => 0));
+  expect(closing.every((f, i) => i === 0 || f[10]! <= closing[i - 1]![10]!)).toBe(true);
+  await moving.context().close();
+});
+
+test("the sphere turns under the hand, and a drag is not a click", async () => {
+  const orb = page.locator('[data-guide="sphere"]');
+  const box = (await orb.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const sphere = () => page.screenshot({ clip: { x: x - 90, y: y - 90, width: 180, height: 180 } });
+  const before = await sphere();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 8; i++) await page.mouse.move(x + i * 12, y + i * 4);
+  await page.mouse.up();
+  await expect(orb).toHaveAttribute("aria-expanded", "false");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(500);
+  expect((await sphere()).equals(before)).toBe(false);
+  // A plain click still opens the menu.
+  await orb.click();
+  await expect(orb).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
 });
 
 test("agent run: a message streams a reply from the offline test model", async () => {
@@ -187,7 +309,7 @@ test("agent run: a message streams a reply from the offline test model", async (
 });
 
 test("models: add a provider, test it and pick its model", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   await expect(page.getByText(/No model provider yet/)).toBeVisible();
   await page.getByRole("button", { name: "Add a provider" }).click();
@@ -202,7 +324,7 @@ test("models: add a provider, test it and pick its model", async () => {
   // The offline model declares every capability.
   await expect(card.getByRole("list", { name: "Capabilities" }).getByRole("listitem")).toHaveCount(5);
   // Adding tests the connection and selects the first model it reports.
-  await expect(card.getByRole("combobox", { name: "Model" })).toHaveValue(/bragnan-offline-echo/);
+  await expect(card).toContainText("bragnan-offline-echo");
   await page.screenshot({ path: "e2e/.results/settings-models.png" });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -239,7 +361,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/approval-done.png" });
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Permissions" }).click();
   const toolRow = page.getByTestId("tool-delete_task");
   await expect(toolRow).toContainText("Now: runs on its own");
@@ -261,9 +383,14 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
 });
 
 test("models: take back a provider shared with everyone, then share it again", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  // My Bragnan shows it without its controls, and leads to where it is managed.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   const card = page.getByRole("listitem", { name: "Offline test model" });
+  await expect(page.getByRole("region", { name: "Shared with everyone here" })).toContainText("Offline test");
+  await expect(card.getByRole("switch")).toHaveCount(0);
+  await page.getByRole("button", { name: "Manage in Administration" }).click();
+  await expect(page.getByRole("tab", { name: "Shared models", selected: true })).toBeVisible();
   const share = card.getByRole("switch", { name: "Share with everyone" });
   const badge = card.getByText("Shared", { exact: true });
   // An administrator's local model is shared from the start. Taking it back says who uses it first.
@@ -277,22 +404,28 @@ test("models: take back a provider shared with everyone, then share it again", a
   await page.screenshot({ path: "e2e/.results/settings-models-sharing.png" });
   await stop.click();
   await expect(taking).toBeHidden();
+  // Taken back, it leaves Administration for My Bragnan, where it can be shared again.
+  await expect(card).toHaveCount(0);
+  await expect(page.getByText("No shared model yet.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
   await expect(share).not.toBeChecked();
   await expect(badge).toBeHidden();
   await expect(card.getByText("Default")).toBeVisible();
-  // Shared again, as the stories after this one expect.
   await share.click();
   const sharing = page.getByRole("dialog", { name: "Share Offline test model with everyone?" });
   await expect(sharing).toContainText("billed to its key");
   await sharing.getByRole("button", { name: "Share", exact: true }).click();
   await expect(sharing).toBeHidden();
-  await expect(share).toBeChecked();
+  await expect(page.getByRole("region", { name: "Shared with everyone here" })).toBeVisible();
+  await expect(card.getByRole("switch")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("budgets: model order, a price, a spending limit and the cost of a run", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
   const profile = page.getByRole("region", { name: "Model profile" });
   await profile.getByRole("button", { name: "Add a model" }).click();
@@ -317,6 +450,11 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   // Runs so far had no price: their cost is unknown, never zero.
   await expect(page.getByTestId("usage-table")).toBeVisible();
   await expect(page.getByText(/no known price/)).toBeVisible();
+  // The model is shared with everyone: its price is set in Administration.
+  await expect(page.getByRole("button", { name: "New price" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Limits & prices" }).click();
   await page.getByRole("button", { name: "New price" }).click();
   const prices = page.getByRole("form", { name: "New price" });
   await prices.getByRole("combobox", { name: "Provider" }).click();
@@ -326,7 +464,14 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await prices.getByRole("textbox", { name: "Output (USD / M tokens)" }).fill("2");
   await prices.getByRole("button", { name: "Add price" }).click();
   await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
+  await page.screenshot({ path: "e2e/.results/administration-limits.png" });
+  await page.keyboard.press("Escape");
 
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Usage & budgets" }).click();
+  // Seen here too, without the button that deletes it.
+  await expect(page.getByTestId("price")).toContainText("bragnan-offline-echo");
+  await expect(page.getByTestId("price").getByRole("button")).toHaveCount(0);
   await page.getByRole("button", { name: "New limit" }).click();
   const limit = page.getByRole("form", { name: "New limit" });
   await limit.getByRole("textbox", { name: "Amount (USD)" }).fill("5");
@@ -351,8 +496,8 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await page.screenshot({ path: "e2e/.results/run-cost.png" });
 });
 
-/** Opens Your account or Administration from the account menu (the avatar). */
-async function openAccount(item: "Your account" | "Administration") {
+/** Opens My Bragnan or Administration from the menu of the avatar. */
+async function openAccount(item: "My Bragnan" | "Administration") {
   await page.getByRole("button", { name: /^Account menu for / }).click();
   await page.getByRole("menuitem", { name: item }).click();
 }
@@ -466,7 +611,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(dialog.getByText("Connections", { exact: true })).toBeVisible();
   await expect(dialog.getByRole("radiogroup", { name: "Depth" })).toBeVisible();
   await dialog.getByRole("button", { name: "Zoom in" }).click();
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.screenshot({ path: "e2e/.results/memory-graph.png" });
@@ -520,7 +665,9 @@ test("history: reopen a past request from the composer and move it to another to
   await expect(
     page.getByRole("dialog", { name: "Recent requests" }).getByRole("button", { name: /^Plan a picnic/ }),
   ).toContainText("topic Weekend plans");
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  // Checked once it has finished fading in: half-transparent text is not what the person reads.
+  await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCSS("opacity", "1");
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -642,7 +789,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 });
 
 test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
   // Headless browsers may not offer Web Push at all: any explained state is fine here.
@@ -975,8 +1122,8 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  // Settings → Storage: usage and the local disk in use.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  // My Bragnan → Storage: usage and the local disk in use.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Storage" }).click();
   const settings = page.getByRole("dialog");
   await expect(settings.getByRole("region", { name: "Your storage" })).toContainText("used");
@@ -1028,7 +1175,7 @@ test("composer: attached files go to Files and the agent receives them", async (
     mimeType: "text/plain",
     buffer: Buffer.from("Launch on Monday."),
   });
-  await expect(page.getByRole("list", { name: "Attach files" })).toContainText("brief.txt");
+  await expect(page.getByRole("list", { name: "Attachments" })).toContainText("brief.txt");
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Summarize this");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   await expect(page.getByLabel("Attached files")).toContainText("brief.txt");
@@ -1038,6 +1185,81 @@ test("composer: attached files go to Files and the agent receives them", async (
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/composer-attachment.png" });
+});
+
+/** A paste event carrying what the clipboard holds, as the browser makes one. */
+async function paste(clip: { text?: string; png?: string }) {
+  await page.getByRole("textbox", { name: "Message Bragnan" }).evaluate((el: HTMLTextAreaElement, c) => {
+    const data = new DataTransfer();
+    if (c.text) data.setData("text/plain", c.text);
+    if (c.png) {
+      const bytes = Uint8Array.from(atob(c.png), (x) => x.charCodeAt(0));
+      data.items.add(new File([bytes], "image.png", { type: "image/png" }));
+    }
+    el.focus();
+    el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  }, clip);
+}
+
+test("composer: pasted images become thumbnails, seen large and removed after a confirmation", async () => {
+  const png =
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+  // Two screenshots have the same name and the same size: both stay, each with its number.
+  await paste({ png });
+  await paste({ png });
+  const list = page.getByRole("list", { name: "Attachments" });
+  await expect(list.getByRole("listitem")).toHaveCount(2);
+  await expect(list.getByRole("img", { name: "Pasted image 1" })).toBeVisible();
+  await page.getByRole("button", { name: "View Pasted image 2" }).click();
+  const viewer = page.getByRole("dialog", { name: "Pasted image 2" });
+  await expect(viewer.getByRole("img", { name: "Pasted image 2" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  // A file nothing can show says so on its button.
+  await page.locator('form input[type="file"]').setInputFiles({
+    name: "budget.xlsx",
+    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    buffer: Buffer.from("PK"),
+  });
+  await expect(page.getByRole("button", { name: "View budget.xlsx" })).toBeDisabled();
+  for (const name of ["budget.xlsx", "Pasted image 2", "Pasted image 1"]) {
+    await page.getByRole("button", { name: `Remove ${name}` }).click();
+    const confirm = page.getByRole("dialog", { name: "Remove this attachment?" });
+    await expect(confirm).toContainText(name);
+    await confirm.getByRole("button", { name: "Remove", exact: true }).click();
+    await expect(confirm).toHaveCount(0);
+  }
+  await expect(list).toHaveCount(0);
+});
+
+test("composer: a long pasted text is an attachment, goes back in the message, or is sent and referred to", async () => {
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  const long = "The harbour opens at dawn. ".repeat(200).trim();
+  await composer.fill("Before  after");
+  await composer.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(7, 7));
+  await paste({ text: long });
+  await expect(composer).toHaveValue("Before  after");
+  await expect(page.getByRole("list", { name: "Attachments" })).toContainText("Pasted text 1");
+  await page.getByRole("button", { name: "Insert Pasted text 1 in the message" }).click();
+  await expect(composer).toHaveValue(`Before ${long} after`);
+  await expect(page.getByRole("list", { name: "Attachments" })).toHaveCount(0);
+
+  // Too long for a message: it can only stay an attachment, and the button says why.
+  await composer.fill("a".repeat(32_001));
+  await expect(page.getByText("A message takes 32,000 characters at most: shorten it by 1.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+  await composer.fill("Sum this up");
+  await paste({ text: long.repeat(6) });
+  await expect(page.getByRole("button", { name: "Insert Pasted text 2 in the message" })).toBeDisabled();
+
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByText("See attachment “Pasted text 2”.").first()).toBeVisible();
+  await expect(page.getByLabel("Attached files")).toContainText("Pasted text 2");
+  // The model got the file named as the message says, with its contents.
+  const reply = page.getByTestId("agent-reply");
+  await expect(reply).toContainText("Attached file: Pasted text 2 - ", { timeout: 30_000 });
+  await expect(reply).toContainText("Contents of Pasted text 2");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
 });
 
 test("files: sorting rules preview, suggest, accept and undo", async () => {
@@ -1102,6 +1324,7 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   test.setTimeout(180_000);
   const bucket = await fakeBucket();
   buckets.push(bucket);
+  // The files of the stories above: five, and the long text sent from the composer.
   page.on("dialog", (d) => void d.accept());
   try {
     await openAccount("Administration");
@@ -1129,11 +1352,11 @@ test("storage: add a bucket, then move every file there with checks, a switch an
     await wizard.getByRole("combobox", { name: "To" }).click();
     await page.getByRole("option", { name: "Office bucket" }).click();
     await wizard.getByRole("button", { name: "Check" }).click();
-    await expect(wizard.getByRole("status")).toContainText("5 file versions");
+    await expect(wizard.getByRole("status")).toContainText("6 file versions");
     await wizard.getByRole("button", { name: "Start copying" }).click();
     await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-    await expect(wizard).toContainText("5 of 5 copied");
-    expect(bucket.objects.size).toBe(5);
+    await expect(wizard).toContainText("6 of 6 copied");
+    expect(bucket.objects.size).toBe(6);
     await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
     await wizard.getByRole("button", { name: "Switch now" }).click();
     await expect(wizard.getByText("Switched", { exact: true })).toBeVisible();
@@ -1192,7 +1415,7 @@ test("activity: find a past run, follow its map and timeline, inspect a step", a
   await expect(timeline).toContainText("delete_task");
   await page.screenshot({ path: "e2e/.results/activity-timeline.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -1251,7 +1474,7 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   await dialog.getByRole("textbox", { name: "Search the vault" }).fill("exam");
   await expect(dialog.getByRole("list", { name: "Vault items" }).getByRole("button")).toHaveCount(1);
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1285,7 +1508,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
   await expect(dialog.getByText("plain text", { exact: false }).first()).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/vault-import.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1362,7 +1585,7 @@ test("vault: import a LastPass CSV with a preview, then export with the account 
 });
 
 test("security: two-step sign-in with an authenticator code, then off with a recovery code", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Turn on two-step sign-in" }).click();
@@ -1380,7 +1603,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   const recovery = (await codes.first().textContent()) ?? "";
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/two-factor-codes.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await dialog.getByRole("button", { name: "I saved them" }).click();
@@ -1405,7 +1628,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible();
 
   // Turning it off asks for the password and a recovery code.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   await dialog.getByRole("button", { name: "Turn off" }).click();
   await dialog.getByLabel("Your account password").fill(password);
@@ -1418,7 +1641,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
 });
 
 test("devices: pair a command-line client with a one-time code", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pair a device" }).click();
@@ -1434,7 +1657,7 @@ test("devices: pair a command-line client with a one-time code", async () => {
   expect(code).toMatch(/^bgp_/);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/pairing.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1462,7 +1685,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
   const dir = process.env.EXTENSION_DIR;
   test.skip(!dir, "EXTENSION_DIR not provided");
   test.setTimeout(120_000);
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pair a device" }).click();
@@ -1543,7 +1766,7 @@ test("browser extension: pair with a one-time code, then share a selection with 
 });
 
 test("API tokens: a read-only token for a script, used from outside, then revoked", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Create an API token" }).click();
@@ -1556,7 +1779,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
   await expect(dialog.getByRole("list", { name: "Your API tokens" })).toContainText("Dashboard script");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/api-tokens.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1581,7 +1804,7 @@ test("API tokens: a read-only token for a script, used from outside, then revoke
 });
 
 test("single sign-on: link an account at the provider, then sign in with it", async () => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Link your Test ID account" }).click();
@@ -1595,14 +1818,14 @@ test("single sign-on: link an account at the provider, then sign in with it", as
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 
-  // Back in Bragnan, on Your account → Security, with the account listed.
+  // Back in Bragnan, on My Bragnan → Security, with the account listed.
   await expect(page.getByText("Account linked. You can now sign in with it.")).toBeVisible();
   await expect(page).not.toHaveURL(/#/);
   await expect(page.getByRole("tab", { name: "Security" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("dialog").getByRole("list", { name: "Linked accounts" })).toContainText(email);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/sso-linked.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1645,7 +1868,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
     },
   });
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("No passkeys yet.")).toBeVisible();
@@ -1660,7 +1883,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
   await expect(list).toContainText("on one device");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/passkeys.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1672,7 +1895,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
 
   // Removed, it no longer opens the door.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Security" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Remove passkey Laptop" }).click();
   await expect(page.getByRole("dialog").getByText("No passkeys yet.")).toBeVisible();
@@ -1683,7 +1906,7 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "People" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "New shared space" }).click();
@@ -1702,7 +1925,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(dialog.getByRole("list").filter({ hasText: "byron@example.test" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/people.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1755,8 +1978,8 @@ test("search: Ctrl K finds settings sections, files, requests and memories; sett
   await page.screenshot({ path: "e2e/.results/search.png", fullPage: true });
   await page.keyboard.press("Enter");
   await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true");
-  // Notifications are about you: they live in Your account.
-  const sections = page.getByRole("tablist", { name: "Account sections" });
+  // Notifications are about you: they live in My Bragnan.
+  const sections = page.getByRole("tablist", { name: "My Bragnan sections" });
   await expect(sections).toHaveAttribute("aria-orientation", "vertical");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
@@ -1817,7 +2040,7 @@ test("stats: totals, day by day with a table view, breakdowns, everyone and a CS
   await expect(dialog.getByRole("columnheader", { name: "Person" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/stats.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -1845,7 +2068,7 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/health.png" });
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
@@ -2191,7 +2414,7 @@ test("email: add an account checked against its servers, a draft, a send after a
   });
   expect(created.ok).toBe(true);
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Email" }).click();
   const panel = page.getByRole("tabpanel", { name: "Email" });
   await expect(panel.getByText("No email account yet.")).toBeVisible();
@@ -2273,7 +2496,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
     (await fetch(`${telegram}/control/sent?chat_id=${chatId}`)).json();
   const lastText = async () => (await sent()).at(-1)?.body.text ?? "";
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Chats" }).click();
   const card = dialog.getByRole("region", { name: "Chat apps" });
@@ -2330,7 +2553,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
     .toBeGreaterThan(3);
 
   // Notifications can go to the chat; approvals from it can be turned off; then unlink.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
   await expect(dialog.getByRole("switch", { name: /^Chat apps/ })).toBeChecked();
   await dialog.getByRole("tab", { name: "Chats" }).click();
@@ -2347,7 +2570,7 @@ test("chats: link Telegram with a code, talk to the assistant and approve from t
 
 test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses one", async () => {
   // A token that may change things, for the connection.
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Devices" }).click();
   await dialog.getByRole("button", { name: "Create an API token" }).click();
@@ -2362,7 +2585,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const servers = dialog.getByRole("region", { name: "MCP servers" });
   await expect(servers).toContainText("No MCP server yet.");
@@ -2393,7 +2616,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(tools.getByRole("listitem").filter({ hasText: "List tasks" })).toContainText("Read only");
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/mcp.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -2415,7 +2638,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // Removed: the assistant no longer has its tools.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   page.once("dialog", (d) => void d.accept());
   await dialog.getByRole("button", { name: "Remove Myself" }).click();
@@ -2426,7 +2649,7 @@ test("mcp: Bragnan connects to its own MCP endpoint, reviews its tools and uses 
 
 test("oauth: an MCP server that asks for a sign-in is connected in the browser, then disconnected", async () => {
   const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/mcp`;
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
   await dialog
@@ -2459,8 +2682,8 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  // Your account lists the connection; disconnecting revokes it at the service.
-  await openAccount("Your account");
+  // My Bragnan lists the connection; disconnecting revokes it at the service.
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Connected accounts" }).click();
   const connections = page.getByRole("list", { name: "Connected accounts" });
   const connection = connections.getByRole("listitem").filter({ hasText: "Team notes" });
@@ -2470,7 +2693,7 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400);
   await page.screenshot({ path: "e2e/.results/connections.png" });
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   page.once("dialog", (d) => void d.accept());
@@ -2481,7 +2704,7 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // The server now needs a new sign-in.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const signedOut = page.getByRole("dialog").getByRole("listitem").filter({ hasText: "Team notes" }).first();
   await expect(signedOut).toContainText("This server needs you to sign in.");
@@ -2509,7 +2732,7 @@ const GREETER = String.raw`const rl=require('readline').createInterface({input:p
 
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
   const servers = dialog.getByRole("region", { name: "MCP servers" });
@@ -2549,7 +2772,7 @@ test("mcp program: a server started in the code sandbox, with a sealed variable"
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
 
   // New values replace the old ones once the program started with them; then it is removed.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   await dialog
     .getByRole("listitem")
@@ -2579,8 +2802,8 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
   const site = `http://localhost:${process.env.SITE_PORT}/`;
   // Recordings are off until chosen: a picture of each step, kept a week.
-  await page.getByRole("button", { name: "Settings" }).first().click();
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Assistant" }).click();
   const browserCard = page.getByRole("region", { name: "Browser", exact: true });
   await expect(browserCard.getByRole("radio", { name: "Nothing kept" })).toBeChecked();
   await browserCard.getByText("A picture of each step", { exact: true }).click();
@@ -2611,7 +2834,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await live.getByRole("button", { name: "Take control" }).click();
   await expect(live.getByTestId("live-status")).toContainText("You are in control");
   await expect(live.getByLabel("Type into the page")).toHaveAttribute("type", "password");
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
   // The person clicks on the page's picture: the click lands on the page.
   const box = (await shot.boundingBox())!;
@@ -2640,8 +2863,8 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(live).toHaveCount(0);
   // The opening step kept a picture of the page; it can be deleted for good from the settings.
   await expect(page.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
-  await page.getByRole("button", { name: "Settings" }).first().click();
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Assistant" }).click();
   await expect(browserCard.getByTestId("browser-recordings-kept")).toContainText("1 picture kept");
   page.once("dialog", (d) => void d.accept());
   await browserCard.getByRole("button", { name: "Delete all pictures" }).click();
@@ -2654,14 +2877,13 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 });
 
 test("voice: the browser by default, a provider on purpose, a recording becomes text and the answer is read", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Voice" }).click();
   const voice = page.getByRole("region", { name: "Voice", exact: true });
   await expect(voice.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await expect(voice.getByRole("note")).toContainText("not private");
   // No voice service on this instance: the local mode is offered only with one.
   await expect(voice.getByRole("radio", { name: "This server" })).toBeDisabled();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
   await voice.getByRole("radio", { name: "A model provider" }).check();
   await voice.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -2671,6 +2893,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await voice.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
+  // The models this server can run are for everyone: Administration.
+  await page.getByRole("button", { name: "Voice models of this server" }).click();
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -2678,10 +2903,24 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   const composer = page.getByRole("textbox", { name: "Message Bragnan" });
   await composer.fill("");
   await page.getByRole("button", { name: "Voice input" }).click();
-  const stop = page.getByRole("button", { name: "Stop listening" });
-  await expect(stop).toBeVisible();
+  const pill = page.getByTestId("voice-pill");
+  await expect(pill).toHaveAttribute("data-phase", "listening");
+  await expect(composer).toBeHidden();
+  // The bars follow the fake microphone, which beeps: they rise above their rest (3 px).
+  const tallest = () =>
+    page
+      .getByTestId("voice-waves")
+      .evaluate((w) => Math.max(...[...w.children].map((b) => b.getBoundingClientRect().height)));
+  await expect.poll(tallest, { intervals: [30], timeout: 5_000 }).toBeGreaterThan(6);
+  await page.screenshot({ path: "e2e/.results/voice-pill.png" });
+  // Escape drops what was said and gives the composer back as it was.
+  await page.keyboard.press("Escape");
+  await expect(pill).toHaveCount(0);
+  await expect(composer).toHaveValue("");
+  await page.getByRole("button", { name: "Voice input" }).click();
+  await expect(pill).toHaveAttribute("data-phase", "listening");
   await page.waitForTimeout(1200);
-  if (await stop.isVisible()) await stop.click();
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
   await expect(composer).toHaveValue(/Offline test transcript: \d+ bytes of audio\/(webm|ogg) received\./, {
     timeout: 15_000,
   });
@@ -2695,7 +2934,7 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await spoken;
 
   // Back to the browser's speech, nothing read aloud, for the stories that follow.
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Voice" }).click();
   await voice.getByRole("radio", { name: "Your browser" }).check();
   await voice.getByRole("switch", { name: "Read answers aloud" }).uncheck();
@@ -2705,26 +2944,62 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("the agent shows where something is, once, then on demand", async () => {
+  const steps = [
+    { place: "avatar", text: "Open your menu." },
+    { place: "section.budgets", text: "Your spending limits are here." },
+  ];
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  await composer.fill(`Where are my limits? [[tool:show_in_app ${JSON.stringify({ steps })}]]`);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const first = page.getByRole("dialog", { name: "Your menu" });
+  await expect(first).toBeVisible({ timeout: 30_000 });
+  await expect(first).toContainText("Open your menu.");
+  await page.getByRole("button", { name: /^Account menu for / }).click();
+  const second = page.getByRole("dialog", { name: "Usage & budgets" });
+  await expect(second).toContainText("Your spending limits are here.");
+  await expect(page.getByRole("tab", { name: "Usage & budgets" })).toHaveAttribute("aria-selected", "true");
+  // Escape leaves the guide, not the panel it opened.
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "Usage & budgets" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Show me again" }).click();
+  await expect(first).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("guide")).toHaveCount(0);
+});
+
 test("settings: sections, theme and language", async () => {
-  await page.getByRole("button", { name: "Settings" }).first().click();
+  await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
-  await page.getByRole("tab", { name: "Bragnan" }).click();
+  await page.getByRole("tab", { name: "Assistant" }).click();
   // One name for everyone: nothing to rename, only the guide and the setup assistant.
   await expect(page.getByRole("textbox", { name: "Agent name" })).toHaveCount(0);
   await expect(
-    page.getByRole("tabpanel", { name: "Bragnan" }).getByRole("button", { name: "Replay the guide" }),
+    page.getByRole("tabpanel", { name: "Assistant" }).getByRole("button", { name: "Take the tour" }),
   ).toBeVisible();
-  // Settings hold how the assistant works; what is about you is in Your account.
-  const sections = page.getByRole("tablist", { name: "Settings sections" });
+  // Two spaces and no more: what is yours, and what applies to everyone. Each says so.
+  await expect(page.getByRole("dialog").getByText("Only you", { exact: true })).toBeVisible();
+  const sections = page.getByRole("tablist", { name: "My Bragnan sections" });
   await expect(sections.getByRole("tab")).toHaveText([
-    "Bragnan",
+    "Profile",
+    "Security",
+    "Devices",
+    "People",
+    "Assistant",
     "Models",
     "Voice",
-    "Usage & budgets",
     "Permissions",
-    "Storage",
+    "Usage & budgets",
+    "Notifications",
     "Email",
+    "Chats",
+    "Connected accounts",
     "Other apps (MCP)",
+    "Storage",
     "Import",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
@@ -2746,16 +3021,7 @@ test("settings: sections, theme and language", async () => {
   const message = page.getByRole("textbox", { name: "Message Bragnan" });
   await message.focus();
   expect(await message.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
-  await openAccount("Your account");
-  await expect(page.getByRole("tablist", { name: "Account sections" }).getByRole("tab")).toHaveText([
-    "Profile",
-    "Security",
-    "Devices",
-    "Notifications",
-    "Chats",
-    "Connected accounts",
-    "People",
-  ]);
+  await openAccount("My Bragnan");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(400); // let the panel finish fading in
   await page.screenshot({ path: "e2e/.results/account-profile.png" });
@@ -2763,8 +3029,12 @@ test("settings: sections, theme and language", async () => {
   await expect(page.getByText("This device", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await openAccount("Administration");
+  await expect(page.getByRole("dialog").getByText("Everyone", { exact: true })).toBeVisible();
   await expect(page.getByRole("tablist", { name: "Administration sections" }).getByRole("tab")).toHaveText([
     "Instance",
+    "Shared models",
+    "Limits & prices",
+    "Voice models",
     "Memory search",
     "File storage",
     "Updates",
@@ -2774,32 +3044,39 @@ test("settings: sections, theme and language", async () => {
   await page.screenshot({ path: "e2e/.results/administration.png" });
   await page.keyboard.press("Escape");
 
-  // The header button names the theme it switches to.
+  // The theme is a small switch in the menu of the avatar.
+  const theme = async (name: string) => {
+    await page.getByRole("button", { name: /^Account menu for / }).click();
+    // The radio itself is hidden: people click its label, as here.
+    await page.getByRole("radiogroup", { name: "Theme" }).locator("label").filter({ hasText: name }).click();
+    await expect(page.getByRole("radio", { name })).toBeChecked();
+    await page.keyboard.press("Escape");
+  };
   const html = page.locator("html");
-  await page.getByRole("button", { name: "Theme: Dark" }).click();
+  await theme("Dark");
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "dark");
-  await page.mouse.move(0, 0); // drop the tooltip before the screenshot
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(600);
   await page.screenshot({ path: "e2e/.results/presence-dark.png" });
-  await page.getByRole("button", { name: "Theme: Light" }).click();
+  await theme("Light");
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "light");
   await page.mouse.move(0, 0);
   await page.waitForTimeout(600);
   await page.screenshot({ path: "e2e/.results/presence-light.png" });
 
-  await openAccount("Your account");
+  await openAccount("My Bragnan");
   await page.getByRole("combobox", { name: "Language" }).click();
   await page.getByRole("option", { name: "Français" }).click();
   // A notification may still be shown with its own close button: close the panel itself.
   await page.getByRole("dialog").getByRole("button", { name: "Fermer" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // The run result replaced the greeting; the interface itself is now in French.
-  await expect(page.getByRole("button", { name: "Paramètres" }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ouvrir le menu" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Écrire à Bragnan" })).toBeVisible();
 });
 
 test("accessibility: no serious axe violations on the presence screen", async () => {
-  const results = await new AxeBuilder({ page }).analyze();
+  const results = await (await still()).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 });

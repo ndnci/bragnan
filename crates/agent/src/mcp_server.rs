@@ -106,7 +106,7 @@ pub async fn call(
         Decision::Ask => {
             return Ok(CallResult::refused(format!(
                 "“{}” asks for the person's approval, which cannot be given from here. They can allow it in \
-                 Bragnan → Settings → Permissions.",
+                 Bragnan → My Bragnan → Permissions.",
                 def.title
             )));
         }

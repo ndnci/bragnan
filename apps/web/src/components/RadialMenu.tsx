@@ -2,12 +2,18 @@
 
 import { useMediaQuery } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { menuItems, orbitalPosition } from "@/lib/menu";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useMe } from "@/lib/api";
+import { isNear, menuFor, orbitalAngle } from "@/lib/menu";
 import { useUi } from "@/lib/store";
 
+/** One turn of the hand, opening or closing (milliseconds). */
+const TURN_MS = 620;
+
 /**
- * Orbital menu around the sphere: 360°, first item at 6 o'clock, regular spacing.
+ * Orbital menu around the sphere: 360°, first item at 6 o'clock, regular spacing. It opens like the
+ * hand of a clock: the items leave 6 o'clock together, clockwise, and each stops at its place;
+ * closing plays it backwards (globals.css, `.orbit`).
  * Keyboard: arrows move around the circle, Home/End jump, Escape closes and returns focus to the sphere.
  * Below 380px wide the circle is replaced by an accessible vertical list.
  */
@@ -19,6 +25,8 @@ export function RadialMenu({
   orbButton: React.RefObject<HTMLButtonElement | null>;
 }) {
   const t = useTranslations("menu");
+  const { data: me } = useMe();
+  const items = menuFor(me?.user);
   const open = useUi((s) => s.menuOpen);
   const setMenuOpen = useUi((s) => s.setMenuOpen);
   const openPanel = useUi((s) => s.openPanel);
@@ -28,8 +36,29 @@ export function RadialMenu({
 
   useEffect(() => {
     // Focusing the first item triggers its onFocus handler, which updates focusIndex.
-    if (open) requestAnimationFrame(() => refs.current[0]?.focus());
+    if (open) requestAnimationFrame(() => refs.current[0]?.focus({ preventScroll: true }));
   }, [open]);
+
+  // A click away closes the menu; one just beside a button is a miss, and changes nothing.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      const buttons = [orbButton.current, ...refs.current].filter((b) => b !== null);
+      if (
+        isNear(
+          e.clientX,
+          e.clientY,
+          buttons.map((b) => b.getBoundingClientRect()),
+        )
+      )
+        return;
+      // The guide talks about the menu while it is open.
+      if (e.target instanceof Element && e.target.closest("[data-keeps-menu]")) return;
+      setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open, orbButton, setMenuOpen]);
 
   const close = () => {
     setMenuOpen(false);
@@ -37,7 +66,7 @@ export function RadialMenu({
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const n = menuItems.length;
+    const n = items.length;
     let next = focusIndex;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (focusIndex + 1) % n;
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (focusIndex - 1 + n) % n;
@@ -53,8 +82,6 @@ export function RadialMenu({
     refs.current[next]?.focus();
   };
 
-  const radius = areaSize * 0.445;
-
   if (compact) {
     if (!open) return null;
     return (
@@ -64,13 +91,14 @@ export function RadialMenu({
         onKeyDown={onKeyDown}
         className="fixed inset-x-3 bottom-40 z-20 max-h-[50dvh] overflow-auto rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow)]"
       >
-        {menuItems.map(({ id, icon: Icon }, i) => (
+        {items.map(({ id, icon: Icon }, i) => (
           <button
             key={id}
             ref={(el) => {
               refs.current[i] = el;
             }}
             role="menuitem"
+            data-guide={`menu.${id}`}
             tabIndex={i === focusIndex ? 0 : -1}
             onFocus={() => setFocusIndex(i)}
             onClick={() => openPanel(id)}
@@ -89,21 +117,15 @@ export function RadialMenu({
 
   return (
     <div
-      className="pointer-events-none absolute inset-0"
+      className="orbit pointer-events-none absolute inset-0"
       role={open ? "menu" : undefined}
       aria-label={open ? t("label") : undefined}
+      data-open={open}
       onKeyDown={onKeyDown}
+      style={{ "--turn-ms": `${TURN_MS}ms`, "--radius": `${areaSize * 0.445}px` } as CSSProperties}
     >
-      <div
-        className="absolute left-1/2 top-1/2 aspect-square rounded-full border border-dashed border-line transition-all duration-300"
-        style={{
-          width: "89%",
-          transform: `translate(-50%, -50%) scale(${open ? 1 : 0.7})`,
-          opacity: open ? 1 : 0,
-        }}
-      />
-      {menuItems.map(({ id, icon: Icon }, i) => {
-        const { x, y } = orbitalPosition(i, menuItems.length, radius);
+      <div className="orbit-ring absolute left-1/2 top-1/2 aspect-square w-[89%] rounded-full border border-dashed border-line" />
+      {items.map(({ id, icon: Icon }, i) => {
         const label = t(`items.${id}.label`);
         return (
           <button
@@ -113,24 +135,26 @@ export function RadialMenu({
             }}
             role="menuitem"
             aria-label={label}
+            data-guide={`menu.${id}`}
             title={t(`items.${id}.description`)}
             tabIndex={open ? (i === focusIndex ? 0 : -1) : -1}
             aria-hidden={!open}
             onClick={() => openPanel(id)}
             onFocus={() => setFocusIndex(i)}
-            className="group absolute left-1/2 top-1/2 z-[3] flex min-w-[76px] flex-col items-center gap-1.5 whitespace-nowrap text-muted transition-[transform,opacity] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:text-accent focus-visible:text-accent max-sm:min-w-[55px] max-sm:gap-0.5"
-            style={{
-              transform: open
-                ? `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1)`
-                : "translate(-50%, -50%) scale(0.6)",
-              opacity: open ? 1 : 0,
-              pointerEvents: open ? "auto" : "none",
-            }}
+            className="orbit-item group absolute left-1/2 top-1/2 z-[3] flex min-w-[76px] flex-col items-center gap-1.5 whitespace-nowrap text-muted hover:text-accent focus-visible:text-accent focus-visible:outline-none max-sm:min-w-[55px] max-sm:gap-0.5"
+            style={
+              {
+                "--end": `${orbitalAngle(i, items.length)}deg`,
+                "--share": i / items.length,
+                // The hand carries the items still to place on top.
+                zIndex: 3 + i,
+              } as CSSProperties
+            }
           >
-            <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface shadow-sm group-hover:border-accent group-focus-visible:border-accent max-sm:h-[33px] max-sm:w-[33px] max-sm:rounded-xl">
+            <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface shadow-sm transition-colors group-hover:border-accent group-focus-visible:border-accent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent max-sm:h-[33px] max-sm:w-[33px] max-sm:rounded-xl">
               <Icon size={20} stroke={1.55} aria-hidden="true" />
             </span>
-            <span className="text-[11px] font-medium max-sm:text-[9px]">{label}</span>
+            <span className="orbit-label text-[11px] font-medium max-sm:text-[9px]">{label}</span>
           </button>
         );
       })}

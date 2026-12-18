@@ -81,6 +81,16 @@ async fn remember_then_recall_in_a_later_run() {
     let evs = events_of(&db, ada, second.run_id).await;
     let used = evs.iter().find(|(k, _)| k == "memory.used").expect("memory used");
     assert!(used.1["items"][0]["snippet"].as_str().unwrap().contains("Lyon"));
+    let topic = r.context_id.unwrap().to_string();
+    assert!(
+        used.1["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|n| n == topic.as_str()),
+        "the event names the topic the memory belongs to: {}",
+        used.1
+    );
     let mut tx = db.scoped(ada).await.unwrap();
     let used: bool =
         sqlx::query_scalar("SELECT last_used_at IS NOT NULL FROM memory_items WHERE fact_key = 'user.city'")
