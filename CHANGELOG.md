@@ -6,7 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Releases
+- The documentation shows a new version as soon as its release is published. Before, the build
+  started by the release commit could run before the version tag existed and keep showing the
+  previous version in the platform templates.
 
 ## 0.3.0 — 2026-12-18
 
