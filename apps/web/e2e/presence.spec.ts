@@ -679,7 +679,7 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("automations: a weekly schedule with its preview, a manual run and a webhook secret", async () => {
+test("automations: a scheduled request by hand, with its preview, a manual run and a webhook secret", async () => {
   // The manual run waits for the worker's next minute tick.
   test.setTimeout(180_000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -688,7 +688,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(dialog.getByText("No automation yet.", { exact: false })).toBeVisible();
 
   // A weekly review: the simple builder, a dry run, then save.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Weekly review");
   await dialog.getByRole("combobox", { name: "Frequency" }).click();
   await page.getByRole("option", { name: "Every week" }).click();
@@ -707,7 +707,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(list).toContainText("Every week on Mon, Thu at 09:00");
 
   // By hand: a notification, run now; the worker carries it out.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Water the plants");
   await dialog
     .locator("label")
@@ -731,7 +731,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await dialog.getByRole("button", { name: "Back to the list" }).click();
 
   // A webhook: the secret is shown once, then only its existence.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Inbound orders");
   await dialog
     .locator("label")
@@ -768,6 +768,77 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   ).toHaveCount(0);
   await planned.first().click();
   await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("automations: New automation opens the chat with ideas to fill in", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const ideas = page.getByTestId("automation-templates");
+  await expect(ideas.getByRole("button")).toHaveCount(6);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-ideas.png" });
+  // Picking one fills the composer and selects its first blank, to type over it.
+  await ideas.getByRole("button", { name: /^Back in stock/ }).click();
+  await expect(ideas).toHaveCount(0);
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(box).toHaveValue("Tell me as soon as ___ can be bought.");
+  await page.keyboard.type("a PS5 Pro");
+  await expect(box).toHaveValue("Tell me as soon as a PS5 Pro can be bought.");
+  await box.fill("");
+});
+
+test("automations: Bragnan writes a program; the person approves it, runs it and reads its output", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  // The manual run waits for the worker's next minute tick.
+  test.setTimeout(240_000);
+  const program = {
+    name: "Plants watch",
+    trigger: "manual",
+    language: "python",
+    code: [
+      "import json",
+      "state = json.load(open('in/state.json'))",
+      "n = state.get('runs', 0) + 1",
+      "print(f'run {n}: the soil is dry')",
+      "json.dump({'state': {'runs': n}, 'end': 'notify', 'title': 'Water the plants'}, open('out/result.json', 'w'))",
+    ].join("\n"),
+    summary: "Checks the soil sensor and tells you when the plants need water.",
+  };
+  await send(
+    `Tell me when the plants need water [[tool:create_automation_script ${JSON.stringify(program)}]]`,
+  );
+  // The program waits under the reply: nothing runs before the person approves it.
+  const review = page.getByTestId("script-review");
+  await expect(review).toContainText("Approve the program of “Plants watch”?", { timeout: 60_000 });
+  await expect(review).toContainText("no site (no internet access)");
+  await expect(review).toContainText("Not tested");
+  await review.getByText("Read the program (Python)").click();
+  await expect(review.locator("pre")).toContainText("the soil is dry");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-approval.png" });
+  await review.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Approved. It runs from its next time.")).toBeVisible();
+  await expect(page.getByText("“Plants watch”: version 1 is approved and runs.")).toBeVisible();
+
+  // The panel shows the approved program; run now, the worker runs it in the sandbox.
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Program, version 1")).toBeVisible();
+  await dialog.getByRole("button", { name: "Run now" }).click();
+  const history = dialog.getByRole("region", { name: "Run history" });
+  await expect(history.getByText("Done")).toBeVisible({ timeout: 180_000 });
+  await expect(history).toContainText("notified you");
+  await history.getByRole("button", { name: "Output" }).click();
+  await expect(page.getByRole("dialog").filter({ hasText: "Output of the run" })).toContainText(
+    "run 1: the soil is dry",
+  );
+  await page.keyboard.press("Escape");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-program.png", fullPage: true });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
