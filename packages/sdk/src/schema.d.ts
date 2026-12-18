@@ -2223,6 +2223,23 @@ export interface paths {
         patch: operations["update_me"];
         trace?: never;
     };
+    "/api/v1/me/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Shows a drawn avatar or the initials of the caller. */
+        put: operations["setAvatar"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/identities": {
         parameters: {
             query?: never;
@@ -2393,6 +2410,26 @@ export interface paths {
         get?: never;
         /** Changes the caller's password, or chooses the first one. Their other sessions are signed out. */
         put: operations["setPassword"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Shows the caller's own picture: a PNG, JPEG or WebP file of at most 10 MB as the raw body.
+         *     It is cropped to a square, scaled down and encoded again; SVG is refused.
+         */
+        put: operations["setMyPicture"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4356,6 +4393,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture of a person: the caller themself, or someone they share a workspace with. */
+        get: operations["getUserPicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vault/export": {
         parameters: {
             query?: never;
@@ -4797,6 +4851,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Renames a workspace (its owners and administrators). */
+        patch: operations["updateWorkspace"];
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/icon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Shows a symbol or the first letter of a workspace, in a colour (its owners and administrators). */
+        put: operations["setWorkspaceIcon"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/members": {
         parameters: {
             query?: never;
@@ -4828,6 +4916,27 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["setMemberRole"];
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture of a workspace, for its members. */
+        get: operations["getWorkspacePicture"];
+        /**
+         * Shows a picture for a workspace (its owners and administrators): a PNG, JPEG or WebP file of
+         *     at most 10 MB as the raw body, cropped to a square, scaled down and encoded again.
+         */
+        put: operations["setWorkspacePicture"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/healthz": {
@@ -5734,6 +5843,13 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        /** @description What shows a person: their picture, else a drawn avatar, else their initials (neither set). */
+        Avatar: {
+            /** @description One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`. */
+            drawn?: string | null;
+            /** @description Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture. */
+            picture_url?: string | null;
+        };
         Benchmark: {
             /**
              * Format: double
@@ -8386,6 +8502,13 @@ export interface components {
             last_seen_at: string;
             user_agent?: string | null;
         };
+        SetAvatarRequest: {
+            /**
+             * @description One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture
+             *     the person had is deleted.
+             */
+            drawn?: string | null;
+        };
         SetPasswordRequest: {
             /**
              * @description The password in use. Left out by an account that has none yet (made by the sign-in
@@ -8414,6 +8537,15 @@ export interface components {
         SetToolPolicyRequest: {
             /** @description `allow`, `ask` or `deny`. `allow` is refused for critical tools. */
             decision: string;
+        };
+        SetWorkspaceIconRequest: {
+            /** @description `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`. */
+            color?: string | null;
+            /**
+             * @description A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter
+             *     of the name. A picture the workspace had is deleted.
+             */
+            symbol?: string | null;
         };
         SetupStatus: {
             /** @description `false` until the first administrator has been created. */
@@ -8940,6 +9072,9 @@ export interface components {
             tags?: string[] | null;
             url?: string | null;
         };
+        UpdateWorkspaceRequest: {
+            name: string;
+        };
         UpdatesDto: {
             channel?: string | null;
             /** Format: date-time */
@@ -9017,6 +9152,7 @@ export interface components {
             unpriced_calls: number;
         };
         UserDto: {
+            avatar: components["schemas"]["Avatar"];
             display_name: string;
             email: string;
             /**
@@ -9221,6 +9357,7 @@ export interface components {
             purpose: string;
         };
         VaultShare: {
+            avatar: components["schemas"]["Avatar"];
             /** Format: date-time */
             created_at: string;
             display_name: string;
@@ -9308,6 +9445,12 @@ export interface components {
             number?: string | null;
         };
         WorkspaceDto: {
+            /**
+             * @description A personal workspace that still has the name it was created with: apps show the word
+             *     "Personal" in the reader's language instead of `name`.
+             */
+            default_name: boolean;
+            icon: components["schemas"]["WorkspaceIcon"];
             /** Format: uuid */
             id: string;
             /** @description `personal`, `family` or `team`. */
@@ -9316,7 +9459,20 @@ export interface components {
             /** @description `owner`, `admin`, `member` or `viewer`. */
             role: string;
         };
+        /**
+         * @description What shows a workspace: its picture, else its symbol, else the first letter of its name. The
+         *     symbol and the letter take its colour (gray when none was chosen).
+         */
+        WorkspaceIcon: {
+            /** @description `gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`. */
+            color?: string | null;
+            /** @description Where its picture is read (PNG or JPEG); it changes with every new picture. */
+            picture_url?: string | null;
+            /** @description A Tabler icon name from a short list (`home`, `briefcase`, `rocket`…). */
+            symbol?: string | null;
+        };
         WorkspaceMember: {
+            avatar: components["schemas"]["Avatar"];
             display_name: string;
             email: string;
             /** Format: date-time */
@@ -14814,6 +14970,37 @@ export interface operations {
             };
         };
     };
+    setAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAvatarRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listIdentities: {
         parameters: {
             query?: never;
@@ -15238,6 +15425,45 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setMyPicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeDto"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20005,6 +20231,35 @@ export interface operations {
             };
         };
     };
+    getUserPicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     exportVault: {
         parameters: {
             query?: never;
@@ -21126,6 +21381,100 @@ export interface operations {
             };
         };
     };
+    updateWorkspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWorkspaceRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setWorkspaceIcon: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWorkspaceIconRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listWorkspaceMembers: {
         parameters: {
             query?: never;
@@ -21214,6 +21563,90 @@ export interface operations {
                 content?: never;
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWorkspacePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setWorkspacePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };

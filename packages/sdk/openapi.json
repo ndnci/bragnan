@@ -7181,6 +7181,45 @@
         }
       }
     },
+    "/api/v1/me/avatar": {
+      "put": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Shows a drawn avatar or the initials of the caller.",
+        "operationId": "setAvatar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAvatarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/identities": {
       "get": {
         "tags": [
@@ -7670,6 +7709,59 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/picture": {
+      "put": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Shows the caller's own picture: a PNG, JPEG or WebP file of at most 10 MB as the raw body.\nIt is cropped to a square, scaled down and encoded again; SVG is refused.",
+        "operationId": "setMyPicture",
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeDto"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14222,6 +14314,51 @@
         }
       }
     },
+    "/api/v1/users/{id}/picture": {
+      "get": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "The picture of a person: the caller themself, or someone they share a workspace with.",
+        "operationId": "getUserPicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/export": {
       "post": {
         "tags": [
@@ -15639,6 +15776,126 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}": {
+      "patch": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Renames a workspace (its owners and administrators).",
+        "operationId": "updateWorkspace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWorkspaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/icon": {
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Shows a symbol or the first letter of a workspace, in a colour (its owners and administrators).",
+        "operationId": "setWorkspaceIcon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetWorkspaceIconRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/members": {
       "get": {
         "tags": [
@@ -15768,6 +16025,123 @@
         "responses": {
           "204": {},
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/picture": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The picture of a workspace, for its members.",
+        "operationId": "getWorkspacePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Shows a picture for a workspace (its owners and administrators): a PNG, JPEG or WebP file of\nat most 10 MB as the raw body, cropped to a square, scaled down and encoded again.",
+        "operationId": "setWorkspacePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18604,6 +18978,26 @@
           "webhook",
           "manual"
         ]
+      },
+      "Avatar": {
+        "type": "object",
+        "description": "What shows a person: their picture, else a drawn avatar, else their initials (neither set).",
+        "properties": {
+          "drawn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the drawn avatars of the web app: `f1`…`f5`, `m1`…`m5`."
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture."
+          }
+        }
       },
       "Benchmark": {
         "type": "object",
@@ -26863,6 +27257,18 @@
           }
         }
       },
+      "SetAvatarRequest": {
+        "type": "object",
+        "properties": {
+          "drawn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture\nthe person had is deleted."
+          }
+        }
+      },
       "SetPasswordRequest": {
         "type": "object",
         "required": [
@@ -26947,6 +27353,25 @@
           "decision": {
             "type": "string",
             "description": "`allow`, `ask` or `deny`. `allow` is refused for critical tools."
+          }
+        }
+      },
+      "SetWorkspaceIconRequest": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`."
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A symbol from the list (`home`, `briefcase`, `rocket`…), or nothing for the first letter\nof the name. A picture the workspace had is deleted."
           }
         }
       },
@@ -28670,6 +29095,17 @@
           }
         }
       },
+      "UpdateWorkspaceRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "UpdatesDto": {
         "type": "object",
         "required": [
@@ -28846,9 +29282,13 @@
           "is_instance_admin",
           "mfa_enabled",
           "has_password",
-          "onboarding_done"
+          "onboarding_done",
+          "avatar"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "display_name": {
             "type": "string"
           },
@@ -29446,9 +29886,13 @@
         "required": [
           "user_id",
           "display_name",
+          "avatar",
           "created_at"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -29693,9 +30137,18 @@
           "id",
           "kind",
           "name",
-          "role"
+          "role",
+          "default_name",
+          "icon"
         ],
         "properties": {
+          "default_name": {
+            "type": "boolean",
+            "description": "A personal workspace that still has the name it was created with: apps show the word\n\"Personal\" in the reader's language instead of `name`."
+          },
+          "icon": {
+            "$ref": "#/components/schemas/WorkspaceIcon"
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -29713,6 +30166,33 @@
           }
         }
       },
+      "WorkspaceIcon": {
+        "type": "object",
+        "description": "What shows a workspace: its picture, else its symbol, else the first letter of its name. The\nsymbol and the letter take its colour (gray when none was chosen).",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`gray`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `indigo`, `violet` or `pink`."
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where its picture is read (PNG or JPEG); it changes with every new picture."
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A Tabler icon name from a short list (`home`, `briefcase`, `rocket`…)."
+          }
+        }
+      },
       "WorkspaceMember": {
         "type": "object",
         "required": [
@@ -29720,9 +30200,13 @@
           "display_name",
           "email",
           "role",
-          "joined_at"
+          "joined_at",
+          "avatar"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
           "display_name": {
             "type": "string"
           },
