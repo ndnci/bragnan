@@ -49,6 +49,8 @@ pub struct Shared {
     pub no_deploy: bool,
     /// Dokploy: the variables are not written for Compose.
     pub no_env_file: bool,
+    /// The domains of the web service, as `(id, host)` (Coolify, Dokploy).
+    pub domains: Vec<(String, String)>,
 }
 
 #[derive(Clone)]
@@ -80,6 +82,7 @@ impl Fake {
                 read_only: false,
                 no_deploy: false,
                 no_env_file: false,
+                domains: vec![("dom_1".into(), "bragnan.example.org".into())],
             })),
         };
         let app = Router::new().fallback(answer).with_state(fake.clone());
@@ -184,6 +187,35 @@ fn coolify(s: &mut Shared, good: bool, request: &str, body: &Value) -> Response 
         }
         return reply(201, json!([]));
     }
+    // Domains of the service's web app (v4.0.0-beta.461 and later): the list is replaced.
+    if request == format!("PATCH {service}") {
+        if s.read_only {
+            return missing("write");
+        }
+        let Some([web]) = body["urls"].as_array().map(Vec::as_slice) else {
+            return reply(422, json!({ "message": "Validation failed." }));
+        };
+        if web["name"] != "web" || body.as_object().unwrap().keys().any(|k| k != "urls") {
+            return reply(422, json!({ "message": "This field is not allowed." }));
+        }
+        let hosts: Vec<String> = web["url"]
+            .as_str()
+            .unwrap_or_default()
+            .split(',')
+            .map(|u| u.strip_prefix("https://").expect("full https URLs").to_owned())
+            .collect();
+        s.domains = hosts
+            .iter()
+            .enumerate()
+            .map(|(i, h)| (format!("dom_{i}"), h.clone()))
+            .collect();
+        // Coolify makes SERVICE_URL_WEB from the first one.
+        let url = format!("BRAGNAN_PUBLIC_URL=https://{}", hosts[0]);
+        if !s.env.lines().any(|l| l == url) {
+            s.env = set_line(&s.env, "BRAGNAN_PUBLIC_URL", &url["BRAGNAN_PUBLIC_URL=".len()..]);
+        }
+        return reply(200, json!({ "uuid": RESOURCE, "domains": hosts }));
+    }
     if request == "GET /api/v1/deploy" {
         if s.read_only || s.no_deploy {
             return missing("deploy");
@@ -241,6 +273,50 @@ fn dokploy(s: &mut Shared, good: bool, request: &str, body: &Value) -> Response 
                 200,
                 json!({ "success": true, "message": "Redeployment queued", "composeId": RESOURCE }),
             )
+        }
+        r if r == format!("GET /api/domain.byComposeId?{ours}") => {
+            let list: Vec<Value> = s
+                .domains
+                .iter()
+                .map(|(id, host)| {
+                    json!({ "domainId": id, "host": host, "port": 3000, "https": true,
+                    "serviceName": "web", "domainType": "compose", "composeId": RESOURCE })
+                })
+                .chain(std::iter::once(
+                    json!({ "domainId": "dom_other", "host": "other.example.org",
+                    "serviceName": "api", "domainType": "compose", "composeId": RESOURCE }),
+                ))
+                .collect();
+            reply(200, json!(list))
+        }
+        "POST /api/domain.create" if body["composeId"] == RESOURCE => {
+            if s.read_only {
+                return denied();
+            }
+            let ok = body["https"] == true
+                && body["certificateType"] == "letsencrypt"
+                && body["serviceName"] == "web"
+                && body["domainType"] == "compose"
+                && body["port"] == 3000;
+            if !ok {
+                return reply(400, json!({ "message": "Invalid input", "code": "BAD_REQUEST" }));
+            }
+            let id = format!("dom_{}", s.domains.len() + 10);
+            s.domains
+                .push((id.clone(), body["host"].as_str().unwrap().to_owned()));
+            reply(
+                200,
+                json!({ "domainId": id, "host": body["host"], "certificateConflicts": [] }),
+            )
+        }
+        "POST /api/domain.delete" => {
+            let id = body["domainId"].as_str().unwrap_or_default();
+            let before = s.domains.len();
+            s.domains.retain(|(i, _)| i != id);
+            if s.domains.len() == before {
+                return reply(404, json!({ "message": "Domain not found", "code": "NOT_FOUND" }));
+            }
+            reply(200, json!({ "domainId": id }))
         }
         r if r == format!("GET /api/deployment.allByCompose?{ours}") => {
             let at = |t: OffsetDateTime| t.format(&Rfc3339).unwrap();

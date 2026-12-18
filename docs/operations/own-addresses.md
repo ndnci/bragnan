@@ -47,7 +47,9 @@ Redis), which is what **Administration → Server** shows before installing.
    them to Relaynest, which keeps the secret ones encrypted; Bragnan keeps none of them.
 2. Give the domain. A subdomain such as `mail.example.com` keeps the addresses apart from mail
    you already have. Leave **Receive mail too** off if the domain already receives mail elsewhere:
-   Relaynest refuses a domain that has an MX record when it should receive.
+   Relaynest refuses a domain that has an MX record when it should receive. The field offers the
+   domains verified in **Administration → Domains** and the main domain; **Use for email** there
+   puts that one first ([Domains](domains.md)).
 3. Add the DNS records shown at your registrar or DNS host, then **Check again**.
 
 Each record says whether the public DNS shows it yet. Bragnan looks them up through a DNS over

@@ -80,6 +80,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.locations", "where files are stored"),
     ("section.outgoing", "the email account this server sends from"),
     ("section.addressDomain", "the domain of people's own addresses and its DNS records"),
+    ("section.domains", "the domains that open this Bragnan, their DNS records, the main domain"),
     ("section.server", "the server's optional parts, backups and antivirus"),
     ("section.updates", "new versions"),
     ("section.members", "accounts of the instance: deactivate or reactivate one"),

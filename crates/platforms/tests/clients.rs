@@ -1,3 +1,4 @@
+// A base64 sample value, on purpose. cspell:ignore Vjcm
 //! Each client against a fake platform that answers as the real one is written to.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
@@ -5,7 +6,8 @@
 use bragnan_core::redact::Secret;
 use bragnan_platforms::testing::{APP_NAME, ENVIRONMENT, Fake, RESOURCE, TOKEN};
 use bragnan_platforms::{
-    Deployment, Error, Installation, Platform, PlatformApi, Service, State, Variable, connect, detect, find,
+    Deployment, Domains, Error, Installation, Platform, PlatformApi, Service, State, Variable, connect,
+    detect, find,
 };
 use time::{Duration, OffsetDateTime};
 
@@ -247,4 +249,67 @@ async fn the_token_goes_to_the_typed_address_only() {
     tokio::spawn(async move { axum::serve(listener, app).await });
     let c = connect(Platform::Dokploy, &address, Secret::new(TOKEN.into()), RESOURCE).unwrap();
     assert_eq!(c.test().await, Err(Error::Redirected));
+}
+
+#[tokio::test]
+async fn domains_are_set_on_coolify_and_dokploy_and_the_main_one_becomes_the_address() {
+    for p in [Platform::Coolify, Platform::Dokploy] {
+        let fake = Fake::start(p).await;
+        let api = client(&fake, p, TOKEN);
+        // An extra domain next to the main one.
+        let extra = Domains::new("bragnan.example.org", &["mydomain.example".into()]).unwrap();
+        api.domains(&extra).await.unwrap();
+        let hosts = |f: &Fake| {
+            f.shared()
+                .domains
+                .iter()
+                .map(|(_, h)| h.clone())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(hosts(&fake), ["bragnan.example.org", "mydomain.example"], "{p:?}");
+        assert_eq!(
+            fake.shared().deployments,
+            1,
+            "{p:?}: the proxy learns them at a deployment"
+        );
+        assert_eq!(
+            fake.shared().env,
+            ENVIRONMENT,
+            "{p:?}: the address did not change"
+        );
+        // The extra one becomes the main one; the former main one stays and redirects.
+        let swapped = Domains::new("mydomain.example", &["bragnan.example.org".into()]).unwrap();
+        api.domains(&swapped).await.unwrap();
+        let mut now = hosts(&fake);
+        now.sort();
+        assert_eq!(now, ["bragnan.example.org", "mydomain.example"], "{p:?}");
+        assert!(
+            fake.shared()
+                .env
+                .contains("BRAGNAN_PUBLIC_URL=https://mydomain.example\n"),
+            "{p:?}: {}",
+            fake.shared().env
+        );
+        assert!(
+            fake.shared().env.contains("BRAGNAN_MASTER_KEY=c2VjcmV0IQ=="),
+            "{p:?}"
+        );
+        // Removing it leaves the main one alone.
+        api.domains(&Domains::new("mydomain.example", &[]).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(hosts(&fake), ["mydomain.example"], "{p:?}");
+        assert_eq!(fake.shared().deployments, 3, "{p:?}");
+    }
+    // OpenShip's API is not used for domains: its administrators follow the guide.
+    let fake = Fake::start(Platform::Openship).await;
+    let d = Domains::new("bragnan.example.org", &[]).unwrap();
+    assert_eq!(
+        client(&fake, Platform::Openship, TOKEN)
+            .domains(&d)
+            .await
+            .unwrap_err(),
+        Error::Refused
+    );
+    assert!(fake.changes().is_empty());
 }

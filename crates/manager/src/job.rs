@@ -232,6 +232,11 @@ async fn perform(
         Action::Uninstall { component } => {
             vec!["component".into(), "remove".into(), component.name().into()]
         }
+        // Checked again here: the job reads the action from a file.
+        Action::MainDomain { domain } if bragnan_core::hostname::is_normalized(domain) => {
+            vec!["main-domain".into(), domain.clone()]
+        }
+        Action::MainDomain { .. } => return Err("not a host name".into()),
         Action::Update { version } => {
             let version = version.clone();
             return update(install, job, log, updates, &version).await;

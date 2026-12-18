@@ -91,7 +91,7 @@ fn admin_only(ctx: &AuthContext) -> Result<(), Error> {
 }
 
 /// A refusal with a stable field code, for what is not a mistake in a form.
-fn conflict(field: &str, code: &str, message: &str) -> Error {
+pub(crate) fn conflict(field: &str, code: &str, message: &str) -> Error {
     let mut e = Error::new(ErrorKind::Conflict, message);
     e.fields = vec![FieldError {
         field: field.into(),
@@ -129,7 +129,7 @@ fn services_blocked(i: &Installation) -> Option<&'static str> {
 }
 
 /// The message of a platform's error, under the field an administrator can correct.
-fn field_code(e: PlatformError) -> &'static str {
+pub(crate) fn field_code(e: PlatformError) -> &'static str {
     match e {
         PlatformError::Unauthorized => "platform_unauthorized",
         PlatformError::Forbidden => "platform_forbidden",
@@ -205,7 +205,7 @@ async fn connection(tx: &mut bragnan_db::Tx, i: &Installation) -> Result<Option<
         .filter(|c| c.platform == i.platform.as_str()))
 }
 
-async fn open(
+pub(crate) async fn open(
     state: &AppState,
     ctx: &AuthContext,
     i: &Installation,

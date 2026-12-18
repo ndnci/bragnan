@@ -3,6 +3,10 @@
 //!
 //! The token needs `read`, `write` and `deploy`. Without `read:sensitive`, which Bragnan does not
 //! ask for, Coolify leaves the values of variables out of its answers.
+//!
+//! Domains (ADR-0075): `PATCH /services/<uuid>` with `urls` (since v4.0.0-beta.461) replaces the
+//! whole list of the `web` service; Coolify makes `SERVICE_URL_WEB`, which the template gives as
+//! `BRAGNAN_PUBLIC_URL`, from the first one. Its proxy's labels change at the next full restart.
 
 use bragnan_core::redact::Secret;
 use bragnan_net::reqwest::Method;
@@ -11,7 +15,10 @@ use serde_json::{Value, json};
 use time::{Duration, OffsetDateTime};
 
 use crate::http::{Answer, Auth, Http, by_status};
-use crate::{Deployment, Error, PlatformApi, Resource, Result, State, VERSION, Variable};
+use crate::{Deployment, Domains, Error, PlatformApi, Resource, Result, State, VERSION, Variable};
+
+/// The template's service that has the domains.
+const WEB: &str = "web";
 
 /// Coolify says nothing about a queued restart, and refreshes the state of a service about once
 /// a minute: before these, "running" and "down" say nothing about the deployment.
@@ -157,6 +164,28 @@ impl PlatformApi for Coolify {
                 }),
                 s => Err(by_status(s)),
             }
+        })
+    }
+
+    fn domains<'a>(&'a self, domains: &'a Domains) -> BoxFuture<'a, Result<Deployment>> {
+        Box::pin(async move {
+            let url = domains
+                .all()
+                .map(|h| format!("https://{h}"))
+                .collect::<Vec<_>>()
+                .join(",");
+            let a = self
+                .call(
+                    Method::PATCH,
+                    &["services", &self.uuid],
+                    &[],
+                    Some(&json!({ "urls": [{ "name": WEB, "url": url }] })),
+                )
+                .await?;
+            if a.status != 200 {
+                return Err(by_status(a.status));
+            }
+            self.deploy().await
         })
     }
 

@@ -43,6 +43,7 @@ bragnan-platforms.workspace = true
 bragnan-providers.workspace = true
 bragnan-manager.workspace = true
 bragnan-addresses.workspace = true
+bragnan-domains.workspace = true
 bragnan-releases.workspace = true
 zeroize.workspace = true
 async-stream.workspace = true

@@ -596,6 +596,7 @@ dependencies = [
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-domains",
  "bragnan-drives",
  "bragnan-files",
  "bragnan-identity",
@@ -811,6 +812,23 @@ dependencies = [
  "sqlx",
  "tokio",
  "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "bragnan-domains"
+version = "0.2.0"
+dependencies = [
+ "bragnan-addresses",
+ "bragnan-core",
+ "bragnan-db",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
  "uuid",
 ]
 
@@ -1266,6 +1284,7 @@ dependencies = [
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-domains",
  "bragnan-drives",
  "bragnan-files",
  "bragnan-mail",

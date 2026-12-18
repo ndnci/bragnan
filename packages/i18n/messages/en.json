@@ -250,6 +250,7 @@
       "members": "Members",
       "audit": "Audit log",
       "addresses": "My addresses",
+      "domains": "Domains",
       "addressDomain": "Email domain",
       "apps": "Apps"
     },
@@ -988,7 +989,16 @@
       "catalog_bad_signature": "The app catalog's signature does not check out: nothing was installed.",
       "catalog_mismatch": "The package received differs from what the catalog announced: nothing was installed.",
       "catalog_refused": "The app catalog refused it.",
-      "catalog_off": "No app catalog is set up on this instance."
+      "catalog_off": "No app catalog is set up on this instance.",
+      "ip_address": "An IP address cannot be a domain here.",
+      "wildcard": "Add each name on its own: no wildcard.",
+      "not_public": "Give a full domain, such as mydomain.com.",
+      "is_main": "This is the main domain.",
+      "not_verified": "Verify the domain first.",
+      "use_domains": "Choose the main domain in Domains.",
+      "mail_domain_set": "People's addresses are already on another domain.",
+      "in_cloud": "Your hosting account manages the domains.",
+      "not_automatic": "Bragnan cannot do this by itself here: follow the steps shown."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -4618,7 +4628,8 @@
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
         "going_back": "It did not start: going back to the previous version"
-      }
+      },
+      "mainDomain": "Make {domain} the main domain"
     }
   },
   "avatar": {
@@ -5166,7 +5177,13 @@
       "workspace_create": "Created a space",
       "workspace_member_left": "Left a space",
       "workspace_member_removed": "Removed a member from a space",
-      "workspace_member_role": "Changed a member’s role"
+      "workspace_member_role": "Changed a member’s role",
+      "admin_domains_add": "Added a domain",
+      "admin_domains_verify": "Verified a domain",
+      "admin_domains_mail": "Chose a domain for email",
+      "admin_domains_main": "Changed the main domain",
+      "admin_domains_platform": "Served a domain on the hosting platform",
+      "admin_domains_remove": "Removed a domain"
     },
     "areas": {
       "admin": "administration",
@@ -5227,6 +5244,7 @@
       "providerRefused": "The provider’s settings were refused.",
       "domain": "Domain",
       "domainHelp": "A domain you own. A subdomain such as mail.example.com keeps your other mail apart.",
+      "domainChoicesHelp": "One of this Bragnan's verified domains (Administration, Domains), or another domain you own. A subdomain such as mail.example.com keeps your other mail apart.",
       "receiving": "Receive mail too",
       "receivingHelp": "The domain’s MX record will point to the provider. Leave it off if the domain already receives mail elsewhere.",
       "create": "Set up",
@@ -5360,6 +5378,138 @@
         "next": "Next page",
         "last": "Last page"
       }
+    }
+  },
+  "domains": {
+    "others": "Other domains",
+    "othersIntro": "Domains that also open this Bragnan. Each one is proved through its DNS, then sends visitors to the main domain.",
+    "cloud": "Your hosting account manages the domains of this instance: add them and choose the main one there.",
+    "openCloud": "Open the domains of your account",
+    "add": "Add a domain",
+    "none": "No other domain yet.",
+    "list": "Domains",
+    "mainTitle": "Main domain",
+    "mainIntro": "The address of this Bragnan: sign-in, passkeys, links in emails and the addresses other services call all use it.",
+    "mainInfo": "Every other verified domain sends visitors here, with the same page.",
+    "mainBadge": "Main",
+    "serving": {
+      "caddy": "Caddy, in front of this server, gets a certificate for a verified domain at its first visit.",
+      "platform": "Bragnan adds a verified domain to {platform} when you ask it to; {platform} then restarts Bragnan.",
+      "platformManual": "Add a verified domain to Bragnan's web service in {platform} yourself (connect {platform} in Updates to let Bragnan do it, where it can).",
+      "manual": "Your own reverse proxy serves this server: once a domain is verified, add it there too."
+    },
+    "status": {
+      "pending": "Waiting for DNS",
+      "pendingInfo": "Its records are not seen yet. Create them, then check again.",
+      "verified": "Verified",
+      "verifiedInfo": "It is yours and reaches this server: it opens this Bragnan.",
+      "failing": "Failing",
+      "failingInfo": "It was verified, and its records no longer reach this server. It is checked every day."
+    },
+    "forMail": "Email",
+    "forMailInfo": "People's own addresses are on this domain.",
+    "onPlatform": "On {platform}",
+    "onPlatformInfo": "The hosting platform serves this domain.",
+    "problem": {
+      "missing": "The DNS does not show this record yet. Create it at your DNS host; a new record can take from a few minutes to a day to be seen everywhere.",
+      "wrong_value": "The DNS shows another value here. Change the record to the value shown.",
+      "lookup_failed": "The DNS could not be asked just now. Nothing is wrong with your records: check again in a minute.",
+      "main_unresolved": "The main domain has no public address yet, so there is nothing to point to. Give this Bragnan a public main domain first.",
+      "other": "The records are not right yet."
+    },
+    "problemShort": {
+      "missing": "Missing",
+      "wrong_value": "Wrong value",
+      "lookup_failed": "Not checked",
+      "main_unresolved": "No address",
+      "other": "Not right"
+    },
+    "checked": "Checked {when}",
+    "showRecords": "DNS records",
+    "checkNow": "Check now",
+    "platform": {
+      "title": "Serve it on {platform}",
+      "message": "Bragnan adds {domain} to its web service on {platform}, which then restarts Bragnan: it is away for a minute or two.",
+      "confirm": "Add and restart",
+      "done": "Asked. Bragnan comes back in a minute or two.",
+      "button": "Serve on {platform}"
+    },
+    "useForMail": "Use for email",
+    "makeMain": "Make it the main domain",
+    "remove": {
+      "title": "Remove the domain?",
+      "message": "{domain} will no longer open this Bragnan. Its DNS records can be deleted afterwards.",
+      "mail": "People's addresses are on this domain: they keep working as long as its mail records stay.",
+      "platform": "{platform} stops serving it, and restarts Bragnan.",
+      "confirm": "Remove",
+      "done": "The domain was removed.",
+      "button": "Remove"
+    },
+    "steps": {
+      "name": "Type the domain.",
+      "records": "Create the records shown at your DNS host (where you bought the domain, or Cloudflare…).",
+      "check": "Check: once they are seen, the domain opens this Bragnan."
+    },
+    "name": "Domain",
+    "nameHelp": "A domain or subdomain you own, such as mydomain.com or ai.mydomain.com. Not an IP address, no wildcard.",
+    "continue": "Continue",
+    "recordsIntro": "Create these records for {domain} at your DNS host, then check.",
+    "ownershipTitle": "1. Prove it is yours",
+    "ownershipHelp": "A TXT record with a code only you know. Nobody else can add your domain to this Bragnan.",
+    "reachTitle": "2. Point it to this server",
+    "reachHelp": "The same addresses as {main}, or, for a subdomain, an alias (CNAME) to {main}.",
+    "reachUnknown": "{main} has no public address, so the value cannot be shown: give this Bragnan a public main domain first.",
+    "propagation": "Your DNS host may show the name without the domain at the end (only _bragnan, or @ for the domain itself).",
+    "verifiedTitle": "The domain is verified",
+    "next": {
+      "caddy": "It opens this Bragnan now: the first visit gets its certificate, then it sends visitors to the main domain.",
+      "platform": "Serve it on {platform} with the button next to it: {platform} then routes it to Bragnan.",
+      "manualPlatform": "Add it to Bragnan's web service in {platform}, with HTTPS.",
+      "manualProxy": "Send it to Bragnan's web app in your reverse proxy, like the main domain.",
+      "manualCertificate": "Give it a certificate there (most proxies do it by themselves).",
+      "manualRedirect": "Bragnan then sends its visitors to {main}, with the same page."
+    },
+    "purpose": {
+      "ownership": "Ownership",
+      "address": "Address of this server",
+      "alias": "Alias of the main domain"
+    },
+    "alternative": "Or",
+    "aliasInfo": "Instead of the addresses, for a subdomain only: a domain itself (mydomain.com) cannot have an alias.",
+    "found": "Found",
+    "foundInfo": "The public DNS shows this record as it should be.",
+    "type": "Type",
+    "recordName": "Name",
+    "value": "Value",
+    "serverAddress": "this server's public address",
+    "observed": "Seen now",
+    "explain": {
+      "ownership": "Proves you control the domain's DNS. It can stay; it is not needed once the domain is verified.",
+      "address": "Sends the domain to this server. Keep only these addresses: another one would send some visitors elsewhere.",
+      "alias": "Sends the subdomain wherever the main domain goes, even if its address changes."
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "main": {
+      "title": "Make {domain} the main domain",
+      "intro": "{domain} becomes the address of this Bragnan, instead of {main}.",
+      "passkeys": "Passkeys belong to a domain: people sign in with their password or another way once, then add a passkey again.",
+      "signIn": "Sign-in apps registered at Google, Microsoft, Dropbox or a single sign-on provider need this new return address:",
+      "webhooks": "Addresses given to other services (webhooks, mail providers) change to the new domain.",
+      "former": "{main} stays as a verified domain and sends its visitors to the new one, so old links keep working.",
+      "confirmTitle": "Make {domain} the main domain?",
+      "confirm": "Make it the main domain",
+      "platformStarted": "{platform} restarts Bragnan at {domain}. Sign in there in a few minutes.",
+      "manualTitle": "Bragnan cannot change this by itself here. To do it:",
+      "manualPlatform": "In {platform}, give Bragnan's web service this domain, and set:",
+      "manualEnv": "Where Bragnan's settings are (the .env file next to compose.yml, or your platform's variables), set:",
+      "manualProxy": "Send {domain} to Bragnan's web app in your reverse proxy, with a certificate.",
+      "manualRestart": "Restart Bragnan (docker compose up -d), then open the new address.",
+      "signInAgain": "Sign out and in again to do this: your account has no password to type.",
+      "starting": "Asking for the change…",
+      "password": "Your password",
+      "passwordWhy": "Changing the address of Bragnan restarts it: your password is asked again.",
+      "start": "Make it the main domain"
     }
   }
 }

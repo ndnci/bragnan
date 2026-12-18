@@ -67,6 +67,23 @@ pub struct AdminView {
     /// The mail providers it can send through, while no domain is set up.
     pub providers: Vec<bragnan_addresses::relaynest::ProviderDefinition>,
     pub domain: Option<DomainView>,
+    /// The instance's verified domains and its main domain (ADR-0075), the one chosen for email
+    /// first: offered while no domain is set up. Their ownership is proved; their mail records are
+    /// checked here.
+    pub domain_choices: Vec<String>,
+}
+
+/// The domains the assistant offers: the one chosen in Domains, the other verified ones, then the
+/// main domain when it is a public name.
+async fn choices(state: &AppState, tx: &mut bragnan_db::Tx) -> Result<Vec<String>, Error> {
+    let main = crate::routes::domains::main_host(state);
+    let mut rows = bragnan_domains::verified(tx, &main).await?;
+    rows.sort_by_key(|r| !r.use_for_mail);
+    let mut out: Vec<String> = rows.into_iter().map(|r| r.domain).collect();
+    if bragnan_core::hostname::is_normalized(&main) {
+        out.push(main);
+    }
+    Ok(out)
 }
 
 #[utoipa::path(get, operation_id = "getAddressesAdmin", path = "/api/v1/admin/addresses", tag = "addresses",
@@ -79,10 +96,16 @@ pub async fn admin_view(State(state): State<AppState>, Authed(ctx): Authed) -> A
             reachable: false,
             providers: Vec::new(),
             domain: None,
+            domain_choices: Vec::new(),
         }));
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let set_up = bragnan_addresses::domain(&mut tx).await?;
+    let domain_choices = if set_up.is_none() {
+        choices(&state, &mut tx).await?
+    } else {
+        Vec::new()
+    };
     tx.commit().await.map_err(db_err)?;
     let (reachable, providers, domain) = match set_up {
         Some((_, id, _)) => match client.domain(id).await {
@@ -100,6 +123,7 @@ pub async fn admin_view(State(state): State<AppState>, Authed(ctx): Authed) -> A
         reachable,
         providers,
         domain,
+        domain_choices,
     }))
 }
 
@@ -137,6 +161,8 @@ pub async fn set_up_domain(
         .addresses
         .set_up(&mut tx, &req.provider, &req.config, &req.domain, req.receiving)
         .await?;
+    // When it is one of the instance's domains, Domains says it carries the addresses.
+    bragnan_domains::mark_mail(&mut tx, &view.name).await?;
     tx.commit().await.map_err(db_err)?;
     record(
         &state,

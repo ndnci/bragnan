@@ -117,6 +117,7 @@ pub const CATALOG: &[Setting] = &[
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
     setting("address_domain", "addressDomain", "settings.tabs.addressDomain", "Administrators: the domain people's own addresses are at, its mail provider and DNS records.", SCREEN),
+    setting("domains", "domains", "settings.tabs.domains", "Administrators: the domains that open this Bragnan (proved through DNS), which one is the main one, and which one people's addresses use.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
@@ -132,7 +133,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn space(section: &str) -> &'static str {
     match section {
         "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" | "members" | "audit" | "addressDomain" | "apps" => "Administration",
+        | "server" | "members" | "audit" | "addressDomain" | "domains" | "apps" => "Administration",
         _ => "My Bragnan",
     }
 }

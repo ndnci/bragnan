@@ -26,6 +26,7 @@ bragnan-vault.workspace = true
 bragnan-mail.workspace = true
 bragnan-calendar.workspace = true
 bragnan-addresses.workspace = true
+bragnan-domains.workspace = true
 bragnan-oauth.workspace = true
 bragnan-sandbox.workspace = true
 bragnan-channels.workspace = true

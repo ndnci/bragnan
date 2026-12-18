@@ -1,3 +1,4 @@
+// A punycode sample name, on purpose. cspell:ignore bcher
 //! The manager (ADR-0063): what runs when an administrator clicks Update, Back up now or Install.
 //!
 //! It is a service of its own because it needs the container engine, which the API, the worker and
@@ -69,6 +70,24 @@ pub enum Action {
     Uninstall {
         component: Component,
     },
+    /// Makes a verified domain the main one (ADR-0075): `install.sh main-domain`, which writes
+    /// `BRAGNAN_PUBLIC_URL` (and Caddy's `BRAGNAN_DOMAIN`) and recreates what uses them. The name
+    /// must already be in its stored form ([`bragnan_core::hostname::is_normalized`]).
+    MainDomain {
+        domain: String,
+    },
+}
+
+impl Action {
+    /// Whether what a request asks for can reach a command line: a version that is a version, a
+    /// domain that is a host name and nothing else.
+    pub fn is_well_formed(&self) -> bool {
+        match self {
+            Self::Update { version } => semver::Version::parse(version).is_ok(),
+            Self::MainDomain { domain } => bragnan_core::hostname::is_normalized(domain),
+            Self::Backup | Self::Install { .. } | Self::Uninstall { .. } => true,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
@@ -136,6 +155,10 @@ pub struct Status {
     pub gvisor: bool,
     /// Backups are encrypted, with the vault key inside.
     pub backups_encrypted: bool,
+    /// Caddy is in front (the `tls` profile): it gets certificates for the verified domains by
+    /// itself (ADR-0075). Absent from managers older than this field.
+    #[serde(default)]
+    pub tls: bool,
     /// The job that runs, or the last one.
     pub job: Option<Job>,
 }
@@ -164,5 +187,33 @@ mod tests {
         assert_eq!(Component::Antivirus.service(), "antivirus");
         assert!(Component::ALL.contains(&Component::Relaynest));
         assert!(serde_json::from_str::<Action>(r#"{"kind":"install","component":"mailserver"}"#).is_err());
+    }
+
+    #[test]
+    fn only_a_host_name_becomes_the_main_domain() {
+        let main = |d: &str| Action::MainDomain { domain: d.into() }.is_well_formed();
+        assert!(main("bragnan.example.org"));
+        assert!(main("xn--bcher-kva.example"));
+        for bad in [
+            "",
+            "Bragnan.example.org",
+            "bragnan.example.org.",
+            "203.0.113.7",
+            "*.example.org",
+            "example.org --dir /",
+            "example.org\nBRAGNAN_MASTER_KEY=x",
+            "localhost",
+        ] {
+            assert!(!main(bad), "{bad:?}");
+        }
+        let action: Action =
+            serde_json::from_str(r#"{"kind":"main_domain","domain":"a.example.org"}"#).unwrap();
+        assert!(action.is_well_formed());
+        assert!(
+            !Action::Update {
+                version: "latest".into()
+            }
+            .is_well_formed()
+        );
     }
 }

@@ -79,6 +79,12 @@
       "additionalProperties": false,
       "properties": {
         "BRAGNAN_PUBLIC_URL": { "type": "string", "pattern": "^https://[A-Za-z0-9.-]+$" },
+        "BRAGNAN_CLOUD_DOMAINS_URL": {
+          "description": "The page of the customer's account where this instance's domains are managed (ADR-0075). Administration, Domains then links there instead of adding domains itself; the control plane changes the hostname and BRAGNAN_PUBLIC_URL.",
+          "type": "string",
+          "pattern": "^https://[^?#@\\s]+$",
+          "maxLength": 500
+        },
         "BRAGNAN_MAX_UPLOAD_MB": { "type": "string", "pattern": "^[0-9]{1,6}$" },
         "BRAGNAN_STORAGE_QUOTA_MB": { "type": "string", "pattern": "^[0-9]{1,9}$" },
         "BRAGNAN_API_RATE_LIMIT": { "type": "string", "pattern": "^[0-9]{1,6}$" },

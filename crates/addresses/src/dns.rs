@@ -2,6 +2,9 @@
 //! DMARC (what receivers do with mail that fails them). Lookups are DNS over HTTPS (the JSON form
 //! that Cloudflare and Google answer), so they leave through the egress guard like any other
 //! request: HTTPS to a public address only.
+//!
+//! The instance's own domains (ADR-0075) are proved through the same resolver: A and AAAA records,
+//! with the aliases (CNAME) the resolver followed to reach them.
 
 use std::time::Duration;
 
@@ -39,6 +42,8 @@ struct Rr {
 
 fn type_code(kind: &str) -> Option<u16> {
     match kind {
+        "A" => Some(1),
+        "AAAA" => Some(28),
         "CNAME" => Some(5),
         "MX" => Some(15),
         "TXT" => Some(16),
@@ -61,6 +66,18 @@ fn policy_for(endpoint: &bragnan_net::Url) -> Policy {
 /// The values published at `name` for `kind`; empty when there are none. `None` when the
 /// resolver could not be asked.
 pub async fn lookup(endpoint: &str, name: &str, kind: &str) -> Option<Vec<String>> {
+    lookup_with_aliases(endpoint, name, kind)
+        .await
+        .map(|(values, _)| values)
+}
+
+/// Like [`lookup`], with the aliases (CNAME targets, lower-case and without the final dot) the
+/// resolver followed from `name` to the values.
+pub async fn lookup_with_aliases(
+    endpoint: &str,
+    name: &str,
+    kind: &str,
+) -> Option<(Vec<String>, Vec<String>)> {
     let code = type_code(kind)?;
     let mut url = bragnan_net::validate_url(endpoint).ok()?;
     url.query_pairs_mut()
@@ -87,14 +104,23 @@ pub async fn lookup(endpoint: &str, name: &str, kind: &str) -> Option<Vec<String
     if a.status != 0 && a.status != 3 {
         return None;
     }
-    Some(
-        a.answer
-            .into_iter()
-            .filter(|r| r.kind == code)
-            .map(|r| if code == 16 { txt(&r.data) } else { r.data })
-            .take(10)
-            .collect(),
-    )
+    Some(split(code, a.answer))
+}
+
+/// The values of type `code` and, when another type was asked for, the aliases on the way.
+fn split(code: u16, answer: Vec<Rr>) -> (Vec<String>, Vec<String>) {
+    let mut values = Vec::new();
+    let mut aliases = Vec::new();
+    for r in answer {
+        if r.kind == code {
+            if values.len() < 10 {
+                values.push(if code == 16 { txt(&r.data) } else { r.data });
+            }
+        } else if r.kind == 5 && aliases.len() < 10 {
+            aliases.push(host(&r.data));
+        }
+    }
+    (values, aliases)
 }
 
 /// A TXT value as one string: `"v=spf1 " "include:x -all"` becomes `v=spf1 include:x -all`.
@@ -235,6 +261,27 @@ mod tests {
             &["v=DMARC1; p=reject; rua=mailto:x@y.test".to_owned()]
         ));
         assert!(!satisfied(&dmarc, &["v=spf1 -all".to_owned()]));
+    }
+
+    #[test]
+    fn addresses_come_with_the_aliases_followed_to_them() {
+        let rr = |kind: u16, data: &str| Rr {
+            kind,
+            data: data.to_owned(),
+        };
+        let (values, aliases) = split(
+            1,
+            vec![
+                rr(5, "Bragnan.Example.com."),
+                rr(1, "203.0.113.7"),
+                rr(28, "2001:db8::7"),
+            ],
+        );
+        assert_eq!(values, ["203.0.113.7"]);
+        assert_eq!(aliases, ["bragnan.example.com"]);
+        let (values, aliases) = split(5, vec![rr(5, "bragnan.example.com.")]);
+        assert_eq!(values, ["bragnan.example.com."]);
+        assert!(aliases.is_empty());
     }
 
     #[test]

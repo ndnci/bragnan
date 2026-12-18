@@ -22,6 +22,9 @@ pub struct Texts {
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
+    pub domain_failing_title: &'static str,
+    pub domain_failing_body: &'static str,
     /// `{app}`, `{version}`: to reviewers, a submission waits.
     pub submission_title: &'static str,
     pub submission_body: &'static str,
@@ -74,6 +77,8 @@ static EN: Texts = Texts {
     outgoing_body: "This message was sent from the outgoing email account set up in Bragnan. Notifications by email will arrive the same way.",
     update_title: "Bragnan {version} is available",
     update_body: "Read what is new in Administration, Updates. Nothing is installed until you update.",
+    domain_failing_title: "{domain} no longer reaches Bragnan",
+    domain_failing_body: "Its DNS records changed: it no longer points to this server. Check them in Administration, Domains.",
     submission_title: "{app} {version} waits for review",
     submission_body: "Review it in Apps, Publish: the checks, permissions and files are listed there.",
     published_title: "{app} {version} is published",
@@ -120,6 +125,8 @@ static FR: Texts = Texts {
     outgoing_body: "Ce message a été envoyé depuis le compte de courrier sortant configuré dans Bragnan. Les notifications par e-mail arriveront de la même façon.",
     update_title: "Bragnan {version} est disponible",
     update_body: "Découvrez les nouveautés dans Administration, Mises à jour. Rien n'est installé tant que vous ne mettez pas à jour.",
+    domain_failing_title: "{domain} ne mène plus à Bragnan",
+    domain_failing_body: "Ses enregistrements DNS ont changé : il ne pointe plus vers ce serveur. Vérifiez-les dans Administration, Domaines.",
     submission_title: "{app} {version} attend une revue",
     submission_body: "Examinez-la dans Apps, Publier : les vérifications, autorisations et fichiers y sont listés.",
     published_title: "{app} {version} est publiée",
@@ -166,6 +173,8 @@ static DE: Texts = Texts {
     outgoing_body: "Diese Nachricht wurde über das in Bragnan eingerichtete Konto für ausgehende E-Mails gesendet. Benachrichtigungen per E-Mail kommen auf demselben Weg an.",
     update_title: "Bragnan {version} ist verfügbar",
     update_body: "Lesen Sie die Neuerungen unter Administration, Updates. Nichts wird installiert, bevor Sie aktualisieren.",
+    domain_failing_title: "{domain} führt nicht mehr zu Bragnan",
+    domain_failing_body: "Seine DNS-Einträge haben sich geändert: Er zeigt nicht mehr auf diesen Server. Prüfen Sie sie unter Administration, Domains.",
     submission_title: "{app} {version} wartet auf Prüfung",
     submission_body: "Prüfen Sie sie unter Apps, Veröffentlichen: Prüfungen, Berechtigungen und Dateien sind dort aufgeführt.",
     published_title: "{app} {version} ist veröffentlicht",
@@ -212,6 +221,8 @@ static ES: Texts = Texts {
     outgoing_body: "Este mensaje se ha enviado desde la cuenta de correo saliente configurada en Bragnan. Las notificaciones por correo llegarán de la misma forma.",
     update_title: "Bragnan {version} está disponible",
     update_body: "Consulta las novedades en Administración, Actualizaciones. No se instala nada hasta que actualices.",
+    domain_failing_title: "{domain} ya no lleva a Bragnan",
+    domain_failing_body: "Sus registros DNS han cambiado: ya no apunta a este servidor. Revísalos en Administración, Dominios.",
     submission_title: "{app} {version} espera revisión",
     submission_body: "Revísala en Apps, Publicar: allí se listan las comprobaciones, los permisos y los archivos.",
     published_title: "{app} {version} está publicada",
@@ -258,6 +269,8 @@ static IT: Texts = Texts {
     outgoing_body: "Questo messaggio è stato inviato dall'account di posta in uscita configurato in Bragnan. Le notifiche via email arriveranno allo stesso modo.",
     update_title: "Bragnan {version} è disponibile",
     update_body: "Leggi le novità in Amministrazione, Aggiornamenti. Nulla viene installato finché non aggiorni.",
+    domain_failing_title: "{domain} non porta più a Bragnan",
+    domain_failing_body: "I suoi record DNS sono cambiati: non punta più a questo server. Controllali in Amministrazione, Domini.",
     submission_title: "{app} {version} attende la revisione",
     submission_body: "Esaminala in App, Pubblica: lì trovi i controlli, i permessi e i file.",
     published_title: "{app} {version} è pubblicata",
@@ -341,6 +354,7 @@ mod tests {
             assert_eq!(holes(t.birthday_soon), holes(EN.birthday_soon));
             assert_eq!(holes(t.birthday_age), holes(EN.birthday_age));
             assert_eq!(holes(t.update_title), holes(EN.update_title));
+            assert_eq!(holes(t.domain_failing_title), holes(EN.domain_failing_title));
             for (a, b) in [
                 (t.submission_title, EN.submission_title),
                 (t.published_title, EN.published_title),

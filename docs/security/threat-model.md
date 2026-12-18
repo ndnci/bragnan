@@ -462,9 +462,10 @@ the container engine's socket, so whoever makes it run a command of their choice
 machine.
 
 - **A closed list of actions.** Update to a version, back up, add or remove one of four named
-  parts. Each one is a fixed command of the install's own `install.sh`; no text from a request
-  reaches a command line, except a version that parses as a semantic version and is in the signed
-  release list.
+  parts, make a verified domain the main one. Each one is a fixed command of the install's own
+  `install.sh`; no text from a request reaches a command line, except a version that parses as a
+  semantic version and is in the signed release list, and a host name that the API, the manager
+  and `install.sh` each check against the same shape (ADR-0075).
 - **It trusts nobody's word for a version.** The manager downloads and verifies the signed release
   list itself, then the deployment files against the SHA-256 that the list gives, before it changes
   anything. A tampered list, a wrong signature or a different file stops the update.
@@ -503,6 +504,37 @@ With the `relaynest` part, people have addresses on the instance's domain, serve
 
 **Residual:** a flaw in Bragnan's checks would expose other people's mail, since the token reaches
 every mailbox; Relaynest's scoped tokens per person would add a second wall.
+
+### Domains of the instance
+
+Administrators add extra domains that redirect to the main one, and can make one of them the main
+domain (ADR-0075).
+
+- **Host header.** The app has one origin, the main domain: cookies, passkeys, CSRF checks and
+  sign-in return addresses are built from `BRAGNAN_PUBLIC_URL`, never from the request's `Host`.
+  Extra domains only redirect, to the configured main address with the request's path and query;
+  the target is built from that address and a path that must start with one `/`, so a crafted
+  host or path cannot send a visitor to another site. An unknown host gets the page as before (the
+  main domain's cookies are not sent to it).
+- **Certificate-issuance abuse.** Caddy's on-demand TLS asks Bragnan before every certificate, and
+  Bragnan says yes only for an extra domain an administrator proved with a TXT token and that
+  points to this server; anything else gets no certificate, so names pointed at the server by
+  others cannot use up the certificate authority's rate limits. The question is rate limited (20
+  a minute per name, 600 in all) and answers yes or no only.
+- **DNS rebinding and moved domains.** A DNS answer can change after a check. Nothing trusts a
+  domain's records beyond deciding to redirect or to issue a certificate for a name that was
+  proved; requests to the API are not served on extra domains. The worker checks every verified
+  domain daily and stops serving one that no longer points here. The checks go through the egress
+  guard to one resolver, and the answers are only compared, never fetched.
+- **Taking over a domain.** Verification needs a random 128-bit token in a TXT record under the
+  domain, so pointing a name at a shared address (a platform, a hosting company) is not enough.
+  Only instance administrators see or change the domains (row-level security), each change is in
+  the audit log, and making a domain the main one asks the password again when the sign-in is not
+  recent.
+
+**Residual:** a domain that expires and is registered by someone else keeps redirecting to this
+instance until the daily check finds its records changed; it could never serve its own content
+under this instance's certificate or origin.
 
 ### Stolen or misused OAuth sign-ins
 

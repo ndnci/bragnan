@@ -49,6 +49,7 @@ bragnan-sandbox = { path = "crates/sandbox" }
 bragnan-releases = { path = "crates/releases" }
 bragnan-manager = { path = "crates/manager" }
 bragnan-addresses = { path = "crates/addresses" }
+bragnan-domains = { path = "crates/domains" }
 bragnan-platforms = { path = "crates/platforms" }
 bragnan-calendar = { path = "crates/calendar" }
 

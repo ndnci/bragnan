@@ -1057,6 +1057,396 @@
         }
       }
     },
+    "/api/v1/admin/domains": {
+      "get": {
+        "tags": [
+          "domains"
+        ],
+        "operationId": "listInstanceDomains",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomains"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "operationId": "addInstanceDomain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewInstanceDomain"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}": {
+      "delete": {
+        "tags": [
+          "domains"
+        ],
+        "operationId": "removeInstanceDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}/check": {
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "operationId": "checkInstanceDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomainCheck"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}/mail": {
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Chooses a verified domain for people's own addresses: the email domain's assistant offers it first. Its mail records are still checked there.",
+        "operationId": "useInstanceDomainForMail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}/main": {
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Makes a verified domain the main one, through the manager or the platform. The former main domain stays as a verified domain that redirects.",
+        "operationId": "makeInstanceDomainMain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MainDomainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MainDomainChange"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}/platform": {
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Adds a verified domain to the web service on Coolify or Dokploy, which then redeploys Bragnan.",
+        "operationId": "serveInstanceDomainOnPlatform",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/embeddings": {
       "get": {
         "tags": [
@@ -6678,6 +7068,39 @@
               }
             }
           }
+        }
+      }
+    },
+    "/api/v1/domains/allowed": {
+      "get": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited.",
+        "operationId": "isInstanceDomainAllowed",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "description": "The name asked about, as Caddy sends it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowedDomain"
+                }
+              }
+            }
+          },
+          "404": {},
+          "429": {}
         }
       }
     },
@@ -21523,7 +21946,8 @@
         "required": [
           "installed",
           "reachable",
-          "providers"
+          "providers",
+          "domain_choices"
         ],
         "properties": {
           "domain": {
@@ -21535,6 +21959,13 @@
                 "type": "null"
               }
             ]
+          },
+          "domain_choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instance's verified domains and its main domain (ADR-0075), the one chosen for email\nfirst: offered while no domain is set up. Their ownership is proved; their mail records are\nchecked here."
           },
           "installed": {
             "type": "boolean",
@@ -22502,6 +22933,19 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "AllowedDomain": {
+        "type": "object",
+        "description": "Where a verified domain redirects.",
+        "required": [
+          "main"
+        ],
+        "properties": {
+          "main": {
+            "type": "string",
+            "description": "The main address: `BRAGNAN_PUBLIC_URL`."
           }
         }
       },
@@ -27031,6 +27475,97 @@
           }
         }
       },
+      "DomainRecord": {
+        "type": "object",
+        "description": "A record to create at the domain's DNS host.",
+        "required": [
+          "type",
+          "name",
+          "value",
+          "purpose",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string",
+            "description": "`ownership` (TXT), `address` (A or AAAA) or `alias` (CNAME, instead of the addresses)."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "The alias is an alternative to the addresses, for a subdomain only."
+          },
+          "type": {
+            "type": "string",
+            "description": "TXT, A, AAAA or CNAME."
+          },
+          "value": {
+            "type": "string",
+            "description": "What to publish. Empty for an address the main domain does not have yet."
+          }
+        }
+      },
+      "DomainRecordCheck": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DomainRecord"
+          },
+          {
+            "type": "object",
+            "required": [
+              "found",
+              "observed"
+            ],
+            "properties": {
+              "found": {
+                "type": "boolean",
+                "description": "It is published as it should be."
+              },
+              "observed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "What the resolver found at that name and type (at most a few values)."
+              },
+              "problem": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/DomainRecordProblem",
+                    "description": "Why not, when it is not."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "description": "A record and what the resolver found for it."
+      },
+      "DomainRecordProblem": {
+        "type": "string",
+        "description": "Why a record is not right yet.",
+        "enum": [
+          "missing",
+          "wrong_value",
+          "lookup_failed",
+          "main_unresolved"
+        ]
+      },
+      "DomainServing": {
+        "type": "string",
+        "description": "Who serves the domains of this instance, and so what Bragnan can do about them itself.",
+        "enum": [
+          "caddy",
+          "platform",
+          "manual",
+          "cloud"
+        ]
+      },
       "Drive": {
         "type": "object",
         "description": "A drive as its owner, or a member it is shared with, sees it: never its credentials.",
@@ -29159,6 +29694,184 @@
           }
         }
       },
+      "InstanceDomain": {
+        "type": "object",
+        "description": "A domain of the instance, as administrators see it.",
+        "required": [
+          "id",
+          "domain",
+          "status",
+          "use_for_mail",
+          "on_platform",
+          "created_at",
+          "records"
+        ],
+        "properties": {
+          "checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Lower-case, internationalized names in punycode."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last check failed: a code of [`Problem`], or `main_unresolved`."
+          },
+          "on_platform": {
+            "type": "boolean",
+            "description": "The hosting platform was told to serve it (Coolify, Dokploy)."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DomainRecord"
+            },
+            "description": "The records to create at the domain's DNS host."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceDomainStatus"
+          },
+          "use_for_mail": {
+            "type": "boolean",
+            "description": "The domain of people's own addresses (ADR-0074)."
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "InstanceDomainCheck": {
+        "type": "object",
+        "description": "A domain after a check, with what the resolver found for each record.",
+        "required": [
+          "domain",
+          "checks"
+        ],
+        "properties": {
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DomainRecordCheck"
+            }
+          },
+          "domain": {
+            "$ref": "#/components/schemas/InstanceDomain"
+          }
+        }
+      },
+      "InstanceDomainStatus": {
+        "type": "string",
+        "description": "Where a domain stands.",
+        "enum": [
+          "pending",
+          "verified",
+          "failing"
+        ]
+      },
+      "InstanceDomains": {
+        "type": "object",
+        "description": "The domains of the instance, as administrators see them.",
+        "required": [
+          "main",
+          "main_url",
+          "main_addresses",
+          "serving",
+          "can_make_main",
+          "needs_password",
+          "has_password",
+          "sign_in_paths",
+          "mail_available",
+          "domains"
+        ],
+        "properties": {
+          "can_make_main": {
+            "type": "boolean",
+            "description": "Bragnan can make a domain the main one by itself (the manager, or the platform's API)."
+          },
+          "cloud_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The hosting account's page for domains (`serving` is `cloud`)."
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceDomain"
+            }
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "mail_available": {
+            "type": "boolean",
+            "description": "Relaynest is there, so a domain can be used for email."
+          },
+          "mail_domain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The domain of people's own addresses, when one is set up (ADR-0074)."
+          },
+          "main": {
+            "type": "string",
+            "description": "The main domain: the host of `BRAGNAN_PUBLIC_URL`."
+          },
+          "main_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The addresses the main domain resolves to: what the A and AAAA records of the others point\nto. Empty when it is not a public name."
+          },
+          "main_url": {
+            "type": "string"
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Making a domain the main one needs the password typed again (the sign-in is not recent)."
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`coolify`, `dokploy` or `openship`, when Bragnan runs on one."
+          },
+          "serving": {
+            "$ref": "#/components/schemas/DomainServing"
+          },
+          "sign_in_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single\nsign-on provider: they move with the main domain."
+          }
+        }
+      },
       "Invitation": {
         "type": "object",
         "required": [
@@ -30341,6 +31054,41 @@
           }
         }
       },
+      "MainDomainChange": {
+        "type": "object",
+        "description": "How the change of main domain goes on.",
+        "required": [
+          "through"
+        ],
+        "properties": {
+          "job": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerJob"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "through": {
+            "type": "string",
+            "description": "`manager` (the job below) or `platform` (a deployment the platform runs)."
+          }
+        }
+      },
+      "MainDomainRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The administrator's password, when their sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
       "MarkReadRequest": {
         "type": "object",
         "properties": {
@@ -31396,6 +32144,18 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "NewInstanceDomain": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The name as typed: capitals, a final dot or `https://` are fine; Unicode names are kept\nin punycode."
           }
         }
       },
@@ -35560,6 +36320,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "Makes a verified domain the main one (ADR-0075): `install.sh main-domain`, which writes\n`BRAGNAN_PUBLIC_URL` (and Caddy's `BRAGNAN_DOMAIN`) and recreates what uses them. The name\nmust already be in its stored form ([`bragnan_core::hostname::is_normalized`]).",
+            "required": [
+              "domain",
+              "kind"
+            ],
+            "properties": {
+              "domain": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "main_domain"
+                ]
+              }
+            }
           }
         ],
         "description": "Everything the manager can do."
@@ -35769,6 +36548,10 @@
             "format": "int64",
             "description": "Memory of the machine, and what is free on the disk of the install, in bytes.",
             "minimum": 0
+          },
+          "tls": {
+            "type": "boolean",
+            "description": "Caddy is in front (the `tls` profile): it gets certificates for the verified domains by\nitself (ADR-0075). Absent from managers older than this field."
           }
         }
       },
@@ -39001,6 +39784,10 @@
     {
       "name": "addresses",
       "description": "Addresses on the instance's own domain, through Relaynest (ADR-0074)"
+    },
+    {
+      "name": "domains",
+      "description": "The instance's own domains, proved through DNS (ADR-0075)"
     },
     {
       "name": "health",

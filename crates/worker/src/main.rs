@@ -139,6 +139,7 @@ async fn serve() -> anyhow::Result<()> {
     })
     .register(bragnan_worker::updates::Check::from_config(&cfg))
     .register(bragnan_worker::server_jobs::NightlyBackup::from_config(&cfg))
+    .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(&cfg))
     .register(bragnan_worker::notify_jobs::Deliver { channels })
     .register(bragnan_worker::notify_jobs::Birthdays)
     .register(bragnan_worker::automation_jobs::Tick {

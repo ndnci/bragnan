@@ -109,7 +109,7 @@ async fn backups(state: &AppState) -> Result<Backups, Error> {
 }
 
 /// Whether the session's sign-in is recent, and whether the person has a password at all.
-async fn sign_in(
+pub(crate) async fn sign_in(
     state: &AppState,
     ctx: &bragnan_identity::session::AuthContext,
 ) -> Result<(bool, bool), Error> {
@@ -180,6 +180,10 @@ pub async fn start_job(
             "This install has no manager: run install.sh on the server instead.",
         )
     })?;
+    // A main domain is chosen among verified domains, in Administration → Domains (ADR-0075).
+    if matches!(req.action, Action::MainDomain { .. }) {
+        return Err(Error::field("action", "use_domains").into());
+    }
     // A backup changes nothing that runs; everything else needs a recent sign-in or the password.
     if req.action != Action::Backup {
         let (recent, _) = sign_in(&state, &ctx).await?;

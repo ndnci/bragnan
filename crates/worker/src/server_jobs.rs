@@ -1,4 +1,5 @@
-//! The nightly backup (ADR-0063): asked of the manager when an administrator turned it on.
+//! The nightly backup (ADR-0063), asked of the manager when an administrator turned it on, and the
+//! daily check of the instance's domains (ADR-0075).
 
 use bragnan_core::config::Config;
 use bragnan_db::sqlx;
@@ -53,6 +54,77 @@ impl Handler for NightlyBackup {
                 }
                 Err(e) => Err(JobError::Retryable(e.to_string())),
             }
+        })
+    }
+}
+
+pub const DOMAINS_RECHECK_KIND: &str = "domains.recheck";
+
+/// The hour (UTC) the instance's domains are looked up again (ADR-0075).
+pub const DOMAINS_HOUR: u8 = 4;
+
+/// Looks the verified domains up again, once a day: a domain whose records no longer reach the
+/// server is marked failing (Caddy stops getting certificates for it) and administrators are told.
+pub struct DomainsRecheck {
+    pub dns_json_url: String,
+    pub main: String,
+}
+
+impl DomainsRecheck {
+    pub fn from_config(cfg: &Config) -> Self {
+        Self {
+            dns_json_url: cfg.dns_json_url.clone(),
+            main: bragnan_core::hostname::host_of(&cfg.public_url).unwrap_or_default(),
+        }
+    }
+}
+
+impl Handler for DomainsRecheck {
+    fn kind(&self) -> &'static str {
+        DOMAINS_RECHECK_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let dns = self.dns_json_url.clone();
+        let main = self.main.clone();
+        Box::pin(async move {
+            let pool = ctx.db().system();
+            let lost = bragnan_domains::recheck(pool, &dns, &main)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
+            if lost.is_empty() {
+                return Ok(());
+            }
+            let admins: Vec<(uuid::Uuid, String)> = sqlx::query_as(
+                "SELECT id, locale FROM users WHERE is_instance_admin AND disabled_at IS NULL",
+            )
+            .fetch_all(pool)
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?;
+            let day = time::OffsetDateTime::now_utc().date();
+            for l in &lost {
+                tracing::warn!(domain = %l.domain, error = %l.error, "a domain no longer reaches the server");
+                for (id, locale) in &admins {
+                    let t = bragnan_notify::text::texts(locale);
+                    bragnan_notify::notify_system(
+                        pool,
+                        bragnan_notify::New {
+                            user_id: *id,
+                            kind: "instance.domain_failing",
+                            title: bragnan_notify::text::fill(t.domain_failing_title, &[("domain", &l.domain)]),
+                            body: Some(t.domain_failing_body.to_owned()),
+                            // Opens Administration, Domains.
+                            subject: serde_json::json!({ "kind": "settings", "id": "domains", "domain": l.domain }),
+                            priority: bragnan_notify::Priority::High,
+                            group_key: None,
+                            dedup_key: Some(format!("domain_failing:{}:{day}", l.domain)),
+                        },
+                    )
+                    .await
+                    .map_err(|e| JobError::Retryable(e.message))?;
+                }
+            }
+            Ok(())
         })
     }
 }

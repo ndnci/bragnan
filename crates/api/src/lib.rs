@@ -255,6 +255,19 @@ pub fn router(state: AppState) -> Router {
             get(routes::addresses::messages).post(routes::addresses::send),
         )
         .route("/me/addresses/messages/{id}", get(routes::addresses::message))
+        .route(
+            "/admin/domains",
+            get(routes::domains::list).post(routes::domains::add),
+        )
+        .route("/admin/domains/{id}", delete(routes::domains::remove))
+        .route("/admin/domains/{id}/check", post(routes::domains::check))
+        .route("/admin/domains/{id}/mail", post(routes::domains::use_for_mail))
+        .route("/admin/domains/{id}/main", post(routes::domains::make_main))
+        .route(
+            "/admin/domains/{id}/platform",
+            post(routes::domains::serve_on_platform),
+        )
+        .route("/domains/allowed", get(routes::domains::allowed))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/jobs", post(routes::server::start_job))
         .route("/admin/server/jobs/log", get(routes::server::job_log))

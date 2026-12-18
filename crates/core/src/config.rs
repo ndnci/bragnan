@@ -170,6 +170,10 @@ pub struct Config {
     /// Where DNS records are looked up to check a mail domain (`BRAGNAN_DNS_JSON_URL`, a DNS over
     /// HTTPS JSON endpoint; Cloudflare's by default). Lookups go through the egress guard.
     pub dns_json_url: String,
+    /// The page of the hosting account where this instance's domains are managed, when a hosting
+    /// service runs it (`BRAGNAN_CLOUD_DOMAINS_URL`, ADR-0075): Administration → Domains then
+    /// links there instead of adding domains itself.
+    pub cloud_domains_url: Option<String>,
     /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
     /// not ask for any.
     pub backups_by_host: bool,
@@ -666,6 +670,10 @@ impl Config {
         let manager = manager_from(&get)?;
         let relaynest = relaynest_from(&get)?;
         let dns_json_url = api_url_from(&get, "BRAGNAN_DNS_JSON_URL", DNS_JSON_URL, mode)?;
+        let cloud_domains_url = match get("BRAGNAN_CLOUD_DOMAINS_URL").filter(|v| !v.trim().is_empty()) {
+            Some(_) => Some(api_url_from(&get, "BRAGNAN_CLOUD_DOMAINS_URL", "", mode)?),
+            None => None,
+        };
         let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
@@ -822,6 +830,7 @@ impl Config {
             manager,
             relaynest,
             dns_json_url,
+            cloud_domains_url,
             backups_by_host,
             platform,
             voice,
@@ -2734,5 +2743,17 @@ mod tests {
         assert!(with(&[path, ("BRAGNAN_RELAYNEST_TOKEN", token)]).is_err());
         // DNS lookups go to an HTTPS endpoint in production.
         assert!(with(&[("BRAGNAN_DNS_JSON_URL", "http://dns.example.test/q")]).is_err());
+        // The hosting account's page for domains is an https:// address, and optional.
+        assert!(with(&[]).is_ok_and(|c| c.cloud_domains_url.is_none()));
+        assert!(
+            with(&[(
+                "BRAGNAN_CLOUD_DOMAINS_URL",
+                "https://cloud.example.org/instances/i1/domains/"
+            )])
+            .is_ok_and(
+                |c| c.cloud_domains_url.as_deref() == Some("https://cloud.example.org/instances/i1/domains")
+            )
+        );
+        assert!(with(&[("BRAGNAN_CLOUD_DOMAINS_URL", "http://cloud.example.org/d")]).is_err());
     }
 }
