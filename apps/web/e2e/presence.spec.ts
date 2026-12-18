@@ -707,10 +707,17 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await editor.getByLabel("Priority").click();
   await page.getByRole("option", { name: "High" }).click();
   await editor.getByLabel("Due date").fill("2031-03-12");
+  // A subtask being typed survives saving the task.
+  const subtask = editor.getByRole("textbox", { name: "Add a subtask" });
+  await subtask.fill("Compare prices");
+  const reloaded = page.waitForResponse(
+    (r) => r.request().method() === "GET" && /^\/api\/v1\/tasks\/[^/]+$/.test(new URL(r.url()).pathname),
+  );
   await editor.getByRole("button", { name: "Save", exact: true }).click();
+  await reloaded;
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("Due");
   await expect(dialog.getByRole("list", { name: "Tasks" })).toContainText("High");
-  await editor.getByRole("textbox", { name: "Add a subtask" }).fill("Compare prices");
+  await expect(subtask).toHaveValue("Compare prices");
   await editor.getByRole("button", { name: "Add", exact: true }).first().click();
   await expect(editor).toContainText("Compare prices");
   await editor.getByRole("button", { name: "Add a reminder" }).click();
