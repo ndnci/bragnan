@@ -381,6 +381,7 @@ RUSTDOCFLAGS
 RUSTFLAGS
 rustls
 rustpython
+RUSTSEC
 SAMEORIGIN
 Scaleway
 sccache
