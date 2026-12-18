@@ -1,4 +1,4 @@
-//! How much one instance may send to the public catalog (ADR-0076).
+//! How much one instance may send to the public catalog (ADR-0077).
 //!
 //! The catalog is reviewed by people: every publication costs them time. An instance where anyone
 //! can sign up must not become a way to flood them, so publishing is for administrators unless an

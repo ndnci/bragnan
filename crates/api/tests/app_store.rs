@@ -683,7 +683,7 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
             .unwrap()
     );
 
-    // Publishing is for administrators until one opens it to everyone (ADR-0076).
+    // Publishing is for administrators until one opens it to everyone (ADR-0077).
     let list = store(&i, &i.bob, "").await;
     assert_eq!(card(&list, "org.example.tally")["actions"], json!([]));
     assert_eq!(list["policy"]["may_publish"], false);

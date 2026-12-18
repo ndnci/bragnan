@@ -1,4 +1,4 @@
--- Who may send apps to the public catalog, and how often (ADR-0076). Administrators only by
+-- Who may send apps to the public catalog, and how often (ADR-0077). Administrators only by
 -- default: an instance where anyone can sign up must not become a way to flood the catalog's
 -- reviewers. The quotas themselves are in crates/apps/src/limits.rs; this counts what they need
 -- across the whole instance, which a person's own rows (RLS) do not show.

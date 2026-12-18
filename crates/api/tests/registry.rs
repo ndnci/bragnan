@@ -458,7 +458,7 @@ async fn submissions_are_checked_reviewed_and_read_by_other_instances() {
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
 
-    // Three waiting for review per person (ADR-0076); the reviewers' queue stays readable.
+    // Three waiting for review per person (ADR-0077); the reviewers' queue stays readable.
     for v in ["1.2.0", "1.3.0", "1.4.0"] {
         let (s, sub) = json_call(&reg.app, submit(&bob, package(v, Some(&publisher)).0, "")).await;
         assert_eq!(

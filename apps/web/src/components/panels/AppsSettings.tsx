@@ -11,7 +11,7 @@ import { PythonAppsCard } from "./apps/PythonAppsCard";
 import { Card, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
 
 /**
- * Administration, Apps (ADR-0065): who installs apps, who sends them to the catalog (ADR-0076), apps
+ * Administration, Apps (ADR-0065): who installs apps, who sends them to the catalog (ADR-0077), apps
  * written in Python, and the packages and blocks of this instance.
  */
 export function AppsSettings() {

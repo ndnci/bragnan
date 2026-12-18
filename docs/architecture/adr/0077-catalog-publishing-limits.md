@@ -1,4 +1,4 @@
-# ADR-0076: Limits on publishing apps to the catalog
+# ADR-0077: Limits on publishing apps to the catalog
 
 Status: Accepted · Date: 2026-12-18
 

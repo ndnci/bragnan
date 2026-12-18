@@ -40,7 +40,7 @@ pub struct Policy {
     pub member_limit: i32,
     /// How many they brought.
     pub member_apps: i32,
-    /// Who may send apps to the catalog (ADR-0076).
+    /// Who may send apps to the catalog (ADR-0077).
     pub publishers: limits::Publishers,
 }
 
@@ -493,7 +493,7 @@ pub async fn publish(
         err
     })?;
     let notes: String = notes.trim().chars().take(4000).collect();
-    // Who may publish and how often (ADR-0076), checked under a lock held until this one is
+    // Who may publish and how often (ADR-0077), checked under a lock held until this one is
     // stored: two sent at once cannot both take the last place.
     let mut tx = db.scoped(scope).await?;
     limits::check_publication(&mut tx).await?;

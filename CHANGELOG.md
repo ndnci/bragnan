@@ -59,7 +59,7 @@ its Conventional Commits.
   only by default, everyone, or nobody. Each person sends at most 3 apps a day with 3 waiting for
   review, and the whole instance 10 a day with 10 waiting; the catalog applies its own limits to
   each instance on top. Submissions to a registry an instance serves itself are limited per person
-  too (ADR-0076).
+  too (ADR-0077).
 
 ## 0.3.1 — 2026-12-18
 
