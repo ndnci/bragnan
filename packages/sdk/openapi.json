@@ -1671,6 +1671,151 @@
         }
       }
     },
+    "/api/v1/admin/github": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "operationId": "getGithubAdmin",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubAdmin"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Removes the app from Bragnan with every connection to it; it stays on GitHub until deleted there.",
+        "operationId": "removeGithubApp",
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/github/manifest": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "A page of its own that posts the app's manifest to GitHub: the web app's policy only lets\nforms go to its own origin. Opened by the browser (a link), for an administrator.",
+        "operationId": "githubManifestPage",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "query",
+            "description": "`personal` (the administrator's own GitHub account) or `organization`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organization",
+            "in": "query",
+            "description": "The organization's login, when `owner` is `organization`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The app's name on GitHub (34 characters at most).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An HTML page that sends the manifest to GitHub",
+            "content": {
+              "text/html": {}
+            }
+          },
+          "303": {
+            "description": "Back into the web app when the form is wrong"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/github/test": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "operationId": "testGithubApp",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubTest"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/outgoing-email": {
       "get": {
         "tags": [
@@ -3319,6 +3464,190 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/github": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "operationId": "getAppDraftGithub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubDraft"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Stores a draft on GitHub, then pushes it; each new revision becomes a commit.",
+        "operationId": "linkAppDraftGithub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GithubDraftInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubDraftLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "github"
+        ],
+        "operationId": "unlinkAppDraftGithub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/drafts/{id}/github/push": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Pushes the draft's current revision now.",
+        "operationId": "pushAppDraftGithub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GithubPushInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubDraftLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -9489,6 +9818,422 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Folder"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/github": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "GitHub as the signed-in person sees it; installations are listed again when an hour old.",
+        "operationId": "getGithub",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Removes the person's connection; the token is revoked at GitHub.",
+        "operationId": "disconnectGithub",
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/github/callback": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "GitHub sends the person back here after the sign-in. With no installation yet, the browser goes\non to GitHub's page to install the app.",
+        "operationId": "githubCallback",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set by GitHub when the person cancelled.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app, or on to install the app"
+          }
+        }
+      }
+    },
+    "/api/v1/github/connect": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Starts the sign-in at GitHub; answers where to send the browser.",
+        "operationId": "connectGithub",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/github/manifest/callback": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "GitHub sends the administrator back here once the app is registered.",
+        "operationId": "githubManifestCallback",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "description": "Set by GitHub when the person cancelled.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app"
+          }
+        }
+      }
+    },
+    "/api/v1/github/refresh": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Lists the installations again now.",
+        "operationId": "refreshGithub",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubStatus"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/github/repositories": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "The repositories the person reaches through their installations.",
+        "operationId": "listGithubRepositories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GithubRepository"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/github/setup": {
+      "get": {
+        "tags": [
+          "github"
+        ],
+        "summary": "GitHub sends the browser here after an installation is added or changed. The installation in\nthe address is never trusted: the person's own token lists what they can see.",
+        "operationId": "githubSetup",
+        "parameters": [
+          {
+            "name": "installation_id",
+            "in": "query",
+            "description": "Ignored: GitHub warns it can be forged. The person's own token says what is installed.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "setup_action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Back into the web app, or on to sign in at GitHub"
+          }
+        }
+      }
+    },
+    "/api/v1/github/webhook": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Public endpoint for GitHub's deliveries, checked against the app's webhook secret.",
+        "operationId": "receiveGithubWebhook",
+        "parameters": [
+          {
+            "name": "X-GitHub-Event",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-GitHub-Delivery",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Hub-Signature-256",
+            "in": "header",
+            "description": "sha256=<hex HMAC-SHA256 of the body>",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-GitHub-Hook-Installation-Target-ID",
+            "in": "header",
+            "description": "The app's id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "GitHub's JSON payload, up to 2 MiB. Data, never instructions.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubDelivery"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GithubDelivery"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -29399,6 +30144,341 @@
           }
         }
       },
+      "GithubAccount": {
+        "type": "object",
+        "description": "The person's connection as they see it.",
+        "required": [
+          "login",
+          "status"
+        ],
+        "properties": {
+          "login": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`active`, or `needs_reconnect` when GitHub no longer accepts the token."
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "GithubAdmin": {
+        "type": "object",
+        "required": [
+          "default_name"
+        ],
+        "properties": {
+          "app": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GithubApp",
+                "description": "The instance's app; absent until one is made."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "default_name": {
+            "type": "string",
+            "description": "The name proposed for a new app."
+          },
+          "webhooks_blocked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why GitHub cannot send events here: `not_https` or `local_address`; absent when it can."
+          }
+        }
+      },
+      "GithubApp": {
+        "type": "object",
+        "description": "The app as members see it: never its secrets.",
+        "required": [
+          "name",
+          "slug",
+          "owner_login",
+          "owner_type",
+          "html_url",
+          "install_url",
+          "webhooks",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "html_url": {
+            "type": "string",
+            "description": "The app's page on GitHub (its settings, for the owner)."
+          },
+          "install_url": {
+            "type": "string",
+            "description": "Where a person installs the app on an account or organization."
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner_login": {
+            "type": "string",
+            "description": "The account or organization that owns the app."
+          },
+          "owner_type": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "webhooks": {
+            "type": "boolean",
+            "description": "Whether GitHub sends events to this instance."
+          }
+        }
+      },
+      "GithubDelivery": {
+        "type": "object",
+        "required": [
+          "accepted",
+          "duplicate"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "duplicate": {
+            "type": "boolean",
+            "description": "The delivery was already handled."
+          }
+        }
+      },
+      "GithubDraft": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GithubDraftLink",
+                "description": "Absent when the draft is not stored on GitHub."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "GithubDraftInput": {
+        "type": "object",
+        "required": [
+          "repository"
+        ],
+        "properties": {
+          "branch": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The repository's default branch when absent."
+          },
+          "repository": {
+            "type": "string",
+            "description": "`owner/name`, a repository the person can push to."
+          }
+        }
+      },
+      "GithubDraftLink": {
+        "type": "object",
+        "description": "A draft's link to GitHub, as its owner sees it.",
+        "required": [
+          "repository",
+          "branch",
+          "html_url",
+          "state"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "html_url": {
+            "type": "string"
+          },
+          "pushed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "pushed_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The draft revision last pushed."
+          },
+          "repository": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "`ok`, `diverged` (the branch moved on GitHub) or `failed` (see `error`)."
+          }
+        }
+      },
+      "GithubInstallation": {
+        "type": "object",
+        "description": "An installation the person's token can see.",
+        "required": [
+          "installation_id",
+          "account_login",
+          "account_type",
+          "repository_selection",
+          "repositories",
+          "suspended",
+          "settings_url"
+        ],
+        "properties": {
+          "account_login": {
+            "type": "string",
+            "description": "The account or organization it is installed on."
+          },
+          "account_type": {
+            "type": "string"
+          },
+          "installation_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "repositories": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Repositories the person reaches through it."
+          },
+          "repository_selection": {
+            "type": "string",
+            "description": "`all` or `selected` repositories."
+          },
+          "settings_url": {
+            "type": "string",
+            "description": "Where its owner changes the repositories or removes it, on GitHub."
+          },
+          "suspended": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GithubPushInput": {
+        "type": "object",
+        "properties": {
+          "anyway": {
+            "type": "boolean",
+            "description": "Push on top of a branch that changed on GitHub."
+          }
+        }
+      },
+      "GithubRepository": {
+        "type": "object",
+        "description": "A repository the person reaches.",
+        "required": [
+          "id",
+          "full_name",
+          "private",
+          "default_branch",
+          "html_url",
+          "can_push"
+        ],
+        "properties": {
+          "can_push": {
+            "type": "boolean",
+            "description": "Whether the person may push to it."
+          },
+          "default_branch": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "html_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "private": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GithubStatus": {
+        "type": "object",
+        "description": "GitHub as one person sees it.",
+        "required": [
+          "installations"
+        ],
+        "properties": {
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GithubAccount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "app": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GithubApp",
+                "description": "The instance's app; absent until an administrator sets it up."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "installations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GithubInstallation"
+            }
+          }
+        }
+      },
+      "GithubTest": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not: a stable code."
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
       "Graph": {
         "type": "object",
         "required": [
@@ -39954,6 +41034,10 @@
     {
       "name": "mcp",
       "description": "MCP: servers the assistant uses, and Bragnan's own MCP endpoint for other programs"
+    },
+    {
+      "name": "github",
+      "description": "GitHub: the instance's GitHub App made from a manifest, each person's connection and repositories, app drafts stored on GitHub, and GitHub's deliveries (ADR-0078)"
     },
     {
       "name": "oauth",

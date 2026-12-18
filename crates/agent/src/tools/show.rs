@@ -71,6 +71,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.mcp", "MCP servers"),
     ("section.storage", "space used"),
     ("section.drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3"),
+    ("section.github", "the person's GitHub connection and where Bragnan's app is installed"),
     ("section.import", "import from another assistant"),
     ("section.instance", "instance permissions, sandbox"),
     ("section.providers", "AI models shared with everyone"),
@@ -86,6 +87,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.members", "accounts of the instance: deactivate or reactivate one"),
     ("section.audit", "the audit log: who did what and when"),
     ("section.apps", "who may install apps, Python apps"),
+    ("section.githubApp", "the instance's GitHub App: create, test or remove it"),
 ];
 
 /// Places only an administrator has.
@@ -259,6 +261,7 @@ mod tests {
     #[test]
     fn administration_is_for_administrators() {
         assert!(admin_only("menu.admin") && admin_only("section.updates") && admin_only("section.apps"));
+        assert!(admin_only("section.githubApp") && !admin_only("section.github"));
         assert!(!admin_only("menu.account") && !admin_only("section.models") && !admin_only("sphere"));
     }
 }

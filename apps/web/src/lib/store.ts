@@ -218,7 +218,9 @@ export const useUi = create<UiState>((set) => ({
 }));
 
 /** Opens what a notification is about. Returns whether it knew the subject. */
-export function openSubject(subject: { kind?: string; id?: string } | null | undefined): boolean {
+export function openSubject(
+  subject: { kind?: string; id?: string; url?: string } | null | undefined,
+): boolean {
   const ui = useUi.getState();
   if (!subject?.kind) return false;
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
@@ -231,6 +233,19 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   else if (subject.kind === "app_submission") ui.openPanel("apps");
   else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);
   else if (subject.kind === "inbox_subject" && subject.id) ui.openInboxSubject(subject.id);
+  // An issue or a pull request on GitHub (ADR-0078): opened there, in a new tab, never as a script.
+  else if (subject.kind === "github" && githubPage(subject.url))
+    window.open(subject.url, "_blank", "noopener,noreferrer");
   else return false;
   return true;
+}
+
+/** A web page address (https), as GitHub gives for issues and pull requests. */
+export function githubPage(url: string | undefined): url is string {
+  if (!url) return false;
+  try {
+    return new URL(url).protocol === "https:";
+  } catch {
+    return false;
+  }
 }

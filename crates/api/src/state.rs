@@ -52,6 +52,8 @@ pub struct AppState {
     pub oauth: bragnan_oauth::Clients,
     /// Calendar services (ADR-0071): where Google and Graph are, and private CalDAV origins.
     pub calendar: bragnan_calendar::Settings,
+    /// GitHub (ADR-0078): where it is, and this instance's public address.
+    pub github: bragnan_github::Settings,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// The instance's voice service, when configured (ADR-0031).
@@ -106,6 +108,7 @@ impl AppState {
                     oauth: bragnan_oauth::Clients::from_config(&cfg),
                 })
                 .with_calendar(bragnan_calendar::Settings::from_config(&cfg))
+                .with_github(bragnan_github::Settings::from_config(&cfg))
                 .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
@@ -118,6 +121,7 @@ impl AppState {
             }),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
             calendar: bragnan_calendar::Settings::from_config(&cfg),
+            github: bragnan_github::Settings::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),

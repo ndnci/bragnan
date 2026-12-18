@@ -300,6 +300,8 @@ notif
 numnode
 NXDOMAIN
 oaiapp
+octo
+octocat
 officedocument
 ollama
 ondemand

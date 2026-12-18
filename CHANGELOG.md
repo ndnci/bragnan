@@ -6,6 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
+### GitHub
+- **Connect GitHub.** An administrator creates the instance's GitHub App from Administration in
+  two clicks, nothing to copy; everyone then connects their own account and installs the app on
+  their accounts and organizations, with the repositories they choose on GitHub.
+- The assistant reads and searches those repositories, commits on a branch of its own, opens pull
+  requests and comments, after you approve each change.
+- **App drafts can live on GitHub**: each revision becomes one commit, never pushed over a branch
+  changed on GitHub without your choice, and never with a secret.
+- Review requests, assignments and mentions arrive under their own **GitHub** subject in the inbox,
+  and pushes, pull requests, issues and comments can start automations.
+
 ### Memory
 - **Topics are filed more reliably.** When two topics are too close to call, or a message only
   half relates to one, the light model picks the topic (or a new one) in at most 2 seconds; the

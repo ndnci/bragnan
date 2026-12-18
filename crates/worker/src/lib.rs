@@ -5,6 +5,7 @@ pub mod automation_jobs;
 pub mod calendar_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
+pub mod github_jobs;
 pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
@@ -128,6 +129,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(1);
         if let Err(e) = queue.enqueue(calendars).await {
             tracing::warn!(error = %e, "could not schedule calendar sync");
+        }
+        // App drafts stored on GitHub, every minute (ADR-0078; a no-op without linked drafts).
+        let drafts = NewJob::new(
+            DEFAULT_QUEUE,
+            github_jobs::PUSH_DRAFTS_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("github.push_drafts:{}", now.unix_timestamp() / 60))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(drafts).await {
+            tracing::warn!(error = %e, "could not schedule the GitHub draft pushes");
         }
         // Malware scans of new files, every minute (a no-op without a scanner).
         let scan = NewJob::new(DEFAULT_QUEUE, file_jobs::SCAN_KIND, serde_json::json!({}))

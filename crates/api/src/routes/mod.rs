@@ -16,6 +16,7 @@ pub mod clips;
 pub mod domains;
 pub mod drives;
 pub mod files;
+pub mod github;
 pub mod health;
 pub mod health_center;
 pub mod imports;

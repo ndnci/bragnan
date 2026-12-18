@@ -4205,3 +4205,107 @@ export function useRemoveInstanceDomain() {
     onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
   });
 }
+
+// ── GitHub (ADR-0078) ───────────────────────────────────────────────────────
+
+export type GithubAdmin = Schemas["GithubAdmin"];
+export type GithubStatus = Schemas["GithubStatus"];
+export type GithubInstallation = Schemas["GithubInstallation"];
+export type GithubRepository = Schemas["GithubRepository"];
+export type GithubDraftLink = Schemas["GithubDraftLink"];
+
+export const githubKeys = {
+  all: ["github"] as const,
+  admin: ["github", "admin"] as const,
+  status: ["github", "status"] as const,
+  repositories: ["github", "repositories"] as const,
+  draft: (id: string) => ["github", "draft", id] as const,
+};
+
+/** The instance's GitHub App, for administrators. */
+export function useGithubAdmin(enabled = true) {
+  return useQuery({
+    queryKey: githubKeys.admin,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/github")),
+  });
+}
+
+/** Where the browser goes to register the app on GitHub (a page of the API that posts the manifest). */
+export function githubManifestUrl(
+  owner: "personal" | "organization",
+  organization: string,
+  name: string,
+): string {
+  const q = new URLSearchParams({ owner, name });
+  if (owner === "organization") q.set("organization", organization);
+  return `/api/v1/admin/github/manifest?${q.toString()}`;
+}
+
+function useGithubMutation<A, R>(fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: githubKeys.all }),
+  });
+}
+
+export function useTestGithubApp() {
+  return useMutation({ mutationFn: () => unwrap(api.POST("/api/v1/admin/github/test")) });
+}
+
+export function useRemoveGithubApp() {
+  return useGithubMutation(() => unwrap(api.DELETE("/api/v1/admin/github")));
+}
+
+/** GitHub as the signed-in person sees it: the app, their connection and installations. */
+export function useGithub(enabled = true) {
+  return useQuery({ queryKey: githubKeys.status, enabled, queryFn: () => unwrap(api.GET("/api/v1/github")) });
+}
+
+export function useConnectGithub() {
+  return useMutation({ mutationFn: () => unwrap(api.POST("/api/v1/github/connect")) });
+}
+
+export function useRefreshGithub() {
+  return useGithubMutation(() => unwrap(api.POST("/api/v1/github/refresh")));
+}
+
+export function useDisconnectGithub() {
+  return useGithubMutation(() => unwrap(api.DELETE("/api/v1/github")));
+}
+
+export function useGithubRepositories(enabled: boolean) {
+  return useQuery({
+    queryKey: githubKeys.repositories,
+    enabled,
+    retry: false,
+    queryFn: () => unwrap(api.GET("/api/v1/github/repositories")),
+  });
+}
+
+export function useDraftGithub(id: string, enabled = true) {
+  return useQuery({
+    queryKey: githubKeys.draft(id),
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/apps/drafts/{id}/github", { params: { path: { id } } })),
+  });
+}
+
+export function useLinkDraftGithub(id: string) {
+  return useGithubMutation((body: Schemas["GithubDraftInput"]) =>
+    unwrap(api.PUT("/api/v1/apps/drafts/{id}/github", { params: { path: { id } }, body })),
+  );
+}
+
+export function useUnlinkDraftGithub(id: string) {
+  return useGithubMutation(() =>
+    unwrap(api.DELETE("/api/v1/apps/drafts/{id}/github", { params: { path: { id } } })),
+  );
+}
+
+export function usePushDraftGithub(id: string) {
+  return useGithubMutation((anyway: boolean) =>
+    unwrap(api.POST("/api/v1/apps/drafts/{id}/github/push", { params: { path: { id } }, body: { anyway } })),
+  );
+}

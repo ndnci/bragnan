@@ -262,7 +262,9 @@
       "addresses": "Meine Adressen",
       "domains": "Domains",
       "addressDomain": "E-Mail-Domain",
-      "apps": "Apps"
+      "apps": "Apps",
+      "github": "GitHub",
+      "githubApp": "GitHub"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -1022,7 +1024,9 @@
       "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten.",
       "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
-      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal."
+      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
+      "not_connected": "GitHub ist nicht verbunden. Verbinde es unter Mein Bragnan, GitHub.",
+      "diverged": "Der Branch wurde seit der letzten Übertragung auf GitHub geändert."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -1665,6 +1669,12 @@
       },
       "reminder": {
         "due": "Erinnerung"
+      },
+      "github": {
+        "review_requested": "Review angefragt",
+        "assigned": "Auf GitHub zugewiesen",
+        "mentioned": "Auf GitHub erwähnt",
+        "installation_removed": "GitHub-Zugriff entfernt"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -1686,6 +1696,7 @@
         "people": "Personen",
         "files": "Dateien",
         "apps": "Apps",
+        "github": "GitHub",
         "system": "Verwaltung",
         "general": "Sonstiges"
       },
@@ -1865,7 +1876,11 @@
     "events": {
       "task_created": "Wenn eine Aufgabe angelegt wird",
       "task_completed": "Wenn eine Aufgabe erledigt wird",
-      "task_assigned": "Wenn eine Aufgabe zugewiesen wird"
+      "task_assigned": "Wenn eine Aufgabe zugewiesen wird",
+      "github_push": "Wenn Code auf GitHub gepusht wird",
+      "github_pull_request": "Wenn sich ein GitHub-Pull-Request ändert",
+      "github_issue": "Wenn sich ein GitHub-Issue ändert",
+      "github_comment": "Wenn jemand auf GitHub kommentiert"
     },
     "when": {
       "hourly": "{interval, plural, one {Jede Stunde} other {Alle # Stunden}} zur Minute {minute}",
@@ -1928,7 +1943,9 @@
       "catchUp": "Nach einem Ausfall",
       "attempts": "Versuche",
       "budget": "Monatsbudget ({currency})",
-      "budgetHelp": "Ausführungen stoppen für den Monat, sobald es erreicht ist. Leer: keine Grenze."
+      "budgetHelp": "Ausführungen stoppen für den Monat, sobald es erreicht ist. Leer: keine Grenze.",
+      "repository": "Repository",
+      "githubAction": "Nur wenn"
     },
     "preview": {
       "button": "Vorschau",
@@ -2112,7 +2129,22 @@
       }
     },
     "alert": "Alarm",
-    "alertInfo": "Sie beobachtet etwas für dich und schreibt in ihr eigenes Thema im Eingang, wenn es sich ändert."
+    "alertInfo": "Sie beobachtet etwas für dich und schreibt in ihr eigenes Thema im Eingang, wenn es sich ändert.",
+    "anyRepository": "Jedes Repository",
+    "anyAction": "Bei allem",
+    "githubNotConnected": "Verbinde GitHub unter Mein Bragnan, um ein Repository zu wählen.",
+    "githubActions": {
+      "opened": "Geöffnet",
+      "closed": "Geschlossen",
+      "reopened": "Wieder geöffnet",
+      "synchronize": "Neue Commits",
+      "ready_for_review": "Bereit für Review",
+      "review_requested": "Review angefragt",
+      "assigned": "Zugewiesen",
+      "labeled": "Mit Label versehen",
+      "created": "Verfasst",
+      "edited": "Bearbeitet"
+    }
   },
   "files": {
     "title": "Dateien",
@@ -5536,6 +5568,153 @@
       "password": "Ihr Passwort",
       "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Ihr Passwort wird erneut abgefragt.",
       "start": "Zur Hauptdomain machen"
+    }
+  },
+  "github": {
+    "title": "GitHub",
+    "intro": "Verbinde dein GitHub-Konto: Dein Assistent liest die Repositorys, die du auswählst, arbeitet auf eigenen Branches und legt dort deine App-Entwürfe ab. Er handelt in deinem Namen und fragt dich vor jeder Änderung.",
+    "notSetUp": "GitHub ist auf dieser Instanz noch nicht eingerichtet. Bitte einen Administrator, es einzurichten.",
+    "notSetUpAdmin": "GitHub ist auf dieser Instanz noch nicht eingerichtet. Erstelle zuerst die GitHub-App unter Verwaltung.",
+    "setUp": "GitHub einrichten",
+    "connect": "GitHub verbinden",
+    "reconnect": "Neu verbinden",
+    "reconnectHelp": "GitHub akzeptiert diese Verbindung nicht mehr. Verbinde dich neu, um sie weiter zu nutzen.",
+    "refresh": "Aktualisieren",
+    "refreshed": "Repositorys aktualisiert",
+    "disconnect": "Trennen",
+    "disconnectConfirm": "Das GitHub-Konto {login} trennen? Bragnan vergisst sein Token und GitHub widerruft es. App-Entwürfe werden nicht mehr übertragen.",
+    "disconnected": "GitHub getrennt",
+    "synced": "Repositorys geprüft {date}",
+    "status": {
+      "active": "Verbunden",
+      "needs_reconnect": "Neu verbinden"
+    },
+    "statusInfo": {
+      "active": "Bragnan nutzt dein eigenes GitHub-Token und erneuert es selbst.",
+      "needs_reconnect": "Das Token wurde widerrufen oder ist abgelaufen: Verbinde dich neu."
+    },
+    "can": {
+      "read": "Die Repositorys lesen und durchsuchen, auf die du ihm Zugriff gibst.",
+      "write": "Auf eigenen Branches committen und Pull Requests öffnen, nachdem du zustimmst. Nie von sich aus auf dem Standard-Branch.",
+      "apps": "Jeden App-Entwurf in einem Repository ablegen, ein Commit pro Revision.",
+      "events": "Dich benachrichtigen, wenn du erwähnt, zugewiesen oder um ein Review gebeten wirst, und deine Automationen starten."
+    },
+    "installations": {
+      "title": "Wo Bragnan installiert ist",
+      "intro": "Bragnan sieht nur die Konten und Organisationen, in denen seine App installiert ist, und nur die dort ausgewählten Repositorys. Ändere sie auf GitHub.",
+      "add": "Konto oder Organisation hinzufügen",
+      "empty": "Die App ist noch in keinem deiner Konten oder Organisationen installiert.",
+      "suspended": "Gesperrt",
+      "suspendedInfo": "Ihr Eigentümer hat die App gesperrt: Bragnan kann sie erst wieder nutzen, wenn er sie freigibt.",
+      "organization": "Organisation",
+      "personal": "Persönliches Konto",
+      "allRepositories": "Alle Repositorys ({count})",
+      "someRepositories": "{count, plural, one {# ausgewähltes Repository} other {# ausgewählte Repositorys}}",
+      "manage": "Auf GitHub verwalten"
+    },
+    "admin": {
+      "createTitle": "GitHub-App erstellen",
+      "createIntro": "Eine einzige GitHub-App dient allen auf dieser Instanz. Jedes Mitglied installiert sie dann in seinen eigenen Konten und Organisationen und verbindet sich mit seinem eigenen GitHub-Konto.",
+      "owner": "Eigentümer",
+      "ownerPersonal": "Mein GitHub-Konto",
+      "ownerOrganization": "Eine Organisation",
+      "organization": "Organisation",
+      "organizationHelp": "Ihr Name auf GitHub, wie in github.com/deine-organisation. Du musst einer ihrer Eigentümer sein.",
+      "organizationInvalid": "Nur Buchstaben, Ziffern und einzelne Bindestriche.",
+      "name": "Name der App",
+      "nameHelp": "Eindeutig auf GitHub, höchstens 34 Zeichen.",
+      "steps": {
+        "one": "GitHub öffnet sich mit der bereits ausgefüllten App: Prüfe sie und erstelle sie.",
+        "two": "GitHub schickt dich hierher zurück und Bragnan bewahrt die Schlüssel der App im Tresor auf.",
+        "three": "Mitglieder verbinden sich unter Mein Bragnan, GitHub."
+      },
+      "create": "Auf GitHub erstellen",
+      "createNeeds": "Gib der App einen Namen und, wenn eine Organisation sie besitzt, deren Namen.",
+      "appIntro": "Mitglieder installieren diese App in ihren Konten und Organisationen und verbinden sich dann unter Mein Bragnan. Ihre Schlüssel bleiben im Tresor.",
+      "webhooksOn": "Ereignisse an",
+      "webhooksOff": "Ereignisse aus",
+      "webhooksOnInfo": "GitHub sendet Ereignisse an diese Instanz: Erwähnungen, Reviews und Automationen funktionieren.",
+      "webhooksOffInfo": "GitHub erreicht diese Instanz nicht: Erwähnungen, Reviews und Automationen von GitHub kommen nicht an.",
+      "webhooksBlocked": {
+        "not_https": "Die öffentliche Adresse dieser Instanz nutzt kein HTTPS, daher sendet GitHub ihr keine Ereignisse. Alles andere funktioniert.",
+        "local_address": "Die öffentliche Adresse dieser Instanz liegt in einem privaten Netz, das GitHub nicht erreicht, daher sendet es ihr keine Ereignisse. Alles andere funktioniert."
+      },
+      "ownedBy": "Eigentümer",
+      "created": "Erstellt",
+      "test": "Testen",
+      "testOk": "GitHub akzeptiert den Schlüssel der App",
+      "testFailed": "GitHub hat den Schlüssel der App abgelehnt. Entferne die App und erstelle sie neu.",
+      "openOnGithub": "Auf GitHub öffnen",
+      "remove": "Entfernen",
+      "removeConfirm": "Die GitHub-App {name} aus Bragnan entfernen? Die Verbindungen aller Mitglieder gehen mit. Die App selbst bleibt auf GitHub, bis du sie dort löschst.",
+      "removed": "GitHub-App entfernt",
+      "removeHelp": "Das Entfernen trennt alle. Um die App selbst zu löschen, nutze ihre Seite auf GitHub."
+    },
+    "outcome": {
+      "created": "Die GitHub-App ist bereit. Mitglieder können sich jetzt verbinden.",
+      "connected": "GitHub verbunden",
+      "installed": "Deine GitHub-Installationen sind aktuell",
+      "forbidden": "Nur Administratoren können die GitHub-App einrichten.",
+      "invalid": "Prüfe Name und Eigentümer der App.",
+      "expired": "Dieser GitHub-Schritt ist abgelaufen oder wurde schon verwendet. Fang neu an.",
+      "denied": "GitHub wurde nicht verbunden: Der Zugriff wurde nicht gewährt.",
+      "not_configured": "GitHub ist auf dieser Instanz nicht eingerichtet.",
+      "not_connected": "GitHub ist nicht verbunden.",
+      "needs_reconnect": "GitHub akzeptiert diese Verbindung nicht mehr. Verbinde dich neu.",
+      "conflict": "Diese Instanz hat bereits eine GitHub-App.",
+      "rate_limited": "Zu viele Versuche. Versuche es gleich noch einmal.",
+      "unreachable": "GitHub ist nicht erreichbar. Versuche es später noch einmal."
+    },
+    "draft": {
+      "title": "GitHub",
+      "intro": "Lege diesen Entwurf in einem GitHub-Repository ab: Jede neue Revision wird zu einem Commit.",
+      "linkedIntro": "Jede neue Revision dieses Entwurfs wird zu einem Commit auf diesem Branch.",
+      "notSetUp": "GitHub ist auf dieser Instanz nicht eingerichtet.",
+      "notConnected": "Verbinde zuerst GitHub unter Mein Bragnan.",
+      "reconnect": "GitHub akzeptiert deine Verbindung nicht mehr: Verbinde dich unter Mein Bragnan neu.",
+      "connect": "GitHub verbinden",
+      "repository": "Repository",
+      "repositoryPlaceholder": "Repository wählen",
+      "noRepository": "Kein Repository, in das du pushen darfst. Füge eines auf GitHub hinzu (Mein Bragnan, GitHub).",
+      "branch": "Branch",
+      "branchHelp": "Leer: der Standard-Branch. Ein neuer Branch beginnt bei ihm.",
+      "emptyRepository": "Bragnan darf keine Repositorys anlegen: Erstelle ein leeres auf GitHub und gib der App Zugriff darauf.",
+      "holdsSecrets": "Einige Zeilen sehen nach Geheimnissen aus: Entferne sie zuerst.",
+      "chooseFirst": "Wähle zuerst ein Repository.",
+      "store": "Auf GitHub ablegen",
+      "stored": "In {repository} abgelegt",
+      "state": {
+        "ok": "Aktuell",
+        "diverged": "Auf GitHub geändert",
+        "failed": "Nicht übertragen"
+      },
+      "stateInfo": {
+        "ok": "Neue Revisionen werden innerhalb einer Minute übertragen.",
+        "diverged": "Jemand hat den Branch auf GitHub geändert: Bragnan überschreibt ihn nicht von sich aus.",
+        "failed": "Die letzte Übertragung ist fehlgeschlagen: Der Grund steht unten."
+      },
+      "pushedLine": "Revision {revision} übertragen {date}",
+      "notPushed": "Noch nicht übertragen",
+      "behind": "Revision {revision} wartet",
+      "open": "Öffnen",
+      "errors": {
+        "secrets": "Einige Zeilen sehen nach Geheimnissen aus, daher wurde nichts gesendet. Entferne sie: Die nächste Revision wird übertragen.",
+        "needs_reconnect": "GitHub akzeptiert deine Verbindung nicht mehr. Verbinde dich unter Mein Bragnan neu.",
+        "not_connected": "GitHub ist nicht verbunden.",
+        "not_configured": "GitHub ist auf dieser Instanz nicht eingerichtet.",
+        "forbidden": "GitHub hat abgelehnt: Die App hat vielleicht keinen Zugriff mehr auf dieses Repository.",
+        "not_found": "Das Repository gibt es nicht mehr, oder die App hat keinen Zugriff mehr darauf.",
+        "other": "GitHub ist nicht erreichbar. Bragnan versucht es später noch einmal."
+      },
+      "divergedHelp": "Der Branch {branch} wurde seit der letzten Übertragung auf GitHub geändert. „Trotzdem übertragen“ legt diese Revision obendrauf: Nichts geht verloren, die Historie behält beides.",
+      "anyway": "Trotzdem übertragen",
+      "anywayConfirm": "Diese Revision über die auf GitHub gemachten Änderungen in {branch} legen? Der Inhalt wird genau der des Entwurfs; die Historie behält ihre Commits.",
+      "push": "Jetzt übertragen",
+      "pushed": "Auf GitHub übertragen",
+      "upToDate": "Bereits aktuell.",
+      "stop": "Beenden",
+      "stopConfirm": "Diesen Entwurf nicht mehr in {repository} ablegen? Was schon auf GitHub ist, bleibt dort.",
+      "stopped": "Wird nicht mehr auf GitHub abgelegt"
     }
   }
 }

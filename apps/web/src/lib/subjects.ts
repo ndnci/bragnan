@@ -11,6 +11,7 @@ export const THEMES = [
   "people",
   "files",
   "apps",
+  "github",
   "system",
   "general",
 ] as const;

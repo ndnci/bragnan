@@ -262,7 +262,9 @@
       "addresses": "Mis direcciones",
       "domains": "Dominios",
       "addressDomain": "Dominio de correo",
-      "apps": "Apps"
+      "apps": "Apps",
+      "github": "GitHub",
+      "githubApp": "GitHub"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -1022,7 +1024,9 @@
       "not_automatic": "Bragnan no puede hacerlo por sí mismo aquí: sigue los pasos indicados.",
       "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
       "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
-      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento."
+      "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento.",
+      "not_connected": "GitHub no está conectado. Conéctalo en Mi Bragnan, GitHub.",
+      "diverged": "La rama cambió en GitHub desde el último envío."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -1665,6 +1669,12 @@
       },
       "reminder": {
         "due": "Recordatorio"
+      },
+      "github": {
+        "review_requested": "Revisión solicitada",
+        "assigned": "Asignado en GitHub",
+        "mentioned": "Mencionado en GitHub",
+        "installation_removed": "Acceso a GitHub retirado"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -1686,6 +1696,7 @@
         "people": "Personas",
         "files": "Archivos",
         "apps": "Aplicaciones",
+        "github": "GitHub",
         "system": "Administración",
         "general": "Otros"
       },
@@ -1865,7 +1876,11 @@
     "events": {
       "task_created": "Cuando se crea una tarea",
       "task_completed": "Cuando se completa una tarea",
-      "task_assigned": "Cuando se asigna una tarea"
+      "task_assigned": "Cuando se asigna una tarea",
+      "github_push": "Cuando se hace push de código a GitHub",
+      "github_pull_request": "Cuando cambia una pull request de GitHub",
+      "github_issue": "Cuando cambia una issue de GitHub",
+      "github_comment": "Cuando alguien comenta en GitHub"
     },
     "when": {
       "hourly": "{interval, plural, one {Cada hora} other {Cada # horas}} en el minuto {minute}",
@@ -1928,7 +1943,9 @@
       "catchUp": "Tras una interrupción",
       "attempts": "Intentos",
       "budget": "Presupuesto mensual ({currency})",
-      "budgetHelp": "Las ejecuciones se detienen durante el mes al alcanzarlo. Vacío: sin límite."
+      "budgetHelp": "Las ejecuciones se detienen durante el mes al alcanzarlo. Vacío: sin límite.",
+      "repository": "Repositorio",
+      "githubAction": "Solo cuando"
     },
     "preview": {
       "button": "Vista previa",
@@ -2112,7 +2129,22 @@
       }
     },
     "alert": "Alerta",
-    "alertInfo": "Vigila algo por ti y escribe en su propio asunto de la bandeja de entrada cuando cambia."
+    "alertInfo": "Vigila algo por ti y escribe en su propio asunto de la bandeja de entrada cuando cambia.",
+    "anyRepository": "Cualquier repositorio",
+    "anyAction": "Pase lo que pase",
+    "githubNotConnected": "Conecta GitHub en Mi Bragnan para elegir un repositorio.",
+    "githubActions": {
+      "opened": "Abierta",
+      "closed": "Cerrada",
+      "reopened": "Reabierta",
+      "synchronize": "Nuevos commits",
+      "ready_for_review": "Lista para revisión",
+      "review_requested": "Revisión solicitada",
+      "assigned": "Asignada",
+      "labeled": "Etiquetada",
+      "created": "Publicado",
+      "edited": "Editado"
+    }
   },
   "files": {
     "title": "Archivos",
@@ -5536,6 +5568,153 @@
       "password": "Tu contraseña",
       "passwordWhy": "Cambiar la dirección de Bragnan lo reinicia: se vuelve a pedir tu contraseña.",
       "start": "Convertirlo en el principal"
+    }
+  },
+  "github": {
+    "title": "GitHub",
+    "intro": "Conecta tu cuenta de GitHub: tu asistente lee los repositorios que elijas, trabaja en ramas propias y guarda allí tus borradores de apps. Actúa en tu nombre y te pregunta antes de cualquier cambio.",
+    "notSetUp": "GitHub aún no está configurado en esta instancia. Pide a un administrador que lo configure.",
+    "notSetUpAdmin": "GitHub aún no está configurado en esta instancia. Crea primero su app de GitHub en Administración.",
+    "setUp": "Configurar GitHub",
+    "connect": "Conectar GitHub",
+    "reconnect": "Volver a conectar",
+    "reconnectHelp": "GitHub ya no acepta esta conexión. Vuelve a conectarte para seguir usándola.",
+    "refresh": "Actualizar",
+    "refreshed": "Repositorios actualizados",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "¿Desconectar la cuenta de GitHub {login}? Bragnan olvida su token y GitHub lo revoca. Los borradores de apps dejan de enviarse.",
+    "disconnected": "GitHub desconectado",
+    "synced": "Repositorios comprobados {date}",
+    "status": {
+      "active": "Conectado",
+      "needs_reconnect": "Volver a conectar"
+    },
+    "statusInfo": {
+      "active": "Bragnan usa tu propio token de GitHub y lo renueva solo.",
+      "needs_reconnect": "El token se revocó o caducó: vuelve a conectarte."
+    },
+    "can": {
+      "read": "Leer y buscar en los repositorios a los que le des acceso.",
+      "write": "Hacer commits en ramas propias y abrir pull requests, tras tu aprobación. Nunca por su cuenta en la rama predeterminada.",
+      "apps": "Guardar cada borrador de app en un repositorio, un commit por revisión.",
+      "events": "Avisarte cuando te mencionan, te asignan o te piden una revisión, y lanzar tus automatizaciones."
+    },
+    "installations": {
+      "title": "Dónde está instalado Bragnan",
+      "intro": "Bragnan solo ve las cuentas y organizaciones donde su app está instalada, y solo los repositorios elegidos allí. Cámbialos en GitHub.",
+      "add": "Añadir una cuenta u organización",
+      "empty": "La app aún no está instalada en ninguna de tus cuentas u organizaciones.",
+      "suspended": "Suspendida",
+      "suspendedInfo": "Su propietario suspendió la app: Bragnan no puede usarla hasta que la reactive.",
+      "organization": "Organización",
+      "personal": "Cuenta personal",
+      "allRepositories": "Todos los repositorios ({count})",
+      "someRepositories": "{count, plural, one {# repositorio elegido} other {# repositorios elegidos}}",
+      "manage": "Gestionar en GitHub"
+    },
+    "admin": {
+      "createTitle": "Crear la app de GitHub",
+      "createIntro": "Una sola app de GitHub sirve a todos en esta instancia. Luego cada miembro la instala en sus propias cuentas y organizaciones, y se conecta con su propia cuenta de GitHub.",
+      "owner": "Propietario",
+      "ownerPersonal": "Mi cuenta de GitHub",
+      "ownerOrganization": "Una organización",
+      "organization": "Organización",
+      "organizationHelp": "Su nombre en GitHub, como en github.com/tu-organizacion. Debes ser uno de sus propietarios.",
+      "organizationInvalid": "Solo letras, cifras y guiones simples.",
+      "name": "Nombre de la app",
+      "nameHelp": "Único en GitHub, 34 caracteres como máximo.",
+      "steps": {
+        "one": "GitHub se abre con la app ya rellenada: revísala y créala.",
+        "two": "GitHub te devuelve aquí y Bragnan guarda las claves de la app en su bóveda.",
+        "three": "Los miembros se conectan en Mi Bragnan, GitHub."
+      },
+      "create": "Crear en GitHub",
+      "createNeeds": "Da un nombre a la app y, si la posee una organización, su nombre.",
+      "appIntro": "Los miembros instalan esta app en sus cuentas y organizaciones y luego se conectan en Mi Bragnan. Sus claves quedan en la bóveda.",
+      "webhooksOn": "Eventos activos",
+      "webhooksOff": "Eventos inactivos",
+      "webhooksOnInfo": "GitHub envía eventos a esta instancia: menciones, revisiones y automatizaciones funcionan.",
+      "webhooksOffInfo": "GitHub no puede llegar a esta instancia: las menciones, revisiones y automatizaciones de GitHub no llegan.",
+      "webhooksBlocked": {
+        "not_https": "La dirección pública de esta instancia no usa HTTPS, así que GitHub no le enviará eventos. Todo lo demás funciona.",
+        "local_address": "La dirección pública de esta instancia está en una red privada a la que GitHub no llega, así que no le enviará eventos. Todo lo demás funciona."
+      },
+      "ownedBy": "Propietario",
+      "created": "Creada",
+      "test": "Probar",
+      "testOk": "GitHub acepta la clave de la app",
+      "testFailed": "GitHub rechazó la clave de la app. Quita la app y vuelve a crearla.",
+      "openOnGithub": "Abrir en GitHub",
+      "remove": "Quitar",
+      "removeConfirm": "¿Quitar la app de GitHub {name} de Bragnan? La conexión de cada miembro se va con ella. La app en sí sigue en GitHub hasta que la borres allí.",
+      "removed": "App de GitHub quitada",
+      "removeHelp": "Quitarla desconecta a todos. Para borrar la app en sí, usa su página en GitHub."
+    },
+    "outcome": {
+      "created": "La app de GitHub está lista. Los miembros ya pueden conectarse.",
+      "connected": "GitHub conectado",
+      "installed": "Tus instalaciones de GitHub están al día",
+      "forbidden": "Solo los administradores pueden configurar la app de GitHub.",
+      "invalid": "Revisa el nombre y el propietario de la app.",
+      "expired": "Este paso de GitHub caducó o ya se usó. Empieza de nuevo.",
+      "denied": "GitHub no se conectó: no se concedió el acceso.",
+      "not_configured": "GitHub no está configurado en esta instancia.",
+      "not_connected": "GitHub no está conectado.",
+      "needs_reconnect": "GitHub ya no acepta esta conexión. Vuelve a conectarte.",
+      "conflict": "Esta instancia ya tiene una app de GitHub.",
+      "rate_limited": "Demasiados intentos. Vuelve a probar en un momento.",
+      "unreachable": "No se pudo contactar con GitHub. Vuelve a probar más tarde."
+    },
+    "draft": {
+      "title": "GitHub",
+      "intro": "Guarda este borrador en un repositorio de GitHub: cada nueva revisión se convierte en un commit.",
+      "linkedIntro": "Cada nueva revisión de este borrador se convierte en un commit en esta rama.",
+      "notSetUp": "GitHub no está configurado en esta instancia.",
+      "notConnected": "Conecta primero GitHub en Mi Bragnan.",
+      "reconnect": "GitHub ya no acepta tu conexión: vuelve a conectarte en Mi Bragnan.",
+      "connect": "Conectar GitHub",
+      "repository": "Repositorio",
+      "repositoryPlaceholder": "Elige un repositorio",
+      "noRepository": "Ningún repositorio en el que puedas hacer push. Añade uno en GitHub (Mi Bragnan, GitHub).",
+      "branch": "Rama",
+      "branchHelp": "Vacío: la rama predeterminada. Una rama nueva parte de ella.",
+      "emptyRepository": "Bragnan no tiene derecho a crear repositorios: crea uno vacío en GitHub y da acceso a la app.",
+      "holdsSecrets": "Algunas líneas parecen secretos: quítalas primero.",
+      "chooseFirst": "Elige primero un repositorio.",
+      "store": "Guardar en GitHub",
+      "stored": "Guardado en {repository}",
+      "state": {
+        "ok": "Al día",
+        "diverged": "Cambiado en GitHub",
+        "failed": "No enviado"
+      },
+      "stateInfo": {
+        "ok": "Las nuevas revisiones se envían en menos de un minuto.",
+        "diverged": "Alguien cambió la rama en GitHub: Bragnan no escribe encima por su cuenta.",
+        "failed": "El último envío falló: el motivo está abajo."
+      },
+      "pushedLine": "Revisión {revision} enviada {date}",
+      "notPushed": "Aún no enviado",
+      "behind": "revisión {revision} en espera",
+      "open": "Abrir",
+      "errors": {
+        "secrets": "Algunas líneas parecen secretos, así que no se envió nada. Quítalas: la siguiente revisión se enviará.",
+        "needs_reconnect": "GitHub ya no acepta tu conexión. Vuelve a conectarte en Mi Bragnan.",
+        "not_connected": "GitHub no está conectado.",
+        "not_configured": "GitHub no está configurado en esta instancia.",
+        "forbidden": "GitHub lo rechazó: puede que la app ya no tenga acceso a este repositorio.",
+        "not_found": "El repositorio ya no existe, o la app ya no tiene acceso a él.",
+        "other": "No se pudo contactar con GitHub. Bragnan lo volverá a intentar más tarde."
+      },
+      "divergedHelp": "La rama {branch} cambió en GitHub desde el último envío. «Enviar de todos modos» añade esta revisión encima: no se pierde nada, el historial conserva ambos.",
+      "anyway": "Enviar de todos modos",
+      "anywayConfirm": "¿Enviar esta revisión encima de los cambios hechos en GitHub en {branch}? El contenido pasa a ser exactamente el del borrador; el historial conserva sus commits.",
+      "push": "Enviar ahora",
+      "pushed": "Enviado a GitHub",
+      "upToDate": "Ya está al día.",
+      "stop": "Dejar de guardar",
+      "stopConfirm": "¿Dejar de guardar este borrador en {repository}? Lo que ya está en GitHub se queda allí.",
+      "stopped": "Ya no se guarda en GitHub"
     }
   }
 }

@@ -33,6 +33,7 @@ pub const THEMES: &[&str] = &[
     "people",
     "files",
     "apps",
+    "github",
     "system",
     "general",
 ];

@@ -15,6 +15,7 @@ import {
   IconAlarm,
   IconAlarmPlus,
   IconApps,
+  IconBrandGithub,
   IconArrowLeft,
   IconBell,
   IconBellOff,
@@ -74,6 +75,7 @@ const THEME_ICONS: Record<Theme, ComponentType<{ size?: number; stroke?: number 
   people: IconUsers,
   files: IconFiles,
   apps: IconApps,
+  github: IconBrandGithub,
   system: IconSettings,
   general: IconInbox,
 };
@@ -330,7 +332,7 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("subjects.messages", { name })}>
             {inbox.data.items.map((n) => {
-              const about = n.subject as { kind?: string; id?: string };
+              const about = n.subject as { kind?: string; id?: string; url?: string };
               const kind = t.has(`kinds.${n.kind}`) ? t(`kinds.${n.kind}`) : n.kind;
               return (
                 <li

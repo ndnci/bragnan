@@ -154,6 +154,10 @@ async fn serve() -> anyhow::Result<()> {
         envelope: envelope.clone(),
         settings: calendar_settings.clone(),
     })
+    .register(bragnan_worker::github_jobs::PushDrafts {
+        envelope: envelope.clone(),
+        settings: bragnan_github::Settings::from_config(&cfg),
+    })
     .register(bragnan_worker::file_jobs::Scan {
         stores: stores.clone(),
         clamd: cfg.files.clamav_addr.clone(),
@@ -195,6 +199,7 @@ async fn serve() -> anyhow::Result<()> {
             .with_drives(drives, stores.clone())
             .with_mail(mail_settings.clone())
             .with_calendar(calendar_settings.clone())
+            .with_github(bragnan_github::Settings::from_config(&cfg))
             .with_addresses(bragnan_addresses::Addresses::from_config(&cfg))
             .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
             .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
