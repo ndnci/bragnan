@@ -2017,8 +2017,8 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   // The database is up and the worker reports; backups are never claimed to be fine.
   await expect(dialog.getByTestId("health-database")).toHaveAttribute("data-status", "ok");
   await expect(dialog.getByTestId("health-worker")).toHaveAttribute("data-status", "ok", { timeout: 30_000 });
-  await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "unknown");
-  await expect(dialog.getByTestId("health-backups")).toContainText("make backup");
+  await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "warning");
+  await expect(dialog.getByTestId("health-backups")).toContainText("No backup has been made yet.");
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/health.png" });
 
@@ -2035,6 +2035,13 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   const text = JSON.stringify(doc);
   expect(text).not.toContain("postgres://");
   expect(text).not.toContain(email);
+
+  // A check that needs a fix opens the page that fixes it.
+  await dialog.getByTestId("health-backups").getByRole("button", { name: "Open backups" }).click();
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "Server" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -2043,9 +2050,51 @@ test("updates: off until a signed release list is set up, with how to turn them 
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Updates" }).click();
-  await expect(dialog.getByText("Update checks are off.")).toBeVisible();
+  await expect(dialog.getByText("Update checks are not set up on this server.")).toBeVisible();
   await expect(dialog.getByText(/BRAGNAN_UPDATE_PUBLIC_KEY/)).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Check now" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("server: add the antivirus through the manager, back up, and keep a ClamAV address only when it answers", async () => {
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  await expect(dialog.getByTestId("part-sandbox")).toContainText("Running");
+  const antivirus = dialog.getByTestId("part-antivirus");
+  await expect(antivirus).toContainText("3 GB");
+  await page.screenshot({ path: "e2e/.results/server.png" });
+
+  // Installing asks for the password when the sign-in is not recent, then follows the job.
+  await antivirus.getByRole("button", { name: "Install" }).click();
+  const job = page.getByRole("dialog", { name: "Install: Antivirus (ClamAV)" });
+  const typed = job.getByLabel("Your password");
+  if (await typed.isVisible()) await typed.fill(password);
+  await job.getByRole("button", { name: "Start" }).click();
+  await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await job.getByRole("button", { name: "Close" }).click();
+  await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // A backup changes nothing that runs: no password.
+  await dialog.getByRole("button", { name: "Back up now" }).click();
+  const backup = page.getByRole("dialog", { name: "Back up now" });
+  await expect(backup.getByLabel("Your password")).toHaveCount(0);
+  await backup.getByRole("button", { name: "Start" }).click();
+  await expect(backup.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await backup.getByRole("button", { name: "Close" }).click();
+
+  // An address where no ClamAV answers is refused, with the reason.
+  await dialog.getByRole("button", { name: "Use a ClamAV server" }).click();
+  const form = page.getByRole("dialog", { name: "Use a ClamAV server" });
+  await form.getByLabel("Address of the ClamAV server").fill("127.0.0.1:9");
+  await form.getByRole("button", { name: "Test and save" }).click();
+  await expect(form.getByText("No ClamAV answered at this address.")).toBeVisible({ timeout: 15_000 });
+  await page.keyboard.press("Escape");
+
+  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

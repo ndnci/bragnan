@@ -16,6 +16,7 @@ MCP_OAUTH_PORT=18092
 SANDBOX_PORT=18093
 SITE_PORT=18094
 MODELS_PORT=18095
+MANAGER_PORT=18096
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -24,6 +25,7 @@ mcp_oauth_pid=""
 sandbox_pid=""
 site_pid=""
 models_pid=""
+manager_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -37,6 +39,7 @@ cleanup() {
   [ -n "$sandbox_pid" ] && { kill "$sandbox_pid" 2>/dev/null; wait "$sandbox_pid" 2>/dev/null; } || true
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
   [ -n "$models_pid" ] && kill "$models_pid" 2>/dev/null || true
+  [ -n "$manager_pid" ] && kill "$manager_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -80,6 +83,12 @@ PORT=$MODELS_PORT CATALOG=apps/web/e2e/.results/embedding-models.json node apps/
 models_pid=$!
 for _ in $(seq 1 20); do [ -s apps/web/e2e/.results/embedding-models.json ] && break; sleep 0.2; done
 export BRAGNAN_TEST_EMBEDDING_CATALOG="$BRAGNAN_ROOT/apps/web/e2e/.results/embedding-models.json"
+# A test-only manager (apps/web/e2e/fake-manager.mjs) for the server story: it answers like the
+# real one, behind its token, and runs nothing.
+BRAGNAN_MANAGER_TOKEN="$(rand_secret 32)"
+PORT=$MANAGER_PORT TOKEN="$BRAGNAN_MANAGER_TOKEN" node apps/web/e2e/fake-manager.mjs >"$LOG_DIR/manager.log" 2>&1 &
+manager_pid=$!
+export BRAGNAN_MANAGER_URL="http://127.0.0.1:$MANAGER_PORT" BRAGNAN_MANAGER_TOKEN
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
