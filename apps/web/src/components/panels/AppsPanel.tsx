@@ -26,7 +26,7 @@ import { AppModal } from "./apps/AppModal";
 import { DraftDetails, PublishModal } from "./apps/DraftDetails";
 import { PermissionReview } from "./apps/PermissionReview";
 import { StoreCard, type StoreAction } from "./apps/StoreCard";
-import { localized } from "./apps/text";
+import { localized, toolsOf } from "./apps/text";
 import { Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** Something a button started that needs a confirmation first. */
@@ -249,6 +249,7 @@ function Review({
     <PermissionReview
       opened
       title={t(`review.${pending.kind}Title`, { name, version })}
+      version={toolsOf(page.tool_titles)}
       permissions={permissions}
       confirmLabel={t(`review.${pending.kind}`)}
       busy={install.isPending || update.isPending}

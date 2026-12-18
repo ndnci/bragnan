@@ -108,7 +108,7 @@ export function inline(text: string, key = "i"): ReactNode[] {
 /** Markdown written by others, as React elements. */
 export function Markdown({ source, className }: { source: string; className?: string }) {
   return (
-    <div className={className ?? "markdown"}>
+    <div className={className ? `markdown ${className}` : "markdown"}>
       {parseBlocks(source).map((b, i) => {
         const k = `b${i}`;
         switch (b.kind) {

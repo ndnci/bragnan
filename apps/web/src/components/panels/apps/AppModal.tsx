@@ -14,7 +14,7 @@ import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
 import { DraftDetails } from "./DraftDetails";
 import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreCard";
-import { describePermission, localized } from "./text";
+import { describePermission, localized, toolsOf } from "./text";
 
 type Tab = "about" | "screenshots" | "versions" | "permissions" | "settings" | "draft" | "requests";
 
@@ -106,7 +106,7 @@ function Page({
         <img
           src={page.cover_url}
           alt=""
-          className="aspect-[3/1] w-full rounded-2xl border border-line object-cover"
+          className="aspect-[4/1] w-full rounded-2xl border border-line object-cover"
         />
       )}
       <header className="flex flex-wrap items-start gap-4">
@@ -318,6 +318,7 @@ function Versions({ page }: { page: AppStorePage }) {
 function Permissions({ page }: { page: AppStorePage }) {
   const t = useTranslations("apps");
   const locale = useLocale();
+  const tools = toolsOf(page.tool_titles);
   return (
     <div className="flex flex-col gap-3">
       <p className="m-0 text-xs text-muted">{t("details.canIntro")}</p>
@@ -328,7 +329,7 @@ function Permissions({ page }: { page: AppStorePage }) {
           {page.permissions.map((p) => (
             <li key={p} className="flex items-start gap-2 text-sm">
               <IconShieldCheck size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              <span>{describePermission(p, t, locale)}</span>
+              <span>{describePermission(p, t, locale, tools)}</span>
             </li>
           ))}
         </ul>
@@ -338,7 +339,7 @@ function Permissions({ page }: { page: AppStorePage }) {
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {page.new_permissions.map((p) => (
               <li key={p} className="text-sm">
-                {describePermission(p, t, locale)}
+                {describePermission(p, t, locale, tools)}
               </li>
             ))}
           </ul>

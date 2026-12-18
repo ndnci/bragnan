@@ -107,8 +107,7 @@ export function StoreActions({
           <Button
             key={a}
             size={size}
-            variant={i === 0 ? "filled" : "default"}
-            color={a === "disable" ? "gray" : undefined}
+            variant={i === 0 && a !== "disable" && a !== "enable" ? "filled" : "default"}
             aria-label={`${t(a)} · ${name}`}
             onClick={() => onAction(a as StoreAction)}
           >
