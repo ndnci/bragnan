@@ -108,7 +108,9 @@ pub fn oauth_servers(provider: bragnan_oauth::Provider) -> Option<(Server, Serve
             s("outlook.office365.com", 993, Security::Tls),
             s("smtp.office365.com", 587, Security::StartTls),
         )),
-        bragnan_oauth::Provider::Mcp => None,
+        bragnan_oauth::Provider::Mcp
+        | bragnan_oauth::Provider::Chatgpt
+        | bragnan_oauth::Provider::Openrouter => None,
     }
 }
 
@@ -122,7 +124,7 @@ impl std::fmt::Debug for Credentials {
 }
 
 /// A connection problem, with a stable code for the interface: `not_allowed`, `tls_required`,
-/// `unreachable`, `tls`, `auth_failed`, `protocol`.
+/// `unreachable`, `tls`, `auth_failed`, `rejected` (a message, not the sign-in), `protocol`.
 pub fn fail(code: &'static str) -> Error {
     let message = match code {
         "not_allowed" => "This mail server is on a private network that is not allowed.",
@@ -130,6 +132,7 @@ pub fn fail(code: &'static str) -> Error {
         "unreachable" => "The mail server did not answer.",
         "tls" => "A secure connection to the mail server could not be made.",
         "auth_failed" => "The mail server refused the sign-in.",
+        "rejected" => "The mail server refused the message.",
         _ => "The mail server answered something unexpected.",
     };
     let mut e = Error::new(ErrorKind::Unavailable, message);

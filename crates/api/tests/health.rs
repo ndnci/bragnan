@@ -119,7 +119,15 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         Some("critical"),
         "no worker has reported"
     );
-    assert_eq!(status_of(&report, "backups").as_deref(), Some("unknown"));
+    // Nothing has recorded a backup yet: that is a warning, never "unknown".
+    assert_eq!(status_of(&report, "backups").as_deref(), Some("warning"));
+    let backups = report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "backups")
+        .unwrap();
+    assert_eq!(backups["facts"]["never"], true, "{backups}");
     assert_eq!(status_of(&report, "email").as_deref(), Some("off"));
     assert_eq!(status_of(&report, "own_sign_in").as_deref(), Some("warning"));
     assert_eq!(status_of(&report, "admins_sign_in").as_deref(), Some("warning"));
@@ -181,6 +189,8 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
     assert_eq!(ids, vec!["own_sign_in"]);
     let (s, _, _) = call(&app, req("GET", "/api/v1/admin/diagnostics", &bob, Value::Null)).await;
     assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, _, _) = call(&app, req("POST", "/api/v1/admin/vault/rotate", &bob, Value::Null)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
 
     // Diagnostics: a JSON download without secrets or personal data.
     let (s, h, body) = call(&app, req("GET", "/api/v1/admin/diagnostics", &ada, Value::Null)).await;
@@ -203,4 +213,117 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
     ] {
         assert!(!body.contains(secret), "diagnostics contain {secret}");
     }
+}
+
+fn check_of(report: &Value, id: &str) -> Value {
+    report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == id)
+        .cloned()
+        .unwrap()
+}
+
+/// After a new master key, an administrator re-encrypts the older secrets with a button, not a
+/// command: one job however many clicks, shown as running, and a new one once it has ended.
+#[tokio::test]
+async fn older_secrets_are_re_encrypted_with_a_button() {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-health-{}", uuid::Uuid::now_v7()));
+    std::fs::create_dir_all(&storage).unwrap();
+    let cfg = Config::from_lookup(|k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://bragnan_owner:db-password-123@localhost/unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        _ => None,
+    })
+    .expect("config");
+    let old = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    // A secret sealed with the first key.
+    let app = router(AppState::new(cfg.clone(), db.clone(), old));
+    let (_, h, _) = call(
+        &app,
+        public(
+            "/api/v1/setup/bootstrap",
+            json!({ "token": token.expose(), "email": "ada@example.test", "password": PASSWORD,
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    let ada = cookies(&h);
+    let (s, _, body) = call(
+        &app,
+        req(
+            "POST",
+            "/api/v1/vault/items",
+            &ada,
+            json!({ "kind": "login", "name": "Example", "fields": { "username": "ada", "password": "hunter2-hunter2" } }),
+        ),
+    )
+    .await;
+    assert!(s.is_success(), "{body}");
+
+    // The operator adds a second key: the secret now uses an older one.
+    let ring = bragnan_vault::Keyring::parse(&format!(
+        "v1:{}\nv2:{}\n",
+        base64_of([8u8; 32]),
+        base64_of([9u8; 32])
+    ))
+    .unwrap();
+    let app = router(AppState::new(
+        cfg,
+        db.clone(),
+        bragnan_vault::Envelope::new(Arc::new(ring)),
+    ));
+    let health = || async {
+        let (_, _, body) = call(&app, req("GET", "/api/v1/health", &ada, Value::Null)).await;
+        check_of(&serde_json::from_str(&body).unwrap(), "vault_keys")
+    };
+    let c = health().await;
+    assert_eq!(
+        (
+            c["status"].as_str(),
+            &c["facts"]["outdated"],
+            &c["facts"]["rotating"]
+        ),
+        (Some("warning"), &json!(1), &json!(false))
+    );
+
+    let rotate = || async {
+        let (s, _, body) = call(&app, req("POST", "/api/v1/admin/vault/rotate", &ada, Value::Null)).await;
+        assert_eq!(s, StatusCode::ACCEPTED, "{body}");
+        serde_json::from_str::<Value>(&body).unwrap()["queued"].clone()
+    };
+    let (a, b) = tokio::join!(rotate(), rotate());
+    let mut queued = [a, b];
+    queued.sort_by_key(|v| v.as_bool());
+    assert_eq!(queued, [json!(false), json!(true)], "two clicks, one job");
+    assert_eq!(health().await["facts"]["rotating"], true);
+    let jobs: i64 = bragnan_db::sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = 'vault.rewrap'")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(jobs, 1);
+
+    // Once that job has ended, a new click queues a new one.
+    bragnan_db::sqlx::query(
+        "UPDATE jobs SET status = 'dead', finished_at = now() WHERE kind = 'vault.rewrap'",
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+    assert_eq!(rotate().await, true);
+}
+
+fn base64_of(key: [u8; 32]) -> String {
+    use base64::Engine as _;
+    base64::engine::general_purpose::STANDARD.encode(key)
 }

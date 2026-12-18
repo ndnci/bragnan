@@ -49,12 +49,13 @@ API** (so the app knows the option exists):
 | `BRAGNAN_EXPO_ACCESS_TOKEN_FILE` | File holding an Expo access token, only when the app's Expo project requires one ("enhanced push security"). `BRAGNAN_EXPO_ACCESS_TOKEN` also works. |
 
 **What a push contains.** A push says only that something happened. The text is a generic line in
-the person's language, "You have a new notification.". The data is the instance id and the
-notification id. The title, body, sender and subject never leave the instance. When the person taps
-the push, the app opens the inbox and reads the notification from the instance with its own token.
+the person's language, "You have a new notification.". The data is the instance id, the
+notification id and its subject's id. The title, body, sender and subject name never leave the
+instance. When the person taps the push, the app opens that subject of the inbox and reads its
+messages from the instance with its own token.
 
-The usual notification rules apply to pushes: per-channel settings, quiet hours, digests and
-priorities. Phones count as the **Push** channel, together with browsers.
+The usual notification rules apply to pushes: per-channel settings, quiet hours, digests,
+each subject's choice (at once, daily digest or silent) and priorities. Phones count as the **Push** channel, together with browsers.
 
 **Tokens.** A push token belongs to the phone's session:
 

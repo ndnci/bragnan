@@ -10,7 +10,8 @@ use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD as B64};
 use bragnan_core::Error;
 use bragnan_db::db_err;
 use bragnan_notify::settings::{self, PushDevice, Settings};
-use bragnan_notify::{self as notify, New, Priority};
+use bragnan_notify::test_send::{self, Available, Delivery, Reach};
+use bragnan_queue::NewJob;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -23,7 +24,7 @@ use crate::{
 
 #[derive(Serialize, ToSchema)]
 pub struct ChannelAvailability {
-    /// The instance can send email (SMTP is configured).
+    /// The instance can send email (an administrator set its outgoing email).
     pub email: bool,
     /// Web Push can be used (always, given a browser that supports it).
     pub push: bool,
@@ -37,8 +38,20 @@ pub struct ChannelAvailability {
 pub struct NotificationSettingsView {
     pub settings: Settings,
     pub available: ChannelAvailability,
+    /// What can reach the person right now with the saved settings, and what is missing.
+    pub reach: Reach,
+    /// Where their email goes: the address they sign in with.
+    pub email_address: String,
     /// The instance's VAPID public key (base64url), for `PushManager.subscribe`.
     pub push_public_key: String,
+}
+
+async fn available(state: &AppState) -> Result<Available, Error> {
+    Ok(Available {
+        email: state.outgoing.is_set(state.db.system()).await?,
+        chat: state.chats.any(),
+        mobile_push: state.cfg.mobile_push.is_some(),
+    })
 }
 
 #[utoipa::path(get, operation_id = "getNotificationSettings", path = "/api/v1/notifications/settings", tag = "notifications",
@@ -47,18 +60,23 @@ pub async fn get_settings(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<NotificationSettingsView>> {
+    let available = available(&state).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let settings = settings::get(&mut tx).await?;
+    let reach = test_send::reach(&mut tx, &settings, available).await?;
+    let email_address = own_address(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let key = bragnan_notify::deliver::vapid_public_key(state.db.system(), &state.envelope).await?;
     Ok(Json(NotificationSettingsView {
         settings,
         available: ChannelAvailability {
-            email: state.cfg.smtp.is_some(),
+            email: available.email,
             push: true,
-            chat: state.chats.any(),
-            mobile_push: state.cfg.mobile_push.is_some(),
+            chat: available.chat,
+            mobile_push: available.mobile_push,
         },
+        reach,
+        email_address,
         push_public_key: B64.encode(key),
     }))
 }
@@ -205,40 +223,61 @@ pub async fn forget_phone(State(state): State<AppState>, Authed(ctx): Authed) ->
     Ok(StatusCode::NO_CONTENT)
 }
 
-#[derive(Serialize, ToSchema)]
-pub struct TestSent {
-    /// `None` when a test was already sent this minute.
-    pub id: Option<Uuid>,
+/// The caller's email address.
+pub(crate) async fn own_address(tx: &mut bragnan_db::Tx) -> Result<String, Error> {
+    bragnan_db::sqlx::query_scalar("SELECT email::text FROM users WHERE id = app_user()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
 }
 
-/// Sends a high-priority test notification to oneself, through every channel that is on.
+#[derive(Serialize, ToSchema)]
+pub struct TestSent {
+    pub id: Uuid,
+    /// The channels it goes through, waiting for the worker.
+    pub deliveries: Vec<Delivery>,
+}
+
+/// Sends a test notification to oneself, through every channel that can reach the caller; refused
+/// when none can (field `channels`, code `no_channel`). The worker delivers it right away:
+/// `getNotificationDeliveries` tells what happened.
 #[utoipa::path(post, operation_id = "sendTestNotification", path = "/api/v1/notifications/test", tag = "notifications",
-    responses((status = 201, body = TestSent)))]
+    responses((status = 201, body = TestSent), (status = 422, body = Problem)))]
 pub async fn send_test(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<(StatusCode, Json<TestSent>)> {
+    let available = available(&state).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let locale: String = bragnan_db::sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    let t = bragnan_notify::text::texts(&locale);
-    let minute = time::OffsetDateTime::now_utc().unix_timestamp() / 60;
-    let id = notify::notify(
-        &mut tx,
-        New {
-            user_id: ctx.user_id,
-            kind: "system.test",
-            title: t.test_title.into(),
-            body: Some(t.test_body.into()),
-            subject: serde_json::json!({ "kind": "settings", "id": "notifications" }),
-            priority: Priority::High,
-            group_key: None,
-            dedup_key: Some(format!("test:{minute}")),
-        },
+    let settings = settings::get(&mut tx).await?;
+    let reach = test_send::reach(&mut tx, &settings, available).await?;
+    let id = test_send::send(&mut tx, &reach).await?;
+    let deliveries = test_send::deliveries(&mut tx, id).await?;
+    // With the notification: it is never sent without a worker woken for it.
+    let job = NewJob::new(
+        "default",
+        bragnan_notify::deliver::JOB_KIND,
+        serde_json::json!({}),
     )
-    .await?;
+    .tenant(ctx.tenant_id)
+    .idempotency_key(format!("notify.test:{id}"))
+    .priority(10)
+    .max_attempts(1);
+    bragnan_queue::Queue::enqueue_in(&mut tx, job).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok((StatusCode::CREATED, Json(TestSent { id })))
+    Ok((StatusCode::CREATED, Json(TestSent { id, deliveries })))
+}
+
+/// What became of one of the caller's notifications on each channel and device.
+#[utoipa::path(get, operation_id = "getNotificationDeliveries", path = "/api/v1/notifications/{id}/deliveries", tag = "notifications",
+    params(("id" = Uuid, Path)), responses((status = 200, body = [Delivery]), (status = 404, body = Problem)))]
+pub async fn deliveries(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<Delivery>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = test_send::deliveries(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(found))
 }

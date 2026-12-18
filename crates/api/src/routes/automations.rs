@@ -1,5 +1,7 @@
 //! Automations (T-002): the caller's automations, a dry-run preview, pause and resume, manual
 //! runs, run history with retry and cancel, webhook secrets, and the public signed webhook.
+//! Script automations (ADR-0066): their program's versions, the person's approval or refusal of a
+//! version, and a change of schedule that keeps the approved program.
 
 use axum::{
     Json,
@@ -8,8 +10,9 @@ use axum::{
     http::{HeaderMap, StatusCode},
 };
 use bragnan_agent::sign_ins::{self, SignIn};
+use bragnan_automations::script::{self as scripts, Version};
 use bragnan_automations::{
-    self as automations, Automation, AutomationRun, Definition, Preview, Trigger, webhook,
+    self as automations, Action, Automation, AutomationRun, Definition, Preview, Trigger, webhook,
 };
 use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::db_err;
@@ -40,6 +43,10 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<Definition>,
 ) -> ApiResult<(StatusCode, Json<Automation>)> {
+    // Programs are written by the assistant and approved by the person (ADR-0066).
+    if req.action == Action::Script {
+        return Err(Error::field("action", "invalid").into());
+    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let a = automations::create(&mut tx, &req, false, OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;
@@ -354,4 +361,84 @@ pub async fn receive(
             Err(Error::new(ErrorKind::RateLimited, "Too many deliveries for this automation.").into())
         }
     }
+}
+
+#[utoipa::path(get, operation_id = "listAutomationScripts", path = "/api/v1/automations/{id}/script",
+    tag = "automations", params(("id" = Uuid, Path)),
+    responses((status = 200, body = [Version]), (status = 404, body = Problem)))]
+pub async fn script_versions(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<Version>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let all = scripts::versions(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(all))
+}
+
+/// The person approves a version of the program, with its sites and permissions: it runs from now
+/// on. Only from a person's session; no tool can do it.
+#[utoipa::path(post, operation_id = "approveAutomationScript",
+    path = "/api/v1/automations/{id}/script/{version_id}/approve", tag = "automations",
+    params(("id" = Uuid, Path), ("version_id" = Uuid, Path)),
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn approve_script(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, version_id)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = scripts::approve(&mut tx, ctx.scope(), id, version_id, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[utoipa::path(post, operation_id = "rejectAutomationScript",
+    path = "/api/v1/automations/{id}/script/{version_id}/reject", tag = "automations",
+    params(("id" = Uuid, Path), ("version_id" = Uuid, Path)),
+    responses((status = 200, body = Version), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn reject_script(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, version_id)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Json<Version>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let v = scripts::reject(&mut tx, ctx.scope(), id, version_id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(v))
+}
+
+/// A new schedule for an automation; a script automation keeps its approved program.
+#[derive(Deserialize, ToSchema)]
+#[schema(as = AutomationSchedule)]
+pub struct SetSchedule {
+    /// `cron` or `rrule`.
+    pub schedule_kind: String,
+    pub schedule: String,
+    /// IANA zone; unchanged when absent.
+    pub timezone: Option<String>,
+}
+
+#[utoipa::path(put, operation_id = "setAutomationSchedule", path = "/api/v1/automations/{id}/schedule",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = SetSchedule,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_schedule(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SetSchedule>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = scripts::set_schedule(
+        &mut tx,
+        id,
+        &req.schedule_kind,
+        &req.schedule,
+        req.timezone.as_deref(),
+        OffsetDateTime::now_utc(),
+    )
+    .await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
 }

@@ -1,0 +1,74 @@
+# The manager
+
+The manager is a small service next to Bragnan. It does what needs the container engine when an
+administrator clicks a button: update, back up, and add or remove an optional part. Without it,
+the same pages explain the command to run on the server. See
+[ADR-0063](../architecture/adr/0063-the-manager.md) for the reasons behind it.
+
+## Which installs have it
+
+| Install | Manager |
+|---|---|
+| [Installer](install.md) (`install.sh`) | Set up by default. `--no-manager` leaves it out, `--manager` adds it later. |
+| Coolify, Dokploy, OpenShip | Not needed: updates go through the platform's API ([platforms](platforms.md)). |
+| All-in-one image, Compose by hand | Not available: the pages show the commands. |
+
+## What it can do
+
+The manager knows a closed list of actions. Each one runs one fixed command of the install's own
+`install.sh`, the script you would run by hand:
+
+| Action | Command it runs |
+|---|---|
+| Update to a version | `install.sh update` from the new version's own files, after checking that version itself |
+| Back up now | `./install.sh backup --prune` |
+| Install or remove the antivirus | `./install.sh component add antivirus` (or `remove`) |
+| Install or remove the voice service | `./install.sh component add voice` (or `remove`) |
+| Install or remove the code sandbox | `./install.sh component add sandbox` (gVisor must be on the server) |
+
+It accepts nothing else. No text from a request reaches a command line, except a version that is
+in the signed release list.
+
+## Where to find it
+
+In **Administration → Server**:
+
+- **Optional parts**: whether each part is installed and running, the memory it needs and what
+  the server has free, and an **Install** or **Remove** button.
+- **Backups**: when the last good backup was made, its size, whether it is encrypted, a
+  **Back up now** button, and a switch for a **nightly backup** at 03:00. If your host already
+  backs the server up, say so there: Health stops asking for backups.
+- **Antivirus**: the ClamAV server in use. You can give the address of one you already run, and
+  test it.
+
+**Administration → Updates** shows each newer version with its changes, and an **Update** button
+that opens a window following the job: checking the files, backing up, downloading, starting.
+
+Every action asks for your password again, unless you signed in less than ten minutes ago. Each
+one is recorded in the audit log.
+
+## What an update does
+
+1. Reads the release list again and checks its signature. The version must be in it.
+2. Downloads the deployment files of that version and checks their SHA-256 against the list.
+3. Backs up.
+4. Replaces `install.sh`, `compose.yml` and the Caddy configuration, sets the new version, pulls the
+   images and starts them.
+5. Waits for the API to answer. If it does not, it puts the previous files and version back and
+   starts them again. Restore the backup from step 3 when the release says that going back needs it.
+
+The last lines the installer printed are kept in the install's `manager/` folder and shown in the
+window.
+
+## Security
+
+The manager holds the engine's socket, so whoever controls it controls the machine:
+
+- it listens only on the internal network, where only the API reaches it;
+- the API calls it with a token of its own (`secrets/manager.token`), which the installer writes;
+- the assistant has no tool that reaches it, and its actions are never offered to apps;
+- it checks every version against the signed list itself, so a compromised API cannot make it
+  install something else.
+
+To turn it off: `./install.sh --no-manager` then `./install.sh install`. The buttons then show the
+commands instead.

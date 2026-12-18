@@ -88,40 +88,9 @@ pub fn read(apps_dir: &Path) -> Result<Option<Vec<u8>>, String> {
 /// Downloads the runtime from `url` (following up to five redirects, each through the egress
 /// guard), checks it and keeps it in the apps folder.
 pub async fn download(apps_dir: &Path, url: &str, policy: bragnan_net::Policy) -> Result<(), String> {
-    let mut url = bragnan_net::validate_url(url).map_err(|e| e.to_string())?;
-    let mut hops = 0;
-    let bytes = loop {
-        let client = bragnan_net::client_for(&url, policy, Duration::from_secs(300))
-            .await
-            .map_err(|e| format!("{}: {e}", url.host_str().unwrap_or_default()))?;
-        let res = client
-            .get(url.clone())
-            .send()
-            .await
-            .map_err(|e| format!("the download failed: {e}"))?;
-        if res.status().is_redirection() && hops < 5 {
-            let next = res
-                .headers()
-                .get(reqwest::header::LOCATION)
-                .and_then(|v| v.to_str().ok())
-                .and_then(|l| url.join(l).ok())
-                .ok_or("the download redirected nowhere")?;
-            url = bragnan_net::validate_url(next.as_str()).map_err(|e| e.to_string())?;
-            hops += 1;
-            continue;
-        }
-        if !res.status().is_success() {
-            return Err(format!("the release answered {}", res.status()));
-        }
-        if res.content_length().is_some_and(|n| n > MAX_SIZE as u64) {
-            return Err("the file is too large to be the Python runtime".into());
-        }
-        let body = res
-            .bytes()
-            .await
-            .map_err(|e| format!("the download failed: {e}"))?;
-        break body;
-    };
+    let bytes = bragnan_net::download(url, policy, Duration::from_secs(300), MAX_SIZE)
+        .await
+        .map_err(|e| e.to_string())?;
     check(&bytes)?;
     keep(apps_dir, &bytes)
 }

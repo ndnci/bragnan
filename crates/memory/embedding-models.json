@@ -1,0 +1,137 @@
+{
+  "$comment": "Models memory search can run on the server (ADR-0062). Every file is pinned to a repository revision and checked against its SHA-256 and size before it is kept. Bragnan downloads a model only when an administrator asks for it. The .onnx files with 8-bit weights run on every processor, whatever instruction set their name mentions.",
+  "models": [
+    {
+      "id": "multilingual-e5-small",
+      "name": "Multilingual E5 small",
+      "tier": "recommended",
+      "version": "614241f622f5",
+      "languages": ["multi"],
+      "dimensions": 384,
+      "license": "MIT",
+      "source": "https://huggingface.co/intfloat/multilingual-e5-small",
+      "memory_mb": 820,
+      "cores": 2,
+      "files": [
+        {
+          "name": "model.onnx",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/model_qint8_avx512_vnni.onnx",
+          "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+          "size": 118346824
+        },
+        {
+          "name": "tokenizer.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "size": 17082730
+        },
+        {
+          "name": "config.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config.json",
+          "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+          "size": 655
+        },
+        {
+          "name": "special_tokens_map.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/special_tokens_map.json",
+          "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+          "size": 167
+        },
+        {
+          "name": "tokenizer_config.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json",
+          "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+          "size": 443
+        }
+      ]
+    },
+    {
+      "id": "all-MiniLM-L6-v2",
+      "name": "MiniLM L6",
+      "tier": "small",
+      "version": "1110a243fdf4",
+      "languages": ["en"],
+      "dimensions": 384,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "memory_mb": 270,
+      "cores": 1,
+      "files": [
+        {
+          "name": "model.onnx",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_qint8_arm64.onnx",
+          "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "size": 23026053
+        },
+        {
+          "name": "tokenizer.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "size": 466247
+        },
+        {
+          "name": "config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "size": 612
+        },
+        {
+          "name": "special_tokens_map.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json",
+          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "size": 112
+        },
+        {
+          "name": "tokenizer_config.json",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "size": 350
+        }
+      ]
+    },
+    {
+      "id": "multilingual-e5-base",
+      "name": "Multilingual E5 base",
+      "tier": "precise",
+      "version": "d12875059715",
+      "languages": ["multi"],
+      "dimensions": 768,
+      "license": "MIT",
+      "source": "https://huggingface.co/intfloat/multilingual-e5-base",
+      "memory_mb": 1100,
+      "cores": 4,
+      "files": [
+        {
+          "name": "model.onnx",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-base/resolve/d128750597153bb5987e10b1c3493a34e5a4502a/onnx/model_qint8_avx512_vnni.onnx",
+          "sha256": "2523551878658b305550d8759443822dbfda9ed9c8012ef2c354ba2c5b9de503",
+          "size": 278686411
+        },
+        {
+          "name": "tokenizer.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-base/resolve/d128750597153bb5987e10b1c3493a34e5a4502a/tokenizer.json",
+          "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+          "size": 17082660
+        },
+        {
+          "name": "config.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-base/resolve/d128750597153bb5987e10b1c3493a34e5a4502a/config.json",
+          "sha256": "9dab198f24c8c0879e481cf7822005d5ecbceedbacb390ffafa594e28d31bac4",
+          "size": 694
+        },
+        {
+          "name": "special_tokens_map.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-base/resolve/d128750597153bb5987e10b1c3493a34e5a4502a/special_tokens_map.json",
+          "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+          "size": 280
+        },
+        {
+          "name": "tokenizer_config.json",
+          "url": "https://huggingface.co/intfloat/multilingual-e5-base/resolve/d128750597153bb5987e10b1c3493a34e5a4502a/tokenizer_config.json",
+          "sha256": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15",
+          "size": 418
+        }
+      ]
+    }
+  ]
+}

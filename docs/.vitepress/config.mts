@@ -37,8 +37,10 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Quickstart", link: "/guide/quickstart" },
         { text: "First steps", link: "/guide/first-steps" },
         { text: "Models and costs", link: "/guide/models" },
+        { text: "Use a subscription you already have", link: "/guide/subscriptions" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
         { text: "A tour of the features", link: "/guide/features" },
+        { text: "Messages that never mix", link: "/guide/inbox-subjects" },
       ],
     },
     {
@@ -50,6 +52,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Docker Compose", link: "/operations/docker-compose" },
         { text: "Coolify, Dokploy, OpenShip", link: "/operations/platforms" },
         { text: "Updates", link: "/operations/updates" },
+        { text: "The manager", link: "/operations/manager" },
         { text: "Health center", link: "/operations/health" },
         { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },

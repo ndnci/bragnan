@@ -8,6 +8,7 @@ use axum::{
 use bragnan_agent::providers::{self, NewProvider, ProviderRow, ProviderUpdate};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
+use bragnan_oauth::connections::Connection;
 use bragnan_providers::{ModelInfo, catalog};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -32,8 +33,12 @@ pub struct CatalogEntryDto {
     /// Runs on your own infrastructure.
     pub local: bool,
     pub capabilities: CapabilitiesDto,
+    /// Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
+    /// `openrouter` (a key OpenRouter makes; pasting one still works).
+    pub sign_in: Option<String>,
     /// Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
-    /// development on a workstation, where only the offline model runs (`make dev-vm`).
+    /// development on a workstation, where only the offline model runs (`make dev-vm`);
+    /// `loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on.
     pub unavailable: Option<String>,
 }
 
@@ -66,10 +71,16 @@ impl From<bragnan_providers::Capabilities> for CapabilitiesDto {
 #[utoipa::path(get, operation_id = "listProviderCatalog", path = "/api/v1/providers/catalog", tag = "providers",
     responses((status = 200, body = Vec<CatalogEntryDto>)))]
 pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -> Json<Vec<CatalogEntryDto>> {
+    let loopback = bragnan_oauth::chatgpt::redirect_uri(&state.cfg.public_url).is_some();
     Json(
         catalog(state.cfg.mode)
             .into_iter()
             .map(|c| CatalogEntryDto {
+                sign_in: c.sign_in.map(Into::into),
+                unavailable: c.unavailable.map(Into::into).or_else(|| {
+                    (c.kind == bragnan_providers::ProviderKind::Chatgpt && !loopback)
+                        .then(|| "loopback_only".into())
+                }),
                 kind: c.kind.as_str().into(),
                 label: c.label.into(),
                 requires_key: c.requires_key,
@@ -77,7 +88,6 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 default_base_url: c.default_base_url.map(Into::into),
                 local: c.local,
                 capabilities: c.capabilities.into(),
-                unavailable: c.unavailable.map(Into::into),
             })
             .collect(),
     )
@@ -125,6 +135,21 @@ pub struct ProviderDto {
     pub models_fetched_at: Option<String>,
     /// Whether the caller may edit or delete it.
     pub editable: bool,
+    /// The sign-in it answers through instead of a key (a ChatGPT plan, ADR-0070).
+    pub connection: Option<ProviderConnectionDto>,
+}
+
+/// The sign-in behind a provider, as its owner sees it.
+#[derive(Serialize, ToSchema)]
+#[schema(as = ProviderConnection)]
+pub struct ProviderConnectionDto {
+    /// Remove it (`DELETE /api/v1/oauth/connections/{id}`) to sign out: the tokens are revoked.
+    pub id: Uuid,
+    /// The account's email, when known.
+    pub account: String,
+    /// `active`, `needs_reconnect` (sign in again), `missing_scopes` (the plan is not allowed)
+    /// or `unreachable`.
+    pub status: String,
 }
 
 /// The models of the host's provider. A profile the host left out uses the default model.
@@ -143,7 +168,7 @@ fn rfc3339(t: time::OffsetDateTime) -> String {
         .unwrap_or_default()
 }
 
-fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
+pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection>) -> ProviderDto {
     let profile_models = p.managed.then(|| {
         let of = |key: &str| p.profile_model(key).or_else(|| p.default_model.clone());
         ProfileModelsDto {
@@ -174,6 +199,11 @@ fn dto(p: ProviderRow, is_admin: bool) -> ProviderDto {
         is_default: p.is_default,
         models,
         models_fetched_at: p.models_fetched_at.map(rfc3339),
+        connection: connection.map(|c| ProviderConnectionDto {
+            id: c.id,
+            account: c.account.clone(),
+            status: c.status.clone(),
+        }),
     }
 }
 
@@ -189,7 +219,23 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let is_admin = admin(&mut tx).await?;
     let rows = providers::list(&mut tx).await?;
-    Ok(Json(rows.into_iter().map(|p| dto(p, is_admin)).collect()))
+    let connections = if rows.iter().any(|p| p.oauth_connection_id.is_some()) {
+        bragnan_oauth::connections::list(&mut tx).await?
+    } else {
+        Vec::new()
+    };
+    let of = |p: &ProviderRow| {
+        p.oauth_connection_id
+            .and_then(|id| connections.iter().find(|c| c.id == id))
+    };
+    Ok(Json(
+        rows.into_iter()
+            .map(|p| {
+                let c = of(&p);
+                dto(p, is_admin, c)
+            })
+            .collect(),
+    ))
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -234,7 +280,7 @@ pub async fn create(
     .await?;
     let is_admin = admin(&mut tx).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
-    Ok((StatusCode::CREATED, Json(dto(row, is_admin))))
+    Ok((StatusCode::CREATED, Json(dto(row, is_admin, None))))
 }
 
 /// Distinguishes an absent field (`None`) from an explicit `null` (`Some(None)`).
@@ -291,8 +337,12 @@ pub async fn update(
     )
     .await?;
     let is_admin = admin(&mut tx).await?;
+    let connection = match row.oauth_connection_id {
+        Some(id) => Some(bragnan_oauth::connections::get(&mut tx, id).await?),
+        None => None,
+    };
     tx.commit().await.map_err(bragnan_db::db_err)?;
-    Ok(Json(dto(row, is_admin)))
+    Ok(Json(dto(row, is_admin, connection.as_ref())))
 }
 
 /// What depends on a provider besides you, as counts: read it before you stop sharing it.
@@ -339,6 +389,14 @@ pub async fn delete(
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    let row = providers::get(&mut tx, id).await?;
+    // A provider behind a sign-in goes with it: the tokens are revoked at the service.
+    if let Some(connection) = row.oauth_connection_id {
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+        bragnan_oauth::connections::remove(&state.db, &state.envelope, &state.oauth, ctx.scope(), connection)
+            .await?;
+        return Ok(StatusCode::NO_CONTENT);
+    }
     providers::delete(&mut tx, ctx.scope(), id).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok(StatusCode::NO_CONTENT)
@@ -354,7 +412,15 @@ pub async fn refresh_models(
 ) -> ApiResult<Json<Vec<ModelDto>>> {
     let cfg = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        let (_, cfg) = providers::config(&mut tx, &state.envelope, ctx.scope(), id).await?;
+        let (row, mut cfg) = providers::config(&mut tx, &state.envelope, ctx.scope(), id).await?;
+        providers::attach_token(
+            &mut cfg,
+            &row,
+            &state.db,
+            &state.envelope,
+            &state.oauth,
+            ctx.scope(),
+        );
         cfg
     };
     let provider = bragnan_providers::build(cfg, state.cfg.mode)

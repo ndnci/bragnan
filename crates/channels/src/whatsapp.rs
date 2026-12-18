@@ -175,15 +175,16 @@ impl WhatsApp {
 
     /// A free-form message (text, or text with up to three reply buttons).
     pub async fn send(&self, to: &str, out: &Outgoing) -> Result<String, Error> {
+        let text = with_heading(out);
         if out.buttons.is_empty() {
             return self
                 .post(
                     json!({ "messaging_product": "whatsapp", "recipient_type": "individual", "to": to,
-                              "type": "text", "text": { "body": bounded(&out.text), "preview_url": false } }),
+                              "type": "text", "text": { "body": bounded(&text), "preview_url": false } }),
                 )
                 .await;
         }
-        let body: String = out.text.chars().take(MAX_BODY).collect();
+        let body: String = text.chars().take(MAX_BODY).collect();
         let buttons: Vec<Value> = out
             .buttons
             .iter()
@@ -219,6 +220,15 @@ impl WhatsApp {
     }
 }
 
+/// The text with the subject's name on its first line, in bold (`*name*`, WhatsApp's own
+/// formatting; asterisks in the name are dropped so it stays one bold run).
+pub fn with_heading(out: &Outgoing) -> String {
+    match &out.heading {
+        Some(h) => format!("*{}*\n{}", h.replace('*', ""), out.text),
+        None => out.text.clone(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -235,6 +245,13 @@ mod tests {
             api_url: "https://graph.facebook.com/v23.0".into(),
         })
         .unwrap_or_else(|e| panic!("{e}"))
+    }
+
+    #[test]
+    fn the_subject_is_the_first_line_in_bold() {
+        let out = Outgoing::text("• Applied at Acme").headed("Job *search*");
+        assert_eq!(with_heading(&out), "*Job search*\n• Applied at Acme");
+        assert_eq!(with_heading(&Outgoing::text("hi")), "hi");
     }
 
     #[test]

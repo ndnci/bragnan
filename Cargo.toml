@@ -10,6 +10,7 @@ version = "0.2.0"
 edition = "2024"
 rust-version = "1.100"
 license = "Apache-2.0"
+repository = "https://github.com/ndnci/bragnan"
 publish = false
 
 [workspace.lints.rust]
@@ -44,6 +45,9 @@ bragnan-channels = { path = "crates/channels" }
 bragnan-mcp = { path = "crates/mcp" }
 bragnan-oauth = { path = "crates/oauth" }
 bragnan-sandbox = { path = "crates/sandbox" }
+bragnan-releases = { path = "crates/releases" }
+bragnan-manager = { path = "crates/manager" }
+bragnan-platforms = { path = "crates/platforms" }
 
 # Async / web
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs", "io-util", "process"] }

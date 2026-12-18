@@ -26,7 +26,10 @@ pub struct Message<'a> {
     pub title: &'a str,
     pub body: &'a str,
     pub instance_id: Uuid,
-    pub notification_id: Uuid,
+    /// The notification to open (none for a subject's daily digest).
+    pub notification_id: Option<Uuid>,
+    /// Its subject (ADR-0068): the app opens it when the person taps the notification.
+    pub subject_id: Option<Uuid>,
     pub urgency: Urgency,
     pub collapse: Option<String>,
 }
@@ -37,7 +40,7 @@ pub fn body(m: &Message<'_>) -> Value {
         "to": m.token,
         "title": m.title,
         "body": m.body,
-        "data": { "instance": m.instance_id, "notification": m.notification_id },
+        "data": data(m),
         "sound": "default",
         "channelId": "default",
         "ttl": 24 * 3600,
@@ -50,15 +53,27 @@ pub fn body(m: &Message<'_>) -> Value {
     json!([msg])
 }
 
-/// Sends one message and reads Expo's ticket.
-pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> Outcome {
+/// Identifiers only: the instance, and the notification or subject to open.
+fn data(m: &Message<'_>) -> Value {
+    let mut d = json!({ "instance": m.instance_id });
+    if let Some(n) = m.notification_id {
+        d["notification"] = json!(n);
+    }
+    if let Some(s) = m.subject_id {
+        d["subject"] = json!(s);
+    }
+    d
+}
+
+/// Sends one message and reads Expo's ticket; also returns the status Expo answered with.
+pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> (Outcome, Option<u16>) {
     let Ok(url) = bragnan_net::validate_url(&cfg.url) else {
-        return Outcome::Failed("invalid_endpoint");
+        return (Outcome::Failed("invalid_endpoint"), None);
     };
     let client = match bragnan_net::client_for(&url, cfg.policy, Duration::from_secs(15)).await {
         Ok(c) => c,
-        Err(bragnan_net::NetError::Unresolvable) => return Outcome::Retry("unresolvable"),
-        Err(_) => return Outcome::Failed("forbidden_endpoint"),
+        Err(bragnan_net::NetError::Unresolvable) => return (Outcome::Retry("unreachable"), None),
+        Err(_) => return (Outcome::Failed("forbidden_endpoint"), None),
     };
     let mut req = client
         .post(url)
@@ -69,20 +84,20 @@ pub async fn send(cfg: &ExpoPush, m: &Message<'_>) -> Outcome {
     }
     let resp = match req.send().await {
         Ok(r) => r,
-        Err(_) => return Outcome::Retry("network"),
+        Err(_) => return (Outcome::Retry("unreachable"), None),
     };
     let status = resp.status().as_u16();
-    match status {
-        200..=299 => {}
-        429 => return Outcome::Retry("rate_limited"),
-        500..=599 => return Outcome::Retry("server_error"),
-        401 | 403 => return Outcome::Failed("unauthorized"),
-        _ => return Outcome::Failed("rejected"),
-    }
-    match resp.json::<Value>().await {
-        Ok(v) => ticket(&v),
-        Err(_) => Outcome::Retry("bad_response"),
-    }
+    let outcome = match status {
+        200..=299 => match resp.json::<Value>().await {
+            Ok(v) => ticket(&v),
+            Err(_) => Outcome::Retry("bad_response"),
+        },
+        429 => Outcome::Retry("rate_limited"),
+        500..=599 => Outcome::Retry("server_error"),
+        401 | 403 => Outcome::Failed("unauthorized"),
+        _ => Outcome::Failed("rejected"),
+    };
+    (outcome, Some(status))
 }
 
 /// Reads the ticket of the single message sent (`{"data": [{"status": "ok"|"error", ...}]}`).
@@ -111,18 +126,20 @@ mod tests {
     fn the_message_holds_no_content() {
         let n = Uuid::now_v7();
         let i = Uuid::now_v7();
+        let s = Uuid::now_v7();
         let b = body(&Message {
             token: "ExponentPushToken[abcdefghijklmnop]",
             title: "Bragnan",
             body: "You have a new notification.",
             instance_id: i,
-            notification_id: n,
+            notification_id: Some(n),
+            subject_id: Some(s),
             urgency: Urgency::High,
             collapse: Some("g1".into()),
         });
         let m = &b[0];
         assert_eq!(m["to"], "ExponentPushToken[abcdefghijklmnop]");
-        assert_eq!(m["data"], json!({"instance": i, "notification": n}));
+        assert_eq!(m["data"], json!({"instance": i, "notification": n, "subject": s}));
         assert_eq!(m["priority"], "high");
         assert_eq!(m["collapseId"], "g1");
         let keys: Vec<&String> = m.as_object().unwrap().keys().collect();

@@ -13,6 +13,7 @@
 
 pub mod anthropic;
 pub mod catalog;
+pub mod chatgpt;
 pub mod fake;
 pub mod gemini;
 mod http;
@@ -363,6 +364,11 @@ pub trait ChatProvider: Send + Sync {
     }
 }
 
+/// Gives a bearer token for one request, renewed when it expires (a ChatGPT plan's sign-in,
+/// ADR-0070). Never log what it returns.
+pub type TokenSource =
+    std::sync::Arc<dyn Fn() -> BoxFuture<'static, Result<Zeroizing<String>, ProviderError>> + Send + Sync>;
+
 /// Connection settings for one configured provider.
 pub struct ProviderConfig {
     pub kind: ProviderKind,
@@ -371,6 +377,8 @@ pub struct ProviderConfig {
     pub api_key: Option<Zeroizing<String>>,
     /// Whether private/loopback destinations are allowed (administrator-approved local servers).
     pub allow_private: bool,
+    /// Where a provider without a key gets its bearer token (a ChatGPT plan).
+    pub token: Option<TokenSource>,
 }
 
 pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(300);
@@ -444,6 +452,7 @@ pub fn build_in(
         ));
     }
     let inner: Box<dyn ChatProvider> = match cfg.kind {
+        ProviderKind::Chatgpt => Box::new(chatgpt::ChatgptPlan::new(cfg)?),
         ProviderKind::Anthropic => Box::new(anthropic::Anthropic::new(cfg)?),
         ProviderKind::Gemini => Box::new(gemini::Gemini::new(cfg)?),
         ProviderKind::Fake => Box::new(fake::Fake::new(mode)?),
@@ -598,6 +607,7 @@ mod tests {
                 base_url: None,
                 api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
                 allow_private: false,
+                token: None,
             },
             Mode::Test,
         )
@@ -612,12 +622,14 @@ mod tests {
             base_url: None,
             api_key: Some(Zeroizing::new("sk-test-0123456789".into())),
             allow_private: false,
+            token: None,
         };
         let fake = || ProviderConfig {
             kind: ProviderKind::Fake,
             base_url: None,
             api_key: None,
             allow_private: false,
+            token: None,
         };
         for mode in [Mode::Development, Mode::Demo] {
             let e = build_in(real(), mode, Isolation::Host).err().unwrap();

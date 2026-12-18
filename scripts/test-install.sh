@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # End-to-end test of the installer (deploy/install/install.sh) on this machine's Docker, with the
-# images of `make docker-build` (bragnan-server:dev and bragnan-web:dev; SERVER_IMAGE, WEB_IMAGE and
-# TAG choose others). It installs into a temporary directory under a project name of its own, so
+# images bragnan-server:dev, bragnan-web:dev and bragnan-manager:dev (SERVER_IMAGE, WEB_IMAGE and TAG
+# choose others; the manager's name follows the server's). It installs into a temporary directory under a project name of its own, so
 # nothing else on the machine is touched, and goes through:
 #   a copy piped from a checkout (refused), dry run, install, install again (nothing changes),
-#   first administrator from the installer, encrypted and plain backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
+#   first administrator from the installer, a backup asked through the manager, the manager left out
+#   and put back, encrypted and plain backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
 # At the end it removes what it created: its containers, its volumes and its directory.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -13,8 +14,10 @@ cd "$BRAGNAN_ROOT"
 SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"
 WEB_IMAGE="${WEB_IMAGE:-bragnan-web}"
 TAG="${TAG:-dev}"
-for img in "$SERVER_IMAGE:$TAG" "$WEB_IMAGE:$TAG"; do
-  docker image inspect "$img" >/dev/null 2>&1 || die "image $img is missing: run make docker-build first"
+manager_image="bragnan-manager"
+case "$SERVER_IMAGE" in */*) manager_image="${SERVER_IMAGE%/*}/bragnan-manager" ;; esac
+for img in "$SERVER_IMAGE:$TAG" "$WEB_IMAGE:$TAG" "$manager_image:$TAG"; do
+  docker image inspect "$img" >/dev/null 2>&1 || die "image $img is missing: build it first (deploy/docker/)"
 done
 
 tmp="$(mktemp -d)"
@@ -68,6 +71,10 @@ common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$S
 psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
 objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
 in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.1-pg17 sh -c "$1"; }
+manager_up() { (cd "$dir" && docker compose exec -T manager bragnan-manager check); }
+manager_api() { (cd "$dir" && docker compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "$@"); }
+export -f manager_api
+export dir
 key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.1-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
 
 step "piped into a shell"
@@ -94,6 +101,10 @@ check ".env is private (600)" test "$(stat -c %a "$dir/.env")" = 600
 check "the install directory is private (700)" test "$(stat -c %a "$dir")" = 700
 check "the master key belongs to the server's user" test "$(stat -c %u "$dir/secrets/master.key")" != "$(id -u)"
 check "the installer copied itself" test -x "$dir/install.sh"
+check "the manager answers" manager_up
+check "its token is private (600)" test "$(stat -c %a "$dir/manager/token")" = 600
+check "the server has its own copy of it" test -s "$dir/secrets/manager.token"
+check "an unknown part is refused" bash -c "! '$dir/install.sh' component add everything >/dev/null 2>&1"
 
 step "install again: nothing changes"
 env_before="$(sha256sum <"$dir/.env")"
@@ -119,6 +130,28 @@ check "they can sign in" curl -fsS -o /dev/null -H 'Content-Type: application/js
 check "a new setup link is refused once set up" bash -c "'$dir/install.sh' setup-link 2>&1 | grep -q 'already set up'"
 in_objects 'echo original > /data/restore-marker && chown 10001:10001 /data/restore-marker'
 check "the user is in the database" test "$(psql "SELECT display_name FROM users")" = Ada
+
+step "a backup asked through the manager"
+check "without its token, the manager refuses" bash -c "! (cd '$dir' && docker compose exec -T manager curl -fsS -o /dev/null -X POST -d '{\"kind\":\"backup\"}' http://127.0.0.1:8097/v1/jobs)"
+check "an action it does not know is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"shell\",\"command\":\"id\"}' http://127.0.0.1:8097/v1/jobs >/dev/null"
+manager_api -X POST -d '{"kind":"backup"}' http://127.0.0.1:8097/v1/jobs >/dev/null
+state=running
+for _ in $(seq 150); do
+  state="$(manager_api http://127.0.0.1:8097/v1/status | python3 -c 'import json, sys; print((json.load(sys.stdin).get("job") or {}).get("state", ""))')"
+  [ "$state" = running ] || break
+  sleep 2
+done
+check "the backup job finished" test "$state" = "done"
+check "it is recorded for Health" test "$(psql "SELECT count(*) FROM backup_runs WHERE ok")" -ge 1
+check "the manager's backup sits with the others" test -n "$(find "$dir/backups" -name "bragnan-*.tar*" ! -name "*.sha256")"
+
+step "the manager can be left out, and put back"
+"$dir/install.sh" install --yes --no-manager >"$log" 2>&1
+check "it is removed" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.service=manager)"
+check "and stays off" grep -q '^BRAGNAN_MANAGER=off' "$dir/.env"
+check "the web app still answers" curl -fsS -o /dev/null "$url/login"
+"$dir/install.sh" install --yes --manager >"$log" 2>&1
+check "--manager puts it back" manager_up
 
 step "encrypted backup"
 "$dir/install.sh" backup >"$log" 2>&1

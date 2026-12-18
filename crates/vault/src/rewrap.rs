@@ -27,6 +27,8 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("oauth_connections", "oauth.tokens"),
     ("oauth_attempts", "oauth.attempt"),
     ("agent_import_remotes", "import.ssh_key"),
+    ("platform_connections", "platform.token"),
+    ("instance_mail", "instance.mail"),
 ];
 
 /// Number of secrets per key version, for `bragnan vault status` and the health center.
@@ -131,4 +133,33 @@ impl Handler for Rewrap {
             Ok(())
         })
     }
+}
+
+/// A re-encryption is queued or running.
+pub async fn running(db: &Db) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = $1 AND status IN ('queued', 'running'))",
+    )
+    .bind(REWRAP_KIND)
+    .fetch_one(db.system())
+    .await
+}
+
+/// Queues the re-encryption to the current key, unless one is already queued or running: two
+/// clicks at once give one job, and a click after the last one ended gives a new one.
+pub async fn start(db: &Db, env: &Envelope) -> Result<bragnan_queue::Enqueued, bragnan_core::Error> {
+    // The key names the last job that ended: it is the same for two clicks now, new after a job ends.
+    let last: Option<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM jobs WHERE kind = $1 AND status NOT IN ('queued', 'running')
+         ORDER BY created_at DESC, id DESC LIMIT 1",
+    )
+    .bind(REWRAP_KIND)
+    .fetch_optional(db.system())
+    .await
+    .map_err(bragnan_core::Error::internal)?;
+    let after = last.map_or_else(|| "first".to_owned(), |id| id.simple().to_string());
+    let job = bragnan_queue::NewJob::new("maintenance", REWRAP_KIND, serde_json::json!({})).idempotency_key(
+        format!("vault.rewrap.v{}.{after}", env.keyring().current_version()),
+    );
+    bragnan_queue::Queue::new(db.clone()).enqueue(job).await
 }

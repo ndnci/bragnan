@@ -75,7 +75,33 @@
     "approvals": "Wartet auf deine Antwort",
     "notifications": "Benachrichtigungen",
     "empty": "Nichts Neues.",
-    "markAll": "Alle als gelesen markieren"
+    "markAll": "Alle als gelesen markieren",
+    "openUnread": "{name}, {count, plural, =0 {nichts Neues} one {# ungelesen} other {# ungelesen}}",
+    "unreadItem": "Ungelesen: {title}",
+    "markOneHint": "Markiert diese Nachricht als gelesen",
+    "markRead": "Dieses Thema als gelesen markieren",
+    "themes": {
+      "approvals": "Wartet auf dich",
+      "reminders": "Erinnerungen",
+      "tasks": "Aufgaben",
+      "people": "Personen",
+      "files": "Dateien",
+      "apps": "Apps",
+      "system": "Verwaltung",
+      "general": "Sonstiges"
+    },
+    "delivery": {
+      "label": "Wie dich diese Nachrichten erreichen",
+      "immediate": "Sofort",
+      "digest": "Übersicht",
+      "silent": "Lautlos",
+      "digestAt": "Tagesübersicht um {hour}",
+      "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dieses Telefon und in deine Chats. Ruhezeiten gelten weiter.",
+      "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
+      "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
+      "earlier": "Eine Stunde früher",
+      "later": "Eine Stunde später"
+    }
   },
   "tasks": {
     "add": "Aufgabe hinzufügen",

@@ -2,12 +2,12 @@
 //! webhook, plain-text messages (no Markdown or HTML, so nothing in a reply is interpreted) and
 //! inline buttons. Only private chats are handled; groups are ignored.
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use bragnan_core::config::TelegramConfig;
 use bragnan_core::error::{Error, ErrorKind};
 use serde_json::{Value, json};
-use tokio::sync::OnceCell;
+use tokio::sync::{Mutex, OnceCell};
 
 use crate::{Api, Inbound, Outgoing, bounded, unavailable};
 
@@ -19,6 +19,8 @@ pub struct Telegram {
     token: String,
     webhook_secret: Option<String>,
     username: OnceCell<String>,
+    /// Whether the bot has forum topics in private chats, read from `getMe` every ten minutes.
+    topics: Mutex<Option<(Instant, bool)>>,
 }
 
 impl std::fmt::Debug for Telegram {
@@ -34,6 +36,7 @@ impl Telegram {
             token: cfg.token.expose().clone(),
             webhook_secret: cfg.webhook_secret.as_ref().map(|s| s.expose().clone()),
             username: OnceCell::new(),
+            topics: Mutex::new(None),
         })
     }
 
@@ -131,21 +134,40 @@ impl Telegram {
     }
 
     pub async fn send(&self, chat_id: &str, out: &Outgoing) -> Result<String, Error> {
-        let mut body = json!({ "chat_id": chat_id, "text": bounded(&out.text),
-                               "link_preview_options": { "is_disabled": true } });
-        if !out.buttons.is_empty() {
-            let row: Vec<Value> = out
-                .buttons
-                .iter()
-                .map(|b| json!({ "text": b.label, "callback_data": b.data }))
-                .collect();
-            body["reply_markup"] = json!({ "inline_keyboard": [row] });
-        }
-        let m = self.call("sendMessage", body).await?;
+        let m = self.call("sendMessage", message_body(chat_id, out)).await?;
         Ok(m["message_id"]
             .as_i64()
             .map(|i| i.to_string())
             .unwrap_or_default())
+    }
+
+    /// Whether the bot has forum topic mode on in private chats (`has_topics_enabled` of
+    /// `getMe`, Bot API 9.3+). Read again every ten minutes; `false` when Telegram cannot say.
+    pub async fn topics_enabled(&self) -> bool {
+        let mut slot = self.topics.lock().await;
+        if let Some((at, on)) = *slot
+            && at.elapsed() < Duration::from_secs(600)
+        {
+            return on;
+        }
+        let on = match self.call("getMe", json!({})).await {
+            Ok(me) => me["has_topics_enabled"].as_bool().unwrap_or(false),
+            Err(_) => false,
+        };
+        *slot = Some((Instant::now(), on));
+        on
+    }
+
+    /// Creates a topic in the private chat with the person (`createForumTopic`, Bot API 9.4+);
+    /// returns its `message_thread_id`.
+    pub async fn create_topic(&self, chat_id: &str, name: &str) -> Result<i64, Error> {
+        let name: String = name.chars().take(crate::HEADING_MAX).collect();
+        let topic = self
+            .call("createForumTopic", json!({ "chat_id": chat_id, "name": name }))
+            .await?;
+        topic["message_thread_id"]
+            .as_i64()
+            .ok_or_else(|| unavailable("Telegram"))
     }
 
     /// Shows "typing…" while the assistant works.
@@ -179,6 +201,33 @@ impl Telegram {
         .await
         .map(|_| ())
     }
+}
+
+/// The `sendMessage` body: plain text (no parse mode, so nothing in it is interpreted), in a
+/// topic when one is given, otherwise under the subject's name in bold (a `bold` entity, whose
+/// offset and length count UTF-16 code units), and buttons on one row.
+pub fn message_body(chat_id: &str, out: &Outgoing) -> Value {
+    let (text, bold) = match (&out.heading, out.thread) {
+        (Some(h), None) => (format!("{h}\n{}", out.text), Some(h.encode_utf16().count())),
+        _ => (out.text.clone(), None),
+    };
+    let mut body = json!({ "chat_id": chat_id, "text": bounded(&text),
+                           "link_preview_options": { "is_disabled": true } });
+    if let Some(len) = bold {
+        body["entities"] = json!([{ "type": "bold", "offset": 0, "length": len }]);
+    }
+    if let Some(thread) = out.thread {
+        body["message_thread_id"] = json!(thread);
+    }
+    if !out.buttons.is_empty() {
+        let row: Vec<Value> = out
+            .buttons
+            .iter()
+            .map(|b| json!({ "text": b.label, "callback_data": b.data }))
+            .collect();
+        body["reply_markup"] = json!({ "inline_keyboard": [row] });
+    }
+    body
 }
 
 /// One update from `getUpdates` or the webhook; `None` for what is not handled (groups, edits…).
@@ -259,6 +308,27 @@ mod tests {
                 from: "42".into()
             })
         );
+    }
+
+    #[test]
+    fn subjects_go_to_their_topic_or_start_in_bold() {
+        let out = Outgoing::text("In stock at 499 €").headed("PS5 ✨ alert");
+        let b = message_body("42", &out);
+        assert_eq!(b["text"], "PS5 ✨ alert\nIn stock at 499 €");
+        assert_eq!(b["entities"][0]["type"], "bold");
+        assert_eq!(b["entities"][0]["offset"], 0);
+        // "✨" is one UTF-16 unit; an emoji outside the basic plane would count two.
+        assert_eq!(b["entities"][0]["length"], 11);
+        assert_eq!(b.get("parse_mode"), None);
+        assert_eq!(b.get("message_thread_id"), None);
+        let two = message_body("42", &Outgoing::text("x").headed("🎮"));
+        assert_eq!(two["entities"][0]["length"], 2);
+        let topic = message_body("42", &out.clone().in_thread(Some(9)));
+        assert_eq!(topic["text"], "In stock at 499 €");
+        assert_eq!(topic["message_thread_id"], 9);
+        assert_eq!(topic.get("entities"), None);
+        let plain = message_body("42", &Outgoing::text("hi"));
+        assert_eq!(plain.get("entities"), None);
     }
 
     #[test]

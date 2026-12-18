@@ -8,6 +8,8 @@ import { useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { providerName } from "./providers";
+import { finished } from "./testDelivery";
+import { pollEvery } from "./embeddingModels";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -186,6 +188,41 @@ export function useRefreshModels() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.POST("/api/v1/providers/{id}/models", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
+  });
+}
+
+/** Subscriptions you already pay for (ChatGPT plan, OpenRouter): what can be used here (ADR-0070). */
+export function useSubscriptions(enabled = true) {
+  return useQuery({
+    queryKey: providerKeys.subscriptions,
+    queryFn: () => unwrap(api.GET("/api/v1/providers/subscriptions")),
+    enabled,
+  });
+}
+
+/** Starts "Continue with ChatGPT": the URL of OpenAI's sign-in page. */
+export function useStartChatgptSignIn() {
+  return useMutation({
+    mutationFn: (accountId: string | null) =>
+      unwrap(api.POST("/api/v1/providers/chatgpt/sign-in", { body: { account_id: accountId } })),
+  });
+}
+
+/** Starts connecting OpenRouter: where to send the person, and how the code comes back. */
+export function useStartOpenRouter() {
+  return useMutation({
+    mutationFn: (body: { label?: string; shared?: boolean }) =>
+      unwrap(api.POST("/api/v1/providers/openrouter/connect", { body: { shared: false, ...body } })),
+  });
+}
+
+/** Finishes connecting OpenRouter with the code its page showed. */
+export function useFinishOpenRouter() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { state: string; code: string }) =>
+      unwrap(api.POST("/api/v1/providers/openrouter/finish", { body })),
     onSuccess: () => qc.invalidateQueries({ queryKey: providerKeys.list }),
   });
 }
@@ -1348,12 +1385,33 @@ export function useImportMemory() {
   );
 }
 
+/** How memory search finds meaning; asked again while a model downloads or texts are indexed. */
 export function useEmbeddingSettings(enabled: boolean) {
   return useQuery({
     queryKey: memoryKeys.embeddings,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/embeddings")),
+    refetchInterval: (q) => pollEvery(q.state.data),
   });
+}
+
+/** Asks the worker to download a model of the catalog (ADR-0062). */
+export function useInstallEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/admin/embeddings/models/{id}", { params: { path: { id } } })),
+  );
+}
+
+export function useCancelEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/admin/embeddings/models/{id}/cancel", { params: { path: { id } } })),
+  );
+}
+
+export function useRemoveEmbeddingModel() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/admin/embeddings/models/{id}", { params: { path: { id } } })),
+  );
 }
 
 export function useSetEmbeddingSettings() {
@@ -1602,12 +1660,113 @@ export function useDeleteNotification() {
   });
 }
 
+// ── Subjects and reminders (ADR-0068) ─────────────────────────────────────────
+
+export type Subject = Schemas["Subject"];
+export type SubjectDelivery = Schemas["SubjectDelivery"];
+export type PersonalReminder = Schemas["PersonalReminder"];
+export type ReminderRepeat = Schemas["ReminderRepeat"];
+export type NewPersonalReminder = Schemas["NewPersonalReminder"];
+
+/** The inbox grouped by subject, the most recent first. */
+export function useSubjects(enabled: boolean) {
+  return useQuery({
+    queryKey: inboxKeys.subjects,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/subjects")),
+    refetchInterval: enabled ? 30_000 : false,
+    refetchIntervalInBackground: false,
+  });
+}
+
+/** The messages of one subject. */
+export function useSubjectInbox(id: string | null) {
+  return useQuery({
+    queryKey: inboxKeys.subject(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/notifications", { params: { query: { subject: id!, limit: 100 } } })),
+  });
+}
+
+export function useSetSubjectDelivery() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      delivery,
+      digest_hour,
+    }: {
+      id: string;
+      delivery: SubjectDelivery;
+      digest_hour?: number;
+    }) =>
+      unwrap(
+        api.PATCH("/api/v1/subjects/{id}", {
+          params: { path: { id } },
+          body: { delivery, digest_hour },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export function useMarkSubjectRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/subjects/{id}/read", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
+export function useReminders(enabled: boolean) {
+  return useQuery({
+    queryKey: inboxKeys.reminders,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/reminders")),
+  });
+}
+
+export function useCreateReminder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: NewPersonalReminder) => unwrap(api.POST("/api/v1/reminders", { body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: inboxKeys.reminders });
+      void qc.invalidateQueries({ queryKey: inboxKeys.subjects });
+      void qc.invalidateQueries({ queryKey: ["automations"] });
+    },
+  });
+}
+
+export function useDeleteReminder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/reminders/{id}", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: inboxKeys.reminders });
+      void qc.invalidateQueries({ queryKey: ["automations"] });
+    },
+  });
+}
+
 export type NotificationSettings = Schemas["NotificationSettings"];
 
 export const notificationKeys = {
   settings: ["notification-settings"] as const,
   devices: ["notification-devices"] as const,
+  deliveries: (id: string) => ["notification-deliveries", id] as const,
 };
+
+/** A device added or removed also changes what can reach the person (`reach`). */
+function useDevicesChanged() {
+  const qc = useQueryClient();
+  return () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+      qc.invalidateQueries({ queryKey: notificationKeys.settings }),
+    ]);
+}
 
 export function useNotificationSettings() {
   return useQuery({
@@ -1632,29 +1791,29 @@ export function usePushDevices() {
 }
 
 export function useAddPushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (body: { endpoint: string; p256dh: string; auth: string; label?: string }) =>
       unwrap(api.POST("/api/v1/notifications/devices", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
 export function useDeletePushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/notifications/devices/{id}", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
 export function useForgetPushDevice() {
-  const qc = useQueryClient();
+  const changed = useDevicesChanged();
   return useMutation({
     mutationFn: (endpoint: string) =>
       unwrap(api.POST("/api/v1/notifications/devices/forget", { body: { endpoint } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: notificationKeys.devices }),
+    onSuccess: changed,
   });
 }
 
@@ -1662,8 +1821,70 @@ export function useSendTestNotification() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/test")),
-    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+    onSuccess: (sent) => {
+      qc.setQueryData(notificationKeys.deliveries(sent.id), sent.deliveries);
+      return qc.invalidateQueries({ queryKey: inboxKeys.all });
+    },
   });
+}
+
+/** What became of a notification, asked every second until the worker is done or `waiting` ends. */
+export function useNotificationDeliveries(id: string | undefined, waiting: boolean) {
+  return useQuery({
+    queryKey: notificationKeys.deliveries(id ?? ""),
+    enabled: !!id,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/notifications/{id}/deliveries", { params: { path: { id: id! } } })),
+    refetchInterval: (q) => (waiting && !finished(q.state.data ?? []) ? 1_000 : false),
+    // A push takes the focus away from the page that waits for it.
+    refetchIntervalInBackground: true,
+  });
+}
+
+// ── Outgoing email (administrators) ──────────────────────────────────────────
+
+export type OutgoingEmailAccount = Schemas["OutgoingEmailAccount"];
+export type OutgoingEmailInput = Schemas["OutgoingEmailInput"];
+
+const outgoingKey = ["outgoing-email"] as const;
+
+export function useOutgoingEmail(enabled = true) {
+  return useQuery({
+    queryKey: outgoingKey,
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/outgoing-email")),
+  });
+}
+
+function useOutgoingChanged() {
+  const qc = useQueryClient();
+  return (now: Schemas["OutgoingEmail"]) => {
+    qc.setQueryData(outgoingKey, now);
+    return Promise.all([
+      qc.invalidateQueries({ queryKey: notificationKeys.settings }),
+      qc.invalidateQueries({ queryKey: ["health"] }),
+    ]);
+  };
+}
+
+export function useSaveOutgoingEmail() {
+  const changed = useOutgoingChanged();
+  return useMutation({
+    mutationFn: (body: OutgoingEmailInput) => unwrap(api.PUT("/api/v1/admin/outgoing-email", { body })),
+    onSuccess: changed,
+  });
+}
+
+export function useRemoveOutgoingEmail() {
+  const changed = useOutgoingChanged();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/outgoing-email")),
+    onSuccess: changed,
+  });
+}
+
+export function useTestOutgoingEmail() {
+  return useMutation({ mutationFn: () => unwrap(api.POST("/api/v1/admin/outgoing-email/test")) });
 }
 
 // ── Automations (T-002) ─────────────────────────────────────────────────────
@@ -1803,6 +2024,50 @@ export function useRotateWebhookSecret() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.POST("/api/v1/automations/{id}/webhook-secret", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+// Script automations (ADR-0066): the program's versions, approved or declined by the person.
+export type AutomationScript = Schemas["AutomationScript"];
+
+const scriptKeys = (id: string) => [...automationKeys.all, id, "script"] as const;
+
+export function useAutomationScripts(id: string | null) {
+  return useQuery({
+    queryKey: scriptKeys(id ?? ""),
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/automations/{id}/script", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+export function useDecideAutomationScript() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, versionId, approve }: { id: string; versionId: string; approve: boolean }) => {
+      const path = { id, version_id: versionId };
+      if (approve) {
+        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/approve", { params: { path } }));
+      } else {
+        await unwrap(api.POST("/api/v1/automations/{id}/script/{version_id}/reject", { params: { path } }));
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+export function useSetAutomationSchedule() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      schedule_kind: string;
+      schedule: string;
+      timezone?: string;
+    }) => unwrap(api.PUT("/api/v1/automations/{id}/schedule", { params: { path: { id } }, body })),
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
@@ -2195,7 +2460,18 @@ export function useHealth() {
   return useQuery({
     queryKey: ["health"],
     queryFn: () => unwrap(api.GET("/api/v1/health")),
-    refetchInterval: 60_000,
+    // Often while secrets are re-encrypted, so the check turns OK when it is done.
+    refetchInterval: (q) =>
+      q.state.data?.checks.some((c) => (c.facts as { rotating?: boolean } | null)?.rotating) ? 5000 : 60_000,
+  });
+}
+
+/** Re-encrypts the secrets that still use an older master key, in the background. */
+export function useRotateVaultKeys() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/vault/rotate")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["health"] }),
   });
 }
 
@@ -2246,6 +2522,138 @@ export function useCheckUpdates() {
       for (const ms of [3000, 8000, 20000])
         setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
     },
+  });
+}
+
+export function useSetUpdateChecks() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (on: boolean) => unwrap(api.PUT("/api/v1/admin/updates/checks", { body: { on } })),
+    onSuccess: (now) => {
+      qc.setQueryData(["updates"], now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+      if (now.checks_on)
+        for (const ms of [3000, 8000, 20000])
+          setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
+    },
+  });
+}
+
+// ---- The server and its manager (ADR-0063)
+
+export type ServerInfo = Schemas["ServerInfo"];
+export type ServerJob = Schemas["ServerJob"];
+export type ServerAction = Schemas["ServerAction"];
+export type ServerComponent = Schemas["ServerComponent"];
+
+const serverKey = ["server"] as const;
+
+/** What the manager sees. While a job runs, read again every two seconds. */
+export function useServer() {
+  return useQuery({
+    queryKey: serverKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server")),
+    refetchInterval: (q) => (q.state.data?.status?.job?.state === "running" ? 2000 : false),
+  });
+}
+
+/** The last lines the installer printed for the current or last job. */
+export function useServerJobLog(enabled: boolean) {
+  return useQuery({
+    queryKey: [...serverKey, "log"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/jobs/log", { parseAs: "text" })),
+    enabled,
+    refetchInterval: enabled ? 2000 : false,
+  });
+}
+
+export function useStartServerJob() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { action: ServerAction; password?: string | null }) =>
+      unwrap(api.POST("/api/v1/admin/server/jobs", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: serverKey }),
+  });
+}
+
+export function useSetBackups() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { nightly: boolean; by_host: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/server/backups", { body })),
+    onSuccess: (now) => {
+      qc.setQueryData(serverKey, now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+    },
+  });
+}
+
+export function useSetAntivirus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (address: string | null) =>
+      unwrap(api.PUT("/api/v1/admin/server/antivirus", { body: { address } })),
+    onSuccess: (now) => {
+      qc.setQueryData(serverKey, now);
+      qc.invalidateQueries({ queryKey: ["health"] });
+    },
+  });
+}
+
+// ---- The self-hosting platform (ADR-0064)
+
+export type PlatformSettings = Schemas["PlatformSettings"];
+
+const platformKey = ["platform"] as const;
+
+/** The platform Bragnan runs on, if any. While a change runs, read again every five seconds. */
+export function usePlatform() {
+  return useQuery({
+    queryKey: platformKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/platform")),
+    refetchInterval: (q) => (q.state.data?.change?.state === "running" ? 5000 : false),
+  });
+}
+
+export function useConnectPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["ConnectPlatformRequest"]) =>
+      unwrap(api.PUT("/api/v1/admin/platform", { body })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useDisconnectPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/admin/platform")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: platformKey }),
+  });
+}
+
+export function useTestPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/platform/test")),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useUpdateThroughPlatform() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (version: string) => unwrap(api.POST("/api/v1/admin/platform/update", { body: { version } })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
+  });
+}
+
+export function useSetPlatformServices() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["PlatformServices"]) =>
+      unwrap(api.PUT("/api/v1/admin/platform/services", { body })),
+    onSuccess: (now) => qc.setQueryData(platformKey, now),
   });
 }
 

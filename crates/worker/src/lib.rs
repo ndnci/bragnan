@@ -9,6 +9,7 @@ pub mod maintenance;
 pub mod memory_jobs;
 pub mod notify_jobs;
 pub mod sandbox_jobs;
+pub mod server_jobs;
 pub mod task_jobs;
 pub mod updates;
 pub mod vault_jobs;
@@ -147,6 +148,19 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(updates).await {
             tracing::warn!(error = %e, "could not schedule the update check");
+        }
+        // The nightly backup, once a day (a no-op unless an administrator turned it on).
+        if now.hour() == server_jobs::NIGHTLY_HOUR {
+            let backup = NewJob::new(
+                MAINTENANCE_QUEUE,
+                server_jobs::NIGHTLY_BACKUP_KIND,
+                serde_json::json!({}),
+            )
+            .idempotency_key(format!("server.backup.nightly:{}", now.unix_timestamp() / 86_400))
+            .max_attempts(3);
+            if let Err(e) = queue.enqueue(backup).await {
+                tracing::warn!(error = %e, "could not schedule the nightly backup");
+            }
         }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))

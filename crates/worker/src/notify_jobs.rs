@@ -6,7 +6,7 @@ use std::sync::Arc;
 use bragnan_notify::deliver::Channels;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 
-pub const DELIVER_KIND: &str = "notify.deliver";
+pub use bragnan_notify::deliver::JOB_KIND as DELIVER_KIND;
 pub const BIRTHDAYS_KIND: &str = "people.birthdays";
 
 pub struct Deliver {

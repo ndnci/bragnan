@@ -11,6 +11,7 @@ use bragnan_core::config::Mode;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_memory::embed::{HashEmbedder, ProviderEmbedder, SharedEmbedder};
+use bragnan_memory::local_models::{self, Catalog, Store};
 use bragnan_memory::router::{self, RouteInput, Routed};
 use bragnan_memory::search::{self, Hit, Query};
 use bragnan_memory::store;
@@ -27,7 +28,7 @@ use crate::runs::Run;
 /// How long a built embedder is reused before the settings are read again.
 const SETTINGS_TTL: Duration = Duration::from_secs(60);
 /// The local model used when an administrator has not chosen one.
-pub const DEFAULT_LOCAL_MODEL: &str = "multilingual-e5-small";
+pub const DEFAULT_LOCAL_MODEL: &str = local_models::DEFAULT_MODEL;
 
 #[derive(Debug, Clone, PartialEq, Eq, sqlx::FromRow)]
 pub struct EmbeddingSettings {
@@ -51,32 +52,63 @@ pub async fn settings(tx: &mut Tx) -> Result<EmbeddingSettings, Error> {
     .map_err(db_err)
 }
 
+impl EmbeddingSettings {
+    /// The local model chosen, `None` when memory search does not run on this server.
+    pub fn local_model(&self) -> Option<&str> {
+        (self.mode == "local").then(|| self.model.as_deref().unwrap_or(DEFAULT_LOCAL_MODEL))
+    }
+}
+
+/// Why memory search has no model: a code the app translates, and the same in English.
+#[derive(Debug, Clone)]
+pub struct NoModel {
+    /// `off`, `not_installed`, `engine`, `worker`, `incomplete`, `provider`, `remote_refused` or
+    /// `failed`.
+    pub code: &'static str,
+    pub message: String,
+}
+
+fn no_model(code: &'static str, message: impl Into<String>) -> NoModel {
+    NoModel {
+        code,
+        message: message.into(),
+    }
+}
+
 struct Cached {
     key: String,
     at: Instant,
-    value: Option<SharedEmbedder>,
-    /// Why there is no embedder (shown to administrators).
-    reason: Option<String>,
+    value: Result<SharedEmbedder, NoModel>,
+    /// A model on this machine: it stays until the settings or its files change.
+    keep: bool,
 }
 
-/// The instance's embedder, built from `instance_settings` and reused for a minute.
+/// Where local models run. One copy is enough for an instance: the worker's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Runs {
+    Here,
+    InTheWorker,
+}
+
+/// The instance's embedder, built from `instance_settings` and reused while they do not change.
 #[derive(Clone)]
 pub struct Embedders {
     envelope: Envelope,
     mode: Mode,
-    models_dir: PathBuf,
+    store: Store,
+    runs: Runs,
     cached: Arc<Mutex<Option<Cached>>>,
 }
 
 /// What the instance can embed with right now.
-#[derive(Debug, Clone, serde::Serialize)]
+#[derive(Debug, Clone)]
 pub struct EmbedderState {
     pub settings_mode: String,
     /// The configured model's id (`local:…`, `provider:…`, `test:…`), when it is available.
     pub model: Option<String>,
     pub active: Option<String>,
     pub local: bool,
-    pub reason: Option<String>,
+    pub problem: Option<NoModel>,
 }
 
 impl Embedders {
@@ -85,13 +117,66 @@ impl Embedders {
         Self {
             envelope,
             mode,
-            models_dir,
+            store: Store::new(models_dir, Catalog::builtin()),
+            runs: Runs::Here,
             cached: Arc::new(Mutex::new(None)),
         }
     }
 
-    pub fn models_dir(&self) -> &std::path::Path {
-        &self.models_dir
+    /// The instance's embedder as its configuration says (the API adds [`Self::in_the_worker`]).
+    pub fn from_config(cfg: &bragnan_core::config::Config, envelope: Envelope) -> Self {
+        let e = Self::new(
+            envelope,
+            cfg.mode,
+            cfg.storage_dir.join("models").join("embeddings"),
+        );
+        match cfg.test_embedding_catalog.as_deref().map(Catalog::from_file) {
+            None => e,
+            Some(Ok(catalog)) => e.with_catalog(catalog),
+            Some(Err(error)) => {
+                tracing::error!(%error, "BRAGNAN_TEST_EMBEDDING_CATALOG is not readable");
+                e
+            }
+        }
+    }
+
+    /// For the API: local models stay in the worker, which is asked for the vector of a question.
+    /// The model takes several hundred megabytes, and one copy of it is enough.
+    pub fn in_the_worker(mut self) -> Self {
+        self.runs = Runs::InTheWorker;
+        self
+    }
+
+    /// Another catalog of local models (test instances).
+    pub fn with_catalog(mut self, catalog: Arc<Catalog>) -> Self {
+        self.store = Store::new(self.store.dir().to_path_buf(), catalog);
+        self
+    }
+
+    /// The local models: their catalog and the files on the disk.
+    pub fn store(&self) -> &Store {
+        &self.store
+    }
+
+    /// Where model files may come from: the public internet, or a local server under test.
+    pub fn download_policy(&self) -> bragnan_net::Policy {
+        if self.mode == Mode::Test {
+            bragnan_net::Policy::AllowPrivate
+        } else {
+            bragnan_net::Policy::PublicOnly
+        }
+    }
+
+    /// Whether the instance can run local models: `Err` holds `build`, `library` (see
+    /// [`local_models::engine`]) or `worker` when no worker is running.
+    pub async fn engine(&self, db: &Db) -> Result<(), &'static str> {
+        match self.runs {
+            Runs::Here => local_models::engine(),
+            Runs::InTheWorker => match crate::embedding_models::worker_machine(db).await {
+                Some(m) => m.engine,
+                None => Err("worker"),
+            },
+        }
     }
 
     /// Forget the built embedder (after an administrator changed the settings).
@@ -126,115 +211,151 @@ impl Embedders {
     ) -> Result<(EmbedderState, Option<SharedEmbedder>), Error> {
         let mut tx = db.scoped(scope).await?;
         let s = settings(&mut tx).await?;
-        let key = format!("{}|{:?}|{:?}|{}", s.mode, s.provider_id, s.model, s.allow_remote);
+        // A model installed, updated or removed meanwhile is another model.
+        let files = s.local_model().and_then(|m| self.store.version(m));
+        let key = format!(
+            "{}|{:?}|{:?}|{}|{files:?}",
+            s.mode, s.provider_id, s.model, s.allow_remote
+        );
         let mut guard = self.cached.lock().await;
         let fresh = guard
             .as_ref()
-            .is_some_and(|c| c.key == key && c.at.elapsed() < SETTINGS_TTL);
+            .is_some_and(|c| c.key == key && (c.keep || c.at.elapsed() < SETTINGS_TTL));
         if !fresh {
-            let (value, reason) = match self.build(&mut tx, scope, &s).await {
-                Ok(e) => (Some(e), None),
-                Err(reason) => {
-                    if s.mode != "off" {
-                        tracing::warn!(reason = %reason, "embeddings unavailable");
-                    }
-                    (None, Some(reason))
-                }
-            };
+            // The previous model leaves the memory before the next one enters it.
+            *guard = None;
+            let value = self.build(db, &mut tx, scope, &s).await;
+            if let Err(problem) = &value
+                && s.mode != "off"
+            {
+                tracing::warn!(reason = %problem.message, "embeddings unavailable");
+            }
             *guard = Some(Cached {
                 key,
                 at: Instant::now(),
+                keep: s.mode == "local" && self.runs == Runs::Here && value.is_ok(),
                 value,
-                reason,
             });
         }
         tx.commit().await.map_err(db_err)?;
         let c = guard
             .as_ref()
             .ok_or_else(|| Error::new(bragnan_core::error::ErrorKind::Internal, "embedder cache"))?;
+        let embedder = c.value.as_ref().ok().cloned();
         let state = EmbedderState {
             settings_mode: s.mode.clone(),
-            model: c.value.as_ref().map(|e| e.model().to_string()),
+            model: embedder.as_ref().map(|e| e.model().to_string()),
             active: s.active.clone(),
-            local: c.value.as_ref().is_some_and(|e| e.local()),
-            reason: c.reason.clone(),
+            local: embedder.as_ref().is_some_and(|e| e.local()),
+            problem: c.value.as_ref().err().cloned(),
         };
-        Ok((state, c.value.clone()))
+        Ok((state, embedder))
     }
 
     async fn build(
         &self,
+        db: &Db,
         tx: &mut Tx,
         scope: Scope,
         s: &EmbeddingSettings,
-    ) -> Result<SharedEmbedder, String> {
+    ) -> Result<SharedEmbedder, NoModel> {
         match s.mode.as_str() {
-            "off" => Err("Embeddings are turned off: search uses words only.".into()),
+            "off" => Err(no_model(
+                "off",
+                "Embeddings are turned off: search uses words only.",
+            )),
             "provider" => {
                 let (Some(id), Some(model)) = (s.provider_id, s.model.clone()) else {
-                    return Err("Choose a provider and an embedding model.".into());
+                    return Err(no_model(
+                        "incomplete",
+                        "Choose a provider and an embedding model.",
+                    ));
                 };
                 let (_, cfg) = crate::providers::config(tx, &self.envelope, scope, id)
                     .await
-                    .map_err(|e| format!("The embedding provider is unavailable: {}", e.message))?;
+                    .map_err(|e| {
+                        no_model(
+                            "provider",
+                            format!("The embedding provider is unavailable: {}", e.message),
+                        )
+                    })?;
                 // A provider on this machine or the local network keeps private text at home.
                 let local = cfg.allow_private || cfg.kind == ProviderKind::Ollama;
                 if !local && !s.allow_remote {
-                    return Err(
-                        "The embedding provider is remote and sending private text outside the instance is not allowed."
-                            .into(),
-                    );
+                    return Err(no_model(
+                        "remote_refused",
+                        "The embedding provider is remote and sending private text outside the instance is not allowed.",
+                    ));
                 }
-                let provider = bragnan_providers::build(cfg, self.mode)
-                    .map_err(|e| format!("The embedding provider is misconfigured: {}", e.message))?;
+                let provider = bragnan_providers::build(cfg, self.mode).map_err(|e| {
+                    no_model(
+                        "provider",
+                        format!("The embedding provider is misconfigured: {}", e.message),
+                    )
+                })?;
                 let e = ProviderEmbedder::connect(provider, id, model, local)
                     .await
-                    .map_err(|e| e.message)?;
+                    .map_err(|e| no_model("provider", e.message))?;
                 Ok(Arc::new(e))
             }
-            _ => self.local(s.model.as_deref().unwrap_or(DEFAULT_LOCAL_MODEL)),
+            _ => {
+                self.local(db, s.model.as_deref().unwrap_or(DEFAULT_LOCAL_MODEL))
+                    .await
+            }
         }
     }
 
-    fn local(&self, name: &str) -> Result<SharedEmbedder, String> {
-        let dir = self.models_dir.join(name);
-        let installed = valid_model_name(name) && dir.join("model.onnx").is_file();
-        if installed {
-            #[cfg(feature = "local-embeddings")]
-            {
-                let version = std::fs::read_to_string(dir.join("VERSION"))
-                    .map(|v| v.trim().to_string())
-                    .ok()
-                    .filter(|v| !v.is_empty())
-                    .unwrap_or_else(|| "1".into());
-                let threads = std::thread::available_parallelism()
-                    .map(|n| n.get().min(4))
-                    .unwrap_or(1);
-                return bragnan_memory::embed::LocalEmbedder::load(&dir, name, &version, threads)
-                    .map(|e| Arc::new(e) as SharedEmbedder)
-                    .map_err(|e| e.message);
-            }
+    async fn local(&self, db: &Db, name: &str) -> Result<SharedEmbedder, NoModel> {
+        let version = self.store.version(name);
+        let engine = self.engine(db).await;
+        if let (Some(version), Ok(())) = (&version, engine) {
+            return match self.runs {
+                Runs::InTheWorker => Ok(Arc::new(crate::query_vectors::AskWorker::new(
+                    db.clone(),
+                    format!("local:{name}@{version}"),
+                ))),
+                Runs::Here => self.load(name, version).await,
+            };
         }
+        // Test and demo instances have a stand-in, which also plays the installed model where
+        // ONNX Runtime is missing.
         if let Some(h) = HashEmbedder::new(self.mode) {
             return Ok(Arc::new(h));
         }
-        if !installed {
-            return Err(format!(
-                "The local embedding model “{name}” is not installed. Run `bragnan embeddings install` on the server."
+        if version.is_none() {
+            return Err(no_model(
+                "not_installed",
+                format!("The local embedding model “{name}” is not installed."),
             ));
         }
-        Err("This build cannot run local embedding models (feature local-embeddings).".into())
+        Err(match engine {
+            Err("worker") => no_model(
+                "worker",
+                "The worker, which runs the local embedding model, is not running.",
+            ),
+            _ => no_model("engine", "This server cannot run local embedding models."),
+        })
     }
-}
 
-/// Model directory names: letters, digits, `-`, `_` and `.`, no path tricks.
-pub fn valid_model_name(name: &str) -> bool {
-    !name.is_empty()
-        && name.len() <= 100
-        && !name.starts_with('.')
-        && name
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+    #[cfg(feature = "local-embeddings")]
+    async fn load(&self, name: &str, version: &str) -> Result<SharedEmbedder, NoModel> {
+        let (dir, name, version) = (self.store.path(name), name.to_owned(), version.to_owned());
+        tokio::task::spawn_blocking(move || {
+            bragnan_memory::embed::LocalEmbedder::load(&dir, &name, &version)
+                .map(|e| Arc::new(e) as SharedEmbedder)
+        })
+        .await
+        .map_err(|_| no_model("failed", "The local embedding model crashed."))?
+        .map_err(|e| no_model("failed", e.message))
+    }
+
+    #[cfg(not(feature = "local-embeddings"))]
+    async fn load(&self, _: &str, _: &str) -> Result<SharedEmbedder, NoModel> {
+        Err(no_model(
+            "engine",
+            "This server cannot run local embedding models.",
+        ))
+    }
 }
 
 // ── The memory step ─────────────────────────────────────────────────────────
@@ -508,14 +629,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn action_words_and_model_names() {
+    fn words_that_announce_an_action() {
         assert!(consequential("Envoie le devis à Paul"));
         assert!(consequential("please delete that file"));
         assert!(!consequential("what did we say about the trip?"));
-        assert!(valid_model_name("multilingual-e5-small"));
-        assert!(!valid_model_name("../etc"));
-        assert!(!valid_model_name(".hidden"));
-        assert!(!valid_model_name("a/b"));
     }
 }
 

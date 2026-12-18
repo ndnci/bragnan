@@ -64,6 +64,10 @@ pub fn router(state: AppState) -> Router {
         .route("/stats/export", get(routes::stats::export_stats))
         .route("/health", get(routes::health_center::report))
         .route("/admin/diagnostics", get(routes::health_center::diagnostics))
+        .route(
+            "/admin/vault/rotate",
+            post(routes::health_center::rotate_vault_keys),
+        )
         .route("/apps", get(routes::apps::list))
         .route("/apps/store", get(routes::app_store::list))
         .route("/apps/store/media", get(routes::app_store::media))
@@ -210,6 +214,31 @@ pub fn router(state: AppState) -> Router {
             get(routes::python_apps::status).put(routes::python_apps::set),
         )
         .route("/admin/updates/check", post(routes::updates::check_now))
+        .route(
+            "/admin/updates/checks",
+            axum::routing::put(routes::updates::set_checks),
+        )
+        .route("/admin/server", get(routes::server::get_server))
+        .route("/admin/server/jobs", post(routes::server::start_job))
+        .route("/admin/server/jobs/log", get(routes::server::job_log))
+        .route(
+            "/admin/server/backups",
+            axum::routing::put(routes::server::set_backups),
+        )
+        .route(
+            "/admin/server/antivirus",
+            axum::routing::put(routes::server::set_antivirus),
+        )
+        .route(
+            "/admin/platform",
+            get(routes::platform::get_platform)
+                .put(routes::platform::connect)
+                .delete(routes::platform::disconnect),
+        )
+        .route("/admin/platform/test", post(routes::platform::test))
+        .route("/admin/platform/update", post(routes::platform::update))
+        .route("/admin/platform/services", put(routes::platform::set_services))
+        .route("/admin/platform/change", get(routes::platform::change))
         .route("/auth/oidc", get(routes::oidc::status))
         .route("/auth/oidc/start", get(routes::oidc::start))
         .route("/auth/oidc/callback", get(routes::oidc::callback))
@@ -369,6 +398,31 @@ pub fn router(state: AppState) -> Router {
             post(routes::voice::benchmark),
         )
         .route("/providers/catalog", get(routes::providers::catalog_list))
+        .route("/providers/subscriptions", get(routes::subscriptions::info))
+        .route(
+            "/providers/chatgpt/sign-in",
+            post(routes::subscriptions::chatgpt_start),
+        )
+        .route(
+            "/providers/chatgpt/callback",
+            get(routes::subscriptions::chatgpt_callback),
+        )
+        .route(
+            "/providers/chatgpt/finish",
+            get(routes::subscriptions::chatgpt_finish),
+        )
+        .route(
+            "/providers/openrouter/connect",
+            post(routes::subscriptions::openrouter_start),
+        )
+        .route(
+            "/providers/openrouter/callback",
+            get(routes::subscriptions::openrouter_callback),
+        )
+        .route(
+            "/providers/openrouter/finish",
+            post(routes::subscriptions::openrouter_finish),
+        )
         .route(
             "/providers",
             get(routes::providers::list).post(routes::providers::create),
@@ -446,6 +500,31 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route("/subjects", get(routes::subjects::list))
+        .route(
+            "/subjects/{id}",
+            get(routes::subjects::get).patch(routes::subjects::update),
+        )
+        .route("/subjects/{id}/read", post(routes::subjects::mark_read))
+        .route(
+            "/reminders",
+            get(routes::subjects::list_reminders).post(routes::subjects::create_reminder),
+        )
+        .route("/reminders/{id}", delete(routes::subjects::delete_reminder))
+        .route(
+            "/notifications/{id}/deliveries",
+            get(routes::notifications::deliveries),
+        )
+        .route(
+            "/admin/outgoing-email",
+            get(routes::outgoing::get_outgoing)
+                .put(routes::outgoing::put_outgoing)
+                .delete(routes::outgoing::delete_outgoing),
+        )
+        .route(
+            "/admin/outgoing-email/test",
+            post(routes::outgoing::test_outgoing),
+        )
         .route(
             "/automations",
             get(routes::automations::list).post(routes::automations::create),
@@ -463,6 +542,22 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::automations::set_paused),
         )
         .route("/automations/{id}/run", post(routes::automations::run_now))
+        .route(
+            "/automations/{id}/script",
+            get(routes::automations::script_versions),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/approve",
+            post(routes::automations::approve_script),
+        )
+        .route(
+            "/automations/{id}/script/{version_id}/reject",
+            post(routes::automations::reject_script),
+        )
+        .route(
+            "/automations/{id}/schedule",
+            axum::routing::put(routes::automations::set_schedule),
+        )
         .route("/automations/{id}/runs", get(routes::automations::runs))
         .route(
             "/automations/{id}/sign-ins",
@@ -633,6 +728,14 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/admin/embeddings",
             get(routes::memory::get_embeddings).put(routes::memory::set_embeddings),
+        )
+        .route(
+            "/admin/embeddings/models/{id}",
+            post(routes::memory::install_model).delete(routes::memory::remove_model),
+        )
+        .route(
+            "/admin/embeddings/models/{id}/cancel",
+            post(routes::memory::cancel_model),
         )
         .layer(RequestBodyLimitLayer::new(1024 * 1024));
 

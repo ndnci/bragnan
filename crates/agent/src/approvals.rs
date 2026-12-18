@@ -2,6 +2,10 @@
 //! approval is created. The user's answer (API) re-queues the run; the loop then executes the call
 //! or tells the model it was declined. Unanswered approvals expire after [`APPROVAL_TTL`], which
 //! also re-queues the run so it can finish honestly instead of hanging.
+//!
+//! A new request also notifies the person (`approval.requested`, high priority), so it reaches
+//! them on their devices when they are not watching; the notification is marked read once the
+//! request is answered or expires.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -146,6 +150,7 @@ pub async fn request(
                 "can_remember": def.risk != Risk::Critical, "reason": reason }),
     )
     .await?;
+    notify_pending(tx, scope, &approval, def.title).await?;
     let job = NewJob::new(
         RUN_QUEUE,
         EXPIRE_JOB_KIND,
@@ -161,6 +166,41 @@ pub async fn request(
     .idempotency_key(format!("approval-expire:{}", approval.id));
     Queue::enqueue_in(tx, job).await?;
     Ok(approval)
+}
+
+/// Tells the person that a request waits for them, in their language.
+async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -> Result<(), Error> {
+    let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(scope.user_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let t = bragnan_notify::text::texts(&locale);
+    bragnan_notify::notify(
+        tx,
+        bragnan_notify::New {
+            user_id: scope.user_id,
+            kind: "approval.requested",
+            title: t.approval_title.into(),
+            body: Some(bragnan_notify::text::fill(t.approval_body, &[("action", action)])),
+            subject: json!({ "kind": "approval", "id": a.id, "run_id": a.run_id }),
+            priority: bragnan_notify::Priority::High,
+            group_key: Some("approval.requested".into()),
+            dedup_key: Some(format!("approval:{}", a.id)),
+        },
+    )
+    .await?;
+    Ok(())
+}
+
+/// The request was answered or expired: its notification is read.
+async fn settle_notification(tx: &mut Tx, approval_id: Uuid) -> Result<(), Error> {
+    sqlx::query("UPDATE notifications SET read_at = now() WHERE dedup_key = $1 AND read_at IS NULL")
+        .bind(format!("approval:{approval_id}"))
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
 }
 
 pub async fn list_pending(tx: &mut Tx) -> Result<Vec<Approval>, Error> {
@@ -265,6 +305,7 @@ pub async fn decide(
         }
     }
     requeue(&mut tx, scope, &approval, status).await?;
+    settle_notification(&mut tx, approval.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(approval)
 }
@@ -300,6 +341,9 @@ impl Handler for ExpireApprovals {
             .map_err(|e| JobError::Retryable(e.to_string()))?;
             if let Some(a) = expired {
                 requeue(&mut tx, scope, &a, "expired")
+                    .await
+                    .map_err(|e| JobError::Retryable(e.message))?;
+                settle_notification(&mut tx, a.id)
                     .await
                     .map_err(|e| JobError::Retryable(e.message))?;
             }

@@ -103,16 +103,42 @@ pub struct Button {
 pub struct Outgoing {
     pub text: String,
     pub buttons: Vec<Button>,
+    /// A first line in bold: the subject the message belongs to (ADR-0068), when it is not
+    /// already shown by a Telegram topic.
+    pub heading: Option<String>,
+    /// The Telegram forum topic to post in (private chats with topics on, Bot API 9.3+).
+    pub thread: Option<i64>,
 }
 
 impl Outgoing {
     pub fn text(text: impl Into<String>) -> Self {
         Self {
             text: text.into(),
-            buttons: Vec::new(),
+            ..Self::default()
         }
     }
+
+    /// The same message under a subject's name.
+    pub fn headed(mut self, heading: &str) -> Self {
+        let h: String = heading
+            .replace(['\n', '\r'], " ")
+            .trim()
+            .chars()
+            .take(HEADING_MAX)
+            .collect();
+        self.heading = (!h.is_empty()).then_some(h);
+        self
+    }
+
+    /// The same message in a Telegram topic.
+    pub fn in_thread(mut self, thread: Option<i64>) -> Self {
+        self.thread = thread;
+        self
+    }
 }
+
+/// Longest subject name put at the top of a message (Telegram topic names allow 128).
+pub const HEADING_MAX: usize = 128;
 
 /// Cuts text to what one message can hold.
 pub fn bounded(text: &str) -> String {

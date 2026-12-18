@@ -567,13 +567,16 @@ dependencies = [
  "bragnan-files",
  "bragnan-identity",
  "bragnan-mail",
+ "bragnan-manager",
  "bragnan-mcp",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
+ "bragnan-platforms",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-releases",
  "bragnan-sandbox",
  "bragnan-storage",
  "bragnan-tasks",
@@ -582,6 +585,7 @@ dependencies = [
  "csv",
  "dotenvy",
  "futures-core",
+ "futures-util",
  "http",
  "http-body-util",
  "jsonschema",
@@ -589,6 +593,7 @@ dependencies = [
  "semver",
  "serde",
  "serde_json",
+ "sha2 0.11.3",
  "sysinfo",
  "time",
  "tokio",
@@ -647,7 +652,9 @@ dependencies = [
  "bragnan-agent",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
  "bragnan-notify",
+ "bragnan-sandbox",
  "bragnan-tasks",
  "bragnan-vault",
  "jiff",
@@ -697,6 +704,7 @@ dependencies = [
  "bragnan-evals",
  "bragnan-identity",
  "bragnan-memory",
+ "bragnan-net",
  "bragnan-queue",
  "bragnan-vault",
  "clap",
@@ -704,7 +712,6 @@ dependencies = [
  "reqwest",
  "semver",
  "serde_json",
- "sha2 0.11.3",
  "time",
  "tokio",
  "url",
@@ -769,6 +776,7 @@ dependencies = [
  "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
  "bragnan-notify",
  "bragnan-storage",
  "bragnan-vault",
@@ -839,6 +847,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-manager"
+version = "0.2.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "base64 0.23.1",
+ "bragnan-core",
+ "bragnan-net",
+ "bragnan-releases",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sysinfo",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "utoipa",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "bragnan-mcp"
 version = "0.2.0"
 dependencies = [
@@ -866,17 +899,21 @@ dependencies = [
 name = "bragnan-memory"
 version = "0.2.0"
 dependencies = [
+ "axum",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-net",
  "bragnan-providers",
  "fastembed",
  "html2text",
  "mail-parser",
+ "ort",
  "pdf-extract",
  "serde",
  "serde_json",
  "sha2 0.11.3",
  "sqlx",
+ "sysinfo",
  "thiserror 2.0.21",
  "time",
  "tokenizers",
@@ -907,6 +944,7 @@ dependencies = [
  "bragnan-channels",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-mail",
  "bragnan-net",
  "bragnan-vault",
  "jiff",
@@ -927,10 +965,12 @@ dependencies = [
 name = "bragnan-oauth"
 version = "0.2.0"
 dependencies = [
+ "aws-lc-rs",
  "axum",
  "base64 0.23.1",
  "bragnan-core",
  "bragnan-db",
+ "bragnan-identity",
  "bragnan-net",
  "bragnan-oauth",
  "bragnan-vault",
@@ -945,6 +985,29 @@ dependencies = [
  "utoipa",
  "uuid",
  "zeroize",
+]
+
+[[package]]
+name = "bragnan-platforms"
+version = "0.2.0"
+dependencies = [
+ "axum",
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "bragnan-platforms",
+ "bragnan-vault",
+ "futures-util",
+ "semver",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
 ]
 
 [[package]]
@@ -982,6 +1045,19 @@ dependencies = [
  "tokio-util",
  "tracing",
  "uuid",
+]
+
+[[package]]
+name = "bragnan-releases"
+version = "0.2.0"
+dependencies = [
+ "aws-lc-rs",
+ "base64 0.23.1",
+ "bragnan-core",
+ "bragnan-net",
+ "semver",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1089,19 +1165,20 @@ dependencies = [
  "bragnan-db",
  "bragnan-files",
  "bragnan-mail",
+ "bragnan-manager",
  "bragnan-memory",
  "bragnan-net",
  "bragnan-notify",
  "bragnan-oauth",
  "bragnan-providers",
  "bragnan-queue",
+ "bragnan-releases",
  "bragnan-sandbox",
  "bragnan-tasks",
  "bragnan-vault",
  "dotenvy",
  "reqwest",
  "rlimit",
- "semver",
  "serde",
  "serde_json",
  "sqlx",

@@ -11,14 +11,22 @@
 //!   is never used twice. A connection the service refuses is marked for a new sign-in. Removing
 //!   a connection revokes its tokens at the service when it offers revocation (RFC 7009).
 //!
+//! - [`chatgpt`] and [`openrouter`]: subscriptions a person already pays for, used for models
+//!   (ADR-0070): a ChatGPT plan through OpenAI's sign-in for open-source apps, and an OpenRouter
+//!   key made by OpenRouter's own sign-in.
+//!
 //! Tokens never leave this crate except as the bearer of one outgoing request; they are not
 //! logged, audited, returned by the API or given to the model. Every request goes through the
 //! egress guard.
 
+pub mod chatgpt;
 pub mod connections;
 pub mod discovery;
 pub mod flow;
 mod http;
+pub mod openrouter;
+#[cfg(feature = "testing")]
+pub mod stand_in;
 #[cfg(feature = "testing")]
 pub mod testing;
 
@@ -46,6 +54,10 @@ pub enum Provider {
     Microsoft,
     /// The authorization server of an MCP server.
     Mcp,
+    /// OpenAI's sign-in, for a ChatGPT plan (ADR-0070).
+    Chatgpt,
+    /// OpenRouter's sign-in, which makes an API key (ADR-0070).
+    Openrouter,
 }
 
 impl Provider {
@@ -54,6 +66,8 @@ impl Provider {
             Provider::Google => "google",
             Provider::Microsoft => "microsoft",
             Provider::Mcp => "mcp",
+            Provider::Chatgpt => "chatgpt",
+            Provider::Openrouter => "openrouter",
         }
     }
 
@@ -62,8 +76,16 @@ impl Provider {
             "google" => Some(Provider::Google),
             "microsoft" => Some(Provider::Microsoft),
             "mcp" => Some(Provider::Mcp),
+            "chatgpt" => Some(Provider::Chatgpt),
+            "openrouter" => Some(Provider::Openrouter),
             _ => None,
         }
+    }
+
+    /// Whether the connection carries its own endpoints and client (found or registered during the
+    /// sign-in) rather than an app the administrator configured.
+    pub(crate) fn self_described(self) -> bool {
+        matches!(self, Provider::Mcp | Provider::Chatgpt)
     }
 }
 
@@ -73,6 +95,8 @@ impl Provider {
 pub enum Purpose {
     Mail,
     Mcp,
+    /// A model provider (ADR-0070).
+    Model,
 }
 
 impl Purpose {
@@ -80,6 +104,7 @@ impl Purpose {
         match self {
             Purpose::Mail => "mail",
             Purpose::Mcp => "mcp",
+            Purpose::Model => "model",
         }
     }
 
@@ -87,6 +112,7 @@ impl Purpose {
         match s {
             "mail" => Some(Purpose::Mail),
             "mcp" => Some(Purpose::Mcp),
+            "model" => Some(Purpose::Model),
             _ => None,
         }
     }
@@ -113,7 +139,7 @@ pub fn mail_scopes(p: Provider) -> (&'static [&'static str], &'static [&'static 
                 "https://outlook.office.com/SMTP.Send",
             ],
         ),
-        Provider::Mcp => (&[], &[]),
+        Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
     }
 }
 
@@ -148,6 +174,29 @@ pub struct Clients {
     /// Origins on private networks that may be reached: `BRAGNAN_MCP_PRIVATE`, and the local
     /// endpoints of configured apps (HTTP on loopback is only accepted outside production).
     pub private_origins: Arc<Vec<String>>,
+    /// Where the subscription services are, and the instance's public URL (ADR-0070).
+    pub subscriptions: Arc<Subscriptions>,
+}
+
+/// The subscription services (ADR-0070), from [`bragnan_core::config::SubscriptionsConfig`].
+#[derive(Debug, Clone)]
+pub struct Subscriptions {
+    pub public_url: String,
+    pub chatgpt_issuer: String,
+    pub chatgpt_api_url: String,
+    pub openrouter_url: String,
+}
+
+impl Default for Subscriptions {
+    fn default() -> Self {
+        use bragnan_core::config::{CHATGPT_API_URL, CHATGPT_ISSUER, OPENROUTER_URL};
+        Subscriptions {
+            public_url: "http://localhost:3000".into(),
+            chatgpt_issuer: CHATGPT_ISSUER.into(),
+            chatgpt_api_url: CHATGPT_API_URL.into(),
+            openrouter_url: OPENROUTER_URL.into(),
+        }
+    }
 }
 
 impl std::fmt::Debug for Clients {
@@ -163,18 +212,22 @@ impl std::fmt::Debug for Clients {
 impl Clients {
     pub fn from_config(cfg: &Config) -> Self {
         let mut private = cfg.mcp_private.clone();
-        for app in [&cfg.oauth_google, &cfg.oauth_microsoft].into_iter().flatten() {
-            for u in [Some(&app.auth_url), Some(&app.token_url), app.revoke_url.as_ref()]
-                .into_iter()
-                .flatten()
+        let subs = &cfg.subscriptions;
+        let apps = [&cfg.oauth_google, &cfg.oauth_microsoft]
+            .into_iter()
+            .flatten()
+            .flat_map(|app| [Some(&app.auth_url), Some(&app.token_url), app.revoke_url.as_ref()])
+            .flatten();
+        // Subscription services are only moved to loopback HTTP by tests (configuration refuses it
+        // in production).
+        let services = [&subs.chatgpt_issuer, &subs.chatgpt_api_url, &subs.openrouter_url];
+        for u in apps.chain(services) {
+            if let Ok(url) = Url::parse(u)
+                && url.scheme() == "http"
             {
-                if let Ok(url) = Url::parse(u)
-                    && url.scheme() == "http"
-                {
-                    let origin = url.origin().ascii_serialization();
-                    if !private.contains(&origin) {
-                        private.push(origin);
-                    }
+                let origin = url.origin().ascii_serialization();
+                if !private.contains(&origin) {
+                    private.push(origin);
                 }
             }
         }
@@ -183,6 +236,12 @@ impl Clients {
             microsoft: cfg.oauth_microsoft.as_ref().map(|a| Arc::new(App::from(a))),
             redirect_uri: format!("{}{CALLBACK_PATH}", cfg.public_url.trim_end_matches('/')),
             private_origins: Arc::new(private),
+            subscriptions: Arc::new(Subscriptions {
+                public_url: cfg.public_url.trim_end_matches('/').to_owned(),
+                chatgpt_issuer: subs.chatgpt_issuer.clone(),
+                chatgpt_api_url: subs.chatgpt_api_url.clone(),
+                openrouter_url: subs.openrouter_url.clone(),
+            }),
         }
     }
 
@@ -191,7 +250,7 @@ impl Clients {
         match p {
             Provider::Google => self.google.as_deref(),
             Provider::Microsoft => self.microsoft.as_deref(),
-            Provider::Mcp => None,
+            Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => None,
         }
     }
 
@@ -237,6 +296,11 @@ pub enum Failure {
     MissingScopes,
     /// The service no longer accepts the connection: sign in again.
     NeedsReconnect,
+    /// A new sign-in came back as another account than the one it was for (ChatGPT).
+    AccountMismatch,
+    /// The browser came back from somewhere else than this computer (ChatGPT only accepts
+    /// `127.0.0.1`): Bragnan must be opened on the computer it runs on.
+    LoopbackOnly,
 }
 
 impl Failure {
@@ -254,6 +318,8 @@ impl Failure {
             Failure::InvalidResponse => "invalid_response",
             Failure::MissingScopes => "missing_scopes",
             Failure::NeedsReconnect => "needs_reconnect",
+            Failure::AccountMismatch => "account_mismatch",
+            Failure::LoopbackOnly => "loopback_only",
         }
     }
 
@@ -294,10 +360,16 @@ mod tests {
 
     #[test]
     fn providers_and_purposes_round_trip() {
-        for p in [Provider::Google, Provider::Microsoft, Provider::Mcp] {
+        for p in [
+            Provider::Google,
+            Provider::Microsoft,
+            Provider::Mcp,
+            Provider::Chatgpt,
+            Provider::Openrouter,
+        ] {
             assert_eq!(Provider::parse(p.as_str()), Some(p));
         }
-        for p in [Purpose::Mail, Purpose::Mcp] {
+        for p in [Purpose::Mail, Purpose::Mcp, Purpose::Model] {
             assert_eq!(Purpose::parse(p.as_str()), Some(p));
         }
         assert_eq!(Provider::parse("github"), None);

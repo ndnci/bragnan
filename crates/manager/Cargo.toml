@@ -1,0 +1,38 @@
+[package]
+name = "bragnan-manager"
+description = "The manager: a separate service that updates, backs up and extends an install when an administrator asks, and its client."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "bragnan-manager"
+path = "src/main.rs"
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-net.workspace = true
+bragnan-releases.workspace = true
+axum.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+aws-lc-rs.workspace = true
+base64.workspace = true

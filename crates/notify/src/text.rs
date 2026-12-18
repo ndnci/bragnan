@@ -16,6 +16,9 @@ pub struct Texts {
     pub birthday_age: &'static str,
     pub test_title: &'static str,
     pub test_body: &'static str,
+    /// The test email of Administration, Outgoing email.
+    pub outgoing_title: &'static str,
+    pub outgoing_body: &'static str,
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
@@ -37,9 +40,24 @@ pub struct Texts {
     pub app_ready_body: &'static str,
     /// `{app}`: to the member who asked, an administrator declined.
     pub app_declined_title: &'static str,
+    /// A tool call of the assistant waits for the person's approval.
+    pub approval_title: &'static str,
+    /// `{action}`: the tool's title.
+    pub approval_body: &'static str,
+    /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
+    pub script_title: &'static str,
+    pub script_body: &'static str,
     /// Pushes to the mobile app carry no content (ADR-0033): this line only.
     pub mobile_title: &'static str,
     pub mobile_body: &'static str,
+    /// Subject names of the themes, in the order of [`crate::subjects::THEMES`] (ADR-0068).
+    pub themes: [&'static str; 8],
+    /// A subject's digest has one new message.
+    pub one_new: &'static str,
+    /// `{n}`: a subject's digest has several new messages.
+    pub many_new: &'static str,
+    /// `{subject}`: the first line of a subject's digest.
+    pub subject_digest_intro: &'static str,
 }
 
 static EN: Texts = Texts {
@@ -52,6 +70,8 @@ static EN: Texts = Texts {
     birthday_age: "{name} turns {age}.",
     test_title: "Test notification",
     test_body: "Notifications reach you here.",
+    outgoing_title: "Bragnan can send email",
+    outgoing_body: "This message was sent from the outgoing email account set up in Bragnan. Notifications by email will arrive the same way.",
     update_title: "Bragnan {version} is available",
     update_body: "Read what is new in Administration, Updates. Nothing is installed until you update.",
     submission_title: "{app} {version} waits for review",
@@ -65,8 +85,25 @@ static EN: Texts = Texts {
     app_ready_title: "{app} is ready on Bragnan",
     app_ready_body: "Open Apps and turn it on for yourself.",
     app_declined_title: "{app} will not be installed for now",
+    approval_title: "Your approval is needed",
+    approval_body: "{action}: Bragnan waits for your answer.",
+    script_title: "{name}: a program waits for your approval",
+    script_body: "Read it in Automations, with the sites it may reach, then approve it or not.",
     mobile_title: "Bragnan",
     mobile_body: "You have a new notification.",
+    themes: [
+        "Waiting for you",
+        "Reminders",
+        "Tasks",
+        "People",
+        "Files",
+        "Apps",
+        "Administration",
+        "Other",
+    ],
+    one_new: "1 new message",
+    many_new: "{n} new messages",
+    subject_digest_intro: "What is new in {subject}:",
 };
 
 static FR: Texts = Texts {
@@ -79,6 +116,8 @@ static FR: Texts = Texts {
     birthday_age: "{name} fête ses {age} ans.",
     test_title: "Notification de test",
     test_body: "Les notifications vous parviennent ici.",
+    outgoing_title: "Bragnan peut envoyer des e-mails",
+    outgoing_body: "Ce message a été envoyé depuis le compte de courrier sortant configuré dans Bragnan. Les notifications par e-mail arriveront de la même façon.",
     update_title: "Bragnan {version} est disponible",
     update_body: "Découvrez les nouveautés dans Administration, Mises à jour. Rien n'est installé tant que vous ne mettez pas à jour.",
     submission_title: "{app} {version} attend une revue",
@@ -92,8 +131,25 @@ static FR: Texts = Texts {
     app_ready_title: "{app} est prête sur Bragnan",
     app_ready_body: "Ouvrez Apps et activez-la pour vous.",
     app_declined_title: "{app} ne sera pas installée pour le moment",
+    approval_title: "Votre accord est nécessaire",
+    approval_body: "{action} : Bragnan attend votre réponse.",
+    script_title: "{name} : un programme attend votre accord",
+    script_body: "Lisez-le dans Automatisations, avec les sites qu'il peut joindre, puis approuvez-le ou non.",
     mobile_title: "Bragnan",
     mobile_body: "Vous avez une nouvelle notification.",
+    themes: [
+        "En attente de vous",
+        "Rappels",
+        "Tâches",
+        "Personnes",
+        "Fichiers",
+        "Applications",
+        "Administration",
+        "Autres",
+    ],
+    one_new: "1 nouveau message",
+    many_new: "{n} nouveaux messages",
+    subject_digest_intro: "Les nouveautés de « {subject} » :",
 };
 
 static DE: Texts = Texts {
@@ -106,6 +162,8 @@ static DE: Texts = Texts {
     birthday_age: "{name} wird {age}.",
     test_title: "Testbenachrichtigung",
     test_body: "Benachrichtigungen erreichen Sie hier.",
+    outgoing_title: "Bragnan kann E-Mails senden",
+    outgoing_body: "Diese Nachricht wurde über das in Bragnan eingerichtete Konto für ausgehende E-Mails gesendet. Benachrichtigungen per E-Mail kommen auf demselben Weg an.",
     update_title: "Bragnan {version} ist verfügbar",
     update_body: "Lesen Sie die Neuerungen unter Administration, Updates. Nichts wird installiert, bevor Sie aktualisieren.",
     submission_title: "{app} {version} wartet auf Prüfung",
@@ -119,8 +177,25 @@ static DE: Texts = Texts {
     app_ready_title: "{app} ist auf Bragnan bereit",
     app_ready_body: "Öffnen Sie Apps und schalten Sie sie für sich ein.",
     app_declined_title: "{app} wird vorerst nicht installiert",
+    approval_title: "Deine Zustimmung ist nötig",
+    approval_body: "{action}: Bragnan wartet auf deine Antwort.",
+    script_title: "{name}: ein Programm wartet auf deine Zustimmung",
+    script_body: "Lies es unter Automationen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
     mobile_title: "Bragnan",
     mobile_body: "Du hast eine neue Benachrichtigung.",
+    themes: [
+        "Wartet auf dich",
+        "Erinnerungen",
+        "Aufgaben",
+        "Personen",
+        "Dateien",
+        "Apps",
+        "Verwaltung",
+        "Sonstiges",
+    ],
+    one_new: "1 neue Nachricht",
+    many_new: "{n} neue Nachrichten",
+    subject_digest_intro: "Neu in „{subject}“:",
 };
 
 static ES: Texts = Texts {
@@ -133,6 +208,8 @@ static ES: Texts = Texts {
     birthday_age: "{name} cumple {age} años.",
     test_title: "Notificación de prueba",
     test_body: "Las notificaciones te llegan aquí.",
+    outgoing_title: "Bragnan puede enviar correos",
+    outgoing_body: "Este mensaje se ha enviado desde la cuenta de correo saliente configurada en Bragnan. Las notificaciones por correo llegarán de la misma forma.",
     update_title: "Bragnan {version} está disponible",
     update_body: "Consulta las novedades en Administración, Actualizaciones. No se instala nada hasta que actualices.",
     submission_title: "{app} {version} espera revisión",
@@ -146,8 +223,25 @@ static ES: Texts = Texts {
     app_ready_title: "{app} está lista en Bragnan",
     app_ready_body: "Abre Apps y actívala para ti.",
     app_declined_title: "{app} no se instalará por ahora",
+    approval_title: "Se necesita tu aprobación",
+    approval_body: "{action}: Bragnan espera tu respuesta.",
+    script_title: "{name}: un programa espera tu aprobación",
+    script_body: "Léelo en Automatizaciones, con los sitios a los que puede acceder, y apruébalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Tienes una notificación nueva.",
+    themes: [
+        "Esperando tu respuesta",
+        "Recordatorios",
+        "Tareas",
+        "Personas",
+        "Archivos",
+        "Aplicaciones",
+        "Administración",
+        "Otros",
+    ],
+    one_new: "1 mensaje nuevo",
+    many_new: "{n} mensajes nuevos",
+    subject_digest_intro: "Novedades en «{subject}»:",
 };
 
 static IT: Texts = Texts {
@@ -160,6 +254,8 @@ static IT: Texts = Texts {
     birthday_age: "{name} compie {age} anni.",
     test_title: "Notifica di prova",
     test_body: "Le notifiche ti arrivano qui.",
+    outgoing_title: "Bragnan può inviare email",
+    outgoing_body: "Questo messaggio è stato inviato dall'account di posta in uscita configurato in Bragnan. Le notifiche via email arriveranno allo stesso modo.",
     update_title: "Bragnan {version} è disponibile",
     update_body: "Leggi le novità in Amministrazione, Aggiornamenti. Nulla viene installato finché non aggiorni.",
     submission_title: "{app} {version} attende la revisione",
@@ -173,8 +269,25 @@ static IT: Texts = Texts {
     app_ready_title: "{app} è pronta su Bragnan",
     app_ready_body: "Apri App e attivala per te.",
     app_declined_title: "{app} non verrà installata per ora",
+    approval_title: "Serve la tua approvazione",
+    approval_body: "{action}: Bragnan attende la tua risposta.",
+    script_title: "{name}: un programma attende la tua approvazione",
+    script_body: "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
     mobile_title: "Bragnan",
     mobile_body: "Hai una nuova notifica.",
+    themes: [
+        "In attesa di te",
+        "Promemoria",
+        "Attività",
+        "Persone",
+        "File",
+        "App",
+        "Amministrazione",
+        "Altro",
+    ],
+    one_new: "1 nuovo messaggio",
+    many_new: "{n} nuovi messaggi",
+    subject_digest_intro: "Le novità in «{subject}»:",
 };
 
 pub fn texts(locale: &str) -> &'static Texts {
@@ -188,6 +301,15 @@ pub fn texts(locale: &str) -> &'static Texts {
 }
 
 /// Replaces `{key}` placeholders.
+/// The name of a theme subject in the person's language ("Other" for an unknown key).
+pub fn theme_name(locale: &str, key: &str) -> &'static str {
+    let t = texts(locale);
+    crate::subjects::THEMES
+        .iter()
+        .position(|k| *k == key)
+        .map_or(t.themes[7], |i| t.themes[i])
+}
+
 pub fn fill(template: &str, vars: &[(&str, &str)]) -> String {
     let mut out = template.to_string();
     for (k, v) in vars {
@@ -227,6 +349,8 @@ mod tests {
                 (t.app_request_title, EN.app_request_title),
                 (t.app_ready_title, EN.app_ready_title),
                 (t.app_declined_title, EN.app_declined_title),
+                (t.many_new, EN.many_new),
+                (t.subject_digest_intro, EN.subject_digest_intro),
             ] {
                 assert_eq!(holes(a), holes(b));
             }
@@ -236,5 +360,8 @@ mod tests {
             "Ada turns 36."
         );
         assert!(std::ptr::eq(texts("xx"), &EN));
+        assert_eq!(theme_name("en", "reminders"), "Reminders");
+        assert_eq!(theme_name("fr", "approvals"), "En attente de vous");
+        assert_eq!(theme_name("en", "nope"), "Other");
     }
 }

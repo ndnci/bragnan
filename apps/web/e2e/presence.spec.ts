@@ -132,12 +132,12 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 14 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 15 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 14 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 15 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 14 · Memory search" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 15 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 4 · Profile" })).toBeVisible();
   for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
@@ -432,10 +432,15 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   await profile.getByRole("combobox", { name: "Provider 1" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
   await profile.getByRole("combobox", { name: "Model 1" }).fill("bragnan-offline-echo");
+  // A "Saved" toast of an earlier story may still show: the order is saved once its answer is in.
+  const routesSaved = page.waitForResponse(
+    (r) => r.request().method() === "PUT" && /\/models\/profiles\/[^/]+\/routes$/.test(r.url()),
+  );
   await profile.getByRole("button", { name: "Save order" }).click();
+  await routesSaved;
   await expect(page.getByText("Saved").first()).toBeVisible();
   await expect(profile.getByRole("button", { name: "Add a fallback" })).toBeVisible();
-  // A light model for simple questions.
+  // A light model for simple questions, added while nothing is saving: still there after a save.
   await profile.getByRole("button", { name: "Add a light model" }).click();
   await profile.getByRole("combobox", { name: "Light model provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
@@ -637,6 +642,47 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("memory search: install a model on this server with a button and follow it until search uses it", async () => {
+  // The model host is apps/web/e2e/fake-models.mjs, named by the test catalog of scripts/e2e.sh.
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Memory search" }).click();
+  // Nothing is chosen yet: the page opens on this server, with no command to type.
+  await expect(dialog.getByRole("radio", { name: "On this server" })).toBeChecked();
+  await expect(dialog).not.toContainText("bragnan embeddings");
+  const row = dialog.getByTestId("embedding-model-e2e-mini");
+  await expect(row).toContainText("Recommended");
+  await row.getByRole("button", { name: "Install" }).click();
+  // Nothing is downloaded before the confirmation, which says what, from where and under which licence.
+  const confirm = page.getByRole("dialog", { name: "Install Test mini model?" });
+  await expect(confirm).toContainText("127.0.0.1:18095");
+  await expect(confirm).toContainText("MIT");
+  await expect(confirm).toContainText("Memory search uses it as soon as it is installed");
+  await confirm.getByRole("button", { name: /^Download/ }).click();
+  await expect(confirm).toHaveCount(0);
+  // The worker downloads it while the page follows, then memory search uses it.
+  await expect(row.getByRole("status")).toBeVisible();
+  await expect(row.getByRole("button", { name: "Cancel" })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/memory-search-downloading.png" });
+  await expect(row.getByText("In use", { exact: true })).toBeVisible({ timeout: 60_000 });
+  // A model in use stays, and says why.
+  await expect(row.getByRole("button", { name: "Remove" })).toBeDisabled();
+  await row.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toContainText("Memory search uses this model.");
+  await page.screenshot({ path: "e2e/.results/memory-search-installed.png" });
+  // Words only stays one click away. The model is left in use: in test mode it gives the same
+  // vectors as before the story, so the stories after this one search as they did.
+  // The segmented control hides its inputs: click the label a person sees.
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Words only$/ })
+    .click();
+  await expect(dialog.getByRole("radio", { name: "Words only" })).toBeChecked();
+  await expect(dialog.getByRole("button", { name: "Use words only" })).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("history: reopen a past request from the composer and move it to another topic", async () => {
   await send("Plan a picnic for Sunday");
   await expect(page.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });
@@ -788,14 +834,17 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
 
   // The inbox opens from the header.
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
-  await expect(page.getByText("Nothing new.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+  // The approval asked in the tools story notified: it is filed under its subject.
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Waiting for you");
+  await expect(page.getByRole("list", { name: "Subjects" })).toContainText("Your approval is needed");
   await page.waitForTimeout(300); // let the popover finish its transition
   await page.screenshot({ path: "e2e/.results/inbox.png" });
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
 });
 
-test("notifications: channels, quiet hours, a test notification and where it leads", async () => {
+test("notifications: channels, outgoing email, a test that tells the truth and where it leads", async () => {
   await openAccount("My Bragnan");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Notifications" }).click();
@@ -803,37 +852,148 @@ test("notifications: channels, quiet hours, a test notification and where it lea
   await expect(dialog.getByRole("region", { name: "This browser" })).toContainText(
     /Notifications are (off|blocked)|cannot receive notifications/,
   );
-  // No SMTP on the test instance: email cannot be turned on.
-  await expect(dialog.getByRole("switch", { name: /^Email/ })).toBeDisabled();
-  await expect(dialog.getByText("Email is not set up on this server.")).toBeVisible();
+  // Nothing is on: a test is not possible, and says why instead of claiming it was sent.
+  const attempt = dialog.getByRole("region", { name: "Do they arrive?" });
+  await expect(attempt.getByRole("button", { name: "Send a test" })).toBeDisabled();
+  await attempt.locator("[data-disabled-reason]").hover();
+  await expect(page.getByRole("tooltip")).toContainText("notifications are off everywhere");
 
   const channels = dialog.getByRole("region", { name: "Where notifications go" });
+  // These settings are personal, and email goes to the address of the account.
+  await expect(channels).toContainText(`yours alone. The inbox keeps every notification`);
+  await expect(channels).toContainText(email);
   await channels.getByRole("switch", { name: "Assigned to you · Push" }).click({ force: true });
   const quiet = dialog.getByRole("region", { name: "Quiet hours" });
   await quiet.getByRole("switch", { name: "Use quiet hours" }).click({ force: true });
   await quiet.getByLabel("From", { exact: true }).fill("21:30");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
+
+  // Nothing to send email from yet: the switch and the digest are off, and an administrator sets it up.
+  await expect(channels.getByRole("switch", { name: /^Email/ })).toBeDisabled();
+  await expect(dialog.getByRole("switch", { name: "Send a daily digest" })).toBeDisabled();
+  await channels.getByRole("button", { name: "Set up outgoing email" }).click();
+  const outgoing = page.getByRole("region", { name: "Outgoing email" });
+  await expect(outgoing).toContainText("No account yet");
+  await outgoing.getByRole("button", { name: "Set up" }).click();
+  const form = page.getByRole("dialog", { name: "Outgoing email" });
+  await form.getByLabel("Sender address").fill("bragnan@example.test");
+  // The development stack's test mail server takes messages without a sign-in.
+  await form.getByLabel("User name").fill("");
+  await form.getByLabel("Server").fill("127.0.0.1");
+  await form.getByLabel("Port").fill("1");
+  await form.getByRole("combobox", { name: "Security" }).click();
+  await page.getByRole("option", { name: "None (local network)" }).click();
+  // The server is checked before anything is saved.
+  await form.getByRole("button", { name: "Check and save" }).click();
+  await expect(form.getByRole("alert")).toBeVisible();
+  await form.getByLabel("Port").fill(process.env.MAIL_SMTP_PORT ?? "53025");
+  await form.getByRole("button", { name: "Check and save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(outgoing).toContainText("bragnan@example.test");
+  await outgoing.getByRole("button", { name: "Send a test" }).click();
+  await expect(outgoing.getByRole("status")).toContainText(`Sent to ${email}.`, { timeout: 20_000 });
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-outgoing-email.png", fullPage: true });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Email can now be turned on; the test says what became of it, and works again at once.
+  await openAccount("My Bragnan");
+  await dialog.getByRole("tab", { name: "Notifications" }).click();
+  // The page may first show what it knew before the email account was set: wait for the switch.
+  // A click on the hidden input itself: messages at the bottom right may lie over it.
+  const emailSwitch = channels.getByRole("switch", { name: "Email", exact: true });
+  await expect(emailSwitch).toBeEnabled();
+  await emailSwitch.dispatchEvent("click");
+  await expect(emailSwitch).toBeChecked();
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  const testButton = attempt.getByRole("button", { name: "Send a test" });
+  await expect(testButton).toBeEnabled();
+  for (let i = 0; i < 2; i++) {
+    await testButton.click();
+    await expect(attempt.getByRole("status")).toContainText(`Sent to ${email}.`, { timeout: 20_000 });
+  }
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/settings-notifications.png", fullPage: true });
+  const inbox = `http://127.0.0.1:${process.env.MAIL_API_PORT ?? "53080"}/api/user/${email}/messages`;
+  await expect
+    .poll(async () => ((await (await fetch(inbox)).json()) as unknown[]).length)
+    .toBeGreaterThanOrEqual(3);
 
-  // The test notification arrives in the inbox and leads back here.
-  await dialog.getByRole("button", { name: "Send a test" }).click();
-  await expect(page.getByText("Test notification sent.")).toBeVisible();
+  // The test notification is in the inbox too and leads back here.
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: /^Notifications/ }).click();
-  await expect(page.getByText("Notifications reach you here.")).toBeVisible({ timeout: 35_000 });
-  await page.getByRole("button", { name: /Test notification/ }).click();
-  const settings = page.getByRole("dialog");
-  await expect(settings.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
+  // Filed under a subject of its own: the inbox lists subjects, each with its unread count. The
+  // test went out several times, so the subject holds several.
+  const other = page.getByRole("button", { name: "Open Other" });
+  await expect(other).toContainText("Test notification", { timeout: 35_000 });
+  await other.click();
+  await expect(page.getByText("Notifications reach you here.").first()).toBeVisible();
+  await page
+    .getByRole("button", { name: /Test notification/ })
+    .first()
+    .click();
+  await expect(dialog.getByRole("tab", { name: "Notifications", selected: true })).toBeVisible();
   // The saved settings are still there.
-  await expect(settings.getByLabel("From", { exact: true })).toHaveValue("21:30");
-  await settings.getByRole("button", { name: "Close" }).first().click();
+  await expect(dialog.getByLabel("From", { exact: true })).toHaveValue("21:30");
+
+  // The next stories run without email.
+  await emailSwitch.dispatchEvent("click");
+  await expect(emailSwitch).not.toBeChecked();
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(testButton).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await openAccount("Administration");
+  await page.getByRole("tab", { name: "Outgoing email" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await outgoing.getByRole("button", { name: "Remove" }).click();
+  await expect(outgoing).toContainText("No account yet");
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("automations: a weekly schedule with its preview, a manual run and a webhook secret", async () => {
+test("inbox: one subject per source, how each reaches you, and a reminder set in one form", async () => {
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+
+  // A reminder, set from the inbox: it gets its subject right away, with what is coming.
+  await page.getByRole("button", { name: "New reminder" }).first().click();
+  const form = page.getByRole("form", { name: "New reminder" });
+  await form.getByRole("textbox", { name: "Remind me to" }).fill("Call the bank");
+  await form.getByRole("combobox", { name: "Repeat" }).click();
+  await page.getByRole("option", { name: "Every weekday" }).click();
+  await form.getByRole("button", { name: "Set the reminder" }).click();
+  await expect(page.getByText("Reminder set.")).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  const coming = page.getByRole("region", { name: "Coming reminders" });
+  await expect(coming).toContainText("Call the bank");
+  await expect(coming).toContainText("Every weekday");
+
+  // Each subject chooses how its messages arrive: a daily digest at a chosen hour.
+  await page.getByText("Daily digest", { exact: true }).click();
+  await expect(page.getByText(/^One message a day at 18:00/)).toBeVisible();
+  await page.getByRole("combobox", { name: "Time of the digest" }).selectOption("8");
+  await expect(page.getByText(/^One message a day at 08:00/)).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/inbox-subject.png" });
+  await page.getByRole("button", { name: "All subjects" }).click();
+  await expect(page.getByRole("img", { name: /^One message a day at 08:00/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/inbox-subjects.png" });
+
+  // Cancelled from the same place.
+  await page.getByRole("button", { name: "Open Reminders" }).click();
+  page.once("dialog", (d) => void d.accept());
+  await coming.getByRole("button", { name: "Cancel the reminder Call the bank" }).click();
+  await expect(coming).toContainText("No coming reminder.");
+  // The bell closes the inbox again.
+  await page.getByRole("button", { name: /^Notifications/ }).click();
+  await expect(page.getByRole("heading", { name: "Reminders" })).toHaveCount(0);
+});
+
+test("automations: a scheduled request by hand, with its preview, a manual run and a webhook secret", async () => {
   // The manual run waits for the worker's next minute tick.
   test.setTimeout(180_000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -842,7 +1002,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(dialog.getByText("No automation yet.", { exact: false })).toBeVisible();
 
   // A weekly review: the simple builder, a dry run, then save.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Weekly review");
   await dialog.getByRole("combobox", { name: "Frequency" }).click();
   await page.getByRole("option", { name: "Every week" }).click();
@@ -861,7 +1021,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await expect(list).toContainText("Every week on Mon, Thu at 09:00");
 
   // By hand: a notification, run now; the worker carries it out.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Water the plants");
   await dialog
     .locator("label")
@@ -885,7 +1045,7 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   await dialog.getByRole("button", { name: "Back to the list" }).click();
 
   // A webhook: the secret is shown once, then only its existence.
-  await dialog.getByRole("button", { name: "New automation" }).click();
+  await dialog.getByRole("button", { name: "Scheduled request" }).click();
   await dialog.getByLabel("Name").fill("Inbound orders");
   await dialog
     .locator("label")
@@ -922,6 +1082,77 @@ test("automations: a weekly schedule with its preview, a manual run and a webhoo
   ).toHaveCount(0);
   await planned.first().click();
   await expect(page.getByRole("dialog").getByRole("region", { name: "Run history" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("automations: New automation opens the chat with ideas to fill in", async () => {
+  await openMenuItem("Automations");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New automation" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const ideas = page.getByTestId("automation-templates");
+  await expect(ideas.getByRole("button")).toHaveCount(6);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-ideas.png" });
+  // Picking one fills the composer and selects its first blank, to type over it.
+  await ideas.getByRole("button", { name: /^Back in stock/ }).click();
+  await expect(ideas).toHaveCount(0);
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(box).toHaveValue("Tell me as soon as ___ can be bought.");
+  await page.keyboard.type("a PS5 Pro");
+  await expect(box).toHaveValue("Tell me as soon as a PS5 Pro can be bought.");
+  await box.fill("");
+});
+
+test("automations: Bragnan writes a program; the person approves it, runs it and reads its output", async () => {
+  test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  // The manual run waits for the worker's next minute tick.
+  test.setTimeout(240_000);
+  const program = {
+    name: "Plants watch",
+    trigger: "manual",
+    language: "python",
+    code: [
+      "import json",
+      "state = json.load(open('in/state.json'))",
+      "n = state.get('runs', 0) + 1",
+      "print(f'run {n}: the soil is dry')",
+      "json.dump({'state': {'runs': n}, 'end': 'notify', 'title': 'Water the plants'}, open('out/result.json', 'w'))",
+    ].join("\n"),
+    summary: "Checks the soil sensor and tells you when the plants need water.",
+  };
+  await send(
+    `Tell me when the plants need water [[tool:create_automation_script ${JSON.stringify(program)}]]`,
+  );
+  // The program waits under the reply: nothing runs before the person approves it.
+  const review = page.getByTestId("script-review");
+  await expect(review).toContainText("Approve the program of “Plants watch”?", { timeout: 60_000 });
+  await expect(review).toContainText("no site (no internet access)");
+  await expect(review).toContainText("Not tested");
+  await review.getByText("Read the program (Python)").click();
+  await expect(review.locator("pre")).toContainText("the soil is dry");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-approval.png" });
+  await review.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Approved. It runs from its next time.")).toBeVisible();
+  await expect(page.getByText("“Plants watch”: version 1 is approved and runs.")).toBeVisible();
+
+  // The panel shows the approved program; run now, the worker runs it in the sandbox.
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Program, version 1")).toBeVisible();
+  await dialog.getByRole("button", { name: "Run now" }).click();
+  const history = dialog.getByRole("region", { name: "Run history" });
+  await expect(history.getByText("Done")).toBeVisible({ timeout: 180_000 });
+  await expect(history).toContainText("notified you");
+  await history.getByRole("button", { name: "Output" }).click();
+  await expect(page.getByRole("dialog").filter({ hasText: "Output of the run" })).toContainText(
+    "run 1: the soil is dry",
+  );
+  await page.keyboard.press("Escape");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/automations-program.png", fullPage: true });
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1799,6 +2030,8 @@ test("passkeys: add one with the device, sign in with it alone, then remove it",
 });
 
 test("people: a shared space, an invitation link, a new account and roles", async ({ browser }) => {
+  // Two browsers and a new account: more than the default time on a busy machine.
+  test.setTimeout(60_000);
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "People" }).click();
   const dialog = page.getByRole("dialog");
@@ -1848,7 +2081,10 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   // Ada sees the new member and makes them an admin.
   await page.getByRole("tab", { name: "Security" }).click();
   await page.getByRole("tab", { name: "People" }).click();
-  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Lord Byron");
+  // The list is asked again when the tab opens, and every 15 seconds while it is open.
+  await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Lord Byron", {
+    timeout: 20_000,
+  });
   await space.getByRole("combobox", { name: "Role of Lord Byron" }).click();
   await page.getByRole("option", { name: "Admin" }).click();
   await expect(page.getByText("Role changed.")).toBeVisible();
@@ -1956,8 +2192,8 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   // The database is up and the worker reports; backups are never claimed to be fine.
   await expect(dialog.getByTestId("health-database")).toHaveAttribute("data-status", "ok");
   await expect(dialog.getByTestId("health-worker")).toHaveAttribute("data-status", "ok", { timeout: 30_000 });
-  await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "unknown");
-  await expect(dialog.getByTestId("health-backups")).toContainText("make backup");
+  await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "warning");
+  await expect(dialog.getByTestId("health-backups")).toContainText("No backup has been made yet.");
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/health.png" });
 
@@ -1974,6 +2210,13 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   const text = JSON.stringify(doc);
   expect(text).not.toContain("postgres://");
   expect(text).not.toContain(email);
+
+  // A check that needs a fix opens the page that fixes it.
+  await dialog.getByTestId("health-backups").getByRole("button", { name: "Open backups" }).click();
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "Server" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1982,9 +2225,52 @@ test("updates: off until a signed release list is set up, with how to turn them 
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("tab", { name: "Updates" }).click();
-  await expect(dialog.getByText("Update checks are off.")).toBeVisible();
+  await expect(dialog.getByText("Update checks are not set up on this server.")).toBeVisible();
   await expect(dialog.getByText(/BRAGNAN_UPDATE_PUBLIC_KEY/)).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Check now" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("server: add the antivirus through the manager, back up, and keep a ClamAV address only when it answers", async () => {
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  await expect(dialog.getByTestId("part-sandbox")).toContainText("Running");
+  const antivirus = dialog.getByTestId("part-antivirus");
+  await expect(antivirus).toContainText("3 GB");
+  await page.screenshot({ path: "e2e/.results/server.png" });
+
+  // Installing asks for the password when the sign-in is not recent, then follows the job.
+  await antivirus.getByRole("button", { name: "Install" }).click();
+  const job = page.getByRole("dialog", { name: "Install: Antivirus (ClamAV)" });
+  const typed = job.getByLabel("Your password");
+  if (await typed.isVisible()) await typed.fill(password);
+  await job.getByRole("button", { name: "Start" }).click();
+  await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // A backup changes nothing that runs: no password.
+  await dialog.getByRole("button", { name: "Back up now" }).click();
+  const backup = page.getByRole("dialog", { name: "Back up now" });
+  await expect(backup.getByLabel("Your password")).toHaveCount(0);
+  await backup.getByRole("button", { name: "Start" }).click();
+  await expect(backup.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await backup.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+
+  // An address where no ClamAV answers is refused, with the reason.
+  await dialog.getByRole("button", { name: "Use a ClamAV server" }).click();
+  const form = page.getByRole("dialog", { name: "Use a ClamAV server" });
+  await form.getByLabel("Address of the ClamAV server").fill("127.0.0.1:9");
+  await form.getByRole("button", { name: "Test and save" }).click();
+  await expect(form.getByText("No ClamAV answered at this address.")).toBeVisible({ timeout: 15_000 });
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -2611,11 +2897,62 @@ test("oauth: an MCP server that asks for a sign-in is connected in the browser, 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("subscriptions: a ChatGPT plan and OpenRouter connected by signing in, then disconnected", async () => {
+  // scripts/e2e.sh moves OpenAI and OpenRouter to a stand-in (apps/web/e2e/fake-subscriptions.mjs).
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Models" }).click();
+  const subs = page.getByRole("region", { name: "Use a subscription you already have" });
+  await expect(subs).toContainText("Claude plan (Pro, Max)");
+  await expect(subs.getByRole("link", { name: "Get an API key" })).toBeVisible();
+  const chatgpt = subs.getByRole("button", { name: "Continue with ChatGPT" });
+  await expect(chatgpt).toHaveAttribute("data-oai-siwc-button");
+  await page.screenshot({ path: "e2e/.results/settings-subscriptions.png" });
+  await chatgpt.click();
+  // OpenAI's page, then back through 127.0.0.1 to the address Bragnan is opened at.
+  await page.getByRole("button", { name: "Allow" }).click();
+  const welcome = page.getByRole("dialog", { name: "You're using your ChatGPT plan" });
+  await expect(welcome).toBeVisible({ timeout: 30_000 });
+  expect(page.url()).not.toContain("#");
+  await expect(welcome.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await welcome.getByRole("button", { name: "Got it" }).click();
+  await expect(welcome).toBeHidden();
+  const plan = page.getByRole("listitem", { name: "ChatGPT plan" });
+  await expect(plan).toContainText("ChatGPT account ada@example.org");
+  await expect(plan.getByRole("combobox", { name: "Model" })).toHaveValue(/gpt-test-sol/);
+  await expect(plan.getByRole("link", { name: "Manage usage" })).toBeVisible();
+  await expect(subs).toContainText("Signed in as ada@example.org");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/settings-chatgpt-plan.png" });
+
+  // OpenRouter in one click: it makes a key, sealed like any other.
+  await subs.getByRole("button", { name: "Connect OpenRouter" }).click();
+  await page.getByRole("button", { name: "Authorize" }).click();
+  await expect(page.getByText("OpenRouter connected. Its key is saved encrypted.")).toBeVisible({
+    timeout: 30_000,
+  });
+  const router = page.getByRole("listitem", { name: "OpenRouter" });
+  await expect(router.getByRole("combobox", { name: "Model" })).toHaveValue(/openrouter\/test-model/);
+
+  // Disconnecting revokes the sign-in at OpenAI; the account is offered for the next time.
+  const disconnect = plan.getByRole("button", { name: "Disconnect" });
+  await disconnect.click();
+  await plan.getByRole("button", { name: "Click again to disconnect" }).click();
+  await expect(plan).toHaveCount(0);
+  await expect(subs.getByRole("button", { name: "Continue as ada@example.org" })).toBeVisible();
+  await router.getByRole("button", { name: "Remove" }).click();
+  await router.getByRole("button", { name: "Click again to remove" }).click();
+  await expect(router).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 /** A one-line MCP server over stdio (one argument per line in the form), run by Node in the sandbox. */
 const GREETER = String.raw`const rl=require('readline').createInterface({input:process.stdin});const send=(m)=>process.stdout.write(JSON.stringify(m)+'\n');rl.on('line',(l)=>{const m=JSON.parse(l);if(m.method==='initialize')send({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Greeter',version:'1'}}});else if(m.method==='tools/list')send({jsonrpc:'2.0',id:m.id,result:{tools:[{name:'greet',title:'Greet',description:'Greets someone by name.',inputSchema:{type:'object',properties:{name:{type:'string'}}},annotations:{readOnlyHint:true}}]}});else if(m.method==='tools/call')send({jsonrpc:'2.0',id:m.id,result:{content:[{type:'text',text:process.env.GREETING+', '+m.params.arguments.name+'!'}]}});else if(m.id!==undefined&&m.method)send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'Method not found'}});});`;
 
 test("mcp program: a server started in the code sandbox, with a sealed variable", async () => {
   test.skip(!process.env.SANDBOX, "needs the code sandbox controller (cargo on the host)");
+  // A container starts for the program: the steps below wait up to a minute for it.
+  test.setTimeout(120_000);
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Other apps (MCP)" }).click();
   const dialog = page.getByRole("dialog");
@@ -2921,6 +3258,8 @@ test("settings: sections, theme and language", async () => {
     "Voice models",
     "Memory search",
     "File storage",
+    "Outgoing email",
+    "Server",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

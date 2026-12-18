@@ -1,22 +1,44 @@
 "use client";
 
 import { Alert, Button, Select, Switch, Table, TextInput } from "@mantine/core";
-import { IconBell, IconBellOff, IconDeviceDesktop, IconSend, IconTrash } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconBell,
+  IconBellOff,
+  IconCircleCheck,
+  IconDeviceDesktop,
+  IconMailForward,
+  IconSend,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DisabledReason } from "@/components/Explain";
 import {
   useAddPushDevice,
   useDeletePushDevice,
   useForgetPushDevice,
+  useMe,
+  useNotificationDeliveries,
   useNotificationSettings,
   usePushDevices,
   useSaveNotificationSettings,
   useSendTestNotification,
   type NotificationSettings,
 } from "@/lib/api";
-import { currentSubscription, pushSupport, subscribe, unsubscribe, type PushSupport } from "@/lib/push";
+import {
+  currentSubscription,
+  fingerprint,
+  onPushArrived,
+  pushSupport,
+  subscribe,
+  unsubscribe,
+  type PushSupport,
+} from "@/lib/push";
+import { useUi } from "@/lib/store";
+import { finished, testLines, type TestLine } from "@/lib/testDelivery";
 import { useRelativeTime } from "@/lib/time";
+import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** The kinds people can tune per channel, in the order shown. */
@@ -29,24 +51,139 @@ const fromTime = (s: string): number | null => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 
-/** My Bragnan → Notifications (T-003): this browser, devices, channels per kind, quiet hours, digest. */
+/** How long a test waits for the worker before it says that nothing answered. */
+const PATIENCE_MS = 45_000;
+
+/** My Bragnan → Notifications (T-003): this browser, devices, a test, channels per kind, quiet hours, digest. */
 export function NotificationsSettings() {
   const view = useNotificationSettings();
+  const [here, setHere] = useState<string | null>(null);
+  const devices = usePushDevices();
   if (!view.data) return <PanelSkeleton />;
+  const { settings, available, reach, email_address: address } = view.data;
+  const device = here ? devices.data?.find((d) => d.fingerprint === here) : undefined;
   return (
     <div className="flex flex-col gap-4">
-      <ThisBrowser publicKey={view.data.push_public_key} />
+      <ThisBrowser
+        publicKey={view.data.push_public_key}
+        settings={settings}
+        registered={!!device}
+        onEndpoint={setHere}
+      />
+      <TryIt
+        possible={[reach.push, reach.email, reach.chat].includes("ready")}
+        here={device?.id ?? null}
+        address={address}
+      />
       <ChannelsForm
-        key={JSON.stringify(view.data.settings)}
-        initial={view.data.settings}
-        emailAvailable={view.data.available.email}
-        chatAvailable={view.data.available.chat}
+        key={JSON.stringify(settings)}
+        initial={settings}
+        address={address}
+        emailAvailable={available.email}
+        chatAvailable={available.chat}
       />
     </div>
   );
 }
 
-function ThisBrowser({ publicKey }: { publicKey: string }) {
+/** Sends a test and says, for each device and channel, what really happened to it. */
+function TryIt({ possible, here, address }: { possible: boolean; here: string | null; address: string }) {
+  const t = useTranslations("notificationSettings");
+  const notify = useNotify();
+  const test = useSendTestNotification();
+  const [late, setLate] = useState(false);
+  const [arrived, setArrived] = useState<string[]>([]);
+  const id = test.data?.id;
+  const deliveries = useNotificationDeliveries(id, !late);
+  useEffect(() => onPushArrived((n) => setArrived((all) => [...all, n])), []);
+  useEffect(() => {
+    if (!id) return;
+    const timer = setTimeout(() => setLate(true), PATIENCE_MS);
+    return () => clearTimeout(timer);
+  }, [id]);
+
+  const all = id ? (deliveries.data ?? []) : [];
+  const lines = testLines(all, { here, arrived: !!id && arrived.includes(id), late });
+  const waiting = test.isPending || (!!id && !late && !finished(all));
+  const handed = (channel: string) => lines.some((l) => l.channel === channel && l.state === "delivered");
+  return (
+    <Card
+      id="notif-test"
+      title={t("try.title")}
+      intro={t("try.intro")}
+      actions={
+        <DisabledReason reason={possible ? null : t("try.nothing")}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconSend size={14} aria-hidden="true" />}
+            loading={waiting}
+            disabled={!possible}
+            onClick={() => {
+              setLate(false);
+              test.mutate(undefined, { onError: notify.error });
+            }}
+          >
+            {t("test")}
+          </Button>
+        </DisabledReason>
+      }
+    >
+      {lines.length > 0 && (
+        <div className="flex flex-col gap-2" role="status">
+          <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("try.results")}>
+            {lines.map((l) => (
+              <Line key={l.key} line={l} address={address} />
+            ))}
+          </ul>
+          {(handed("push") || lines.some((l) => l.state === "arrived")) && (
+            <p className="m-0 text-xs text-muted">{t("try.unseen")}</p>
+          )}
+          {handed("email") && <p className="m-0 text-xs text-muted">{t("try.unseenEmail")}</p>}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function Line({ line: l, address }: { line: TestLine; address: string }) {
+  const t = useTranslations("notificationSettings");
+  const name = l.name ?? t(`channels.${l.channel}Short`);
+  const failed = l.state === "failed" || l.state === "late";
+  const said =
+    l.state === "failed"
+      ? t(`try.reasons.${l.reason ?? "other"}`, { status: l.status ?? 0, address })
+      : l.state === "delivered"
+        ? t(`try.delivered.${l.channel}`, { address })
+        : t(`try.${l.state}`);
+  const Mark = failed ? IconAlertTriangle : l.state === "waiting" ? IconSend : IconCircleCheck;
+  return (
+    <li className="flex items-start gap-2 text-[13px]" data-state={l.state}>
+      <Mark
+        size={17}
+        className={`mt-px shrink-0 ${failed ? "text-danger" : l.state === "waiting" ? "text-muted" : "text-ok"}`}
+        aria-hidden="true"
+      />
+      <span className="min-w-0">
+        <b className="font-medium">{l.here ? t("try.thisBrowser", { name }) : name}</b>{" "}
+        <span className={failed ? "" : "text-muted"}>{said}</span>
+      </span>
+    </li>
+  );
+}
+
+function ThisBrowser({
+  publicKey,
+  settings,
+  registered,
+  onEndpoint,
+}: {
+  publicKey: string;
+  settings: NotificationSettings;
+  /** The server knows this very browser. */
+  registered: boolean;
+  onEndpoint: (fingerprint: string | null) => void;
+}) {
   const t = useTranslations("notificationSettings");
   const ago = useRelativeTime();
   const notify = useNotify();
@@ -54,10 +191,13 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
   const add = useAddPushDevice();
   const remove = useDeletePushDevice();
   const forget = useForgetPushDevice();
-  const test = useSendTestNotification();
+  const save = useSaveNotificationSettings();
   const [support, setSupport] = useState<PushSupport>("unsupported");
-  const [endpoint, setEndpoint] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const setEndpoint = useCallback(
+    async (endpoint: string | null) => onEndpoint(endpoint && (await fingerprint(endpoint))),
+    [onEndpoint],
+  );
 
   // Browser capabilities are only known after mounting.
   useEffect(() => {
@@ -65,23 +205,23 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
     void currentSubscription().then((s) => {
       if (!alive) return;
       setSupport(pushSupport());
-      setEndpoint(s?.endpoint ?? null);
+      void setEndpoint(s?.endpoint ?? null);
     });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [setEndpoint]);
 
-  const service = endpoint ? new URL(endpoint).host : null;
-  const registered = !!service && (devices.data ?? []).some((d) => d.service === service);
-  const on = support === "granted" && !!endpoint && registered;
+  const on = support === "granted" && registered;
 
   const turnOn = async () => {
     setBusy(true);
     try {
       const keys = await subscribe(publicKey);
       await add.mutateAsync(keys);
-      setEndpoint(keys.endpoint);
+      await setEndpoint(keys.endpoint);
+      // Turned on here, it must arrive here: not be held back by the switch for push below.
+      if (!settings.push_enabled) await save.mutateAsync({ ...settings, push_enabled: true });
       notify.saved(t("browser.enabled"));
     } catch (e) {
       if (e instanceof Error && e.message === "permission") notify.warn(t("browser.denied"));
@@ -96,7 +236,7 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
     try {
       const ep = await unsubscribe();
       if (ep) await forget.mutateAsync(ep);
-      setEndpoint(null);
+      await setEndpoint(null);
     } catch (e) {
       notify.error(e);
     } finally {
@@ -105,24 +245,7 @@ function ThisBrowser({ publicKey }: { publicKey: string }) {
   };
 
   return (
-    <Card
-      id="notif-browser"
-      title={t("browser.title")}
-      intro={t("browser.intro")}
-      actions={
-        <Button
-          size="compact-sm"
-          variant="default"
-          leftSection={<IconSend size={14} aria-hidden="true" />}
-          loading={test.isPending}
-          onClick={() =>
-            test.mutate(undefined, { onSuccess: () => notify.saved(t("testSent")), onError: notify.error })
-          }
-        >
-          {t("test")}
-        </Button>
-      }
-    >
+    <Card id="notif-browser" title={t("browser.title")} intro={t("browser.intro")}>
       {support === "unsupported" || support === "insecure" ? (
         <Alert variant="light" color="gray">
           {t(`browser.${support}`)}
@@ -197,10 +320,12 @@ type ChannelKey = "email" | "push" | "chat";
 
 function ChannelsForm({
   initial,
+  address,
   emailAvailable,
   chatAvailable,
 }: {
   initial: NotificationSettings;
+  address: string;
   emailAvailable: boolean;
   chatAvailable: boolean;
 }) {
@@ -209,6 +334,10 @@ function ChannelsForm({
   const tk = useTranslations("inbox.kinds");
   const notify = useNotify();
   const save = useSaveNotificationSettings();
+  const admin = useMe().data?.user.is_instance_admin ?? false;
+  const noEmail = emailAvailable
+    ? null
+    : t(admin ? "channels.emailUnavailableAdmin" : "channels.emailUnavailable");
   const [s, setS] = useState<NotificationSettings>(initial);
   const quiet = s.quiet_start != null && s.quiet_end != null;
   const set = (patch: Partial<NotificationSettings>) => setS((v) => ({ ...v, ...patch }));
@@ -230,7 +359,7 @@ function ChannelsForm({
 
   return (
     <>
-      <Card id="notif-channels" title={t("channels.title")} intro={t("channels.intro")}>
+      <Card id="notif-channels" title={t("channels.title")} intro={t("channels.intro", { address })}>
         <div className="flex flex-col gap-3">
           <Switch
             color="accent"
@@ -238,18 +367,17 @@ function ChannelsForm({
             checked={s.push_enabled}
             onChange={(e) => set({ push_enabled: e.currentTarget.checked })}
           />
-          <DisabledReason
-            reason={!emailAvailable && !s.email_enabled ? t("channels.emailUnavailable") : null}
-          >
+          <DisabledReason reason={s.email_enabled ? null : noEmail}>
             <Switch
               color="accent"
               label={t("channels.email")}
-              description={emailAvailable ? undefined : t("channels.emailUnavailable")}
-              disabled={!emailAvailable && !s.email_enabled}
+              description={noEmail ?? undefined}
+              disabled={!!noEmail && !s.email_enabled}
               checked={s.email_enabled}
               onChange={(e) => set({ email_enabled: e.currentTarget.checked })}
             />
           </DisabledReason>
+          {noEmail && admin && <SetUpEmail />}
           {chatAvailable && (
             <Switch
               color="accent"
@@ -341,15 +469,7 @@ function ChannelsForm({
           )}
         </Card>
         <Card id="notif-digest" title={t("digest.title")} intro={t("digest.intro")}>
-          <DisabledReason
-            reason={
-              s.email_enabled
-                ? null
-                : emailAvailable
-                  ? t("digest.needsEmail")
-                  : t("channels.emailUnavailable")
-            }
-          >
+          <DisabledReason reason={s.email_enabled ? null : (noEmail ?? t("digest.needsEmail"))}>
             <Switch
               color="accent"
               label={t("digest.enable")}
@@ -382,6 +502,31 @@ function ChannelsForm({
           </Button>
         </DisabledReason>
       </div>
+    </>
+  );
+}
+
+/**
+ * An administrator's way to the account email is sent from: its section, or its form right here in
+ * the setup assistant, which shows one section at a time.
+ */
+function SetUpEmail() {
+  const t = useTranslations("notificationSettings");
+  const openSettings = useUi((s) => s.openSettings);
+  const onboarding = useUi((s) => s.onboardingOpen);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        size="compact-sm"
+        variant="default"
+        className="self-start"
+        leftSection={<IconMailForward size={14} aria-hidden="true" />}
+        onClick={() => (onboarding ? setOpen(true) : openSettings("outgoing"))}
+      >
+        {t("channels.emailSetUp")}
+      </Button>
+      <OutgoingForm opened={open} onClose={() => setOpen(false)} account={null} />
     </>
   );
 }

@@ -19,9 +19,9 @@ const REFRESH_MARGIN: time::Duration = time::Duration::seconds(60);
 #[schema(as = OAuthConnection)]
 pub struct Connection {
     pub id: Uuid,
-    /// `google`, `microsoft` or `mcp`.
+    /// `google`, `microsoft`, `mcp`, `chatgpt` or `openrouter`.
     pub provider: String,
-    /// `mail` or `mcp`.
+    /// `mail`, `mcp` or `model`.
     pub purpose: String,
     /// Who the person is at the service (an email address, or the MCP server's name).
     pub account: String,
@@ -40,7 +40,7 @@ pub struct Connection {
     pub last_used_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
-    /// The email account or MCP server that uses it.
+    /// The email account, MCP server or model provider that uses it.
     pub used_by: Option<String>,
 }
 
@@ -48,7 +48,8 @@ const SELECT: &str =
     "SELECT c.id, c.provider, c.purpose, c.account, c.issuer, c.scopes_requested, c.scopes_granted,
         c.status, c.has_refresh_token, c.access_expires_at, c.refreshed_at, c.last_used_at, c.created_at,
         coalesce((SELECT m.label FROM mail_accounts m WHERE m.oauth_connection_id = c.id LIMIT 1),
-                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1)) AS used_by
+                 (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
+                 (SELECT p.label FROM model_providers p WHERE p.oauth_connection_id = c.id LIMIT 1)) AS used_by
      FROM oauth_connections c";
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Connection>, Error> {
@@ -114,7 +115,7 @@ fn open(env: &Envelope, scope: Scope, id: Uuid, row: &Row) -> Result<Secrets, Er
 fn client(clients: &Clients, row: &Row, secrets: &Secrets) -> Result<(String, ClientAuth), Failure> {
     let provider = Provider::parse(&row.provider).ok_or(Failure::NotConfigured)?;
     match provider {
-        Provider::Mcp => Ok((
+        p if p.self_described() => Ok((
             row.token_endpoint.clone().ok_or(Failure::NeedsReconnect)?,
             ClientAuth {
                 client_id: row.client_id.clone().ok_or(Failure::NeedsReconnect)?,
@@ -146,6 +147,22 @@ async fn set_status(tx: &mut Tx, id: Uuid, status: &str) -> Result<(), Error> {
     Ok(())
 }
 
+/// Refresh errors after which only a new sign-in helps: RFC 6749's, and those OpenAI names for a
+/// ChatGPT sign-in (developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery).
+fn refresh_is_gone(code: &str) -> bool {
+    matches!(
+        code,
+        "invalid_grant"
+            | "invalid_client"
+            | "unauthorized_client"
+            | "invalid_refresh_token"
+            | "token_expired"
+            | "refresh_token_expired"
+            | "refresh_token_invalidated"
+            | "refresh_token_reused"
+    )
+}
+
 /// Renews the access token with the refresh token, in the locked row's transaction: a rotating
 /// refresh token is replaced by the new one before anyone else can read it.
 async fn refresh(
@@ -175,10 +192,7 @@ async fn refresh(
         Ok(t) => t,
         Err(TokenError::Rejected(code)) => {
             // The grant is gone (revoked, expired, or a rotated token used twice): sign in again.
-            let status = if matches!(
-                code.as_str(),
-                "invalid_grant" | "invalid_client" | "unauthorized_client"
-            ) {
+            let status = if refresh_is_gone(&code) {
                 "needs_reconnect"
             } else {
                 "unreachable"
@@ -204,6 +218,7 @@ async fn refresh(
         access_token: t.access_token.clone(),
         refresh_token: t.refresh_token.clone().or_else(|| secrets.refresh_token.clone()),
         client_secret: secrets.client_secret.clone(),
+        id_token: t.id_token.clone().or_else(|| secrets.id_token.clone()),
     };
     let plain = Zeroizing::new(serde_json::to_vec(&next).map_err(|_| Failure::InvalidResponse)?);
     let sealed = env
@@ -322,7 +337,7 @@ pub async fn remove(
         .await
         .map_err(db_err)?;
     let endpoint = match Provider::parse(&row.provider) {
-        Some(Provider::Mcp) => row.revocation_endpoint.clone(),
+        Some(p) if p.self_described() => row.revocation_endpoint.clone(),
         Some(p) => clients.app(p).and_then(|a| a.revoke_url.clone()),
         None => None,
     };

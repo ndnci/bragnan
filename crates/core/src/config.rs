@@ -5,6 +5,7 @@
 
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
+use crate::platform::{CLAMAV_ADDR, Service, VOICE_URL};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -74,6 +75,9 @@ pub struct Config {
     pub db_max_connections: u32,
     pub master_key_file: PathBuf,
     pub storage_dir: PathBuf,
+    /// Another catalog of memory search models (`BRAGNAN_TEST_EMBEDDING_CATALOG`, a JSON file), so
+    /// that tests install tiny files from a local server. Refused outside test mode.
+    pub test_embedding_catalog: Option<PathBuf>,
     pub log_format: LogFormat,
     /// Also write logs to daily files in this directory (`BRAGNAN_LOG_DIR`); unset: standard
     /// output only.
@@ -104,7 +108,7 @@ pub struct Config {
     /// Outgoing mail for notifications; email delivery is off when unset.
     pub smtp: Option<SmtpConfig>,
     /// Contact sent to Web Push services with every request (`mailto:` or `https:` URI, RFC 8292).
-    /// Defaults to the public URL.
+    /// Defaults to the public URL when it is a public HTTPS address, else to the project's page.
     pub push_contact: String,
     /// Files: upload limits, quotas, trash and malware scanning.
     pub files: FilesConfig,
@@ -139,12 +143,43 @@ pub struct Config {
     /// The code sandbox controller (X-003, ADR-0025); code tools are off while
     /// `BRAGNAN_SANDBOX_URL` is unset.
     pub sandbox: Option<SandboxConfig>,
+    /// The manager (ADR-0063): updates, backups and optional parts from the interface, where the
+    /// installer put it (`BRAGNAN_MANAGER_URL`).
+    pub manager: Option<ManagerConfig>,
+    /// Backups are made by whoever hosts this instance (`BRAGNAN_BACKUPS_BY_HOST`): Health does
+    /// not ask for any.
+    pub backups_by_host: bool,
+    /// The self-hosting platform this instance was deployed on, when it runs on one (ADR-0064).
+    pub platform: Option<crate::platform::Installation>,
     /// The voice service, when configured (`BRAGNAN_VOICE_URL`).
     pub voice: Option<VoiceConfig>,
     /// Notifications to the mobile app through Expo's push service (MO-001, ADR-0033); off unless
     /// `BRAGNAN_MOBILE_PUSH=expo`.
     pub mobile_push: Option<MobilePushConfig>,
+    /// Where the services of subscriptions people already pay for are (ADR-0070).
+    pub subscriptions: SubscriptionsConfig,
 }
+
+/// The services behind "use a subscription you already have" (ADR-0070). Always the real ones in
+/// production; tests and local stand-ins may move them elsewhere (HTTPS, or HTTP on loopback).
+#[derive(Debug, Clone)]
+pub struct SubscriptionsConfig {
+    /// OpenAI's sign-in, the issuer of its ID tokens (`BRAGNAN_CHATGPT_ISSUER`, default
+    /// `https://auth.openai.com`).
+    pub chatgpt_issuer: String,
+    /// OpenAI's API, where a ChatGPT plan answers (`BRAGNAN_CHATGPT_API_URL`, default
+    /// `https://api.openai.com/v1`).
+    pub chatgpt_api_url: String,
+    /// OpenRouter (`BRAGNAN_OPENROUTER_URL`, default `https://openrouter.ai`): its sign-in page is
+    /// `/auth`, its API `/api/v1`.
+    pub openrouter_url: String,
+}
+
+/// OpenAI's sign-in.
+pub const CHATGPT_ISSUER: &str = "https://auth.openai.com";
+/// OpenAI's API, also the `resource` a ChatGPT sign-in asks for.
+pub const CHATGPT_API_URL: &str = "https://api.openai.com/v1";
+pub const OPENROUTER_URL: &str = "https://openrouter.ai";
 
 /// Expo's push service relays notifications to paired phones (through Apple and Google). They carry
 /// no content: a generic line and identifiers, never the notification's title or text.
@@ -159,6 +194,16 @@ pub struct MobilePushConfig {
 
 /// Expo's endpoint for sending push notifications.
 pub const EXPO_PUSH_URL: &str = "https://exp.host/--/api/v2/push/send";
+
+/// The manager (ADR-0063), a service beside the server; plain HTTP is accepted on the internal
+/// network.
+#[derive(Debug, Clone)]
+pub struct ManagerConfig {
+    /// `BRAGNAN_MANAGER_URL`, for example `http://manager:8097`.
+    pub url: String,
+    /// Shared with the manager (`BRAGNAN_MANAGER_TOKEN` or `_FILE`, at least 32 characters).
+    pub token: Secret<String>,
+}
 
 /// Where the worker asks for code runs. The controller is a separate service, usually on the
 /// internal network; plain HTTP is accepted for that reason.
@@ -430,6 +475,15 @@ impl Config {
         let storage_dir: PathBuf = get("BRAGNAN_STORAGE_DIR")
             .unwrap_or_else(|| "./data/objects".into())
             .into();
+        let test_embedding_catalog = get("BRAGNAN_TEST_EMBEDDING_CATALOG")
+            .filter(|v| !v.trim().is_empty())
+            .map(PathBuf::from);
+        if test_embedding_catalog.is_some() && mode != Mode::Test {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_TEST_EMBEDDING_CATALOG",
+                reason: "only test instances read another catalog".into(),
+            });
+        }
         let log_format = match get("BRAGNAN_LOG_FORMAT").as_deref() {
             Some("json") => LogFormat::Json,
             Some("pretty") | None => LogFormat::Pretty,
@@ -463,7 +517,12 @@ impl Config {
                 reason: "must be at least 62 (monthly budgets read detailed usage)".into(),
             });
         }
-        let updates = updates_from(&get)?;
+        // A demo stays offline.
+        let updates = if mode == Mode::Demo && get("BRAGNAN_UPDATE_MANIFEST_URL").is_none() {
+            None
+        } else {
+            updates(&get)?
+        };
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
@@ -479,7 +538,7 @@ impl Config {
                     reason: "must be a mailto: or https:// URI".into(),
                 });
             }
-            None => public_url.clone(),
+            None => default_push_contact(&public_url),
         };
 
         let max_upload_mb: u64 = parse_or(&get, "BRAGNAN_MAX_UPLOAD_MB", 512)?;
@@ -497,13 +556,25 @@ impl Config {
                 reason: "must be between 1 and 3650".into(),
             });
         }
+        let platform = crate::platform::detect(&get);
+        if platform.is_none()
+            && let Some(name) = get("BRAGNAN_PLATFORM").filter(|v| !v.trim().is_empty())
+        {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PLATFORM",
+                reason: format!("must be coolify, dokploy or openship, not {name}"),
+            });
+        }
+        // On a platform, the optional services that are on are used without another setting.
+        let platform_service = |s: Service| platform.as_ref().is_some_and(|p| p.has(s));
         let files = FilesConfig {
             max_upload_bytes: max_upload_mb * 1024 * 1024,
             default_quota_bytes: (quota_mb > 0).then_some(quota_mb * 1024 * 1024),
             trash_days,
             clamav_addr: get("BRAGNAN_CLAMAV_ADDR")
                 .map(|v| v.trim().to_owned())
-                .filter(|v| !v.is_empty()),
+                .filter(|v| !v.is_empty())
+                .or_else(|| platform_service(Service::Antivirus).then(|| CLAMAV_ADDR.to_owned())),
         };
 
         let oidc = oidc_from(&get, mode)?;
@@ -516,14 +587,26 @@ impl Config {
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
+        let manager = manager_from(&get)?;
+        let backups_by_host = parse_or(&get, "BRAGNAN_BACKUPS_BY_HOST", false)?;
         if sandbox.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
                 key: "BRAGNAN_SANDBOX_URL",
                 reason: crate::isolation::REAL_MODELS_NEED_THE_VM.into(),
             });
         }
-        let voice = voice_from(&get)?;
+        let voice = voice_from(&|key: &str| match get(key).filter(|v| !v.trim().is_empty()) {
+            None if key == "BRAGNAN_VOICE_URL" && platform_service(Service::Voice) => {
+                Some(VOICE_URL.to_owned())
+            }
+            value => value,
+        })?;
         let mobile_push = mobile_push_from(&get, mode)?;
+        let subscriptions = SubscriptionsConfig {
+            chatgpt_issuer: subscription_url_from(&get, "BRAGNAN_CHATGPT_ISSUER", CHATGPT_ISSUER, mode)?,
+            chatgpt_api_url: subscription_url_from(&get, "BRAGNAN_CHATGPT_API_URL", CHATGPT_API_URL, mode)?,
+            openrouter_url: subscription_url_from(&get, "BRAGNAN_OPENROUTER_URL", OPENROUTER_URL, mode)?,
+        };
         let oauth_google = oauth_app_from(
             &get,
             mode,
@@ -579,6 +662,7 @@ impl Config {
             db_max_connections,
             master_key_file,
             storage_dir,
+            test_embedding_catalog,
             log_format,
             log_dir,
             log_keep_days,
@@ -606,8 +690,12 @@ impl Config {
             telegram,
             whatsapp,
             sandbox,
+            manager,
+            backups_by_host,
+            platform,
             voice,
             mobile_push,
+            subscriptions,
         })
     }
 
@@ -628,10 +716,35 @@ pub struct UpdateConfig {
     pub channel: String,
 }
 
-fn updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<UpdateConfig>, ConfigError> {
+/// Where the releases of the project that built this binary are listed, and the key that signs the
+/// list: set when the published images are built, so that update checks work without a setting.
+const BUILT_IN_UPDATES: (Option<&str>, Option<&str>) = (
+    option_env!("BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL"),
+    option_env!("BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY"),
+);
+
+/// The release list to follow: the settings' one, else the one this binary was built with.
+pub fn updates(get: impl Fn(&str) -> Option<String>) -> Result<Option<UpdateConfig>, ConfigError> {
+    updates_from(&get, BUILT_IN_UPDATES)
+}
+
+fn updates_from(
+    get: &impl Fn(&str) -> Option<String>,
+    built_in: (Option<&str>, Option<&str>),
+) -> Result<Option<UpdateConfig>, ConfigError> {
     use base64::Engine as _;
-    let Some(url) = get("BRAGNAN_UPDATE_MANIFEST_URL").filter(|v| !v.trim().is_empty()) else {
-        return Ok(None);
+    let set = |v: &String| !v.trim().is_empty();
+    let chosen = get("BRAGNAN_UPDATE_MANIFEST_URL").filter(set);
+    let (url, key) = match chosen {
+        Some(u) if u.trim() == "off" => return Ok(None),
+        // Another list is never checked with the built-in key: whoever publishes it has their own.
+        Some(u) => (u, get("BRAGNAN_UPDATE_PUBLIC_KEY").filter(set)),
+        None => match built_in {
+            (Some(u), Some(k)) if !u.trim().is_empty() && !k.trim().is_empty() => {
+                (u.to_owned(), Some(k.to_owned()))
+            }
+            _ => return Ok(None),
+        },
     };
     let url = url.trim().to_owned();
     if !(url.starts_with("https://") || url.starts_with("http://")) {
@@ -640,12 +753,10 @@ fn updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<UpdateCo
             reason: "must be an http(s) URL".into(),
         });
     }
-    let key = get("BRAGNAN_UPDATE_PUBLIC_KEY")
-        .filter(|v| !v.trim().is_empty())
-        .ok_or(ConfigError::Invalid {
-            key: "BRAGNAN_UPDATE_PUBLIC_KEY",
-            reason: "required with BRAGNAN_UPDATE_MANIFEST_URL: updates are only trusted when signed".into(),
-        })?;
+    let key = key.ok_or(ConfigError::Invalid {
+        key: "BRAGNAN_UPDATE_PUBLIC_KEY",
+        reason: "required with BRAGNAN_UPDATE_MANIFEST_URL: updates are only trusted when signed".into(),
+    })?;
     let public_key: [u8; 32] = base64::engine::general_purpose::STANDARD
         .decode(key.trim())
         .ok()
@@ -831,6 +942,33 @@ fn catalog_from(
     }))
 }
 
+/// The contact push services get when none is set: the public URL when the Internet knows it.
+/// Otherwise (`localhost`, an address or a name of the local network, plain HTTP) the project's
+/// page, because some push services refuse every message with such a contact.
+fn default_push_contact(public_url: &str) -> String {
+    const PRIVATE: &[&str] = &[
+        "localhost",
+        "local",
+        "internal",
+        "lan",
+        "home",
+        "arpa",
+        "intranet",
+        "test",
+        "invalid",
+    ];
+    let public = url::Url::parse(public_url).is_ok_and(|u| {
+        u.scheme() == "https"
+            && matches!(u.host(), Some(url::Host::Domain(d))
+                if d.rsplit_once('.').is_some_and(|(_, last)| !PRIVATE.contains(&last)))
+    });
+    if public {
+        public_url.to_owned()
+    } else {
+        env!("CARGO_PKG_REPOSITORY").to_owned()
+    }
+}
+
 fn smtp_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SmtpConfig>, ConfigError> {
     let Some(host) = get("BRAGNAN_SMTP_HOST").filter(|h| !h.trim().is_empty()) else {
         return Ok(None);
@@ -919,6 +1057,61 @@ fn api_url_from(
     Ok(url)
 }
 
+/// A subscription service's address: the real one in production, movable elsewhere for tests.
+fn subscription_url_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    default: &str,
+    mode: Mode,
+) -> Result<String, ConfigError> {
+    if mode == Mode::Production && get(key).is_some_and(|v| !v.trim().is_empty()) {
+        return Err(ConfigError::Invalid {
+            key,
+            reason: "only tests may move this service; leave it unset".into(),
+        });
+    }
+    api_url_from(get, key, default, mode)
+}
+
+/// The base URL of a service beside the server (`http://name:port`).
+fn is_base_url(url: &str) -> bool {
+    url::Url::parse(url).is_ok_and(|u| {
+        matches!(u.scheme(), "http" | "https")
+            && u.host_str().is_some()
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.path() == "/"
+            && u.query().is_none()
+    })
+}
+
+fn manager_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<ManagerConfig>, ConfigError> {
+    let Some(url) = get("BRAGNAN_MANAGER_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    else {
+        return Ok(None);
+    };
+    if !is_base_url(&url) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MANAGER_URL",
+            reason: "must be the manager's base URL, such as http://manager:8097".into(),
+        });
+    }
+    let token = secret_from(get, "BRAGNAN_MANAGER_TOKEN", "BRAGNAN_MANAGER_TOKEN_FILE")?
+        .ok_or(ConfigError::Missing("BRAGNAN_MANAGER_TOKEN"))?;
+    if token.trim().len() < 32 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_MANAGER_TOKEN",
+            reason: "must be at least 32 characters".into(),
+        });
+    }
+    Ok(Some(ManagerConfig {
+        url,
+        token: Secret::new(token.trim().to_owned()),
+    }))
+}
+
 fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxConfig>, ConfigError> {
     let Some(url) = get("BRAGNAN_SANDBOX_URL")
         .map(|v| v.trim().trim_end_matches('/').to_owned())
@@ -926,15 +1119,7 @@ fn sandbox_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<SandboxC
     else {
         return Ok(None);
     };
-    let ok = url::Url::parse(&url).is_ok_and(|u| {
-        matches!(u.scheme(), "http" | "https")
-            && u.host_str().is_some()
-            && u.username().is_empty()
-            && u.password().is_none()
-            && u.path() == "/"
-            && u.query().is_none()
-    });
-    if !ok {
+    if !is_base_url(&url) {
         return Err(ConfigError::Invalid {
             key: "BRAGNAN_SANDBOX_URL",
             reason: "must be the controller's base URL, such as http://sandbox:8095".into(),
@@ -1504,6 +1689,41 @@ mod tests {
     }
 
     #[test]
+    fn subscription_services_move_only_outside_production() {
+        let cfg = |pairs: &[(&str, &str)]| {
+            let map: HashMap<String, String> = [
+                ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+            ]
+            .iter()
+            .chain(pairs)
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+            Config::from_lookup(|k| map.get(k).cloned())
+        };
+        let c = cfg(&[]).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.subscriptions.chatgpt_issuer, CHATGPT_ISSUER);
+        assert_eq!(c.subscriptions.chatgpt_api_url, CHATGPT_API_URL);
+        assert_eq!(c.subscriptions.openrouter_url, OPENROUTER_URL);
+        assert!(cfg(&[("BRAGNAN_CHATGPT_ISSUER", "https://auth.example.org")]).is_err());
+        let c = cfg(&[
+            ("BRAGNAN_MODE", "test"),
+            ("BRAGNAN_CHATGPT_ISSUER", "http://127.0.0.1:9000/"),
+            ("BRAGNAN_OPENROUTER_URL", "http://127.0.0.1:9001"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.subscriptions.chatgpt_issuer, "http://127.0.0.1:9000");
+        assert_eq!(c.subscriptions.openrouter_url, "http://127.0.0.1:9001");
+        assert!(
+            cfg(&[
+                ("BRAGNAN_MODE", "test"),
+                ("BRAGNAN_CHATGPT_API_URL", "http://api.example")
+            ])
+            .is_err()
+        );
+    }
+
+    #[test]
     fn chat_channels_are_checked() {
         let cfg = |pairs: &[(&str, &str)]| {
             let map: HashMap<String, String> = [
@@ -1586,6 +1806,43 @@ mod tests {
             .is_err(),
             "plain HTTP only on loopback outside production"
         );
+    }
+
+    #[test]
+    fn a_platform_turns_on_the_optional_services_it_runs() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+            ("BRAGNAN_VOICE_TOKEN", "0123456789abcdef0123456789abcdef"),
+        ];
+        let with = |pairs: &[(&str, &str)]| cfg(&[&base[..], pairs].concat());
+        let on = |services: &'static str| {
+            with(&[
+                ("BRAGNAN_PLATFORM", "coolify"),
+                ("BRAGNAN_PLATFORM_SERVICES", services),
+            ])
+            .unwrap_or_else(|e| panic!("{e}"))
+        };
+        let none = on("");
+        assert!(none.platform.is_some());
+        assert!(none.voice.is_none() && none.files.clamav_addr.is_none());
+        let both = on("antivirus,voice");
+        assert_eq!(both.files.clamav_addr.as_deref(), Some("clamav:3310"));
+        assert_eq!(both.voice.map(|v| v.url).as_deref(), Some("http://voice:8096"));
+        // Without a platform these variables do nothing, and an unknown platform is a mistake.
+        assert!(
+            with(&[("BRAGNAN_PLATFORM_SERVICES", "voice")])
+                .unwrap_or_else(|e| panic!("{e}"))
+                .voice
+                .is_none()
+        );
+        assert!(matches!(
+            with(&[("BRAGNAN_PLATFORM", "heroku")]),
+            Err(ConfigError::Invalid {
+                key: "BRAGNAN_PLATFORM",
+                ..
+            })
+        ));
     }
 
     #[test]
@@ -2120,7 +2377,6 @@ mod tests {
         ];
         let c = cfg(&base).expect("valid");
         assert!(c.smtp.is_none());
-        assert_eq!(c.push_contact, "https://b.example");
         let mut with = base.to_vec();
         with.push(("BRAGNAN_SMTP_HOST", "smtp.example"));
         assert!(matches!(
@@ -2141,6 +2397,35 @@ mod tests {
         assert!(cfg(&bad).is_err());
     }
 
+    /// Push services take `mailto:` and `https:` contacts (RFC 8292); Apple's refuses every message
+    /// signed with a `localhost` one, so notifications turned on at `http://localhost:3100` never
+    /// arrived.
+    #[test]
+    fn push_services_never_get_a_contact_they_refuse() {
+        let contact = |public: &str, set: Option<&str>| {
+            let mut vars = vec![("BRAGNAN_PUBLIC_URL", public), ("DATABASE_URL", "postgres://x")];
+            vars.extend(set.map(|v| ("BRAGNAN_PUSH_CONTACT", v)));
+            cfg(&vars).expect("valid").push_contact
+        };
+        assert_eq!(contact("https://b.example.org", None), "https://b.example.org");
+        for private in [
+            "http://localhost:3100",
+            "https://localhost",
+            "https://192.168.1.20",
+            "https://[fd00::1]",
+            "https://bragnan",
+            "https://bragnan.local",
+            "https://nas.home.arpa",
+        ] {
+            assert_eq!(contact(private, None), env!("CARGO_PKG_REPOSITORY"), "{private}");
+        }
+        assert!(env!("CARGO_PKG_REPOSITORY").starts_with("https://"));
+        assert_eq!(
+            contact("http://localhost:3100", Some("mailto:ops@example.org")),
+            "mailto:ops@example.org"
+        );
+    }
+
     #[test]
     fn database_url_is_redacted_in_debug() {
         let c = cfg(&[
@@ -2149,5 +2434,63 @@ mod tests {
         ])
         .expect("valid");
         assert!(!format!("{c:?}").contains("hunter2"));
+    }
+
+    #[test]
+    fn update_checks_work_without_a_setting_in_published_images() {
+        let key = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        let built_in = (Some("https://releases.example.test/list.json"), Some(key));
+        let read = |pairs: &[(&str, &str)], built_in| {
+            let map: HashMap<String, String> = pairs
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect();
+            updates_from(&|k: &str| map.get(k).cloned(), built_in)
+        };
+        // The address in compose.yml is empty unless someone sets it.
+        let url = |pairs, built_in| {
+            read(pairs, built_in)
+                .unwrap_or_else(|e| panic!("{e}"))
+                .map(|u| u.manifest_url)
+        };
+        let empty = &[
+            ("BRAGNAN_UPDATE_MANIFEST_URL", ""),
+            ("BRAGNAN_UPDATE_PUBLIC_KEY", ""),
+        ];
+        assert_eq!(url(empty, built_in).as_deref(), built_in.0);
+        assert_eq!(url(empty, (None, None)), None, "a build of one's own has none");
+        assert_eq!(
+            url(empty, (built_in.0, Some(""))),
+            None,
+            "never a list without a key"
+        );
+        assert_eq!(url(&[("BRAGNAN_UPDATE_MANIFEST_URL", "off")], built_in), None);
+        // Another list comes with its own key.
+        let other = (
+            "BRAGNAN_UPDATE_MANIFEST_URL",
+            "https://other.example.test/list.json",
+        );
+        assert!(read(&[other], built_in).is_err());
+        assert_eq!(
+            url(&[other, ("BRAGNAN_UPDATE_PUBLIC_KEY", key)], built_in).as_deref(),
+            Some(other.1)
+        );
+    }
+
+    #[test]
+    fn the_manager_needs_a_base_url_and_a_long_token() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+        ];
+        let with = |more: &[(&str, &str)]| cfg(&[&base[..], more].concat());
+        assert!(with(&[]).is_ok_and(|c| c.manager.is_none()));
+        let token = "0123456789abcdefghijklmnopqrstuvwxyz";
+        let url = ("BRAGNAN_MANAGER_URL", "http://manager:8097");
+        assert!(with(&[url, ("BRAGNAN_MANAGER_TOKEN", token)]).is_ok_and(|c| c.manager.is_some()));
+        assert!(with(&[url]).is_err());
+        assert!(with(&[url, ("BRAGNAN_MANAGER_TOKEN", "short")]).is_err());
+        let path = ("BRAGNAN_MANAGER_URL", "http://manager:8097/x");
+        assert!(with(&[path, ("BRAGNAN_MANAGER_TOKEN", token)]).is_err());
     }
 }

@@ -41,8 +41,11 @@
       "name": "api",
       "image": "@IMAGE_PREFIX@/bragnan-server:@VERSION@",
       "environment": {
+        "BRAGNAN_PLATFORM": "openship",
         "BRAGNAN_MODE": "production",
         "BRAGNAN_PUBLIC_URL": "{{publicUrl:web}}",
+        "BRAGNAN_UPDATE_MANIFEST_URL": "",
+        "BRAGNAN_UPDATE_PUBLIC_KEY": "",
         "DATABASE_URL": "postgres://bragnan_owner:{{config:BRAGNAN_DB_OWNER_PASSWORD}}@postgres:5432/bragnan",
         "BRAGNAN_MASTER_KEY_FILE": "/run/secrets/bragnan/master.key",
         "BRAGNAN_STORAGE_DIR": "/var/lib/bragnan",
@@ -67,8 +70,11 @@
       "image": "@IMAGE_PREFIX@/bragnan-server:@VERSION@",
       "commandArgv": ["bragnan-worker"],
       "environment": {
+        "BRAGNAN_PLATFORM": "openship",
         "BRAGNAN_MODE": "production",
         "BRAGNAN_PUBLIC_URL": "{{publicUrl:web}}",
+        "BRAGNAN_UPDATE_MANIFEST_URL": "",
+        "BRAGNAN_UPDATE_PUBLIC_KEY": "",
         "DATABASE_URL": "postgres://bragnan_owner:{{config:BRAGNAN_DB_OWNER_PASSWORD}}@postgres:5432/bragnan",
         "BRAGNAN_MASTER_KEY_FILE": "/run/secrets/bragnan/master.key",
         "BRAGNAN_STORAGE_DIR": "/var/lib/bragnan",

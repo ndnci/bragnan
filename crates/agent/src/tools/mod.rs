@@ -13,6 +13,7 @@
 pub mod app_catalog;
 pub mod app_drafts;
 pub mod apps;
+pub mod automation_scripts;
 pub mod automations;
 pub mod browser;
 pub mod builtin;
@@ -22,6 +23,7 @@ pub mod files;
 pub mod mail;
 pub mod mcp;
 pub mod memory;
+pub mod reminders;
 pub mod settings;
 pub mod show;
 pub mod skill_scripts;
@@ -333,6 +335,8 @@ impl Registry {
         }
         let all = client.map(|c| {
             let mut tools = code::all(c.clone().with_internet(true));
+            // Script automations run their programs in the same sandbox (ADR-0066).
+            tools.extend(automation_scripts::all(c.clone()));
             tools.extend(skill_scripts::all(c));
             tools
         });
@@ -392,6 +396,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
+            .chain(reminders::all())
             .chain(credentials::all())
             .chain(files::all())
             .chain(skills::all())
@@ -467,6 +472,7 @@ mod tests {
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()
+                + reminders::all().len()
                 + credentials::all().len()
                 + files::all().len()
                 + skills::all().len()
@@ -529,8 +535,12 @@ mod tests {
             .with_mail(bragnan_mail::Settings::default())
             .with_sandbox(Some(client.with_internet(true)));
         let tools = r.outside_content_tools();
-        assert_eq!(tools.len(), 4, "{tools:?}");
+        assert_eq!(tools.len(), 5, "{tools:?}");
         let has = |name: &str| tools.iter().any(|t| t == name);
+        assert!(
+            has(automation_scripts::TEST),
+            "a program reads web pages: {tools:?}"
+        );
         assert!(has(credentials::CALL_API) && has(code::RUN_ONLINE), "{tools:?}");
         assert!(has(mail::READ) && has(mail::SEARCH), "{tools:?}");
     }

@@ -86,6 +86,11 @@ interface UiState {
   /** The notification inbox in the header (opened from the sphere's approval badge too). */
   inboxOpen: boolean;
   setInboxOpen: (open: boolean) => void;
+  /** The subject open in the inbox (ADR-0068); none: the list of subjects. */
+  inboxSubject: string | null;
+  setInboxSubject: (id: string | null) => void;
+  /** Opens the inbox at a subject (from a link or a push). */
+  openInboxSubject: (id: string) => void;
   /** The menu of the avatar. */
   avatarOpen: boolean;
   setAvatarOpen: (open: boolean) => void;
@@ -93,6 +98,10 @@ interface UiState {
   composerDraft: string | null;
   draftRequest: (text: string) => void;
   setComposerDraft: (text: null) => void;
+  /** Ideas of automations to fill in, shown above the composer ("New automation", ADR-0066). */
+  automationTemplates: boolean;
+  openAutomationTemplates: () => void;
+  setAutomationTemplates: (open: boolean) => void;
   /** The setup assistant (first visit, or reopened from My Bragnan → Assistant). */
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -115,10 +124,14 @@ export const useUi = create<UiState>((set) => ({
   focusRequest: null,
   memoryQuery: null,
   inboxOpen: false,
+  inboxSubject: null,
   avatarOpen: false,
   composerDraft: null,
   draftRequest: (composerDraft) => set({ composerDraft, panel: null, menuOpen: false }),
   setComposerDraft: (composerDraft) => set({ composerDraft }),
+  automationTemplates: false,
+  openAutomationTemplates: () => set({ automationTemplates: true, panel: null, menuOpen: false }),
+  setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
   onboardingOpen: false,
   listenRequest: 0,
   requestListen: () => set((s) => ({ listenRequest: s.listenRequest + 1 })),
@@ -169,7 +182,10 @@ export const useUi = create<UiState>((set) => ({
   openMemorySearch: (memoryQuery) =>
     set({ panel: "memory", lastPanel: "memory", menuOpen: false, focusPerson: null, memoryQuery }),
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
-  setInboxOpen: (inboxOpen) => set({ inboxOpen }),
+  // Closing the inbox goes back to the list of subjects: the next opening starts there.
+  setInboxOpen: (inboxOpen) => set(inboxOpen ? { inboxOpen } : { inboxOpen, inboxSubject: null }),
+  setInboxSubject: (inboxSubject) => set({ inboxSubject }),
+  openInboxSubject: (inboxSubject) => set({ inboxSubject, inboxOpen: true, menuOpen: false }),
   setAvatarOpen: (avatarOpen) => set({ avatarOpen }),
   setOnboardingOpen: (onboardingOpen) => set({ onboardingOpen }),
 }));
@@ -187,6 +203,7 @@ export function openSubject(subject: { kind?: string; id?: string } | null | und
   // Submissions to an instance's own registry (ADR-0020) now live in the Apps screen.
   else if (subject.kind === "app_submission") ui.openPanel("apps");
   else if (subject.kind === "app_draft" && subject.id) ui.openDraft(subject.id);
+  else if (subject.kind === "inbox_subject" && subject.id) ui.openInboxSubject(subject.id);
   else return false;
   return true;
 }

@@ -286,6 +286,7 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
                         data: format!("{APPROVAL}{approval_id}:n"),
                     },
                 ],
+                ..Outgoing::default()
             }
         } else {
             Outgoing::text(format!(

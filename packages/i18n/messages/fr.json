@@ -237,7 +237,9 @@
       "apps": "Apps",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
-      "voices": "Modèles vocaux"
+      "voices": "Modèles vocaux",
+      "outgoing": "Courrier sortant",
+      "server": "Serveur"
     },
     "appearance": "Apparence",
     "theme": "Thème",
@@ -327,7 +329,71 @@
       "lent": "Partagés avec tout le monde ici",
       "manageLent": "Gérer dans Administration",
       "lentIntro": "Tout le monde sur cette instance peut utiliser ces modèles. L’usage est facturé aux clés saisies ici, que personne ne peut lire.",
-      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas."
+      "noneLent": "Aucun modèle partagé pour l’instant. Chacun a besoin de son propre fournisseur tant que vous n’en ajoutez pas.",
+      "subs": {
+        "title": "Utiliser un abonnement que vous avez déjà",
+        "intro": "Certains abonnements que vous payez déjà peuvent répondre pour Bragnan, sans clé d'API.",
+        "devVmOnly": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement.",
+        "chatgpt": {
+          "name": "Abonnement ChatGPT",
+          "what": "Bragnan répond avec votre abonnement ChatGPT (Plus, Pro, Business...) au lieu d'une clé d'API. Ce qu'il utilise compte dans les limites de votre abonnement.",
+          "next": "La page d'OpenAI s'ouvre dans cet onglet. Connectez-vous et autorisez Bragnan, puis vous revenez ici.",
+          "button": "Continuer avec ChatGPT",
+          "again": "Continuer en tant que {email}",
+          "another": "Utiliser un autre compte",
+          "signedIn": "Connecté en tant que {email}. Votre abonnement ChatGPT figure parmi vos fournisseurs.",
+          "thisComputer": "Cet ordinateur seulement",
+          "unavailable": {
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter.",
+            "dev_vm_only": "En développement sur votre ordinateur, les vrais modèles ne fonctionnent que dans la VM de développement."
+          }
+        },
+        "openrouter": {
+          "name": "OpenRouter",
+          "what": "Connectez votre compte OpenRouter en un clic : OpenRouter crée une clé pour Bragnan, payée avec vos crédits OpenRouter.",
+          "next": "La page d'OpenRouter s'ouvre dans cet onglet. Après votre accord, vous revenez ici avec la clé enregistrée. Vous pouvez la révoquer sur OpenRouter à tout moment.",
+          "nextPaste": "La page d'OpenRouter s'ouvre dans un nouvel onglet et affiche un code après votre accord : vous le collez ici.",
+          "button": "Connecter OpenRouter",
+          "pasteIntro": "L'adresse de ce serveur est sur votre réseau local : OpenRouter ne peut donc pas vous y renvoyer. Ouvrez OpenRouter, donnez votre accord, puis collez le code affiché.",
+          "open": "Ouvrir OpenRouter",
+          "code": "Code d'OpenRouter",
+          "codeFirst": "Collez d'abord le code affiché par OpenRouter.",
+          "finish": "Connecter",
+          "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+        },
+        "claude": {
+          "name": "Abonnement Claude (Pro, Max)",
+          "badge": "Non disponible",
+          "info": "Anthropic n'autorise pas les autres applications à utiliser les abonnements Claude.",
+          "what": "Les conditions d'Anthropic réservent les abonnements Claude Pro et Max à ses propres applications. Pour utiliser Claude ici, ajoutez Anthropic comme fournisseur avec une clé d'API de la Claude Console.",
+          "getKey": "Obtenir une clé d'API"
+        },
+        "card": {
+          "account": "Compte ChatGPT {email}",
+          "manageUsage": "Gérer l'utilisation",
+          "signInAgain": "Se reconnecter",
+          "signInAgainWhy": "OpenAI n'accepte plus cette connexion, ou l'abonnement n'a pas été autorisé. Reconnectez-vous pour continuer à utiliser votre abonnement.",
+          "disconnect": "Déconnecter",
+          "confirmDisconnect": "Cliquez à nouveau pour déconnecter",
+          "using": "Utilise l'abonnement ChatGPT : les réponses comptent dans les limites de votre abonnement."
+        },
+        "welcome": {
+          "title": "Vous utilisez votre abonnement ChatGPT",
+          "body": "Bragnan répond désormais avec votre abonnement ChatGPT. Ce qu'il utilise compte dans les limites de votre abonnement, comme lorsque vous utilisez ChatGPT. Vous pouvez voir votre utilisation, et désactiver cet accès, dans les paramètres de ChatGPT à tout moment.",
+          "gotIt": "J'ai compris"
+        },
+        "outcome": {
+          "chatgpt": {
+            "connected": "Connecté à ChatGPT. Bragnan utilise de nouveau votre abonnement.",
+            "plan_off": "Vous vous êtes connecté, mais Bragnan n'a pas été autorisé à utiliser votre abonnement. Continuez à nouveau avec ChatGPT et autorisez-le.",
+            "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi. Connectez-vous avec ce compte, ou utilisez un autre compte.",
+            "loopback_only": "OpenAI ne vous renvoie que vers l'ordinateur où Bragnan fonctionne. Ouvrez Bragnan sur cet ordinateur, à l'adresse http://localhost ou http://127.0.0.1, pour vous connecter."
+          },
+          "openrouter": {
+            "connected": "OpenRouter est connecté. Sa clé est enregistrée chiffrée."
+          }
+        }
+      }
     },
     "permissions": {
       "killTitle": "Arrêter Bragnan",
@@ -506,34 +572,130 @@
       "noSharedModel": "Partagez d’abord un modèle, dans Modèles partagés."
     },
     "embeddings": {
-      "title": "Recherche sémantique",
+      "title": "Recherche dans la mémoire",
       "adminOnly": "Seul un administrateur peut changer le fonctionnement de la recherche en mémoire.",
-      "intro": "Les embeddings permettent à la recherche de comprendre le sens, pas seulement les mots. Un modèle local garde vos textes sur ce serveur.",
-      "state": "Modèle utilisé :",
-      "unavailable": "Aucun (mots seulement)",
+      "intro": "La recherche peut trouver vos souvenirs et vos documents par leur sens, pas seulement par les mots que vous tapez. Pour cela, un modèle transforme chaque texte en nombres qui en retiennent le sens.",
+      "state": "La recherche utilise :",
+      "unavailable": "Mots seulement",
       "local": "Sur ce serveur",
       "remote": "Distant",
-      "active": "La recherche l’utilise.",
-      "switching": "Indexation en cours ; la recherche basculera dessus à la fin.",
+      "switching": "Vos textes sont indexés à nouveau avec {model}, en arrière-plan. La recherche passera à ce modèle une fois terminé.",
       "coverage": "Avancement de l’indexation",
       "covered": "{done} textes indexés sur {total}",
       "modes": {
-        "local": "Modèle local",
+        "local": "Sur ce serveur",
         "provider": "Un fournisseur",
         "off": "Mots seulement"
       },
-      "localModel": "Modèle installé",
-      "noneInstalled": "Aucun modèle local n’est installé. Un administrateur en installe un sur le serveur avec `bragnan embeddings install`.",
-      "installHelp": "Les modèles s’installent sur le serveur avec `bragnan embeddings install`.",
       "provider": "Fournisseur partagé",
       "model": "Modèle d’embedding",
       "allowRemote": "Autoriser l’envoi de textes privés à ce fournisseur",
       "allowRemoteHelp": "Nécessaire pour un fournisseur hors de votre réseau. Vos souvenirs et documents quitteraient ce serveur.",
-      "save": "Enregistrer",
       "modelInfo": "Le modèle qui permet à la recherche de comprendre le sens de vos textes.",
       "unavailableInfo": "Sans modèle, la recherche ne trouve que les mots exacts que vous saisissez.",
       "localInfo": "Vos textes sont lus ici et ne sont envoyés à personne.",
-      "remoteInfo": "Vos textes sont envoyés à ce fournisseur, qui en fait un index."
+      "remoteInfo": "Vos textes sont envoyés à ce fournisseur, qui en fait un index.",
+      "indexing": "Vos textes sont indexés avec ce modèle, en arrière-plan. La recherche les trouvera par leur sens une fois terminé.",
+      "localIntro": "Installez un modèle d’un clic : le worker le télécharge, vérifie chaque fichier et le fait tourner ici. Vos textes ne sont envoyés nulle part.",
+      "engine": {
+        "worker": "Le worker, qui télécharge et fait tourner les modèles, ne fonctionne pas en ce moment. Ce que vous installez l’attend.",
+        "build": "Cette version du serveur ne peut pas faire tourner de modèle. Les images Bragnan publiées le peuvent ; d’ici là, choisissez un fournisseur.",
+        "library": "Le moteur qui fait tourner les modèles manque sur ce serveur. Les images Bragnan publiées l’incluent ; d’ici là, choisissez un fournisseur."
+      },
+      "machine": "Ce serveur : {cores} cœurs, {memory} de mémoire, {disk} libres pour les modèles.",
+      "multilingual": "Nombreuses langues",
+      "memoryNeed": "demande {memory} de mémoire",
+      "tiers": {
+        "recommended": "Recommandé",
+        "small": "Léger",
+        "precise": "Précis"
+      },
+      "tierInfo": {
+        "recommended": "Le meilleur choix pour la plupart des serveurs : de bons résultats dans de nombreuses langues, avec une mémoire modérée.",
+        "small": "Léger et rapide, pour les petits serveurs. Il ne comprend que l’anglais.",
+        "precise": "Trouve de meilleures correspondances, mais demande plus de mémoire et de temps."
+      },
+      "byHand": "Ajouté à la main",
+      "byHandInfo": "Un opérateur a placé ce modèle sur le serveur ; il ne fait pas partie de la liste de Bragnan.",
+      "rating": {
+        "suited": "Adapté",
+        "limited": "Limité",
+        "not_recommended": "Déconseillé"
+      },
+      "ratingInfo": {
+        "suited": "Ce serveur a assez de puissance pour ce modèle.",
+        "limited": "Il fonctionne sur ce serveur, mais sans marge. Les raisons sont indiquées en dessous.",
+        "not_recommended": "Ce serveur est trop petit pour ce modèle. Les raisons sont indiquées en dessous."
+      },
+      "reasons": {
+        "memory_low": "Pas assez de mémoire pour ce modèle.",
+        "memory_tight": "La mémoire est juste : d’autres tâches peuvent le ralentir.",
+        "cpu_few": "Peu de cœurs de processeur : l’indexation sera lente.",
+        "disk_low": "Pas assez d’espace disque libre."
+      },
+      "inUse": "Utilisé",
+      "inUseInfo": "La recherche dans la mémoire utilise ce modèle.",
+      "installed": "Installé",
+      "installedInfo": "Ce modèle est sur le serveur, prêt à servir.",
+      "use": "Utiliser",
+      "install": "Installer",
+      "retry": "Réessayer",
+      "cancel": "Annuler",
+      "remove": "Supprimer",
+      "removeBlocked": {
+        "in_use": "La recherche dans la mémoire utilise ce modèle. Choisissez d’abord un autre modèle ou les mots seulement.",
+        "installing": "Attendez la fin de l’installation, ou annulez-la."
+      },
+      "downloadProgress": "Téléchargement de {name}",
+      "waiting": "En attente du worker pour commencer le téléchargement.",
+      "waitingWorker": "En attente du worker, qui ne fonctionne pas en ce moment.",
+      "receiving": "Téléchargement : {percent} % ({done} sur {total})",
+      "failed": {
+        "no_answer": "L’hébergeur du modèle n’a pas répondu. Réessayez plus tard.",
+        "source": "L’hébergeur du modèle a refusé un fichier. Réessayez plus tard.",
+        "interrupted": "Le téléchargement a été coupé. Réessayez : ce qui est déjà arrivé est conservé.",
+        "checksum": "Un fichier n’était pas celui attendu, il a donc été supprimé. Réessayez plus tard.",
+        "disk_full": "Il n’y a pas assez d’espace disque libre sur ce serveur.",
+        "disk": "Les fichiers n’ont pas pu être écrits sur le disque de ce serveur.",
+        "busy": "Une autre installation de ce modèle était en cours. Réessayez.",
+        "stopped": "Le worker s’est arrêté pendant le téléchargement. Réessayez.",
+        "unknown": "Ce modèle n’est plus dans la liste.",
+        "other": "L’installation a échoué. Réessayez."
+      },
+      "installTitle": "Installer {name} ?",
+      "installWhat": "Le worker télécharge le modèle depuis {host} et vérifie chaque fichier avec sa somme de contrôle publiée. Rien n’est téléchargé avant votre confirmation.",
+      "facts": {
+        "size": "Téléchargement",
+        "memory": "Mémoire pendant l’usage",
+        "languages": "Langues",
+        "license": "Licence",
+        "source": "Source"
+      },
+      "installThenUsed": "La recherche dans la mémoire l’utilise dès qu’il est installé, et indexe vos textes en arrière-plan.",
+      "installThenChoose": "Une fois installé, choisissez Utiliser pour que la recherche dans la mémoire passe à ce modèle.",
+      "notRecommendedWarning": "Ce serveur est trop petit pour ce modèle : il peut être très lent ou échouer.",
+      "installConfirm": "Télécharger {size}",
+      "useTitle": "Utiliser {name} ?",
+      "useWhat": "Vos textes sont indexés à nouveau avec ce modèle, en arrière-plan. D’ici là, la recherche continue de fonctionner comme maintenant.",
+      "useConfirm": "Utiliser ce modèle",
+      "removeTitle": "Supprimer {name} ?",
+      "removeWhat": "Ses fichiers sont supprimés de ce serveur. Vous pourrez l’installer à nouveau plus tard.",
+      "removeWhatByHand": "Ses fichiers sont supprimés de ce serveur. Il ne fait pas partie de la liste de Bragnan : il ne pourra pas être réinstallé d’ici.",
+      "providerIntro": "Un fournisseur partagé sur ce serveur transforme vos textes en nombres. Un fournisseur hors de votre réseau reçoit vos textes.",
+      "noShared": "Aucun fournisseur n’est encore partagé. Partagez-en un dans Administration, sous Modèles partagés.",
+      "useProvider": "Utiliser ce fournisseur",
+      "wordsIntro": "La recherche ne trouve que les mots que vous tapez. Aucun modèle n’est nécessaire et rien n’est indexé.",
+      "wordsChosen": "La recherche utilise déjà les mots seulement.",
+      "useWords": "Utiliser les mots seulement",
+      "problems": {
+        "not_installed": "Le modèle choisi n’est pas sur ce serveur. Installez-le à nouveau, ou choisissez-en un autre.",
+        "engine": "Ce serveur ne peut pas faire tourner de modèle.",
+        "worker": "Le worker, qui fait tourner le modèle, ne fonctionne pas en ce moment.",
+        "incomplete": "Choisissez un fournisseur et son modèle d’embedding.",
+        "provider": "Le fournisseur choisi ne peut pas être utilisé : il n’est plus partagé, ou ses réglages sont faux.",
+        "remote_refused": "Le fournisseur est hors de votre réseau, et lui envoyer des textes privés n’est pas autorisé.",
+        "failed": "Le modèle n’a pas pu être chargé sur ce serveur."
+      }
     },
     "sectionsOf": {
       "account": "Rubriques de Mon Bragnan",
@@ -741,7 +903,7 @@
       "needs_reconnect": "Ce compte doit être reconnecté.",
       "needs_sign_in": "Reconnectez d’abord ce compte.",
       "oauth": "Celui-ci se connecte chez son fournisseur, sans mot de passe.",
-      "sign_in_required": "Ce serveur vous demande de vous connecter.",
+      "sign_in_required": "Ce fournisseur s'ajoute en se connectant, pas avec une clé.",
       "empty": "Il n’y a rien dedans.",
       "needs_speak_replies": "Activez d’abord la lecture des réponses à voix haute.",
       "no_local": "Ce serveur n’a pas de service vocal.",
@@ -762,7 +924,43 @@
       "catalog_bad_signature": "La signature du catalogue d'apps n'est pas valide : rien n'a été installé.",
       "catalog_mismatch": "Le paquet reçu diffère de ce qu'annonçait le catalogue : rien n'a été installé.",
       "catalog_refused": "Le catalogue d'apps l'a refusée.",
-      "catalog_off": "Aucun catalogue d'apps n'est configuré sur cette instance."
+      "catalog_off": "Aucun catalogue d'apps n'est configuré sur cette instance.",
+      "too_frequent": "Cela tourne trop souvent : laissez au moins 5 minutes entre deux exécutions.",
+      "missing": "Ce n’est pas encore configuré sur ce serveur.",
+      "not_a_script": "Cette automatisation n’exécute pas de programme.",
+      "tool": "Cette permission ne peut pas être donnée à un programme.",
+      "label": "Décrivez cette permission en quelques mots.",
+      "needs_wakes": "Cette permission ne sert que lorsque le programme réveille Bragnan : laissez-le réveiller Bragnan au moins une fois par jour.",
+      "personal_only": "Un abonnement ChatGPT est personnel : il ne peut pas être partagé.",
+      "loopback_only": "Ouvrez Bragnan sur l'ordinateur où il fonctionne, à l'adresse http://localhost, pour vous connecter avec ChatGPT.",
+      "account_mismatch": "OpenAI a répondu pour un autre compte ChatGPT que celui choisi.",
+      "platform_unauthorized": "La plateforme refuse ce jeton. Il est peut-être expiré ou supprimé.",
+      "platform_forbidden": "Il manque une permission à ce jeton. La documentation donne la liste de celles qu’il faut.",
+      "platform_api_disabled": "L’API de la plateforme est désactivée. Activez-la dans Coolify : Settings, Advanced.",
+      "platform_unreachable": "La plateforme n’a pas répondu à cette adresse.",
+      "platform_https_required": "Une adresse publique doit commencer par https://, sinon votre jeton circulerait sans protection.",
+      "platform_redirected": "Cette adresse renvoie vers une autre. Copiez celle que votre navigateur affiche quand le tableau de bord est ouvert.",
+      "platform_not_found": "La plateforme ne connaît pas ce déploiement, ou ce jeton ne peut pas le voir.",
+      "platform_refused": "La plateforme ne peut pas faire ce changement sur ce déploiement. Regardez-le dans son tableau de bord.",
+      "platform_unexpected": "La réponse n’est pas celle de cette plateforme. Vérifiez l’adresse.",
+      "platform_deployment_failed": "Le déploiement a échoué sur la plateforme. Son journal, là-bas, dit pourquoi.",
+      "platform_not_applied": "La plateforme a terminé, mais Bragnan n’a pas changé. Vérifiez les variables du déploiement là-bas.",
+      "platform_timed_out": "Rien n’a changé en une heure. Regardez le déploiement sur la plateforme.",
+      "platform_not_connected": "Connectez d’abord Bragnan à la plateforme.",
+      "platform_change_running": "Un autre changement est en cours. Attendez qu’il soit terminé.",
+      "platform_old_template": "Bragnan a été déployé avec un ancien modèle, que la plateforme ne peut pas mettre à jour seule.",
+      "platform_custom_profiles": "Ce déploiement a des services que vous avez ajoutés. Changez COMPOSE_PROFILES sur la plateforme.",
+      "platform_no_services": "Cette plateforme ne peut pas activer ces services.",
+      "not_on_platform": "Ici, Bragnan ne tourne pas sur Coolify, Dokploy ou OpenShip.",
+      "unknown_release": "Cette version ne fait pas partie des mises à jour disponibles.",
+      "no_channel": "Les notifications ne peuvent pas encore vous parvenir : activez d'abord ce navigateur ou un autre canal.",
+      "model_in_use": "La recherche dans la mémoire utilise ce modèle. Choisissez-en d’abord un autre.",
+      "model_installing": "Ce modèle est en cours d’installation. Attendez la fin, ou annulez-la d’abord.",
+      "not_installed": "Ce modèle n’est pas installé sur ce serveur.",
+      "not_offered": "Cette version ne figure pas dans la liste signée des versions.",
+      "no_manager": "Il faut le manager, que ce serveur n’a pas.",
+      "not_clamav": "Aucun ClamAV n’a répondu à cette adresse.",
+      "rejected": "Le serveur de messagerie a refusé ce message."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée."
   },
@@ -1334,7 +1532,7 @@
   "inbox": {
     "label": "Notifications",
     "labelCount": "{count, plural, one {Notifications : # nouvelle} other {Notifications : # nouvelles}}",
-    "title": "Notifications",
+    "title": "Boîte de réception",
     "markAll": "Tout marquer comme lu",
     "approvalsTitle": "En attente de votre réponse",
     "empty": "Rien de nouveau.",
@@ -1355,17 +1553,80 @@
       "automation": {
         "notice": "Automatisation",
         "failed": "Échec d'une automatisation",
-        "budget": "Budget d'automatisation atteint"
+        "budget": "Budget d'automatisation atteint",
+        "approval": "Programme à approuver",
+        "wake_limit": "Automatisation : limite de réveils atteinte",
+        "result": "Résultat d'automatisation"
       },
       "file": {
         "quarantined": "Fichier en quarantaine"
+      },
+      "approval": {
+        "requested": "Accord nécessaire"
+      },
+      "reminder": {
+        "due": "Rappel"
       }
     },
-    "allRead": "Vous avez tout lu."
+    "allRead": "Vous avez tout lu.",
+    "subjects": {
+      "title": "Sujets",
+      "empty": "Rien pour l'instant. Les messages de Bragnan, de ses automatisations et de vos rappels arrivent ici, chacun dans son sujet.",
+      "open": "Ouvrir {name}",
+      "unreadCount": "{count, plural, one {# non lu} other {# non lus}}",
+      "back": "Tous les sujets",
+      "markRead": "Marquer comme lu",
+      "messages": "Messages de {name}",
+      "openAutomation": "Ouvrir l'automatisation",
+      "alert": "Alerte",
+      "alertInfo": "Un programme écrit par Bragnan surveille quelque chose pour vous et écrit ici quand cela change.",
+      "themes": {
+        "approvals": "En attente de vous",
+        "reminders": "Rappels",
+        "tasks": "Tâches",
+        "people": "Personnes",
+        "files": "Fichiers",
+        "apps": "Applications",
+        "system": "Administration",
+        "general": "Autres"
+      },
+      "delivery": {
+        "label": "Comment ces messages vous parviennent",
+        "immediate": "Tout de suite",
+        "digest": "Résumé du jour",
+        "silent": "Silencieux",
+        "immediateInfo": "Chaque message arrive dès qu'il est là, aussi sur votre téléphone et vos messageries. Les heures calmes restent respectées.",
+        "digestInfo": "Un seul message par jour à {hour} avec toutes les nouveautés, au lieu d'un par événement.",
+        "silentInfo": "Gardés ici seulement : aucune notification sur votre téléphone, vos messageries ou par e-mail.",
+        "hour": "Heure du résumé"
+      }
+    },
+    "reminders": {
+      "new": "Nouveau rappel",
+      "title": "Nouveau rappel",
+      "text": "Me rappeler de",
+      "textPlaceholder": "Appeler la banque",
+      "at": "Quand",
+      "repeat": "Répéter",
+      "repeats": {
+        "never": "Une seule fois",
+        "daily": "Tous les jours",
+        "weekdays": "Du lundi au vendredi",
+        "weekly": "Toutes les semaines",
+        "monthly": "Tous les mois"
+      },
+      "create": "Créer le rappel",
+      "set": "Rappel créé.",
+      "tip": "Vous pouvez aussi le dire à Bragnan : « Rappelle-moi jeudi à 9 h d'appeler la banque. »",
+      "coming": "Rappels à venir",
+      "none": "Aucun rappel à venir.",
+      "delete": "Annuler ce rappel",
+      "deleteNamed": "Annuler le rappel {text}",
+      "deleteConfirm": "Annuler le rappel « {text} » ?"
+    }
   },
   "notificationSettings": {
     "test": "Envoyer un test",
-    "testSent": "Notification de test envoyée.",
     "browser": {
       "title": "Ce navigateur",
       "intro": "Recevez les notifications sur cet appareil, même quand Bragnan est fermé.",
@@ -1388,17 +1649,19 @@
     },
     "channels": {
       "title": "Où vont les notifications",
-      "intro": "La boîte de réception garde toujours chaque notification. Choisissez ce qui arrive aussi sur vos appareils et par e-mail.",
+      "intro": "Ces réglages ne concernent que vous. La boîte de réception garde chaque notification : choisissez ce qui arrive aussi sur vos appareils et à votre adresse, {address}.",
       "push": "Notifications push",
       "email": "E-mail",
-      "emailUnavailable": "L'e-mail n'est pas configuré sur ce serveur.",
+      "emailUnavailable": "Ce serveur ne peut pas encore envoyer d'e-mails. Demandez à un administrateur de configurer son courrier sortant.",
       "kind": "Notification",
       "pushShort": "Push",
       "emailShort": "E-mail",
       "chat": "Messageries",
       "chatHint": "Vos conversations Telegram et WhatsApp liées.",
       "chatShort": "Messagerie",
-      "channelOff": "{channel} est désactivé : activez-le d’abord ci-dessus."
+      "channelOff": "{channel} est désactivé : activez-le d’abord ci-dessus.",
+      "emailUnavailableAdmin": "Ce serveur n'a pas encore de compte pour envoyer des e-mails.",
+      "emailSetUp": "Configurer le courrier sortant"
     },
     "quiet": {
       "title": "Heures calmes",
@@ -1414,13 +1677,42 @@
       "enable": "Envoyer un résumé quotidien",
       "hour": "Heure",
       "needsEmail": "Le résumé part par e-mail : activez d’abord l’e-mail, dans la carte des canaux ci-dessus."
+    },
+    "try": {
+      "title": "Arrivent-elles ?",
+      "intro": "Un test passe tout de suite par tout ce qui est activé.",
+      "nothing": "Pas encore possible : les notifications sont désactivées partout. Activez-les d'abord dans ce navigateur, ou activez un autre canal ci-dessous et enregistrez.",
+      "results": "Résultat du test",
+      "thisBrowser": "{name} (ce navigateur)",
+      "waiting": "Envoi en cours…",
+      "late": "Pas envoyée : la partie de Bragnan qui travaille en arrière-plan n'a pas répondu. Un administrateur peut regarder Santé.",
+      "arrived": "Arrivée.",
+      "delivered": {
+        "push": "Remise au service push.",
+        "email": "Envoyée à {address}.",
+        "chat": "Envoyée."
+      },
+      "unseen": "Rien à l'écran ? Votre ordinateur ou votre téléphone la masque : regardez ses réglages de notifications et « Ne pas déranger ».",
+      "unseenEmail": "E-mail absent ? Regardez dans vos indésirables.",
+      "reasons": {
+        "expired": "Cet appareil n'accepte plus les notifications : il a été retiré. Réactivez-les dessus.",
+        "unauthorized": "Le service push a refusé ce serveur (réponse {status}). Désactivez puis réactivez les notifications sur cet appareil.",
+        "rejected": "Le service push a refusé le message (réponse {status}).",
+        "serverError": "Le service push a un problème (réponse {status}). Réessayez plus tard.",
+        "unreachable": "Ce serveur n'a pas pu joindre le service push. Vérifiez sa connexion à Internet et son pare-feu.",
+        "rateLimited": "Trop de notifications depuis une heure. Réessayez plus tard.",
+        "mailAccount": "Le courrier sortant du serveur ne fonctionne pas. Un administrateur peut le tester dans Administration, Courrier sortant.",
+        "mailRefused": "Le serveur de messagerie a refusé le message pour {address}.",
+        "window": "WhatsApp ne laisse Bragnan écrire que dans les 24 heures suivant votre dernier message. Écrivez-lui d'abord.",
+        "other": "Elle n'a pas pu être remise."
+      }
     }
   },
   "automations": {
     "title": "Vos automatisations",
-    "intro": "Des routines qui tournent selon un horaire, une seule fois, quand quelque chose se passe, ou sur un webhook signé.",
+    "intro": "Bragnan les met en place quand vous demandez quelque chose qui se répète ou à surveiller. Suivez-les ici : mettez-les en pause, lancez-les maintenant, changez quand elles tournent, lisez leur programme et ce qu'a fait chaque exécution.",
     "new": "Nouvelle automatisation",
-    "empty": "Aucune automatisation pour l'instant. Créez-en une, ou demandez à Bragnan de la mettre en place.",
+    "empty": "Aucune automatisation pour l'instant. Appuyez sur Nouvelle automatisation et dites ce que Bragnan doit surveiller ou répéter.",
     "byAgent": "Créée par Bragnan",
     "paused": "En pause",
     "nextRun": "Prochaine : {when}",
@@ -1449,7 +1741,8 @@
     "actions": {
       "agent_run": "Demander à Bragnan",
       "create_task": "Créer une tâche",
-      "notify": "Me notifier"
+      "notify": "Me notifier",
+      "script": "Lance un programme"
     },
     "modes": {
       "simple": "Simple",
@@ -1483,7 +1776,8 @@
       "custom": "Horaire {rule}",
       "once": "Une fois",
       "webhook": "Sur un webhook signé",
-      "manual": "À la main"
+      "manual": "À la main",
+      "minutes": "{count, plural, one {Chaque minute} other {Toutes les # minutes}}"
     },
     "concurrency": {
       "skip": "Ignorer si encore en cours",
@@ -1608,7 +1902,20 @@
         "rate_limited": "trop d'exécutions cette heure-ci",
         "paused": "automatisation en pause",
         "user_disabled": "compte désactivé",
-        "failed": "l'exécution de Bragnan a échoué"
+        "failed": "l'exécution de Bragnan a échoué",
+        "not_approved": "programme non approuvé",
+        "script_error": "le programme s'est arrêté sur une erreur",
+        "script_timeout": "le programme a pris trop de temps",
+        "script_killed": "le programme a utilisé trop de mémoire",
+        "result_invalid": "son résultat n'a pas pu être lu",
+        "state_too_large": "il a gardé trop de données (16 Ko au plus)",
+        "wake_limit": "limite quotidienne de réveils atteinte",
+        "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
+        "internet_off": "le bac à sable n'a pas accès à internet",
+        "no_sandbox": "pas de bac à sable de code sur cette instance",
+        "sandbox_unavailable": "le bac à sable n'a pas pu être joint",
+        "script_invalid": "le bac à sable a refusé le programme",
+        "forbidden": "non autorisé sur cette instance"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -1617,11 +1924,96 @@
         "failed": "Elle s’est arrêtée sur une erreur. Vous pouvez la relancer.",
         "skipped": "Cette exécution n’a pas démarré. La raison est indiquée à côté.",
         "cancelled": "Quelqu’un a arrêté cette exécution avant la fin."
+      },
+      "log": "Sortie",
+      "logTitle": "Sortie de l'exécution du {when}",
+      "endings": {
+        "nothing": "rien de nouveau",
+        "notify": "vous a prévenu",
+        "wake": "a réveillé Bragnan"
       }
     },
     "byAgentInfo": "Votre assistant a créé cette automatisation. Vous pouvez la modifier ou la supprimer comme les vôtres.",
     "pausedInfo": "Elle ne s’exécute plus tant que vous ne la réactivez pas.",
-    "runPaused": "Activez d’abord cette automatisation."
+    "runPaused": "Activez d’abord cette automatisation.",
+    "byHand": "Demande programmée",
+    "byHandInfo": "Écrivez vous-même une demande que Bragnan reçoit selon un horaire. Pour surveiller quelque chose, Nouvelle automatisation laisse plutôt Bragnan écrire un programme.",
+    "approval": "À approuver",
+    "approvalInfo": "Bragnan a écrit un programme pour cette automatisation. Rien ne tourne avant que vous l'ayez lu et approuvé.",
+    "on": "Active",
+    "schedule": {
+      "change": "Modifier",
+      "title": "Quand « {name} » tourne",
+      "minutes": "Toutes les quelques minutes",
+      "calendar": "Selon un calendrier",
+      "everyMinutes": "Toutes les (minutes)",
+      "minimum": "Au moins 5 minutes entre deux exécutions.",
+      "save": "Enregistrer"
+    },
+    "script": {
+      "factsLabel": "Ce qu'il peut faire",
+      "sites": "Joint :",
+      "noSites": "aucun site (pas d'accès à internet)",
+      "wakes": "Réveille Bragnan :",
+      "wakesPerDay": "{count, plural, one {au plus une fois par jour} other {au plus # fois par jour}}",
+      "noWakes": "jamais",
+      "wakePrompt": "Lui demande alors :",
+      "withoutAsking": "Sans vous demander :",
+      "permission": "{label}, {count, plural, one {une fois par jour} other {jusqu'à # fois par jour}}",
+      "showProgram": "Lire le programme ({language})",
+      "untested": "Pas testé",
+      "untestedInfo": "Bragnan n'a pas encore lancé cette version. Vous pouvez quand même la lire et l'approuver.",
+      "tested": "Test réussi",
+      "testedInfo": "Bragnan a lancé cette version une fois dans le bac à sable et elle s'est terminée sans erreur. Sa sortie est ci-dessous.",
+      "testFailed": "Test échoué",
+      "testFailedInfo": "Le dernier test de cette version par Bragnan s'est terminé sur une erreur. Sa sortie est ci-dessous : demandez à Bragnan de la corriger.",
+      "approvedLine": "« {name} » : la version {version} est approuvée et tourne.",
+      "declinedLine": "« {name} » : aucune version n'attend votre accord.",
+      "open": "Ouvrir",
+      "approved": "Approuvé. Il tourne dès sa prochaine échéance.",
+      "declined": "Refusé. Cette version ne tournera jamais.",
+      "reviewTitle": "Approuver le programme de « {name} » ?",
+      "newVersionTitle": "« {name} » : approuver la version {version} ?",
+      "waiting": "Vous attend",
+      "waitingInfo": "Rien de nouveau ne tourne avant votre accord. D'ici là, la version déjà approuvée, s'il y en a une, continue de tourner.",
+      "approveHint": "Approuver laisse ce programme tourner selon son horaire, joindre seulement ces sites et réveiller Bragnan comme indiqué ci-dessus. Chaque changement vous est redemandé.",
+      "approve": "Approuver",
+      "decline": "Refuser",
+      "runNotApproved": "Approuvez d'abord son programme.",
+      "version": "Programme, version {version}",
+      "runs": "Tourne",
+      "runsInfo": "C'est la version qui tourne. Une nouvelle version ne la remplace qu'une fois approuvée par vous.",
+      "nothingApproved": "Aucun programme n'est approuvé : cette automatisation ne tourne pas."
+    },
+    "templates": {
+      "title": "Nouvelle automatisation",
+      "hint": "Choisissez une idée, puis remplacez chaque {blank} par vos mots. Bragnan écrit l'automatisation et vous demande de l'approuver.",
+      "close": "Fermer les idées",
+      "items": {
+        "stock": {
+          "label": "De retour en stock",
+          "text": "Prévenez-moi dès que {blank} peut être acheté."
+        },
+        "price": {
+          "label": "Baisse de prix",
+          "text": "Achetez {blank} quand son prix descend à {blank}."
+        },
+        "jobs": {
+          "label": "Offres d'emploi",
+          "text": "Chaque matin, cherchez de nouvelles offres d'emploi de {blank} à {blank} et postulez pour moi, au plus {blank} par jour."
+        },
+        "email": {
+          "label": "E-mail hebdomadaire",
+          "text": "Chaque mercredi, envoyez à {blank} un e-mail sur {blank}."
+        },
+        "watch": {
+          "label": "Surveiller une page",
+          "text": "Surveillez {blank} et prévenez-moi quand {blank} change."
+        }
+      }
+    },
+    "alert": "Alerte",
+    "alertInfo": "Elle surveille quelque chose pour vous et écrit dans son propre sujet de la boîte de réception quand cela change."
   },
   "files": {
     "title": "Fichiers",
@@ -2687,8 +3079,10 @@
       "vault_keys": {
         "title": "Clés du coffre",
         "ok": "Tous les secrets utilisent la version {key_version} de la clé maîtresse.",
-        "warning": "{outdated, plural, one {# secret utilise} other {# secrets utilisent}} encore une ancienne clé maîtresse. Lancez « bragnan vault rotate » pour les rechiffrer.",
-        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK."
+        "warning": "{outdated, plural, one {# secret utilise} other {# secrets utilisent}} encore une ancienne clé maîtresse. Chiffrez-les à nouveau avec la clé actuelle ; cela se fait en arrière-plan.",
+        "unknown": "Bragnan n'a pas pu le vérifier. Ce n'est pas compté comme OK.",
+        "rotating": "{outdated, plural, one {# secret est} other {# secrets sont}} en cours de chiffrement avec la version {key_version} de la clé maîtresse, en arrière-plan.",
+        "action": "Chiffrer à nouveau"
       },
       "admins_sign_in": {
         "title": "Connexion des administrateurs",
@@ -2712,18 +3106,26 @@
       },
       "backups": {
         "title": "Sauvegardes",
-        "unknown": "Les sauvegardes se font hors de Bragnan, qui ne peut donc pas les voir. Assurez-vous que « make backup » ou les sauvegardes de votre hébergeur tournent régulièrement, et testez une restauration."
+        "unknown": "Les sauvegardes se font hors de Bragnan, qui ne peut donc pas les voir. Assurez-vous que « make backup » ou les sauvegardes de votre hébergeur tournent régulièrement, et testez une restauration.",
+        "ok": "{days, plural, =0 {La dernière sauvegarde date d’aujourd’hui.} one {La dernière sauvegarde date d’hier.} other {La dernière sauvegarde date d’il y a # jours.}}",
+        "old": "La dernière sauvegarde date de {days} jours. Faites-en une maintenant, et programmez-les chaque nuit.",
+        "never": "Aucune sauvegarde n’a encore été faite. Un disque perdu ferait tout perdre.",
+        "failed": "La dernière sauvegarde a échoué. Consultez ses messages dans Administration, Serveur.",
+        "byHost": "Votre hébergeur sauvegarde ce serveur. Testez une restauration de temps en temps.",
+        "action": "Ouvrir les sauvegardes"
       },
       "email": {
         "title": "E-mail",
         "ok": "L'envoi d'e-mails est configuré.",
-        "off": "L'envoi d'e-mails n'est pas configuré. Bragnan fonctionne sans ; renseignez les réglages BRAGNAN_SMTP_* pour envoyer des e-mails."
+        "off": "Ce serveur n'a pas encore de courrier sortant : il ne peut pas envoyer de notifications par e-mail. Bragnan fonctionne sans.",
+        "action": "Configurer le courrier sortant"
       },
       "malware_scan": {
         "title": "Analyse antivirus",
         "ok": "L'antivirus répond.",
         "warning": "L'antivirus ne répond pas à son adresse. Les nouveaux fichiers sont marqués comme non analysés en attendant.",
-        "off": "Aucun antivirus n'est configuré ; les nouveaux fichiers sont marqués comme non analysés. Renseignez BRAGNAN_CLAMAV_ADDR pour utiliser ClamAV."
+        "off": "Aucun antivirus n’est configuré ; les nouveaux fichiers sont marqués comme non analysés.",
+        "action": "Configurer l’antivirus"
       },
       "code_sandbox": {
         "title": "Bac à sable de code",
@@ -2731,8 +3133,9 @@
         "container": "Le code s'exécute dans des conteneurs standard sans gVisor, car BRAGNAN_SANDBOX_RUNTIME=runc le demande. Ils partagent le noyau de l'hôte : installez gVisor (install.sh install --sandbox) et retirez cette ligne.",
         "engine": "Le contrôleur du bac à sable répond, mais pas son moteur de conteneurs. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
         "unreachable": "Le contrôleur du bac à sable ne répond pas à son adresse. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
-        "off": "Aucun bac à sable de code n'est configuré ; l'assistant ne peut pas exécuter de code. Définissez BRAGNAN_SANDBOX_URL pour l'activer.",
-        "browser": "Les outils de navigation sont activés, mais le contrôleur du bac à sable n'a pas de navigateur : définissez BRAGNAN_SANDBOX_BROWSER_IMAGE sur le service sandbox."
+        "off": "Aucun bac à sable de code n’est configuré ; l’assistant ne peut pas exécuter de code.",
+        "browser": "Les outils de navigation sont activés, mais le contrôleur du bac à sable n'a pas de navigateur : définissez BRAGNAN_SANDBOX_BROWSER_IMAGE sur le service sandbox.",
+        "action": "Installer le bac à sable"
       },
       "single_sign_on": {
         "title": "Authentification unique",
@@ -2750,10 +3153,11 @@
       "voice": {
         "title": "Service vocal",
         "ok": "La transcription et les voix fonctionnent sur ce serveur ({stt} et {tts} installés) ; l’audio n’en sort pas.",
-        "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles. Définissez BRAGNAN_VOICE_URL pour en ajouter un.",
+        "off": "Aucun service vocal sur ce serveur ; chacun utilise la voix de son navigateur ou un fournisseur de modèles.",
         "unreachable": "Le service vocal ne répond pas à son adresse. La voix passe par le navigateur ou un fournisseur en attendant.",
         "missing": "Le service vocal répond, mais il manque un modèle de transcription ou une voix. Installez-les dans Administration <arrow></arrow> Modèles vocaux.",
-        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit."
+        "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}) : la voix risque d’être très lente. Choisissez un modèle plus petit.",
+        "actionOff": "Installer le service vocal"
       }
     }
   },
@@ -2820,8 +3224,8 @@
     "title": "Mises à jour",
     "current": "Cette instance utilise Bragnan {version}.",
     "checkNow": "Vérifier maintenant",
-    "off": "La vérification des mises à jour est désactivée.",
-    "offHow": "Pour être prévenu des nouvelles versions, renseignez BRAGNAN_UPDATE_MANIFEST_URL et BRAGNAN_UPDATE_PUBLIC_KEY (la clé de signature des versions). Bragnan lit alors la liste signée des versions toutes les six heures. Il n'installe jamais rien de lui-même.",
+    "off": "La vérification des mises à jour n’est pas configurée sur ce serveur.",
+    "offHow": "Les images publiées consultent d’elles-mêmes la liste signée des versions du projet. Celle-ci a été construite sans, ou BRAGNAN_UPDATE_MANIFEST_URL vaut off. Pour suivre une liste, renseignez BRAGNAN_UPDATE_MANIFEST_URL et BRAGNAN_UPDATE_PUBLIC_KEY.",
     "available": "Bragnan {version} est disponible.",
     "upToDate": "Vous êtes à jour.",
     "never": "Pas encore vérifié.",
@@ -2837,13 +3241,66 @@
     "noNotes": "Pas de notes pour cette version.",
     "breaking": "Cette version contient des changements à examiner avant de mettre à jour. Lisez d'abord les notes complètes.",
     "howTitle": "Comment mettre à jour",
-    "howIntro": "Bragnan ne se met jamais à jour tout seul. Avec le déploiement Docker Compose :",
-    "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n'a pas fait ses preuves :",
+    "howIntro": "Cette installation n’a ni manager ni connexion à une plateforme : la mise à jour se fait sur le serveur.",
+    "stepBackup": "Faites une sauvegarde, et gardez-la tant que la nouvelle version n’a pas fait ses preuves.",
     "stepVersion": "Dans votre .env, indiquez la nouvelle version ({version}) :",
     "stepPull": "Téléchargez les images et redémarrez :",
     "stepCheck": "Ouvrez Santé et vérifiez que tout est OK.",
     "rollbackSafe": "Revenir en arrière est sans risque : remettez BRAGNAN_VERSION={version} et redémarrez.",
-    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}."
+    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}.",
+    "checkNowOff": "Activez d’abord la vérification.",
+    "checksLabel": "Rechercher les nouvelles versions",
+    "checksHelp": "Toutes les six heures, Bragnan lit la liste signée des versions. Rien n’est installé sans vous.",
+    "availableMany": "Bragnan {version} est disponible, {count} versions après la vôtre. Ce que chacune change est ci-dessous.",
+    "noBundle": "Cette version ne liste pas ses fichiers de déploiement : mettez-la à jour à la main.",
+    "managerSilent": "Le manager ne répond pas. Vérifiez que son conteneur tourne.",
+    "managerBusy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
+    "updateTitle": "Mettre à jour vers {version}",
+    "managerIntro": "Le manager sauvegarde, met à jour, vérifie que la nouvelle version répond, et revient en arrière sinon.",
+    "updateNow": "Mettre à jour",
+    "managerSteps": "Bragnan {version} est vérifié avec la liste signée des versions, puis une sauvegarde est faite, la nouvelle version est téléchargée et démarrée.",
+    "stepInstaller": "Installé avec install.sh : lancez, dans son dossier,",
+    "otherwise": "Sinon, avec Docker Compose :",
+    "platform": {
+      "names": {
+        "coolify": "Coolify",
+        "dokploy": "Dokploy",
+        "openship": "OpenShip"
+      },
+      "title": "Bragnan sur {platform}",
+      "connected": "Connecté à {name} sur {address}.",
+      "notConnected": "Bragnan tourne sur {platform}. Connectez-le pour mettre à jour d’ici.",
+      "test": "Tester",
+      "testOk": "La plateforme répond et accepte le jeton.",
+      "testFailed": "Le test n’a pas marché : la raison est sur la page.",
+      "disconnect": "Déconnecter",
+      "change": "Modifier",
+      "connect": "Connecter",
+      "connectTitle": "Connecter à {platform}",
+      "how": {
+        "coolify": "Dans Coolify, activez l’accès API (Settings, Advanced), puis créez un jeton avec read, write et deploy, limité au service Bragnan si votre version le permet (Keys & Tokens). Évitez root et read:sensitive.",
+        "dokploy": "Dans Dokploy (0.29 ou plus récent), invitez un membre qui n’a accès qu’au projet et au service de Bragnan et à API/CLI, puis créez une clé d’API dans le profil de ce membre.",
+        "openship": "Dans OpenShip, créez un jeton d’accès limité au projet Bragnan, avec read et write (Settings, Access tokens)."
+      },
+      "address": "Adresse du tableau de bord",
+      "addressHelp": "N’importe quelle page : seule l’adresse du site est gardée.",
+      "token": "Jeton",
+      "tokenHelp": "Gardé chiffré. Il peut déployer sur la plateforme : seuls les administrateurs peuvent le définir.",
+      "tokenKept": "Laissez vide pour garder le jeton enregistré (…{hint}).",
+      "resource": "Identifiant de ce déploiement sur la plateforme",
+      "resourceHelp": "Seulement si Bragnan ne le trouve pas seul : il est dans l’adresse de la page du déploiement.",
+      "password": "Votre mot de passe",
+      "passwordHelp": "Le jeton agit sur la plateforme : votre mot de passe est donc redemandé.",
+      "testAndSave": "Tester et connecter",
+      "saved": "Bragnan est connecté à la plateforme.",
+      "intro": "{platform} déploie la nouvelle version : il récupère les images et redémarre Bragnan.",
+      "connectFirst": "Connectez d’abord Bragnan à la plateforme, ci-dessus.",
+      "running": "La plateforme déploie {version}…",
+      "succeeded": "Bragnan {version} tourne.",
+      "failed": "Le dernier changement n’a pas marché.",
+      "confirm": "{platform} va déployer Bragnan {version}. Bragnan s’arrête une ou deux minutes pendant ce temps.",
+      "backupFirst": "Sauvegardez d’abord avec les sauvegardes de la plateforme : la base de données change avec la nouvelle version."
+    }
   },
   "apps": {
     "installed": {
@@ -3932,5 +4389,126 @@
       "cancelled": "Cet import a été annulé : il n’apportera plus rien."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée."
+  },
+  "outgoing": {
+    "title": "Courrier sortant",
+    "intro": "Le compte depuis lequel ce serveur envoie les notifications et les résumés quotidiens, pour tout le monde ici.",
+    "empty": "Pas encore de compte : les notifications ne peuvent pas partir par e-mail.",
+    "setUp": "Configurer",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "removeConfirm": "Retirer ce compte ? Ce serveur n'enverra plus aucun e-mail.",
+    "test": "Envoyer un test",
+    "sent": "Envoyé à {address}. Toujours rien après une minute ? Regardez dans les indésirables.",
+    "notSent": "Pas envoyé. {reason}",
+    "rejected": "Le serveur a refusé le message. L'adresse d'expédition a-t-elle le droit d'envoyer depuis ce compte ?",
+    "environment": "Défini par le serveur",
+    "environmentInfo": "La personne qui gère ce serveur l'a défini dans sa configuration (BRAGNAN_SMTP_*), qui l'emporte toujours. Modifiez-le là-bas.",
+    "fromAddress": "Adresse d'expédition",
+    "fromName": "Nom de l'expéditeur",
+    "usernameHint": "En général l'adresse e-mail. Vide si le serveur ne demande pas de connexion.",
+    "keepPassword": "Laissez vide pour garder l'actuel.",
+    "save": "Vérifier et enregistrer"
+  },
+  "server": {
+    "manager": {
+      "none": "Cette installation n’a pas de manager : ces éléments s’ajoutent par une commande sur le serveur.",
+      "silent": "Le manager ne répond pas. Vérifiez que son conteneur tourne : ./install.sh status",
+      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée."
+    },
+    "parts": {
+      "title": "Éléments optionnels",
+      "onPlatform": "{platform} fait tourner ces services. En activer ou en désactiver un redéploie Bragnan là-bas.",
+      "machine": "Ce serveur a {memory} de mémoire, dont {free} libres en ce moment, et {disk} libres sur son disque.",
+      "needs": "Utilise jusqu’à {need} de mémoire.",
+      "memory": "Il utilise jusqu’à {need} de mémoire ; {free} sont libres en ce moment.",
+      "short": "C’est plus que ce qui est libre : le serveur peut ralentir, ou arrêter d’autres services.",
+      "running": "En marche",
+      "stopped": "Arrêté",
+      "install": "Installer",
+      "remove": "Retirer",
+      "antivirus": {
+        "name": "Antivirus (ClamAV)",
+        "what": "Analyse chaque fichier ajouté à la recherche de logiciels malveillants connus.",
+        "removing": "Les nouveaux fichiers seront marqués comme non analysés. Ceux déjà analysés gardent leur résultat."
+      },
+      "voice": {
+        "name": "Service vocal",
+        "what": "Reconnaissance vocale et voix sur ce serveur : l’audio ne le quitte jamais.",
+        "removing": "Chacun utilisera à la place la voix de son navigateur ou un fournisseur de modèles. Les modèles vocaux installés sont supprimés."
+      },
+      "sandbox": {
+        "name": "Bac à sable de code",
+        "what": "Permet à l’assistant d’exécuter du code et un navigateur, isolés du reste du serveur par gVisor.",
+        "removing": "L’assistant n’exécutera plus de code et n’utilisera plus de navigateur.",
+        "noGvisor": "gVisor n’est pas sur ce serveur. Installez-le une fois avec : ./install.sh install --sandbox"
+      },
+      "blocked": {
+        "old_template": "Bragnan a été déployé avec un ancien modèle : remplacez-le une fois pour changer les services ici.",
+        "custom_profiles": "Ce déploiement a des services que vous avez ajoutés. Changez COMPOSE_PROFILES sur la plateforme.",
+        "not_supported": "Cette plateforme ne peut pas activer ces services.",
+        "not_connected": "Connectez d’abord Bragnan à la plateforme, dans Administration, Mises à jour."
+      },
+      "runningInfo": "Il est installé et répond.",
+      "stoppedInfo": "Il est installé mais ne tourne pas. La page Santé dit pourquoi ; le réinstaller le redémarre."
+    },
+    "backups": {
+      "title": "Sauvegardes",
+      "intro": "La base de données, les fichiers et, quand les sauvegardes sont chiffrées, la clé du coffre.",
+      "now": "Sauvegarder maintenant",
+      "busy": "Une autre tâche est en cours. Attendez qu’elle soit terminée.",
+      "last": "Dernière sauvegarde : {time}, {size}.",
+      "encrypted": "Chiffrée, avec la clé du coffre.",
+      "plain": "Non chiffrée : gardez vous-même une copie de la clé du coffre (secrets/master.key).",
+      "never": "Aucune sauvegarde n’a encore été faite.",
+      "byHostNone": "Votre hébergeur fait les sauvegardes : Bragnan ne les voit pas.",
+      "failed": "La dernière tentative a échoué, {time}.",
+      "byHand": "Sur le serveur :",
+      "nightly": "Sauvegarder chaque nuit",
+      "nightlyHelp": "À 3 h, heure du serveur. Chaque sauvegarde, nocturne ou non, garde les sept dernières (BACKUP_KEEP) et supprime les plus anciennes.",
+      "nightlyNeedsManager": "Nécessite le manager, absent de cette installation.",
+      "byHost": "Mon hébergeur sauvegarde ce serveur",
+      "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
+      "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps."
+    },
+    "antivirus": {
+      "title": "Adresse de l’antivirus",
+      "intro": "Utilisez l’antivirus installé ci-dessus, ou un serveur ClamAV que vous avez déjà.",
+      "choose": "Utiliser un serveur ClamAV",
+      "turnOff": "Désactiver l’analyse",
+      "turnedOff": "Les nouveaux fichiers ne sont plus analysés.",
+      "usingChosen": "Les fichiers sont analysés par {address}, choisi ici.",
+      "usingEnv": "Les fichiers sont analysés par {address}, défini sur le serveur.",
+      "none": "Aucun antivirus : les nouveaux fichiers sont marqués comme non analysés.",
+      "address": "Adresse du serveur ClamAV",
+      "addressHelp": "hôte:port de son clamd, joignable depuis Bragnan. En général le port 3310.",
+      "testAndSave": "Tester et enregistrer",
+      "saved": "L’antivirus répond : les nouveaux fichiers sont analysés par lui."
+    },
+    "job": {
+      "update": "Mettre à jour vers {version}",
+      "backup": "Sauvegarder maintenant",
+      "install": "Installer : {part}",
+      "uninstall": "Retirer : {part}",
+      "signInAgain": "Déconnectez-vous puis reconnectez-vous d’abord : cela agit sur tout le serveur.",
+      "password": "Votre mot de passe",
+      "passwordWhy": "Cela agit sur tout le serveur.",
+      "start": "Lancer",
+      "done": "Terminé.",
+      "failed": "Cela n’a pas marché.",
+      "log": "Les derniers messages de l’installateur",
+      "restartNote": "Bragnan redémarre vers la fin : cette page peut ne plus répondre pendant une minute.",
+      "reload": "Recharger Bragnan",
+      "hide": "Masquer (cela continue)",
+      "close": "Fermer",
+      "steps": {
+        "preparing": "Préparation…",
+        "verifying": "Vérification de la version signée et de ses fichiers",
+        "backing_up": "Sauvegarde",
+        "downloading": "Téléchargement de la nouvelle version",
+        "starting": "Démarrage et vérification qu’elle répond",
+        "going_back": "Elle n’a pas démarré : retour à la version précédente"
+      }
+    }
   }
 }

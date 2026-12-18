@@ -51,6 +51,8 @@ pub struct WorkerConfig {
     pub poll_interval: Duration,
     pub reap_interval: Duration,
     pub shutdown_grace: Duration,
+    /// What this worker can do and runs on, sent with every sign of life.
+    pub machine: serde_json::Value,
 }
 
 impl WorkerConfig {
@@ -64,6 +66,7 @@ impl WorkerConfig {
             poll_interval: Duration::from_secs(5),
             reap_interval: Duration::from_secs(15),
             shutdown_grace: Duration::from_secs(30),
+            machine: serde_json::json!({}),
         }
     }
 }
@@ -121,7 +124,10 @@ impl Worker {
             while tasks.try_join_next().is_some() {}
 
             if last_reap.elapsed() >= cfg.reap_interval {
-                if let Err(e) = queue.worker_alive(&cfg.worker_id, &cfg.queues).await {
+                if let Err(e) = queue
+                    .worker_alive(&cfg.worker_id, &cfg.queues, &cfg.machine)
+                    .await
+                {
                     warn!(error = %e, "heartbeat failed");
                 }
                 match queue.reap_expired().await {
