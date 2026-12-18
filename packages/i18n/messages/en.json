@@ -4256,6 +4256,7 @@
     "accountFresh": "New account",
     "tryAsking": "Try asking",
     "install": "Install Bragnan",
+    "docs": "Docs",
     "loading": "Loading the demo",
     "failed": "The demo did not load. Reload the page to try again.",
     "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything.",

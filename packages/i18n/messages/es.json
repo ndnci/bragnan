@@ -4256,6 +4256,7 @@
     "accountFresh": "Cuenta nueva",
     "tryAsking": "Prueba a preguntar",
     "install": "Instalar Bragnan",
+    "docs": "Docs",
     "loading": "Cargando la demo",
     "failed": "La demo no se ha cargado. Recarga la página para volver a intentarlo.",
     "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras.",
