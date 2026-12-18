@@ -32,7 +32,7 @@ pub mod write;
 use std::sync::Arc;
 
 use bragnan_core::config::Config;
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use jiff::civil::Date;
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -278,19 +278,10 @@ impl Failure {
     }
 }
 
+/// A service failure while writing an event: named on the calendar, so the form can say it.
 impl From<Failure> for Error {
     fn from(f: Failure) -> Self {
-        match f {
-            Failure::NeedsSignIn => Error::new(
-                ErrorKind::Conflict,
-                "This calendar account needs a new sign-in (My Bragnan, Calendars).",
-            ),
-            Failure::Refused => Error::new(ErrorKind::Conflict, "The calendar service refused this change."),
-            other => Error::new(
-                ErrorKind::Unavailable,
-                format!("The calendar service could not be used ({}).", other.code()),
-            ),
-        }
+        Error::field("calendar_id", f.code())
     }
 }
 

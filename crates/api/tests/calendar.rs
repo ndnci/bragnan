@@ -379,14 +379,17 @@ async fn google_and_outlook_sign_in_sync_and_write() {
     );
     // A shared calendar Ada may only read refuses.
     let shared_id = calendar("Team")["id"].as_str().unwrap().to_owned();
-    let (s, _) = i
+    let (s, v) = i
         .ada(
             "POST",
             "/api/v1/calendar/events",
             json!({ "calendar_id": shared_id, "title": "Nope", "start": iso(at), "end": iso(at + time::Duration::hours(1)) }),
         )
         .await;
-    assert_eq!(s, StatusCode::CONFLICT);
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("read_only"))
+    );
 
     // Incremental sync picks up a change; a forgotten token starts again from the start.
     cals.google_put(
@@ -712,14 +715,17 @@ async fn caldav_and_ics_accounts_and_nobody_else_reaches_them() {
     assert!(find(&i.events(day(0), day(14)).await, "Standup").is_empty());
 
     // A calendar Ada may only read refuses a new event.
-    let (s, _) = i
+    let (s, v) = i
         .ada(
             "POST",
             "/api/v1/calendar/events",
             json!({ "calendar_id": holidays["id"], "title": "x", "start": iso(at), "end": iso(at + time::Duration::hours(1)) }),
         )
         .await;
-    assert_eq!(s, StatusCode::CONFLICT);
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("read_only"))
+    );
 
     // ICS: read only, its link kept secret.
     let (s, ics) = i
@@ -741,7 +747,7 @@ async fn caldav_and_ics_accounts_and_nobody_else_reaches_them() {
         (1, Some(false))
     );
     assert_eq!(holiday[0]["start_date"], feed_day.to_string());
-    let (s, _) = i
+    let (s, v) = i
         .ada(
             "POST",
             "/api/v1/calendar/events",
@@ -749,7 +755,10 @@ async fn caldav_and_ics_accounts_and_nobody_else_reaches_them() {
                     "start": feed_day.to_string(), "end": next_day.to_string() }),
         )
         .await;
-    assert_eq!(s, StatusCode::CONFLICT);
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("read_only"))
+    );
     let (_, all) = i.ada("GET", "/api/v1/calendar/accounts", Value::Null).await;
     assert!(!all.to_string().contains(standin::FEED_TOKEN));
     assert!(!all.to_string().contains(standin::CALDAV_PASSWORD));

@@ -2,7 +2,7 @@
 //! service refused), then here. Changing or deleting one occurrence of a series changes or deletes
 //! the series (Outlook gives each occurrence its own event: there it is the occurrence).
 
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err};
 use bragnan_vault::Envelope;
 use jiff::tz::TimeZone;
@@ -141,7 +141,7 @@ async fn context(db: &Db, scope: Scope, calendar: Uuid) -> Result<(Calendar, Acc
     let acc = store::get_account(&mut tx, cal.account_id).await?;
     tx.commit().await.map_err(db_err)?;
     if !cal.writable || acc.kind() == Kind::Ics {
-        return Err(Error::new(ErrorKind::Conflict, "This calendar is read only."));
+        return Err(Error::field("calendar_id", "read_only"));
     }
     Ok((cal, acc))
 }
