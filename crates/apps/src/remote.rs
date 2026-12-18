@@ -157,6 +157,9 @@ pub struct RemoteVersion {
     /// What the version may do, as people review it (`network:<host>`, `storage:<MB>`...).
     #[serde(default)]
     pub permissions: Vec<String>,
+    /// The tools the version adds, to name them in its permissions.
+    #[serde(default)]
+    pub tools: Vec<RemoteTool>,
     /// What changed in this version, in Markdown.
     #[serde(default)]
     pub changelog: String,
@@ -166,6 +169,13 @@ pub struct RemoteVersion {
     pub signer: String,
     /// The catalog's signature of [`attestation_message`], base64.
     pub attestation: String,
+}
+
+/// A tool of a version, as its permissions name it.
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+pub struct RemoteTool {
+    pub name: String,
+    pub title: BTreeMap<String, String>,
 }
 
 impl AppPage {

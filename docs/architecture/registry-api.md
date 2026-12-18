@@ -115,6 +115,7 @@ An app's page: what the instance shows when someone opens the app, and every pub
       "published_at": "2026-12-01T10:00:00Z",
       "bragnan": ">=0.2",
       "permissions": ["network:api.open-meteo.com", "storage:5"],
+      "tools": [{ "name": "forecast", "title": { "en": "Forecast for a place" } }],
       "changelog": "- Hourly forecasts",
       "checksum": "<64 hex characters>",
       "size": 48213,
@@ -132,6 +133,8 @@ An app's page: what the instance shows when someone opens the app, and every pub
 - `versions`: newest first. `permissions` are those of the version's manifest, in the form
   people review (`network:<host>`, `storage:<MB>`, `secret:<name>`, `notifications`,
   `tool:<name>:<write|external>`). The instance checks them again against the downloaded package.
+  `tools` gives each tool's localized title, so that permissions name tools as people know them
+  (optional).
 - `404` when the catalog does not list the app (or no longer does).
 
 ### `GET v1/apps/{id}/versions/{version}/package`

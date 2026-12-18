@@ -314,6 +314,8 @@ async fn members_install_only_when_allowed_and_within_the_limit() {
     assert_eq!(card(&ada, "org.example.lists")["requests"], 1);
     assert_eq!(card(&ada, "org.example.lists")["actions"], json!(["install"]));
     let admin_page = page(&i, &i.ada, "org.example.lists").await;
+    // Permissions name tools by their titles, read from the catalog before the app is here.
+    assert_eq!(admin_page["tool_titles"]["add"]["en"], "Add");
     assert_eq!(admin_page["requests"][0]["note"], "For the groceries");
     assert_eq!(admin_page["requests"][0]["user_name"], "Bob");
     assert_eq!(page(&i, &i.bob, "org.example.lists").await["requests"], json!([]));

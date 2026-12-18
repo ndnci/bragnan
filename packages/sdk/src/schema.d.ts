@@ -5755,6 +5755,12 @@ export interface components {
             requests: components["schemas"]["AppStoreRequest"][];
             /** @description Up to ten pictures. */
             screenshot_urls: string[];
+            /** @description The title of each tool these permissions name, by tool name. */
+            tool_titles: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
             /** @description Newest first. */
             versions: components["schemas"]["AppStoreVersion"][];
         };

@@ -18610,6 +18610,7 @@
           "versions",
           "permissions",
           "new_permissions",
+          "tool_titles",
           "requests"
         ],
         "properties": {
@@ -18671,6 +18672,22 @@
               "type": "string"
             },
             "description": "Up to ten pictures."
+          },
+          "tool_titles": {
+            "type": "object",
+            "description": "The title of each tool these permissions name, by tool name.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "versions": {
             "type": "array",

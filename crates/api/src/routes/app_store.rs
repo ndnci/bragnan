@@ -566,6 +566,8 @@ pub struct PageDto {
     pub permissions: Vec<String>,
     /// What an update would add, to accept again.
     pub new_permissions: Vec<String>,
+    /// The title of each tool these permissions name, by tool name.
+    pub tool_titles: BTreeMap<String, BTreeMap<String, String>>,
     /// Members waiting for it (administrators only).
     pub requests: Vec<RequestDto>,
 }
@@ -742,6 +744,24 @@ pub async fn page(
             )
         }
     };
+    // Tool titles: the instance's versions, then the catalog's.
+    let mut tool_titles: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+    if let Some(r) = &remote {
+        for v in &r.versions {
+            for t in &v.tools {
+                tool_titles
+                    .entry(t.name.clone())
+                    .or_insert_with(|| t.title.clone());
+            }
+        }
+    }
+    if let Some(l) = &local {
+        for p in &l.versions {
+            for t in &p.manifest.tools {
+                tool_titles.insert(t.name.clone(), t.title.clone());
+            }
+        }
+    }
     let requests = if c.admin {
         c.requests
             .iter()
@@ -767,6 +787,7 @@ pub async fn page(
         versions,
         permissions,
         new_permissions,
+        tool_titles,
         requests,
     }))
 }

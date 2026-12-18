@@ -238,6 +238,9 @@ async fn page(State(s): State<Arc<Shared>>, Path(id): Path<String>) -> Response 
                 "published_at": "2026-12-01T10:00:00Z",
                 "bragnan": p.manifest.bragnan,
                 "permissions": p.manifest.permission_list(),
+                "tools": p.manifest.tools.iter()
+                    .map(|t| json!({"name": t.name, "title": t.title}))
+                    .collect::<Vec<_>>(),
                 "changelog": changelog_of(p, v),
                 "checksum": checksum,
                 "size": size,
