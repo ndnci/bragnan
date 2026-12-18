@@ -62,6 +62,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.budgets", "your spending limits and usage"),
     ("section.notifications", "push, email, quiet hours"),
     ("section.email", "email accounts"),
+    ("section.addresses", "the person's own addresses on this server's domain"),
     ("section.chats", "Telegram, WhatsApp and other chats"),
     ("section.connections", "accounts of other services"),
     ("section.mcp", "MCP servers"),
@@ -74,6 +75,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.memory", "memory search model"),
     ("section.locations", "where files are stored"),
     ("section.outgoing", "the email account this server sends from"),
+    ("section.addressDomain", "the domain of people's own addresses and its DNS records"),
     ("section.server", "the server's optional parts, backups and antivirus"),
     ("section.updates", "new versions"),
 ];

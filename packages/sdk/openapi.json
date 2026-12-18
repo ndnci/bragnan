@@ -17643,7 +17643,6 @@
         ],
         "properties": {
           "config": {
-            "type": "object",
             "description": "The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps\nthe secret ones encrypted; Bragnan keeps none of them."
           },
           "domain": {
@@ -24678,12 +24677,7 @@
           "type"
         ],
         "properties": {
-          "default": {
-            "type": [
-              "object",
-              "null"
-            ]
-          },
+          "default": {},
           "key": {
             "type": "string"
           },

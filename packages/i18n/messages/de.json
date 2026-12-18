@@ -234,7 +234,9 @@
       "limits": "Limits und Preise",
       "voices": "Sprachmodelle",
       "outgoing": "Ausgehende E-Mails",
-      "server": "Server"
+      "server": "Server",
+      "addresses": "Meine Adressen",
+      "addressDomain": "E-Mail-Domain"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -867,7 +869,13 @@
       "not_offered": "Diese Version steht nicht in der signierten Versionsliste.",
       "no_manager": "Dafür braucht es den Manager, den dieser Server nicht hat.",
       "not_clamav": "Unter dieser Adresse hat kein ClamAV geantwortet.",
-      "rejected": "Der Mailserver hat diese Nachricht abgelehnt."
+      "rejected": "Der Mailserver hat diese Nachricht abgelehnt.",
+      "existing_mx": "Diese Domain empfängt schon anderswo E-Mails (sie hat einen MX-Eintrag). Schalte den Empfang aus oder nimm eine Subdomain.",
+      "cannot_receive": "Dieser Anbieter kann nur senden. Schalte den Empfang aus oder wähle einen anderen Anbieter.",
+      "blocked": "Diese Adresse führt in ein privates Netz, das ist nicht erlaubt.",
+      "main_exists": "Du hast schon eine Hauptadresse.",
+      "main_first": "Wähle zuerst deine Hauptadresse.",
+      "not_yours": "Du kannst nur von deinen eigenen Adressen senden."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -4220,7 +4228,12 @@
         "not_connected": "Verbinde Bragnan zuerst mit der Plattform, unter Verwaltung, Updates."
       },
       "runningInfo": "Er ist installiert und antwortet.",
-      "stoppedInfo": "Er ist installiert, läuft aber nicht. Unter Zustand steht, warum; eine erneute Installation startet ihn neu."
+      "stoppedInfo": "Er ist installiert, läuft aber nicht. Unter Zustand steht, warum; eine erneute Installation startet ihn neu.",
+      "relaynest": {
+        "name": "E-Mail-Adressen (Relaynest)",
+        "what": "Gibt jeder Person Adressen auf deiner eigenen Domain, mit Aliassen und temporären Adressen, versendet über einen Mail-Anbieter deiner Wahl. Er hat eine eigene Datenbank.",
+        "removing": "Die Adressen empfangen und senden keine E-Mails mehr. Ihre Nachrichten bleiben auf der Festplatte und kommen zurück, wenn du ihn wieder installierst."
+      }
     },
     "backups": {
       "title": "Sicherungen",
@@ -4278,6 +4291,161 @@
         "downloading": "Neue Version herunterladen",
         "starting": "Starten und prüfen, ob sie antwortet",
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
+      }
+    }
+  },
+  "addresses": {
+    "admin": {
+      "title": "Adressen auf deiner Domain",
+      "notInstalled": "Der Teil E-Mail-Adressen ist nicht installiert. Installiere ihn unter Server und komm dann hierher zurück, um die Domain zu wählen.",
+      "openServer": "Server öffnen",
+      "silent": "Der E-Mail-Dienst ist installiert, antwortet aber nicht. Vielleicht startet er gerade: warte eine Minute. Wenn es anhält, sagt Zustand, warum.",
+      "intro": "Alle bekommen Adressen auf einer Domain, die dir gehört. E-Mails gehen über einen Anbieter deiner Wahl hinaus, für deine Domain signiert.",
+      "setUp": "Domain einrichten",
+      "steps": {
+        "provider": "Wähle den Mail-Anbieter und gib seine Einstellungen ein.",
+        "domain": "Gib die Domain (oder eine Subdomain) der Adressen an.",
+        "records": "Trage die hier gezeigten DNS-Einträge bei deinem Domain-Registrar ein und prüfe sie dann."
+      },
+      "provider": "Mail-Anbieter",
+      "providerHelp": "Er versendet die E-Mails und empfängt sie, wenn er kann.",
+      "providerDocs": "So bekommst du die Einstellungen von {provider}",
+      "secretHelp": "Wird vom E-Mail-Dienst verschlüsselt gespeichert; Bragnan behält es nicht.",
+      "providerRefused": "Die Einstellungen des Anbieters wurden abgelehnt.",
+      "domain": "Domain",
+      "domainHelp": "Eine Domain, die dir gehört. Eine Subdomain wie mail.example.com hält deine anderen E-Mails getrennt.",
+      "receiving": "Auch E-Mails empfangen",
+      "receivingHelp": "Der MX-Eintrag der Domain zeigt dann auf den Anbieter. Lass es aus, wenn die Domain schon anderswo E-Mails empfängt.",
+      "create": "Einrichten",
+      "saved": "Die Domain ist eingerichtet. Trage jetzt ihre DNS-Einträge ein.",
+      "ready": "Alle nötigen Einträge sind veröffentlicht: alle können ihre Adressen wählen.",
+      "notReady": "Einige Einträge fehlen. Solange sie nicht veröffentlicht sind, können E-Mails abgelehnt oder als Spam markiert werden.",
+      "check": "Erneut prüfen",
+      "records": "Trage diese Einträge bei deinem Domain-Registrar oder DNS-Anbieter ein:",
+      "recordsList": "DNS-Einträge",
+      "afterRecords": "Eine Änderung kann von einigen Minuten bis zu einem Tag dauern, bis sie überall sichtbar ist. Die Prüfung fragt das öffentliche DNS ab.",
+      "type": "Typ",
+      "name": "Name",
+      "value": "Wert",
+      "priority": "Priorität {priority}",
+      "spfMerge": "Deine Domain hat vielleicht schon einen SPF-Eintrag: füge dort {mechanism} hinzu, statt einen zweiten anzulegen.",
+      "found": "Gefunden",
+      "foundInfo": "Das öffentliche DNS zeigt diesen Eintrag so, wie er sein soll.",
+      "missing": "Fehlt",
+      "missingInfo": "Das öffentliche DNS zeigt ihn noch nicht. Er wird zum Senden oder Empfangen gebraucht.",
+      "optional": "Empfohlen",
+      "optionalInfo": "Noch nicht veröffentlicht. E-Mails gehen auch ohne, aber er verringert das Risiko, als Spam markiert zu werden.",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "status": {
+        "verified": "Bestätigt",
+        "verifiedInfo": "Der Mail-Anbieter hat die Domain bestätigt.",
+        "verifying": "Wird geprüft",
+        "verifyingInfo": "Der Mail-Anbieter prüft die Einträge. Das kann nach der Veröffentlichung etwas dauern.",
+        "pending": "Wartet auf Einträge",
+        "pendingInfo": "Der Mail-Anbieter hat die Einträge noch nicht gesehen.",
+        "failed": "Fehlgeschlagen",
+        "failedInfo": "Der Mail-Anbieter konnte die Domain nicht bestätigen. Prüfe die Einträge und dann erneut."
+      },
+      "purpose": {
+        "mx": "Empfang (MX)",
+        "spf": "Erlaubte Absender (SPF)",
+        "dkim": "Signatur (DKIM)",
+        "dmarc": "Richtlinie (DMARC)",
+        "verification": "Inhaberschaft",
+        "mail_from_mx": "Rückläufer (MX)",
+        "mail_from_spf": "Rückläufer (SPF)",
+        "return_path": "Rückweg",
+        "other": "Sonstiges"
+      }
+    },
+    "mine": {
+      "title": "Meine Adressen",
+      "unavailable": {
+        "not_installed": "Adressen auf der Domain dieses Servers sind nicht verfügbar: Zuerst muss ein Administrator sie installieren.",
+        "not_installedAdmin": "Adressen auf der Domain dieses Servers sind noch nicht installiert. Installiere den Teil E-Mail-Adressen unter Server.",
+        "no_domain": "Die Adressen sind installiert, aber ein Administrator hat ihre Domain noch nicht eingerichtet.",
+        "no_domainAdmin": "Die Adressen sind installiert. Richte ihre Domain ein, damit alle ihre Adressen wählen können."
+      },
+      "openServer": "Server öffnen",
+      "openDomain": "Domain einrichten",
+      "chooseIntro": "Wähle deine Adresse bei {domain}. Deine Aliasse und temporären Adressen landen im selben Posteingang.",
+      "choose": "Meine Adresse wählen",
+      "intro": "E-Mails an diese Adressen bei {domain} kommen unten an. Bragnan kann sie lesen und mit deiner Zustimmung antworten.",
+      "mainIntro": "Deine Hauptadresse: Deine Nachrichten gehen von ihr aus, unter deinem Namen. Du wählst sie einmal.",
+      "aliasIntro": "Ein weiterer Name für denselben Posteingang, zum Beispiel für einen Shop.",
+      "temporaryIntro": "Eine zufällig gewählte Adresse, die nach der gewählten Zeit nichts mehr empfängt.",
+      "localPart": "Vor dem @",
+      "localPartHelp": "Kleinbuchstaben, Ziffern, Punkte, Bindestriche und Unterstriche.",
+      "preview": "Sie lautet dann {address}",
+      "lifetime": "Empfängt für",
+      "lifetimeHelp": "Danach werden E-Mails an sie abgelehnt und die Adresse wird entfernt.",
+      "lifetimes": {
+        "1": "1 Stunde",
+        "24": "1 Tag",
+        "168": "1 Woche",
+        "720": "30 Tage"
+      },
+      "note": "Notiz",
+      "noteHelp": "Wofür sie ist, damit du es weißt (nur du siehst sie).",
+      "create": {
+        "main": "Meine Adresse anlegen",
+        "alias": "Alias hinzufügen",
+        "temporary": "Adresse anlegen"
+      },
+      "created": "{address} ist bereit.",
+      "addAlias": "Alias hinzufügen",
+      "addTemporary": "Temporäre Adresse",
+      "tooManyAliases": "Du hast schon {max} Aliasse: entferne zuerst einen.",
+      "tooManyTemporary": "Du hast schon {max} temporäre Adressen: entferne zuerst eine.",
+      "list": "Deine Adressen",
+      "kinds": {
+        "main": "Haupt",
+        "mainInfo": "Deine Nachrichten gehen von dieser Adresse aus, unter deinem Namen.",
+        "alias": "Alias",
+        "aliasInfo": "Ein weiterer Name für deinen Posteingang. Du kannst auch von ihm senden.",
+        "temporary": "Temporär",
+        "temporaryInfo": "Sie empfängt ab der angezeigten Zeit nichts mehr und verschwindet dann."
+      },
+      "until": "empfängt bis {when}",
+      "mainLast": "Entferne zuerst deine Aliasse und temporären Adressen.",
+      "remove": "{address} entfernen",
+      "removeTitle": "Diese Adresse entfernen?",
+      "removeConfirm": "E-Mails an {address} werden ab jetzt abgelehnt. Bereits empfangene Nachrichten bleiben in deinem Posteingang.",
+      "removeButton": "Entfernen",
+      "removed": "{address} wurde entfernt.",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    },
+    "inbox": {
+      "title": "Nachrichten",
+      "intro": "E-Mails, die an deine Adressen kamen oder von ihnen gesendet wurden, die neuesten zuerst.",
+      "write": "Schreiben",
+      "empty": "Noch keine Nachrichten.",
+      "list": "Nachrichten",
+      "toList": "An {to}",
+      "unknownSender": "Unbekannter Absender",
+      "attachments": "Hat Anhänge",
+      "attachmentsList": "Anhänge: {names}",
+      "noSubject": "(kein Betreff)",
+      "noText": "Diese Nachricht hat keinen Text (vielleicht nur HTML oder Anhänge).",
+      "sent": "Gesendet",
+      "received": "Empfangen",
+      "message": "Nachricht",
+      "from": "Von",
+      "to": "An",
+      "toHelp": "Eine oder mehrere Adressen, durch Kommas getrennt.",
+      "cc": "Cc",
+      "date": "Datum",
+      "subject": "Betreff",
+      "text": "Nachricht",
+      "send": "Senden",
+      "sentNow": "Nachricht gesendet.",
+      "pages": {
+        "first": "Erste Seite",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite",
+        "last": "Letzte Seite"
       }
     }
   }

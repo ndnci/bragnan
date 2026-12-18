@@ -110,7 +110,6 @@ pub struct DomainRequest {
     pub provider: String,
     /// The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps
     /// the secret ones encrypted; Bragnan keeps none of them.
-    #[schema(value_type = Object)]
     pub config: Value,
     /// The domain (or subdomain) the addresses are at.
     pub domain: String,

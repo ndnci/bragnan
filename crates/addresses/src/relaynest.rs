@@ -53,7 +53,6 @@ pub struct ConfigField {
     #[serde(default)]
     pub required: bool,
     #[serde(default)]
-    #[schema(value_type = Option<Object>)]
     pub default: Option<Value>,
     #[serde(default)]
     pub options: Option<Vec<FieldOption>>,

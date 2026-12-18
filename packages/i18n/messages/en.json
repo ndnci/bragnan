@@ -234,7 +234,9 @@
       "limits": "Limits & prices",
       "voices": "Voice models",
       "outgoing": "Outgoing email",
-      "server": "Server"
+      "server": "Server",
+      "addresses": "My addresses",
+      "addressDomain": "Email domain"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -867,7 +869,13 @@
       "not_offered": "This version is not in the signed list of releases.",
       "no_manager": "This needs the manager, which this server does not have.",
       "not_clamav": "No ClamAV answered at this address.",
-      "rejected": "The mail server refused this message."
+      "rejected": "The mail server refused this message.",
+      "existing_mx": "This domain already receives mail elsewhere (it has an MX record). Turn receiving off, or use a subdomain.",
+      "cannot_receive": "This provider can only send. Turn receiving off, or choose another provider.",
+      "blocked": "This address points to a private network, which is not allowed.",
+      "main_exists": "You already have a main address.",
+      "main_first": "Choose your main address first.",
+      "not_yours": "You can only send from your own addresses."
     },
     "payload_too_large": "This is larger than allowed."
   },
@@ -4220,7 +4228,12 @@
         "not_connected": "Connect Bragnan to the platform first, in Administration, Updates."
       },
       "runningInfo": "It is installed and answering.",
-      "stoppedInfo": "It is installed but not running. Health says why; installing it again restarts it."
+      "stoppedInfo": "It is installed but not running. Health says why; installing it again restarts it.",
+      "relaynest": {
+        "name": "Email addresses (Relaynest)",
+        "what": "Gives each person addresses on your own domain, with aliases and temporary addresses, sent through a mail provider you choose. It has its own database.",
+        "removing": "The addresses stop receiving and sending mail. Their messages stay on the disk and come back if you install it again."
+      }
     },
     "backups": {
       "title": "Backups",
@@ -4278,6 +4291,161 @@
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
         "going_back": "It did not start: going back to the previous version"
+      }
+    }
+  },
+  "addresses": {
+    "admin": {
+      "title": "Addresses on your domain",
+      "notInstalled": "The email addresses part is not installed. Install it in Server, then come back here to choose the domain.",
+      "openServer": "Open Server",
+      "silent": "The email service is installed but does not answer. It may be starting: wait a minute. If it lasts, Health says why.",
+      "intro": "People get addresses on a domain you own. Mail leaves through a provider you choose, signed for your domain.",
+      "setUp": "Set up the domain",
+      "steps": {
+        "provider": "Choose the mail provider and give its settings.",
+        "domain": "Give the domain (or a subdomain) the addresses will be at.",
+        "records": "Add the DNS records shown here at your domain’s registrar, then check them."
+      },
+      "provider": "Mail provider",
+      "providerHelp": "It sends the mail, and receives it when it can.",
+      "providerDocs": "How to get the settings of {provider}",
+      "secretHelp": "Kept encrypted by the email service; Bragnan does not keep it.",
+      "providerRefused": "The provider’s settings were refused.",
+      "domain": "Domain",
+      "domainHelp": "A domain you own. A subdomain such as mail.example.com keeps your other mail apart.",
+      "receiving": "Receive mail too",
+      "receivingHelp": "The domain’s MX record will point to the provider. Leave it off if the domain already receives mail elsewhere.",
+      "create": "Set up",
+      "saved": "The domain is set up. Add its DNS records now.",
+      "ready": "Every required record is published: people can choose their addresses.",
+      "notReady": "Some records are missing. Until they are published, mail may be refused or marked as spam.",
+      "check": "Check again",
+      "records": "Add these records at your domain’s registrar or DNS host:",
+      "recordsList": "DNS records",
+      "afterRecords": "A change can take from a few minutes to a day to be seen everywhere. The check looks the records up on the public DNS.",
+      "type": "Type",
+      "name": "Name",
+      "value": "Value",
+      "priority": "priority {priority}",
+      "spfMerge": "Your domain may already have an SPF record: add {mechanism} to it instead of adding a second one.",
+      "found": "Found",
+      "foundInfo": "The public DNS shows this record as it should be.",
+      "missing": "Missing",
+      "missingInfo": "The public DNS does not show it yet. It is needed to send or receive mail.",
+      "optional": "Recommended",
+      "optionalInfo": "Not published yet. Mail works without it, but it makes mail less likely to be marked as spam.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "status": {
+        "verified": "Verified",
+        "verifiedInfo": "The mail provider confirmed the domain.",
+        "verifying": "Being verified",
+        "verifyingInfo": "The mail provider is checking the records. It can take a while after they are published.",
+        "pending": "Waiting for records",
+        "pendingInfo": "The mail provider has not seen the records yet.",
+        "failed": "Failed",
+        "failedInfo": "The mail provider could not verify the domain. Check the records, then check again."
+      },
+      "purpose": {
+        "mx": "Receiving (MX)",
+        "spf": "Allowed senders (SPF)",
+        "dkim": "Signature (DKIM)",
+        "dmarc": "Policy (DMARC)",
+        "verification": "Ownership",
+        "mail_from_mx": "Bounces (MX)",
+        "mail_from_spf": "Bounces (SPF)",
+        "return_path": "Return path",
+        "other": "Other"
+      }
+    },
+    "mine": {
+      "title": "My addresses",
+      "unavailable": {
+        "not_installed": "Addresses on this server’s domain are not available: an administrator has to install them first.",
+        "not_installedAdmin": "Addresses on this server’s domain are not installed yet. Install the email addresses part in Server.",
+        "no_domain": "Addresses are installed, but an administrator has not set up their domain yet.",
+        "no_domainAdmin": "Addresses are installed. Set up their domain to let people choose their addresses."
+      },
+      "openServer": "Open Server",
+      "openDomain": "Set up the domain",
+      "chooseIntro": "Choose your address at {domain}. Your aliases and temporary addresses will arrive in the same inbox.",
+      "choose": "Choose my address",
+      "intro": "Mail to these addresses at {domain} arrives below. Bragnan can read it and, with your approval, answer.",
+      "mainIntro": "Your main address: your messages leave from it, under your name. You choose it once.",
+      "aliasIntro": "Another name for the same inbox, for example to give a shop.",
+      "temporaryIntro": "An address chosen at random that stops receiving after the time you choose.",
+      "localPart": "Before the @",
+      "localPartHelp": "Lowercase letters, digits, dots, hyphens and underscores.",
+      "preview": "It will be {address}",
+      "lifetime": "Receives for",
+      "lifetimeHelp": "Afterwards mail to it is refused and the address is removed.",
+      "lifetimes": {
+        "1": "1 hour",
+        "24": "1 day",
+        "168": "1 week",
+        "720": "30 days"
+      },
+      "note": "Note",
+      "noteHelp": "What it is for, so you remember (only you see it).",
+      "create": {
+        "main": "Create my address",
+        "alias": "Add the alias",
+        "temporary": "Create the address"
+      },
+      "created": "{address} is ready.",
+      "addAlias": "Add an alias",
+      "addTemporary": "Temporary address",
+      "tooManyAliases": "You already have {max} aliases: remove one first.",
+      "tooManyTemporary": "You already have {max} temporary addresses: remove one first.",
+      "list": "Your addresses",
+      "kinds": {
+        "main": "Main",
+        "mainInfo": "Your messages leave from this address, under your name.",
+        "alias": "Alias",
+        "aliasInfo": "Another name for your inbox. You can also send from it.",
+        "temporary": "Temporary",
+        "temporaryInfo": "It stops receiving at the time shown, then disappears."
+      },
+      "until": "receives until {when}",
+      "mainLast": "Remove your aliases and temporary addresses first.",
+      "remove": "Remove {address}",
+      "removeTitle": "Remove this address?",
+      "removeConfirm": "Mail sent to {address} will be refused from now on. Messages already received stay in your inbox.",
+      "removeButton": "Remove",
+      "removed": "{address} was removed.",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "inbox": {
+      "title": "Messages",
+      "intro": "Mail received at your addresses and mail sent from them, newest first.",
+      "write": "Write",
+      "empty": "No messages yet.",
+      "list": "Messages",
+      "toList": "To {to}",
+      "unknownSender": "Unknown sender",
+      "attachments": "Has attachments",
+      "attachmentsList": "Attachments: {names}",
+      "noSubject": "(no subject)",
+      "noText": "This message has no text (it may only have HTML or attachments).",
+      "sent": "Sent",
+      "received": "Received",
+      "message": "Message",
+      "from": "From",
+      "to": "To",
+      "toHelp": "One or more addresses, separated by commas.",
+      "cc": "Cc",
+      "date": "Date",
+      "subject": "Subject",
+      "text": "Message",
+      "send": "Send",
+      "sentNow": "Message sent.",
+      "pages": {
+        "first": "First page",
+        "previous": "Previous page",
+        "next": "Next page",
+        "last": "Last page"
       }
     }
   }

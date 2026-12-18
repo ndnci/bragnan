@@ -5427,7 +5427,7 @@ export interface components {
              * @description The provider's settings, as its fields describe them. Passed on to Relaynest, which keeps
              *     the secret ones encrypted; Bragnan keeps none of them.
              */
-            config: Record<string, never>;
+            config: unknown;
             /** @description The domain (or subdomain) the addresses are at. */
             domain: string;
             /** @description One of the providers' `key`. */
@@ -7662,7 +7662,7 @@ export interface components {
         };
         /** @description One setting of a mail provider, as Relaynest describes it. */
         MailProviderField: {
-            default?: Record<string, never> | null;
+            default?: unknown;
             key: string;
             label?: string | null;
             options?: components["schemas"]["MailProviderFieldOption"][] | null;

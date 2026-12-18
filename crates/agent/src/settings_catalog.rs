@@ -102,6 +102,7 @@ pub const CATALOG: &[Setting] = &[
     setting("models", "models", "settings.tabs.models", "Model providers, their keys, and which model answers.", SCREEN),
     setting("budgets", "budgets", "settings.budgets.title", "Spending limits and usage.", SCREEN),
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
+    setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
     setting("chat_apps", "chats", "settings.tabs.chats", "Telegram and WhatsApp chats linked to Bragnan.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
@@ -113,8 +114,9 @@ pub const CATALOG: &[Setting] = &[
     setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
+    setting("address_domain", "addressDomain", "settings.tabs.addressDomain", "Administrators: the domain people's own addresses are at, its mail provider and DNS records.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan.", SCREEN),
-    setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox), backups and the antivirus address.", SCREEN),
+    setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
     setting("instance", "instance", "settings.tabs.instance", "Administrators: pause everyone, the code sandbox.", SCREEN),
 ];
 
@@ -126,7 +128,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 pub fn space(section: &str) -> &'static str {
     match section {
         "instance" | "providers" | "limits" | "voices" | "memory" | "locations" | "outgoing" | "updates"
-        | "server" => "Administration",
+        | "server" | "addressDomain" => "Administration",
         _ => "My Bragnan",
     }
 }
