@@ -97,6 +97,7 @@ pub enum Purpose {
     Mcp,
     /// A model provider (ADR-0070).
     Model,
+    Calendar,
 }
 
 impl Purpose {
@@ -105,6 +106,7 @@ impl Purpose {
             Purpose::Mail => "mail",
             Purpose::Mcp => "mcp",
             Purpose::Model => "model",
+            Purpose::Calendar => "calendar",
         }
     }
 
@@ -113,6 +115,7 @@ impl Purpose {
             "mail" => Some(Purpose::Mail),
             "mcp" => Some(Purpose::Mcp),
             "model" => Some(Purpose::Model),
+            "calendar" => Some(Purpose::Calendar),
             _ => None,
         }
     }
@@ -140,6 +143,45 @@ pub fn mail_scopes(p: Provider) -> (&'static [&'static str], &'static [&'static 
             ],
         ),
         Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
+    }
+}
+
+/// Scopes asked of a configured provider for calendars, and among them those the person must
+/// grant. They are asked only when a calendar is connected, in a connection of their own, so a
+/// mail token never carries calendar access and the reverse.
+pub fn calendar_scopes(p: Provider) -> (&'static [&'static str], &'static [&'static str]) {
+    match p {
+        Provider::Google => (
+            &[
+                "openid",
+                "email",
+                "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+                "https://www.googleapis.com/auth/calendar.events",
+            ],
+            &[
+                "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+                "https://www.googleapis.com/auth/calendar.events",
+            ],
+        ),
+        Provider::Microsoft => (
+            &[
+                "openid",
+                "email",
+                "offline_access",
+                "https://graph.microsoft.com/Calendars.ReadWrite",
+            ],
+            &["https://graph.microsoft.com/Calendars.ReadWrite"],
+        ),
+        Provider::Mcp => (&[], &[]),
+    }
+}
+
+/// Scopes asked for a purpose, and those that must be granted.
+pub fn scopes_for(purpose: Purpose, p: Provider) -> (&'static [&'static str], &'static [&'static str]) {
+    match purpose {
+        Purpose::Mail => mail_scopes(p),
+        Purpose::Calendar => calendar_scopes(p),
+        Purpose::Mcp | Purpose::Model => (&[], &[]),
     }
 }
 
@@ -369,7 +411,7 @@ mod tests {
         ] {
             assert_eq!(Provider::parse(p.as_str()), Some(p));
         }
-        for p in [Purpose::Mail, Purpose::Mcp, Purpose::Model] {
+        for p in [Purpose::Mail, Purpose::Mcp, Purpose::Model, Purpose::Calendar] {
             assert_eq!(Purpose::parse(p.as_str()), Some(p));
         }
         assert_eq!(Provider::parse("github"), None);
@@ -378,8 +420,16 @@ mod tests {
     #[test]
     fn required_mail_scopes_are_asked() {
         for p in [Provider::Google, Provider::Microsoft] {
-            let (asked, required) = mail_scopes(p);
-            assert!(required.iter().all(|r| asked.contains(r)));
+            for purpose in [Purpose::Mail, Purpose::Calendar] {
+                let (asked, required) = scopes_for(purpose, p);
+                assert!(!required.is_empty());
+                assert!(required.iter().all(|r| asked.contains(r)));
+            }
+        }
+        // A calendar connection never asks for mail, and a mail connection never for calendars.
+        for p in [Provider::Google, Provider::Microsoft] {
+            let mail = mail_scopes(p).1;
+            assert!(calendar_scopes(p).0.iter().all(|s| !mail.contains(s)));
         }
     }
 

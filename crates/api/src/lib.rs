@@ -112,6 +112,30 @@ pub fn router(state: AppState) -> Router {
         .route("/mail/accounts/oauth", post(routes::mail::start_oauth))
         .route("/mail/accounts/{id}/test", post(routes::mail::test))
         .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
+        .route(
+            "/calendar/accounts",
+            get(routes::calendar::list).post(routes::calendar::create),
+        )
+        .route("/calendar/accounts/oauth", post(routes::calendar::start_oauth))
+        .route(
+            "/calendar/accounts/{id}",
+            axum::routing::patch(routes::calendar::update).delete(routes::calendar::delete),
+        )
+        .route("/calendar/accounts/{id}/sync", post(routes::calendar::sync_now))
+        .route(
+            "/calendar/calendars/{id}",
+            axum::routing::patch(routes::calendar::update_calendar),
+        )
+        .route(
+            "/calendar/events",
+            get(routes::calendar::events).post(routes::calendar::create_event),
+        )
+        .route(
+            "/calendar/events/{id}",
+            get(routes::calendar::get_event)
+                .patch(routes::calendar::update_event)
+                .delete(routes::calendar::delete_event),
+        )
         .route("/chats", get(routes::chats::list))
         .route("/chats/codes", post(routes::chats::create_code))
         .route(

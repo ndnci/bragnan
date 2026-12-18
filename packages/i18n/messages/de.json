@@ -86,6 +86,10 @@
       "admin": {
         "label": "Verwaltung",
         "description": "Was für alle auf dieser Instanz gilt"
+      },
+      "calendar": {
+        "label": "Kalender",
+        "description": "Deine Termine und Fälligkeiten"
       }
     },
     "turn": "Ziehe sie oder drücke die Pfeiltasten, um sie zu drehen"
@@ -234,7 +238,8 @@
       "limits": "Limits und Preise",
       "voices": "Sprachmodelle",
       "outgoing": "Ausgehende E-Mails",
-      "server": "Server"
+      "server": "Server",
+      "calendars": "Kalender"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -941,7 +946,8 @@
       "no_manager": "Dafür braucht es den Manager, den dieser Server nicht hat.",
       "not_clamav": "Unter dieser Adresse hat kein ClamAV geantwortet.",
       "rejected": "Der Mailserver hat diese Nachricht abgelehnt.",
-      "not_image": "Wähle ein PNG-, JPEG- oder WebP-Bild."
+      "not_image": "Wähle ein PNG-, JPEG- oder WebP-Bild.",
+      "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden."
     },
     "payload_too_large": "Das ist größer als erlaubt."
   },
@@ -4617,6 +4623,185 @@
       "indigo": "Indigo",
       "violet": "Violett",
       "pink": "Rosa"
+    }
+  },
+  "calendar": {
+    "untitled": "(Ohne Titel)",
+    "views": {
+      "day": "Tag",
+      "week": "Woche",
+      "month": "Monat"
+    },
+    "view": "Ansicht",
+    "previous": {
+      "day": "Vorheriger Tag",
+      "week": "Vorherige Woche",
+      "month": "Vorheriger Monat"
+    },
+    "next": {
+      "day": "Nächster Tag",
+      "week": "Nächste Woche",
+      "month": "Nächster Monat"
+    },
+    "today": "Heute",
+    "todayShown": "Heute ist schon zu sehen.",
+    "new": "Neuer Termin",
+    "noWritable": "Keiner deiner Kalender nimmt neue Termine an.",
+    "cut": "Zu viele Termine, um alle zu zeigen: wähle eine kürzere Ansicht.",
+    "zone": "Zeiten in {zone}",
+    "loadFailed": "Die Termine konnten nicht geladen werden.",
+    "manage": "Kalender verwalten",
+    "calendars": "Kalender",
+    "calendarsHidden": "Kalender ({count, plural, one {# ausgeblendet} other {# ausgeblendet}})",
+    "hiddenCount": "({count, plural, one {# ausgeblendet} other {# ausgeblendet}})",
+    "shownTitle": "Angezeigte Kalender",
+    "openDay": "{day} anzeigen",
+    "less": "Weniger anzeigen",
+    "more": "{count, plural, one {# weitere} other {# weitere}}",
+    "task": "Fällige Aufgabe: {title}",
+    "taskDone": "Erledigte Aufgabe: {title}",
+    "eventAt": "{title} um {time}",
+    "eventAllDay": "{title}, ganztägig",
+    "allDayOf": "Ganztägig, {day}",
+    "eventFromTo": "{title}, von {start} bis {end}",
+    "form": {
+      "newTitle": "Neuer Termin",
+      "editTitle": "Termin",
+      "gone": "Diesen Termin gibt es nicht mehr.",
+      "readOnly": "Nur lesen",
+      "readOnlyInfo": "Dieser Kalender lässt sich in Bragnan lesen, aber nicht ändern: Ändere den Termin dort, wo er erstellt wurde.",
+      "repeats": "Wiederholt",
+      "repeatsInfo": "Dieser Termin kehrt regelmäßig wieder.",
+      "needsTitle": "Gib dem Termin zuerst einen Titel.",
+      "needsCalendar": "Wähle zuerst einen Kalender.",
+      "saved": "Termin gespeichert.",
+      "created": "Termin erstellt.",
+      "deleted": "Termin gelöscht.",
+      "title": "Titel",
+      "calendar": "Kalender",
+      "calendarFixed": "Ein Termin bleibt in dem Kalender, in dem er erstellt wurde.",
+      "allDay": "Ganztägig",
+      "startDate": "Startdatum",
+      "startTime": "Startzeit",
+      "endDate": "Enddatum",
+      "endTime": "Endzeit",
+      "lastDay": "Letzter Tag",
+      "series": "Dieser Termin wiederholt sich: Eine Änderung gilt für alle Wiederholungen.",
+      "seriesOutlook": "Dieser Termin wiederholt sich: In Outlook ändert sich nur dieser eine.",
+      "repeat": "Wiederholung",
+      "repeatOutlook": "Wiederkehrende Termine legst du vorerst direkt in Outlook an.",
+      "repeatOptions": {
+        "none": "Keine Wiederholung",
+        "daily": "Täglich",
+        "weekly": "Wöchentlich",
+        "monthly": "Monatlich",
+        "yearly": "Jährlich"
+      },
+      "location": "Ort",
+      "description": "Notizen",
+      "zone": "Die Zeiten sind in {zone}, deiner Zeitzone.",
+      "delete": "Löschen",
+      "deleteConfirm": "Diesen Termin löschen?",
+      "deleteSeriesConfirm": "Diesen Termin mit allen Wiederholungen löschen?",
+      "create": "Erstellen"
+    },
+    "openDayWith": "{day} anzeigen ({count, plural, one {# Eintrag} other {# Einträge}})"
+  },
+  "calendars": {
+    "title": "Kalender",
+    "intro": "Dein eigener Bragnan-Kalender und die Kalender, die du verbindest. Dein Assistent liest die angezeigten; er erstellt, verschiebt oder löscht einen Termin erst nach deiner Zustimmung.",
+    "notSetUp": "Die Anmeldung bei diesem Dienst ist auf dieser Instanz noch nicht eingerichtet.",
+    "add": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "ICS-Link"
+    },
+    "adminSetUp": "Um Google oder Outlook anzubieten, registriere Bragnan beim Anbieter als App, setze {variables} für die API und den Worker und starte beide neu. Schritte: {page}.",
+    "askAdmin": "Für Google und Outlook muss ein Administrator die Anmeldung auf dieser Instanz einrichten. CalDAV und ICS-Links funktionieren schon.",
+    "empty": "Noch kein Kalender.",
+    "problems": {
+      "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
+      "unreachable": "Der Dienst hat nicht geantwortet. Bragnan versucht es später erneut.",
+      "needs_sign_in": "Die Anmeldung ist abgelaufen: Melde dich erneut an, damit dieser Kalender aktuell bleibt.",
+      "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
+      "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden.",
+      "too_large": "Dieser Kalender ist zu groß zum Lesen.",
+      "protocol": "Der Dienst hat unerwartet geantwortet.",
+      "refused": "Der Dienst hat die Anfrage abgelehnt.",
+      "other": "Die letzte Synchronisierung ist fehlgeschlagen."
+    },
+    "kinds": {
+      "local": "In Bragnan gespeichert",
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "ICS-Link"
+    },
+    "own": "Dein Bragnan-Kalender",
+    "synced": "synchronisiert {date}",
+    "status": {
+      "ok": "Funktioniert",
+      "error": "Problem"
+    },
+    "statusInfo": {
+      "ok": "Die letzte Synchronisierung hat funktioniert. Bragnan synchronisiert alle paar Minuten erneut.",
+      "error": "Die letzte Synchronisierung ist fehlgeschlagen. Bragnan wartet nach jedem Fehler länger, bis zu zwölf Stunden, und versucht es dann erneut."
+    },
+    "readOnly": "Nur lesen",
+    "readOnlyInfo": "Ein ICS-Link kann gelesen, aber nie geändert werden: Seine Termine kommen von dem, der ihn veröffentlicht.",
+    "readOnlyCalendarInfo": "Du darfst diesen Kalender lesen, aber nicht ändern (er ist so mit dir geteilt).",
+    "signInAgain": "Erneut anmelden",
+    "syncNow": "Jetzt synchronisieren",
+    "syncedNow": "Synchronisiert.",
+    "edit": "Bearbeiten",
+    "delete": "Entfernen",
+    "deleteConfirm": "{name} aus Bragnan entfernen? Die Kalender beim Dienst bleiben unverändert.",
+    "calendarsOf": "Kalender von {name}",
+    "shown": "Angezeigt",
+    "label": "Name in Bragnan",
+    "labelHint": "Damit kannst du „in meinem Arbeitskalender“ sagen.",
+    "checkAndAdd": "Prüfen und hinzufügen",
+    "added": "Kalender hinzugefügt.",
+    "editTitle": "{name} bearbeiten",
+    "newPassword": "Neues App-Passwort",
+    "newPasswordHint": "Leer lassen, um das aktuelle zu behalten. Der Server prüft zuerst das neue.",
+    "caldav": {
+      "title": "CalDAV-Kalender hinzufügen",
+      "service": "Dienst",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Ein anderer CalDAV-Server"
+      },
+      "help": {
+        "icloud": "Verwende die E-Mail-Adresse deines Apple Accounts und ein app-spezifisches Passwort, das du auf account.apple.com unter Anmeldung und Sicherheit erstellst.",
+        "fastmail": "Verwende deinen Fastmail-Login und ein App-Passwort, das du unter Einstellungen, Datenschutz und Sicherheit mit Zugriff auf Kalender erstellst.",
+        "nextcloud": "Verwende deinen Nextcloud-Benutzernamen und ein App-Passwort, das du unter Persönliche Einstellungen, Sicherheit erstellst.",
+        "other": "Gib die Adresse des Servers (oder eines Kalenders), deinen Benutzernamen und ein Passwort an. Bragnan findet die Kalender."
+      },
+      "url": "Serveradresse",
+      "urlHint": "Der Server, dein Principal oder ein Kalender.",
+      "nextcloudUrl": "Deine Nextcloud-Adresse gefolgt von /remote.php/dav",
+      "username": "Benutzername",
+      "icloudUser": "Die E-Mail-Adresse deines Apple Accounts.",
+      "password": "App-Passwort",
+      "passwordHint": "Wird verschlüsselt gespeichert und nie wieder angezeigt."
+    },
+    "ics": {
+      "title": "ICS-Link hinzufügen",
+      "intro": "Ein als Link veröffentlichter Kalender (Schulferien, Teamplan, Sport): nur lesen, jede halbe Stunde geprüft.",
+      "url": "Link",
+      "urlHint": "Beginnt mit https:// oder webcal://. Wird verschlüsselt gespeichert: Solche Links wirken oft wie ein Passwort.",
+      "labelHint": "Standardmäßig der Name des Kalenders."
+    },
+    "outcome": {
+      "auth_failed": "Angemeldet, aber der Kalenderdienst hat den Zugriff abgelehnt.",
+      "unreachable": "Angemeldet, aber der Kalenderdienst hat nicht geantwortet. Versuche es später noch einmal.",
+      "needs_sign_in": "Der Kalenderdienst hat die Anmeldung nicht angenommen. Versuche es noch einmal.",
+      "protocol": "Angemeldet, aber der Kalenderdienst hat unerwartet geantwortet.",
+      "too_many": "Du hast so viele Kalenderkonten verbunden, wie erlaubt sind."
     }
   }
 }

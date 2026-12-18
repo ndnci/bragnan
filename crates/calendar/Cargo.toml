@@ -1,0 +1,47 @@
+[package]
+name = "bragnan-calendar"
+description = "Calendars: accounts at Google, Microsoft, CalDAV servers and ICS links, their sync, events and recurrence."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bragnan-core.workspace = true
+bragnan-db.workspace = true
+bragnan-net.workspace = true
+bragnan-oauth.workspace = true
+bragnan-vault.workspace = true
+base64.workspace = true
+futures-util.workspace = true
+jiff.workspace = true
+# RRULE expansion (RFC 5545 §3.3.10), pinned: the series are expanded in wall-clock time and
+# placed in their time zone with jiff (ADR-0071).
+rrule = "=0.14.0"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# WebDAV/CalDAV multistatus answers (read only, no DTD, no entities).
+roxmltree = "0.21"
+serde.workspace = true
+sha2.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+axum = { workspace = true, optional = true }
+
+[dev-dependencies]
+bragnan-oauth = { workspace = true, features = ["testing"] }
+
+[features]
+# Stand-in Google Calendar, Microsoft Graph and CalDAV servers for other crates' tests.
+testing = ["dep:axum"]

@@ -4698,6 +4698,597 @@
         }
       }
     },
+    "/api/v1/calendar/accounts": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "listCalendarAccounts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccounts"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "createCalendarAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCalendarAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/oauth": {
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "startCalendarOAuth",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarOAuthStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/{id}": {
+      "delete": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "deleteCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarAccountUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/accounts/{id}/sync": {
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "syncCalendarAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account, with the outcome in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarAccount"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/calendars/{id}": {
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/events": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "listCalendarEvents",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Start of the range (RFC 3339).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "End of the range (RFC 3339), at most 400 days after `from`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "calendars",
+            "in": "query",
+            "description": "Only these calendars (comma separated), shown or not; the shown ones by default.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarRange"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "createCalendarEvent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/events/{id}": {
+      "get": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "getCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "deleteCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "calendar"
+        ],
+        "operationId": "updateCalendarEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEvent"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/channels/telegram/webhook": {
       "post": {
         "tags": [
@@ -21135,6 +21726,462 @@
           }
         }
       },
+      "CalendarAccount": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "status",
+          "next_sync_at",
+          "failures",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "failures": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`local`, `google`, `microsoft`, `caldav` or `ics`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "next_sync_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "oauth_account": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who the person is at Google or Microsoft, while the sign-in exists."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, or the last sync's problem (`auth_failed`, `unreachable`, `needs_sign_in`, `not_allowed`,\n`not_calendar`, `too_large`, `protocol`)."
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV: the server address given (ICS addresses are never returned)."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CalendarAccountUpdate": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV: a new password, checked before it is kept."
+          }
+        }
+      },
+      "CalendarAccounts": {
+        "type": "object",
+        "required": [
+          "accounts",
+          "calendars",
+          "providers"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarAccount"
+            },
+            "description": "The person's own calendar comes first."
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarInfo"
+            }
+          },
+          "providers": {
+            "$ref": "#/components/schemas/CalendarProviders"
+          }
+        }
+      },
+      "CalendarEvent": {
+        "type": "object",
+        "required": [
+          "id",
+          "calendar_id",
+          "title",
+          "all_day",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Timed events: RFC 3339. All-day events: the day after the last day."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rrule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The repeat rule (RFC 5545), for a series."
+          },
+          "start": {
+            "type": "string",
+            "description": "Timed events: RFC 3339. All-day events: `YYYY-MM-DD`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "CalendarEventBody": {
+        "type": "object",
+        "required": [
+          "title",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Required to create; ignored when changing."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Timed: RFC 3339. All day: the day after the last day (`YYYY-MM-DD`)."
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CalendarRepeat",
+                "description": "New events only."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "Timed: RFC 3339. All day: `YYYY-MM-DD`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA zone of a timed event (its wall clock when it repeats)."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "CalendarInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "account_id",
+          "name",
+          "writable",
+          "shown",
+          "is_primary"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`#rrggbb`, or none (the interface picks one)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shown": {
+            "type": "boolean",
+            "description": "Shown in the calendar (and given to the agent)."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "writable": {
+            "type": "boolean",
+            "description": "Events can be created, changed and deleted here."
+          }
+        }
+      },
+      "CalendarOAuthStart": {
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "properties": {
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Sign an existing account in again."
+          },
+          "label": {
+            "type": "string",
+            "description": "A name for a new account (the address signed in by default)."
+          },
+          "provider": {
+            "type": "string",
+            "description": "`google` or `microsoft`."
+          }
+        }
+      },
+      "CalendarOccurrence": {
+        "type": "object",
+        "description": "One occurrence in a range: a single event, or one of a series.",
+        "required": [
+          "event_id",
+          "calendar_id",
+          "title",
+          "all_day",
+          "start",
+          "end",
+          "recurring",
+          "status",
+          "writable"
+        ],
+        "properties": {
+          "all_day": {
+            "type": "boolean"
+          },
+          "calendar_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The event (for a series: the series; changing it changes every occurrence)."
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recurring": {
+            "type": "boolean",
+            "description": "One of a series."
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Instants (UTC). For an all-day event: midnight UTC of `start_date` and `end_date`."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All-day events: the first day and the day after the last (`YYYY-MM-DD`)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`confirmed` or `tentative`."
+          },
+          "time_zone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The zone the event was written in."
+          },
+          "title": {
+            "type": "string"
+          },
+          "writable": {
+            "type": "boolean",
+            "description": "It can be changed and deleted."
+          }
+        }
+      },
+      "CalendarProviders": {
+        "type": "object",
+        "required": [
+          "google",
+          "microsoft"
+        ],
+        "properties": {
+          "google": {
+            "type": "boolean",
+            "description": "Sign-in with Google is set up by the administrator."
+          },
+          "microsoft": {
+            "type": "boolean",
+            "description": "Sign-in with Microsoft is set up by the administrator."
+          }
+        }
+      },
+      "CalendarRange": {
+        "type": "object",
+        "required": [
+          "occurrences",
+          "cut"
+        ],
+        "properties": {
+          "cut": {
+            "type": "boolean",
+            "description": "The range held too many events: narrow it."
+          },
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarOccurrence"
+            }
+          }
+        }
+      },
+      "CalendarRepeat": {
+        "type": "string",
+        "description": "How a new event repeats.",
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly"
+        ]
+      },
+      "CalendarUpdate": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`#rrggbb`."
+          },
+          "shown": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Shown in the calendar views (and read by the assistant)."
+          }
+        }
+      },
       "CapabilitiesDto": {
         "type": "object",
         "description": "What a provider kind offers. A given model may still lack a feature; its error is then shown.",
@@ -26072,6 +27119,40 @@
               "null"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "NewCalendarAccount": {
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`caldav` or `ics` (Google and Outlook sign in through `/calendar/accounts/oauth`)."
+          },
+          "label": {
+            "type": "string"
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV only (an app password at iCloud and Fastmail). Never returned."
+          },
+          "url": {
+            "type": "string",
+            "description": "CalDAV: the server, the principal or a calendar address. ICS: the link (kept secret)."
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CalDAV only."
           }
         }
       },
@@ -33357,11 +34438,15 @@
     },
     {
       "name": "oauth",
-      "description": "Connected accounts: sign-ins at other services (email, MCP servers), their state and removal"
+      "description": "Connected accounts: sign-ins at other services (email, calendars, MCP servers), their state and removal"
     },
     {
       "name": "mail",
       "description": "Email accounts (IMAP and SMTP) the agent reads and writes from, and commands received by email"
+    },
+    {
+      "name": "calendar",
+      "description": "Calendars: your own, and Google, Outlook, CalDAV and ICS accounts; events of a range with repeats expanded"
     },
     {
       "name": "voice",

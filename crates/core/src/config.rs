@@ -132,6 +132,16 @@ pub struct Config {
     /// Origins (`scheme://host:port`) on private networks that MCP servers people add may use,
     /// also over HTTP (`BRAGNAN_MCP_PRIVATE`, comma-separated). Other servers must be public HTTPS.
     pub mcp_private: Vec<String>,
+    /// Origins (`scheme://host:port`) on private networks that calendar accounts (CalDAV servers,
+    /// ICS links) may use, also over HTTP (`BRAGNAN_CALENDAR_PRIVATE`, comma-separated). Other
+    /// addresses must be public HTTPS (ADR-0071).
+    pub calendar_private: Vec<String>,
+    /// The Google Calendar API (`BRAGNAN_CALENDAR_GOOGLE_API_URL`, default
+    /// `https://www.googleapis.com`) and Microsoft Graph (`BRAGNAN_CALENDAR_GRAPH_API_URL`, default
+    /// `https://graph.microsoft.com`): overridable for tests and proxies, HTTPS or loopback HTTP
+    /// outside production.
+    pub calendar_google_api: String,
+    pub calendar_graph_api: String,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -572,6 +582,19 @@ impl Config {
         let mail_private_hosts = host_ports_from(&get, "BRAGNAN_MAIL_PRIVATE_HOSTS")?;
         let import_ssh_private_hosts = host_ports_from(&get, "BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS")?;
         let mcp_private = origins_from(&get, "BRAGNAN_MCP_PRIVATE")?;
+        let calendar_private = origins_from(&get, "BRAGNAN_CALENDAR_PRIVATE")?;
+        let calendar_google_api = api_url_from(
+            &get,
+            "BRAGNAN_CALENDAR_GOOGLE_API_URL",
+            "https://www.googleapis.com",
+            mode,
+        )?;
+        let calendar_graph_api = api_url_from(
+            &get,
+            "BRAGNAN_CALENDAR_GRAPH_API_URL",
+            "https://graph.microsoft.com",
+            mode,
+        )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let sandbox = sandbox_from(&get)?;
@@ -673,6 +696,9 @@ impl Config {
             mail_private_hosts,
             import_ssh_private_hosts,
             mcp_private,
+            calendar_private,
+            calendar_google_api,
+            calendar_graph_api,
             oauth_google,
             oauth_microsoft,
             telegram,
@@ -1569,6 +1595,44 @@ mod tests {
         for bad in ["ftp://x", "http://x/path", "http://u:p@x", "http://x/?q", "nope"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn calendar_services_and_private_origins_are_checked() {
+        let base = [
+            ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+            ("DATABASE_URL", "postgres://localhost/x"),
+        ];
+        let c = cfg(&base).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.calendar_google_api, "https://www.googleapis.com");
+        assert_eq!(c.calendar_graph_api, "https://graph.microsoft.com");
+        assert!(c.calendar_private.is_empty());
+        let with = |k: &'static str, v: &'static str| {
+            let mut pairs = base.to_vec();
+            pairs.push((k, v));
+            cfg(&pairs)
+        };
+        let c = with(
+            "BRAGNAN_CALENDAR_PRIVATE",
+            "http://192.168.1.5:5232/, https://nas.lan",
+        )
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            c.calendar_private,
+            vec!["http://192.168.1.5:5232", "https://nas.lan"]
+        );
+        assert!(with("BRAGNAN_CALENDAR_PRIVATE", "http://x/path").is_err());
+        // Plain HTTP only on this computer, and never in production.
+        assert!(with("BRAGNAN_CALENDAR_GOOGLE_API_URL", "http://127.0.0.1:9001").is_err());
+        let mut pairs = base.to_vec();
+        pairs.extend([
+            ("BRAGNAN_MODE", "test"),
+            ("BRAGNAN_CALENDAR_GOOGLE_API_URL", "http://127.0.0.1:9001"),
+        ]);
+        let c = cfg(&pairs).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(c.calendar_google_api, "http://127.0.0.1:9001");
+        pairs.push(("BRAGNAN_CALENDAR_GRAPH_API_URL", "http://graph.example.test"));
+        assert!(cfg(&pairs).is_err());
     }
 
     #[test]

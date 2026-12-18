@@ -42,6 +42,74 @@ its Conventional Commits.
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
 
+### Calendars
+- A **Calendar** in the menu, with day, week and month views: your events and your tasks with a
+  due date, in your time zone. Create, change and delete events in any calendar that allows it.
+- Connect your calendars in **My Bragnan → Calendars**: Google and Outlook by signing in, iCloud,
+  Fastmail, Nextcloud and any CalDAV server with an app password, and ICS links (read only).
+  Choose which calendars are shown. They stay up to date in the background (ADR-0071).
+- Ask Bragnan what is on your calendar or when you are free; it creates, moves or deletes an
+  event only after you approve.
+- For administrators: Google and Outlook use the email sign-in's app with the calendar scopes
+  (docs/operations/calendars.md); `BRAGNAN_CALENDAR_PRIVATE` allows calendar servers on your own
+  network.
+
+### Interface
+- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
+  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
+  and place from one tab to the next, with a scrollbar that matches.
+- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- Messages show at the bottom right, over every window, and never over the composer on a phone.
+- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
+  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
+  are imported.
+- The setup page says when its link is missing, replaced or expired, and follows the right link
+  opened in the same tab.
+- How you know someone is a list in your language, and you can still type your own words.
+- Statistics mention the daily summary of old data only when the period you look at includes it.
+- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
+- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
+  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
+  and place from one tab to the next, with a scrollbar that matches.
+- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
+- **My Bragnan → Email → Add an account** has a searchable list of 26 providers with their logos:
+  Gmail, Outlook.com and Hotmail, Microsoft 365, Yahoo, iCloud, Zoho, Fastmail, Proton Mail
+  (through Bridge), GMX, WEB.DE, IONOS, mailbox.org, Posteo, Telekom, Free, OVHcloud and more.
+  The servers come from each provider's documentation, and the form says what it asks first
+  (an app password, IMAP turned on) with a link to its instructions. Outlook is always listed:
+  while Microsoft sign-in is not set up it is off with the reason, and administrators read where
+  to set it up.
+- Messages show at the bottom right, over every window, and never over the composer on a phone.
+- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
+  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
+  are imported.
+- The setup page says when its link is missing, replaced or expired, and follows the right link
+  opened in the same tab.
+- How you know someone is a list in your language, and you can still type your own words.
+- Statistics mention the daily summary of old data only when the period you look at includes it.
+- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
+- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
+
+### Accounts
+- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
+- A sign-in provider can now open an instance without a setup link or an invitation, when the
+  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
+  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
+  the provider lets in with a verified address. Only turn the second one on for a provider that
+  itself limits who may sign in to your instance. Accounts made this way choose a password in
+  Security when they want one (ADR-0051).
+- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
+- A sign-in provider can now open an instance without a setup link or an invitation, when the
+  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
+  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
+  the provider lets in with a verified address. Only turn the second one on for a provider that
+  itself limits who may sign in to your instance. Accounts made this way choose a password in
+  Security when they want one (ADR-0051).
+
 ### Models
 - **Use a subscription you already have** (My Bragnan → Models): **Continue with ChatGPT** lets
   Bragnan answer with your ChatGPT plan instead of an API key, through OpenAI's sign-in for
@@ -81,31 +149,6 @@ its Conventional Commits.
 ### Health
 - Secrets that still use an older master key are re-encrypted with a button in the health center,
   instead of `bragnan vault rotate`.
-
-### Interface
-- Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
-  invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
-  and place from one tab to the next, with a scrollbar that matches.
-- A button that is off says why, and a badge says what it means, on hover, touch or keyboard.
-- **My Bragnan → Email → Add an account** has a searchable list of 26 providers with their logos:
-  Gmail, Outlook.com and Hotmail, Microsoft 365, Yahoo, iCloud, Zoho, Fastmail, Proton Mail
-  (through Bridge), GMX, WEB.DE, IONOS, mailbox.org, Posteo, Telekom, Free, OVHcloud and more.
-  The servers come from each provider's documentation, and the form says what it asks first
-  (an app password, IMAP turned on) with a link to its instructions. Outlook is always listed:
-  while Microsoft sign-in is not set up it is off with the reason, and administrators read where
-  to set it up.
-- Messages show at the bottom right, over every window, and never over the composer on a phone.
-- Every password manager is listed in **Vault → Password managers** with what it allows: 1Password
-  stays connected, Bitwarden is read directly or from a file, Proton Pass, LastPass and CSV files
-  are imported.
-- The setup page says when its link is missing, replaced or expired, and follows the right link
-  opened in the same tab.
-- How you know someone is a list in your language, and you can still type your own words.
-- Statistics mention the daily summary of old data only when the period you look at includes it.
-- Fixed: help texts that showed their code or raw tags, and clocks that did not match the server.
-- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
-  the button at the right edge after a panel was closed.
-- Fixed: a subtask, link or reminder you were typing in a task was erased when the task was saved.
 
 ### Automations
 - **Automations come from the chat.** Ask for something that repeats or needs watching ("tell me
@@ -190,15 +233,6 @@ its Conventional Commits.
   chose (ADR-0067).
 - Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
   the button at the right edge after a panel was closed.
-
-### Accounts
-- Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
-- A sign-in provider can now open an instance without a setup link or an invitation, when the
-  operator says so: `BRAGNAN_OIDC_OWNER_SUBJECT` names the person whose first sign-in creates the
-  first administrator, and `BRAGNAN_OIDC_CREATE_ACCOUNTS=true` gives a regular account to anyone
-  the provider lets in with a verified address. Only turn the second one on for a provider that
-  itself limits who may sign in to your instance. Accounts made this way choose a password in
-  Security when they want one (ADR-0051).
 
 ### Vault
 - Keep payment cards in the vault: only their brand and last four digits are shown until you

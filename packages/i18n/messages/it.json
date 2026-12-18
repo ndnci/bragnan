@@ -86,6 +86,10 @@
       "admin": {
         "label": "Amministrazione",
         "description": "Ciò che vale per tutti su questa istanza"
+      },
+      "calendar": {
+        "label": "Calendario",
+        "description": "I tuoi eventi e le tue scadenze"
       }
     },
     "turn": "Trascinala o usa le frecce per girarla"
@@ -234,7 +238,8 @@
       "limits": "Limiti e prezzi",
       "voices": "Modelli vocali",
       "outgoing": "Posta in uscita",
-      "server": "Server"
+      "server": "Server",
+      "calendars": "Calendari"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -941,7 +946,8 @@
       "no_manager": "Serve il manager, che questo server non ha.",
       "not_clamav": "Nessun ClamAV ha risposto a questo indirizzo.",
       "rejected": "Il server di posta ha rifiutato questo messaggio.",
-      "not_image": "Scegli un’immagine PNG, JPEG o WebP."
+      "not_image": "Scegli un’immagine PNG, JPEG o WebP.",
+      "not_calendar": "Nessun calendario trovato a questo indirizzo."
     },
     "payload_too_large": "Supera la dimensione consentita."
   },
@@ -4617,6 +4623,185 @@
       "indigo": "Indaco",
       "violet": "Viola",
       "pink": "Rosa"
+    }
+  },
+  "calendar": {
+    "untitled": "(Senza titolo)",
+    "views": {
+      "day": "Giorno",
+      "week": "Settimana",
+      "month": "Mese"
+    },
+    "view": "Vista",
+    "previous": {
+      "day": "Giorno precedente",
+      "week": "Settimana precedente",
+      "month": "Mese precedente"
+    },
+    "next": {
+      "day": "Giorno successivo",
+      "week": "Settimana successiva",
+      "month": "Mese successivo"
+    },
+    "today": "Oggi",
+    "todayShown": "Oggi è già sullo schermo.",
+    "new": "Nuovo evento",
+    "noWritable": "Nessuno dei tuoi calendari accetta nuovi eventi.",
+    "cut": "Troppi eventi per mostrarli tutti: scegli una vista più breve.",
+    "zone": "Orari in {zone}",
+    "loadFailed": "Non è stato possibile caricare gli eventi.",
+    "manage": "Gestisci i calendari",
+    "calendars": "Calendari",
+    "calendarsHidden": "Calendari ({count, plural, one {# nascosto} other {# nascosti}})",
+    "hiddenCount": "({count, plural, one {# nascosto} other {# nascosti}})",
+    "shownTitle": "Calendari mostrati",
+    "openDay": "Mostra {day}",
+    "less": "Mostra meno",
+    "more": "{count, plural, one {altri #} other {altri #}}",
+    "task": "Attività in scadenza: {title}",
+    "taskDone": "Attività completata: {title}",
+    "eventAt": "{title} alle {time}",
+    "eventAllDay": "{title}, tutto il giorno",
+    "allDayOf": "Tutto il giorno, {day}",
+    "eventFromTo": "{title}, dalle {start} alle {end}",
+    "form": {
+      "newTitle": "Nuovo evento",
+      "editTitle": "Evento",
+      "gone": "Questo evento non esiste più.",
+      "readOnly": "Sola lettura",
+      "readOnlyInfo": "Questo calendario si può leggere ma non modificare da Bragnan: modifica l’evento dove è stato creato.",
+      "repeats": "Si ripete",
+      "repeatsInfo": "Questo evento ritorna con regolarità.",
+      "needsTitle": "Dai prima un titolo all’evento.",
+      "needsCalendar": "Scegli prima un calendario.",
+      "saved": "Evento salvato.",
+      "created": "Evento creato.",
+      "deleted": "Evento eliminato.",
+      "title": "Titolo",
+      "calendar": "Calendario",
+      "calendarFixed": "Un evento resta nel calendario in cui è stato creato.",
+      "allDay": "Tutto il giorno",
+      "startDate": "Data di inizio",
+      "startTime": "Ora di inizio",
+      "endDate": "Data di fine",
+      "endTime": "Ora di fine",
+      "lastDay": "Ultimo giorno",
+      "series": "Questo evento si ripete: modificarlo cambia tutte le occorrenze.",
+      "seriesOutlook": "Questo evento si ripete: in Outlook cambia solo questa occorrenza.",
+      "repeat": "Ripetizione",
+      "repeatOutlook": "Per ora gli eventi ripetuti si creano in Outlook.",
+      "repeatOptions": {
+        "none": "Non si ripete",
+        "daily": "Ogni giorno",
+        "weekly": "Ogni settimana",
+        "monthly": "Ogni mese",
+        "yearly": "Ogni anno"
+      },
+      "location": "Luogo",
+      "description": "Note",
+      "zone": "Gli orari sono in {zone}, il tuo fuso orario.",
+      "delete": "Elimina",
+      "deleteConfirm": "Eliminare questo evento?",
+      "deleteSeriesConfirm": "Eliminare questo evento e tutte le sue ripetizioni?",
+      "create": "Crea"
+    },
+    "openDayWith": "Mostra {day} ({count, plural, one {# elemento} other {# elementi}})"
+  },
+  "calendars": {
+    "title": "Calendari",
+    "intro": "Il tuo calendario Bragnan e i calendari che colleghi. Il tuo assistente legge quelli mostrati; crea, sposta o elimina un evento solo dopo la tua approvazione.",
+    "notSetUp": "L’accesso a questo servizio non è ancora configurato su questa istanza.",
+    "add": {
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "Link ICS"
+    },
+    "adminSetUp": "Per offrire Google o Outlook, registra Bragnan come app presso il fornitore, imposta {variables} per l’API e il worker, poi riavviali. Passaggi: {page}.",
+    "askAdmin": "Google e Outlook richiedono che un amministratore configuri l’accesso su questa istanza. CalDAV e i link ICS funzionano già.",
+    "empty": "Ancora nessun calendario.",
+    "problems": {
+      "auth_failed": "Il servizio ha rifiutato questo nome utente e questa password. Usa una password per app.",
+      "unreachable": "Il servizio non ha risposto. Bragnan riproverà più tardi.",
+      "needs_sign_in": "L’accesso è scaduto: accedi di nuovo per tenere aggiornato questo calendario.",
+      "not_allowed": "Questo indirizzo non è consentito da questo server.",
+      "not_calendar": "Nessun calendario trovato a questo indirizzo.",
+      "too_large": "Questo calendario è troppo grande per essere letto.",
+      "protocol": "Il servizio ha risposto in modo inatteso.",
+      "refused": "Il servizio ha rifiutato la richiesta.",
+      "other": "L’ultima sincronizzazione non è riuscita."
+    },
+    "kinds": {
+      "local": "Conservato in Bragnan",
+      "google": "Google",
+      "microsoft": "Outlook",
+      "caldav": "CalDAV",
+      "ics": "Link ICS"
+    },
+    "own": "Il tuo calendario Bragnan",
+    "synced": "sincronizzato {date}",
+    "status": {
+      "ok": "Funziona",
+      "error": "Problema"
+    },
+    "statusInfo": {
+      "ok": "L’ultima sincronizzazione è riuscita. Bragnan sincronizza di nuovo ogni pochi minuti.",
+      "error": "L’ultima sincronizzazione non è riuscita. Bragnan aspetta di più dopo ogni errore, fino a dodici ore, poi riprova."
+    },
+    "readOnly": "Sola lettura",
+    "readOnlyInfo": "Un link ICS si può leggere, mai modificare: i suoi eventi vengono da chi lo pubblica.",
+    "readOnlyCalendarInfo": "Puoi leggere questo calendario ma non modificarlo (ti è condiviso così).",
+    "signInAgain": "Accedi di nuovo",
+    "syncNow": "Sincronizza ora",
+    "syncedNow": "Sincronizzato.",
+    "edit": "Modifica",
+    "delete": "Rimuovi",
+    "deleteConfirm": "Rimuovere {name} da Bragnan? I calendari presso il servizio non vengono modificati.",
+    "calendarsOf": "Calendari di {name}",
+    "shown": "Mostrato",
+    "label": "Nome in Bragnan",
+    "labelHint": "Ti permette di dire “nel mio calendario di lavoro”.",
+    "checkAndAdd": "Verifica e aggiungi",
+    "added": "Calendario aggiunto.",
+    "editTitle": "Modifica {name}",
+    "newPassword": "Nuova password per app",
+    "newPasswordHint": "Lascia vuoto per mantenere quella attuale. Il server verifica prima quella nuova.",
+    "caldav": {
+      "title": "Aggiungi un calendario CalDAV",
+      "service": "Servizio",
+      "presets": {
+        "icloud": "iCloud",
+        "fastmail": "Fastmail",
+        "nextcloud": "Nextcloud",
+        "other": "Un altro server CalDAV"
+      },
+      "help": {
+        "icloud": "Usa l’email del tuo Account Apple e una password specifica per app creata su account.apple.com, in Accesso e sicurezza.",
+        "fastmail": "Usa il tuo accesso Fastmail e una password per app creata in Impostazioni, Privacy e sicurezza, con accesso ai calendari.",
+        "nextcloud": "Usa il tuo nome utente Nextcloud e una password per app creata in Impostazioni personali, Sicurezza.",
+        "other": "Indica l’indirizzo del server (o di un calendario), il tuo nome utente e una password. Bragnan trova i calendari."
+      },
+      "url": "Indirizzo del server",
+      "urlHint": "Il server, il tuo principal o un calendario.",
+      "nextcloudUrl": "Il tuo indirizzo Nextcloud seguito da /remote.php/dav",
+      "username": "Nome utente",
+      "icloudUser": "L’email del tuo Account Apple.",
+      "password": "Password per app",
+      "passwordHint": "Conservata cifrata, mai più mostrata."
+    },
+    "ics": {
+      "title": "Aggiungi un link ICS",
+      "intro": "Un calendario pubblicato come link (vacanze scolastiche, turni di squadra, sport): sola lettura, controllato ogni mezz’ora.",
+      "url": "Link",
+      "urlHint": "Inizia con https:// o webcal://. Conservato cifrato: questi link spesso valgono come password.",
+      "labelHint": "Il nome del calendario, per impostazione predefinita."
+    },
+    "outcome": {
+      "auth_failed": "Accesso eseguito, ma il servizio di calendario ha rifiutato l’accesso.",
+      "unreachable": "Accesso eseguito, ma il servizio di calendario non ha risposto. Riprova più tardi.",
+      "needs_sign_in": "Il servizio di calendario non ha accettato l’accesso. Riprova.",
+      "protocol": "Accesso eseguito, ma il servizio di calendario ha risposto in modo inatteso.",
+      "too_many": "Hai collegato il numero massimo di account di calendario."
     }
   }
 }

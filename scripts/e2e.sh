@@ -18,6 +18,7 @@ SITE_PORT=18094
 MODELS_PORT=18095
 MANAGER_PORT=18096
 SUBSCRIPTIONS_PORT=18097
+CALENDAR_PORT=18098
 LOG_DIR="$(mktemp -d)"
 web_pid=""
 idp_pid=""
@@ -28,6 +29,7 @@ sandbox_pid=""
 site_pid=""
 models_pid=""
 manager_pid=""
+calendar_pid=""
 worker_pid=""
 api_pid=""
 cleanup() {
@@ -43,6 +45,7 @@ cleanup() {
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true
   [ -n "$models_pid" ] && kill "$models_pid" 2>/dev/null || true
   [ -n "$manager_pid" ] && kill "$manager_pid" 2>/dev/null || true
+  [ -n "$calendar_pid" ] && kill "$calendar_pid" 2>/dev/null || true
   [ -n "$api_pid" ] && kill "$api_pid" 2>/dev/null || true
   docker stop bragnan-e2e-api bragnan-e2e-worker >/dev/null 2>&1 || true
   compose_dev exec -T postgres dropdb -U postgres --if-exists "$DB" >/dev/null 2>&1 || true
@@ -50,7 +53,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT; do
+for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
 
@@ -99,6 +102,10 @@ subscriptions_pid=$!
 export BRAGNAN_CHATGPT_ISSUER="http://127.0.0.1:$SUBSCRIPTIONS_PORT" \
   BRAGNAN_CHATGPT_API_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT/v1" \
   BRAGNAN_OPENROUTER_URL="http://127.0.0.1:$SUBSCRIPTIONS_PORT"
+# A test-only CalDAV server and ICS feed (apps/web/e2e/fake-calendar.mjs) for the calendar story.
+PORT=$CALENDAR_PORT node apps/web/e2e/fake-calendar.mjs >"$LOG_DIR/calendar.log" 2>&1 &
+calendar_pid=$!
+export BRAGNAN_CALENDAR_PRIVATE="http://127.0.0.1:$CALENDAR_PORT"
 APP_PACKAGE=""
 REGISTRY_PACKAGE=""
 if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -q wasm32-unknown-unknown; then
@@ -187,7 +194,7 @@ if (cd apps/extension && WXT_BRAGNAN_ALLOW_HTTP=true WXT_BRAGNAN_HOSTS="http://l
 fi
 
 docker run --rm --network host --ipc=host --user "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
+  -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e CALENDAR_PORT="$CALENDAR_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \

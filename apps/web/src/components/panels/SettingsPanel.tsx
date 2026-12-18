@@ -34,6 +34,7 @@ import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
+import { CalendarSettings } from "./CalendarSettings";
 import { ChatsSettings } from "./ChatsSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { ImportSettings } from "./ImportSettings";
@@ -62,6 +63,7 @@ export const sections: Record<string, React.ComponentType> = {
   permissions: PermissionsSettings,
   storage: StorageSettings,
   email: MailSettings,
+  calendars: CalendarSettings,
   instance: InstanceSettings,
   providers: SharedModelsSettings,
   limits: InstanceLimitsSettings,

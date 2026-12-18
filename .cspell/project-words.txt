@@ -55,6 +55,10 @@ BYSECOND
 BYSETPOS
 BYWEEKNO
 BYYEARDAY
+caldav
+calendarlist
+calname
+cals
 cand
 cardnumber
 ccnum
@@ -64,6 +68,7 @@ CGNAT
 chacha
 checkins
 checkpointed
+chrono
 citext
 cksum
 clamav
@@ -82,6 +87,7 @@ createapp
 creds
 CRET
 ctap
+datelike
 dateutil
 datname
 Davefx
@@ -95,6 +101,7 @@ decryptable
 deeplinks
 Deepseek
 defaultdict
+deltatoken
 demux
 DGGML
 Dgreenmail
@@ -104,6 +111,8 @@ dokploy
 domcontentloaded
 dotenvy
 DPEHPK
+dtend
+dtstamp
 DTSTART
 dups
 DWHISPER
@@ -118,6 +127,8 @@ evilexample
 evilpypi
 evilshop
 examplebucket
+exdate
+exdates
 exposable
 extversion
 Fapi
@@ -141,6 +152,8 @@ FSIZE
 ftyp
 gapless
 geminicli
+getctag
+getetag
 getpid
 getrandom
 GEZD
@@ -169,8 +182,10 @@ hostable
 hosters
 Hostinger
 hotp
+hrefs
 hsts
 huggingface
+ical
 iconbtn
 idlen
 IHDR
@@ -183,8 +198,8 @@ inrel
 INSTREAM
 intfloat
 inwind
-IONOS
 ionos
+IONOS
 iorigin
 ipath
 isready
@@ -220,6 +235,7 @@ MAKEFLAGS
 Malo
 MASTERKEY
 mawk
+maxpagesize
 MAXTIME
 memsize
 messageformat
@@ -236,6 +252,8 @@ MPLE
 mrelease
 MTOK
 multiarch
+multiget
+multistatus
 mynotes
 MZXW
 navicon
@@ -293,7 +311,10 @@ Posteo
 preopened
 presentationml
 Pressable
+prodid
 PROPFIND
+propstat
+propstats
 protonmail
 protonpass
 pyfunction
@@ -305,6 +326,9 @@ quicktime
 QUJD
 Qulcy
 qwen
+Radicale
+rdate
+rdates
 readyz
 REALBASE
 REEXEC
@@ -312,10 +336,12 @@ refreshtoken
 regconfig
 reindexing
 Relaynest
+replacen
 replayable
 reprompt
 reqs
 reqwest
+resourcetype
 restic
 riccardo
 RIFFAUDIO
@@ -326,6 +352,7 @@ rocketmail
 rolname
 Rootfs
 ROWTYPE
+roxmltree
 rposition
 RRULE
 RRULEs
@@ -355,6 +382,7 @@ sidechain
 Sigstore
 siwc
 siwis
+skiptoken
 smtppro
 SMTPS
 SPDY
@@ -362,6 +390,8 @@ splitn
 spreadsheetml
 sqlx
 sslmode
+standin
+standups
 statfs
 strs
 stty
@@ -378,6 +408,7 @@ teamnotes
 thiserror
 threeds
 timedatectl
+timelike
 tini
 tmpfs
 tolower
@@ -388,8 +419,8 @@ TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
 trimpath
-Tuta
 tuta
+Tuta
 tutanota
 Tutanota
 tzdb
@@ -399,19 +430,26 @@ unionpay
 Unlicense
 unrun
 unstub
+upserts
 urandom
 ustar
 utoipa
+valarm
 vaultimport
+vcalendar
 vcard
-virgilio
+vevent
+vevents
 Virgilio
+virgilio
 Vixie
 voxtral
+vtimezone
 wamid
 wasip
 Wasmtime
 webauthn
+webcal
 webde
 webmock
 webpush

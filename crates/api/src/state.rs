@@ -44,6 +44,8 @@ pub struct AppState {
     pub outgoing: bragnan_notify::outgoing::Outgoing,
     /// OAuth sign-in for email and MCP servers (C-005).
     pub oauth: bragnan_oauth::Clients,
+    /// Calendar services (ADR-0071): where Google and Graph are, and private CalDAV origins.
+    pub calendar: bragnan_calendar::Settings,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
     pub sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// The instance's voice service, when configured (ADR-0031).
@@ -90,6 +92,7 @@ impl AppState {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: bragnan_oauth::Clients::from_config(&cfg),
                 })
+                .with_calendar(bragnan_calendar::Settings::from_config(&cfg))
                 .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(&cfg))
                 .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
                     &cfg,
@@ -100,6 +103,7 @@ impl AppState {
                 bragnan_notify::outgoing::Outgoing::default()
             }),
             oauth: bragnan_oauth::Clients::from_config(&cfg),
+            calendar: bragnan_calendar::Settings::from_config(&cfg),
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(&cfg),
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
