@@ -246,7 +246,9 @@ static DELEGATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Delegate a sub-task",
     description: "Hands a self-contained sub-task to a helper agent that works with the same \
                   permissions (never more) and returns its result. Use it only for independent parts \
-                  of a larger task. The helper cannot ask the user for approval.",
+                  of a larger task. The helper cannot ask the user for approval. Set kind to \"code\" \
+                  when the sub-task is writing, running or fixing code (programs, apps, automation \
+                  scripts): the helper then works on the stronger models when they are available.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -256,6 +258,12 @@ static DELEGATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "items": { "type": "string", "maxLength": 64 },
                 "maxItems": 20,
                 "description": "Tool names the helper may use (a subset of yours). Empty: none."
+            },
+            "kind": {
+                "type": "string",
+                "enum": ["general", "code"],
+                "default": "general",
+                "description": "\"code\" for a sub-task that writes, runs or fixes code; otherwise \"general\"."
             }
         },
         "required": ["task"],

@@ -1,0 +1,491 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Choosing a model per message (ADR-0076): who may choose, the choice sent with a message, the
+//! choice kept for every message, and that only the right people change the settings.
+
+use std::sync::Arc;
+
+use axum::{Router, body::Body};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use http::{HeaderMap, Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+use uuid::Uuid;
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, Value) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let (parts, body) = res.into_parts();
+    let bytes = body.collect().await.expect("body").to_bytes();
+    (
+        parts.status,
+        parts.headers,
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+    )
+}
+
+fn cookie(headers: &HeaderMap, name: &str) -> String {
+    headers
+        .get_all(header::SET_COOKIE)
+        .iter()
+        .find_map(|v| v.to_str().ok()?.split(';').next()?.strip_prefix(name))
+        .map(str::to_owned)
+        .unwrap_or_default()
+}
+
+struct Person {
+    app: Router,
+    session: String,
+    csrf: String,
+    scope: Scope,
+}
+
+impl Person {
+    async fn send(&self, method: &str, uri: &str, body: Value) -> (StatusCode, Value) {
+        let req = Request::builder()
+            .method(method)
+            .uri(format!("/api/v1{uri}"))
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(
+                header::COOKIE,
+                format!("bragnan_session={}; bragnan_csrf={}", self.session, self.csrf),
+            )
+            .header("x-csrf-token", &self.csrf)
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap();
+        let (status, _, v) = call(&self.app, req).await;
+        (status, v)
+    }
+
+    /// Sends a message; the run is only queued (no worker here).
+    async fn ask(&self, body: Value) -> (StatusCode, Value) {
+        let mut body = body;
+        body["text"] = json!("hello");
+        self.send("POST", "/runs", body).await
+    }
+
+    async fn choice(&self, place: Option<&str>) -> Value {
+        let uri = match place {
+            Some(ws) => format!("/models/choice?workspace_id={ws}"),
+            None => "/models/choice".into(),
+        };
+        let (s, v) = self.send("GET", &uri, Value::Null).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+        v
+    }
+}
+
+async fn person(db: &Db, app: &Router, headers: &HeaderMap, email: &str) -> Person {
+    let (tenant_id, user_id): (Uuid, Uuid) =
+        sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = $1::citext")
+            .bind(email)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    Person {
+        app: app.clone(),
+        session: cookie(headers, "bragnan_session="),
+        csrf: cookie(headers, "bragnan_csrf="),
+        scope: Scope { tenant_id, user_id },
+    }
+}
+
+/// An instance with an administrator, Ada, and a member, Bob; two shared providers.
+async fn instance() -> (Db, Person, Person, String, String) {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-choice-{}", Uuid::now_v7()));
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let public = |uri: &str, body: Value| {
+        Request::post(uri)
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let (_, h, _) = call(
+        &app,
+        public(
+            "/api/v1/setup/bootstrap",
+            json!({ "token": token.expose(), "email": "ada@example.test", "password": "correct horse battery staple",
+                    "display_name": "Ada", "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    let ada = person(&db, &app, &h, "ada@example.test").await;
+    let (_, inv) = ada
+        .send("POST", "/invitations", json!({ "email": "bob@example.test" }))
+        .await;
+    let token = inv["link"].as_str().unwrap().split("token=").nth(1).unwrap();
+    let (_, h, _) = call(
+        &app,
+        public(
+            "/api/v1/invitations/accept",
+            json!({ "token": token, "display_name": "Bob", "password": "another long passphrase",
+                    "locale": "en", "timezone": "UTC" }),
+        ),
+    )
+    .await;
+    let bob = person(&db, &app, &h, "bob@example.test").await;
+    let key = "sk-0123456789abcdef";
+    let mut ids = Vec::new();
+    for (kind, model) in [("openai", "team-model"), ("mistral", "other-model")] {
+        let (s, v) = ada
+            .send(
+                "POST",
+                "/providers",
+                json!({ "kind": kind, "api_key": key, "default_model": model, "shared": true }),
+            )
+            .await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+        ids.push(v["id"].as_str().unwrap().to_owned());
+    }
+    (db, ada, bob, ids[0].clone(), ids[1].clone())
+}
+
+/// Queued runs are let go, so that the limit on runs in progress never gets in the way.
+async fn settle(db: &Db) {
+    sqlx::query("UPDATE runs SET status = 'cancelled' WHERE status = 'queued'")
+        .execute(db.system())
+        .await
+        .unwrap();
+}
+
+fn field(v: &Value) -> (&str, &str) {
+    (
+        v["fields"][0]["field"].as_str().unwrap_or_default(),
+        v["fields"][0]["code"].as_str().unwrap_or_default(),
+    )
+}
+
+fn pick(provider: &str, model: &str) -> Value {
+    json!({ "model": { "provider_id": provider, "model": model } })
+}
+
+#[tokio::test]
+async fn the_instance_setting_decides_who_chooses_and_which_models() {
+    let (db, ada, bob, team, other) = instance().await;
+
+    // By default anyone chooses any model they may use, for one message.
+    let v = bob.choice(None).await;
+    assert_eq!(v["allowed"], true);
+    let listed: Vec<&str> = v["models"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| m["model"].as_str().unwrap())
+        .collect();
+    assert_eq!(listed, ["team-model", "other-model"]);
+    let (s, v) = bob.ask(pick(&team, "team-model")).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["run"]["model_chosen_by"], "message");
+    // Once: the next message follows the settings.
+    let (_, v) = bob.ask(json!({})).await;
+    assert_eq!(v["run"]["model_chosen_by"], Value::Null);
+    settle(&db).await;
+
+    // A model the provider does not offer, or a provider that does not exist, is refused.
+    let (s, v) = bob.ask(pick(&team, "made-up")).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("model", "model_unknown"))
+    );
+    let (s, v) = bob.ask(pick(&Uuid::now_v7().to_string(), "team-model")).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("model", "model_unavailable"))
+    );
+
+    // Only administrators read and change the instance's setting.
+    for (method, uri, body) in [
+        ("GET", "/admin/models/settings", Value::Null),
+        ("PUT", "/admin/models/choice", json!({ "mode": "off" })),
+        ("PUT", "/admin/models/code", json!({ "enabled": false })),
+    ] {
+        let (s, _) = bob.send(method, uri, body).await;
+        assert_eq!(s, StatusCode::FORBIDDEN, "{method} {uri}");
+    }
+    let (s, v) = ada.send("GET", "/admin/models/settings", Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        v,
+        json!({ "choice": { "mode": "all", "models": [] }, "code_on_performance": true,
+                "performance_configured": false })
+    );
+    let (s, v) = ada
+        .send(
+            "PUT",
+            "/admin/models/choice",
+            json!({ "mode": "list", "models": [] }),
+        )
+        .await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("models", "required"))
+    );
+
+    // A list: only the models it names.
+    let (s, v) = ada
+        .send(
+            "PUT",
+            "/admin/models/choice",
+            json!({ "mode": "list", "models": ["team-model"] }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let v = bob.choice(None).await;
+    assert_eq!(v["models"].as_array().unwrap().len(), 1);
+    let (s, v) = bob.ask(pick(&other, "other-model")).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::FORBIDDEN, ("model", "model_not_allowed"))
+    );
+    let (s, _) = bob.ask(pick(&team, "team-model")).await;
+    assert_eq!(s, StatusCode::CREATED);
+    settle(&db).await;
+
+    // Off: nobody chooses, and the list of models is empty.
+    let (s, _) = ada
+        .send("PUT", "/admin/models/choice", json!({ "mode": "off" }))
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let v = bob.choice(None).await;
+    assert_eq!(
+        (v["allowed"].clone(), v["off_by"].clone()),
+        (json!(false), json!("instance"))
+    );
+    assert!(v["models"].as_array().unwrap().is_empty());
+    let (s, v) = bob.ask(pick(&team, "team-model")).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::FORBIDDEN, ("model", "model_choice_off"))
+    );
+    let (s, v) = bob
+        .send(
+            "PUT",
+            "/models/choice",
+            json!({ "provider_id": team, "model": "team-model" }),
+        )
+        .await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::FORBIDDEN, ("model", "model_choice_off"))
+    );
+}
+
+#[tokio::test]
+async fn a_kept_choice_lasts_and_goes_when_it_is_no_longer_allowed() {
+    let (db, ada, bob, team, other) = instance().await;
+
+    let (s, v) = bob
+        .send(
+            "PUT",
+            "/models/choice",
+            json!({ "provider_id": team, "model": "team-model" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["kept"]["model"], "team-model");
+    assert_eq!(v["kept"]["refused"], Value::Null);
+    for _ in 0..2 {
+        let (s, v) = bob.ask(json!({})).await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+        assert_eq!(v["run"]["model_chosen_by"], "kept");
+    }
+    // One message may still name another model.
+    let (_, v) = bob.ask(pick(&other, "other-model")).await;
+    assert_eq!(v["run"]["model_chosen_by"], "message");
+    settle(&db).await;
+
+    // Kept choices are each person's own (row-level security).
+    assert_eq!(ada.choice(None).await["kept"], Value::Null);
+    let mut tx = db.scoped(ada.scope).await.unwrap();
+    let seen: i64 = sqlx::query_scalar("SELECT count(*) FROM model_choices")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(seen, 0);
+    let written = sqlx::query(
+        "INSERT INTO model_choices (user_id, tenant_id, provider_id, model) VALUES ($1, $2, $3, 'x')",
+    )
+    .bind(bob.scope.user_id)
+    .bind(bob.scope.tenant_id)
+    .bind(Uuid::parse_str(&team).unwrap())
+    .execute(&mut *tx)
+    .await;
+    assert!(written.is_err(), "nobody writes another person's choice");
+    drop(tx);
+    let (_, v) = ada.ask(json!({})).await;
+    assert_eq!(v["run"]["model_chosen_by"], Value::Null);
+    settle(&db).await;
+
+    // The administrator leaves it out: the choice shows as refused, the next message is refused
+    // once saying it was removed, and the one after follows the settings.
+    let (s, _) = ada
+        .send(
+            "PUT",
+            "/admin/models/choice",
+            json!({ "mode": "list", "models": ["other-model"] }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let v = bob.choice(None).await;
+    assert_eq!(v["kept"]["refused"], "model_not_allowed");
+    assert_eq!(v["kept"]["refused_here_only"], false);
+    let (s, v) = bob.ask(json!({})).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::CONFLICT, ("kept_model", "model_not_allowed"))
+    );
+    assert_eq!(bob.choice(None).await["kept"], Value::Null);
+    let (s, v) = bob.ask(json!({})).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["run"]["model_chosen_by"], Value::Null);
+
+    // Cleared by the person.
+    let (s, _) = bob
+        .send(
+            "PUT",
+            "/models/choice",
+            json!({ "provider_id": other, "model": "other-model" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, _) = bob.send("DELETE", "/models/choice", Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(bob.choice(None).await["kept"], Value::Null);
+}
+
+#[tokio::test]
+async fn a_shared_space_decides_for_work_in_it() {
+    let (db, ada, bob, team, _) = instance().await;
+    let (s, v) = bob
+        .send("POST", "/workspaces", json!({ "kind": "team", "name": "Studio" }))
+        .await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let studio = v["id"].as_str().unwrap().to_owned();
+    // Ada joins as a plain member.
+    sqlx::query(
+        "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')",
+    )
+    .bind(ada.scope.tenant_id)
+    .bind(Uuid::parse_str(&studio).unwrap())
+    .bind(ada.scope.user_id)
+    .execute(db.system())
+    .await
+    .unwrap();
+
+    // Off by default in a shared space; the personal space follows the instance.
+    let (s, v) = bob
+        .send("GET", &format!("/workspaces/{studio}/model-choice"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        v,
+        json!({ "choice": { "mode": "off", "models": [] }, "can_manage": true })
+    );
+    let v = bob.choice(Some(&studio)).await;
+    assert_eq!(
+        (v["allowed"].clone(), v["off_by"].clone()),
+        (json!(false), json!("workspace"))
+    );
+    let mut here = pick(&team, "team-model");
+    here["workspace_id"] = json!(studio);
+    let (s, v) = bob.ask(here.clone()).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::FORBIDDEN, ("model", "model_choice_off"))
+    );
+    let (s, v) = bob.ask(pick(&team, "team-model")).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+
+    // A kept choice is not used there, and stays for elsewhere.
+    let (s, _) = bob
+        .send(
+            "PUT",
+            "/models/choice",
+            json!({ "provider_id": team, "model": "team-model" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let v = bob.choice(Some(&studio)).await;
+    assert_eq!(v["kept"]["refused_here_only"], true);
+    let (s, v) = bob.ask(json!({ "workspace_id": studio })).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["run"]["model_chosen_by"], Value::Null);
+    assert_eq!(bob.choice(None).await["kept"]["model"], "team-model");
+    settle(&db).await;
+
+    // A member who is not an administrator of the space cannot change it; its owner can.
+    let (s, v) = ada
+        .send("GET", &format!("/workspaces/{studio}/model-choice"), Value::Null)
+        .await;
+    assert_eq!((s, v["can_manage"].clone()), (StatusCode::OK, json!(false)));
+    let (s, _) = ada
+        .send(
+            "PUT",
+            &format!("/workspaces/{studio}/model-choice"),
+            json!({ "mode": "all" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, v) = bob
+        .send(
+            "PUT",
+            &format!("/workspaces/{studio}/model-choice"),
+            json!({ "mode": "all" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let (s, v) = bob.ask(here).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["run"]["model_chosen_by"], "message");
+
+    // A personal space has no setting of its own; a space one is not in is refused.
+    let personal: Uuid = sqlx::query_scalar("SELECT workspace_id FROM agents WHERE owner_user_id = $1")
+        .bind(bob.scope.user_id)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    let (s, v) = bob
+        .send(
+            "PUT",
+            &format!("/workspaces/{personal}/model-choice"),
+            json!({ "mode": "all" }),
+        )
+        .await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("workspace_id", "personal"))
+    );
+    let (s, v) = ada
+        .send(
+            "GET",
+            &format!("/models/choice?workspace_id={personal}"),
+            Value::Null,
+        )
+        .await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("workspace_id", "invalid"))
+    );
+}

@@ -39,8 +39,10 @@ use tokio_util::sync::CancellationToken;
 use crate::approvals;
 use crate::attachments;
 use crate::memory::{self, Embedders, Recall};
+use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
+use crate::providers::ProviderRow;
 use crate::runs::{self, Outcome, Run, RunJob};
 use crate::sandbox_features as features;
 use crate::script_grants;
@@ -437,81 +439,74 @@ pub struct Candidate {
 }
 
 /// The run's models: an optional light model first, then the profile's ordered models from
-/// `main_from` on.
+/// `main_from` on, then the performance models from `perf_from` on (ADR-0076).
 struct Models {
     candidates: Vec<Candidate>,
     main_from: usize,
+    /// Where the performance models start, when the run may move there to write code.
+    perf_from: Option<usize>,
 }
 
 type Resolved = Result<Models, (String, String)>;
 
-async fn resolve_provider(
+/// The model the person chose for the run, checked again now that it starts (ADR-0076). A kept
+/// choice that can no longer be used is cleared; either way the run fails, saying why, instead of
+/// using another model.
+async fn chosen_model(
     db: &Db,
-    env: &Envelope,
-    mode: Mode,
     scope: Scope,
-    workspace_id: uuid::Uuid,
-) -> Result<Resolved, JobError> {
+    run: &Run,
+) -> Result<Result<Option<routing::Choice>, (String, String)>, JobError> {
+    let (Some(provider_id), Some(model), Some(place)) = (
+        run.chosen_provider_id,
+        run.chosen_model.as_deref(),
+        run.choice_workspace_id,
+    ) else {
+        return Ok(Ok(None));
+    };
+    let by = run
+        .model_chosen_by
+        .as_deref()
+        .and_then(ChosenBy::parse)
+        .unwrap_or(ChosenBy::Message);
     let mut tx = db.scoped(scope).await.map_err(retry)?;
-    let routing::Choices { main, light, .. } = routing::choices(&mut tx, scope, workspace_id)
-        .await
-        .map_err(retry)?;
-    let choices = match main {
-        Err(no) => return Ok(Err((no.code.into(), no.message.into()))),
-        Ok(c) => c,
+    let checked = match model_choice::gate(&mut tx, place).await {
+        Ok(gate) => model_choice::check(&mut tx, &gate, provider_id, model)
+            .await
+            .map_err(retry)?,
+        // The person left the space.
+        Err(e) if e.kind == bragnan_core::error::ErrorKind::NotFound => Err(Refusal::WorkspaceOff),
+        Err(e) => return Err(retry(e)),
     };
-    let Some(choices) = choices else {
-        tx.commit().await.map_err(retry_db)?;
-        if !mode.allows_fake_providers() {
-            return Ok(Err((
-                "no_model_provider".into(),
-                "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
-            )));
+    let out = match checked {
+        Ok(row) => Ok(Some(routing::Choice {
+            provider: row,
+            model: model.to_string(),
+        })),
+        Err(r) if by == ChosenBy::Kept && !r.by_workspace() => {
+            model_choice::clear_kept(&mut tx, Some((provider_id, model)))
+                .await
+                .map_err(retry)?;
+            Err(("kept_model_cleared".to_string(), runs::kept_cleared(r).message))
         }
-        let cfg = ProviderConfig {
-            kind: ProviderKind::Fake,
-            base_url: None,
-            api_key: None,
-            allow_private: false,
-            token: None,
-        };
-        return Ok(match build(cfg, mode) {
-            Ok(p) => Ok(Models {
-                candidates: vec![Candidate {
-                    provider: p,
-                    model: bragnan_providers::fake::MODEL.to_string(),
-                    provider_id: None,
-                    label: "Offline test model".into(),
-                }],
-                main_from: 0,
-            }),
-            Err(e) => Err((e.kind.code().into(), e.message)),
-        });
+        Err(r) => Err((
+            "chosen_model_unusable".to_string(),
+            format!(
+                "The model you chose ({model}) cannot be used: {} Send your message again to use your \
+                 settings, or choose another model.",
+                r.message()
+            ),
+        )),
     };
+    tx.commit().await.map_err(retry_db)?;
+    Ok(out)
+}
+
+/// Builds the adapters of `choices`; a misconfigured one gives its error.
+fn build_all(tx_rows: Configured, mode: Mode) -> (Vec<Candidate>, Option<(String, String)>) {
     let mut out = Vec::new();
     let mut first_err = None;
-    // The light model is skipped when it is misconfigured: the main models still answer.
-    let sign_in = providers::sign_in_clients();
-    if let Some(c) = light {
-        let (row, mut cfg) = providers::config(&mut tx, env, scope, c.provider.id)
-            .await
-            .map_err(retry)?;
-        providers::attach_token(&mut cfg, &row, db, env, &sign_in, scope);
-        if let Ok(p) = build(cfg, mode) {
-            out.push(Candidate {
-                provider: p,
-                model: c.model,
-                provider_id: Some(c.provider.id),
-                label: c.provider.label,
-            });
-        }
-    }
-    let main_from = out.len();
-    for c in choices {
-        let (row, mut cfg) = providers::config(&mut tx, env, scope, c.provider.id)
-            .await
-            .map_err(retry)?;
-        providers::attach_token(&mut cfg, &row, db, env, &sign_in, scope);
+    for (c, _, cfg) in tx_rows {
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
                 provider: p,
@@ -527,8 +522,108 @@ async fn resolve_provider(
             }
         }
     }
+    (out, first_err)
+}
+
+type Configured = Vec<(routing::Choice, ProviderRow, ProviderConfig)>;
+
+/// The adapter settings of each model, keys decrypted.
+async fn configs(
+    tx: &mut bragnan_db::Tx,
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    sign_in: &bragnan_oauth::Clients,
+    list: Vec<routing::Choice>,
+) -> Result<Configured, Error> {
+    let mut rows = Vec::new();
+    for c in list {
+        let (row, mut cfg) = providers::config(tx, env, scope, c.provider.id).await?;
+        providers::attach_token(&mut cfg, &row, db, env, sign_in, scope);
+        rows.push((c, row, cfg));
+    }
+    Ok(rows)
+}
+
+async fn resolve_provider(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    scope: Scope,
+    workspace_id: uuid::Uuid,
+    chosen: Option<routing::Choice>,
+) -> Result<Resolved, JobError> {
+    let mut tx = db.scoped(scope).await.map_err(retry)?;
+    let plan = match chosen {
+        Some(c) => routing::plan(Some(c), routing::Profile::Balanced, Vec::new(), None, None, false),
+        None => {
+            let routing::Choices { profile, main, light } = routing::choices(&mut tx, scope, workspace_id)
+                .await
+                .map_err(retry)?;
+            let choices = match main {
+                Err(no) => return Ok(Err((no.code.into(), no.message.into()))),
+                Ok(c) => c,
+            };
+            let Some(choices) = choices else {
+                tx.commit().await.map_err(retry_db)?;
+                if !mode.allows_fake_providers() {
+                    return Ok(Err((
+                        "no_model_provider".into(),
+                        "No AI model is connected yet. Add a provider in My Bragnan → Models.".into(),
+                    )));
+                }
+                let cfg = ProviderConfig {
+                    kind: ProviderKind::Fake,
+                    base_url: None,
+                    api_key: None,
+                    allow_private: false,
+                    token: None,
+                };
+                return Ok(match build(cfg, mode) {
+                    Ok(p) => Ok(Models {
+                        candidates: vec![Candidate {
+                            provider: p,
+                            model: bragnan_providers::fake::MODEL.to_string(),
+                            provider_id: None,
+                            label: "Offline test model".into(),
+                        }],
+                        main_from: 0,
+                        perf_from: None,
+                    }),
+                    Err(e) => Err((e.kind.code().into(), e.message)),
+                });
+            };
+            let performance = routing::performance(&mut tx, scope, workspace_id)
+                .await
+                .map_err(retry)?;
+            let on = routing::code_on_performance(&mut tx).await.map_err(retry)?;
+            routing::plan(None, profile, choices, light, performance, on)
+        }
+    };
+    let sign_in = providers::sign_in_clients();
+    let light = configs(
+        &mut tx,
+        db,
+        env,
+        scope,
+        &sign_in,
+        plan.light.into_iter().collect(),
+    )
+    .await
+    .map_err(retry)?;
+    let main = configs(&mut tx, db, env, scope, &sign_in, plan.main)
+        .await
+        .map_err(retry)?;
+    let performance = configs(&mut tx, db, env, scope, &sign_in, plan.performance)
+        .await
+        .map_err(retry)?;
     tx.commit().await.map_err(retry_db)?;
-    if out.len() == main_from {
+    // The light model and the performance models are skipped when misconfigured: the main models
+    // still answer.
+    let (mut out, _) = build_all(light, mode);
+    let main_from = out.len();
+    let (main, first_err) = build_all(main, mode);
+    if main.is_empty() {
         return Ok(Err(first_err.unwrap_or_else(|| {
             (
                 "no_model_provider".into(),
@@ -536,17 +631,23 @@ async fn resolve_provider(
             )
         })));
     }
+    out.extend(main);
+    let (performance, _) = build_all(performance, mode);
+    let perf_from = (!performance.is_empty()).then_some(out.len());
+    out.extend(performance);
     // A light model that cannot use tools would hide them from a main model that can.
     if main_from == 1 && out[1].provider.capabilities().tools && !out[0].provider.capabilities().tools {
         out.remove(0);
         return Ok(Ok(Models {
             candidates: out,
             main_from: 0,
+            perf_from: perf_from.map(|p| p - 1),
         }));
     }
     Ok(Ok(Models {
         candidates: out,
         main_from,
+        perf_from,
     }))
 }
 
@@ -597,7 +698,12 @@ pub async fn execute_with_files(
     let on = features::read(db, scope, initial).await.map_err(retry)?;
     let tools = &tools.without(&on.off_tools());
 
-    let models = match resolve_provider(db, env, mode, scope, run.workspace_id).await? {
+    let chosen = match chosen_model(db, scope, &run).await? {
+        Ok(c) => c,
+        Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
+    };
+    let chosen_by = chosen.is_some().then(|| run.model_chosen_by.clone()).flatten();
+    let models = match resolve_provider(db, env, mode, scope, run.workspace_id, chosen).await? {
         Ok(m) => m,
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
@@ -645,9 +751,29 @@ pub async fn execute_with_files(
     if can_read && ctx.history.iter().any(|m| m.text_content().contains(READ_FILE)) {
         offered.insert(READ_FILE.to_owned());
     }
+    let first_turn = turns::load(db, scope, run.id).await.map_err(retry)?.is_empty();
+    // A model the person chose: said once, at the start, so the run shows who chose it.
+    if let Some(by) = chosen_by.as_deref()
+        && first_turn
+    {
+        let model = &models.candidates[main_from];
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            scope.tenant_id,
+            run.id,
+            None,
+            EventType::ModelRouted,
+            json!({ "tier": Tier::Main.as_str(), "reason": "chosen", "chosen_by": by,
+                    "model": model.model, "provider": model.label }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+    }
     let tier = if main_from > 0 {
         let a = tiering::assess(&request, has_images, ambiguous);
-        if turns::load(db, scope, run.id).await.map_err(retry)?.is_empty() {
+        if first_turn {
             let model = &models.candidates[if a.tier == Tier::Light { 0 } else { main_from }];
             let mut tx = db.scoped(scope).await.map_err(retry)?;
             events::append(
@@ -679,6 +805,7 @@ pub async fn execute_with_files(
         scope,
         candidates: &models.candidates,
         main_from,
+        perf_from: models.perf_from,
         active: &active,
         registry: tools,
         reuse_history: repeats(&ctx.history, ctx.whole, &offered),
@@ -773,7 +900,7 @@ pub async fn read(
         fail(db, scope, run.id, "agent_halted", reason).await?;
         return Ok(failed("agent_halted", reason));
     }
-    let models = match resolve_provider(db, env, mode, scope, run.workspace_id).await? {
+    let models = match resolve_provider(db, env, mode, scope, run.workspace_id, None).await? {
         Ok(m) => m,
         Err((code, message)) => {
             fail(db, scope, run.id, &code, &message).await?;
@@ -793,6 +920,7 @@ pub async fn read(
         scope,
         candidates: &models.candidates,
         main_from,
+        perf_from: models.perf_from,
         active: &active,
         registry: reading.tools,
         offered: reading.tools.defs().map(|d| d.name.to_owned()).collect(),
@@ -919,6 +1047,8 @@ struct AgentLoop<'a> {
     candidates: &'a [Candidate],
     /// Index of the first main model (0 without a light model).
     main_from: usize,
+    /// Index of the first performance model, when the run may move there to write code.
+    perf_from: Option<usize>,
     active: &'a AtomicUsize,
     registry: &'a Registry,
     /// Tool names offered to the model at the start of the run (a subset of the registry);
@@ -1083,6 +1213,37 @@ impl AgentLoop<'_> {
         self.active.load(Ordering::Relaxed) < self.main_from
     }
 
+    /// Hands the run to the performance models (it writes code, ADR-0076); the rest of the run
+    /// stays there. `reason`: `writes_code`, or `code_helper` for a helper started for code.
+    async fn to_performance(
+        &self,
+        run: &Run,
+        perf: usize,
+        reason: &str,
+        tool: Option<&str>,
+    ) -> Result<(), JobError> {
+        self.active.store(perf, Ordering::Relaxed);
+        let to = &self.candidates[perf];
+        runs::set_performance_reason(self.db, self.scope, run.id, reason)
+            .await
+            .map_err(retry)?;
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::ModelRouted,
+            json!({ "tier": "performance", "reason": reason, "tool": tool,
+                    "model": to.model, "provider": to.label }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        tracing::info!(run_id = %run.id, reason, to = %to.model, "moved to the performance models");
+        Ok(())
+    }
+
     /// Hands the run to the profile's main models (the light model wanted to act).
     async fn escalate(&self, run: &Run, tool: &str) -> Result<(), JobError> {
         self.active.store(self.main_from, Ordering::Relaxed);
@@ -1131,11 +1292,15 @@ impl AgentLoop<'_> {
             let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
             // Resumed after the run escalated: the light model never persists an acting turn,
             // so an acting call in the transcript means the main models took over.
-            if self.on_light_model() {
-                let calls: Vec<Part> = transcript.iter().flat_map(tool_calls).cloned().collect();
-                if tiering::escalation(self.registry, &calls).is_some() {
-                    self.active.store(self.main_from, Ordering::Relaxed);
-                }
+            // Likewise, code in the transcript was written on the performance models.
+            let calls: Vec<Part> = transcript.iter().flat_map(tool_calls).cloned().collect();
+            if let Some(perf) = self.perf_from
+                && tiering::code_escalation(&calls, self.active.load(Ordering::Relaxed), Some(perf)).is_some()
+            {
+                self.active.store(perf, Ordering::Relaxed);
+            }
+            if self.on_light_model() && tiering::escalation(self.registry, &calls).is_some() {
+                self.active.store(self.main_from, Ordering::Relaxed);
             }
 
             let pending = pending_calls(&transcript);
@@ -1198,6 +1363,15 @@ impl AgentLoop<'_> {
             if turn.cancelled {
                 return Ok(LoopEnd::Cancelled(turn.text));
             }
+            // Code is written on the performance models, when the run has some: the turn is asked
+            // again there.
+            if let Some(perf) = self.perf_from
+                && let Some(tool) =
+                    tiering::code_escalation(&turn.calls, self.active.load(Ordering::Relaxed), Some(perf))
+            {
+                self.to_performance(run, perf, "writes_code", Some(tool)).await?;
+                continue;
+            }
             // The light model only reads: anything more is asked again of the main model.
             if light
                 && self.on_light_model()
@@ -1244,10 +1418,15 @@ impl AgentLoop<'_> {
     }
 
     /// The next model of the profile able to take this request (tools need a tool-capable model).
+    /// Fallbacks stay among the models of the tier in use: the profile's models never fall back
+    /// to the performance ones, which only take code (ADR-0010, ADR-0076).
     fn next_candidate(&self, needs_tools: bool) -> Option<usize> {
-        let from = self.active.load(Ordering::Relaxed) + 1;
-        (from..self.candidates.len())
-            .find(|&i| !needs_tools || self.candidates[i].provider.capabilities().tools)
+        let active = self.active.load(Ordering::Relaxed);
+        let end = match self.perf_from {
+            Some(perf) if active < perf => perf,
+            _ => self.candidates.len(),
+        };
+        (active + 1..end).find(|&i| !needs_tools || self.candidates[i].provider.capabilities().tools)
     }
 
     /// Worst-case cost and tokens of a call, held against the budgets before making it.
@@ -2065,12 +2244,23 @@ impl AgentLoop<'_> {
         let child = runs::create_child(self.db, self.scope, run)
             .await
             .map_err(retry)?;
+        // A helper for code starts on the performance models when the run has some (ADR-0076);
+        // it has its own place in the list, so the main agent stays where it is.
+        let for_code = args.get("kind").and_then(Value::as_str) == Some("code");
+        let own = AtomicUsize::new(self.active.load(Ordering::Relaxed));
+        let perf = self
+            .perf_from
+            .filter(|&p| for_code && self.active.load(Ordering::Relaxed) < p);
+        if let Some(p) = perf {
+            own.store(p, Ordering::Relaxed);
+        }
         let mut helper = AgentLoop {
             db: self.db,
             scope: self.scope,
             candidates: self.candidates,
             main_from: self.main_from,
-            active: self.active,
+            perf_from: self.perf_from,
+            active: if perf.is_some() { &own } else { self.active },
             registry: self.registry,
             reuse_history: false,
             context: self.context.clone(),
@@ -2089,6 +2279,9 @@ impl AgentLoop<'_> {
             publish_deltas: false,
             max_turns: MAX_MODEL_TURNS,
         };
+        if let Some(p) = perf {
+            helper.to_performance(&child, p, "code_helper", None).await?;
+        }
         let end = Box::pin(helper.run(&child)).await?;
         let (status, outcome, record) = match end {
             LoopEnd::Answered(text) => (

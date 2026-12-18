@@ -97,6 +97,36 @@ pub fn escalation<'a>(registry: &Registry, calls: &'a [Part]) -> Option<&'a str>
     })
 }
 
+/// Tools that write or run code (ADR-0076). A run that asks for one moves to the performance
+/// models when it may. A new code tool opts in here.
+pub const WRITES_CODE: &[&str] = &[
+    crate::tools::code::RUN,
+    crate::tools::code::RUN_ONLINE,
+    crate::tools::app_drafts::WRITE,
+    crate::tools::app_drafts::BUILD,
+    crate::tools::automation_scripts::CREATE,
+    crate::tools::automation_scripts::UPDATE,
+    crate::tools::automation_scripts::TEST,
+];
+
+/// The first call that writes code, if any.
+pub fn writes_code(calls: &[Part]) -> Option<&str> {
+    calls.iter().find_map(|p| match p {
+        Part::ToolCall { name, .. } if WRITES_CODE.contains(&name.as_str()) => Some(name.as_str()),
+        _ => None,
+    })
+}
+
+/// Whether a turn whose model is `active` moves to the performance models, and for which call:
+/// only when the run has them (see [`crate::routing::plan`]) and is not on them yet.
+pub fn code_escalation(calls: &[Part], active: usize, perf_from: Option<usize>) -> Option<&str> {
+    let perf = perf_from?;
+    if active >= perf {
+        return None;
+    }
+    writes_code(calls)
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::json;
@@ -126,6 +156,32 @@ mod tests {
             assess("Plan:\n1. find flights\n2. compare prices", false, false).reason,
             "multi_step"
         );
+    }
+
+    fn call(name: &str) -> Part {
+        Part::ToolCall {
+            id: "c".into(),
+            name: name.into(),
+            arguments: json!({}),
+            signature: None,
+        }
+    }
+
+    #[test]
+    fn writing_code_moves_to_the_performance_models_when_there_are_some() {
+        let code = [call("recall"), call("run_code")];
+        assert_eq!(code_escalation(&code, 0, Some(2)), Some("run_code"));
+        assert_eq!(code_escalation(&code, 1, Some(2)), Some("run_code"));
+        // Already there, or none to move to (chosen model, private profile, setting off…).
+        assert_eq!(code_escalation(&code, 2, Some(2)), None);
+        assert_eq!(code_escalation(&code, 0, None), None);
+        assert_eq!(
+            code_escalation(&[call("recall"), call("remember")], 0, Some(1)),
+            None
+        );
+        for name in WRITES_CODE {
+            assert_eq!(writes_code(&[call(name)]), Some(*name));
+        }
     }
 
     #[test]

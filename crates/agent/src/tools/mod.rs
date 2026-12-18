@@ -617,6 +617,19 @@ mod tests {
         )
         .unwrap();
         let r = Registry::builtin().with_sandbox(Some(client.clone()));
+        // The code tools the sandbox brings move a run to the performance models (ADR-0076).
+        for n in [
+            code::RUN,
+            code::RUN_ONLINE,
+            automation_scripts::CREATE,
+            automation_scripts::UPDATE,
+            automation_scripts::TEST,
+        ] {
+            assert!(
+                r.get(n).is_some() && crate::tiering::WRITES_CODE.contains(&n),
+                "{n}"
+            );
+        }
         let def = r.get(code::RUN).map(|t| t.def().clone()).unwrap();
         assert_eq!((def.risk, def.effect), (Risk::Low, Effect::Read));
         // The tool with internet access is there, off until internet access is on (ADR-0045).
