@@ -2123,7 +2123,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(form.getByText("No ClamAV answered at this address.")).toBeVisible({ timeout: 15_000 });
   await page.keyboard.press("Escape");
 
-  const results = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
