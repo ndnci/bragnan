@@ -170,6 +170,19 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
                 tracing::warn!(error = %e, "could not schedule the nightly backup");
             }
         }
+        // The instance's domains, looked up again once a day (ADR-0075).
+        if now.hour() == server_jobs::DOMAINS_HOUR {
+            let domains = NewJob::new(
+                MAINTENANCE_QUEUE,
+                server_jobs::DOMAINS_RECHECK_KIND,
+                serde_json::json!({}),
+            )
+            .idempotency_key(format!("domains.recheck:{}", now.unix_timestamp() / 86_400))
+            .max_attempts(3);
+            if let Err(e) = queue.enqueue(domains).await {
+                tracing::warn!(error = %e, "could not schedule the domain check");
+            }
+        }
         // Birthday reminders, every quarter of an hour (idempotent per person and year).
         let birthdays = NewJob::new(DEFAULT_QUEUE, notify_jobs::BIRTHDAYS_KIND, serde_json::json!({}))
             .idempotency_key(format!("people.birthdays:{}", now.unix_timestamp() / 900))

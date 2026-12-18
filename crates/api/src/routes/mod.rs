@@ -13,6 +13,7 @@ pub mod browser;
 pub mod calendar;
 pub mod chats;
 pub mod clips;
+pub mod domains;
 pub mod drives;
 pub mod files;
 pub mod health;

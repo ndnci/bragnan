@@ -20,6 +20,10 @@ pub struct AppState {
     pub api_limiter: Option<Arc<RateLimiter>>,
     /// Tool calls from app interfaces, per user and app.
     pub app_call_limiter: Arc<RateLimiter>,
+    /// The question "is this a verified domain?" (ADR-0075), per name and as a whole: Caddy asks it
+    /// before every certificate it would get.
+    pub domain_name_limiter: Arc<RateLimiter>,
+    pub domains_limiter: Arc<RateLimiter>,
     /// Live run notifications (one LISTEN connection per process).
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
@@ -133,6 +137,8 @@ impl AppState {
             api_limiter: (cfg.api_rate_limit > 0)
                 .then(|| Arc::new(RateLimiter::new(cfg.api_rate_limit, Duration::from_secs(60)))),
             app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
+            domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
+            domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
             metrics: Arc::default(),
             apps: Arc::default(),
             cfg: Arc::new(cfg),

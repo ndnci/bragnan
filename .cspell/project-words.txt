@@ -60,6 +60,7 @@ BYSECOND
 BYSETPOS
 BYWEEKNO
 BYYEARDAY
+caddytls
 caldav
 calendarlist
 calname
@@ -300,6 +301,7 @@ NXDOMAIN
 oaiapp
 officedocument
 ollama
+ondemand
 onedrive
 oneline
 onepassword
@@ -348,6 +350,7 @@ rdate
 rdates
 readyz
 REALBASE
+redir
 REEXEC
 refreshtoken
 regconfig
