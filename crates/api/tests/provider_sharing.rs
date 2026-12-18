@@ -113,7 +113,9 @@ async fn instance() -> (Db, Person, Person) {
     })
     .expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let mut state = AppState::new(cfg, db.clone(), envelope);
+    state.model_stand_in = Some(bragnan_providers::testing::serve().await);
+    let app = router(state);
     let public = |uri: &str, body: Value| {
         Request::post(uri)
             .header(header::CONTENT_TYPE, "application/json")
@@ -332,8 +334,8 @@ async fn a_provider_the_instance_needs_stays_shared() {
 
     // Private addresses are for shared providers: these would stop working.
     let local = [
-        json!({ "kind": "ollama", "shared": true, "allow_private": true }),
-        json!({ "kind": "openai_compatible", "base_url": "http://192.168.1.20:8000/v1", "shared": true, "allow_private": true }),
+        json!({ "kind": "ollama", "shared": true, "allow_private": true, "skip_test": true }),
+        json!({ "kind": "openai_compatible", "base_url": "http://192.168.1.20:8000/v1", "shared": true, "allow_private": true, "skip_test": true }),
     ];
     for body in local {
         let id = ada.add(body).await;
@@ -352,7 +354,7 @@ async fn a_provider_the_instance_needs_stays_shared() {
     assert_eq!(ada.impact(&offline).await.1["blocked"], Value::Null);
     // One that was only allowed to, and has a public address, keeps working without it.
     let id = ada
-        .add(json!({ "kind": "openai_compatible", "base_url": "https://1.1.1.1/v1", "shared": true, "allow_private": true }))
+        .add(json!({ "kind": "openai_compatible", "base_url": "https://1.1.1.1/v1", "shared": true, "allow_private": true, "skip_test": true }))
         .await;
     let (s, v) = ada.share(&id, false).await;
     assert_eq!((s, v["allow_private"].as_bool()), (StatusCode::OK, Some(false)));

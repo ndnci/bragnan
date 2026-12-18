@@ -100,7 +100,7 @@ test("a fresh instance with fictional data", async () => {
   const adding = page.getByRole("dialog", { name: "Add a provider" });
   await adding.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await adding.getByRole("button", { name: "Add provider" }).click();
+  await adding.getByRole("button", { name: "Test and save" }).click();
   await expect(adding).toHaveCount(0);
   await expect(page.getByRole("listitem", { name: "Offline test model" })).toBeVisible();
   await closeDialogs();

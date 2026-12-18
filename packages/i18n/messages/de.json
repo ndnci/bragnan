@@ -36,9 +36,18 @@
       "humanControl": "Du hast die Kontrolle",
       "offline": "Offline — verbinde neu",
       "error": "Etwas ist schiefgelaufen",
-      "success": "Erledigt"
+      "success": "Erledigt",
+      "unconfigured": "Kein Modell verbunden"
     },
-    "approvals": "{count, plural, one {# Aktion wartet auf deine Antwort} other {# Aktionen warten auf deine Antwort}}"
+    "approvals": "{count, plural, one {# Aktion wartet auf deine Antwort} other {# Aktionen warten auf deine Antwort}}",
+    "speech": {
+      "noModel": "Ich brauche ein Modell zum Denken. Verbinde eines, dann kann ich dir antworten.",
+      "connect": "Modell verbinden",
+      "approvals": "{count, plural, one {Eine Aktion wartet auf deine Antwort.} other {# Aktionen warten auf deine Antwort.}}",
+      "see": "Ansehen",
+      "dismiss": "Diese Nachricht ausblenden",
+      "label": "Bragnan sagt"
+    }
   },
   "menu": {
     "open": "Menü öffnen",
@@ -167,7 +176,8 @@
       "elapsed": "Dauer des Zuhörens",
       "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
       "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
-    }
+    },
+    "connect": "Modell verbinden"
   },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
@@ -406,6 +416,17 @@
             "connected": "OpenRouter ist verbunden. Der Schlüssel ist verschlüsselt gespeichert."
           }
         }
+      },
+      "guide": {
+        "choose": "Wähle den Dienst, dessen Modelle du nutzen möchtest.",
+        "key": "Erstelle auf seiner Website einen API-Schlüssel und füge ihn hier ein.",
+        "keyOwn": "Starte deinen Modellserver und gib seine Adresse an.",
+        "keyOffline": "Nichts einzurichten: Dieses Modell läuft offline.",
+        "check": "Bragnan prüft die Verbindung vor dem Speichern.",
+        "keyLink": "Schlüssel auf der Website von {provider} holen",
+        "testAndSave": "Testen und speichern",
+        "anyway": "Trotzdem speichern",
+        "anywayHelp": "Vielleicht ist dein Server nur ausgeschaltet: Du kannst ihn jetzt speichern und später testen."
       }
     },
     "permissions": {
@@ -998,7 +1019,10 @@
       "use_domains": "Wählen Sie die Hauptdomain unter Domains.",
       "mail_domain_set": "Die Adressen der Personen liegen bereits auf einer anderen Domain.",
       "in_cloud": "Ihr Hosting-Konto verwaltet die Domains.",
-      "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten."
+      "not_automatic": "Bragnan kann das hier nicht selbst tun: Folgen Sie den angezeigten Schritten.",
+      "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
+      "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
+      "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."

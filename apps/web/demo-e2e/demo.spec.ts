@@ -164,6 +164,50 @@ test("the sphere grows back in one movement, the clock menu around it", async ({
   await page.context().close();
 });
 
+test("without a model, the sphere asks for one, and a message waits for it", async ({ page }) => {
+  // An account with no provider, on an instance without the offline model.
+  await page.route("**/demo-data.json", async (route) => {
+    const data = await (await route.fetch()).json();
+    type Answer = { status: number; type: string; body: string };
+    for (const account of Object.values(data.accounts) as { responses: Record<string, Answer> }[]) {
+      const json = (body: unknown): Answer => ({
+        status: 200,
+        type: "application/json",
+        body: JSON.stringify(body),
+      });
+      const recorded = account.responses["GET /api/v1/providers/catalog"];
+      const kinds = recorded ? (JSON.parse(recorded.body) as { kind: string }[]) : [];
+      account.responses["GET /api/v1/providers"] = json([]);
+      account.responses["GET /api/v1/providers/catalog"] = json(kinds.filter((k) => k.kind !== "fake"));
+    }
+    await route.fulfill({ json: data });
+  });
+  await visit(page);
+  const speech = page.getByTestId("sphere-speech");
+  await expect(speech).toContainText("I need a model");
+  await expect(page.getByRole("status").filter({ hasText: "No model connected" })).toBeVisible();
+
+  // Sending keeps the message and opens where a model is connected, with its guide.
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await box.fill("Sum up my week");
+  await page.locator('form button[type="submit"]').last().click();
+  const adding = page.getByRole("dialog", { name: "Add a provider" });
+  await expect(adding).toBeVisible();
+  await expect(adding.getByRole("listitem")).toHaveCount(3);
+  await expect(box).toHaveValue("Sum up my week");
+  await page.keyboard.press("Escape");
+  await expect(adding).toHaveCount(0);
+
+  // The bubble's own button opens it too; the open menu hides the bubble.
+  await page.keyboard.press("Escape");
+  await speech.getByRole("button", { name: "Connect a model" }).click();
+  await expect(adding).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await page.locator('[data-guide="sphere"]').click();
+  await expect(speech).toHaveCount(0);
+});
+
 // Tagged: it needs the recording made from this very tree (the screenshots workflow), since a
 // screen that reads something new has no answer in the last published one.
 for (const account of ["lived", "fresh"] as const) {

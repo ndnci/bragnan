@@ -441,7 +441,10 @@ function advance(dt: number, frame: Frame) {
   u.uEnergy.value += (target.energy - u.uEnergy.value) * ease;
   u.uPulse.value += (target.pulse - u.uPulse.value) * ease;
   u.uDim.value += (target.dim - u.uDim.value) * ease;
-  u.uStateMix.value += (target.stateMix - u.uStateMix.value) * ease;
+  // A breathing state swells and fades its colour over about 3.5 seconds, never a blink.
+  const swell =
+    still || !target.breathe ? 1 : 1 - target.breathe * 0.5 * (1 + Math.sin(performance.now() * 0.0018));
+  u.uStateMix.value += (target.stateMix * swell - u.uStateMix.value) * ease;
   u.uStrength.value += ((target.dim > 0 ? 0.25 : 0.85 + 0.35 * target.stateMix) - u.uStrength.value) * ease;
   u.uFlash.value = still ? 0 : motion.flash;
   const c = u.uState.value;

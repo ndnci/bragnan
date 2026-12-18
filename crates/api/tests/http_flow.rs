@@ -25,7 +25,9 @@ async fn app() -> (Router, bragnan_db::Db) {
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(bragnan_vault::Keyring::from_key(
         1, [8u8; 32],
     )));
-    (router(AppState::new(cfg, db.clone(), envelope)), db)
+    let mut state = AppState::new(cfg, db.clone(), envelope);
+    state.model_stand_in = Some(bragnan_providers::testing::serve().await);
+    (router(state), db)
 }
 
 async fn call(app: &Router, req: Request<Body>) -> (StatusCode, http::HeaderMap, Value) {
@@ -691,6 +693,107 @@ async fn provider_settings_never_return_keys() {
     )
     .await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn provider_keys_are_tested_before_they_are_saved() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, body: Value| {
+        json_req(method, uri, body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let refused = |b: &Value| (b["fields"][0]["field"].clone(), b["fields"][0]["code"].clone());
+    let good = json!({ "kind": "anthropic", "api_key": "sk-ant-0123456789GOOD" });
+    let revoked = json!({ "kind": "anthropic", "api_key": "sk-ant-revoked-0123456789" });
+
+    // Testing stores nothing and answers the provider's models.
+    let (s, _, models) = call(&app, send("POST", "/api/v1/providers/test", good.clone())).await;
+    assert_eq!(
+        (s, &models[0]["id"]),
+        (StatusCode::OK, &json!(bragnan_providers::testing::MODEL))
+    );
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers/test", revoked.clone())).await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("api_key"), json!("key_rejected"))
+        )
+    );
+    let (_, _, list) = call(&app, send("GET", "/api/v1/providers", Value::Null)).await;
+    assert_eq!(list.as_array().map(Vec::len), Some(0), "{list}");
+
+    // A refused key is never saved, and never replaces one that works.
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers", revoked)).await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("api_key"), json!("key_rejected"))
+        )
+    );
+    let (s, _, created) = call(&app, send("POST", "/api/v1/providers", good)).await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    assert_eq!(
+        created["models"][0]["id"],
+        bragnan_providers::testing::MODEL,
+        "the test's models are kept"
+    );
+    let uri = format!("/api/v1/providers/{}", created["id"].as_str().unwrap());
+    let (s, _, b) = call(
+        &app,
+        send("PATCH", &uri, json!({ "api_key": "sk-ant-revoked-9876543210" })),
+    )
+    .await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("api_key"), json!("key_rejected"))
+        )
+    );
+    let (s, _, b) = call(
+        &app,
+        send("PATCH", &uri, json!({ "api_key": "sk-ant-9876543210NEW" })),
+    )
+    .await;
+    assert_eq!((s, &b["key_hint"]), (StatusCode::OK, &json!("0NEW")), "{b}");
+    // Only a server of one's own may skip the test.
+    let (s, _, b) = call(
+        &app,
+        send(
+            "PATCH",
+            &uri,
+            json!({ "api_key": "sk-ant-revoked-1", "skip_test": true }),
+        ),
+    )
+    .await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("skip_test"), json!("not_allowed"))
+        )
+    );
+
+    // A server of one's own that is switched off: unreachable, saved anyway when asked.
+    let off = json!({ "kind": "openai_compatible", "base_url": "http://127.0.0.1:9/v1", "shared": true, "allow_private": true });
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers/test", off.clone())).await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("base_url"), json!("provider_unreachable"))
+        )
+    );
+    let mut anyway = off;
+    anyway["skip_test"] = json!(true);
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers", anyway)).await;
+    assert_eq!((s, &b["models"]), (StatusCode::CREATED, &json!([])), "{b}");
 }
 
 #[tokio::test]

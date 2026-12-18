@@ -59,7 +59,9 @@ async fn setup_brings_the_hosts_provider_and_the_api_keeps_it_as_given() {
     let envelope = bragnan_vault::Envelope::new(std::sync::Arc::new(bragnan_vault::Keyring::from_key(
         1, [8u8; 32],
     )));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let mut state = AppState::new(cfg, db.clone(), envelope);
+    state.model_stand_in = Some(bragnan_providers::testing::serve().await);
+    let app = router(state);
 
     // Creating the first administrator is all it takes: no restart, no key to type.
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
