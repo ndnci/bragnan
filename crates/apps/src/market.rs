@@ -24,7 +24,7 @@ use uuid::Uuid;
 
 use crate::{
     catalog::{self, PackageInfo, Source, Trust},
-    drafts,
+    drafts, limits,
     manifest::{self, Manifest},
     package,
     remote::{self, Catalog, InstanceSigner, RemoteError},
@@ -40,12 +40,19 @@ pub struct Policy {
     pub member_limit: i32,
     /// How many they brought.
     pub member_apps: i32,
+    /// Who may send apps to the catalog (ADR-0077).
+    pub publishers: limits::Publishers,
 }
 
 impl Policy {
     /// Whether this person may bring one more app onto the instance now.
     pub fn may_bring(&self, admin: bool) -> bool {
         admin || (self.members_install && self.member_apps < self.member_limit)
+    }
+
+    /// Whether this person may send apps to the catalog at all (quotas are checked on sending).
+    pub fn may_publish(&self, admin: bool) -> bool {
+        self.publishers.allows(admin)
     }
 }
 
@@ -63,8 +70,8 @@ fn incompatible(m: &Manifest) -> Result<(), Error> {
 }
 
 pub async fn policy(tx: &mut Tx) -> Result<Policy, Error> {
-    let (members_install, member_limit, member_apps): (bool, i32, i32) = sqlx::query_as(
-        "SELECT apps_members_install, apps_member_limit, app_member_apps() FROM instance_settings",
+    let (members_install, member_limit, member_apps, publishers): (bool, i32, i32, String) = sqlx::query_as(
+        "SELECT apps_members_install, apps_member_limit, app_member_apps(), apps_publishers FROM instance_settings",
     )
     .fetch_one(&mut **tx)
     .await
@@ -73,15 +80,19 @@ pub async fn policy(tx: &mut Tx) -> Result<Policy, Error> {
         members_install,
         member_limit,
         member_apps,
+        publishers: limits::Publishers::parse(&publishers)
+            .ok_or_else(|| Error::new(ErrorKind::Internal, "unknown publishing policy"))?,
     })
 }
 
-/// Lets members install apps or not, and how many (administrators).
+/// Lets members install apps or not, and how many, and says who may send apps to the catalog
+/// (administrators).
 pub async fn set_policy(
     db: &Db,
     scope: Scope,
     members_install: bool,
     member_limit: i32,
+    publishers: Option<limits::Publishers>,
 ) -> Result<Policy, Error> {
     if !(0..=1000).contains(&member_limit) {
         return Err(Error::field("member_limit", "out_of_range"));
@@ -93,6 +104,13 @@ pub async fn set_policy(
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    if let Some(p) = publishers {
+        sqlx::query("SELECT set_app_publishers($1)")
+            .bind(p.as_str())
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    }
     audit(
         &mut tx,
         AuditEntry {
@@ -100,7 +118,8 @@ pub async fn set_policy(
             actor_type: "user",
             actor_id: Some(scope.user_id),
             target_type: Some("instance"),
-            metadata: json!({"members_install": members_install, "member_limit": member_limit}),
+            metadata: json!({"members_install": members_install, "member_limit": member_limit,
+                             "publishers": publishers.map(limits::Publishers::as_str)}),
             ..AuditEntry::new("app.install_policy_changed", "success")
         },
     )
@@ -474,8 +493,11 @@ pub async fn publish(
         err
     })?;
     let notes: String = notes.trim().chars().take(4000).collect();
-    let p = cat.publish(signer, &bytes, &notes).await.map_err(remote_error)?;
+    // Who may publish and how often (ADR-0077), checked under a lock held until this one is
+    // stored: two sent at once cannot both take the last place.
     let mut tx = db.scoped(scope).await?;
+    limits::check_publication(&mut tx).await?;
+    let p = cat.publish(signer, &bytes, &notes).await.map_err(remote_error)?;
     let id = Uuid::now_v7();
     sqlx::query(
         "INSERT INTO app_publications (id, tenant_id, user_id, draft_id, app_id, version, registry, remote_id, status, reason)

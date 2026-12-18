@@ -216,6 +216,12 @@ signed by the same publisher key as the first one.
 - `422` with a code and a message when the catalog's automatic checks refuse it at once (an
   invalid or unsigned package, a version already published, another publisher's app id...). The
   instance shows the message.
+- `429` with a code and a message when the instance key is over its limits (ADR-0077), counted
+  after the signature is checked: `rate_limited` (too many in the last 24 hours: 10 for a key with
+  an accepted publication, 3 without, 1 after 5 refusals in 30 days), `too_many_pending` (5
+  waiting for review, 2 without an accepted publication), `too_many_keys` (more than 3 new keys
+  from one address in a day) or `queue_full` (more than 500 waiting in all, for keys without an
+  accepted publication). The instance shows the message.
 
 ### `GET v1/publish/{id}`
 

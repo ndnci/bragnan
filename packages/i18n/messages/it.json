@@ -1034,7 +1034,13 @@
       "personal": "Uno spazio personale segue l'impostazione dell'istanza.",
       "key_rejected": "Il fornitore ha rifiutato questa chiave. Verifica che sia copiata per intero e ancora attiva.",
       "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
-      "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento."
+      "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento.",
+      "publishing_off": "L’invio di app al catalogo è disattivato su questa istanza.",
+      "publishing_admins_only": "Qui solo gli amministratori inviano app al catalogo.",
+      "person_daily_limit": "Hai inviato 3 app al catalogo nelle ultime 24 ore, il massimo giornaliero. Riprova più tardi.",
+      "person_pending_limit": "3 delle tue app sono già in attesa di revisione. Invia la prossima quando saranno esaminate.",
+      "instance_daily_limit": "Questa istanza ha inviato 10 app al catalogo nelle ultime 24 ore, il massimo giornaliero. Riprova più tardi.",
+      "instance_pending_limit": "10 app di questa istanza sono già in attesa di revisione. Riprova quando alcune saranno esaminate."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3718,6 +3724,23 @@
       "limit": "Limite",
       "limitHint": "Quante app diverse i membri possono portare su questa istanza, tutti insieme. Le nuove versioni di un'app già presente non contano.",
       "limitRange": "Inserisci un numero intero da 0 a 1000."
+    },
+    "publishing": {
+      "title": "Chi invia app al catalogo",
+      "intro": "Le app scritte qui possono essere inviate al catalogo pubblico, dove delle persone esaminano ognuna prima che chiunque possa installarla. Riservalo a chi ti fidi, così questa istanza non le sommergerà mai.",
+      "admins": {
+        "label": "Gli amministratori",
+        "hint": "L’impostazione predefinita. I membri tengono le loro app per sé."
+      },
+      "everyone": {
+        "label": "Tutti su questa istanza",
+        "hint": "Ogni membro può inviare le proprie app."
+      },
+      "nobody": {
+        "label": "Nessuno",
+        "hint": "Le app scritte qui restano su questa istanza."
+      },
+      "quotas": "In ogni caso, ogni persona invia al massimo 3 app al giorno, con 3 in attesa di revisione, e l’intera istanza 10 al giorno, con 10 in attesa."
     }
   },
   "skills": {
