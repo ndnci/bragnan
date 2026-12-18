@@ -52,6 +52,8 @@ its Conventional Commits.
   rename it.
 - Switch between your spaces from the menu of your avatar: Files and new secrets use the space you
   chose (ADR-0067).
+- Fixed: on a phone, the menu of your avatar could push the page wider than the screen and hide
+  the button at the right edge after a panel was closed.
 
 ### Accounts
 - Change your password in **My Bragnan → Security**; your other browsers and devices are signed out.
