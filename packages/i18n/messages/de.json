@@ -5596,6 +5596,7 @@
       "title": "Modellwahl pro Nachricht",
       "info": "Für die Arbeit in diesem Bereich. Standardmäßig aus; die Einstellung der Instanz gilt ebenfalls.",
       "edit": "Ändern",
+      "editLabel": "Ändern: Modellwahl in {name}",
       "editWho": "Modellwahl in {name}",
       "summary": {
         "off": "Aus",

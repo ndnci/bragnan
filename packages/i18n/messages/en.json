@@ -5596,6 +5596,7 @@
       "title": "Choosing a model per message",
       "info": "For work in this space. Off by default; the instance's setting applies too.",
       "edit": "Change",
+      "editLabel": "Change choosing a model in {name}",
       "editWho": "Choosing a model in {name}",
       "summary": {
         "off": "Off",

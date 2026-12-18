@@ -192,7 +192,7 @@ export function WorkspaceModelChoice({ workspace }: { workspace: WorkspaceLook }
           variant="subtle"
           color="gray"
           leftSection={<IconPencil size={14} aria-hidden="true" />}
-          aria-label={t("editWho", { name })}
+          aria-label={t("editLabel", { name })}
           disabled={!can_manage}
           onClick={() => setEditing(true)}
         >

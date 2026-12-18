@@ -5596,6 +5596,7 @@
       "title": "Choix du modèle par message",
       "info": "Pour le travail dans cet espace. Désactivé par défaut ; le réglage de l’instance s’applique aussi.",
       "edit": "Modifier",
+      "editLabel": "Modifier le choix du modèle dans {name}",
       "editWho": "Choix du modèle dans {name}",
       "summary": {
         "off": "Désactivé",

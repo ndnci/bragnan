@@ -5596,6 +5596,7 @@
       "title": "Scelta del modello per messaggio",
       "info": "Per il lavoro in questo spazio. Disattivata per impostazione predefinita; vale anche l'impostazione dell'istanza.",
       "edit": "Modifica",
+      "editLabel": "Modifica la scelta del modello in {name}",
       "editWho": "Scelta del modello in {name}",
       "summary": {
         "off": "Disattivata",

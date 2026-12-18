@@ -5596,6 +5596,7 @@
       "title": "Elección del modelo por mensaje",
       "info": "Para el trabajo en este espacio. Desactivada por defecto; el ajuste de la instancia también se aplica.",
       "edit": "Cambiar",
+      "editLabel": "Cambiar la elección del modelo en {name}",
       "editWho": "Elección del modelo en {name}",
       "summary": {
         "off": "Desactivada",
