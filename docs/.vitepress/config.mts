@@ -39,6 +39,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Models and costs", link: "/guide/models" },
         { text: "Moving from another assistant", link: "/guide/import-from-another-assistant" },
         { text: "A tour of the features", link: "/guide/features" },
+        { text: "Calendars", link: "/guide/calendars" },
       ],
     },
     {
@@ -62,7 +63,8 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Automations", link: "/operations/automations" },
-        { text: "Email sign-in (OAuth)", link: "/operations/oauth" },
+        { text: "Email and calendar sign-in (OAuth)", link: "/operations/oauth" },
+        { text: "Calendars", link: "/operations/calendars" },
         { text: "Notifications", link: "/operations/notifications" },
         { text: "Chat apps", link: "/operations/chat-apps" },
         { text: "MCP servers", link: "/operations/mcp" },

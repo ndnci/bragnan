@@ -35,6 +35,18 @@ its Conventional Commits.
   **Administration** (everyone). Shared models, limits for everyone, prices of shared models and
   voice models are in Administration (ADR-0060).
 
+### Calendars
+- A **Calendar** in the menu, with day, week and month views: your events and your tasks with a
+  due date, in your time zone. Create, change and delete events in any calendar that allows it.
+- Connect your calendars in **My Bragnan → Calendars**: Google and Outlook by signing in, iCloud,
+  Fastmail, Nextcloud and any CalDAV server with an app password, and ICS links (read only).
+  Choose which calendars are shown. They stay up to date in the background (ADR-0071).
+- Ask Bragnan what is on your calendar or when you are free; it creates, moves or deletes an
+  event only after you approve.
+- For administrators: Google and Outlook use the email sign-in's app with the calendar scopes
+  (docs/operations/calendars.md); `BRAGNAN_CALENDAR_PRIVATE` allows calendar servers on your own
+  network.
+
 ### Interface
 - Forms open in their own window when you ask for them, everywhere: limits, prices, providers,
   invitations, storage, notes, purchase rules, tokens, people, reminders. Windows keep their size
