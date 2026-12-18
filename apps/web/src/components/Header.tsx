@@ -1,13 +1,16 @@
 "use client";
 
 import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } from "@mantine/core";
-import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
+import { IconCheck, IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { menuFor } from "@/lib/menu";
 import { useUi } from "@/lib/store";
+import { chooseWorkspace } from "@/lib/workspaces";
+import { Avatar } from "./Avatar";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
+import { WorkspaceIcon, useCurrentWorkspace, useWorkspaceLabel } from "./WorkspaceIcon";
 
 /**
  * The few things always at hand: search, notifications, and the menu of the avatar. That menu holds
@@ -20,9 +23,10 @@ export function Header() {
   const logout = useLogout();
   const avatarOpen = useUi((s) => s.avatarOpen);
   const setAvatarOpen = useUi((s) => s.setAvatarOpen);
+  const current = useCurrentWorkspace();
+  const label = useWorkspaceLabel();
   if (!me) return null;
   const places = menuFor(me.user);
-  const initial = me.user.display_name.trim().charAt(0).toUpperCase();
 
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
@@ -46,18 +50,44 @@ export function Header() {
               radius="xl"
               aria-label={t("account.menu", { name: me.user.display_name })}
               data-guide="avatar"
-              className="font-semibold"
-              c="var(--accent)"
+              className="overflow-hidden"
             >
-              {initial}
+              <Avatar name={me.user.display_name} avatar={me.user.avatar} size={38} />
             </ActionIcon>
           </Menu.Target>
           <Menu.Dropdown p={6} className="max-h-[calc(100dvh-96px)] overflow-y-auto">
-            <div className="px-3 pb-2 pt-1.5">
-              <div className="truncate text-sm font-semibold">{me.user.display_name}</div>
-              <div className="truncate text-xs text-muted">{me.user.email}</div>
+            <div className="flex items-center gap-3 px-3 pb-2 pt-1.5">
+              <Avatar name={me.user.display_name} avatar={me.user.avatar} size={36} />
+              <div className="min-w-0">
+                <div className="truncate text-sm font-semibold">{me.user.display_name}</div>
+                <div className="truncate text-xs text-muted">{me.user.email}</div>
+              </div>
             </div>
             <Menu.Divider />
+            {/* The switcher: only when there is more than one workspace to open. */}
+            {me.workspaces.length > 1 && (
+              <>
+                <Menu.Label>{t("workspaces.switch")}</Menu.Label>
+                {me.workspaces.map((w) => (
+                  <Menu.Item
+                    key={w.id}
+                    // Choosing one changes what Files shows: the screenshot tour leaves it alone.
+                    data-tour="skip"
+                    leftSection={<WorkspaceIcon workspace={w} size={20} />}
+                    rightSection={
+                      w.id === current?.id ? (
+                        <IconCheck size={15} className="text-accent" aria-label={t("workspaces.open")} />
+                      ) : null
+                    }
+                    aria-current={w.id === current?.id ? "true" : undefined}
+                    onClick={() => chooseWorkspace(w.id)}
+                  >
+                    <span className="block truncate">{label(w)}</span>
+                  </Menu.Item>
+                ))}
+                <Menu.Divider />
+              </>
+            )}
             {places.map(({ id, icon: Icon }) => (
               <div key={id}>
                 {id === "account" && <Menu.Divider />}

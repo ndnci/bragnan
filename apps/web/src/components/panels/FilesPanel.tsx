@@ -23,12 +23,14 @@ import {
   useEmptyTrash,
   useFiles,
   useFileSorting,
+  useMe,
   useStorageUsage,
   type FileQuery,
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { useCurrentWorkspace, useWorkspaceLabel } from "../WorkspaceIcon";
 import { FileDetails } from "./files/FileDetails";
 import { FileRow, FolderRow } from "./files/Rows";
 import { Sorting } from "./files/Sorting";
@@ -39,8 +41,26 @@ type View = "all" | "favorites" | "trash" | "sorting";
 
 type Upload = { key: string; name: string; progress: number; error?: string };
 
-/** Files (S-002/S-003/S-005): folders, uploads, versions, favorites and tags, the trash, share links and sorting rules. */
+/**
+ * Files (S-002/S-003/S-005): folders, uploads, versions, favorites and tags, the trash, share links
+ * and sorting rules, of the workspace open on this device (chosen in the avatar's menu).
+ */
 export default function FilesPanel() {
+  const workspace = useCurrentWorkspace();
+  const { data: me } = useMe();
+  const label = useWorkspaceLabel();
+  // Another workspace starts at its own root.
+  return (
+    <Files
+      key={workspace?.id ?? ""}
+      workspace={workspace?.id}
+      // With a single workspace there is nothing to tell apart: its root is "All files".
+      rootName={workspace && (me?.workspaces.length ?? 0) > 1 ? label(workspace) : undefined}
+    />
+  );
+}
+
+function Files({ workspace, rootName }: { workspace?: string; rootName?: string }) {
   const t = useTranslations("files");
   const focus = useUi((s) => s.focusFile);
   const setFocus = useUi((s) => s.setFocusFile);
@@ -49,7 +69,7 @@ export default function FilesPanel() {
   const [search, setSearch] = useState("");
   const [q] = useDebouncedValue(search.trim(), 250);
 
-  const query: FileQuery =
+  const where: FileQuery =
     view === "trash"
       ? { trash: true }
       : view === "favorites"
@@ -59,6 +79,7 @@ export default function FilesPanel() {
           : q
             ? { q }
             : { folder_id: folder };
+  const query: FileQuery = workspace ? { ...where, workspace_id: workspace } : where;
   const list = useFiles(query);
   const sorting = useFileSorting(list.data?.workspace_id);
   const suggestions = sorting.data?.filter((a) => a.status === "suggested").length ?? 0;
@@ -87,7 +108,11 @@ export default function FilesPanel() {
       <Card
         id="files-title"
         title={
-          view !== "all" ? t(`views.${view}`) : q ? t("results", { q }) : (listing?.folder?.name ?? t("root"))
+          view !== "all"
+            ? t(`views.${view}`)
+            : q
+              ? t("results", { q })
+              : (listing?.folder?.name ?? rootName ?? t("root"))
         }
         actions={inFolder && <Actions folder={folder} workspace={listing?.workspace_id} />}
       >
@@ -148,7 +173,7 @@ export default function FilesPanel() {
           <nav aria-label={t("path")}>
             <Breadcrumbs separator="›" separatorMargin={6} className="text-sm">
               <Anchor component="button" type="button" size="sm" onClick={() => setFolder(undefined)}>
-                {t("root")}
+                {rootName ?? t("root")}
               </Anchor>
               {listing.path.map((p) => (
                 <Anchor key={p.id} component="button" type="button" size="sm" onClick={() => setFolder(p.id)}>

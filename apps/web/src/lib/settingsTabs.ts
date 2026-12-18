@@ -55,6 +55,7 @@ export const settingsTabs: SettingsTab[] = [
       "settings.language",
       "settings.timezone",
       "settings.displayName",
+      "avatar",
     ],
   },
   { id: "security", panel: "account", group: "you", icon: IconLock, search: ["security", "sso"] },
@@ -65,7 +66,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconDevices,
     search: ["settings.sessionsIntro", "settings.logout", "settings.revoke", "pairing"],
   },
-  { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people"] },
+  { id: "people", panel: "account", group: "you", icon: IconUsers, search: ["people", "workspaces"] },
 
   {
     id: "agent",

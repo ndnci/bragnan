@@ -29,6 +29,7 @@ import { PermissionsSettings } from "./PermissionsSettings";
 import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { ApiTokens } from "./ApiTokens";
+import { AvatarSettings } from "./AvatarSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
 import { InstanceSettings } from "./InstanceSettings";
@@ -240,6 +241,7 @@ function ProfileForm(props: {
   const [tz, setTz] = useState(props.initialTz);
   return (
     <section className="rounded-2xl border border-line bg-bg p-4">
+      <AvatarSettings />
       <TextInput
         label={t("settings.displayName")}
         value={name}

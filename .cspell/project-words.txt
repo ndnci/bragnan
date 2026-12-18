@@ -167,6 +167,7 @@ hsts
 iconbtn
 idlen
 IHDR
+imageops
 inlinebuttons
 inrel
 INSTREAM
@@ -184,6 +185,7 @@ KLMNOP
 koalaman
 Kokoro
 lahf
+Lanczos
 lastpass
 lavfi
 lettre

@@ -19,6 +19,7 @@ import { useCreateVaultItem, useMe, useUpdateVaultItem, type VaultItem, type Vau
 import { fieldErrors } from "@/lib/errors";
 import { generatePassword } from "@/lib/password";
 import { DisabledReason } from "../../Explain";
+import { useCurrentWorkspace, useWorkspaceLabel } from "../../WorkspaceIcon";
 import { useNotify } from "../ui";
 import { vaultKinds } from "./kinds";
 
@@ -59,6 +60,10 @@ export function ItemEditor({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const writable = (me.data?.workspaces ?? []).filter((w) => w.role !== "viewer");
+  const label = useWorkspaceLabel();
+  // A new secret goes in the workspace open on this device when the person may write there.
+  const current = useCurrentWorkspace();
+  const fallback = writable.find((w) => w.id === current?.id)?.id ?? writable[0]?.id ?? null;
   const set = (k: string) => (v: string) => setFields((f) => ({ ...f, [k]: v }));
   const keep = editing ? t("editor.keep") : undefined;
   const pending = create.isPending || update.isPending;
@@ -95,7 +100,7 @@ export function ItemEditor({
           kind,
           name,
           url: kind === "login" ? url || null : null,
-          workspace_id: workspace,
+          workspace_id: workspace ?? fallback,
           tags,
           fields: filled,
           expires_at: fromDateInput(expires),
@@ -191,8 +196,8 @@ export function ItemEditor({
             size="xs"
             label={t("editor.workspace")}
             description={t("editor.workspaceHelp")}
-            data={writable.map((w) => ({ value: w.id, label: w.name }))}
-            value={workspace ?? writable[0]?.id ?? null}
+            data={writable.map((w) => ({ value: w.id, label: label(w) }))}
+            value={workspace ?? fallback}
             allowDeselect={false}
             onChange={setWorkspace}
             error={errors.workspace_id}

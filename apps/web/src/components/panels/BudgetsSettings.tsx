@@ -22,6 +22,7 @@ import { fieldErrors } from "@/lib/errors";
 import { formatMoney, toMicros } from "@/lib/money";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 const PERIODS = ["day", "week", "month", "total"] as const;
@@ -228,10 +229,11 @@ function NewBudget({
 }: {
   currency: string;
   everyone: boolean;
-  workspaces: { id: string; name: string; role: string }[];
+  workspaces: { id: string; name: string; role: string; kind: string; default_name: boolean }[];
   onDone: () => void;
 }) {
   const t = useTranslations("settings.budgets");
+  const label = useWorkspaceLabel();
   const tc = useTranslations();
   const create = useCreateBudget();
   const notify = useNotify();
@@ -288,7 +290,7 @@ function NewBudget({
             label={t("workspace")}
             value={workspace}
             onChange={setWorkspace}
-            data={managed.map((w) => ({ value: w.id, label: w.name }))}
+            data={managed.map((w) => ({ value: w.id, label: label(w) }))}
           />
         ) : (
           <Select
